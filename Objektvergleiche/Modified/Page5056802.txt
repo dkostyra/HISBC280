@@ -1,0 +1,1080 @@
+OBJECT Page 5056802 Transfer List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.19;
+    Time=20:32:00;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Transfer öbersicht;
+               ENU=Transfer List];
+    ApplicationArea=#All;
+    SourceTable=Table5056330;
+    PageType=List;
+    UsageCategory=Administration;
+    OnInit=BEGIN
+             GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+             IF GoPermissionType = GoPermissionType::read THEN BEGIN
+               CurrPage.EDITABLE(FALSE);
+               GbPermissionEnabled := FALSE;
+             END ELSE BEGIN
+               GbPermissionEnabled := TRUE;
+             END;
+           END;
+
+    OnNewRecord=BEGIN
+                  IF NOT GbPermissionEnabled THEN BEGIN
+                    ERROR(TgError001);
+                  END;
+                END;
+
+    OnModifyRecord=BEGIN
+                     IF NOT GbPermissionEnabled THEN BEGIN
+                       ERROR(TgError001);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF NOT GbPermissionEnabled THEN BEGIN
+                       ERROR(TgError001);
+                     END;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1000000000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1000000002;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Line No.";
+                ImplicitType=Integer }
+
+    { 1000000003;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Processing Type";
+                ImplicitType=Option }
+
+    { 1000000004;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Processed;
+                ImplicitType=Boolean }
+
+    { 1000000005;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Date of Last Change";
+                ImplicitType=Date }
+
+    { 1000000006;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Time of Last Change";
+                ImplicitType=Time }
+
+    { 1000000007;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="User No. of Last Change";
+                ImplicitType=Code50 }
+
+    { 1000000008;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Employee No.";
+                ImplicitType=Code20 }
+
+    { 1000000009;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Current Date";
+                ImplicitType=Date }
+
+    { 1000000010;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Record Type";
+                ImplicitType=Option }
+
+    { 1000000011;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="From Clocking";
+                ImplicitType=Time }
+
+    { 1000000012;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="From Reference";
+                ImplicitType=Code1 }
+
+    { 1000000013;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="To Clocking";
+                ImplicitType=Time }
+
+    { 1000000014;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="To Reference";
+                ImplicitType=Code1 }
+
+    { 1000000015;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Terminal Key";
+                ImplicitType=Text80 }
+
+    { 1000000016;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Entry;
+                ImplicitType=Code10 }
+
+    { 1000000017;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Department;
+                ImplicitType=Code10 }
+
+    { 1000000018;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Order;
+                ImplicitType=Code20 }
+
+    { 1000000019;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Task;
+                ImplicitType=Code20 }
+
+    { 1000000020;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Dimension 1";
+                ImplicitType=Code20 }
+
+    { 1000000021;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Dimension 2";
+                ImplicitType=Code20 }
+
+    { 1000000022;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Dimension 3";
+                ImplicitType=Code20 }
+
+    { 1000000023;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Dimension 4";
+                ImplicitType=Code20 }
+
+    { 1000000024;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Quantity;
+                ImplicitType=Decimal }
+
+    { 1000000025;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Scrap;
+                ImplicitType=Decimal }
+
+    { 1000000026;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Scrap Code";
+                ImplicitType=Code20 }
+
+    { 1000000027;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Finished;
+                ImplicitType=Boolean }
+
+    { 1000000028;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Serial No.";
+                ImplicitType=Code20 }
+
+    { 1000000029;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Lot No.";
+                ImplicitType=Code20 }
+
+    { 1000000030;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="From Date";
+                ImplicitType=Date }
+
+    { 1000000031;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="To Date";
+                ImplicitType=Date }
+
+    { 1000000032;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TA No. Absent Day 1";
+                ImplicitType=Code10 }
+
+    { 1000000033;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TA No. Absent Day 2";
+                ImplicitType=Code10 }
+
+    { 1000000034;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Function Selection";
+                ImplicitType=Option }
+
+    { 1000000035;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/TA No. Absent Day 1";
+                ImplicitType=Code10 }
+
+    { 1000000036;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/TA No. Absent Day 2";
+                ImplicitType=Code10 }
+
+    { 1000000037;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In 1";
+                ImplicitType=Code20 }
+
+    { 1000000038;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In No. 1 mandatory";
+                ImplicitType=Boolean }
+
+    { 1000000039;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In No. 1 optional";
+                ImplicitType=Boolean }
+
+    { 1000000040;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior 1";
+                ImplicitType=Code20 }
+
+    { 1000000041;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior No. 1 mandatory";
+                ImplicitType=Boolean }
+
+    { 1000000042;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior No. 1 optional";
+                ImplicitType=Boolean }
+
+    { 1000000043;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In 2";
+                ImplicitType=Code20 }
+
+    { 1000000044;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In No. 2 mandatory";
+                ImplicitType=Boolean }
+
+    { 1000000045;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In No. 2 optional";
+                ImplicitType=Boolean }
+
+    { 1000000046;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior 2";
+                ImplicitType=Code20 }
+
+    { 1000000047;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior No. 2 mandatory";
+                ImplicitType=Boolean }
+
+    { 1000000048;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior No. 2 optional";
+                ImplicitType=Boolean }
+
+    { 1000000049;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In 3";
+                ImplicitType=Code20 }
+
+    { 1000000050;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In No. 3 mandatory";
+                ImplicitType=Boolean }
+
+    { 1000000051;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In No. 3 optional";
+                ImplicitType=Boolean }
+
+    { 1000000052;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior 3";
+                ImplicitType=Code20 }
+
+    { 1000000053;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior No. 3 mandatory";
+                ImplicitType=Boolean }
+
+    { 1000000054;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior No. 3 optional";
+                ImplicitType=Boolean }
+
+    { 1000000055;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In 4";
+                ImplicitType=Code20 }
+
+    { 1000000056;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In No. 4 mandatory";
+                ImplicitType=Boolean }
+
+    { 1000000057;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In No. 4 optional";
+                ImplicitType=Boolean }
+
+    { 1000000058;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior 4";
+                ImplicitType=Code20 }
+
+    { 1000000059;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior No. 4 mandatory";
+                ImplicitType=Boolean }
+
+    { 1000000060;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior No. 4 optional";
+                ImplicitType=Boolean }
+
+    { 1000000061;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In 5";
+                ImplicitType=Code20 }
+
+    { 1000000062;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In No. 5 mandatory";
+                ImplicitType=Boolean }
+
+    { 1000000063;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In No. 5 optional";
+                ImplicitType=Boolean }
+
+    { 1000000064;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior 5";
+                ImplicitType=Code20 }
+
+    { 1000000065;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior No. 5 mandatory";
+                ImplicitType=Boolean }
+
+    { 1000000066;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior No. 5 optional";
+                ImplicitType=Boolean }
+
+    { 1000000067;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In 6";
+                ImplicitType=Code20 }
+
+    { 1000000068;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In No. 6 mandatory";
+                ImplicitType=Boolean }
+
+    { 1000000069;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Stand-In No. 6 optional";
+                ImplicitType=Boolean }
+
+    { 1000000070;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior 6";
+                ImplicitType=Code20 }
+
+    { 1000000071;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior No. 6 mandatory";
+                ImplicitType=Boolean }
+
+    { 1000000072;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Superior No. 6 optional";
+                ImplicitType=Boolean }
+
+    { 1000000073;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Cancel";
+                ImplicitType=Boolean }
+
+    { 1000000074;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Comment";
+                ImplicitType=Text80 }
+
+    { 1000000075;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Process No.";
+                ImplicitType=Integer }
+
+    { 1000000076;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/TA No. Absent Day 1";
+                ImplicitType=Code10 }
+
+    { 1000000077;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/TA No. Absent Day 2";
+                ImplicitType=Code10 }
+
+    { 1000000078;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In 1";
+                ImplicitType=Code20 }
+
+    { 1000000079;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Confirmation y 1";
+                ImplicitType=Boolean }
+
+    { 1000000080;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Confirmation n 1";
+                ImplicitType=Boolean }
+
+    { 1000000081;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Comment on Stand-In 1";
+                ImplicitType=Text80 }
+
+    { 1000000082;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Date 1";
+                ImplicitType=Date }
+
+    { 1000000083;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior 1";
+                ImplicitType=Code20 }
+
+    { 1000000084;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Confirmation y 1";
+                ImplicitType=Boolean }
+
+    { 1000000085;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Confirmation n 1";
+                ImplicitType=Boolean }
+
+    { 1000000086;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Comment on Superior 1";
+                ImplicitType=Text80 }
+
+    { 1000000087;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Date 1";
+                ImplicitType=Date }
+
+    { 1000000088;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In 2";
+                ImplicitType=Code20 }
+
+    { 1000000089;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Confirmation y 2";
+                ImplicitType=Boolean }
+
+    { 1000000090;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Confirmation n 2";
+                ImplicitType=Boolean }
+
+    { 1000000091;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Comment on Stand-In 2";
+                ImplicitType=Text80 }
+
+    { 1000000092;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Date 2";
+                ImplicitType=Date }
+
+    { 1000000093;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior 2";
+                ImplicitType=Code20 }
+
+    { 1000000094;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Confirmation y 2";
+                ImplicitType=Boolean }
+
+    { 1000000095;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Confirmation n 2";
+                ImplicitType=Boolean }
+
+    { 1000000096;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Comment on Superior 2";
+                ImplicitType=Text80 }
+
+    { 1000000097;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Date 2";
+                ImplicitType=Date }
+
+    { 1000000098;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In 3";
+                ImplicitType=Code20 }
+
+    { 1000000099;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Confirmation y 3";
+                ImplicitType=Boolean }
+
+    { 1000000100;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Confirmation n 3";
+                ImplicitType=Boolean }
+
+    { 1000000101;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Comment on Stand-In 3";
+                ImplicitType=Text80 }
+
+    { 1000000102;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Date 3";
+                ImplicitType=Date }
+
+    { 1000000103;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior 3";
+                ImplicitType=Code20 }
+
+    { 1000000104;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Confirmation y 3";
+                ImplicitType=Boolean }
+
+    { 1000000105;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Confirmation n 3";
+                ImplicitType=Boolean }
+
+    { 1000000106;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Comment on Superior 3";
+                ImplicitType=Text80 }
+
+    { 1000000107;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Date 3";
+                ImplicitType=Date }
+
+    { 1000000108;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In 4";
+                ImplicitType=Code20 }
+
+    { 1000000109;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Confirmation y 4";
+                ImplicitType=Boolean }
+
+    { 1000000110;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Confirmation n 4";
+                ImplicitType=Boolean }
+
+    { 1000000111;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Comment on Stand-In 4";
+                ImplicitType=Text80 }
+
+    { 1000000112;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Date 4";
+                ImplicitType=Date }
+
+    { 1000000113;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior 4";
+                ImplicitType=Code20 }
+
+    { 1000000114;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Confirmation y 4";
+                ImplicitType=Boolean }
+
+    { 1000000115;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Confirmation n 4";
+                ImplicitType=Boolean }
+
+    { 1000000116;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Comment on Superior 4";
+                ImplicitType=Text80 }
+
+    { 1000000117;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Date 4";
+                ImplicitType=Date }
+
+    { 1000000118;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In 5";
+                ImplicitType=Code20 }
+
+    { 1000000119;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Confirmation y 5";
+                ImplicitType=Boolean }
+
+    { 1000000120;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Confirmation n 5";
+                ImplicitType=Boolean }
+
+    { 1000000121;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Comment on Stand-In 5";
+                ImplicitType=Text80 }
+
+    { 1000000122;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Date 5";
+                ImplicitType=Date }
+
+    { 1000000123;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior 5";
+                ImplicitType=Code20 }
+
+    { 1000000124;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Confirmation y 5";
+                ImplicitType=Boolean }
+
+    { 1000000125;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Confirmation n 5";
+                ImplicitType=Boolean }
+
+    { 1000000126;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Comment on Superior 5";
+                ImplicitType=Text80 }
+
+    { 1000000127;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Date 5";
+                ImplicitType=Date }
+
+    { 1000000128;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In 6";
+                ImplicitType=Code20 }
+
+    { 1000000129;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Confirmation y 6";
+                ImplicitType=Boolean }
+
+    { 1000000130;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Confirmation n 6";
+                ImplicitType=Boolean }
+
+    { 1000000131;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Comment on Stand-In 6";
+                ImplicitType=Text80 }
+
+    { 1000000132;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Stand-In Date 6";
+                ImplicitType=Date }
+
+    { 1000000133;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior 6";
+                ImplicitType=Code20 }
+
+    { 1000000134;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Confirmation y 6";
+                ImplicitType=Boolean }
+
+    { 1000000135;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Confirmation n 6";
+                ImplicitType=Boolean }
+
+    { 1000000136;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Comment on Superior 6";
+                ImplicitType=Text80 }
+
+    { 1000000137;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Superior Date 6";
+                ImplicitType=Date }
+
+    { 1000000138;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Process No.";
+                ImplicitType=Integer }
+
+    { 1000000139;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Coming Clocking";
+                ImplicitType=Time }
+
+    { 1000000140;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Coming Reference";
+                ImplicitType=Code1 }
+
+    { 1000000141;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Leaving Clocking";
+                ImplicitType=Time }
+
+    { 1000000142;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Leaving Reference";
+                ImplicitType=Code1 }
+
+    { 1000000143;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Break Begin Clocking 1";
+                ImplicitType=Time }
+
+    { 1000000144;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Break Begin Reference 1";
+                ImplicitType=Code1 }
+
+    { 1000000145;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Break End Clocking 1";
+                ImplicitType=Time }
+
+    { 1000000146;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Break End Reference 1";
+                ImplicitType=Code1 }
+
+    { 1000000147;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Break Begin Clocking 2";
+                ImplicitType=Time }
+
+    { 1000000148;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Break Begin Reference 2";
+                ImplicitType=Code1 }
+
+    { 1000000149;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Break End Clocking 2";
+                ImplicitType=Time }
+
+    { 1000000150;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Break End Reference 2";
+                ImplicitType=Code1 }
+
+    { 1000000151;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Department Clocking";
+                ImplicitType=Time }
+
+    { 1000000152;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Department Reference";
+                ImplicitType=Code1 }
+
+    { 1000000153;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Dept. Entry";
+                ImplicitType=Code10 }
+
+    { 1000000154;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Errand Begin Clocking";
+                ImplicitType=Time }
+
+    { 1000000155;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Errand Begin Reference";
+                ImplicitType=Code1 }
+
+    { 1000000156;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Errand End Clocking";
+                ImplicitType=Time }
+
+    { 1000000157;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Errand End Reference";
+                ImplicitType=Code1 }
+
+    { 1000000158;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Info Begin Clocking 1";
+                ImplicitType=Time }
+
+    { 1000000159;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Info Begin Reference 1";
+                ImplicitType=Code1 }
+
+    { 1000000160;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Info End Clocking 1";
+                ImplicitType=Time }
+
+    { 1000000161;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Info End Reference 1";
+                ImplicitType=Code1 }
+
+    { 1000000162;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Info Entry 1";
+                ImplicitType=Code10 }
+
+    { 1000000163;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Info Begin Clocking 2";
+                ImplicitType=Time }
+
+    { 1000000164;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Info Begin Reference 2";
+                ImplicitType=Code1 }
+
+    { 1000000165;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Info End Clocking 2";
+                ImplicitType=Time }
+
+    { 1000000166;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Info End Reference 2";
+                ImplicitType=Code1 }
+
+    { 1000000167;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Info Entry 2";
+                ImplicitType=Code10 }
+
+    { 1000000168;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Order Begin Clock. Orig.";
+                ImplicitType=Time }
+
+    { 1000000169;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Order Begin Ref. Orig.";
+                ImplicitType=Code1 }
+
+    { 1000000170;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Order Begin Entry";
+                ImplicitType=Code20 }
+
+    { 1000000171;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Task Begin Entry";
+                ImplicitType=Code20 }
+
+    { 1000000172;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Dimension 1 Begin Entry";
+                ImplicitType=Code20 }
+
+    { 1000000173;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Dimension 2 Begin Entry";
+                ImplicitType=Code20 }
+
+    { 1000000174;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Dimension 3 Begin Entry";
+                ImplicitType=Code20 }
+
+    { 1000000175;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Dimension 4 Begin Entry";
+                ImplicitType=Code20 }
+
+    { 1000000176;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Individual 1";
+                ImplicitType=Decimal }
+
+    { 1000000177;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Individual 2";
+                ImplicitType=Decimal }
+
+    { 1000000178;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Individual 3";
+                ImplicitType=Decimal }
+
+    { 1000000179;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Individual 4";
+                ImplicitType=Decimal }
+
+    { 1000000180;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Individual 5";
+                ImplicitType=Decimal }
+
+    { 1000000181;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Individual 6";
+                ImplicitType=Decimal }
+
+    { 1000000182;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Individual 7";
+                ImplicitType=Decimal }
+
+    { 1000000183;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Individual 8";
+                ImplicitType=Decimal }
+
+    { 1000000184;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Individual 9";
+                ImplicitType=Decimal }
+
+    { 1000000185;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Individual 10";
+                ImplicitType=Decimal }
+
+    { 1000000186;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/TA No. Absent Day 1";
+                ImplicitType=Code10 }
+
+    { 1000000187;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/TA No. Absent Day 2";
+                ImplicitType=Code10 }
+
+    { 1000000188;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Present Time";
+                ImplicitType=Decimal }
+
+    { 1000000189;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TC/Preprocessing";
+                ImplicitType=Boolean }
+
+    { 1000000190;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Released";
+                ImplicitType=Boolean }
+
+    { 1000000191;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Job Description";
+                ImplicitType=Text50 }
+
+    { 1000000192;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Old Clocking";
+                ImplicitType=Time }
+
+    { 1000000193;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Old Clocking Ref.";
+                ImplicitType=Code1 }
+
+    { 1000000194;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/New Clocking";
+                ImplicitType=Time }
+
+    { 1000000195;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/New Clocking Ref.";
+                ImplicitType=Code1 }
+
+    { 1000000196;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Clocking Type";
+                ImplicitType=Option }
+
+    { 1000000197;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M/Clocking Function";
+                ImplicitType=Option }
+
+    { 1000000198;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Old Clocking";
+                ImplicitType=Time }
+
+    { 1000000199;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Old Clocking Ref.";
+                ImplicitType=Code1 }
+
+    { 1000000200;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/New Clocking";
+                ImplicitType=Time }
+
+    { 1000000201;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/New Clocking Ref.";
+                ImplicitType=Code1 }
+
+    { 1000000202;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Clocking Type";
+                ImplicitType=Option }
+
+    { 1000000203;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="A/Clocking Function";
+                ImplicitType=Option }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1000000003 : Codeunit 5056250;
+      GrUserLine2@1000000001 : Record 5056445;
+      GoPermissionType@1000000005 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000004 : Boolean;
+      TgError001@1000000002 : TextConst 'DEU=Bearbeitung des Datensatzes nicht gestattet;ENU=No permission to edit the record.';
+      TgError999@1000000006 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

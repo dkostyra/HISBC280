@@ -1,0 +1,35 @@
+OBJECT Table 5048956 UPG ZPE Marketing Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.12.19;
+    Time=01:00:00;
+    Version List=ZPEUPG14.00.20;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=PrimÑrschlÅssel;
+                                                              ENU=Primary Key] }
+    { 5048760;;Sanction Check      ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=SanktionsprÅfung;
+                                                              ENU=Sanction Check] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,39 @@
+OBJECT Table 6085607 CDC Lookup Value Temp
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.01.19;
+    Time=01:00:00;
+    Version List=DCW13.70.00.5.50;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lookup Wert;
+               ENU=Lookup Value];
+    LookupPageID=Page6085623;
+    DrillDownPageID=Page6085623;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 2   ;   ;Value               ;Text50        ;CaptionML=[DEU=Wert;
+                                                              ENU=Value];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

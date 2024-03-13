@@ -1,0 +1,383 @@
+OBJECT Page 5026235 Job Evaluation Journal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA14.00.10,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektbewertungs Buch.-Blatt;
+               ENU=Job Evaluation Journal];
+    ApplicationArea=#KVSPSAEval;
+    SaveValues=Yes;
+    SourceTable=Table5026232;
+    DelayedInsert=Yes;
+    DataCaptionFields=Journal Batch Name;
+    PageType=Worksheet;
+    UsageCategory=Tasks;
+    AutoSplitKey=Yes;
+    OnOpenPage=BEGIN
+                 JobEvaluationJnlTempManagement.TemplateSelection(PAGE::"Job Evaluation Journal",FALSE,Rec,JnlSelected);
+                 IF NOT JnlSelected THEN
+                   ERROR('');
+                 JobEvaluationJnlTempManagement.OpenJnl(CurrentJnlBatchName,Rec);
+               END;
+
+    OnNewRecord=BEGIN
+                  SetUpNewLine(xRec);
+                END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           JobEvaluationJnlTempManagement.GetNames(Rec,JobDescription,AccName);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5025851 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025872 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Pro&jekt;
+                                 ENU=&Job];
+                      Image=Job }
+      { 5025877 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Projektkarte;
+                                 ENU=Job Card];
+                      ApplicationArea=#KVSPSAEval;
+                      RunObject=Page 88;
+                      RunPageLink=No.=FIELD(Job No.);
+                      Image=EditLines }
+      { 5025878 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Projektposten;
+                                 ENU=Job Ledger E&ntries];
+                      ApplicationArea=#KVSPSAEval;
+                      RunObject=Page 92;
+                      RunPageView=SORTING(Job No.,Posting Date);
+                      RunPageLink=Job No.=FIELD(Job No.);
+                      Image=JobLedger }
+      { 5025867 ;2   ;Action    ;
+                      CaptionML=[DEU=Projektbewertungsposten;
+                                 ENU=Job Evaluation Entries];
+                      ApplicationArea=#KVSPSAEval;
+                      RunObject=Page 5026230;
+                      RunPageView=SORTING(Job No.,Posting Date);
+                      RunPageLink=Job No.=FIELD(Job No.);
+                      Image=WIPEntries }
+      { 5025853 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 5025855 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=&Dimensionen;
+                                 ENU=&Dimensions];
+                      ApplicationArea=#KVSPSAEval;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 // START PSA005.stw
+                                 ShowDimensions;
+                                 // STOP PSA005.stw
+                               END;
+                                }
+      { 5025852 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025876 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 5025879 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Projektaktivierungsvorschlag;
+                                 ENU=Activate Suggestion];
+                      ApplicationArea=#KVSPSAEval;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 JobEvaluationActivation@5025850 : Report 5026230;
+                               BEGIN
+                                 JobEvaluationActivation.SetJobEvaluationJnlLine(Rec);
+                                 JobEvaluationActivation.RUNMODAL;
+                                 CLEAR(JobEvaluationActivation);
+                               END;
+                                }
+      { 5025866 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Projektdeaktivierungsvorschlag;
+                                 ENU=Deactivation Suggestion];
+                      ApplicationArea=#KVSPSAEval;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 JobEvaluationDeactivation@5025850 : Report 5026231;
+                               BEGIN
+                                 JobEvaluationDeactivation.SetJobEvaluationJnlLine(Rec);
+                                 JobEvaluationDeactivation.RUNMODAL;
+                                 CLEAR(JobEvaluationDeactivation);
+                               END;
+                                }
+      { 5025873 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&osting];
+                      Image=Post }
+      { 5025880 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Testbericht;
+                                 ENU=Test Report];
+                      ApplicationArea=#KVSPSAEval;
+                      Image=TestReport;
+                      OnAction=BEGIN
+                                 ReportPrint.PrintJobEvalLine(Rec);
+                               END;
+                                }
+      { 5025882 ;2   ;Action    ;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&ost];
+                      ApplicationArea=#KVSPSAEval;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostOrder;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CODEUNIT.RUN(CODEUNIT::"Job Evaluation Jnl.-Post",Rec);
+                                 CurrentJnlBatchName := GETRANGEMAX("Journal Batch Name");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5025883 ;2   ;Action    ;
+                      ShortCutKey=Shift+F9;
+                      CaptionML=[DEU=Buchen und d&rucken;
+                                 ENU=Post and &Print];
+                      ApplicationArea=#KVSPSAEval;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostPrint;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CODEUNIT.RUN(CODEUNIT::"Job Evaluation Jnl.-Post+Print",Rec);
+                                 CurrentJnlBatchName := GETRANGEMAX("Journal Batch Name");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025850;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025888;1;Field     ;
+                Lookup=Yes;
+                CaptionML=[DEU=Buch.-Blattname;
+                           ENU=Journal Batch];
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=CurrentJnlBatchName;
+                OnValidate=BEGIN
+                             JobEvaluationJnlTempManagement.CheckName(CurrentJnlBatchName,Rec);
+                             CurrPage.SAVERECORD;
+                             JobEvaluationJnlTempManagement.SetName(CurrentJnlBatchName,Rec);
+                             CurrPage.UPDATE(FALSE);
+                           END;
+
+                OnLookup=BEGIN
+                           CurrPage.SAVERECORD;
+                           JobEvaluationJnlTempManagement.LookupName(CurrentJnlBatchName,Rec);
+                           CurrPage.UPDATE(FALSE);
+                         END;
+
+                ImplicitType=Code10 }
+
+    { 5025857;1;Group     ;
+                GroupType=Repeater }
+
+    { 5025859;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Posting Date";
+                ImplicitType=Date }
+
+    { 5025860;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Document No.";
+                ImplicitType=Code20 }
+
+    { 5025858;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Job No.";
+                OnValidate=BEGIN
+                             JobEvaluationJnlTempManagement.GetNames(Rec,JobDescription,AccName);
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Entry Type";
+                ImplicitType=Option }
+
+    { 5025861;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=Type;
+                OnValidate=BEGIN
+                             JobEvaluationJnlTempManagement.GetNames(Rec,JobDescription,AccName);
+                           END;
+
+                ImplicitType=Option }
+
+    { 5025862;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="No.";
+                OnValidate=BEGIN
+                             JobEvaluationJnlTempManagement.GetNames(Rec,JobDescription,AccName);
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="G/L Integration";
+                ImplicitType=Code20 }
+
+    { 5025863;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 5025864;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Evaluation Type";
+                ImplicitType=Option }
+
+    { 5025865;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Evaluation Amount";
+                ImplicitType=Decimal }
+
+    { 5025874;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Gen. Bus. Posting Group";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025881;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Gen. Prod. Posting Group";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025875;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025884;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025868;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Total Cost";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025870;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Total Price";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025889;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Share of Earnings";
+                ImplicitType=Decimal }
+
+    { 5025869;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Evaluation Book Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025871;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Integration GL";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025856;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Entry No. Job Entry";
+                ImplicitType=Integer }
+
+    { 5025885;1;Group      }
+
+    { 5025886;2;Field     ;
+                CaptionML=[DEU=Projekt Beschreibung;
+                           ENU=Job Description];
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=JobDescription;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 5025887;2;Field     ;
+                CaptionML=[DEU=Kontoname;
+                           ENU=Account Name];
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=AccName;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+  }
+  CODE
+  {
+    VAR
+      JobEvaluationJnlTempManagement@5025850 : Codeunit 5026213;
+      ReportPrint@5025851 : Codeunit 228;
+      JobDescription@5025852 : Text[50];
+      AccName@5025853 : Text[50];
+      CurrentJnlBatchName@5025854 : Code[10];
+      JnlSelected@5025855 : Boolean;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Job Evaluation Journal
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00                                created
+      01  2005-09-16  mr                Field "Enty Type", "Entry No. JobEntry" inserted
+      02  2009-06-16  mr                use job card psa
+      03  2009-09-14  mr                "AccName" enlarged to 50
+      04  2011-11-17  mr   3390         Functions in ReportPrint Renumbered
+                                        Caption ML
+      005 2012-07-10  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      006 2012-08-07  stw  63           Reintegration of OnAfterGetCurrRecord
+      007 2016-03-03  stw  1122         Ids corrected
+      008 2019-07-12  stw  2266         Use Standard Job Pages (Ledger Entry, Card)
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-25  stw     922          Show field "G/L Integration"
+    }
+    END.
+  }
+}
+

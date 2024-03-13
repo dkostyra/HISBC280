@@ -1,0 +1,319 @@
+OBJECT Codeunit 5050264 CRK Page Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.21;
+    Time=12:00:00;
+    Version List=CRK7.13.03.03;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      CRKSetup@1113400000 : Record 5050253;
+      TableNotImplementedErr@1113400001 : TextConst 'DEU=COD5050264: Verarbeitung fÅr Tabelle %1 ist noch nicht implementiert.;ENU=COD5050264: Processing for Table %1 is not implemented yet.';
+      TaxLiableVoucherTypeErr@1113400002 : TextConst 'DEU=Sie dÅrfen hier keine steuerpflichtigen Belegarten eingeben;ENU=You are not allowed to enter voucher types liable to tax';
+
+    PROCEDURE SetFieldVisibilities@1113400010(pTableNo@1113400003 : Integer;pFieldNo@1113400000 : Integer;VAR pFieldVisible@1113400001 : Boolean;VAR pFieldEditable@1113400002 : Boolean);
+    VAR
+      lDetailOption@1113400007 : 'Normal,Mandatory,Disabled,Invisible';
+      lCRKAccount@1113400004 : Record 5050254;
+      lCRKPartAccount@1113400005 : Record 5050255;
+      lCRKPartAccountLine@1113400006 : Record 5050256;
+      lCRKSplitting@1113400008 : Record 5050275;
+      lCRKPostedAccount@1113400010 : Record 5050264;
+      lCRKPostedPartAccount@1113400009 : Record 5050265;
+    BEGIN
+      GetSetup;
+
+      pFieldVisible := TRUE;
+      pFieldEditable := TRUE;
+
+      CASE pTableNo OF
+        DATABASE::"CRK Account":
+          CASE pFieldNo OF
+            lCRKAccount.FIELDNO("Shortcut Dimension 1 Code"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Dimension 1",pFieldVisible,pFieldEditable);
+            lCRKAccount.FIELDNO("Shortcut Dimension 2 Code"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Dimension 2",pFieldVisible,pFieldEditable);
+            lCRKAccount.FIELDNO("Period Start Date"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Period Startdate",pFieldVisible,pFieldEditable);
+            lCRKAccount.FIELDNO("Period Final Date"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Period Enddate",pFieldVisible,pFieldEditable);
+            lCRKAccount.FIELDNO("Account Date"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Accountdate",pFieldVisible,pFieldEditable);
+            lCRKAccount.FIELDNO("Country Code"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Country Code",pFieldVisible,pFieldEditable);
+            lCRKAccount.FIELDNO("Currency Code"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Currency Code",pFieldVisible,pFieldEditable);
+            lCRKAccount.FIELDNO("Job No./ Customer"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Job",pFieldVisible,pFieldEditable);
+            lCRKAccount.FIELDNO("Job Task"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Job Task",pFieldVisible,pFieldEditable);
+            lCRKAccount.FIELDNO("Reason Code"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Reason Code",pFieldVisible,pFieldEditable);
+            lCRKAccount.FIELDNO("Expenses Group"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Expenses Group",pFieldVisible,pFieldEditable);
+            lCRKAccount.FIELDNO("Resource No."): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Resource No",pFieldVisible,pFieldEditable);
+            lCRKAccount.FIELDNO("Travel-Type"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Travel Type",pFieldVisible,pFieldEditable);
+          END;
+        DATABASE::"CRK Posted Account":
+          CASE pFieldNo OF
+            lCRKPostedAccount.FIELDNO("Shortcut Dimension 1 Code"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Dimension 1",pFieldVisible,pFieldEditable);
+            lCRKPostedAccount.FIELDNO("Shortcut Dimension 2 Code"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Dimension 2",pFieldVisible,pFieldEditable);
+            lCRKPostedAccount.FIELDNO("Period Start Date"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Period Startdate",pFieldVisible,pFieldEditable);
+            lCRKPostedAccount.FIELDNO("Period Final Date"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Period Enddate",pFieldVisible,pFieldEditable);
+            lCRKPostedAccount.FIELDNO("Account Date"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Accountdate",pFieldVisible,pFieldEditable);
+            lCRKPostedAccount.FIELDNO("Country Code"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Country Code",pFieldVisible,pFieldEditable);
+            lCRKPostedAccount.FIELDNO("Currency Code"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Currency Code",pFieldVisible,pFieldEditable);
+            lCRKPostedAccount.FIELDNO("Job No."): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Job",pFieldVisible,pFieldEditable);
+            lCRKPostedAccount.FIELDNO("Job Task"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Job Task",pFieldVisible,pFieldEditable);
+            lCRKPostedAccount.FIELDNO("Reason Code"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Reason Code",pFieldVisible,pFieldEditable);
+            lCRKPostedAccount.FIELDNO("Expenses Group"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Expenses Group",pFieldVisible,pFieldEditable);
+            lCRKPostedAccount.FIELDNO("Ressource No."): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Resource No",pFieldVisible,pFieldEditable);
+            lCRKPostedAccount.FIELDNO("Travel-Type"): SetVisibleAndEditableFromHeaderOption(CRKSetup."Headerfield Travel Type",pFieldVisible,pFieldEditable);
+          END;
+        DATABASE::"CRK Part Account":
+          CASE pFieldNo OF
+            lCRKPartAccount.FIELDNO("Shortcut Dimension 1 Code"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Dimension 1",pFieldVisible,pFieldEditable);
+            lCRKPartAccount.FIELDNO("Shortcut Dimension 2 Code"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Dimension 2",pFieldVisible,pFieldEditable);
+            lCRKPartAccount.FIELDNO("Job No./Customer"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Job",pFieldVisible,pFieldEditable);
+            lCRKPartAccount.FIELDNO("Job Task Code"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Job Task",pFieldVisible,pFieldEditable);
+            lCRKPartAccount.FIELDNO("Job Line Type"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Job Line Type",pFieldVisible,pFieldEditable);
+            lCRKPartAccount.FIELDNO("Job-Integration"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Job Integration",pFieldVisible,pFieldEditable);
+            lCRKPartAccount.FIELDNO("Reason Code"):
+              BEGIN
+                CASE CRKSetup."Detailfield Reason Code" OF
+                  CRKSetup."Detailfield Reason Code"::Disabled: lDetailOption := lDetailOption::Disabled;
+                  CRKSetup."Detailfield Reason Code"::Invisible: lDetailOption := lDetailOption::Invisible;
+                  CRKSetup."Detailfield Reason Code"::Mandatory: lDetailOption := lDetailOption::Mandatory;
+                  CRKSetup."Detailfield Reason Code"::Normal: lDetailOption := lDetailOption::Normal;
+                END;
+                SetVisibleAndEditableFromDetailOption(lDetailOption,pFieldVisible,pFieldEditable);
+              END;
+            lCRKPartAccount.FIELDNO("Resource No."):
+              BEGIN
+                CASE CRKSetup."Detailfield Resource" OF
+                  CRKSetup."Detailfield Resource"::Disabled: lDetailOption := lDetailOption::Disabled;
+                  CRKSetup."Detailfield Resource"::Invisible: lDetailOption := lDetailOption::Invisible;
+                  CRKSetup."Detailfield Resource"::Mandatory: lDetailOption := lDetailOption::Mandatory;
+                  CRKSetup."Detailfield Resource"::Normal: lDetailOption := lDetailOption::Normal;
+                END;
+                SetVisibleAndEditableFromDetailOption(lDetailOption,pFieldVisible,pFieldEditable);
+              END;
+            lCRKPartAccount.FIELDNO("Travel-Type"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Travel Type",pFieldVisible,pFieldEditable);
+            lCRKPartAccount.FIELDNO(Destination): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Destination",pFieldVisible,pFieldEditable);
+            lCRKPartAccount.FIELDNO("Travel-Purpose"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Purpose",pFieldVisible,pFieldEditable);
+            lCRKPartAccount.FIELDNO("Expenses Group"):
+              BEGIN
+                CASE CRKSetup."Detailfield Expenses Group" OF
+                  CRKSetup."Detailfield Expenses Group"::Disabled: lDetailOption := lDetailOption::Disabled;
+                  CRKSetup."Detailfield Expenses Group"::Invisible: lDetailOption := lDetailOption::Invisible;
+                  CRKSetup."Detailfield Expenses Group"::Mandatory: lDetailOption := lDetailOption::Mandatory;
+                  CRKSetup."Detailfield Expenses Group"::Normal: lDetailOption := lDetailOption::Normal;
+                END;
+                SetVisibleAndEditableFromDetailOption(lDetailOption,pFieldVisible,pFieldEditable);
+              END;
+            lCRKPartAccount.FIELDNO(Kilometers):
+              BEGIN
+                CASE CRKSetup."Detailfield Kilometer" OF
+                  CRKSetup."Detailfield Kilometer"::Disabled: lDetailOption := lDetailOption::Disabled;
+                  CRKSetup."Detailfield Kilometer"::Invisible: lDetailOption := lDetailOption::Invisible;
+                  CRKSetup."Detailfield Kilometer"::Mandatory: lDetailOption := lDetailOption::Mandatory;
+                  CRKSetup."Detailfield Kilometer"::Normal: lDetailOption := lDetailOption::Normal;
+                END;
+                SetVisibleAndEditableFromDetailOption(lDetailOption,pFieldVisible,pFieldEditable);
+              END;
+            lCRKPartAccount.FIELDNO("Main Travel Instrument"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Travel Instrument",pFieldVisible,pFieldEditable);
+            5050283: SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield PaymentInAdvance",pFieldVisible,pFieldEditable);
+          END;
+        DATABASE::"CRK Posted Part Account":
+          CASE pFieldNo OF
+            lCRKPostedPartAccount.FIELDNO("Shortcut Dimension 1 Code"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Dimension 1",pFieldVisible,pFieldEditable);
+            lCRKPostedPartAccount.FIELDNO("Shortcut Dimension 2 Code"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Dimension 2",pFieldVisible,pFieldEditable);
+            lCRKPostedPartAccount.FIELDNO("Job No."): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Job",pFieldVisible,pFieldEditable);
+            lCRKPostedPartAccount.FIELDNO("Job Task"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Job Task",pFieldVisible,pFieldEditable);
+            lCRKPostedPartAccount.FIELDNO("Job Line Type"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Job Line Type",pFieldVisible,pFieldEditable);
+            lCRKPostedPartAccount.FIELDNO("Job-Integration"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Job Integration",pFieldVisible,pFieldEditable);
+            lCRKPostedPartAccount.FIELDNO("Reason Code"):
+              BEGIN
+                CASE CRKSetup."Detailfield Reason Code" OF
+                  CRKSetup."Detailfield Reason Code"::Disabled: lDetailOption := lDetailOption::Disabled;
+                  CRKSetup."Detailfield Reason Code"::Invisible: lDetailOption := lDetailOption::Invisible;
+                  CRKSetup."Detailfield Reason Code"::Mandatory: lDetailOption := lDetailOption::Mandatory;
+                  CRKSetup."Detailfield Reason Code"::Normal: lDetailOption := lDetailOption::Normal;
+                END;
+                SetVisibleAndEditableFromDetailOption(lDetailOption,pFieldVisible,pFieldEditable);
+              END;
+            lCRKPostedPartAccount.FIELDNO("Resource No."):
+              BEGIN
+                CASE CRKSetup."Detailfield Resource" OF
+                  CRKSetup."Detailfield Resource"::Disabled: lDetailOption := lDetailOption::Disabled;
+                  CRKSetup."Detailfield Resource"::Invisible: lDetailOption := lDetailOption::Invisible;
+                  CRKSetup."Detailfield Resource"::Mandatory: lDetailOption := lDetailOption::Mandatory;
+                  CRKSetup."Detailfield Resource"::Normal: lDetailOption := lDetailOption::Normal;
+                END;
+                SetVisibleAndEditableFromDetailOption(lDetailOption,pFieldVisible,pFieldEditable);
+              END;
+            lCRKPostedPartAccount.FIELDNO("Travel-Type"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Travel Type",pFieldVisible,pFieldEditable);
+            lCRKPostedPartAccount.FIELDNO(Destination): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Destination",pFieldVisible,pFieldEditable);
+            lCRKPostedPartAccount.FIELDNO("Travel-Purpose"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Purpose",pFieldVisible,pFieldEditable);
+            lCRKPostedPartAccount.FIELDNO("Expenses Group"):
+              BEGIN
+                CASE CRKSetup."Detailfield Expenses Group" OF
+                  CRKSetup."Detailfield Expenses Group"::Disabled: lDetailOption := lDetailOption::Disabled;
+                  CRKSetup."Detailfield Expenses Group"::Invisible: lDetailOption := lDetailOption::Invisible;
+                  CRKSetup."Detailfield Expenses Group"::Mandatory: lDetailOption := lDetailOption::Mandatory;
+                  CRKSetup."Detailfield Expenses Group"::Normal: lDetailOption := lDetailOption::Normal;
+                END;
+                SetVisibleAndEditableFromDetailOption(lDetailOption,pFieldVisible,pFieldEditable);
+              END;
+            lCRKPostedPartAccount.FIELDNO(Kilometer):
+              BEGIN
+                CASE CRKSetup."Detailfield Kilometer" OF
+                  CRKSetup."Detailfield Kilometer"::Disabled: lDetailOption := lDetailOption::Disabled;
+                  CRKSetup."Detailfield Kilometer"::Invisible: lDetailOption := lDetailOption::Invisible;
+                  CRKSetup."Detailfield Kilometer"::Mandatory: lDetailOption := lDetailOption::Mandatory;
+                  CRKSetup."Detailfield Kilometer"::Normal: lDetailOption := lDetailOption::Normal;
+                END;
+                SetVisibleAndEditableFromDetailOption(lDetailOption,pFieldVisible,pFieldEditable);
+              END;
+            lCRKPostedPartAccount.FIELDNO("Main Travel Instrument"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Travel Instrument",pFieldVisible,pFieldEditable);
+            5050283: SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield PaymentInAdvance",pFieldVisible,pFieldEditable);
+          END;
+        DATABASE::"CRK Part Account Line":
+          CASE pFieldNo OF
+            lCRKPartAccountLine.FIELDNO("Shortcut Dimension 1 Code"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Dimension 1",pFieldVisible,pFieldEditable);
+            lCRKPartAccountLine.FIELDNO("Shortcut Dimension 2 Code"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Dimension 2",pFieldVisible,pFieldEditable);
+            lCRKPartAccountLine.FIELDNO("Job No./Customer"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Job",pFieldVisible,pFieldEditable);
+            lCRKPartAccountLine.FIELDNO("Job Task Code"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Job Task",pFieldVisible,pFieldEditable);
+            lCRKPartAccountLine.FIELDNO("Job Line Type"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Job Line Type",pFieldVisible,pFieldEditable);
+            lCRKPartAccountLine.FIELDNO("Job-Integration"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Job Integration",pFieldVisible,pFieldEditable);
+            lCRKPartAccountLine.FIELDNO("Reason Code"):
+              BEGIN
+                CASE CRKSetup."Detailfield Reason Code" OF
+                  CRKSetup."Detailfield Reason Code"::Disabled: lDetailOption := lDetailOption::Disabled;
+                  CRKSetup."Detailfield Reason Code"::Invisible: lDetailOption := lDetailOption::Invisible;
+                  CRKSetup."Detailfield Reason Code"::Mandatory: lDetailOption := lDetailOption::Mandatory;
+                  CRKSetup."Detailfield Reason Code"::Normal: lDetailOption := lDetailOption::Normal;
+                END;
+                SetVisibleAndEditableFromDetailOption(lDetailOption,pFieldVisible,pFieldEditable);
+              END;
+          END;
+        DATABASE::"CRK Splitting":
+          CASE pFieldNo OF
+            lCRKSplitting.FIELDNO("Shortcut Dimension 1 Code"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Dimension 1",pFieldVisible,pFieldEditable);
+            lCRKSplitting.FIELDNO("Shortcut Dimension 2 Code"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Dimension 2",pFieldVisible,pFieldEditable);
+            lCRKSplitting.FIELDNO("Job No./Customer"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Job",pFieldVisible,pFieldEditable);
+            lCRKSplitting.FIELDNO("Job Task"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Job Task",pFieldVisible,pFieldEditable);
+            lCRKSplitting.FIELDNO("Travel-Type"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Travel Type",pFieldVisible,pFieldEditable);
+            lCRKSplitting.FIELDNO("Travel-Purpose"): SetVisibleAndEditableFromDetailOption(CRKSetup."Detailfield Purpose",pFieldVisible,pFieldEditable);
+          END;
+        ELSE
+          ERROR(TableNotImplementedErr,pTableNo);
+      END;
+    END;
+
+    PROCEDURE LookupVoucherTypeAll@1113400007(VAR pVoucherTypeNo@1113400001 : Code[20];VAR pLookUpOk@1113400002 : Action);
+    VAR
+      lTEVouchType@1113400000 : Record 5050251;
+    BEGIN
+      pLookUpOk := ACTION::None;
+      lTEVouchType.SETFILTER(Type,'%1|%2',lTEVouchType.Type::" ",lTEVouchType.Type::Headline);
+      IF lTEVouchType.GET(pVoucherTypeNo) THEN;  //positionieren
+      IF PAGE.RUNMODAL(PAGE::"CRK Voucher Type List",lTEVouchType) = ACTION::LookupOK THEN BEGIN
+        pVoucherTypeNo := lTEVouchType."No.";
+        pLookUpOk := ACTION::LookupOK;
+      END;
+    END;
+
+    PROCEDURE LookupVoucherType@1113400004(VAR pVoucherTypeNo@1113400001 : Code[20];VAR pLookUpOk@1113400002 : Action);
+    VAR
+      lTEVouchType@1113400000 : Record 5050251;
+    BEGIN
+      pLookUpOk := ACTION::None;
+      lTEVouchType.SETFILTER(Type,'%1|%2',lTEVouchType.Type::" ",lTEVouchType.Type::Headline);
+      lTEVouchType.FILTERGROUP(2);
+      lTEVouchType.SETRANGE("Liable To Tax",FALSE);
+      lTEVouchType.SETFILTER(lTEVouchType.Category,'%1|%2|%3|%4|%5|%6|%7',
+        lTEVouchType.Category::"Driving Expenses",
+        lTEVouchType.Category::Miscellaneous,
+        lTEVouchType.Category::"Staff Car",
+        lTEVouchType.Category::Entertainment,
+        lTEVouchType.Category::"Payment in Advance",
+        lTEVouchType.Category::"Medical Costs",
+        lTEVouchType.Category::" ");
+      lTEVouchType.FILTERGROUP(0);
+      IF lTEVouchType.GET(pVoucherTypeNo) THEN;  //positionieren
+      IF PAGE.RUNMODAL(PAGE::"CRK Voucher Type List",lTEVouchType) = ACTION::LookupOK THEN BEGIN
+        pVoucherTypeNo := lTEVouchType."No.";
+        pLookUpOk := ACTION::LookupOK;
+      END;
+    END;
+
+    PROCEDURE ErrorIfTaxLiableVoucherType@1113400005("pPartAccount Line"@1113400001 : Record 5050256);
+    VAR
+      lTEVouchType@1113400000 : Record 5050251;
+    BEGIN
+      IF lTEVouchType.GET("pPartAccount Line"."Voucher Type") THEN
+        IF lTEVouchType."Liable To Tax" THEN
+           ERROR(TaxLiableVoucherTypeErr);
+    END;
+
+    PROCEDURE SetDocumentEntryFilter@1113400006(VAR pPartAccountLine@1113400000 : Record 5050256);
+    BEGIN
+      //Filter fÅr Pages zur reinen Belegerfassung ...
+      pPartAccountLine.FILTERGROUP(2);
+      pPartAccountLine.SETRANGE("Liable To Tax",FALSE);
+      pPartAccountLine.SETFILTER("Vouch-Type Category",'%1|%2|%3|%4|%5|%6|%7',
+        pPartAccountLine."Vouch-Type Category"::"Driving Expenses",
+        pPartAccountLine."Vouch-Type Category"::Miscellaneous,
+        pPartAccountLine."Vouch-Type Category"::"Staff Car",
+        pPartAccountLine."Vouch-Type Category"::Entertainment,
+        pPartAccountLine."Vouch-Type Category"::"Payment in advance",
+        pPartAccountLine."Vouch-Type Category"::"Medical Costs",
+        pPartAccountLine."Vouch-Type Category"::" ");
+      pPartAccountLine.FILTERGROUP(0);
+    END;
+
+    PROCEDURE ShouldAccountNoBeVisible@1113400008() : Boolean;
+    VAR
+      lSetup@1113400000 : Record 5050253;
+    BEGIN
+      lSetup.GET();
+      EXIT((lSetup."No. Series Posted Accounts" <> '') AND (lSetup."No. Series Posted Accounts" <> lSetup."Account-Numbers"));
+    END;
+
+    PROCEDURE GetActionVisibilities@1113400009(VAR pDocumentVisible@1113400001 : Boolean);
+    VAR
+      lSetup@1113400000 : Record 5050253;
+    BEGIN
+      lSetup.GET();
+      pDocumentVisible := lSetup."Scan Document Unvisible";
+    END;
+
+    LOCAL PROCEDURE "-- local Functions"@1113400000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetSetup@1113400001();
+    BEGIN
+      IF CRKSetup."Account-Numbers" = '' THEN
+        CRKSetup.GET;
+    END;
+
+    LOCAL PROCEDURE SetVisibleAndEditableFromHeaderOption@1113400003(pSetupFieldOption@1113400000 : 'Normal,Disabled,Invisible';VAR pVisible@1113400001 : Boolean;VAR pEditable@1113400002 : Boolean);
+    BEGIN
+      IF pSetupFieldOption = pSetupFieldOption::Invisible THEN
+        pVisible := FALSE;
+      IF pSetupFieldOption = pSetupFieldOption::Disabled THEN
+        pEditable := FALSE;
+    END;
+
+    LOCAL PROCEDURE SetVisibleAndEditableFromDetailOption@1113400002(pSetupFieldOption@1113400002 : 'Normal,Mandatory,Disabled,Invisible';VAR pVisible@1113400001 : Boolean;VAR pEditable@1113400000 : Boolean);
+    BEGIN
+      IF pSetupFieldOption = pSetupFieldOption::Invisible THEN
+        pVisible := FALSE;
+      IF pSetupFieldOption = pSetupFieldOption::Disabled THEN
+        pEditable := FALSE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

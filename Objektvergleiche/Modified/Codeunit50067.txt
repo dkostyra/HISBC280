@@ -1,0 +1,45 @@
+OBJECT Codeunit 50067 Ext. Manufacturing Lib
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5048765,OnAfterTransferAddItemFieldsToProdBOM)]
+    LOCAL PROCEDURE FillCostAndWeightAfterTransferAddItemFieldsToProdBOM@50000(VAR ProductionBOMLine@50000 : Record 99000772;Item@50001 : Record 27);
+    BEGIN
+      ProductionBOMLine.VALIDATE("Unit Cost",Item."Unit Cost");
+      ProductionBOMLine.VALIDATE("Net Weight",Item."Net Weight");
+      ProductionBOMLine.VALIDATE("Gross Weight",Item."Gross Weight");
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     917          Transfer "Unit Cost","Net Weight" from Item to Production BOM
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS083  2020-05-14  DAKO    KVS917       Transfer "Gross Weight" from Item to Production BOM
+    }
+    END.
+  }
+}
+

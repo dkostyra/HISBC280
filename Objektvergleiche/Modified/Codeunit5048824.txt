@@ -1,0 +1,1273 @@
+OBJECT Codeunit 5048824 Doc. Communication Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=ZPE14.00.30,KVSECM14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5157127=rm,
+                TableData 5157128=rm,
+                TableData 5157129=rm,
+                TableData 5157130=rim,
+                TableData 5157131=rm;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ReportSelection@5048821 : Record 77;
+      DACHReportSelections@5048824 : Record 26100;
+      DocPrint@5048815 : Codeunit 229;
+      DocDispatchMgt@5048822 : Codeunit 5048821;
+      C_PDF_Mail@5048813 : TextConst 'DEU=PDF-Mail;ENU=PDF-Mail';
+      C_Fax@5048812 : TextConst 'DEU=Fax;ENU=Fax';
+      C_Print@5048811 : TextConst 'DEU=Druck;ENU=Print';
+      C_SelectOutput@5048817 : TextConst 'DEU=Bitte Ausgabemedium wÑhlen:;ENU=Select Output type:';
+      SentByMail@5048820 : Boolean;
+      C_ErrorFaxSupport@5048823 : TextConst 'DEU=Faxversand wird aktuell nicht unterstÅtzt.;ENU=Faxtransmission is currently not supported.';
+      DialogExit@5048780 : Boolean;
+      SendAsEmail@5487185 : Boolean;
+      C_ECM_PDF_Mail_No_ECM@50003 : TextConst 'DEU=PDF-Mail ohne Archivierung;ENU=PDF-Mail without Archiving';
+      C_ECM_Fax_No_ECM@50002 : TextConst 'DEU=Fax ohne Archivierung;ENU=Fax without Archiving';
+      C_ECM_Print_No_ECM@50001 : TextConst 'DEU=Druck ohne Archivierung;ENU=Print without Archiving';
+
+    LOCAL PROCEDURE CheckComTypeandShowMenu@5048886(CustomerNoPar@5048815 : Code[20];VendorNoPar@5048814 : Code[20];ContactNoPar@5048813 : Code[20];BankAccNoPar@5048810 : Code[20];VAR optionValueVar@5048812 : Text[50]) outputOptionLoc : Integer;
+    VAR
+      integerLoc@5048811 : Integer;
+    BEGIN
+      CLEAR(SentByMail);
+      optionValueVar := '';
+      FOR integerLoc := 0 TO 1 DO BEGIN
+        IF CheckComType(integerLoc,CustomerNoPar,VendorNoPar,ContactNoPar,BankAccNoPar) THEN BEGIN
+          AddComTypeOption(integerLoc,optionValueVar);
+        END;
+      END;
+      IF optionValueVar <> '' THEN BEGIN
+        optionValueVar += ',';
+      END ELSE BEGIN
+        EXIT(0);
+      END;
+      optionValueVar += C_Print;
+      outputOptionLoc := STRMENU(optionValueVar,0,C_SelectOutput);
+      // Start kfw002.dde
+      DialogExit := (outputOptionLoc = 0);
+      // Stop kfw002.dde
+      EXIT(outputOptionLoc);
+    END;
+
+    PROCEDURE DocComSalesHeader@5048921(salesHeaderPar@5048831 : Record 36;usagePar@5048810 : 'Order Confirmation,Work Order,,,,,,,,,,Pro Forma Invoice') : Boolean;
+    VAR
+      outputOptionLoc@5048811 : Integer;
+      optionValueLoc@5048812 : Text[50];
+      HandledLoc@5487185 : Boolean;
+    BEGIN
+
+      IF usagePar <> usagePar::"Pro Forma Invoice" THEN BEGIN
+        outputOptionLoc := CheckComTypeandShowMenu(salesHeaderPar."Sell-to Customer No.",'',salesHeaderPar."Sell-to Contact No.",'',optionValueLoc);
+      END ELSE BEGIN
+        outputOptionLoc := CheckComTypeandShowMenu(salesHeaderPar."Bill-to Customer No.",'',salesHeaderPar."Bill-to Contact No.",'',optionValueLoc);
+      END;
+      IF outputOptionLoc > 0 THEN BEGIN
+        salesHeaderPar.SETRECFILTER;
+        salesHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail:  //PDF-Mail
+            BEGIN
+              // Start ZPE002.tme
+              HandledLoc := FALSE;
+              OnDocComSalesHeaderOnBeforeCaseC_PDF_Mail(salesHeaderPar,usagePar,SentByMail,HandledLoc);
+              IF NOT HandledLoc THEN BEGIN
+                 SentByMail := TRUE;
+                CASE salesHeaderPar."Document Type" OF
+                  salesHeaderPar."Document Type"::Quote: BEGIN
+                    DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"S.Quote",salesHeaderPar."Document Type",salesHeaderPar."No.",salesHeaderPar."Sell-to Customer No.",TRUE,'');
+                  END;
+                  salesHeaderPar."Document Type"::"Blanket Order": BEGIN
+                    DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"S.Blanket",salesHeaderPar."Document Type",salesHeaderPar."No.",salesHeaderPar."Sell-to Customer No.",TRUE,'');
+                  END;
+                  salesHeaderPar."Document Type"::Order: BEGIN
+                    CASE usagePar OF
+                      usagePar::"Order Confirmation":
+                        DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"S.Order",salesHeaderPar."Document Type",salesHeaderPar."No.",salesHeaderPar."Sell-to Customer No.",TRUE,'');
+                      usagePar::"Work Order":
+                        DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"S.Work Order",salesHeaderPar."Document Type",salesHeaderPar."No.",salesHeaderPar."Sell-to Customer No.",TRUE,'');
+                      usagePar::"Pro Forma Invoice":
+                        DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"Pro Forma S. Invoice",salesHeaderPar."Document Type",salesHeaderPar."No.",salesHeaderPar."Bill-to Customer No.",TRUE,'');
+                      ELSE BEGIN
+                        SentByMail := FALSE;
+                      END;
+                    END;
+                  END;
+                  salesHeaderPar."Document Type"::"Return Order": BEGIN
+                      DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"S.Return",salesHeaderPar."Document Type",salesHeaderPar."No.",salesHeaderPar."Sell-to Customer No.",TRUE,'');
+                  END;
+                  ELSE BEGIN
+                    SentByMail := FALSE;
+                  END;
+                END;
+              END;
+              // Stop ZPE002.tme
+            END;
+          C_Fax:  //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:  //Print
+            BEGIN
+                // Start ZPE002.tme
+              HandledLoc := FALSE;
+              OnDocComSalesHeaderOnBeforeCaseC_Print(salesHeaderPar,usagePar,HandledLoc);
+              IF NOT HandledLoc THEN BEGIN
+                DocPrint.SetCallFromDocComMgmt(TRUE);
+                IF usagePar > 0 THEN BEGIN
+                  DocPrint.PrintSalesOrder(salesHeaderPar,usagePar);
+                END ELSE BEGIN
+                  DocPrint.PrintSalesHeader(salesHeaderPar);
+                END;
+                DocPrint.SetCallFromDocComMgmt(FALSE);
+              END;
+              // Stop ZPE002.tme
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComSalesShptHeader@5048822(salesShptHeaderPar@5048831 : Record 110) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+      HandledLoc@5487185 : Boolean;
+    BEGIN
+      outputOptionLoc := CheckComTypeandShowMenu(salesShptHeaderPar."Sell-to Customer No.",'',salesShptHeaderPar."Sell-to Contact No.",'',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        salesShptHeaderPar.SETRECFILTER;
+        salesShptHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail: //PDF-Mail
+            BEGIN
+              // Start ZPE002.tme
+              HandledLoc := FALSE;
+              OnDocComSalesShptHeaderOnBeforeCaseC_PDF_Mail(salesShptHeaderPar,SentByMail,HandledLoc);
+              IF NOT HandledLoc THEN BEGIN
+                DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"S.Shipment",0,salesShptHeaderPar."No.",salesShptHeaderPar."Sell-to Customer No.",TRUE,'');
+                SentByMail := TRUE;
+              END;
+              // Stop ZPE002.tme
+            END;
+          C_Fax: //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:
+            BEGIN //Print
+              // Start ZPE002.tme
+              HandledLoc := FALSE;
+              OnDocComSalesShptHeaderOnBeforeCaseC_Print(salesShptHeaderPar,HandledLoc);
+              IF NOT HandledLoc THEN BEGIN
+                salesShptHeaderPar.SetCallFromDocComMgmt(TRUE);
+                salesShptHeaderPar.PrintRecords(TRUE);
+              END;
+              // Stop ZPE002.tme
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComSalesInvoice@5048833(salesInvHeaderPar@5048831 : Record 112) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+      HandledLoc@5487185 : Boolean;
+    BEGIN
+      outputOptionLoc := CheckComTypeandShowMenu(salesInvHeaderPar."Bill-to Customer No.",'',salesInvHeaderPar."Bill-to Contact No.",'',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        salesInvHeaderPar.SETRECFILTER;
+        salesInvHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail: //PDF-Mail
+            BEGIN
+              // Start ZPE002.tme
+              HandledLoc := FALSE;
+              OnDocComSalesInvoiceOnBeforeCaseC_PDF_Mail(salesInvHeaderPar,SentByMail,HandledLoc);
+              IF NOT HandledLoc THEN BEGIN
+                DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"S.Invoice",0,salesInvHeaderPar."No.",salesInvHeaderPar."Bill-to Customer No.",TRUE,'');
+                SentByMail := TRUE;
+              END;
+              // Stop ZPE002.tme
+            END;
+          C_Fax: //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:
+            BEGIN //Print
+              // Start ZPE002.tme
+              HandledLoc := FALSE;
+              OnDocComSalesInvoiceOnBeforeCaseC_Print(salesInvHeaderPar,HandledLoc);
+              IF NOT HandledLoc THEN BEGIN
+                salesInvHeaderPar.SetCallFromDocComMgmt(TRUE);
+                salesInvHeaderPar.PrintRecords(TRUE);
+              END;
+              // Stop ZPE002.tme
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComSalesCrMemo@5048834(salesCrMemoPar@5048810 : Record 114) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+      HandledLoc@5487185 : Boolean;
+    BEGIN
+      outputOptionLoc := CheckComTypeandShowMenu(salesCrMemoPar."Bill-to Customer No.",'',salesCrMemoPar."Bill-to Contact No.",'',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        salesCrMemoPar.SETRECFILTER;
+        salesCrMemoPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail: //PDF-Mail
+            BEGIN
+              // Start ZPE002.tme
+              HandledLoc := FALSE;
+              OnDocComSalesCrMemoOnBeforeCaseC_PDF_Mail(salesCrMemoPar,SentByMail,HandledLoc);
+              IF NOT HandledLoc THEN BEGIN
+                DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"S.Cr.Memo",0,salesCrMemoPar."No.",salesCrMemoPar."Bill-to Customer No.",TRUE,'');
+                SentByMail := TRUE;
+              END;
+              // Stop ZPE002.tme
+            END;
+          C_Fax: //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:
+            BEGIN //Print
+              // Start ZPE002.tme
+              HandledLoc := FALSE;
+              OnDocComSalesCrMemoOnBeforeCaseC_Print(salesCrMemoPar,HandledLoc);
+              IF NOT HandledLoc THEN BEGIN
+                salesCrMemoPar.SetCallFromDocComMgmt(TRUE);
+                salesCrMemoPar.PrintRecords(TRUE);
+              END;
+              // Stop ZPE002.tme
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComSalesRetRcpt@5048835(salesRetRcptHeaderPar@5048810 : Record 6660) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+    BEGIN
+      outputOptionLoc := CheckComTypeandShowMenu(salesRetRcptHeaderPar."Sell-to Customer No.",'',salesRetRcptHeaderPar."Sell-to Contact No.",'',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        salesRetRcptHeaderPar.SETRECFILTER;
+        salesRetRcptHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail: //PDF-Mail
+            BEGIN
+              DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"S.Ret.Rcpt.",0,salesRetRcptHeaderPar."No.",salesRetRcptHeaderPar."Sell-to Customer No.",TRUE,'');
+              SentByMail := TRUE;
+            END;
+          C_Fax: //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:
+            BEGIN //Print
+              salesRetRcptHeaderPar.SetCallFromDocComMgmt(TRUE);
+              salesRetRcptHeaderPar.PrintRecords(TRUE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComSalesContract@5048839(salesContractHeaderPar@5048811 : Record 5049017;usagePar@5048810 : 'Contract Confirmation') : Boolean;
+    VAR
+      optionValueLoc@5048812 : Text[50];
+      outputOptionLoc@5048815 : Integer;
+    BEGIN
+      outputOptionLoc := CheckComTypeandShowMenu(salesContractHeaderPar."Customer No.",'',salesContractHeaderPar."Contact No.",'',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        salesContractHeaderPar.SETRECFILTER;
+        salesContractHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail: // PDF-Mail
+            BEGIN
+              // Start ZPE001.tme
+              DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"S.Contr.Conf.",0,salesContractHeaderPar."No.",salesContractHeaderPar."Customer No.",TRUE,'');
+              // Stop ZPE001.tme
+              SentByMail := TRUE;
+            END;
+          C_Fax: // Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print: // Print
+            BEGIN
+              DocPrint.SetCallFromDocComMgmt(TRUE);
+              DocPrint.PrintSalesContract(salesContractHeaderPar,usagePar);
+              DocPrint.SetCallFromDocComMgmt(FALSE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComPurchHeader@5048832(purchHeaderPar@5048810 : Record 38) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+      _ECM_@50000 : Boolean;
+      ECMSingleInstanceLoc@50001 : Codeunit 50053;
+    BEGIN
+      // Start ZPE003.tme
+      IF SendAsEmail THEN BEGIN
+        SentByMail := TRUE;
+        CASE purchHeaderPar."Document Type" OF
+          purchHeaderPar."Document Type"::Quote:
+            DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"P.Quote",purchHeaderPar."Document Type",purchHeaderPar."No.",purchHeaderPar."Buy-from Vendor No.",TRUE,'');
+          purchHeaderPar."Document Type"::"Blanket Order":
+            DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"P.Blanket",purchHeaderPar."Document Type",purchHeaderPar."No.",purchHeaderPar."Buy-from Vendor No.",TRUE,'');
+          purchHeaderPar."Document Type"::Order:
+            DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"P.Order",purchHeaderPar."Document Type",purchHeaderPar."No.",purchHeaderPar."Buy-from Vendor No.",TRUE,'');
+          purchHeaderPar."Document Type"::"Return Order":
+            DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"P.Return",purchHeaderPar."Document Type",purchHeaderPar."No.",purchHeaderPar."Buy-from Vendor No.",TRUE,'');
+          ELSE BEGIN
+            SentByMail := FALSE;
+          END;
+        END;
+        EXIT(TRUE);
+      END;
+      // Stop ZPE003.tme
+
+      // START ECM001.stw
+      IF purchHeaderPar."Document Type" = purchHeaderPar."Document Type"::Order THEN
+        outputOptionLoc := CheckComTypeandShowMenuPurchOrder('',purchHeaderPar."Buy-from Vendor No.",purchHeaderPar."Buy-from Contact No.",'',optionValueLoc)
+      ELSE
+        outputOptionLoc := CheckComTypeandShowMenu('',purchHeaderPar."Buy-from Vendor No.",purchHeaderPar."Buy-from Contact No.",'',optionValueLoc);
+      // STOP ECM001.stw
+
+      IF outputOptionLoc > 0 THEN BEGIN
+        purchHeaderPar.SETRECFILTER;
+        purchHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          // START ECM001.stw
+          //C_PDF_Mail: //PDF-Mail
+          C_PDF_Mail, C_ECM_PDF_Mail_No_ECM: //PDF-Mail
+          // STOP ECM001.stw
+            BEGIN
+              SentByMail := TRUE;
+              CASE purchHeaderPar."Document Type" OF
+                purchHeaderPar."Document Type"::Quote:
+                  DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"P.Quote",purchHeaderPar."Document Type",purchHeaderPar."No.",purchHeaderPar."Buy-from Vendor No.",TRUE,'');
+                purchHeaderPar."Document Type"::"Blanket Order":
+                  DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"P.Blanket",purchHeaderPar."Document Type",purchHeaderPar."No.",purchHeaderPar."Buy-from Vendor No.",TRUE,'');
+                purchHeaderPar."Document Type"::Order:
+                  // START ECM001.stw
+                  // DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"P.Order",purchHeaderPar."Document Type",purchHeaderPar."No.",purchHeaderPar."Buy-from Vendor No.",TRUE,'');
+                  BEGIN
+                    IF SELECTSTR(outputOptionLoc,optionValueLoc) = C_ECM_PDF_Mail_No_ECM THEN
+                      ECMSingleInstanceLoc.SetSuppressECM(TRUE);
+                    DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"P.Order",purchHeaderPar."Document Type",purchHeaderPar."No.",purchHeaderPar."Buy-from Vendor No.",TRUE,'');
+                    ECMSingleInstanceLoc.SetSuppressECM(FALSE);
+                  END;
+                  // STOP ECM001.stw
+                purchHeaderPar."Document Type"::"Return Order":
+                  DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"P.Return",purchHeaderPar."Document Type",purchHeaderPar."No.",purchHeaderPar."Buy-from Vendor No.",TRUE,'');
+                ELSE BEGIN
+                  SentByMail := FALSE;
+                END;
+              END;
+            END;
+          // START ECM001.stw
+          //C_Fax: //Fax
+          C_Fax, C_ECM_Fax_No_ECM: //Fax
+          // STOP ECM001.stw
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          // START ECM001.stw
+          C_ECM_Print_No_ECM:
+            BEGIN //Print
+              DocPrint.SetCallFromDocComMgmt(TRUE);
+              ECMSingleInstanceLoc.SetSuppressECM(TRUE);
+              DocPrint.PrintPurchHeader(purchHeaderPar);
+              DocPrint.SetCallFromDocComMgmt(FALSE);
+              ECMSingleInstanceLoc.SetSuppressECM(FALSE);
+            END;
+          // STOP ECM001.stw
+          C_Print:
+            BEGIN //Print
+              DocPrint.SetCallFromDocComMgmt(TRUE);
+              DocPrint.PrintPurchHeader(purchHeaderPar);
+              DocPrint.SetCallFromDocComMgmt(FALSE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComPurchRcptHead@5048840(purchaseRcptHeaderPar@5048811 : Record 120) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+    BEGIN
+      outputOptionLoc := CheckComTypeandShowMenu('',purchaseRcptHeaderPar."Buy-from Vendor No.",purchaseRcptHeaderPar."Buy-from Contact No.",'',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        purchaseRcptHeaderPar.SETRECFILTER;
+        purchaseRcptHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail: //PDF-Mail
+            BEGIN
+              DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"P.Receipt",0,purchaseRcptHeaderPar."No.",purchaseRcptHeaderPar."Buy-from Vendor No.",TRUE,'');
+              SentByMail := TRUE;
+            END;
+          C_Fax: //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:
+            BEGIN //Print
+              purchaseRcptHeaderPar.SetCallFromDocComMgmt(TRUE);
+              purchaseRcptHeaderPar.PrintRecords(TRUE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComPurchInvoice@5048843(purchaseInvoiceHeaderPar@5048810 : Record 122) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+    BEGIN
+      outputOptionLoc := CheckComTypeandShowMenu('',purchaseInvoiceHeaderPar."Pay-to Vendor No.",purchaseInvoiceHeaderPar."Pay-to Contact No.",'',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        purchaseInvoiceHeaderPar.SETRECFILTER;
+        purchaseInvoiceHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail: //PDF-Mail
+            BEGIN
+              DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"P.Invoice",0,purchaseInvoiceHeaderPar."No.",purchaseInvoiceHeaderPar."Pay-to Vendor No.",TRUE,'');
+              SentByMail := TRUE;
+            END;
+          C_Fax: //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:
+            BEGIN //Print
+              purchaseInvoiceHeaderPar.SetCallFromDocComMgmt(TRUE);
+              purchaseInvoiceHeaderPar.PrintRecords(TRUE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComPurchCrMemo@5048844(purchaseCrMemoHeaderPar@5048810 : Record 124) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+    BEGIN
+      outputOptionLoc := CheckComTypeandShowMenu('',purchaseCrMemoHeaderPar."Pay-to Vendor No.",purchaseCrMemoHeaderPar."Pay-to Contact No.",'',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        purchaseCrMemoHeaderPar.SETRECFILTER;
+        purchaseCrMemoHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail: //PDF-Mail
+            BEGIN
+              DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"P.Cr.Memo",0,purchaseCrMemoHeaderPar."No.",purchaseCrMemoHeaderPar."Pay-to Vendor No.",TRUE,'');
+              SentByMail := TRUE;
+            END;
+          C_Fax: //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:
+            BEGIN //Print
+              purchaseCrMemoHeaderPar.SetCallFromDocComMgmt(TRUE);
+              purchaseCrMemoHeaderPar.PrintRecords(TRUE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComPurchRetShip@5048845(purchaseRetShipmentHeaderPar@5048810 : Record 6650) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+    BEGIN
+      outputOptionLoc := CheckComTypeandShowMenu('',purchaseRetShipmentHeaderPar."Buy-from Vendor No.",purchaseRetShipmentHeaderPar."Buy-from Contact No.",'',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        purchaseRetShipmentHeaderPar.SETRECFILTER;
+        purchaseRetShipmentHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail: //PDF-Mail
+            BEGIN
+              DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"P.Ret.Shpt.",0,purchaseRetShipmentHeaderPar."No.",purchaseRetShipmentHeaderPar."Pay-to Vendor No.",TRUE,'');
+              SentByMail := TRUE;
+            END;
+          C_Fax: //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:
+            BEGIN //Print
+              purchaseRetShipmentHeaderPar.SetCallFromDocComMgmt(TRUE);
+              purchaseRetShipmentHeaderPar.PrintRecords(TRUE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComIssReminder@5048848(issuedReminderHeaderPar@5048810 : Record 297) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+    BEGIN
+      outputOptionLoc := CheckComTypeandShowMenu(issuedReminderHeaderPar."Customer No.",'','','',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        issuedReminderHeaderPar.SETRECFILTER;
+        issuedReminderHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail: //PDF-Mail
+            BEGIN
+              DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::Reminder,0,issuedReminderHeaderPar."No.",issuedReminderHeaderPar."Customer No.",TRUE,'');
+              SentByMail := TRUE;
+            END;
+          C_Fax: //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:
+            BEGIN //Print
+              issuedReminderHeaderPar.SetCallFromDocComMgmt(TRUE);
+              issuedReminderHeaderPar.PrintRecords(TRUE,FALSE,FALSE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComFinChrg@5048750(IssFinChrgMemoHeaderPar@5048810 : Record 304) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+    BEGIN
+      outputOptionLoc := CheckComTypeandShowMenu(IssFinChrgMemoHeaderPar."Customer No.",'','','',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        IssFinChrgMemoHeaderPar.SETRECFILTER;
+        IssFinChrgMemoHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail: //PDF-Mail
+            BEGIN
+              DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"Fin.Charge",0,IssFinChrgMemoHeaderPar."No.",IssFinChrgMemoHeaderPar."Customer No.",TRUE,'');
+              SentByMail := TRUE;
+            END;
+          C_Fax: //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:
+            BEGIN //Print
+              IssFinChrgMemoHeaderPar.SetCallFromDocComMgmt(TRUE);
+              IssFinChrgMemoHeaderPar.PrintRecords(TRUE,FALSE,FALSE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComPurchIssDelRemind@5048850(issuedDelReminderHeaderPar@5048810 : Record 5005272) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+      printDocumentProfessionalLoc@5048811 : Codeunit 5005396;
+    BEGIN
+      outputOptionLoc := CheckComTypeandShowMenu('',issuedDelReminderHeaderPar."Vendor No.",'','',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        issuedDelReminderHeaderPar.SETRECFILTER;
+        issuedDelReminderHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail: //PDF-Mail
+            BEGIN
+              DocDispatchMgt.CreateNewDocDispatchEntry(1,DACHReportSelections.Usage::"Issued Delivery Reminder",0,issuedDelReminderHeaderPar."No.",issuedDelReminderHeaderPar."Vendor No.",TRUE,'');
+              SentByMail := TRUE;
+            END;
+          C_Fax: //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:
+            BEGIN //Print
+              printDocumentProfessionalLoc.SetCallFromDocComMgmt(TRUE);
+              printDocumentProfessionalLoc.IssuedDeliveryRemindPrint(issuedDelReminderHeaderPar,TRUE);
+              printDocumentProfessionalLoc.SetCallFromDocComMgmt(FALSE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComIssPurchOrdConf@5048829(IssuedPOrdConfRemHdrPar@5048815 : Record 5048832) : Boolean;
+    VAR
+      OptionValueLoc@5048814 : Text[50];
+      OutputOptionLoc@5048813 : Integer;
+    BEGIN
+      //function for mailing from Issued P.Ord. Conf. Rem. Hdr.
+      OutputOptionLoc := CheckComTypeandShowMenu('',IssuedPOrdConfRemHdrPar."Vendor No.",'','',OptionValueLoc);
+      IF OutputOptionLoc > 0 THEN BEGIN
+        IssuedPOrdConfRemHdrPar.SETRECFILTER;
+        IssuedPOrdConfRemHdrPar.FINDFIRST;
+        CASE SELECTSTR(OutputOptionLoc,OptionValueLoc) OF
+          C_PDF_Mail: //PDF-Mail
+            BEGIN
+              DocDispatchMgt.CreateNewDocDispatchEntry(1,DACHReportSelections.Usage::"Issued P.Order Conf. Rem.",0,IssuedPOrdConfRemHdrPar."No.",IssuedPOrdConfRemHdrPar."Vendor No.",TRUE,'');
+              SentByMail := TRUE;
+            END;
+          C_Fax: //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:
+            BEGIN //Print
+              IssuedPOrdConfRemHdrPar.SetCallFromDocComMgmt(TRUE);
+              IssuedPOrdConfRemHdrPar.PrintRecords(IssuedPOrdConfRemHdrPar,TRUE);
+              IssuedPOrdConfRemHdrPar.SetCallFromDocComMgmt(FALSE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComServiceHeader@5048830(serviceHeaderPar@5048831 : Record 5900) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+    BEGIN
+      //function for mailing from service header
+      // start TKFW001.mba
+      COMMIT; // because of CurrPage.Update(TRUE) in calling service page
+      // stop TKFW001.mba
+      outputOptionLoc := CheckComTypeandShowMenu(serviceHeaderPar."Customer No.",'',serviceHeaderPar."Contact No.",'',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        serviceHeaderPar.SETRECFILTER;
+        serviceHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail:  //PDF-Mail
+            BEGIN
+              SentByMail := TRUE;
+              CASE serviceHeaderPar."Document Type" OF
+                serviceHeaderPar."Document Type"::Quote: BEGIN
+                  DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"SM.Quote",serviceHeaderPar."Document Type",serviceHeaderPar."No.",serviceHeaderPar."Customer No.",TRUE,'');
+                END;
+                serviceHeaderPar."Document Type"::Order: BEGIN
+                  DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"SM.Order",serviceHeaderPar."Document Type",serviceHeaderPar."No.",serviceHeaderPar."Customer No.",TRUE,'');
+                END;
+                ELSE BEGIN
+                  SentByMail := FALSE;
+                END;
+              END;
+            END;
+          C_Fax:  //Fax -- actually not supported for service!
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:  //Print
+            BEGIN
+              DocPrint.SetCallFromDocComMgmt(TRUE);
+              DocPrint.PrintServiceHeader(serviceHeaderPar);
+              DocPrint.SetCallFromDocComMgmt(FALSE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComServiceInvoice@5048831(servInvHeaderPar@5048831 : Record 5992) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+    BEGIN
+      //function for mailing from service invoice
+      outputOptionLoc := CheckComTypeandShowMenu(servInvHeaderPar."Bill-to Customer No.",'',servInvHeaderPar."Bill-to Contact No.",'',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        servInvHeaderPar.SETRECFILTER;
+        servInvHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail: //PDF-Mail
+            BEGIN
+              DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"SM.Invoice",0,servInvHeaderPar."No.",servInvHeaderPar."Bill-to Customer No.",TRUE,'');
+              SentByMail := TRUE;
+            END;
+          C_Fax: //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:
+            BEGIN //Print
+              servInvHeaderPar.SetCallFromDocComMgmt(TRUE);
+              servInvHeaderPar.PrintRecords(TRUE);
+              servInvHeaderPar.SetCallFromDocComMgmt(FALSE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComServiceCreditMemo@5048934(servCrMemoHeaderPar@5048831 : Record 5994) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+    BEGIN
+      //function for mailing from service Credit Memo
+      outputOptionLoc := CheckComTypeandShowMenu(servCrMemoHeaderPar."Bill-to Customer No.",'',servCrMemoHeaderPar."Bill-to Contact No.",'',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        servCrMemoHeaderPar.SETRECFILTER;
+        servCrMemoHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail: //PDF-Mail
+            BEGIN
+              DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"SM.Credit Memo",0,servCrMemoHeaderPar."No.",servCrMemoHeaderPar."Bill-to Customer No.",TRUE,'');
+              SentByMail := TRUE;
+            END;
+          C_Fax: //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:
+            BEGIN //Print
+              servCrMemoHeaderPar.SetCallFromDocComMgmt(TRUE);
+              servCrMemoHeaderPar.PrintRecords(TRUE);
+              servCrMemoHeaderPar.SetCallFromDocComMgmt(FALSE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComServiceShipment@5048935(servShipmentHeaderPar@5048831 : Record 5990) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+    BEGIN
+      //function for mailing from service serviceshipment
+      outputOptionLoc := CheckComTypeandShowMenu(servShipmentHeaderPar."Customer No.",'',servShipmentHeaderPar."Contact No.",'',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        servShipmentHeaderPar.SETRECFILTER;
+        servShipmentHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail: //PDF-Mail
+            BEGIN
+              DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"SM.Shipment",0,servShipmentHeaderPar."No.",servShipmentHeaderPar."Customer No.",TRUE,'');
+              SentByMail := TRUE;
+            END;
+          C_Fax: //Fax
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:
+            BEGIN //Print
+              servShipmentHeaderPar.SetCallFromDocComMgmt(TRUE);
+              servShipmentHeaderPar.PrintRecords(TRUE);
+              servShipmentHeaderPar.SetCallFromDocComMgmt(FALSE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DocComServiceContractHeader@5048936(serviceContractHeaderPar@5048831 : Record 5965) : Boolean;
+    VAR
+      optionValueLoc@5048814 : Text[50];
+      outputOptionLoc@5048813 : Integer;
+    BEGIN
+      //function for mailing from service contract header
+      outputOptionLoc := CheckComTypeandShowMenu(serviceContractHeaderPar."Customer No.",'',serviceContractHeaderPar."Contact No.",'',optionValueLoc);
+      IF outputOptionLoc > 0 THEN BEGIN
+        serviceContractHeaderPar.SETRECFILTER;
+        serviceContractHeaderPar.FINDFIRST;
+        CASE SELECTSTR(outputOptionLoc,optionValueLoc) OF
+          C_PDF_Mail:  //PDF-Mail
+            BEGIN
+              SentByMail := TRUE;
+              CASE serviceContractHeaderPar."Contract Type" OF
+                serviceContractHeaderPar."Contract Type"::Quote: BEGIN
+                  DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"SM.Contract Quote",serviceContractHeaderPar."Contract Type",serviceContractHeaderPar."Contract No.",serviceContractHeaderPar."Customer No.",TRUE,'');
+                END;
+                serviceContractHeaderPar."Contract Type"::Contract: BEGIN
+                  DocDispatchMgt.CreateNewDocDispatchEntry(0,ReportSelection.Usage::"SM.Contract",serviceContractHeaderPar."Contract Type",serviceContractHeaderPar."Contract No.",serviceContractHeaderPar."Customer No.",TRUE,'');
+                END;
+                ELSE BEGIN
+                  SentByMail := FALSE;
+                END;
+              END;
+            END;
+          C_Fax:  //Fax -- actually not supported for service!
+            BEGIN
+              ERROR(C_ErrorFaxSupport);
+            END;
+          C_Print:  //Print
+            BEGIN
+              DocPrint.SetCallFromDocComMgmt(TRUE);
+              DocPrint.PrintServiceContract(serviceContractHeaderPar);
+              DocPrint.SetCallFromDocComMgmt(FALSE);
+            END;
+        END;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CheckComType@5048911(typePar@5048810 : 'PDFMail,Fax,Print';customerNoPar@5048817 : Code[20];vendorNoPar@5048816 : Code[20];contactNoPar@5048814 : Code[20];bankAccNoPar@5048819 : Code[20]) : Boolean;
+    VAR
+      contactLoc@5048811 : Record 5050;
+      custLoc@5048813 : Record 18;
+      vendLoc@5048820 : Record 23;
+      bankLoc@5048936 : Record 270;
+      mailAvailableLoc@5048822 : Boolean;
+      faxAvailableLoc@5048823 : Boolean;
+    BEGIN
+      CASE typePar OF
+        typePar::PDFMail:
+          BEGIN
+            IF NOT ISSERVICETIER THEN
+              EXIT(FALSE);
+
+            mailAvailableLoc := FALSE;
+            IF customerNoPar <> '' THEN BEGIN
+              IF custLoc.GET(customerNoPar) THEN BEGIN
+                IF custLoc."E-Mail" <> '' THEN BEGIN
+                  mailAvailableLoc := TRUE;
+                END;
+              END;
+            END ELSE BEGIN
+              IF vendorNoPar <> '' THEN BEGIN
+                IF vendLoc.GET(vendorNoPar) THEN BEGIN
+                  IF vendLoc."E-Mail" <> '' THEN BEGIN
+                    mailAvailableLoc := TRUE;
+                  END;
+                END;
+              END ELSE BEGIN
+                IF bankAccNoPar <> '' THEN BEGIN
+                  IF bankLoc.GET(bankAccNoPar) THEN BEGIN
+                    IF bankLoc."E-Mail" <> '' THEN BEGIN
+                      mailAvailableLoc := TRUE;
+                    END;
+                  END;
+                END;
+              END;
+            END;
+            IF NOT mailAvailableLoc THEN BEGIN
+              IF contactNoPar <> '' THEN BEGIN
+                IF contactLoc.GET(contactNoPar) THEN BEGIN
+                  IF contactLoc."E-Mail" <> '' THEN BEGIN
+                    mailAvailableLoc := TRUE;
+                  END;
+                END;
+              END;
+            END;
+
+            EXIT(mailAvailableLoc);
+          END;
+        typePar::Fax:
+          BEGIN
+            faxAvailableLoc := FALSE;
+            EXIT(faxAvailableLoc); // not supported at the moment
+            IF customerNoPar <> '' THEN BEGIN
+              IF custLoc.GET(customerNoPar) THEN BEGIN
+                IF custLoc."Fax No." <> '' THEN BEGIN
+                  faxAvailableLoc := TRUE;
+                END;
+              END;
+            END ELSE BEGIN
+              IF vendorNoPar <> '' THEN BEGIN
+                IF vendLoc.GET(vendorNoPar) THEN BEGIN
+                  IF vendLoc."Fax No." <> '' THEN BEGIN
+                    faxAvailableLoc := TRUE;
+                  END;
+                END;
+              END ELSE BEGIN
+                IF bankAccNoPar <> '' THEN BEGIN
+                  IF bankLoc.GET(bankAccNoPar) THEN BEGIN
+                    IF bankLoc."Fax No." <> '' THEN BEGIN
+                      faxAvailableLoc := TRUE;
+                    END;
+                  END;
+                END;
+              END;
+            END;
+            IF NOT faxAvailableLoc THEN BEGIN
+              IF contactNoPar <> '' THEN BEGIN
+                IF contactLoc.GET(contactNoPar) THEN BEGIN
+                  IF contactLoc."Fax No." <> '' THEN BEGIN
+                    faxAvailableLoc := TRUE;
+                  END;
+                END;
+              END;
+            END;
+
+            IF NOT faxAvailableLoc THEN
+              EXIT(FALSE);
+          END;
+      END;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE AddComTypeOption@5048910(typePar@5048810 : 'PDFMail,Fax,Print,PDFMailNoECM,FaxNoECM,PrintNoECM';VAR optionValueVar@5048814 : Text[50]);
+    BEGIN
+      // ECM: Extended Type PAr
+      CASE typePar OF
+        typePar::PDFMail: optionValueVar +=  ',' + C_PDF_Mail;
+        typePar::Fax: optionValueVar += ',' + C_Fax;
+        // START ECM001.stw
+        typePar::PDFMailNoECM: optionValueVar +=  ',' + C_ECM_PDF_Mail_No_ECM;
+        typePar::FaxNoECM: optionValueVar += ',' + C_ECM_Fax_No_ECM;
+        // STOP ECM001,stw
+      END;
+
+      IF (optionValueVar <> '') THEN BEGIN
+        IF (COPYSTR(optionValueVar,1,1) = ',') THEN BEGIN
+          optionValueVar := COPYSTR(optionValueVar,2);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetDocComParameter@5048818(typePar@5048810 : 'PDFMail,Fax,Print';customerNoPar@5048817 : Code[20];vendorNoPar@5048816 : Code[20];contactNoPar@5048814 : Code[20];bankAccNoPar@5048819 : Code[20];VAR returnParameterVar@5048824 : Text[100]) : Boolean;
+    VAR
+      contactLoc@5048811 : Record 5050;
+      custLoc@5048813 : Record 18;
+      vendLoc@5048820 : Record 23;
+      bankLoc@5048936 : Record 270;
+    BEGIN
+      returnParameterVar := '';
+      CASE typePar OF
+        typePar::PDFMail:
+          BEGIN
+            IF NOT ISSERVICETIER THEN
+              EXIT(FALSE);
+
+            IF contactNoPar <> '' THEN BEGIN
+              IF contactLoc.GET(contactNoPar) THEN BEGIN
+                IF contactLoc."E-Mail" <> '' THEN BEGIN
+                  returnParameterVar := contactLoc."E-Mail";
+                  EXIT;
+                END;
+              END;
+            END;
+
+            IF customerNoPar <> '' THEN BEGIN
+              IF custLoc.GET(customerNoPar) THEN BEGIN
+                IF custLoc."E-Mail" <> '' THEN BEGIN
+                  returnParameterVar := custLoc."E-Mail";
+                  EXIT;
+                END;
+              END;
+            END ELSE BEGIN
+              IF vendorNoPar <> '' THEN BEGIN
+                IF vendLoc.GET(vendorNoPar) THEN BEGIN
+                  IF vendLoc."E-Mail" <> '' THEN BEGIN
+                    returnParameterVar := vendLoc."E-Mail";
+                    EXIT;
+                  END;
+                END;
+              END ELSE BEGIN
+                IF bankAccNoPar <> '' THEN BEGIN
+                  IF bankLoc.GET(bankAccNoPar) THEN BEGIN
+                    IF bankLoc."E-Mail" <> '' THEN BEGIN
+                      returnParameterVar := bankLoc."E-Mail";
+                      EXIT;
+                    END;
+                  END;
+                END;
+              END;
+            END;
+
+          END;
+        typePar::Fax:
+          BEGIN
+            IF contactNoPar <> '' THEN BEGIN
+              IF contactLoc.GET(contactNoPar) THEN BEGIN
+                IF contactLoc."Fax No." <> '' THEN BEGIN
+                  returnParameterVar := contactLoc."Fax No.";
+                  EXIT;
+                END;
+              END;
+            END;
+
+            IF customerNoPar <> '' THEN BEGIN
+              IF custLoc.GET(customerNoPar) THEN BEGIN
+                IF custLoc."Fax No." <> '' THEN BEGIN
+                  returnParameterVar := custLoc."Fax No.";
+                  EXIT;
+                END;
+              END;
+            END ELSE BEGIN
+              IF vendorNoPar <> '' THEN BEGIN
+                IF vendLoc.GET(vendorNoPar) THEN BEGIN
+                  IF vendLoc."Fax No." <> '' THEN BEGIN
+                    returnParameterVar := vendLoc."Fax No.";
+                    EXIT;
+                  END;
+                END;
+              END ELSE BEGIN
+                IF bankAccNoPar <> '' THEN BEGIN
+                  IF bankLoc.GET(bankAccNoPar) THEN BEGIN
+                    IF bankLoc."Fax No." <> '' THEN BEGIN
+                      returnParameterVar := bankLoc."Fax No.";
+                      EXIT;
+                    END;
+                  END;
+                END;
+              END;
+            END;
+
+          END;
+      END;
+    END;
+
+    PROCEDURE GetSentByMail@5048817() : Boolean;
+    BEGIN
+      EXIT(SentByMail);
+    END;
+
+    PROCEDURE GetDialogExit@5048780() : Boolean;
+    BEGIN
+      // Start KFW002.dde
+      EXIT(DialogExit)
+      // Stop KFW002.dde
+    END;
+
+    PROCEDURE SetSendAsEmail@5487186(NewSendAsEmail@5487185 : Boolean);
+    BEGIN
+      // Start ZPE003.tme
+      SendAsEmail := NewSendAsEmail;
+      // Stop ZPE003.tme
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDocComSalesCrMemoOnBeforeCaseC_PDF_Mail@5487185(SalesCrMemoHeader@5487185 : Record 114;VAR SentByMail@5487186 : Boolean;VAR Handled@5487187 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDocComSalesCrMemoOnBeforeCaseC_Print@5487187(SalesCrMemoHeader@5487185 : Record 114;VAR Handled@5487187 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDocComSalesInvoiceOnBeforeCaseC_PDF_Mail@5487191(SalesInvoiceHeader@5487185 : Record 112;VAR SentByMail@5487186 : Boolean;VAR Handled@5487187 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDocComSalesInvoiceOnBeforeCaseC_Print@5487189(SalesInvoiceHeader@5487185 : Record 112;VAR Handled@5487187 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDocComSalesHeaderOnBeforeCaseC_PDF_Mail@5487197(SalesHeader@5487185 : Record 36;usagePar@5487188 : 'Order Confirmation,Work Order,,,,,,,,,,Pro Forma Invoice';VAR SentByMail@5487186 : Boolean;VAR Handled@5487187 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDocComSalesHeaderOnBeforeCaseC_Print@5487192(SalesHeader@5487185 : Record 36;usagePar@5487186 : 'Order Confirmation,Work Order,,,,,,,,,,Pro Forma Invoice';VAR Handled@5487187 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDocComSalesShptHeaderOnBeforeCaseC_PDF_Mail@5487193(SalesShipmentHeader@5487185 : Record 110;VAR SentByMail@5487186 : Boolean;VAR Handled@5487187 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDocComSalesShptHeaderOnBeforeCaseC_Print@5487195(SalesShipmentHeader@5487185 : Record 110;VAR Handled@5487187 : Boolean);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE _ECMF_@50000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CheckComTypeandShowMenuPurchOrder@50001(CustomerNoPar@5048815 : Code[20];VendorNoPar@5048814 : Code[20];ContactNoPar@5048813 : Code[20];BankAccNoPar@5048810 : Code[20];VAR optionValueVar@5048812 : Text[50]) outputOptionLoc : Integer;
+    VAR
+      integerLoc@5048811 : Integer;
+    BEGIN
+      // Start kvs001.kha
+      // created
+      // Stop kvs001.kha
+      CLEAR(SentByMail);
+      optionValueVar := '';
+      FOR integerLoc := 0 TO 1 DO BEGIN
+        IF CheckComType(integerLoc,CustomerNoPar,VendorNoPar,ContactNoPar,BankAccNoPar) THEN BEGIN
+          AddComTypeOption(integerLoc,optionValueVar);
+          AddComTypeOption(integerLoc+3,optionValueVar);
+        END;
+      END;
+      IF optionValueVar <> '' THEN BEGIN
+        optionValueVar += ',';
+      END ELSE BEGIN
+        EXIT(0);
+      END;
+      optionValueVar += C_Print;
+      outputOptionLoc := STRMENU(optionValueVar,0,C_SelectOutput);
+      EXIT(outputOptionLoc);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      DDE  Daniel Detzel
+      NWI  Niklas Wieber
+      MBA  Martin Baumgarten
+      DM   David Maravic
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      000 2016-04-07  MBA  961,1174     renumbered from 5157129, completely reworked and cleaned
+                                        deleted DocComSalesOrder,DocComProformaInv --> now in DocComSalesHeader
+                                                --PDF Functions
+                                                PrintSalesHeaderAsPDF
+                                                PrintSalesShptHeaderAsPDF
+                                                PrintSalesInvHeaderAsPDF
+                                                PrintSalesCrMemoHeaderAsPDF
+                                                PrintSalesRetRcptAsPDF
+                                                PrintSalesContractHeaderAsPDF
+                                                PrintPurchHeaderAsPDF
+                                                PrintPurchRcptHeaderAsPDF
+                                                PrintPurchInvHeaderAsPDF
+                                                PrintPurchCrMemoHeaderAsPDF
+                                                PrintPurchRetShipHeaderAsPDF
+                                                PrintIssReminderAsPDF
+                                                PrintPurchIssDelRemindAsPDF
+                                                DownloadToClientFile
+                                                --Fax Functions
+                                                GetFaxPrintCmdForSalesHeader
+                                                GetFaxPrintCmdForSalesShip
+                                                GetFaxPrintCmdForSalesInvoice
+                                                GetFaxPrintCmdForSalesCrMemo
+                                                GetFaxPrintCmdForSalesRetRcpt
+                                                GetFaxPrintCmdForProformaInv
+                                                GetFaxPrintCmdForPurchHeader
+                                                GetFaxPrintCmdForPurchRcptHead
+                                                GetFaxPrintCmdForPurchInvoice
+                                                GetFaxPrintCmdForPurchCrMemo
+                                                GetFaxPrintCmdForPurchRetShip
+                                                GetFaxPrintCmdForIssReminder
+                                                GetFaxPrintCmdForIssDelRemind
+                                                GetFaxPrintCmd
+                                                GetDefaultValues
+                                                GetRecipientInfo
+                                                GetFaxSetup
+                                                GetReportIDAsInt
+                                                InitFaxCmds
+                                                ConvertFaxNo
+                                                InsertFaxPrintCmds
+                                                InsertJournalLine
+                                                FaxPrintCmd
+      001 2016-04-07  MBA  913          add commit because of CurrPage.Update(True) in calling service page
+      002 2016-10-04  dde  1224         new function "GetDialogExit"
+      003 2017-02-10  mba  1367         document dispatching for NAV2017
+      004 2017-11-15  dm   50200        Extraction of KFW from TRD
+      005 2017-12-27  dm   226          Merge of KFW to NAV2018
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2018-06-11  tme 0380  correct Option "S.Contr.Conf."
+      002 2019-02-01  tme 0515  new Publisher
+      003 2020-01-11  tme 1000  Call Function DocComPurchHeader with only Send Mail Option
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     1097         Implemented ECM Back Again: add communication options ..."without ECM"
+    }
+    END.
+  }
+}
+

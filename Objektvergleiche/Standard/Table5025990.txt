@@ -1,0 +1,154 @@
+OBJECT Table 5025990 Posted Job Eval. Template Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.04.16;
+    Time=12:00:00;
+    Version List=PSA9.00.10;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Geb. Projektbewert.vorlagenzeile;
+               ENU=Posted Job Eval. Template Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Evaluation Book Code;Code10        ;TableRelation="Evaluation Book";
+                                                   CaptionML=[DEU=Bewertungsbuchcode;
+                                                              ENU=Evaluation Book Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Row No.             ;Code10        ;CaptionML=[DEU=Rubrikennr.;
+                                                              ENU=Row No.] }
+    { 4   ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5   ;   ;Source Table        ;Option        ;CaptionML=[DEU=Herkunftstabelle;
+                                                              ENU=Source Table];
+                                                   OptionCaptionML=[DEU=Sachposten,Projektposten,Projektkontoposten,Anzahlungen,Bewertungsvorlage,Auftragsbestand,Bewertungsposten,Restkosten,Anzahlungsrechnungen,Fortschritt;
+                                                                    ENU=G/L Entry,Job Entry,Job Account Entry,Advances,Evaluation Template,Order Amount,Evaluation Entry,Remaining Cost,AdvanceInvoice,Progress];
+                                                   OptionString=G/L Entry,Job Entry,Job Account Entry,Advances,Evaluation Template,Order Amount,Evaluation Entry,Remaining Cost,AdvanceInvoice,Progress }
+    { 6   ;   ;Totaling            ;Text250       ;TableRelation=IF (Source Table=CONST(G/L Entry)) "G/L Account"
+                                                                 ELSE IF (Source Table=CONST(Job Entry)) "Job Account"
+                                                                 ELSE IF (Source Table=CONST(Job Account Entry)) "Job Account";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Zusammenz„hlung;
+                                                              ENU=Totaling] }
+    { 7   ;   ;Totaling Type       ;Option        ;CaptionML=[DEU=Zusammenz„hlungsart;
+                                                              ENU=Totaling Type];
+                                                   OptionCaptionML=[DEU=Konto,Formel,Wenn;
+                                                                    ENU=Account,Formula,If];
+                                                   OptionString=Account,Formula,If }
+    { 8   ;   ;Bold                ;Boolean       ;CaptionML=[DEU=Fett;
+                                                              ENU=Bold] }
+    { 9   ;   ;Italic              ;Boolean       ;CaptionML=[DEU=Kursiv;
+                                                              ENU=Italic] }
+    { 10  ;   ;Underline           ;Boolean       ;CaptionML=[DEU=Unterstrichen;
+                                                              ENU=Underline] }
+    { 11  ;   ;Show Opposite Sign  ;Boolean       ;CaptionML=[DEU=Umgekehrtes Vorzeichen anz.;
+                                                              ENU=Show Opposite Sign] }
+    { 12  ;   ;G/L Integration     ;Code100       ;TableRelation="G/L Integration Code";
+                                                   CaptionML=[DEU=Fibu Integration;
+                                                              ENU=G/L Integration];
+                                                   Description=PSA003.stw }
+    { 13  ;   ;Argument 1          ;Text250       ;CaptionML=[DEU=Argument 1;
+                                                              ENU=Argument 1] }
+    { 14  ;   ;Condition           ;Option        ;CaptionML=[DEU=Bedingung;
+                                                              ENU=Condition];
+                                                   OptionCaptionML=[DEU=" ,<,>,=,<=,>=";
+                                                                    ENU=" ,<,>,=,<=,>="];
+                                                   OptionString=[ ,<,>,=,<=,>=] }
+    { 15  ;   ;Argument 2          ;Text250       ;CaptionML=[DEU=Argument 2;
+                                                              ENU=Argument 2] }
+    { 16  ;   ;Argument 3          ;Text250       ;CaptionML=[DEU=Argument 3;
+                                                              ENU=Argument 3] }
+    { 17  ;   ;Argument 4          ;Text250       ;CaptionML=[DEU=Argument 4;
+                                                              ENU=Argument 4] }
+    { 18  ;   ;Calculation Date Filter;Option     ;CaptionML=[DEU=Berechnung Datumsfilter;
+                                                              ENU=Calculation Date Filter];
+                                                   OptionCaptionML=[DEU=" ,Vorjahr,Jahr bis Datum,akt. Periode,Saldo bis Datum";
+                                                                    ENU=" ,Previous Year,Year to Date,act. Period,Balance to Date"];
+                                                   OptionString=[ ,Previous Year,Year to Date,act. Period,Balance to Date] }
+    { 19  ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   NotBlank=Yes }
+    { 21  ;   ;Posting Period      ;Date          ;TableRelation="Accounting Period";
+                                                   CaptionML=[DEU=Buchungsperiode;
+                                                              ENU=Posting Period];
+                                                   NotBlank=Yes }
+    { 22  ;   ;Input Amount        ;Decimal       ;CaptionML=[DEU=Eingabebetrag;
+                                                              ENU=Amount];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 23  ;   ;Evaluation Amount   ;Decimal       ;CaptionML=[DEU=Bewertungsbetrag;
+                                                              ENU=Amount Posted];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 24  ;   ;Amount to Post      ;Decimal       ;CaptionML=[DEU=Bewertungsgrundlage;
+                                                              ENU=Amount to Post];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 25  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 26  ;   ;Calculate from System;Boolean      ;CaptionML=[DEU=Systemberechnung;
+                                                              ENU=Calculate from System] }
+    { 27  ;   ;Amount Posted Previous;Decimal     ;CaptionML=[DEU=Gebuchter Wert bis Vorperiode;
+                                                              ENU=Variance Amount];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 28  ;   ;Costline            ;Boolean       ;CaptionML=[DEU=Kostenzeile;
+                                                              ENU=Costline] }
+    { 30  ;   ;Use Unit Costs      ;Boolean       ;CaptionML=[DEU=Verwende Einstandspreise;
+                                                              ENU=Use Unit Costs] }
+    { 229 ;   ;Prepay Amount Type  ;Option        ;CaptionML=[DEU=Anzahlungsbetragsart;
+                                                              ENU=Prepay Amount Type];
+                                                   OptionCaptionML=[DEU=" ,Nettobetrag,Bruttobetrag";
+                                                                    ENU=" ,Amount,AmountInclVAT"];
+                                                   OptionString=[ ,Amount,AmountInclVAT] }
+  }
+  KEYS
+  {
+    {    ;Job No.,Evaluation Book Code,Posting Period,Line No.;
+                                                   SumIndexFields=Amount to Post;
+                                                   Clustered=Yes }
+    {    ;Job No.,Evaluation Book Code,Posting Period,Row No.;
+                                                   SumIndexFields=Amount to Post,Evaluation Amount }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Posted Job Eval. Template Line
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2008-07-25  stw  3128         created
+      01  2009-04-30  mr                Option changed in "Source Table": open order amount -> order amount
+      02  2011-11-17  mr   3390         Code deleted
+      003 2016-03-08  stw  1122         Increase Length to Unposted Table
+    }
+    END.
+  }
+}
+

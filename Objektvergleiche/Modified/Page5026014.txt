@@ -1,0 +1,324 @@
+OBJECT Page 5026014 Job Shipment List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.10.22;
+    Time=14:18:15;
+    Version List=PSA13.00,HIS14.02,KVS14.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Projektlieferscheine;
+               ENU=Job Shipments];
+    ApplicationArea=#KVSPSABasic;
+    SourceTable=Table5025920;
+    SourceTableView=WHERE(Document Type=CONST(Job Shipment),
+                          Receive Type=CONST(Customer));
+    PageType=List;
+    UsageCategory=Documents;
+    CardPageID=Job Shipment;
+    ActionList=ACTIONS
+    {
+      { 5025857 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025856 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Projektlieferschein;
+                                 ENU=&Job Shipment];
+                      Image=Shipment }
+      { 5025855 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5025925;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 5025878 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Debitor Karte;
+                                 ENU=Card];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 21;
+                      RunPageLink=No.=FIELD(Sell-to Customer No.);
+                      Image=EditLines }
+      { 5025877 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Teillieferungen;
+                                 ENU=Post. Part Shipments];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026015;
+                      RunPageView=SORTING(Document Type,No.)
+                                  WHERE(Document Type=CONST(Job Shipment));
+                      RunPageLink=OrderNumber=FIELD(No.);
+                      Image=PostedShipment }
+      { 5025876 ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5025923;
+                      RunPageLink=Document Type=CONST(JobShipment),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 5025853 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=&Dimensionen;
+                                 ENU=&Dimensions];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 // START PSA003.stw
+                                 ShowDimensions;
+                                 // STOP PSA003.stw
+                               END;
+                                }
+      { 5025875 ;2   ;Separator  }
+      { 5025874 ;2   ;Action    ;
+                      CaptionML=[DEU=Warenausgangszeilen;
+                                 ENU=Whse. Shipment Lines];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 7341;
+                      RunPageView=SORTING(Source Type,Source Subtype,Source No.,Source Line No.);
+                      RunPageLink=Source Type=CONST(5025921),
+                                  Source Subtype=FIELD(Document Type),
+                                  Source No.=FIELD(No.);
+                      Image=WarehouseRegisters }
+      { 5025873 ;2   ;Action    ;
+                      CaptionML=[DEU=V&ortext;
+                                 ENU=&Beginning Text];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=BeginningText;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //start psa10.rd
+                                 ShowJOBDocumentTextLines(0,0);
+                                 //stop psa10.rd
+                               END;
+                                }
+      { 5025850 ;2   ;Action    ;
+                      CaptionML=[DEU=N&achtext;
+                                 ENU=&Ending Text];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=EndingText;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //start psa10.rd
+                                 ShowJOBDocumentTextLines(1,0);
+                                 //stop psa10.rd
+                               END;
+                                }
+      { 50000   ;    ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5025852 ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 // START PSA003.stw
+                                 PrintDocument;
+                                 // STOP PSA003.stw
+                               END;
+                                }
+      { 50003   ;1   ;Action    ;
+                      Name=PrintShipment;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Drucken Lieferschein;
+                                 ENU=Print Shipment];
+                      Description=KVS New;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 TypeOfPrintLoc@50000 : 'Shipment,Finishing Message,Order Confirmation';
+                               BEGIN
+                                 // START KVS001.stw
+                                 PrintUnpostedJobShipment(TypeOfPrintLoc::Shipment);
+                                 // STOP KVS001.stw
+                               END;
+                                }
+      { 50002   ;1   ;Action    ;
+                      Name=PrintFinishingMessage;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Drucken Fertigmeldung;
+                                 ENU=Print Finishing Message];
+                      Description=KVS New;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 TypeOfPrintLoc@50000 : 'Shipment,Finishing Message,Order Confirmation';
+                               BEGIN
+                                 // START KVS001.stw
+                                 PrintUnpostedJobShipment(TypeOfPrintLoc::"Finishing Message");
+                                 // STOP KVS001.stw
+                               END;
+                                }
+      { 50001   ;1   ;Action    ;
+                      Name=PrintOrderConfirmation;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Drucken Auftragsbest„tigung;
+                                 ENU=Print Order Confirmation];
+                      Description=KVS New;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 TypeOfPrintLoc@50000 : 'Shipment,Finishing Message,Order Confirmation';
+                               BEGIN
+                                 // START KVS001.stw
+                                 PrintUnpostedJobShipment(TypeOfPrintLoc::"Order Confirmation");
+                                 // STOP KVS001.stw
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025872;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025871;1;Group     ;
+                GroupType=Repeater }
+
+    { 5025870;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 5025869;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                DrillDown=No;
+                Description=KVS New;
+                SourceExpr="Job Description";
+                ImplicitType=Text100 }
+
+    { 5025868;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 5025867;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Sell-to Customer No.";
+                ImplicitType=Code20 }
+
+    { 5025866;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Name;
+                ImplicitType=Text100 }
+
+    { 5025865;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Name 2";
+                ImplicitType=Text50 }
+
+    { 5025864;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Address;
+                ImplicitType=Text100 }
+
+    { 5025863;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Address 2";
+                ImplicitType=Text50 }
+
+    { 5025862;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=City;
+                ImplicitType=Text30 }
+
+    { 5025861;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Contact;
+                ImplicitType=Text100 }
+
+    { 5025860;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025859;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025858;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Location Code";
+                Visible=TRUE;
+                ImplicitType=Code10 }
+
+    { 5025851;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Salesperson Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE _KVSF_@50001();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE PrintUnpostedJobShipment@50000(TypeOfPrintPar@50000 : 'Shipment,Finishing Message,Order Confirmation');
+    VAR
+      JobDocumentHeaderLoc@50002 : Record 5025920;
+      UnpostedJobShipmentLoc@50001 : Report 50084;
+    BEGIN
+      // START KVS001.stw
+      // HIS.DAKO: Report changed to 50084!
+      JobDocumentHeaderLoc.SETRANGE("No.","No.");
+      UnpostedJobShipmentLoc.SETTABLEVIEW(JobDocumentHeaderLoc);
+      UnpostedJobShipmentLoc.SetTypeOfPrint(TypeOfPrintPar);
+      UnpostedJobShipmentLoc.RUNMODAL;
+      CurrPage.UPDATE(FALSE);
+      // STOP KVS001stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project PSA
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00                                created
+      01  2003-06-11  mr                Name: HorClue to both
+      02  2009-05-05  mr                Resized, field "Job No." inserted
+      03  2012-07-17  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      04  2014-07-23  stw  504          Compare Job Shipment List to Job Shipment - Actions
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-26  stw     174          Insert new action "PrintShipment","PrintFinishingMessage","PrintOrderConfirmation"
+                              932          Set action "Print" Visible=TRUE
+                              1053         Insert field "Job Description"
+    }
+    END.
+  }
+}
+

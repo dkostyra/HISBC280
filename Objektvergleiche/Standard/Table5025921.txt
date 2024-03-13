@@ -1,0 +1,1600 @@
+OBJECT Table 5025921 Job Document Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.02.20;
+    Time=12:00:00;
+    Version List=PSA14.00.20;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 352=rimd;
+    OnInsert=BEGIN
+               // START PSA043.stw
+               GetJobDocumentHeader;
+               JobDocumentHeader.TESTFIELD("Job No.");
+               // STOP PSA043.stw
+             END;
+
+    OnDelete=VAR
+               JobDocumentTextLoc@5025850 : Record 5026293;
+             BEGIN
+               IF (Quantity <> 0) AND
+                  ItemExists("No.")
+               THEN
+                 WhseValidateSourceLine.InternalJobOderLineDelete(Rec);
+
+               ReserveJobShipmentLine.DeleteLine(Rec);
+
+               JobDocumentTextLoc.RESET;
+               JobDocumentTextLoc.SETRANGE("Document Type","Document Type");
+               JobDocumentTextLoc.SETRANGE("No.","Document No.");
+               JobDocumentTextLoc.SETRANGE("Document Line No.","Line No.");
+               JobDocumentTextLoc.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Projektbelegzeile;
+               ENU=Job Document Line];
+    LookupPageID=Page5025930;
+    DrillDownPageID=Page5025930;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Interner Projektauftrag,Projekt Lieferung;
+                                                                    ENU=Internal Job Order,Job Shipment];
+                                                   OptionString=Internal Job Order,Job Shipment }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   OnValidate=VAR
+                                                                JobLoc@5025850 : Record 167;
+                                                              BEGIN
+                                                                TestReleased;
+                                                                IF "Job No." = '' THEN BEGIN
+                                                                  EXIT;
+                                                                END;
+
+                                                                // START PSA047.stw
+                                                                GetJobDocumentHeader;
+                                                                // STOP PSA047.stw
+
+                                                                JobLoc.GET("Job No.");
+                                                                IF JobLoc.Blocked = JobLoc.Blocked::All THEN BEGIN
+                                                                  JobLoc.TestBlocked;
+                                                                END;
+                                                                JobLoc.TESTFIELD(Status,JobLoc.Status::Open);
+                                                                // Start psa35.mr
+                                                                UpdateCurrencyFactor;
+                                                                // Stop psa35.mr
+
+                                                                IF (Type = Type::Resource) AND
+                                                                   ("No." <> '')
+                                                                // START PSA047.stw
+                                                                THEN BEGIN
+                                                                  SalesPriceCalcMgt.FindJobDocumentLinePrice(JobDocumentHeader,Rec,FIELDNO("Job No."));
+                                                                END;
+                                                                // STOP PSA·47.stw
+
+                                                                CreateDim(
+                                                                  DATABASE::Job,"Job No.",
+                                                                  DimMgt.TypeToTableID2(Type),"No.",
+                                                                  DATABASE::"Work Package","Work Package Code");
+                                                                ConnectWithBudgetLine;
+                                                              END;
+
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+    { 5   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   NotBlank=Yes }
+    { 6   ;   ;Type                ;Option        ;OnValidate=VAR
+                                                                JobDocumentLineLoc@5025850 : Record 5025921;
+                                                              BEGIN
+                                                                TestReleased;
+
+                                                                JobDocumentLineLoc := Rec;
+                                                                INIT;
+                                                                Type := JobDocumentLineLoc.Type;
+                                                                "Job No." := JobDocumentLineLoc."Job No.";
+
+                                                                "No." := '';
+
+                                                                IF (Type <> xRec.Type) AND
+                                                                   (Type = Type::Item)
+                                                                THEN BEGIN
+                                                                  ReserveJobShipmentLine.VerifyChange(Rec,xRec);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto, ,,,,öberschrift,Von-Summe,Bis-Summe;
+                                                                    ENU=Resource,Item,Account (G/L), ,,,,Heading,Begin-Total,End-Total];
+                                                   OptionString=Resource,Item,Account (G/L), ,,,,Heading,Begin-Total,End-Total }
+    { 8   ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(Resource)) Resource
+                                                                 ELSE IF (Type=CONST(Item)) Item
+                                                                 ELSE IF (Type=CONST("Account (G/L)")) "G/L Account";
+                                                   OnValidate=VAR
+                                                                ResourceLoc@5025853 : Record 156;
+                                                                ItemLoc@5025851 : Record 27;
+                                                                GLAccountLoc@5025852 : Record 15;
+                                                                JobDocumentLineLoc@5025850 : Record 5025921;
+                                                              BEGIN
+                                                                TestReleased;
+
+                                                                "Variant Code" := '';
+                                                                IF "No." = '' THEN BEGIN
+                                                                  EXIT;
+                                                                END;
+
+                                                                JobDocumentLineLoc := Rec;
+                                                                INIT;
+                                                                Type := JobDocumentLineLoc.Type;
+                                                                "No." := JobDocumentLineLoc."No.";
+
+                                                                GetJobDocumentHeader;
+                                                                "Shipment Date" := JobDocumentHeader."Shipment Date";
+                                                                "Job No." := JobDocumentHeader."Job No.";
+                                                                "Location Code" := JobDocumentHeader."Location Code";
+                                                                "Gen. Bus. Posting Group" := JobDocumentHeader."Gen. Bus. Posting Group";
+                                                                // Start psa35.mr
+                                                                UpdateCurrencyFactor;
+                                                                // Stop psa35.mr
+
+                                                                CASE Type OF
+                                                                  Type::Resource:
+                                                                    BEGIN
+                                                                      ResourceLoc.GET("No.");
+                                                                      ResourceLoc.TESTFIELD(Blocked,FALSE);
+                                                                      Description := ResourceLoc.Name;
+                                                                      "Resource Group No." := ResourceLoc."Resource Group No.";
+                                                                      "Shortcut Dimension 1 Code" := ResourceLoc."Global Dimension 1 Code";
+                                                                      "Unit of Measure Code" := ResourceLoc."Base Unit of Measure";
+                                                                      // start psa40.ms
+                                                                      "Invoicing Unit of Measure Code" := ResourceLoc."Base Unit of Measure";
+                                                                      // stop psa40.ms
+                                                                      "Work Type Code" := '';
+                                                                      "Gen. Prod. Posting Group" := ResourceLoc."Gen. Prod. Posting Group";
+                                                                      "Unit Cost (LCY)" := ResourceLoc."Unit Cost";
+                                                                      FindPrice(FIELDNO("No."));
+                                                                      FindUnitCost(FIELDNO("No."));
+                                                                    END;
+                                                                  Type::Item:
+                                                                    BEGIN
+                                                                      ItemLoc.GET("No.");
+                                                                      Description := ItemLoc.Description;
+                                                                      "Description 2" := ItemLoc."Description 2";
+                                                                      "Posting Group" := ItemLoc."Inventory Posting Group";
+                                                                      "Gen. Prod. Posting Group" := ItemLoc."Gen. Prod. Posting Group";
+                                                                      VALIDATE("Unit of Measure Code",ItemLoc."Base Unit of Measure");
+                                                                      // start psa40.ms
+                                                                      VALIDATE("Invoicing Unit of Measure Code",ItemLoc."Base Unit of Measure");
+                                                                      // stop psa40.ms
+                                                                      "Unit Cost (LCY)" := ItemLoc."Unit Cost";
+                                                                      // START PSA047.stw
+                                                                      SalesPriceCalcMgt.FindJobDocumentLinePrice(JobDocumentHeader,Rec,FIELDNO("No."));
+                                                                      // STOP PSA047.stw
+                                                                      FindUnitCost(FIELDNO("No."));
+                                                                      FindPrice(FIELDNO("No."));
+                                                                      CheckItemAvailable;
+                                                                      IF JobDocumentHeader."Language Code" <> '' THEN
+                                                                        GetItemTranslation;
+                                                                    END;
+                                                                  Type::"Account (G/L)":
+                                                                    BEGIN
+                                                                      GLAccountLoc.GET("No.");
+                                                                      GLAccountLoc.CheckGLAcc;
+                                                                      GLAccountLoc.TESTFIELD("Direct Posting",TRUE);
+                                                                      Description := GLAccountLoc.Name;
+                                                                      "Gen. Bus. Posting Group" := GLAccountLoc."Gen. Bus. Posting Group";
+                                                                      "Gen. Prod. Posting Group" := GLAccountLoc."Gen. Prod. Posting Group";
+                                                                      "Unit of Measure Code" := '';
+                                                                      // start psa40.ms
+                                                                      "Invoicing Unit of Measure Code" := '';
+                                                                      // stop psa40.ms
+                                                                      "Direct Unit Cost (LCY)" := 0;
+                                                                      "Unit Cost (LCY)" := 0;
+                                                                      "Unit Price (LCY)" := 0;
+                                                                      // START PSA047.stw
+                                                                      SalesPriceCalcMgt.FindJobDocumentLinePrice(JobDocumentHeader,Rec,FIELDNO("No."));
+                                                                      // STOP PSA047.stw
+                                                                    END;
+                                                                END;
+
+                                                                IF "Cost Factor" <> 0 THEN
+                                                                  "Unit Price (LCY)" := "Unit Cost (LCY)" * "Cost Factor";
+
+                                                                VALIDATE(Quantity);
+
+                                                                CreateDim(
+                                                                  DimMgt.TypeToTableID2(Type),"No.",
+                                                                  DATABASE::Job,"Job No.",
+                                                                  DATABASE::"Work Package","Work Package Code");
+
+                                                                ConnectWithBudgetLine;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 9   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 10  ;   ;Quantity            ;Decimal       ;OnValidate=BEGIN
+                                                                // START PSA047.stw
+                                                                TestReleased;
+                                                                IF Type = Type::" " THEN BEGIN
+                                                                  ERROR(Text005);
+                                                                END;
+
+                                                                "Quantity (Base)" := CalcBaseQty(Quantity);
+
+                                                                "Remaining Quantity" := Quantity - "Quantity performed";
+                                                                VALIDATE("Remaining Quantity");
+                                                                "Quantity to perform" := "Remaining Quantity";
+
+                                                                VALIDATE("Quantity to perform");
+                                                                CheckItemAvailable;
+
+                                                                IF (Type = Type::Item) AND
+                                                                   ("No." <> '') AND
+                                                                   (CurrFieldNo = FIELDNO(Quantity))
+                                                                THEN BEGIN  //no price update by validation out of PSP function
+                                                                  TESTFIELD("Job No.");
+                                                                  GetJobDocumentHeader;
+                                                                  SalesPriceCalcMgt.FindJobDocumentLineDisc(JobDocumentHeader,Rec);
+                                                                  SalesPriceCalcMgt.FindJobDocumentLinePrice(JobDocumentHeader,Rec,CurrFieldNo);
+                                                                  IF "Cost Factor" <> 0 THEN
+                                                                    VALIDATE("Unit Price (LCY)","Unit Cost (LCY)" * "Cost Factor");
+                                                                END;
+                                                                VALIDATE("Direct Unit Cost (LCY)","Unit Cost (LCY)");
+
+                                                                "Total Cost (LCY)" := ROUND(Quantity * "Unit Cost (LCY)");
+                                                                // STOP PSA047.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 12  ;   ;Direct Unit Cost (LCY);Decimal     ;CaptionML=[DEU=EK-Preis (MW);
+                                                              ENU=Direct Unit Cost (LCY)];
+                                                   MinValue=0;
+                                                   Editable=No;
+                                                   AutoFormatType=2 }
+    { 13  ;   ;Unit Cost (LCY)     ;Decimal       ;OnValidate=VAR
+                                                                ItemLoc@5025850 : Record 27;
+                                                              BEGIN
+                                                                IF Type = Type::Item THEN BEGIN
+                                                                  ItemLoc.GET("No.");
+                                                                  IF ItemLoc."Costing Method" = ItemLoc."Costing Method"::Standard THEN
+                                                                    ERROR(
+                                                                      Text001,
+                                                                      FIELDCAPTION("Unit Cost (LCY)"),ItemLoc.FIELDCAPTION("Costing Method"),ItemLoc."Costing Method");
+                                                                END;
+                                                                "Total Cost (LCY)" := ROUND(Quantity * "Unit Cost (LCY)");
+                                                                IF "Cost Factor" <> 0 THEN
+                                                                  VALIDATE("Unit Price (LCY)","Unit Cost (LCY)" * "Cost Factor");
+                                                                CalcProfitPct;
+
+                                                                VALIDATE("Direct Unit Cost (LCY)","Unit Cost (LCY)");
+                                                              END;
+
+                                                   CaptionML=[DEU=Einstandspreis (MW);
+                                                              ENU=Unit Cost (LCY)];
+                                                   MinValue=0;
+                                                   Editable=No;
+                                                   AutoFormatType=2 }
+    { 14  ;   ;Total Cost (LCY)    ;Decimal       ;CaptionML=[DEU=Einstandsbetrag (MW);
+                                                              ENU=Total Cost (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 15  ;   ;Unit Price (LCY)    ;Decimal       ;OnValidate=BEGIN
+                                                                // Start psa29.mr
+                                                                IF Type = 3 THEN
+                                                                  ERROR(Text005);
+                                                                // Stop psa29.mr
+
+                                                                // Start psa35.mr
+                                                                UpdateSalesPriceFCY;
+
+                                                                IF (CurrFieldNo = 15) AND "Fixed Job Price" THEN
+                                                                  IF NOT CONFIRM(Text004,FALSE) THEN BEGIN
+                                                                    "Unit Price (LCY)" := xRec."Unit Price (LCY)";
+                                                                    "Unit Price" := xRec."Unit Price";
+                                                                    EXIT;
+                                                                  END;
+                                                                // Stop psa35.mr
+
+                                                                CalcTotalPrice;
+                                                                CalcRemainingAmount;
+                                                                CalcProfitPct;
+                                                              END;
+
+                                                   CaptionML=[DEU=VK-Preis (MW);
+                                                              ENU=Unit Price (LCY)];
+                                                   MinValue=0;
+                                                   Editable=No;
+                                                   AutoFormatType=2 }
+    { 16  ;   ;Total Price (LCY)   ;Decimal       ;CaptionML=[DEU=Verkaufsbetrag (MW);
+                                                              ENU=Total Price (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 17  ;   ;Resource Group No.  ;Code20        ;TableRelation="Resource Group";
+                                                   CaptionML=[DEU=Res.-Gruppennr.;
+                                                              ENU=Resource Group No.];
+                                                   Editable=No }
+    { 18  ;   ;Unit of Measure Code;Code10        ;TableRelation=IF (Type=CONST(Item)) "Item Unit of Measure".Code WHERE (Item No.=FIELD(No.))
+                                                                 ELSE IF (Type=CONST(Resource)) "Resource Unit of Measure".Code WHERE (Resource No.=FIELD(No.))
+                                                                 ELSE IF (Type=CONST("Account (G/L)")) "Unit of Measure";
+                                                   OnValidate=VAR
+                                                                ResourceLoc@5025854 : Record 156;
+                                                                ItemLoc@5025851 : Record 27;
+                                                                WorkTypeLoc@5025853 : Record 200;
+                                                                UnitofMeasureLoc@5025855 : Record 204;
+                                                                ResourceUnitofMeasureLoc@5025852 : Record 205;
+                                                                UnitOfMeasureTranslationLoc@5025850 : Record 5402;
+                                                              BEGIN
+                                                                // START PSA047.stw
+                                                                GetJobDocumentHeader;
+                                                                // STOP PSA047.stw
+
+                                                                IF "Unit of Measure Code" = '' THEN
+                                                                  "Unit of Measure" := ''
+                                                                ELSE BEGIN
+                                                                  IF NOT UnitofMeasureLoc.GET("Unit of Measure Code") THEN
+                                                                    UnitofMeasureLoc.INIT;
+                                                                  "Unit of Measure" := UnitofMeasureLoc.Description;
+                                                                  // START PSA047.stw
+                                                                  // GetJobDocumentHeader;
+                                                                  // STOP PSA047.stw
+                                                                  IF JobDocumentHeader."Language Code" <> '' THEN BEGIN
+                                                                    UnitOfMeasureTranslationLoc.SETRANGE(Code,"Unit of Measure Code");
+                                                                    UnitOfMeasureTranslationLoc.SETRANGE("Language Code",JobDocumentHeader."Language Code");
+                                                                    IF UnitOfMeasureTranslationLoc.FINDFIRST THEN BEGIN
+                                                                      "Unit of Measure" := UnitOfMeasureTranslationLoc.Description;
+                                                                    END;
+                                                                  END;
+                                                                END;
+
+                                                                CASE Type OF
+                                                                  Type::Item:
+                                                                    BEGIN
+                                                                      ItemLoc.GET("No.");
+                                                                      GetGLSetup;
+                                                                      "Qty. per Unit of Measure" :=
+                                                                        UnitOfMeasureMgt.GetQtyPerUnitOfMeasure(ItemLoc,"Unit of Measure Code");
+                                                                      "Unit Cost (LCY)" :=
+                                                                        ROUND(
+                                                                          ItemLoc."Unit Cost" * "Qty. per Unit of Measure",
+                                                                          GLSetup."Unit-Amount Rounding Precision");
+                                                                      //  START PSA047.stw
+                                                                      PurchPriceCalcMgt.FindJobDocumentLinePrice(JobDocumentHeader,Rec,FIELDNO("Unit of Measure Code"));
+                                                                      SalesPriceCalcMgt.FindJobDocumentLinePrice(JobDocumentHeader,Rec,FIELDNO("Unit of Measure Code"));
+                                                                      // STOP PSA047.stw
+                                                                      "Gross Weight" := ItemLoc."Gross Weight" * "Qty. per Unit of Measure";
+                                                                      "Net Weight" := ItemLoc."Net Weight" * "Qty. per Unit of Measure";
+                                                                      "Unit Volume" := ItemLoc."Unit Volume" * "Qty. per Unit of Measure";
+                                                                    END;
+                                                                // start psa40.ms
+                                                                  Type::Resource:
+                                                                    BEGIN
+                                                                      IF CurrFieldNo <> FIELDNO("Work Type Code") THEN BEGIN
+                                                                        IF "Work Type Code" <> '' THEN BEGIN
+                                                                          WorkTypeLoc.GET("Work Type Code");
+                                                                          IF WorkTypeLoc."Unit of Measure Code" <> '' THEN BEGIN
+                                                                            TESTFIELD("Unit of Measure Code",WorkTypeLoc."Unit of Measure Code");
+                                                                          END;
+                                                                        END ELSE BEGIN
+                                                                          TESTFIELD("Work Type Code",'');
+                                                                        END;
+                                                                      END;
+                                                                      IF "Unit of Measure Code" = '' THEN BEGIN
+                                                                        ResourceLoc.GET("No.");
+                                                                        "Unit of Measure Code" := ResourceLoc."Base Unit of Measure";
+                                                                      END;
+                                                                      ResourceUnitofMeasureLoc.GET("No.","Unit of Measure Code");
+                                                                      "Qty. per Unit of Measure" := ResourceUnitofMeasureLoc."Qty. per Unit of Measure";
+                                                                    END;
+                                                                // stop psa40.ms
+                                                                  ELSE
+                                                                    "Qty. per Unit of Measure" := 1;
+                                                                END;
+                                                                VALIDATE(Quantity);
+                                                              END;
+
+                                                   CaptionML=[DEU=Einheitencode;
+                                                              ENU=Unit of Measure Code] }
+    { 19  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 20  ;   ;Unit of Measure     ;Text50        ;CaptionML=[DEU=Einheit;
+                                                              ENU=Unit of Measure] }
+    { 21  ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   OnValidate=BEGIN
+                                                                TestReleased;
+
+                                                                "Bin Code" := '';
+                                                                GetDefaultBin;
+                                                                CheckItemAvailable;
+
+                                                                // Start PSA049.dde
+                                                                IF "Location Code" <> xRec."Location Code" THEN BEGIN
+                                                                  ReserveJobShipmentLine.VerifyChange(Rec,xRec);
+                                                                END;
+                                                                // Stop PSA049.dde
+                                                              END;
+
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 22  ;   ;Chargeable          ;Boolean       ;InitValue=Yes;
+                                                   OnValidate=BEGIN
+                                                                IF Chargeable THEN BEGIN
+                                                                  VALIDATE("Invoicing Quantity",
+                                                                    ROUND("Quantity to perform" * "Qty. per Unit of Measure" / "Invoicing Qty. per UOM",0.00001));
+                                                                END ELSE BEGIN
+                                                                  VALIDATE("Invoicing Quantity",0);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Fakturierbar;
+                                                              ENU=Chargeable] }
+    { 23  ;   ;Invoicing Quantity  ;Decimal       ;OnValidate=BEGIN
+                                                                IF "Invoicing Quantity" <> 0 THEN BEGIN
+                                                                  Chargeable := TRUE;
+                                                                END;
+
+                                                                // start psa40.ms
+                                                                "Invoicing Quantity (Base)" := CalcInvoicingBaseQty("Invoicing Quantity");
+
+                                                                CalcTotalPrice;
+                                                                // Stop psa40.ms
+                                                              END;
+
+                                                   CaptionML=[DEU=Abrechnungsmenge;
+                                                              ENU=Invoicing Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 24  ;   ;Invoicing Unit of Measure Code;Code10;
+                                                   TableRelation=IF (Type=CONST(Item)) "Item Unit of Measure".Code WHERE (Item No.=FIELD(No.))
+                                                                 ELSE IF (Type=CONST(Resource)) "Resource Unit of Measure".Code WHERE (Resource No.=FIELD(No.))
+                                                                 ELSE IF (Type=CONST("Account (G/L)")) "Unit of Measure";
+                                                   OnValidate=VAR
+                                                                ResourceLoc@5025850 : Record 156;
+                                                                ItemLoc@5025851 : Record 27;
+                                                                WorkTypeLoc@5025853 : Record 200;
+                                                                ResourceUnitofMeasureLoc@5025852 : Record 205;
+                                                              BEGIN
+                                                                // Start psa40.ms
+                                                                GetGLSetup;
+                                                                CASE Type OF
+                                                                  Type::Item:
+                                                                    BEGIN
+                                                                      ItemLoc.GET("No.");
+                                                                      "Invoicing Qty. per UOM" :=
+                                                                        UnitOfMeasureMgt.GetQtyPerUnitOfMeasure(ItemLoc,"Invoicing Unit of Measure Code");
+                                                                    END;
+                                                                  Type::Resource:
+                                                                    BEGIN
+                                                                      IF CurrFieldNo <> FIELDNO("Work Type Code") THEN
+                                                                        IF "Work Type Code" <> '' THEN BEGIN
+                                                                          WorkTypeLoc.GET("Work Type Code");
+                                                                          WorkTypeLoc.TESTFIELD("Invoicing Unit of Measure Code");
+                                                                          TESTFIELD("Invoicing Unit of Measure Code",WorkTypeLoc."Invoicing Unit of Measure Code");
+                                                                        END;
+                                                                      IF "Invoicing Unit of Measure Code" = '' THEN BEGIN
+                                                                        ResourceLoc.GET("No.");
+                                                                        ResourceLoc.TESTFIELD("Base Unit of Measure");
+                                                                        "Invoicing Unit of Measure Code" := ResourceLoc."Base Unit of Measure";
+                                                                      END;
+                                                                      ResourceUnitofMeasureLoc.GET("No.","Invoicing Unit of Measure Code");
+                                                                      "Invoicing Qty. per UOM" := ResourceUnitofMeasureLoc."Qty. per Unit of Measure";
+                                                                      "Invoicing Quantity (Base)" := "Invoicing Quantity" * "Invoicing Qty. per UOM";
+                                                                    END;
+                                                                  Type::"Account (G/L)":
+                                                                    BEGIN
+                                                                      "Invoicing Qty. per UOM" := 1;
+                                                                    END;
+                                                                END;
+                                                                VALIDATE("Invoicing Quantity");
+                                                                // Stop psa40.ms
+                                                              END;
+
+                                                   CaptionML=[DEU=Abrechn. Einheitencode;
+                                                              ENU=Invoicing Unit of Measure Code] }
+    { 25  ;   ;Invoicing Qty. per UOM;Decimal     ;InitValue=1;
+                                                   CaptionML=[DEU=Abrechn. Menge pro Einheit;
+                                                              ENU=Invoicing Qty. per Unit of Measure];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 26  ;   ;Invoicing Quantity (Base);Decimal  ;OnValidate=BEGIN
+                                                                // Start psa40.ms
+                                                                TESTFIELD("Invoicing Qty. per UOM",1);
+                                                                VALIDATE("Invoicing Quantity","Invoicing Quantity (Base)");
+                                                                // Stop psa40.ms
+                                                              END;
+
+                                                   CaptionML=[DEU=Abrechnungsmenge (Basis);
+                                                              ENU=Invoicing Quantity (Base)];
+                                                   DecimalPlaces=0:5 }
+    { 30  ;   ;Posting Group       ;Code20        ;TableRelation=IF (Type=CONST(Item)) "Inventory Posting Group";
+                                                   CaptionML=[DEU=Buchungsgruppe;
+                                                              ENU=Posting Group];
+                                                   Editable=No }
+    { 31  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(1,"Shortcut Dimension 1 Code");
+                                                              END;
+
+                                                   CaptionML=[DEU=Shortcutdimensionscode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 32  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(2,"Shortcut Dimension 2 Code");
+                                                              END;
+
+                                                   CaptionML=[DEU=Shortcutdimensionscode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   CaptionClass='1,2,2' }
+    { 33  ;   ;Work Type Code      ;Code10        ;TableRelation="Work Type";
+                                                   OnValidate=VAR
+                                                                ResourceLoc@5025852 : Record 156;
+                                                                WorkTypeLoc@5025851 : Record 200;
+                                                                ResourceUnitofMeasureLoc@5025850 : Record 205;
+                                                              BEGIN
+                                                                IF (Type = Type::Resource) AND
+                                                                   ("No." <> '')
+                                                                THEN BEGIN
+                                                                  IF WorkTypeLoc.GET("Work Type Code") THEN BEGIN
+                                                                    IF WorkTypeLoc."Unit of Measure Code" <> '' THEN BEGIN
+                                                                      "Unit of Measure Code" := WorkTypeLoc."Unit of Measure Code";
+                                                                      IF ResourceUnitofMeasureLoc.GET("No.","Unit of Measure Code") THEN BEGIN
+                                                                        "Qty. per Unit of Measure" := ResourceUnitofMeasureLoc."Qty. per Unit of Measure";
+                                                                      END;
+                                                                    END ELSE BEGIN
+                                                                      ResourceLoc.GET("No.");
+                                                                      "Unit of Measure Code" := ResourceLoc."Base Unit of Measure";
+                                                                      VALIDATE("Unit of Measure Code");
+                                                                    END;
+                                                                    IF WorkTypeLoc."Invoicing Unit of Measure Code" <> '' THEN BEGIN
+                                                                      "Invoicing Unit of Measure Code" := WorkTypeLoc."Invoicing Unit of Measure Code";
+                                                                      IF ResourceUnitofMeasureLoc.GET("No.","Invoicing Unit of Measure Code") THEN BEGIN
+                                                                        "Invoicing Qty. per UOM" := ResourceUnitofMeasureLoc."Qty. per Unit of Measure";
+                                                                      END;
+                                                                    END ELSE BEGIN
+                                                                      ResourceLoc.GET("No.");
+                                                                      "Invoicing Unit of Measure Code" := ResourceLoc."Base Unit of Measure";
+                                                                      VALIDATE("Invoicing Unit of Measure Code");
+                                                                    END;
+                                                                  END ELSE BEGIN
+                                                                    ResourceLoc.GET("No.");
+                                                                    "Unit of Measure Code" := ResourceLoc."Base Unit of Measure";
+                                                                  END;
+
+                                                                  FindUnitCost(FIELDNO("Work Type Code"));
+                                                                  FindPrice(FIELDNO("Work Type Code"));
+
+                                                                  VALIDATE(Quantity);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Arbeitstypencode;
+                                                              ENU=Work Type Code] }
+    { 34  ;   ;Price Group Code    ;Code10        ;TableRelation="Customer Price Group";
+                                                   OnValidate=BEGIN
+                                                                // START PSA047.stw
+                                                                GetJobDocumentHeader;
+                                                                IF (Type = Type::Item) AND
+                                                                   ("No." <> '')
+                                                                THEN BEGIN
+                                                                  SalesPriceCalcMgt.FindJobDocumentLinePrice(JobDocumentHeader,Rec,FIELDNO("Price Group Code"));
+                                                                END;
+                                                                // STOP PSA047.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=Preisgruppencode;
+                                                              ENU=Price Group Code] }
+    { 35  ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnValidate=BEGIN
+                                                                // START PSA054.stw
+                                                                DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+                                                                // STOP PSA054.stw
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              // START PSA054.stw
+                                                              ShowDimensions;
+                                                              // STOP PSA054.stw
+                                                            END;
+
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Description=PSA042;
+                                                   Editable=No }
+    { 37  ;   ;Appl.-to Item Entry ;Integer       ;TableRelation="Item Ledger Entry";
+                                                   OnLookup=BEGIN
+                                                              TESTFIELD(Type,Type::Item);
+                                                              SelectItemEntry(FIELDNO("Appl.-to Item Entry"));
+                                                            END;
+
+                                                   CaptionML=[DEU=Ausgleich mit Artikelposten;
+                                                              ENU=Appl.-to Item Entry] }
+    { 45  ;   ;Phase Code          ;Code10        ;TableRelation=Phase;
+                                                   CaptionML=[DEU=HauptaktivitÑtscode;
+                                                              ENU=Phase Code] }
+    { 46  ;   ;Task Code           ;Code10        ;TableRelation=Task;
+                                                   CaptionML=[DEU=UnteraktivitÑtscode;
+                                                              ENU=Task Code] }
+    { 47  ;   ;Step Code           ;Code10        ;TableRelation=Step.Code WHERE (Job No.=FIELD(Job No.));
+                                                   CaptionML=[DEU=TeilaktivitÑtscode;
+                                                              ENU=Step Code] }
+    { 60  ;   ;Invoicing Type      ;Option        ;CaptionML=[DEU=Abrechnungsart;
+                                                              ENU=Invoicing Type];
+                                                   OptionCaptionML=[DEU=" ,nach Aufwand,Festpreis,ohne Berechnung,Meilenstein,Fortschritt,RK-Pauschale,Paketabrechnung";
+                                                                    ENU=" ,on Cost,Fixed Price,without Calc.,Milestone,POC,TC Fixed Rate,Package Invoice"];
+                                                   OptionString=[ ,on Cost,Fixed Price,without Calc.,Milestone,POC,TC Fixed Rate,Package Invoice];
+                                                   Editable=No }
+    { 61  ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
+                                                              ENU=Entry Type];
+                                                   OptionCaptionML=[DEU=Usage,Sale;
+                                                                    ENU=Usage,Sale];
+                                                   OptionString=Usage,Sale;
+                                                   Editable=No }
+    { 62  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code];
+                                                   Editable=No }
+    { 63  ;   ;Profit %            ;Decimal       ;OnValidate=BEGIN
+                                                                IF "Profit %" <> 100 THEN BEGIN
+                                                                  "Unit Price (LCY)" := ROUND("Unit Cost (LCY)" * 100 / (100 - "Profit %"),0.00001)
+                                                                END ELSE BEGIN
+                                                                  "Unit Price (LCY)" := 0;
+                                                                END;
+                                                                CalcTotalPrice;
+                                                              END;
+
+                                                   CaptionML=[DEU=DB %;
+                                                              ENU=Profit %];
+                                                   DecimalPlaces=0:5;
+                                                   MaxValue=100 }
+    { 66  ;   ;Post Job Entry Only ;Boolean       ;CaptionML=[DEU=Nur Projektposten;
+                                                              ENU=Post Job Entry Only];
+                                                   Editable=No }
+    { 75  ;   ;Recurring Method    ;Option        ;CaptionML=[DEU=Wiederholungsart;
+                                                              ENU=Recurring Method];
+                                                   OptionCaptionML=[DEU=,Fixed,Variable;
+                                                                    ENU=,Fixed,Variable];
+                                                   OptionString=,Fixed,Variable;
+                                                   BlankZero=Yes }
+    { 76  ;   ;Expiration Date     ;Date          ;CaptionML=[DEU=Ablaufdatum;
+                                                              ENU=Expiration Date] }
+    { 77  ;   ;Recurring Frequency ;Code20        ;CaptionML=[DEU=Wiederholungsrate;
+                                                              ENU=Recurring Frequency];
+                                                   DateFormula=Yes }
+    { 79  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
+                                                   CaptionML=[DEU=GeschÑftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group] }
+    { 80  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
+                                                   CaptionML=[DEU=Produktbuchungsgruppe;
+                                                              ENU=Gen. Prod. Posting Group] }
+    { 81  ;   ;Transaction Type    ;Code10        ;TableRelation="Transaction Type";
+                                                   CaptionML=[DEU=Art des GeschÑftes;
+                                                              ENU=Transaction Type] }
+    { 82  ;   ;Transport Method    ;Code10        ;TableRelation="Transport Method";
+                                                   CaptionML=[DEU=Verkehrszweig;
+                                                              ENU=Transport Method] }
+    { 83  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=LÑnder-/Regionscode;
+                                                              ENU=Country/Region Code] }
+    { 86  ;   ;EntryExitPoint      ;Code10        ;TableRelation="Entry/Exit Point";
+                                                   CaptionML=[DEU=Hafen;
+                                                              ENU=EntryExitPoint] }
+    { 87  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 88  ;   ;External Document No.;Code20       ;CaptionML=[DEU=Externe Belegnummer;
+                                                              ENU=External Document No.] }
+    { 89  ;   ;Area                ;Code10        ;TableRelation=Area;
+                                                   CaptionML=[DEU=Bundesland;
+                                                              ENU=Area] }
+    { 90  ;   ;Transaction Specification;Code10   ;TableRelation="Transaction Specification";
+                                                   CaptionML=[DEU=Verfahren;
+                                                              ENU=Transaction Specification] }
+    { 92  ;   ;Posting No. Series  ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Buchungsnr. Serie;
+                                                              ENU=Posting No. Series] }
+    { 93  ;   ;Source Currency Code;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Urspr.-WÑhrungscode;
+                                                              ENU=Source Currency Code];
+                                                   Editable=No }
+    { 94  ;   ;Source Currency Total Cost;Decimal ;CaptionML=[DEU=Urspr.-WÑhrung Einstandsbetrag;
+                                                              ENU=Source Currency Total Cost];
+                                                   Editable=No }
+    { 95  ;   ;Source Currency Total Price;Decimal;CaptionML=[DEU=Urspr.-WÑhrung Verkaufsbetrag;
+                                                              ENU=Source Currency Total Price];
+                                                   Editable=No }
+    { 96  ;   ;Shipment Date       ;Date          ;CaptionML=[DEU=Lieferdatum;
+                                                              ENU=Shipment Date] }
+    { 97  ;   ;Gross Weight        ;Decimal       ;CaptionML=[DEU=Bruttogewicht;
+                                                              ENU=Gross Weight];
+                                                   DecimalPlaces=0:5 }
+    { 98  ;   ;Net Weight          ;Decimal       ;CaptionML=[DEU=Nettogewicht;
+                                                              ENU=Net Weight];
+                                                   DecimalPlaces=0:5 }
+    { 100 ;   ;Unit Volume         ;Decimal       ;CaptionML=[DEU=Volumen;
+                                                              ENU=Unit Volume];
+                                                   DecimalPlaces=0:5 }
+    { 150 ;   ;Quantity to perform ;Decimal       ;OnValidate=BEGIN
+                                                                // start psa32.MS
+                                                                // IF "Quantity to perform"+"Quantity performed (Base)">Quantity THEN
+                                                                //   ERROR(Text002,Quantity-"Quantity performed (Base)");
+                                                                IF "Quantity to perform" + "Quantity performed" > Quantity THEN
+                                                                  ERROR(Text002,Quantity-"Quantity performed");
+                                                                // stop psa32.MS
+
+                                                                "Quantity to perform (Base)" := CalcBaseQty("Quantity to perform");
+
+                                                                VALIDATE(Chargeable);
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge zu leisten;
+                                                              ENU=Quantity to perform];
+                                                   DecimalPlaces=0:5 }
+    { 151 ;   ;Quantity to perform (Base);Decimal ;CaptionML=[DEU=Menge zu leisten (Basis);
+                                                              ENU=Quantity to perform (Base)];
+                                                   DecimalPlaces=0:5 }
+    { 155 ;   ;Outstanding Amount (LCY);Decimal   ;CaptionML=[DEU=Restauftragsbetrag (MW);
+                                                              ENU=Outstanding Amount (LCY)];
+                                                   Editable=No }
+    { 156 ;   ;Work Package Code   ;Code20        ;TableRelation="Work Package";
+                                                   OnValidate=BEGIN
+                                                                CreateDim(DATABASE::"Work Package","Work Package Code",
+                                                                  DimMgt.TypeToTableID2(Type),"No.",
+                                                                  DATABASE::Job,"Job No.");
+
+                                                                ConnectWithBudgetLine;
+                                                              END;
+
+                                                   CaptionML=[DEU=Arbeitspaketcode;
+                                                              ENU=Work Package Code] }
+    { 163 ;   ;Budget Line No.     ;Integer       ;OnValidate=VAR
+                                                                ErrorTextLoc@5025850 : Text;
+                                                              BEGIN
+                                                                IF "Budget Line No." <> 0 THEN BEGIN
+                                                                  IF NOT FindPSPAndBudgetLine.TestConnectedBudget(
+                                                                     "Job No.","Work Package Code","Phase Code","Task Code","Step Code","Budget Line No.",
+                                                                     FORMAT(Type),
+                                                                     Type,"No.","Variant Code",
+                                                                     PSAJobBudgLine,
+                                                                     ErrorTextLoc)
+                                                                  THEN BEGIN
+                                                                    ERROR(ErrorTextLoc);
+                                                                  END;
+
+                                                                  VALIDATE("Invoicing Type",PSAJobBudgLine."Invoicing Type");
+                                                                  // Start psa39.mr
+                                                                  CreateDim(DimMgt.TypeToTableID2(Type),"No.",
+                                                                    DATABASE::Job,"Job No.",
+                                                                    DATABASE::"Work Package","Work Package Code");
+                                                                  // Stop psa39.mr
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              PSAJobPSPLineLoc@5025850 : Record 5026264;
+                                                              JobLoc@5025852 : Record 167;
+                                                              ErrorTextLoc@5025851 : Text;
+                                                            BEGIN
+                                                              IF NOT FindPSPAndBudgetLine.FindJobAndPSPLine(
+                                                                 "Job No.","Work Package Code","Phase Code","Task Code","Step Code",JobLoc,PSAJobPSPLineLoc,ErrorTextLoc)
+                                                              THEN BEGIN
+                                                                ERROR(ErrorTextLoc);
+                                                              END;
+                                                              IF FindPSPAndBudgetLine.ChooseBudgLineForPSPLine(
+                                                                 PSAJobPSPLineLoc,
+                                                                 Type,"No.","Variant Code",
+                                                                 "Budget Line No.",
+                                                                 PSAJobBudgLine)
+                                                              THEN BEGIN
+                                                                VALIDATE("Budget Line No.",PSAJobBudgLine."Line No.");
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Budgetzeilennr.;
+                                                              ENU=Budget Line No.] }
+    { 170 ;No ;Job To-Do No.       ;Code20        ;ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Projektaufgabennr.;
+                                                              ENU=Job To-Do No.];
+                                                   Description=Enable For Historical Reasons }
+    { 171 ;No ;To-do Structuring 1 Code;Code20    ;CaptionML=[DEU=Aufgabengliederung 1 Code;
+                                                              ENU=To-do Structuring 1 Code];
+                                                   Description=Enable For Historical Reasons;
+                                                   Editable=No }
+    { 172 ;No ;To-do Structuring 2 Code;Code20    ;CaptionML=[DEU=Aufgabengliederung 2 Code;
+                                                              ENU=To-do Structuring 2 Code];
+                                                   Description=Enable For Historical Reasons;
+                                                   Editable=No }
+    { 173 ;No ;Job To-Do Deduction %;Decimal      ;CaptionML=[DEU=Projektaufgabe Abrech. %;
+                                                              ENU=Job To-Do Deduction %];
+                                                   Description=Enable For Historical Reasons;
+                                                   Editable=No }
+    { 174 ;No ;Job To-Do Chargeable;Boolean       ;CaptionML=[DEU=Projektaufgabe Fakturierbar;
+                                                              ENU=Job To-Do Chargeable];
+                                                   Description=Enable For Historical Reasons;
+                                                   Editable=No }
+    { 175 ;No ;Job To-Do Progress  ;Integer       ;CaptionML=[DEU=Projektaufgabenfortschritt %;
+                                                              ENU=Job To-Do Progress %];
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   Description=Enable For Historical Reasons }
+    { 179 ;   ;Job Inventory (Base);Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Item Ledger Entry"."Remaining Quantity" WHERE (Item No.=FIELD(No.),
+                                                                                                                   Variant Code=FIELD(Variant Code),
+                                                                                                                   Location Code=FIELD(Location Code),
+                                                                                                                   Job No.=FIELD(Job No.),
+                                                                                                                   Work Package Code=FIELD(Work Package Code),
+                                                                                                                   Phase Code=FIELD(Phase Code),
+                                                                                                                   Task Code=FIELD(Task Code),
+                                                                                                                   Step Code=FIELD(Step Code),
+                                                                                                                   Budget Line No.=FIELD(Budget Line No.)));
+                                                   CaptionML=[DEU=Projektlagerbestand (Basis);
+                                                              ENU=Job Inventory (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 180 ;   ;Cost Factor         ;Decimal       ;CaptionML=[DEU=Kostenfaktor;
+                                                              ENU=Cost Factor];
+                                                   Editable=No }
+    { 181 ;   ;Fixed Job Price     ;Boolean       ;CaptionML=[DEU=Fester Projektpreis;
+                                                              ENU=Fixed Job Price] }
+    { 182 ;   ;Line Discount %     ;Decimal       ;OnValidate=BEGIN
+                                                                // Start psa29.mr
+                                                                IF Type = 3 THEN
+                                                                  ERROR(Text005);
+                                                                // Stop psa29.mr
+
+                                                                CalcTotalPrice;
+                                                              END;
+
+                                                   CaptionML=[DEU=Zeilenrabatt %;
+                                                              ENU=Line Discount %];
+                                                   Editable=No }
+    { 183 ;   ;Line Discount Amount (LCY);Decimal ;CaptionML=[DEU=Zeilenrabattbetrag (MW);
+                                                              ENU=Line Discount Amount (LCY)];
+                                                   Editable=No }
+    { 184 ;   ;Line Discount Amount;Decimal       ;CaptionML=[DEU=Zeilenrabattbetrag;
+                                                              ENU=Line Discount Amount];
+                                                   Editable=No }
+    { 185 ;   ;Unit Price          ;Decimal       ;OnValidate=BEGIN
+                                                                IF Type = 3 THEN
+                                                                  ERROR(Text005);
+
+                                                                UpdateSalesPriceLCY;
+
+                                                                IF (CurrFieldNo = 185) AND "Fixed Job Price" THEN
+                                                                  IF NOT CONFIRM(Text004,FALSE) THEN BEGIN
+                                                                    "Unit Price (LCY)" := xRec."Unit Price (LCY)";
+                                                                    "Unit Price" := xRec."Unit Price";
+                                                                    EXIT;
+                                                                  END;
+
+                                                                CalcTotalPrice;
+                                                                CalcRemainingAmount;
+                                                                CalcProfitPct;
+                                                              END;
+
+                                                   CaptionML=[DEU=VK-Preis;
+                                                              ENU=Unit Price];
+                                                   MinValue=0;
+                                                   Editable=No;
+                                                   AutoFormatType=2 }
+    { 186 ;   ;Total Price         ;Decimal       ;CaptionML=[DEU=Verkaufsbetrag;
+                                                              ENU=Total Price];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 200 ;   ;No Usage Posting    ;Boolean       ;OnValidate=BEGIN
+                                                                TestReleased;
+
+                                                                // Start psa26.mr
+                                                                CheckItemAvailable;
+                                                                // Stop psa26.mr
+                                                              END;
+
+                                                   CaptionML=[DEU=Keine Verbrauchsbuchung;
+                                                              ENU=No Usage Posting] }
+    { 204 ;   ;Completely Shipped  ;Boolean       ;CaptionML=[DEU=Komplett geliefert;
+                                                              ENU=Completely Shipped] }
+    { 605 ;   ;To-Do No.           ;Code10        ;OnLookup=VAR
+                                                              JobBudgetLineLoc@5025850 : Record 5026261;
+                                                            BEGIN
+                                                              IF "To-Do No." = '' THEN BEGIN
+                                                                EXIT;
+                                                              END;
+                                                              JobBudgetLineLoc.SETCURRENTKEY("To-Do No.",Active);
+                                                              JobBudgetLineLoc.SETRANGE("To-Do No.","To-Do No.");
+                                                              JobBudgetLineLoc.SETRANGE(Active,TRUE);
+                                                              PAGE.RUNMODAL(0,JobBudgetLineLoc);
+                                                            END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Aufgabennr.;
+                                                              ENU=To-Do No.];
+                                                   Editable=No }
+    { 1023;   ;Job Invoice Currency Code;Code10   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Job."Invoice Currency Code" WHERE (No.=FIELD(Job No.)));
+                                                   TableRelation=Currency;
+                                                   CaptionML=[DEU=ProjektabrechnungswÑhrung;
+                                                              ENU=Job Invoice Currency Code];
+                                                   Editable=No }
+    { 1024;   ;Invoice Currency Date;Date         ;CaptionML=[DEU=AbrechnungswÑhrungsdatum;
+                                                              ENU=Invoice Currency Date];
+                                                   Editable=No }
+    { 1025;   ;Invoice Currency Factor;Decimal    ;CaptionML=[DEU=AbrechnungswÑhrungsfaktor;
+                                                              ENU=Invoice Currency Factor];
+                                                   DecimalPlaces=0:15;
+                                                   MinValue=0;
+                                                   Editable=No }
+    { 5402;   ;Variant Code        ;Code10        ;TableRelation=IF (Type=CONST(Item)) "Item Variant".Code WHERE (Item No.=FIELD(No.));
+                                                   OnValidate=VAR
+                                                                ItemVariantLoc@5025850 : Record 5401;
+                                                              BEGIN
+                                                                // start psa21.ms
+                                                                CheckItemAvailable;
+                                                                // stop psa21.ms
+
+                                                                IF "Variant Code" = '' THEN
+                                                                  EXIT;
+
+                                                                TESTFIELD(Type,Type::Item);
+
+                                                                ItemVariantLoc.GET("No.","Variant Code");
+                                                                Description := ItemVariantLoc.Description;
+                                                                "Description 2" := ItemVariantLoc."Description 2";
+
+                                                                GetJobDocumentHeader;
+                                                                IF JobDocumentHeader."Language Code" <> '' THEN
+                                                                  GetItemTranslation;
+
+                                                                // START PSA047.stw
+                                                                PurchPriceCalcMgt.FindJobDocumentLinePrice(JobDocumentHeader,Rec,FIELDNO("Variant Code"));
+                                                                SalesPriceCalcMgt.FindJobDocumentLinePrice(JobDocumentHeader,Rec,FIELDNO("Variant Code"));
+                                                                // STOP PSa047.stw
+                                                                ConnectWithBudgetLine;
+                                                              END;
+
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 5403;   ;Bin Code            ;Code20        ;OnValidate=VAR
+                                                                LocationLoc@5025851 : Record 14;
+                                                                WMSManagement@5025850 : Codeunit 7302;
+                                                              BEGIN
+                                                                // start psa33.MS
+                                                                // TestReleased;  (must be able to change when Status::Released to do it in CU7324 "Whse Activity Post")
+                                                                // stop psa33.MS
+
+                                                                IF "Bin Code" <> '' THEN
+                                                                  IF Quantity >= 0 THEN
+                                                                    WMSManagement.FindBinContent("Location Code","Bin Code","No.","Variant Code",'')
+                                                                  ELSE
+                                                                    WMSManagement.FindBin("Location Code","Bin Code",'');
+
+                                                                TESTFIELD("Location Code");
+
+                                                                IF (Type = Type::Item) AND ("Bin Code" <> '') THEN BEGIN
+                                                                  IF NOT LocationLoc.GET("Location Code") THEN
+                                                                    CLEAR(LocationLoc);
+                                                                  LocationLoc.TESTFIELD("Bin Mandatory");
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              WMSManagement@5025850 : Codeunit 7302;
+                                                              BinCode@5025851 : Code[20];
+                                                            BEGIN
+                                                              IF Quantity >= 0 THEN BEGIN
+                                                                BinCode := WMSManagement.BinContentLookUp("Location Code","No.","Variant Code",'',"Bin Code")
+                                                              END ELSE BEGIN
+                                                                BinCode := WMSManagement.BinLookUp("Location Code","No.","Variant Code",'');
+                                                              END;
+
+                                                              IF BinCode <> '' THEN BEGIN
+                                                                VALIDATE("Bin Code",BinCode);
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Lagerplatzcode;
+                                                              ENU=Bin Code] }
+    { 5404;   ;Qty. per Unit of Measure;Decimal   ;InitValue=1;
+                                                   CaptionML=[DEU=Menge pro Einheit;
+                                                              ENU=Qty. per Unit of Measure];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 5410;   ;Quantity (Base)     ;Decimal       ;OnValidate=BEGIN
+                                                                TESTFIELD("Qty. per Unit of Measure",1);
+                                                                VALIDATE(Quantity,"Quantity (Base)");
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge (Basis);
+                                                              ENU=Quantity (Base)];
+                                                   DecimalPlaces=0:5 }
+    { 5420;   ;Quantity performed  ;Decimal       ;CaptionML=[DEU=Menge geleistet;
+                                                              ENU=Quantity performed];
+                                                   Editable=No }
+    { 5421;   ;Quantity performed (Base);Decimal  ;CaptionML=[DEU=Menge geleistet (Basis);
+                                                              ENU=Quantity performed (Base)];
+                                                   Editable=No }
+    { 5422;   ;Remaining Quantity  ;Decimal       ;OnValidate=BEGIN
+                                                                // start psa32.MS
+                                                                // "Remaining Qty. (Base)":=CalcBaseQty("Remaining Qty. (Base)");
+                                                                "Remaining Qty. (Base)" := CalcBaseQty("Remaining Quantity");
+                                                                // stop psa12.MS
+
+                                                                CalcRemainingAmount;
+                                                              END;
+
+                                                   CaptionML=[DEU=Restmenge;
+                                                              ENU=Remaining Quantity];
+                                                   Editable=No }
+    { 5423;   ;Remaining Qty. (Base);Decimal      ;CaptionML=[DEU=Restmenge (Basis);
+                                                              ENU=Remaining Qty. (Base)];
+                                                   Editable=No }
+    { 5750;   ;Whse. Outstanding Qty. (Base);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Warehouse Shipment Line"."Qty. Outstanding (Base)" WHERE (Source Type=CONST(5025921),
+                                                                                                                              Source Subtype=FIELD(Document Type),
+                                                                                                                              Source No.=FIELD(Document No.),
+                                                                                                                              Source Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Warenausgangrestmenge (Basis);
+                                                              ENU=Whse. Outstanding Qty. (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 5751;   ;Position No.        ;Code20        ;CaptionML=[DEU=Positionsnr.;
+                                                              ENU=Position No.] }
+    { 5752;   ;Totaling            ;Text30        ;OnValidate=BEGIN
+                                                                // Start pSA32.rd
+                                                                IF NOT (Type IN [Type::"Begin-Total"]) THEN BEGIN
+                                                                  FIELDERROR(Type);
+                                                                END;
+                                                                CALCFIELDS(Subtotal);
+                                                                // Stop psa32.rd
+                                                              END;
+
+                                                   CaptionML=[DEU=ZusammenzÑhlung;
+                                                              ENU=Totaling] }
+    { 5753;   ;Indention           ;Integer       ;CaptionML=[DEU=EinrÅckung;
+                                                              ENU=Indention] }
+    { 5754;   ;Subtotal            ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Job Document Line"."Total Price (LCY)" WHERE (Document Type=FIELD(Document Type),
+                                                                                                                  Document No.=FIELD(Document No.),
+                                                                                                                  Line No.=FIELD(FILTER(Totaling))));
+                                                   CaptionML=[DEU=Zwischensumme;
+                                                              ENU=Subtotal];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 5756;   ;SubtotalTotalCost   ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Job Document Line"."Total Cost (LCY)" WHERE (Document Type=FIELD(Document Type),
+                                                                                                                 Document No.=FIELD(Document No.),
+                                                                                                                 Line No.=FIELD(FILTER(Totaling))));
+                                                   CaptionML=[DEU=Zwischensumme Kosten;
+                                                              ENU=Subtotal TotalCost];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+  }
+  KEYS
+  {
+    {    ;Document Type,Document No.,Line No.     ;SumIndexFields=Total Price (LCY),Total Cost (LCY);
+                                                   Clustered=Yes }
+    {    ;Job No.,Shipment Date                   ;MaintainSIFTIndex=No }
+    {    ;Work Package Code                        }
+    {    ;Document Type,Job No.,Work Package Code,Phase Code,Task Code,Step Code,Budget Line No.;
+                                                   SumIndexFields=Remaining Qty. (Base) }
+    {    ;Document Type,Document No.,Location Code }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@5025866 : TextConst 'DEU=Sie kînnen %1 nicht Ñndern, wenn %2 %3 ist.;ENU=You cannot change %1 when %2 is %3.';
+      Text002@5025867 : TextConst 'DEU=Sie kînnen nicht mehr als %1 Basiseinheiten leisten;ENU=You cannot perform more than %1 Base Units.';
+      JobDocumentHeader@5025862 : Record 5025920;
+      GLSetup@5025875 : Record 98;
+      Location@5025863 : Record 14;
+      PSAJobBudgLine@5025876 : Record 5026261;
+      WhseValidateSourceLine@5025851 : Codeunit 5777;
+      ItemCheckAvail@5025864 : Codeunit 311;
+      UnitOfMeasureMgt@5025865 : Codeunit 5402;
+      DimMgt@5025868 : Codeunit 408;
+      PurchPriceCalcMgt@5025872 : Codeunit 7010;
+      SalesPriceCalcMgt@5025873 : Codeunit 7000;
+      ReserveJobShipmentLine@5025858 : Codeunit 5025918;
+      FindPSPAndBudgetLine@5025877 : Codeunit 5026226;
+      GLSetupRead@5025874 : Boolean;
+      Text004@5025879 : TextConst 'DEU=ACHTUNG: Es handelt sich hierbei um einen festen Projektverkaufspreis!\Wollen Sie diesen wirklich Ñndern?;ENU=ATTENTION: This is a fixed job price!\Do you realy want to change it?';
+      Text005@5025850 : TextConst 'DEU=Art muss Artikel, Ressource oder Sachkonto sein.;ENU=TYpe has to be Item, Resource or G/L Account.';
+
+    LOCAL PROCEDURE CalcBaseQty@5025867(Qty@5025850 : Decimal) : Decimal;
+    BEGIN
+      TESTFIELD("Qty. per Unit of Measure");
+      EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
+    END;
+
+    LOCAL PROCEDURE SelectItemEntry@5025863(CurrentFieldNoPar@5025850 : Integer);
+    VAR
+      ItemLedgerEntryLoc@5025851 : Record 32;
+    BEGIN
+      ItemLedgerEntryLoc.SETCURRENTKEY("Item No.","Variant Code",Open);
+      ItemLedgerEntryLoc.SETRANGE("Item No.","No.");
+      ItemLedgerEntryLoc.SETRANGE(Open,TRUE);
+      IF Quantity <> 0 THEN BEGIN
+        ItemLedgerEntryLoc.SETRANGE(Positive,Quantity > 0);
+      END;
+      IF PAGE.RUNMODAL(PAGE::"Item Ledger Entries",ItemLedgerEntryLoc) = ACTION::LookupOK THEN BEGIN
+        IF CurrentFieldNoPar = FIELDNO("Appl.-to Item Entry") THEN BEGIN
+          "Appl.-to Item Entry" := ItemLedgerEntryLoc."Entry No.";
+          "Location Code" := ItemLedgerEntryLoc."Location Code";
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcProfitPct@5025859();
+    BEGIN
+      IF "Unit Price (LCY)" <> 0 THEN BEGIN
+        "Profit %" := ROUND(100 * ("Unit Price (LCY)" - "Unit Cost (LCY)") / "Unit Price (LCY)",0.00001)
+      END ELSE BEGIN
+        "Profit %" := 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckItemAvailable@5025862();
+    VAR
+      ItemJournalLineLoc@5025850 : Record 83;
+    BEGIN
+      // Start psa26.mr
+      IF (CurrFieldNo <> 0) AND
+         (Type = Type::Item) AND
+         (Quantity > 0) AND
+         NOT "No Usage Posting"
+      THEN BEGIN
+        ItemJournalLineLoc."Item No." := "No.";
+        ItemJournalLineLoc."Entry Type" := ItemJournalLineLoc."Entry Type"::"Negative Adjmt.";
+        ItemJournalLineLoc."Location Code" := "Location Code";
+        ItemJournalLineLoc."Variant Code" := "Variant Code";
+        ItemJournalLineLoc."Bin Code" := "Bin Code";
+        ItemJournalLineLoc."Unit of Measure Code" := "Unit of Measure Code";
+        ItemJournalLineLoc."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+        ItemJournalLineLoc.Quantity := Quantity;
+        ItemCheckAvail.ItemJnlCheckLine(ItemJournalLineLoc);
+      END;
+      // Stop psa26.mr
+    END;
+
+    LOCAL PROCEDURE GetJobDocumentHeader@5025865();
+    BEGIN
+      TESTFIELD("Document No.");
+      JobDocumentHeader.GET("Document Type","Document No.");
+    END;
+
+    PROCEDURE CreateDim@5025877(Type1@5025858 : Integer;No1@5025859 : Code[20];Type2@5025860 : Integer;No2@5025861 : Code[20];Type3@5025866 : Integer;No3@5025865 : Code[20]);
+    VAR
+      SourceCodeSetupLoc@5025850 : Record 242;
+      TableID@5025863 : ARRAY [10] OF Integer;
+      No@5025864 : ARRAY [10] OF Code[20];
+    BEGIN
+      SourceCodeSetupLoc.GET;
+      TableID[1] := Type1;
+      No[1] := No1;
+      TableID[2] := Type2;
+      No[2] := No2;
+      TableID[3] := Type3;
+      No[3] := No3;
+
+      // START PSA057.stw
+      OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
+      // STOP PSA057.stw
+
+      "Shortcut Dimension 1 Code" := '';
+      "Shortcut Dimension 2 Code" := '';
+
+      GetJobDocumentHeader;
+
+      IF "Document Type" = "Document Type"::"Internal Job Order" THEN BEGIN
+        "Dimension Set ID" :=
+          DimMgt.GetDefaultDimID(
+            TableID,No,SourceCodeSetupLoc."Internal Job Order",
+            "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",
+            JobDocumentHeader."Dimension Set ID",DATABASE::Customer);
+      END ELSE BEGIN
+        "Dimension Set ID" :=
+          DimMgt.GetDefaultDimID(
+            TableID,No,SourceCodeSetupLoc."Job Shipment",
+            "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",
+            JobDocumentHeader."Dimension Set ID",DATABASE::Customer);
+      END;
+
+      DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+
+      // START PSA057.stw
+      OnAfterCreatedDimensionSet(Rec,CurrFieldNo);
+      // STOP PSA057.stw
+    END;
+
+    LOCAL PROCEDURE ValidateShortcutDimCode@5025855(FieldNumberPar@5025850 : Integer;VAR ShortcutDimCodeVar@5025851 : Code[20]);
+    BEGIN
+      // START PSA041.stw
+      DimMgt.ValidateShortcutDimValues(FieldNumberPar,ShortcutDimCodeVar,"Dimension Set ID");
+      // STOP PSA041.stw
+    END;
+
+    PROCEDURE ShowDimensions@5025876();
+    BEGIN
+      // START PSA041.stw
+      "Dimension Set ID" :=
+        DimMgt.EditDimensionSet2(
+        "Dimension Set ID",STRSUBSTNO('%1 %2 %3 %4',TABLECAPTION,"Document Type","Document No.","Line No."),
+        "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+      // STOP PSA041.stw
+    END;
+
+    LOCAL PROCEDURE FindUnitCost@5025860(CalledByFieldNo@5025850 : Integer);
+    BEGIN
+      // START PSA047.stw
+      GetJobDocumentHeader;
+      PurchPriceCalcMgt.FindJobDocumentLinePrice(JobDocumentHeader,Rec,CalledByFieldNo);
+      // STOP PSA047.stw
+    END;
+
+    LOCAL PROCEDURE FindPrice@5025861(CalledByFieldNo@5025850 : Integer);
+    BEGIN
+      // START PSA047.stw
+      GetJobDocumentHeader;
+      SalesPriceCalcMgt.FindJobDocumentLinePrice(JobDocumentHeader,Rec,CalledByFieldNo);
+      // STOP PSA048.stw
+      UpdateSalesPriceLCY;
+    END;
+
+    LOCAL PROCEDURE GetGLSetup@5025866();
+    BEGIN
+      IF NOT GLSetupRead THEN
+        GLSetup.GET;
+      GLSetupRead := TRUE;
+    END;
+
+    PROCEDURE OpenItemTrackingLines@5025872();
+    BEGIN
+      TESTFIELD(Type,Type::Item);
+      TESTFIELD("No.");
+      TESTFIELD("Quantity (Base)");
+
+      ReserveJobShipmentLine.CallItemTracking(Rec);
+    END;
+
+    LOCAL PROCEDURE GetDefaultBin@5025868();
+    VAR
+      WMSManagement@5025850 : Codeunit 7302;
+    BEGIN
+      IF Type <> Type::Item THEN BEGIN
+        EXIT;
+      END;
+
+      IF (Quantity * xRec.Quantity > 0) AND
+         ("No." = xRec."No.") AND
+         ("Location Code" = xRec."Location Code") AND
+         ("Variant Code" = xRec."Variant Code")
+      THEN BEGIN
+        EXIT;
+      END;
+
+      "Bin Code" := '';
+
+      IF ("Location Code" <> '') AND
+         ("No." <> '')
+      THEN BEGIN
+        GetLocation("Location Code");
+        IF Location."Bin Mandatory" AND NOT Location."Directed Put-away and Pick" THEN
+          WMSManagement.GetDefaultBin("No.","Variant Code","Location Code","Bin Code");
+      END;
+    END;
+
+    LOCAL PROCEDURE GetLocation@5025869(LocationCode@5025850 : Code[10]);
+    BEGIN
+      IF LocationCode = '' THEN BEGIN
+        CLEAR(Location)
+      END ELSE BEGIN
+        IF Location.Code <> LocationCode THEN BEGIN
+          Location.GET(LocationCode);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetItemTranslation@5025857();
+    VAR
+      ItemTranslationLoc@5025850 : Record 30;
+    BEGIN
+      GetJobDocumentHeader;
+      IF ItemTranslationLoc.GET("No.","Variant Code",JobDocumentHeader."Language Code") THEN BEGIN
+        Description := ItemTranslationLoc.Description;
+        "Description 2" := ItemTranslationLoc."Description 2";
+      END;
+    END;
+
+    PROCEDURE ConnectWithBudgetLine@5025875();
+    VAR
+      EmptyPSAJobBudgetLineLoc@5025850 : Record 5026261;
+    BEGIN
+      // START PSA053.stw
+      IF ("Job No." <> '') AND
+         ("Work Package Code" <> '') AND
+         ("No." <> '') AND
+         ("Budget Line No." = 0)
+      THEN BEGIN
+        IF FindPSPAndBudgetLine.FindUniqueBudgetLine(
+             "Job No.","Work Package Code","Phase Code","Task Code","Step Code",Type,"No.","Variant Code",
+             PSAJobBudgLine)
+        THEN BEGIN
+          "Budget Line No." := PSAJobBudgLine."Line No.";
+          VALIDATE("Invoicing Type",PSAJobBudgLine."Invoicing Type");
+          CreateDim(DimMgt.TypeToTableID2(Type),"No.",
+            DATABASE::Job,"Job No.",
+            DATABASE::"Work Package","Work Package Code");
+          FindPSPAndBudgetLine.OnAfterConnectJobDocumentLineWithBudgetLine(Rec,TRUE,PSAJobBudgLine);
+        END ELSE BEGIN
+          "Budget Line No." := 0;
+          FindPSPAndBudgetLine.OnAfterConnectJobDocumentLineWithBudgetLine(Rec,FALSE,EmptyPSAJobBudgetLineLoc);
+        END;
+      END;
+      // STOP PSA053.stw
+    END;
+
+    LOCAL PROCEDURE CalcTotalPrice@5025850();
+    BEGIN
+      // Start psa35.mr, psa40.ms
+      IF "Line Discount %" <> 0 THEN BEGIN
+        // "Line Discount Amount (LCY)" := ROUND((Quantity * "Unit Price (LCY)") * "Line Discount %" / 100);  // psa40.ms
+        // "Line Discount Amount" := ROUND((Quantity * "Unit Price") * "Line Discount %" / 100)
+        "Line Discount Amount (LCY)" := ROUND(("Invoicing Quantity" * "Unit Price (LCY)") * "Line Discount %" / 100);
+        "Line Discount Amount" := ROUND(("Invoicing Quantity" * "Unit Price") * "Line Discount %" / 100) ; // psa40.ms
+      END ELSE BEGIN
+        "Line Discount Amount (LCY)" := 0;
+        "Line Discount Amount" := 0;
+      END;
+
+      // "Total Price (LCY)" := ROUND(Quantity * "Unit Price (LCY)" - "Line Discount Amount (LCY)");        // psa40.ms
+      // "Total Price" := ROUND(Quantity * "Unit Price" - "Line Discount Amount");
+      "Total Price (LCY)" := ROUND("Invoicing Quantity" * "Unit Price (LCY)" - "Line Discount Amount (LCY)");
+      "Total Price" := ROUND("Invoicing Quantity" * "Unit Price" - "Line Discount Amount");                 // psa40.ms
+      // Stop psa35.mr, psa40.ms
+    END;
+
+    PROCEDURE CalcRemainingAmount@5025864();
+    BEGIN
+      // START PSA047.stw
+      IF Quantity <> 0 THEN BEGIN
+        "Outstanding Amount (LCY)" := ROUND("Remaining Quantity" * ("Total Price (LCY)" / Quantity));
+      END ELSE BEGIN
+        "Outstanding Amount (LCY)" := 0;
+      END;
+      // STOP PSA047.stw
+    END;
+
+    LOCAL PROCEDURE TestReleased@5025851();
+    VAR
+      JobDocumentHeaderLoc@5025850 : Record 5025920;
+    BEGIN
+      // START PSA047.stw
+      IF JobDocumentHeaderLoc.GET("Document Type","Document No.") THEN BEGIN
+        JobDocumentHeaderLoc.TESTFIELD(Status,JobDocumentHeaderLoc.Status::Open);
+      END;
+      // STOP PSA047.stw
+    END;
+
+    LOCAL PROCEDURE ItemExists@5025853(ItemNo@5025851 : Code[20]) : Boolean;
+    VAR
+      ItemLoc@5025850 : Record 27;
+    BEGIN
+      IF Type = Type::Item THEN BEGIN
+        EXIT(ItemLoc.GET(ItemNo));
+      END;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE ShowJobDocumentTextLines@5025858(TextTypePar@5025850 : 'HeaderText,ExtText';JobDocumentLineNo@5025852 : Integer);
+    VAR
+      JobDocumentText@5025851 : Record 5026293;
+      C_PSA001Loc@5025853 : TextConst 'DEU=Sie mÅssen eine %1 einfÅgen.;ENU=You must insert a %1.';
+    BEGIN
+      // Start psa34.rd
+      IF JobDocumentLineNo = 0 THEN
+        ERROR(C_PSA001Loc,TABLECAPTION);
+      CASE TextTypePar OF
+        TextTypePar::HeaderText:
+          BEGIN
+            JobDocumentText.RESET;
+            JobDocumentText.FILTERGROUP(2);
+            JobDocumentText.SETRANGE("Document Type","Document Type");
+            JobDocumentText.SETRANGE("No.","Document No.");
+            JobDocumentText.SETRANGE("Document Line No.",JobDocumentLineNo);
+            JobDocumentText.SETRANGE(Position,TextTypePar);
+            PAGE.RUNMODAL(5026097,JobDocumentText);
+            JobDocumentText.FILTERGROUP(0);
+          END;
+        TextTypePar::ExtText:
+          BEGIN
+            JobDocumentText.RESET;
+            JobDocumentText.FILTERGROUP(2);
+            JobDocumentText.SETRANGE("Document Type","Document Type");
+            JobDocumentText.SETRANGE("No.","Document No.");
+            JobDocumentText.SETRANGE("Document Line No.",JobDocumentLineNo);
+            JobDocumentText.SETRANGE(Position,TextTypePar);
+            PAGE.RUNMODAL(5026097,JobDocumentText);
+            JobDocumentText.FILTERGROUP(0);
+          END;
+      END;
+      // Stop psa34.rd
+    END;
+
+    LOCAL PROCEDURE UpdateSalesPriceFCY@5025856();
+    VAR
+      CurrExchRate@5025850 : Record 330;
+      currencyLoc@5025851 : Record 4;
+    BEGIN
+      // START PSA047.stw
+      CALCFIELDS("Job Invoice Currency Code");
+      IF "Job Invoice Currency Code" <> '' THEN BEGIN
+        currencyLoc.Initialize("Job Invoice Currency Code");
+        InitInvCurrDate;
+        "Unit Price" :=
+          ROUND(
+           CurrExchRate.ExchangeAmtLCYToFCY(
+             "Invoice Currency Date","Job Invoice Currency Code",
+             "Unit Price (LCY)","Invoice Currency Factor"),
+             currencyLoc."Unit-Amount Rounding Precision");
+      END ELSE BEGIN
+        "Unit Price" := "Unit Price (LCY)";
+      END;
+      // STOP PSA047.stw
+    END;
+
+    PROCEDURE UpdateSalesPriceLCY@5025852();
+    VAR
+      CurrExchRate@5025850 : Record 330;
+      currencyLoc@5025851 : Record 4;
+    BEGIN
+      // START PSA047.stw
+      CALCFIELDS("Job Invoice Currency Code");
+      IF "Job Invoice Currency Code" <> '' THEN BEGIN
+        currencyLoc.Initialize('');
+        InitInvCurrDate;
+        "Unit Price (LCY)" :=
+          ROUND(
+           CurrExchRate.ExchangeAmtFCYToLCY(
+             "Invoice Currency Date","Job Invoice Currency Code",
+             "Unit Price","Invoice Currency Factor"),
+             currencyLoc."Unit-Amount Rounding Precision");
+      END ELSE
+        "Unit Price (LCY)" := "Unit Price";
+      // STOP PSA047.stw
+    END;
+
+    LOCAL PROCEDURE InitInvCurrDate@5025870();
+    BEGIN
+      // START PSA047.stw
+      IF "Invoice Currency Date" <> 0D THEN BEGIN
+        EXIT;
+      END;
+      GetJobDocumentHeader;
+      "Invoice Currency Date" := JobDocumentHeader."Posting Date";
+      IF "Invoice Currency Date" = 0D THEN BEGIN
+        "Invoice Currency Date" := WORKDATE;
+      END;
+      // STOP PSA047.stw
+    END;
+
+    PROCEDURE UpdateCurrencyFactor@5025874();
+    VAR
+      CurrExchRate@5025851 : Record 330;
+    BEGIN
+      // START PSA047.stw
+      CALCFIELDS("Job Invoice Currency Code");
+      IF "Job Invoice Currency Code" <> '' THEN BEGIN
+        "Invoice Currency Date" := 0D;
+        InitInvCurrDate;
+        "Invoice Currency Factor" := CurrExchRate.ExchangeRate("Invoice Currency Date","Job Invoice Currency Code");
+      END ELSE BEGIN
+        "Invoice Currency Factor" := 0;
+      END;
+      // STOP PSA047.stw
+    END;
+
+    LOCAL PROCEDURE CalcInvoicingBaseQty@5025854(Qty@5025850 : Decimal) : Decimal;
+    BEGIN
+      // Start psa40.ms
+      TESTFIELD("Invoicing Qty. per UOM");
+      EXIT(ROUND(Qty * "Invoicing Qty. per UOM",0.00001));
+      // Stop psa40.ms
+    END;
+
+    PROCEDURE ShowDocument@5025871();
+    BEGIN
+      // START PSA041.stw
+      GetJobDocumentHeader;
+      IF JobDocumentHeader."Receive Type" = JobDocumentHeader."Receive Type"::Customer THEN
+        PAGE.RUN(PAGE::"Job Shipment",JobDocumentHeader)
+      ELSE
+        PAGE.RUN(PAGE::"Job Vendor Shipment",JobDocumentHeader);
+      // STOP PSA041.stw
+    END;
+
+    PROCEDURE GetActivitySingleLine@5025873();
+    VAR
+      JobDocumentLineLoc@5025850 : Record 5025921;
+      GetActivityLoc@5025851 : Codeunit 5026220;
+    BEGIN
+      // START PSA048.stw
+      WITH JobDocumentLineLoc DO BEGIN
+        JobDocumentLineLoc := Rec;  //new
+        GetActivityLoc.GetActForJobDocumentLine(JobDocumentLineLoc);
+        CreateDim(
+          DATABASE::"Work Package","Work Package Code",
+          DimMgt.TypeToTableID2(Type),"No.",
+          DATABASE::Job,"Job No.");
+        Rec := JobDocumentLineLoc;
+      END;
+      // STOP PSA048.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@5025880(VAR JobDocumentLineVar@1000 : Record 5025921;FieldNoPar@1001 : Integer;VAR TableIDVar@1003 : ARRAY [10] OF Integer;VAR NoVar@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
+      // PSA057.stw: New Event
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreatedDimensionSet@5025879(VAR JobDocumentLineVar@5025850 : Record 5025921;CurrfieldNoPar@5025851 : Integer);
+    BEGIN
+      // PSA057.stw: New Event
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Job Document Line
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      mr   Michael Romano
+      ms
+      stw  Stephan Weidmann
+      dm   David Maravic
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      ...                               Old Descriptions Deleted
+      041 2012-07-10  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      042 2012-09-03  mr                new field "Job Inventory (Base)"
+      043 2013-02-28  stw               Test on Job No. on Insert;
+      044 2013-08-13  mr   218          PSP-Line Dim by TimeStamp
+      045 2014-02-27  stw  397          Delete Job To-Do No.
+      046 2015-02-12  stw               Harmonize Country -> Country/Region
+      047 2015-04-15  stw  710          Delete "Posting  Date"
+      048 2015-10-19  stw  903          Get Activity-Functions
+      049 2016-01-18  dde  987          call ReserveJobShipmentLine.VerifyChange in "Location Code" OnValidate Trigger
+      050 2016-02-04  dde  1077         increase field length from Code10 to Code20 for field 156 "Work Package Code"
+      051 2017-05-31  stw  QA           Documentation corrected
+      052 2017-09-06  dm   1694         OMA Tool suggestions applied
+      053 2017-09-29  stw  1717         New Publisher for Connect with Budget line
+      054 2017-10-17  stw  QA           OnValidate Of DimensionSetID
+      055 2018-04-10  dm   1932         Enlarged fields: Gen. Prod Posting Group, Posting No. Series to Code20 - Adapt to NAV2018
+      056 2018-08-31  stw  2016         Extended Field Gen Prod Posting grp to 20
+      057 2018-09-25  stw  2079         New Publisher in CreateDim
+      058 2019-06-14  dm   2238         Increased field length for fields:
+                                        - Description: Text50 -> Text100
+                                        - Unit of Measure: Text10 -> Text50
+      059 2019-11-13  dm   2380         New field: To-Do No. (ID 605)
+    }
+    END.
+  }
+}
+

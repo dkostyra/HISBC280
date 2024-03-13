@@ -1,0 +1,290 @@
+OBJECT XMLport 50200 Import HR Cockpit Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Personalstammdaten importieren;
+               ENU=Import HR Cockpit Data];
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+    OnInitXMLport=BEGIN
+                    //HIS028.dako++
+                    HISMgt.InsertSAPProtocol('HRDATA',0,0,'Incoming Request',0);
+                    COMMIT;
+                    iCounter := 0;
+                    //HIS028.dako--
+                  END;
+
+    OnPreXMLport=VAR
+                   UserSetupLoc@50000 : Record 91;
+                 BEGIN
+                 END;
+
+    OnPostXMLport=BEGIN
+                    //HIS028.dako++
+                    HISMgt.InsertSAPProtocol('HRDATA',0,0,STRSUBSTNO('%1 Records received',iCounter),IncHRHeaderNo);
+                    //HIS028.dako--
+                  END;
+
+    FieldDelimiter=<None>;
+    FieldSeparator=[;];
+    RecordSeparator=<CR/LF>;
+  }
+  ELEMENTS
+  {
+    { [{DD02D894-47E5-4848-869C-EA47D321730B}];  ;Root                ;Element ;Text     }
+
+    { [{20D0CEA9-D9E6-4EE9-BCC8-3FC2C6FBA001}];1 ;IncHrDataLine       ;Element ;Table   ;
+                                                  ReqFilterFields=Field1;
+                                                  VariableName=IncHrDataLine;
+                                                  SourceTable=Table50204;
+                                                  Import::OnAfterInitRecord=BEGIN
+                                                                              IF IncHRHeaderNo = 0 THEN BEGIN
+                                                                                IncHRDataHeader.INIT;
+                                                                                IncHRDataHeader.INSERT(TRUE);
+                                                                                IncHRHeaderNo := IncHRDataHeader."Entry No.";
+                                                                              END;
+
+                                                                              IncHrDataLine."Inc. G/L Data Header Entry No." := IncHRDataHeader."Entry No.";
+                                                                              IF LastLineNo = 0 THEN BEGIN
+                                                                                IncHrDataLine."Line No." := 10000;
+                                                                              END ELSE BEGIN
+                                                                                IncHrDataLine."Line No." := LastLineNo + 10000;
+                                                                              END;
+                                                                              LastLineNo := IncHrDataLine."Line No.";
+                                                                              BirthDateInput := '';
+                                                                              EmplDateInput := '';
+                                                                              BankNameInput := '';
+                                                                              InactiveDateInput := '';
+                                                                              SexInput := '';
+                                                                              CostCenterInput := '';
+                                                                              EmployeeNoInput := '';
+                                                                            END;
+
+                                                  Import::OnBeforeInsertRecord=BEGIN
+                                                                                 //HIS028.dako++
+                                                                                 iCounter += 1;
+                                                                                 //HIS028.dako--
+                                                                               END;
+                                                                                }
+
+    { [{D7751A0E-40F7-4C4D-9876-DFDD427CE7A7}];2 ;IncAccUnit          ;Element ;Text    ;
+                                                  VariableName=AccountUnitInput;
+                                                  DataType=Integer;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF AccountUnitInput <> SAPInterfaceSetup."Accounting Unit" THEN BEGIN
+                                                                                    IncHRDataHeader.Status := IncHRDataHeader.Status::Error;
+                                                                                    IncHrDataLine."Incoming Accounting Unit" := AccountUnitInput;
+                                                                                  END ELSE BEGIN
+                                                                                    IncHrDataLine."Incoming Accounting Unit" := AccountUnitInput;
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{55F7BA0D-381D-4713-9117-8F7836EF29D3}];2 ;EmployeeNo          ;Element ;Text    ;
+                                                  VariableName=EmployeeNoInput;
+                                                  DataType=Code;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF EmployeeNoInput <> '' THEN BEGIN
+                                                                                    IncHrDataLine."Employee No." := DELCHR(EmployeeNoInput,'<','0');
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{3ACC511A-160D-49A7-9E4D-8D926089BD0A}];2 ;Abbrev              ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  FieldValidate=No;
+                                                  SourceField=IncHrDataLine::Abbreviation }
+
+    { [{409E5A5A-7ACD-4257-99CE-9E00E8EF7736}];2 ;Sex                 ;Element ;Text    ;
+                                                  VariableName=SexInput;
+                                                  DataType=Option;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF SexInput <> '' THEN BEGIN
+                                                                                    CASE SexInput OF
+                                                                                      '0' :
+                                                                                        BEGIN
+                                                                                          IncHrDataLine.Sex := IncHrDataLine.Sex::" ";
+                                                                                        END;
+                                                                                      '1' :
+                                                                                        BEGIN
+                                                                                          IncHrDataLine.Sex := IncHrDataLine.Sex::Male;
+                                                                                        END;
+                                                                                      '2' :
+                                                                                        BEGIN
+                                                                                          IncHrDataLine.Sex := IncHrDataLine.Sex::Female;
+                                                                                        END;
+                                                                                    END;
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{91987083-749E-4C59-892B-EB81E6E50443}];2 ;FirstName           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  FieldValidate=No;
+                                                  SourceField=IncHrDataLine::First Name }
+
+    { [{6A9B7BB3-AE59-4976-A5BD-54AE49480443}];2 ;LastName            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  FieldValidate=No;
+                                                  SourceField=IncHrDataLine::Last Name }
+
+    { [{12934620-F66A-49B2-AAC8-7F59CB012784}];2 ;Street              ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  FieldValidate=No;
+                                                  SourceField=IncHrDataLine::Address }
+
+    { [{6A900FDB-340D-4440-925C-BA779BAF8D65}];2 ;Street2             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=IncHrDataLine::Address 2 }
+
+    { [{133FFA8E-260F-4916-8230-78665A8469A3}];2 ;PostCode            ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  FieldValidate=No;
+                                                  SourceField=IncHrDataLine::Post Code }
+
+    { [{CEF1E1CC-DD91-413D-9413-33DCCBACDBFF}];2 ;City                ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  FieldValidate=No;
+                                                  SourceField=IncHrDataLine::City }
+
+    { [{0DE0BD5C-D77B-4C73-85B8-2EA19E97FF4B}];2 ;Country             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  FieldValidate=No;
+                                                  SourceField=IncHrDataLine::Country/Region Code }
+
+    { [{03CCF5DE-B6D1-4EEA-9F56-0DAAFA21F026}];2 ;County              ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  FieldValidate=No;
+                                                  SourceField=IncHrDataLine::County }
+
+    { [{C2DD9ACD-68A0-4802-A03B-6DAF01AA9D0B}];2 ;BDay                ;Element ;Text    ;
+                                                  VariableName=BirthDateInput;
+                                                  DataType=Date;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF NOT IsEmptyDate(BirthDateInput) THEN BEGIN
+                                                                                    IncHrDataLine."Birth Date" := ConvertDate(BirthDateInput);
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{9AEA6207-27EF-4098-A7D1-1431F5886788}];2 ;EmploymentDate      ;Element ;Text    ;
+                                                  VariableName=EmplDateInput;
+                                                  DataType=Date;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF NOT IsEmptyDate(EmplDateInput) THEN BEGIN
+                                                                                    IncHrDataLine."Employment Date" := ConvertDate(EmplDateInput);
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{70A561E5-9095-45D6-B662-B17BE5370C3F}];2 ;BankName            ;Element ;Text    ;
+                                                  VariableName=BankNameInput;
+                                                  DataType=Text;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF BankNameInput <> '' THEN BEGIN
+                                                                                    IncHrDataLine."Bank Name" := COPYSTR(BankNameInput,1,50);
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{D008F62F-1642-4D5A-A737-01C78761D46F}];2 ;IBANCode            ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  FieldValidate=No;
+                                                  SourceField=IncHrDataLine::IBAN }
+
+    { [{988D5DD4-4711-4250-BA64-24A352660F18}];2 ;CostCenter          ;Element ;Text    ;
+                                                  VariableName=CostCenterInput;
+                                                  DataType=Code;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF CostCenterInput <> '' THEN BEGIN
+                                                                                    IncHrDataLine."Cost Center Code" := DELCHR(CostCenterInput,'<','0');
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{F44525AA-21A1-4E1B-833E-2086757D307F}];2 ;InteractivCode      ;Element ;Text    ;
+                                                  VariableName=InactiveDateInput;
+                                                  DataType=Date;
+                                                  MinOccurs=Zero;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF NOT IsEmptyDate(InactiveDateInput) THEN BEGIN
+                                                                                    IncHrDataLine."Inactive Date" := ConvertDate(InactiveDateInput);
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      SAPInterfaceSetup@50000 : Record 50200;
+      IncHRDataHeader@50001 : Record 50203;
+      LastLineNo@50002 : Integer;
+      IncHRHeaderNo@60000 : Integer;
+      HISMgt@60001 : Codeunit 50005;
+      iCounter@60002 : Integer;
+
+    LOCAL PROCEDURE ConvertDate@50008(InputDatePar@50000 : Text) : Date;
+    VAR
+      DayLoc@50003 : Integer;
+      MonthLoc@50002 : Integer;
+      YearLoc@50001 : Integer;
+    BEGIN
+      DayLoc := 0;
+      MonthLoc := 0;
+      YearLoc := 0;
+      EVALUATE(DayLoc,COPYSTR(InputDatePar,7,2));
+      EVALUATE(MonthLoc,COPYSTR(InputDatePar,5,2));
+      EVALUATE(YearLoc,COPYSTR(InputDatePar,1,4));
+      EXIT(DMY2DATE(DayLoc,MonthLoc,YearLoc));
+    END;
+
+    PROCEDURE ReturnNewEntryNo@50000() : Integer;
+    BEGIN
+      EXIT(IncHRDataHeader."Entry No.");
+    END;
+
+    LOCAL PROCEDURE IsEmptyDate@50002(DateInput@50000 : Text) : Boolean;
+    BEGIN
+      EXIT(DateInput IN ['','0','00000000']);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     131          Created
+
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS028  2019-11-22  DAKO    948          Write Protocol Record
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,79 @@
+OBJECT Codeunit 93 Purch.-Quote to Order (Yes/No)
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00,ZPE11.00.30;
+  }
+  PROPERTIES
+  {
+    TableNo=38;
+    OnRun=VAR
+            ConfirmManagement@1001 : Codeunit 27;
+            IsHandled@1000 : Boolean;
+          BEGIN
+            TESTFIELD("Document Type","Document Type"::Quote);
+            IF NOT ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
+              EXIT;
+
+            // start kfw01.MS
+            IF CheckVendorCreated(TRUE) THEN BEGIN
+              GET("Document Type"::Quote, "No.")
+            END ELSE BEGIN
+              EXIT;
+            END;
+            // stop kfw01.MS
+
+            IsHandled := FALSE;
+            OnBeforePurchQuoteToOrder(Rec,IsHandled);
+            IF IsHandled THEN
+              EXIT;
+
+            PurchQuoteToOrder.RUN(Rec);
+            PurchQuoteToOrder.GetPurchOrderHeader(PurchOrderHeader);
+
+            MESSAGE(Text001,"No.",PurchOrderHeader."No.");
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=Mîchten Sie die Anfrage in eine Bestellung Åbernehmen?;ENU=Do you want to convert the quote to an order?';
+      Text001@1001 : TextConst 'DEU=Anfrage %1 wurde in Bestellung %2 Åbernommen.;ENU=Quote number %1 has been converted to order number %2.';
+      PurchOrderHeader@1002 : Record 38;
+      PurchQuoteToOrder@1003 : Codeunit 96;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePurchQuoteToOrder@1(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      MS   Matthias Schubert
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  2008-03-21  MS   42-02        check of created Vendor
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No.  Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2018-09-17  stw  0465  Corrected Function ID in Purchase Header (CheckVendorCreated)
+    }
+    END.
+  }
+}
+

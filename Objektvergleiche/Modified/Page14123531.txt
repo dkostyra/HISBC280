@@ -1,0 +1,265 @@
+OBJECT Page 14123531 ES Login Access Controls
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Anmeldungszugriffssteuerungen;
+               ENU=Login Access Controls];
+    ApplicationArea=#All;
+    SourceTable=Table14123528;
+    PopulateAllFields=Yes;
+    DataCaptionFields=Login User ID;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520022;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zugriffssteuerung;
+                                 ENU=&Access Ctrl.];
+                      Image=EntriesList }
+      { 1240520033;2 ;Action    ;
+                      CaptionML=[DEU=Zugriffsrechte;
+                                 ENU=Permissions];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123506;
+                      RunPageLink=Role ID=FIELD(Role ID);
+                      Promoted=No;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520043;2 ;Action    ;
+                      CaptionML=[DEU=Zugriffsrechtgruppezeilen;
+                                 ENU=Permission Group Lines];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123533;
+                      RunPageLink=Role Group ID=FIELD(Role ID);
+                      Promoted=Yes;
+                      Image=Components;
+                      PromotedCategory=Process }
+      { 1240520026;2 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Zugriffsrechtsatzverwendung;
+                                 ENU=Permission Set Where-Used];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Where-Used;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RoleWhereUsed;
+                               END;
+                                }
+      { 1240520023;2 ;Action    ;
+                      CaptionML=[DEU=Bemerkungen;
+                                 ENU=Comments];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=ViewComments;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Comment(2,'');
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520034;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1240520035;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Aus ZugriffsrechtsÑtzen hinzufÅgen;
+                                 ENU=Add from Permission Sets];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 AddPermissionsFrom(Rec,DATABASE::"ES Role");
+                               END;
+                                }
+      { 1240520036;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Aus Zugriffsrechtgruppen hinzufÅgen;
+                                 ENU=Add from Permission Groups];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 AddPermissionsFrom(Rec,DATABASE::"ES Role Group");
+                               END;
+                                }
+      { 1240520037;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Von Anmeldung kopieren;
+                                 ENU=Copy from Login];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Copy;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ESLogin@1240520008 : Record 14123527;
+                               BEGIN
+                                 ESLogin.GET("Login Type","Login User ID");
+                                 ESLogin.CopyAccessControlFrom;
+                               END;
+                                }
+      { 1240520042;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Auswahl zu Mandantengruppe kopieren;
+                                 ENU=Copy Selected to Company Group];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Copy;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ESLoginAccessControl@1240520008 : Record 14123528;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ESLoginAccessControl);
+                                 CopySelectedToCompanyGroup(ESLoginAccessControl);
+                               END;
+                                }
+      { 1240520001;2 ;Action    ;
+                      CaptionML=[DEU=Keine Zugriffsrechte setzen;
+                                 ENU=Set No Permissions];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ESLoginAccessControl@1240520001 : Record 14123528;
+                               BEGIN
+                                 ESLoginAccessControl.RESET;
+                                 CurrPage.SETSELECTIONFILTER(ESLoginAccessControl);
+                                 ChangeNoPermissions(ESLoginAccessControl,TRUE,TRUE);
+                               END;
+                                }
+      { 1240520002;2 ;Action    ;
+                      CaptionML=[DEU=Keine Zugriffsrechte zurÅcksetzen;
+                                 ENU=Reset No Permissions];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Cancel;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ESLoginAccessControl@1240520001 : Record 14123528;
+                               BEGIN
+                                 ESLoginAccessControl.RESET;
+                                 CurrPage.SETSELECTIONFILTER(ESLoginAccessControl);
+                                 ChangeNoPermissions(ESLoginAccessControl,FALSE,TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Login Type";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Login User ID";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="User Name";
+                Visible=FALSE;
+                ImplicitType=Text208 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role Type";
+                ImplicitType=Option }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role ID";
+                ImplicitType=Code20 }
+
+    { 1240520027;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Company Group ID";
+                ImplicitType=Code30 }
+
+    { 1240520038;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="No Permissions";
+                ImplicitType=Boolean }
+
+    { 1240520040;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Expiry Date";
+                ImplicitType=Date }
+
+    { 1240520024;2;Field  ;
+                CaptionML=[DEU=Zugriffsrechtsatznamen;
+                           ENU=Permission Set Name];
+                ApplicationArea=#ALL;
+                SourceExpr=RoleName;
+                ImplicitType=Text250 }
+
+    { 1240520029;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Company Group Name";
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+    { 1240520031;2;Field  ;
+                CaptionML=[DEU=Mandantenenliste;
+                           ENU=Company List];
+                ApplicationArea=#ALL;
+                SourceExpr=CompanyList;
+                ImplicitType=Text1000 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1905094007;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Company Group ID=FIELD(Company Group ID);
+                PagePartID=Page14123559;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1901496507;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Table ID=CONST(14123528),
+                            User ID=FIELD(Login User ID),
+                            Role ID=FIELD(Role ID),
+                            Code=FIELD(Company Group ID);
+                PagePartID=Page14123526;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#ALL;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

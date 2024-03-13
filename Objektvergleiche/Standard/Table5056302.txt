@@ -1,0 +1,62 @@
+OBJECT Table 5056302 Alternative/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.17;
+    Time=15:14:08;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Description;
+    OnDelete=BEGIN
+               GrTObjLine.RESET;
+               GrTObjLine.SETRANGE(GrTObjLine."Alternative No.","No.");
+               IF GrTObjLine.FIND('-') THEN
+                 ERROR(TgError001,GrTObjLine.TABLECAPTION,GrTObjLine."Time Object No.");
+
+               GrAlterLine.RESET;
+               GrAlterLine.SETRANGE(GrAlterLine."Alternative No.","No.");
+               IF GrAlterLine.FIND('-') THEN BEGIN
+                 REPEAT
+                   GrAlterLine.DELETEALL;
+                 UNTIL GrAlterLine.NEXT = 0;
+               END;
+             END;
+
+    CaptionML=[DEU=Alternative;
+               ENU=Alternative];
+    Description=GrAlternative;
+    LookupPageID=Page5056336;
+    DrillDownPageID=Page5056336;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code10        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Description 2       ;Text10        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrTObjLine@1113500000 : Record 5056301;
+      GrDayObj@1113500002 : Record 5056304;
+      GrAlterLine@1113500003 : Record 5056303;
+      TgError001@1113500001 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit dem ZugriffsschlÅssel %2 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with key %2 and thus cannot be deleted.';
+
+    BEGIN
+    END.
+  }
+}
+

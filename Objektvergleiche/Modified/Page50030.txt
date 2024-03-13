@@ -1,0 +1,956 @@
+OBJECT Page 50030 Equipment List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.06.23;
+    Time=13:45:14;
+    Version List=HIS14.00,KVS14.34;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Inventarliste;
+               ENU=Equipment List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table50012;
+    SourceTableView=SORTING(Equipment No.);
+    PageType=List;
+    CardPageID=Equipment Card;
+    OnInit=BEGIN
+             UserSetup.GET(USERID);
+             IF (NOT UserSetup."Equipment Admin")  THEN BEGIN
+               FILTERGROUP(2);
+               IF (NOT UserSetup."Allow Equipment License") AND (NOT UserSetup."Allow Equipment OccSafety") THEN
+                 SETFILTER(Type,'<>%1&<>%2',Type::License,Type::"Occupational safety")
+               ELSE
+                 IF (NOT UserSetup."Allow Equipment License") THEN
+                   SETFILTER(Type,'<>%1',Type::License);
+                 IF (NOT UserSetup."Allow Equipment OccSafety") THEN
+                   SETFILTER(Type,'<>%1',Type::"Occupational safety");
+               FILTERGROUP(0);
+             END;
+           END;
+
+    OnOpenPage=BEGIN
+                 Rec.SetDateFilter;
+                 //UpdateContractRunTime;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 50009   ;    ;ActionContainer;
+                      Name=Processes;
+                      ActionContainerType=RelatedInformation }
+      { 50043   ;1   ;ActionGroup;
+                      Name=New Equipment;
+                      CaptionML=[DEU=Neu aus...;
+                                 ENU=New Equipment];
+                      ActionContainerType=NewDocumentItems;
+                      Image=ProductDesign }
+      { 50042   ;2   ;ActionGroup;
+                      Name=Create from;
+                      CaptionML=[DEU=Neu aus...;
+                                 ENU=Create from];
+                      Image=Setup }
+      { 50040   ;3   ;Action    ;
+                      Name=Choose Fixed Asset;
+                      CaptionML=[DEU=Neu aus Anlage;
+                                 ENU=New Fixed Asset];
+                      Promoted=No;
+                      Image=FixedAssets;
+                      PromotedCategory=New;
+                      OnAction=VAR
+                                 fFixAsset@50000 : Page 5601;
+                                 rFixAsset@50002 : Record 5600;
+                               BEGIN
+                                 fFixAsset.LOOKUPMODE(TRUE);
+                                 IF fFixAsset.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   fFixAsset.GETRECORD(rFixAsset);
+                                   InsertFromFixedAsset(rFixAsset);
+                                 END;
+                               END;
+                                }
+      { 50038   ;3   ;Action    ;
+                      Name=Choose Resource;
+                      CaptionML=[DEU=Neu aus Ressource;
+                                 ENU=New Resource];
+                      Promoted=No;
+                      Image=Resource;
+                      PromotedCategory=New;
+                      OnAction=VAR
+                                 fResource@50000 : Page 77;
+                                 rResource@50002 : Record 156;
+                               BEGIN
+                                 fResource.LOOKUPMODE(TRUE);
+                                 IF fResource.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   fResource.GETRECORD(rResource);
+                                   InsertFromResource(rResource);
+                                 END;
+                               END;
+                                }
+      { 50039   ;3   ;Action    ;
+                      Name=Choose Dimension;
+                      CaptionML=[DEU=Neu aus Dimension;
+                                 ENU=New Dimension];
+                      Promoted=No;
+                      Image=Dimensions;
+                      PromotedCategory=New;
+                      OnAction=VAR
+                                 fDimVal@50000 : Page 560;
+                                 rDimVal@50002 : Record 349;
+                                 rDimMap@50004 : Record 50019;
+                               BEGIN
+                                 fDimVal.LOOKUPMODE(TRUE);
+                                 IF fDimVal.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   fDimVal.GETRECORD(rDimVal);
+                                   InsertFromDimension(rDimVal);
+                                 END;
+                               END;
+                                }
+      { 50036   ;3   ;Action    ;
+                      Name=Choose Post. Purch.-Invoice;
+                      CaptionML=[DEU=Neu aus geb. EK-Rechnung;
+                                 ENU=New from Post. Purch.-Invoice];
+                      Promoted=No;
+                      PromotedIsBig=No;
+                      Image=NewInvoice;
+                      OnAction=VAR
+                                 irPurchInvLine@50000 : Record 123;
+                                 fPurchInvLines@50001 : Page 529;
+                               BEGIN
+                                 fPurchInvLines.LOOKUPMODE(TRUE);
+                                 IF fPurchInvLines.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   fPurchInvLines.GETRECORD(irPurchInvLine);
+                                   InsertFromPurchInv(irPurchInvLine);
+                                 END;
+                               END;
+                                }
+      { 50035   ;3   ;Action    ;
+                      Name=Choose from Purchase Order;
+                      CaptionML=[DEU=Neu aus Bestellzeile;
+                                 ENU=New from Purchase Order];
+                      Promoted=No;
+                      Image=Order;
+                      OnAction=VAR
+                                 irPurchOrderLine@50003 : Record 39;
+                                 fPurchOrderLines@50002 : Page 518;
+                               BEGIN
+                                 irPurchOrderLine.SETRANGE("Document Type",irPurchOrderLine."Document Type"::Order);
+                                 fPurchOrderLines.SETTABLEVIEW(irPurchOrderLine);
+                                 fPurchOrderLines.LOOKUPMODE(TRUE);
+                                 IF fPurchOrderLines.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   fPurchOrderLines.GETRECORD(irPurchOrderLine);
+                                   InsertFromPurchOrder(irPurchOrderLine);
+                                 END;
+                               END;
+                                }
+      { 50034   ;3   ;Action    ;
+                      Name=Choose from Arch. Purch. Order;
+                      CaptionML=[DEU=Neu aus Arch. Bestellzeile;
+                                 ENU=New from Arch. Purch. Order];
+                      Promoted=No;
+                      Image=Archive;
+                      OnAction=VAR
+                                 irArchPurchOrderLine@50003 : Record 5110;
+                                 fArchPurchOrderLines@50002 : Page 50060;
+                               BEGIN
+                                 irArchPurchOrderLine.SETRANGE("Document Type",irArchPurchOrderLine."Document Type"::Order);
+                                 fArchPurchOrderLines.SETTABLEVIEW(irArchPurchOrderLine);
+                                 fArchPurchOrderLines.LOOKUPMODE(TRUE);
+                                 IF fArchPurchOrderLines.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   fArchPurchOrderLines.GETRECORD(irArchPurchOrderLine);
+                                   InsertFromArchPurchOrder(irArchPurchOrderLine);
+                                 END;
+                               END;
+                                }
+      { 50082   ;1   ;ActionGroup;
+                      Name=Process;
+                      CaptionML=[DEU=Prozess;
+                                 ENU=Process] }
+      { 50081   ;2   ;Action    ;
+                      Name=Insert new Test;
+                      CaptionML=[DEU=Neue PrÅfung einfÅgen;
+                                 ENU=Insert new test];
+                      Promoted=Yes;
+                      Visible=Type<>Type::Document;
+                      Enabled=Type<>Type::Document;
+                      PromotedIsBig=Yes;
+                      Image=NewToDo;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 pTestTypes@50000 : Page 50029;
+                                 rEqEntry@50001 : Record 50013;
+                                 rTestType@50002 : Record 50014;
+                                 rEq@50003 : Record 50012;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(rEq);
+                                 IF rEq.FINDSET THEN BEGIN
+                                   rTestType.SETFILTER(Type,'%1|%2',Type,rTestType.Type::" ");
+                                   pTestTypes.SETTABLEVIEW(rTestType);
+                                   pTestTypes.LOOKUPMODE(TRUE);
+                                   IF pTestTypes.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                     pTestTypes.GETRECORD(rTestType);
+                                     REPEAT
+                                       rEqEntry.SETRANGE("Equipment No.",rEq."Equipment No.");
+                                       rEqEntry.SETRANGE("Test Type",rTestType.Code);
+                                       IF NOT rEqEntry.FINDFIRST THEN BEGIN
+                                         rEqEntry.RESET;
+                                         rEqEntry.INIT;
+                                         rEqEntry."Equipment No." := rEq."Equipment No.";
+                                         rEqEntry."Entry Type" := rEqEntry."Entry Type"::test;
+                                         rEqEntry."Entry Date" := TODAY;
+                                         rEqEntry.Date := TODAY;
+                                         rEqEntry."Test Type" := rTestType.Code;
+                                         rEqEntry.Open := TRUE;
+                                         rEqEntry."User ID" := USERID;
+                                         rEqEntry."Internal Test" := rTestType."Internal Test";
+                                         rEqEntry."Test Responsibility" := rTestType."Test Responsibility";
+                                         IF rEqEntry."Test Responsibility" = '' THEN
+                                           rEqEntry."Test Responsibility" := rEq."Test Responsibility";
+                                         rEqEntry.INSERT(TRUE);
+                                         IF (rTestType."Test Mandatory") AND (rEq."Test Mandatory" = FALSE) THEN BEGIN
+                                           rEq."Test Mandatory" := TRUE;
+                                           rEq.MODIFY;
+                                         END;
+                                       END;
+                                     UNTIL rEq.NEXT = 0;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 50080   ;2   ;Action    ;
+                      Name=Handing Over;
+                      CaptionML=[DEU=öbergabe;
+                                 ENU=Handing Over];
+                      Promoted=Yes;
+                      Visible=Type<>Type::Document;
+                      Enabled=Type<>Type::Document;
+                      PromotedIsBig=Yes;
+                      Image=PersonInCharge;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 pResource@50000 : Page 77;
+                                 rResource@50001 : Record 156;
+                                 rEqEntry@50002 : Record 50013;
+                                 rEq@50003 : Record 50012;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(rEq);
+                                 IF rEq.FINDSET THEN BEGIN
+                                   pResource.LOOKUPMODE(TRUE);
+                                   IF pResource.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                     pResource.GETRECORD(rResource);
+
+                                     REPEAT
+                                       IF (rResource."No." = rEq.Responsible) AND (rEq.Status = rEq.Status::"loaned out") THEN
+                                         ERROR(ErrResourceIsResponsible,rResource."No.");
+                                       IF rEq.Type = rEq.Type::Resource THEN
+                                         ERROR(ErrTypeResource,rEqEntry."Entry Type"::handover);
+
+                                       rEq.VALIDATE(Responsible,rResource."No.");
+                                     UNTIL rEq.NEXT = 0;
+                                   END;
+                                 END;
+                                   {
+                                   "Responsible from" := TODAY;
+                                   "Responsible to" := 0D;
+                                   Status := Status::"loaned out";
+                                   MODIFY;
+                                   rEqEntry.INIT;
+                                   rEqEntry."Equipment No." := "Equipment No.";
+                                   rEqEntry."Entry Type" := rEqEntry."Entry Type"::handover;
+                                   rEqEntry."Entry Date" := TODAY;
+                                   rEqEntry.VALIDATE("Handover to Resource No.",rResource."No.");
+                                   rEqEntry.Date := TODAY;
+                                   rEqEntry."User ID" := USERID;
+                                   rEqEntry.INSERT;
+                                   }
+                               END;
+                                }
+      { 50079   ;2   ;Action    ;
+                      Name=Repair;
+                      CaptionML=[DEU=Reparatur;
+                                 ENU=Repair];
+                      Promoted=Yes;
+                      Visible=Type<>Type::Document;
+                      Enabled=Type<>Type::Document;
+                      PromotedIsBig=Yes;
+                      Image=ServiceSetup;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 rEqEntry@50000 : Record 50013;
+                                 rEq@50001 : Record 50012;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(rEq);
+                                 IF rEq.FINDSET THEN REPEAT
+                                   IF rEq.Type = rEq.Type::Resource THEN
+                                     ERROR(ErrTypeResource,rEqEntry."Entry Type"::repair);
+                                   rEqEntry.INIT;
+                                   rEqEntry."Equipment No." := rEq."Equipment No.";
+                                   rEqEntry."Entry Type" := rEqEntry."Entry Type"::repair;
+                                   rEqEntry."Entry Date" := TODAY;
+                                   rEqEntry.Date := TODAY;
+                                   rEqEntry."User ID" := USERID;
+                                   rEqEntry.INSERT;
+                                   rEq.Status_old := rEq.Status_old::"under repair";
+                                   rEq.Status := rEq.Status::"under repair";
+                                   rEq.MODIFY;
+                                 UNTIL rEq.NEXT = 0;
+                               END;
+                                }
+      { 50078   ;2   ;Action    ;
+                      Name=Disposal;
+                      CaptionML=[DEU=Entsorgung;
+                                 ENU=Disposal];
+                      Promoted=Yes;
+                      Visible=Type<>Type::Document;
+                      Enabled=Type<>Type::Document;
+                      PromotedIsBig=Yes;
+                      Image=DeleteExpiredComponents;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 rEqEntry@50000 : Record 50013;
+                                 rEq@50001 : Record 50012;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(rEq);
+                                 IF NOT CONFIRM(ConfTextScrapped,FALSE,rEq.COUNT) THEN
+                                   EXIT;
+                                 IF rEq.FINDSET THEN REPEAT
+                                   IF Type = Type::Resource THEN
+                                     ERROR(ErrTypeResource,rEqEntry."Entry Type"::scrapped);
+                                   rEqEntry.INIT;
+                                   rEqEntry."Equipment No." := rEq."Equipment No.";
+                                   rEqEntry."Entry Type" := rEqEntry."Entry Type"::scrapped;
+                                   rEqEntry."Entry Date" := TODAY;
+                                   rEqEntry.Date := TODAY;
+                                   rEqEntry."User ID" := USERID;
+                                   rEqEntry.INSERT;
+                                   rEqEntry.RESET;
+                                   rEqEntry.SETRANGE("Equipment No.",rEq."Equipment No.");
+                                   rEqEntry.SETRANGE(Open,TRUE);
+                                   rEqEntry.MODIFYALL(Open,FALSE);
+                                   rEq.Responsible := '';
+                                   rEq."Responsible Name" := '';
+                                   rEq."Responsible from" := 0D;
+                                   rEq."Responsible to" := 0D;
+                                   rEq.Status_old := rEq.Status_old::scrapped;
+                                   rEq.Status := rEq.Status::blocked;
+                                   rEq."Block Reason" := rEq."Block Reason"::disposed;
+                                   rEq.MODIFY;
+                                 UNTIL rEq.NEXT = 0;
+                               END;
+                                }
+      { 50085   ;1   ;ActionGroup;
+                      Name=Return;
+                      CaptionML=[DEU=RÅckgabe;
+                                 ENU=Return];
+                      Visible=Type<>Type::Document;
+                      Enabled=Type<>Type::Document;
+                      Image=Return }
+      { 50084   ;2   ;Action    ;
+                      Name=Return to Location;
+                      CaptionML=[DEU=RÅckgabe an Lager;
+                                 ENU=Return to Location];
+                      Promoted=Yes;
+                      Visible=Type<>Type::Document;
+                      Enabled=Type<>Type::Document;
+                      PromotedIsBig=Yes;
+                      Image=ReturnShipment;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 rEqEntry@50000 : Record 50013;
+                                 rLoc@50001 : Record 14;
+                                 fLoc@50002 : Page 15;
+                                 rResource@50003 : Record 156;
+                                 rEq@50004 : Record 50012;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(rEq);
+                                 IF rEq.FINDSET THEN BEGIN
+                                   fLoc.LOOKUPMODE(TRUE);
+                                   IF fLoc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                     fLoc.GETRECORD(rLoc);
+                                     rLoc.CALCFIELDS("Responsible Name","Whse. Clerk Name");
+                                     REPEAT
+                                       IF rEq.Type = rEq.Type::Resource THEN
+                                         ERROR(ErrTypeResource,rEqEntry."Entry Type"::return);
+
+                                       rEqEntry.INIT;
+                                       rEqEntry."Equipment No." := rEq."Equipment No.";
+                                       rEqEntry."Entry Type" := rEqEntry."Entry Type"::return;
+                                       rEqEntry."Entry Date" := TODAY;
+                                       rEqEntry.Date := TODAY;
+                                       rEqEntry."User ID" := USERID;
+                                       rEqEntry."Handover to Resource No."  := rLoc."Whse. Clerk No.";
+                                       rEqEntry."Handover to Resouce Name" := rLoc."Whse. Clerk Name";
+                                       rEqEntry."Location Code" := rLoc.Code;
+                                       rEqEntry.INSERT;
+                                       rEq.Status_old := 0;
+                                       rEq.Status := rEq.Status::ready;
+                                       rEq."Block Reason" := rEq."Block Reason"::" ";
+                                       rEq."Location Code" := rLoc.Code;
+                                       rEq.Responsible := rLoc."Whse. Clerk No.";
+                                       IF rResource.GET(Responsible) THEN
+                                         rEq."Responsible Name" := rResource.Name
+                                       ELSE
+                                         rEq."Responsible Name" := '';
+                                       rEq."Responsible from" := WORKDATE;
+                                       rEq."Responsible to" := 0D;
+                                       rEq.MODIFY;
+                                     UNTIL rEq.NEXT = 0;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 50083   ;2   ;Action    ;
+                      Name=Return to Owner;
+                      CaptionML=[DEU=RÅckgabe an EigentÅmer;
+                                 ENU=Return to Owner];
+                      Promoted=Yes;
+                      Visible=Type<>Type::Document;
+                      Enabled=Type<>Type::Document;
+                      PromotedIsBig=Yes;
+                      Image=ReturnCustomerBill;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 rEqEntry@50003 : Record 50013;
+                                 rEq@50000 : Record 50012;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(rEq);
+                                 IF rEq.FINDSET THEN BEGIN
+                                   REPEAT
+                                     IF rEq.Type = rEq.Type::Resource THEN
+                                       ERROR(ErrTypeResource,rEqEntry."Entry Type"::return);
+                                     rEqEntry.INIT;
+                                     rEqEntry."Equipment No." := rEq."Equipment No.";
+                                     rEqEntry."Entry Type" := rEqEntry."Entry Type"::return;
+                                     rEqEntry."Entry Date" := TODAY;
+                                     rEqEntry.Date := TODAY;
+                                     rEqEntry."User ID" := USERID;
+                                     rEqEntry."Handover to Resource No."  := '';
+                                     rEqEntry."Handover to Resouce Name" := '';
+                                     rEqEntry."Location Code" := '';
+                                     rEqEntry.INSERT;
+                                     rEq.Status_old := 0;
+                                     rEq.Status := rEq.Status::blocked;
+                                     rEq."Block Reason" := rEq."Block Reason"::"back to owner";
+                                     rEq."Responsible from" := 0D;
+                                     rEq."Responsible to" := 0D;
+                                     rEq.MODIFY;
+                                   UNTIL rEq.NEXT = 0;
+                                 END;
+                               END;
+                                }
+      { 50041   ;1   ;ActionGroup;
+                      Name=Information;
+                      CaptionML=[DEU=Information;
+                                 ENU=Information] }
+      { 50058   ;2   ;Action    ;
+                      Name=Card;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      RunObject=Page 50027;
+                      RunPageOnRec=Yes;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Card;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+      { 50037   ;2   ;Action    ;
+                      Name=Excel Export/Import;
+                      Image=Excel;
+                      OnAction=VAR
+                                 irExcelMapHeader@50000 : Record 50017;
+                                 iExcelMapList@50001 : Page 50022;
+                                 TextErrExcelMap@50002 : TextConst 'DEU=Es konnte kein aktives Excel Mapping gefunden werden.;ENU=No active Excel mapping found.';
+                               BEGIN
+                                 // HIS105.DAKO++
+                                 FILTERGROUP(0);
+                                 irExcelMapHeader.SETRANGE("Page ID",PAGE::"Equipment Card");
+                                 irExcelMapHeader.SETRANGE(Status,irExcelMapHeader.Status::Released);
+                                 FILTERGROUP(2);
+                                 IF NOT irExcelMapHeader.FINDFIRST THEN
+                                   ERROR(TextErrExcelMap);
+                                 iExcelMapList.SETTABLEVIEW(irExcelMapHeader);
+                                 iExcelMapList.RUNMODAL;
+                                 // HIS105.DAKO--
+                               END;
+                                }
+      { 50045   ;2   ;Action    ;
+                      Name=Upcoming Tests;
+                      CaptionML=[DEU=Anstehende PrÅfungen;
+                                 ENU=Upcoming Tests];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Overdue;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 EqCheckEntry@50000 : Record 50013;
+                                 EqEntryList@50001 : Page 50031;
+                               BEGIN
+                                 EqCheckEntry.SETCURRENTKEY(Date);
+                                 EqCheckEntry.SETRANGE(Open,TRUE);
+                                 EqEntryList.SETTABLEVIEW(EqCheckEntry);
+                                 EqEntryList.RUNMODAL;
+                               END;
+                                }
+      { 50044   ;2   ;Action    ;
+                      Name=Equipment Entries;
+                      CaptionML=[DEU=Inventarposten;
+                                 ENU=Equipment Entries];
+                      RunObject=Page 50031;
+                      RunPageView=SORTING(Equipment No.,Entry No.)
+                                  ORDER(Descending);
+                      RunPageLink=Equipment No.=FIELD(Equipment No.);
+                      Image=EntriesList }
+      { 50086   ;2   ;Action    ;
+                      Name=[Who does not own Test Type ];
+                      CaptionML=[DEU=Ressourcen ohne PrÅfungsart...;
+                                 ENU=Who does not own Test Type..];
+                      Image=WorkCenterAbsence;
+                      OnAction=VAR
+                                 TestType@50000 : Record 50014;
+                                 TestTypes@50001 : Page 50029;
+                                 rEq@50002 : Record 50012;
+                                 rEqEntry@50003 : Record 50013;
+                                 EqList@50004 : Page 50030;
+                               BEGIN
+                                 TestTypes.LOOKUPMODE(TRUE);
+                                 IF TestTypes.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   TestTypes.GETRECORD(TestType);
+                                   rEq.SETRANGE(Type,rEq.Type::Resource);
+                                   IF rEq.FINDSET THEN BEGIN
+                                     REPEAT
+                                       rEqEntry.SETRANGE("Equipment No.",rEq."Equipment No.");
+                                       rEqEntry.SETRANGE("Entry Type",rEqEntry."Entry Type"::test);
+                                       rEqEntry.SETRANGE("Test Type",TestType.Code);
+                                       IF NOT rEqEntry.FINDFIRST THEN
+                                         rEq.MARK(TRUE);
+                                     UNTIL rEq.NEXT = 0;
+
+                                     rEq.MARKEDONLY(TRUE);
+                                     IF rEq.FINDFIRST THEN BEGIN
+                                       EqList.SETRECORD(rEq);
+                                       EqList.SETTABLEVIEW(rEq);
+                                       EqList.RUNMODAL;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 50029   ;1   ;ActionGroup;
+                      Name=Setup;
+                      CaptionML=[DEU=Einrichtung;
+                                 ENU=Setup] }
+      { 50028   ;2   ;Action    ;
+                      Name=Test Types;
+                      CaptionML=[DEU=PrÅfungsarten;
+                                 ENU=Test Types];
+                      RunObject=Page 50029;
+                      Promoted=No;
+                      Image=TaskQualityMeasure;
+                      PromotedCategory=Report }
+      { 50022   ;2   ;Action    ;
+                      Name=Categories;
+                      CaptionML=[DEU=Kategorien;
+                                 ENU=Categories];
+                      RunObject=Page 50055;
+                      RunPageView=SORTING(Code)
+                                  ORDER(Ascending);
+                      Image=Hierarchy }
+      { 50016   ;2   ;Action    ;
+                      Name=Spare Parts;
+                      CaptionML=[DEU=Zubehîr;
+                                 ENU=Spare Parts];
+                      RunObject=Page 50053;
+                      RunPageView=SORTING(No.,Code)
+                                  WHERE(Equipment No.=CONST(0));
+                      Image=ExtendedDataEntry;
+                      PromotedCategory=Report }
+      { 50015   ;2   ;Action    ;
+                      Name=Copy Equipment;
+                      CaptionML=[DEU=Inventar kopieren;
+                                 ENU=Copy Equipment];
+                      Image=Copy;
+                      OnAction=VAR
+                                 ConfCopyEq@50000 : TextConst 'DEU=Mîchten Sie %1 %2 auf eine neue ID kopieren?;ENU=Do you want to Copy %1 %2 to a new ID?';
+                               BEGIN
+                                 IF CONFIRM(ConfCopyEq,TRUE,"Equipment No.",Description) THEN
+                                   CopyEquipment(Rec);
+                               END;
+                                }
+      { 50010   ;1   ;ActionGroup;
+                      Name=Action;
+                      CaptionML=[DEU=Aktion;
+                                 ENU=Action] }
+      { 50012   ;2   ;Action    ;
+                      Name=Assign Car;
+                      CaptionML=[DEU=Aufbewahrungsfahrzeug zuweisen;
+                                 ENU=Assign Car];
+                      Image=Receipt;
+                      OnAction=VAR
+                                 DimVal@50000 : Record 349;
+                                 ipDimVal@50001 : Page 537;
+                                 irEq@50002 : Record 50012;
+                               BEGIN
+                                 ipDimVal.LOOKUPMODE(TRUE);
+                                 DimVal.SETRANGE("Dimension Code",'KFZ');
+                                 ipDimVal.SETTABLEVIEW(DimVal);
+                                 IF ipDimVal.RUNMODAL = ACTION::LookupOK THEN
+                                   ipDimVal.GETRECORD(DimVal)
+                                 ELSE
+                                   EXIT;
+
+                                 CurrPage.SETSELECTIONFILTER(irEq);
+                                 IF irEq.FINDSET(TRUE) THEN
+                                   IF CONFIRM('Mîchten Sie wirklich fÅr %1 DatensÑtze den Aufbewahrungsort auf KFZ %2 setzen?',TRUE,irEq.COUNT,DimVal.Code) THEN
+                                     REPEAT
+                                       irEq.VALIDATE("Assigned to Vehicle",DimVal.Code);
+                                       irEq.MODIFY;
+                                     UNTIL irEq.NEXT = 0;
+                               END;
+                                }
+      { 50030   ;2   ;Action    ;
+                      Name=Assign Responsible;
+                      CaptionML=[DEU=Verantwortlichen zuweisen;
+                                 ENU=Assign Responsible];
+                      Image=PersonInCharge;
+                      OnAction=VAR
+                                 irRes@50000 : Record 156;
+                                 ipResList@50001 : Page 77;
+                                 irEq@50002 : Record 50012;
+                               BEGIN
+                                 ipResList.LOOKUPMODE(TRUE);
+                                 IF ipResList.RUNMODAL = ACTION::LookupOK THEN
+                                   ipResList.GETRECORD(irRes)
+                                 ELSE
+                                   EXIT;
+
+                                 CurrPage.SETSELECTIONFILTER(irEq);
+                                 IF irEq.FINDSET(TRUE) THEN
+                                   IF CONFIRM('Mîchten Sie wirklich fÅr %1 DatensÑtze die Ressource auf %2 setzen?',TRUE,irEq.COUNT,irRes."No.") THEN
+                                     REPEAT
+                                       irEq.VALIDATE(Responsible,irRes."No.");
+                                       irEq.MODIFY;
+                                     UNTIL irEq.NEXT = 0;
+                               END;
+                                }
+      { 50054   ;2   ;Action    ;
+                      Name=Hand-Over Protocol;
+                      CaptionML=[DEU=öbergabeprotokoll;
+                                 ENU=Handover Protocol];
+                      Image=PrintAcknowledgement;
+                      OnAction=VAR
+                                 rpHandOver@50000 : Report 50064;
+                                 irEq@50001 : Record 50012;
+                               BEGIN
+                                 irEq.SETRANGE("Equipment No.","Equipment No.");
+                                 rpHandOver.SETTABLEVIEW(irEq);
+                                 rpHandOver.RUNMODAL;
+                               END;
+                                }
+      { 50055   ;2   ;Action    ;
+                      Name=Inventory;
+                      CaptionML=[DEU=Inventar pro Ressource;
+                                 ENU=Inventory per Resource];
+                      Image=PrintChecklistReport;
+                      OnAction=VAR
+                                 rpEqRes@50000 : Report 50065;
+                                 irRes@50001 : Record 156;
+                               BEGIN
+                                 irRes.SETRANGE("No.",Responsible);
+                                 rpEqRes.SETTABLEVIEW(irRes);
+                                 rpEqRes.RUNMODAL;
+                               END;
+                                }
+      { 50064   ;2   ;Action    ;
+                      Name=Update Contract Run Time;
+                      CaptionML=[DEU=Vertragslaufzeit aktualisieren;
+                                 ENU=Update Contract Run Time];
+                      Image=UntrackedQuantity;
+                      OnAction=VAR
+                                 rEq@50000 : Record 50012;
+                                 Diff@50001 : Integer;
+                               BEGIN
+                                 UpdateContractRunTime;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50023;2  ;Field     ;
+                SourceExpr="Equipment No.";
+                ImplicitType=Code20 }
+
+    { 50024;2  ;Field     ;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 50025;2  ;Field     ;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 50059;2  ;Field     ;
+                SourceExpr="Resource Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 50027;2  ;Field     ;
+                SourceExpr="Dimension Code";
+                ImplicitType=Code20 }
+
+    { 50026;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Serial No.";
+                ImplicitType=Text50 }
+
+    { 50056;2  ;Field     ;
+                SourceExpr=Manufacturer;
+                ImplicitType=Text50 }
+
+    { 50032;2  ;Field     ;
+                SourceExpr="Serial No. Manufacturer";
+                ImplicitType=Text30 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Tool Type";
+                ImplicitType=Text30 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr=Model;
+                ImplicitType=Text30 }
+
+    { 1000000000;2;Field  ;
+                SourceExpr="Category Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 1000000001;2;Field  ;
+                SourceExpr="Category Description";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 50033;2  ;Field     ;
+                SourceExpr="Location Code";
+                ImplicitType=Code10 }
+
+    { 50057;2  ;Field     ;
+                SourceExpr="Belongs to Equipment No.";
+                ImplicitType=Code20 }
+
+    { 50002;2  ;Field     ;
+                SourceExpr=Responsible;
+                ImplicitType=Code20 }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Responsible Name";
+                ImplicitType=Text100 }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Responsible from";
+                ImplicitType=Date }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Responsible to";
+                ImplicitType=Date }
+
+    { 50060;2  ;Field     ;
+                SourceExpr="Agiles Substitute No.";
+                ImplicitType=Code50 }
+
+    { 50061;2  ;Field     ;
+                SourceExpr="Agiles Substitute Name";
+                ImplicitType=Text90 }
+
+    { 50031;2  ;Field     ;
+                SourceExpr="Cost Center Code";
+                ImplicitType=Code20 }
+
+    { 50020;2  ;Field     ;
+                SourceExpr="Test Mandatory";
+                ImplicitType=Boolean }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Test Overdue";
+                ImplicitType=Boolean }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="Latest Test Date";
+                ImplicitType=Date }
+
+    { 50019;2  ;Field     ;
+                SourceExpr="Latest Test Result";
+                ImplicitType=Option }
+
+    { 50018;2  ;Field     ;
+                SourceExpr="Next Test Date";
+                ImplicitType=Date }
+
+    { 50006;2  ;Field     ;
+                CaptionML=[DEU=NÑchste PrÅfungsart;
+                           ENU=Next Test Type];
+                SourceExpr=GetNextTestType }
+
+    { 50021;2  ;Field     ;
+                SourceExpr=Status_old;
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 50062;2  ;Field     ;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 50063;2  ;Field     ;
+                SourceExpr="Block Reason";
+                ImplicitType=Option }
+
+    { 50050;2  ;Field     ;
+                SourceExpr="Item Category Code";
+                ImplicitType=Code20 }
+
+    { 50051;2  ;Field     ;
+                SourceExpr="Item Category Description";
+                ImplicitType=Text100 }
+
+    { 50052;2  ;Field     ;
+                SourceExpr="Product Group Code";
+                ImplicitType=Code20 }
+
+    { 50053;2  ;Field     ;
+                SourceExpr="Product Group Description";
+                ImplicitType=Text100 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Assigned to Vehicle";
+                ImplicitType=Code20 }
+
+    { 50046;2  ;Field     ;
+                SourceExpr="Last Modified";
+                ImplicitType=DateTime }
+
+    { 50047;2  ;Field     ;
+                SourceExpr="Last Modified UserID";
+                ImplicitType=Code50 }
+
+    { 50048;2  ;Field     ;
+                SourceExpr="Insert Date";
+                ImplicitType=DateTime }
+
+    { 50049;2  ;Field     ;
+                SourceExpr="Insert UserID";
+                ImplicitType=Code50 }
+
+    { 50065;2  ;Field     ;
+                SourceExpr="Contract No.";
+                ImplicitType=Text30 }
+
+    { 50066;2  ;Field     ;
+                SourceExpr="Contract monthly rate";
+                ImplicitType=Decimal }
+
+    { 50067;2  ;Field     ;
+                SourceExpr="Contract Begin Date";
+                ImplicitType=Date }
+
+    { 50068;2  ;Field     ;
+                SourceExpr="Contract Ending Date";
+                ImplicitType=Date }
+
+    { 50069;2  ;Field     ;
+                SourceExpr="Contractual Performance";
+                ImplicitType=Decimal }
+
+    { 50070;2  ;Field     ;
+                SourceExpr="Contractual Performance UoM";
+                ImplicitType=Code20 }
+
+    { 50071;2  ;Field     ;
+                SourceExpr="Contract total running Time";
+                ImplicitType=Decimal }
+
+    { 50072;2  ;Field     ;
+                SourceExpr="Contract running Time";
+                ImplicitType=Decimal }
+
+    { 50073;2  ;Field     ;
+                SourceExpr="Contract Latest Termination";
+                ImplicitType=DateFormula }
+
+    { 50074;2  ;Field     ;
+                SourceExpr="Contract Gross List Price";
+                ImplicitType=Decimal }
+
+    { 50075;2  ;Field     ;
+                SourceExpr="Contract Comment";
+                ImplicitType=Text250 }
+
+    { 50076;2  ;Field     ;
+                SourceExpr="Contract First Registr. Date";
+                ImplicitType=Date }
+
+    { 50077;2  ;Field     ;
+                SourceExpr="Contract Successor necessary";
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      UserSetup@50000 : Record 91;
+      ErrTestTypeExists@50006 : TextConst 'DEU=PrÅfung %1 existiert bereits.;ENU=Test %1 already exists.';
+      ErrResourceIsResponsible@50005 : TextConst 'DEU=Ressource %1 ist bereits verantwortlich.;ENU=Resource %1 is already responsible.';
+      ErrTypeResource@50004 : TextConst 'DEU=FÅr Typ Ressource ist %1 nicht mîglich.;ENU=Type Resource is not allowed for %1.';
+      ErrOrderLineExists@50003 : TextConst 'DEU=Bestellzeilennr %1 %2 existiert bereits.;ENU=Order Line %1 %2 already exists.';
+      ConfTextScrapped@50002 : TextConst 'DEU=Alle offenen PrÅfungsposten von %1 Inventarkarten werden geschlossen. Mîchten Sie fortfahren?;ENU=All open Test Entries of %1 Equipments will be closed. Dou you want to continue?';
+      ConfCopyEq@50001 : TextConst 'DEU=Mîchten Sie %1 %2 auf eine neue ID kopieren?;ENU=Do you want to Copy %1 %2 to a new ID?';
+
+    LOCAL PROCEDURE GetNextTestType@50000() : Code[20];
+    VAR
+      rEqEntry@50000 : Record 50013;
+    BEGIN
+      rEqEntry.SETCURRENTKEY(Date);
+      rEqEntry.SETRANGE("Equipment No.","Equipment No.");
+      rEqEntry.SETRANGE("Entry Type",rEqEntry."Entry Type"::test);
+      rEqEntry.SETRANGE(Open,TRUE);
+      IF rEqEntry.FINDFIRST THEN
+        EXIT(rEqEntry."Test Type")
+      ELSE
+        EXIT('');
+    END;
+
+    LOCAL PROCEDURE UpdateContractRunTime@50008();
+    VAR
+      rEq@50001 : Record 50012;
+      Diff@50000 : Integer;
+    BEGIN
+      rEq.SETFILTER("Contract Begin Date",'<>%1',0D);
+      IF rEq.FINDSET(TRUE) THEN REPEAT
+        Diff := TODAY - rEq."Contract Begin Date";
+        IF Diff > 0 THEN
+          rEq."Contract running Time" := Diff / 30
+        ELSE
+          rEq."Contract running Time" := 0;
+        rEq.MODIFY;
+      UNTIL rEq.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      HIS377 - New Field "Manufacturer"
+    }
+    END.
+  }
+}
+

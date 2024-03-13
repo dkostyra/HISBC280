@@ -1,0 +1,1179 @@
+OBJECT Page 5056757 CockpitReminderPropertyList/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.17;
+    Time=15:24:22;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Cockpit Erinnerungen Eigenschaft öbersicht;
+               ENU=Cockpit Reminder Property List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5056414;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056757');
+
+                 GrSetupTM.GET('1');
+
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLineTM.RESET;
+                   GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                   IF NOT GrUserLineTM.FIND('-') THEN BEGIN
+                     ERROR(TgError997);
+                   END;
+                 END ELSE BEGIN
+                   ERROR(TgError997);
+                 END;
+
+                 GcEmplNo := '';
+                 GrEmployee.RESET;
+                 GrEmployee.SETRANGE(GrEmployee."Employee User ID",GrUserLineTM."User No.");
+                 IF NOT GrEmployee.FIND('-') THEN BEGIN
+                   ERROR(TgError998);
+                 END ELSE BEGIN
+                   GcEmplNo := GrEmployee."No.";
+                 END;
+
+                 GbGeneralDeleted := FALSE;
+                 IF GrUserLineTM.CockpitGeneralDeleted THEN BEGIN
+                   GbGeneralDeleted := TRUE;
+                 END;
+
+                 VarSetupUser;
+                 RecDeleteSetKeys;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1000000003;2;Field  ;
+                Name=GeneralDeleted;
+                CaptionML=[DEU=Generell gelîscht;
+                           ENU=General Deleted];
+                SourceExpr=GeneralDeleted;
+                Visible=GbGeneralDeleted;
+                OnValidate=BEGIN
+                             IF Rec.GeneralDeleted THEN BEGIN
+                               FillCockRemLog('SYSTEM_COCK_USER',TRUE);
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000002;2;Field  ;
+                Name=UserOnlyDeleted;
+                CaptionML=[DEU=FÅr User gelîscht;
+                           ENU=For User Deleted];
+                SourceExpr=UserOnlyDeleted;
+                OnValidate=BEGIN
+                             IF Rec.UserOnlyDeleted THEN BEGIN
+                               FillCockRemLog(UPPERCASE(USERID),TRUE);
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1113500009;2;Field  ;
+                Name=PropertyType;
+                CaptionML=[DEU=Art;
+                           ENU=Type];
+                SourceExpr=PropertyType;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 1113500010;2;Field  ;
+                Name=PropertySubType;
+                CaptionML=[DEU=Sub-Art;
+                           ENU=Sub Type];
+                SourceExpr=PropertySubType;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 1113500011;2;Field  ;
+                Name=PropertyPriority;
+                CaptionML=[DEU=PrioritÑt;
+                           ENU=Priority];
+                SourceExpr=PropertyPriority;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyPriority > 0) AND (Rec.PropertyPriority <> xRec.PropertyPriority) THEN BEGIN
+                               IF Rec.Recipient1EmployeeNo <> '' THEN BEGIN
+                                 ModifyCockMessageOtherFields(Rec.Recipient1EmployeeNo);
+                               END;
+                               IF Rec.Recipient2EmployeeNo <> '' THEN BEGIN
+                                 ModifyCockMessageOtherFields(Rec.Recipient2EmployeeNo);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Option }
+
+    { 1000000001;2;Field  ;
+                Name=PropertyNo;
+                CaptionML=[DEU=Eigenschaft Nr.;
+                           ENU=Property No];
+                SourceExpr=PropertyNo;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 1000000000;2;Field  ;
+                Name=PropertyLineNo;
+                CaptionML=[DEU=Eigenschaft Zeile Nr.;
+                           ENU=Property LineNo];
+                SourceExpr=PropertyLineNo;
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 1113500015;2;Field  ;
+                Name=PropertyDescr;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=PropertyDescr;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1113500000;2;Field  ;
+                Name=PropertyDateCheck;
+                CaptionML=[DEU=Datum Check;
+                           ENU=Date Check];
+                SourceExpr=PropertyDateCheck;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 1113500016;2;Field  ;
+                Name=PropertyComment;
+                CaptionML=[DEU=Kommentar;
+                           ENU=Comment];
+                SourceExpr=PropertyComment;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyComment <> '') AND (Rec.PropertyComment <> xRec.PropertyComment) THEN BEGIN
+                               IF Rec.Recipient1EmployeeNo <> '' THEN BEGIN
+                                 ModifyCockMessageOtherFields(Rec.Recipient1EmployeeNo);
+                               END;
+                               IF Rec.Recipient2EmployeeNo <> '' THEN BEGIN
+                                 ModifyCockMessageOtherFields(Rec.Recipient2EmployeeNo);
+                               END;
+                             END;
+                             FillCockRemLogComment('SYSTEM_COCK_USER');
+                           END;
+
+                ImplicitType=Text250 }
+
+    { 1113500041;2;Field  ;
+                Name=CockpitToDoNo;
+                CaptionML=[DEU=To-Do Nr.;
+                           ENU=ToDo No];
+                SourceExpr=CockpitToDoNo;
+                OnValidate=VAR
+                             LiLineNumber@1000000001 : Integer;
+                           BEGIN
+                             IF (Rec.CockpitToDoNo <> '') AND (Rec.CockpitToDoNo <> xRec.CockpitToDoNo) THEN BEGIN
+                               IF Rec.Recipient1EmployeeNo <> '' THEN BEGIN
+                                 ModifyCockMessageOtherFields(Rec.Recipient1EmployeeNo);
+                               END;
+                               IF Rec.Recipient2EmployeeNo <> '' THEN BEGIN
+                                 ModifyCockMessageOtherFields(Rec.Recipient2EmployeeNo);
+                               END;
+                               IF (Rec.ProcessingEmployeeNo <> '') AND (Rec.CockpitToDoNo <> '') THEN BEGIN
+                                 GrEmplToDo.RESET;
+                                 GrEmplToDo.SETRANGE(GrEmplToDo."Employee No.",Rec.ProcessingEmployeeNo);
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.ProcessingType,GrEmplToDo.ProcessingType::"Role Center");
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.CockpitToDoNo,Rec.CockpitToDoNo);
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyType,Rec.PropertyType);
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertySubType,Rec.PropertySubType);
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyPriority,Rec.PropertyPriority);
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyNo,Rec.PropertyNo);
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyLineNo,Rec.PropertyLineNo);
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyDateCheck,Rec.PropertyDateCheck);
+                                 IF NOT GrEmplToDo.FIND('-') THEN BEGIN
+                                   GrCockToDoLine.RESET;
+                                   GrCockToDoLine.SETRANGE(GrCockToDoLine.CockpitToDoNo,Rec.CockpitToDoNo);
+                                   IF GrCockToDoLine.FIND('-') THEN BEGIN
+                                     REPEAT
+                                       LiLineNumber := 1;
+                                       GrEmplToDo.RESET;
+                                       GrEmplToDo.SETRANGE(GrEmplToDo."Employee No.",Rec.ProcessingEmployeeNo);
+                                       IF GrEmplToDo.FIND('+') THEN BEGIN
+                                         LiLineNumber := GrEmplToDo."Line No." + 1;
+                                       END;
+                                       GrEmplToDo.RESET;
+                                       GrEmplToDo.INIT;
+                                       GrEmplToDo."Employee No." := Rec.ProcessingEmployeeNo;
+                                       GrEmplToDo."Line No." := LiLineNumber;
+                                       GrEmplToDo.INSERT;
+                                       GrEmplToDo.ProcessingType := GrEmplToDo.ProcessingType::"Role Center";
+                                       GrEmplToDo.CockpitToDoNo := GrCockToDoLine.CockpitToDoNo;
+                                       GrEmplToDo.RCCockpitToDoLineNo := GrCockToDoLine.LineNo;
+                                       GrEmplToDo.RCCockpitToDoLineDescription := GrCockToDoLine.Description;
+                                       GrEmplToDo.RCCockpitToDoLineDescription2 := GrCockToDoLine.Description2;
+                                       GrEmplToDo.RCPropertyType := Rec.PropertyType;
+                                       GrEmplToDo.RCPropertySubType := Rec.PropertySubType;
+                                       GrEmplToDo.RCPropertyPriority := Rec.PropertyPriority;
+                                       GrEmplToDo.RCPropertyNo := Rec.PropertyNo;
+                                       GrEmplToDo.RCPropertyLineNo := Rec.PropertyLineNo;
+                                       GrEmplToDo.RCPropertyDateCheck := Rec.PropertyDateCheck;
+                                       GrEmplToDo.MODIFY(TRUE);
+                                     UNTIL GrCockToDoLine.NEXT = 0;
+                                   END;
+                                 END;
+                               END;
+                             END;
+                             FillCockRemLogCockpitToDo('SYSTEM_COCK_USER');
+                           END;
+
+                OnLookup=VAR
+                           LiLineNumber@1000000002 : Integer;
+                         BEGIN
+                           IF Rec.CockpitToDoNo = '' THEN BEGIN
+                             GrCockToDo.RESET;
+                             CLEAR(GfCockToDoList);
+                             GfCockToDoList.SETTABLEVIEW(GrCockToDo);
+                             GfCockToDoList.LOOKUPMODE(TRUE);
+                             IF GfCockToDoList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfCockToDoList.GETRECORD(GrCockToDo);
+                               Rec.CockpitToDoNo := GrCockToDo."No.";
+                               IF (Rec.CockpitToDoNo <> '') AND (Rec.CockpitToDoNo <> xRec.CockpitToDoNo) THEN BEGIN
+                                 IF Rec.Recipient1EmployeeNo <> '' THEN BEGIN
+                                   ModifyCockMessageOtherFields(Rec.Recipient1EmployeeNo);
+                                 END;
+                                 IF Rec.Recipient2EmployeeNo <> '' THEN BEGIN
+                                   ModifyCockMessageOtherFields(Rec.Recipient2EmployeeNo);
+                                 END;
+                               END;
+                               IF (Rec.ProcessingEmployeeNo <> '') AND (Rec.CockpitToDoNo <> '') THEN BEGIN
+                                 GrEmplToDo.RESET;
+                                 GrEmplToDo.SETRANGE(GrEmplToDo."Employee No.",Rec.ProcessingEmployeeNo);
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.ProcessingType,GrEmplToDo.ProcessingType::"Role Center");
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.CockpitToDoNo,Rec.CockpitToDoNo);
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyType,Rec.PropertyType);
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertySubType,Rec.PropertySubType);
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyPriority,Rec.PropertyPriority);
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyNo,Rec.PropertyNo);
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyLineNo,Rec.PropertyLineNo);
+                                 GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyDateCheck,Rec.PropertyDateCheck);
+                                 IF NOT GrEmplToDo.FIND('-') THEN BEGIN
+                                   GrCockToDoLine.RESET;
+                                   GrCockToDoLine.SETRANGE(GrCockToDoLine.CockpitToDoNo,Rec.CockpitToDoNo);
+                                   IF GrCockToDoLine.FIND('-') THEN BEGIN
+                                     REPEAT
+                                       LiLineNumber := 1;
+                                       GrEmplToDo.RESET;
+                                       GrEmplToDo.SETRANGE(GrEmplToDo."Employee No.",Rec.ProcessingEmployeeNo);
+                                       IF GrEmplToDo.FIND('+') THEN BEGIN
+                                         LiLineNumber := GrEmplToDo."Line No." + 1;
+                                       END;
+                                       GrEmplToDo.RESET;
+                                       GrEmplToDo.INIT;
+                                       GrEmplToDo."Employee No." := Rec.ProcessingEmployeeNo;
+                                       GrEmplToDo."Line No." := LiLineNumber;
+                                       GrEmplToDo.INSERT;
+                                       GrEmplToDo.ProcessingType := GrEmplToDo.ProcessingType::"Role Center";
+                                       GrEmplToDo.CockpitToDoNo := GrCockToDoLine.CockpitToDoNo;
+                                       GrEmplToDo.RCCockpitToDoLineNo := GrCockToDoLine.LineNo;
+                                       GrEmplToDo.RCCockpitToDoLineDescription := GrCockToDoLine.Description;
+                                       GrEmplToDo.RCCockpitToDoLineDescription2 := GrCockToDoLine.Description2;
+                                       GrEmplToDo.RCPropertyType := Rec.PropertyType;
+                                       GrEmplToDo.RCPropertySubType := Rec.PropertySubType;
+                                       GrEmplToDo.RCPropertyPriority := Rec.PropertyPriority;
+                                       GrEmplToDo.RCPropertyNo := Rec.PropertyNo;
+                                       GrEmplToDo.RCPropertyLineNo := Rec.PropertyLineNo;
+                                       GrEmplToDo.RCPropertyDateCheck := Rec.PropertyDateCheck;
+                                       GrEmplToDo.MODIFY(TRUE);
+                                     UNTIL GrCockToDoLine.NEXT = 0;
+                                   END;
+                                 END;
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             GrEmplToDo.RESET;
+                             GrEmplToDo.SETRANGE(GrEmplToDo."Employee No.",Rec.ProcessingEmployeeNo);
+                             GrEmplToDo.SETRANGE(GrEmplToDo.ProcessingType,GrEmplToDo.ProcessingType::"Role Center");
+                             GrEmplToDo.SETRANGE(GrEmplToDo.CockpitToDoNo,Rec.CockpitToDoNo);
+                             GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyType,Rec.PropertyType);
+                             GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertySubType,Rec.PropertySubType);
+                             GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyPriority,Rec.PropertyPriority);
+                             GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyNo,Rec.PropertyNo);
+                             GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyLineNo,Rec.PropertyLineNo);
+                             GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyDateCheck,Rec.PropertyDateCheck);
+                             IF GrEmplToDo.FIND('-') THEN BEGIN
+                               GrEmplToDo.RESET;
+                               GrEmplToDo.SETRANGE(GrEmplToDo."Employee No.",Rec.ProcessingEmployeeNo);
+                               GrEmplToDo.SETRANGE(GrEmplToDo.ProcessingType,GrEmplToDo.ProcessingType::"Role Center");
+                               GrEmplToDo.SETRANGE(GrEmplToDo.CockpitToDoNo,Rec.CockpitToDoNo);
+                               GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyType,Rec.PropertyType);
+                               GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertySubType,Rec.PropertySubType);
+                               GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyPriority,Rec.PropertyPriority);
+                               GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyNo,Rec.PropertyNo);
+                               GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyLineNo,Rec.PropertyLineNo);
+                               GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyDateCheck,Rec.PropertyDateCheck);
+                               CLEAR(GfEmplToDoList1);
+                               GfEmplToDoList1.SETTABLEVIEW(GrEmplToDo);
+                               GfEmplToDoList1.RUNMODAL;
+                             END ELSE BEGIN
+                               GrCockToDo.RESET;
+                               CLEAR(GfCockToDoList);
+                               GfCockToDoList.SETTABLEVIEW(GrCockToDo);
+                               GfCockToDoList.LOOKUPMODE(TRUE);
+                               IF GfCockToDoList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                 GfCockToDoList.GETRECORD(GrCockToDo);
+                                 Rec.CockpitToDoNo := GrCockToDo."No.";
+                                 IF (Rec.ProcessingEmployeeNo <> '') AND (Rec.CockpitToDoNo <> '') THEN BEGIN
+                                   GrEmplToDo.RESET;
+                                   GrEmplToDo.SETRANGE(GrEmplToDo."Employee No.",Rec.ProcessingEmployeeNo);
+                                   GrEmplToDo.SETRANGE(GrEmplToDo.ProcessingType,GrEmplToDo.ProcessingType::"Role Center");
+                                   GrEmplToDo.SETRANGE(GrEmplToDo.CockpitToDoNo,Rec.CockpitToDoNo);
+                                   GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyType,Rec.PropertyType);
+                                   GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertySubType,Rec.PropertySubType);
+                                   GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyPriority,Rec.PropertyPriority);
+                                   GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyNo,Rec.PropertyNo);
+                                   GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyLineNo,Rec.PropertyLineNo);
+                                   GrEmplToDo.SETRANGE(GrEmplToDo.RCPropertyDateCheck,Rec.PropertyDateCheck);
+                                   IF NOT GrEmplToDo.FIND('-') THEN BEGIN
+                                     GrCockToDoLine.RESET;
+                                     GrCockToDoLine.SETRANGE(GrCockToDoLine.CockpitToDoNo,Rec.CockpitToDoNo);
+                                     IF GrCockToDoLine.FIND('-') THEN BEGIN
+                                       REPEAT
+                                         LiLineNumber := 1;
+                                         GrEmplToDo.RESET;
+                                         GrEmplToDo.SETRANGE(GrEmplToDo."Employee No.",Rec.ProcessingEmployeeNo);
+                                         IF GrEmplToDo.FIND('+') THEN BEGIN
+                                           LiLineNumber := GrEmplToDo."Line No." + 1;
+                                         END;
+                                         GrEmplToDo.RESET;
+                                         GrEmplToDo.INIT;
+                                         GrEmplToDo."Employee No." := Rec.ProcessingEmployeeNo;
+                                         GrEmplToDo."Line No." := LiLineNumber;
+                                         GrEmplToDo.INSERT;
+                                         GrEmplToDo.ProcessingType := GrEmplToDo.ProcessingType::"Role Center";
+                                         GrEmplToDo.CockpitToDoNo := GrCockToDoLine.CockpitToDoNo;
+                                         GrEmplToDo.RCCockpitToDoLineNo := GrCockToDoLine.LineNo;
+                                         GrEmplToDo.RCCockpitToDoLineDescription := GrCockToDoLine.Description;
+                                         GrEmplToDo.RCCockpitToDoLineDescription2 := GrCockToDoLine.Description2;
+                                         GrEmplToDo.RCPropertyType := Rec.PropertyType;
+                                         GrEmplToDo.RCPropertySubType := Rec.PropertySubType;
+                                         GrEmplToDo.RCPropertyPriority := Rec.PropertyPriority;
+                                         GrEmplToDo.RCPropertyNo := Rec.PropertyNo;
+                                         GrEmplToDo.RCPropertyLineNo := Rec.PropertyLineNo;
+                                         GrEmplToDo.RCPropertyDateCheck := Rec.PropertyDateCheck;
+                                         GrEmplToDo.MODIFY(TRUE);
+                                       UNTIL GrCockToDoLine.NEXT = 0;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             END;
+                           END;
+                           FillCockRemLogCockpitToDo('SYSTEM_COCK_USER');
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500031;2;Field  ;
+                Name=Recipient1EmployeeNo;
+                CaptionML=[DEU=1. EmpfÑnger Personal Nr.;
+                           ENU=Recipient1 Employee No];
+                SourceExpr=Recipient1EmployeeNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.Recipient1EmployeeName);
+                             IF (Rec.Recipient1EmployeeNo <> '') AND (Rec.Recipient1EmployeeNo <> xRec.Recipient1EmployeeNo) THEN BEGIN
+                               ModifyCockMessageProperty(Rec.Recipient1EmployeeNo);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           CLEAR(GfEmployeeList1TM);
+                           GfEmployeeList1TM.Def(TRUE,TRUE,FALSE,FALSE);
+                           GfEmployeeList1TM.LOOKUPMODE(TRUE);
+                           IF GfEmployeeList1TM.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfEmployeeList1TM.GETRECORD(GrEmployee);
+                             Rec.Recipient1EmployeeNo := GrEmployee."No.";
+                             Rec.CALCFIELDS(Rec.Recipient1EmployeeName);
+                             IF (Rec.Recipient1EmployeeNo <> '') AND (Rec.Recipient1EmployeeNo <> xRec.Recipient1EmployeeNo) THEN BEGIN
+                               ModifyCockMessageProperty(Rec.Recipient1EmployeeNo);
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500028;2;Field  ;
+                Name=Recipient1EmployeeName;
+                CaptionML=[DEU=1. EmpfÑnger Personal Name;
+                           ENU=Recipient1 Employee Name];
+                SourceExpr=Recipient1EmployeeName;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1113500017;2;Field  ;
+                Name=Recipient2EmployeeNo;
+                CaptionML=[DEU=2. EmpfÑnger Personal Nr.;
+                           ENU=Recipient2 Employee No];
+                SourceExpr=Recipient2EmployeeNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.Recipient2EmployeeName);
+                             IF (Rec.Recipient2EmployeeNo <> '') AND (Rec.Recipient2EmployeeNo <> xRec.Recipient2EmployeeNo) THEN BEGIN
+                               ModifyCockMessageProperty(Rec.Recipient2EmployeeNo);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           CLEAR(GfEmployeeList1TM);
+                           GfEmployeeList1TM.Def(TRUE,TRUE,FALSE,FALSE);
+                           GfEmployeeList1TM.LOOKUPMODE(TRUE);
+                           IF GfEmployeeList1TM.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfEmployeeList1TM.GETRECORD(GrEmployee);
+                             Rec.Recipient2EmployeeNo := GrEmployee."No.";
+                             Rec.CALCFIELDS(Rec.Recipient2EmployeeName);
+                             IF (Rec.Recipient2EmployeeNo <> '') AND (Rec.Recipient2EmployeeNo <> xRec.Recipient2EmployeeNo) THEN BEGIN
+                               ModifyCockMessageProperty(Rec.Recipient2EmployeeNo);
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500014;2;Field  ;
+                Name=Recipient2EmployeeName;
+                CaptionML=[DEU=2. EmpfÑnger Personal Name;
+                           ENU=Recipient2 Employee Name];
+                SourceExpr=Recipient2EmployeeName;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1113500019;2;Field  ;
+                Name=SenderToFinishToDate;
+                CaptionML=[DEU=Bis Datum zu erledigen Sender;
+                           ENU=To Finish To Date Sender];
+                SourceExpr=SenderToFinishToDate;
+                OnValidate=BEGIN
+                             IF (Rec.SenderToFinishToDate <> 0D) AND (Rec.SenderToFinishToDate <> xRec.SenderToFinishToDate) THEN BEGIN
+                               IF Rec.Recipient1EmployeeNo <> '' THEN BEGIN
+                                 ModifyCockMessageOtherFields(Rec.Recipient1EmployeeNo);
+                               END;
+                               IF Rec.Recipient2EmployeeNo <> '' THEN BEGIN
+                                 ModifyCockMessageOtherFields(Rec.Recipient2EmployeeNo);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500018;2;Field  ;
+                Name=SenderToFinishToTime;
+                CaptionML=[DEU=Bis Uhrzeit zu erledigen Sender;
+                           ENU=To Finish To Time Sender];
+                SourceExpr=SenderToFinishToTime;
+                OnValidate=BEGIN
+                             IF (Rec.SenderToFinishToTime <> 0T) AND (Rec.SenderToFinishToTime <> xRec.SenderToFinishToTime) THEN BEGIN
+                               IF Rec.Recipient1EmployeeNo <> '' THEN BEGIN
+                                 ModifyCockMessageOtherFields(Rec.Recipient1EmployeeNo);
+                               END;
+                               IF Rec.Recipient2EmployeeNo <> '' THEN BEGIN
+                                 ModifyCockMessageOtherFields(Rec.Recipient2EmployeeNo);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Time }
+
+    { 1113500006;2;Field  ;
+                Name=RecipientAutoCreateMessage;
+                CaptionML=[DEU=auto. Nachricht generieren;
+                           ENU=Auto Create Message];
+                SourceExpr=RecipientAutoCreateMessage;
+                OnValidate=BEGIN
+                             IF Rec.RecipientAutoCreateMessage THEN BEGIN
+                               IF (Rec.Recipient1EmployeeNo <> '') AND (Rec.Recipient1EmployeeNo <> xRec.Recipient1EmployeeNo) THEN BEGIN
+                                 ModifyCockMessageProperty(Rec.Recipient1EmployeeNo);
+                               END;
+                               IF (Rec.Recipient2EmployeeNo <> '') AND (Rec.Recipient2EmployeeNo <> xRec.Recipient2EmployeeNo) THEN BEGIN
+                                 ModifyCockMessageProperty(Rec.Recipient2EmployeeNo);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList1TM@1000000006 : Page 5056800;
+      GfPropertyList@1000000003 : Page 5056361;
+      GfCockToDoList@1000000016 : Page 5056752;
+      GfEmplToDoList1@1000000007 : Page 5056825;
+      GuApplServices@1113500000 : Codeunit 5056255;
+      GrEmployee@1113500007 : Record 5056260;
+      GrSetupTM@1113500003 : Record 5056275;
+      GrSetupCock@1000000001 : Record 5056429;
+      GrUserLineTM@1113500002 : Record 5056261;
+      TgText001@1113500037 : TextConst 'DEU=Erinnerung Eigenschaft;ENU=Reminder Property';
+      TgText100@1113500115 : TextConst 'DEU=Stelle;ENU=Job';
+      TgText101@1113500113 : TextConst 'DEU=Position;ENU=Position';
+      TgText102@1113500112 : TextConst 'DEU=Funktion;ENU=Function';
+      TgText103@1113500111 : TextConst 'DEU=Titel;ENU=Title';
+      TgText104@1113500110 : TextConst 'DEU=Beruf;ENU=Profession';
+      TgText105@1113500109 : TextConst 'DEU=Konfession;ENU=Denomination';
+      TgText106@1113500108 : TextConst 'DEU=Besondere Kenntnis/Projekt;ENU=Special Skill/Project';
+      TgText107@1113500107 : TextConst 'DEU=Ausstattung/Sachbezug;ENU=Equipment/Payment in Kind';
+      TgText108@1113500106 : TextConst 'DEU=Individuelle Perspektive;ENU=Individual Perspective';
+      TgText109@1113500105 : TextConst 'DEU=Ausbildung;ENU=Education';
+      TgText110@1113500104 : TextConst 'DEU=Qualifikation;ENU=Qualification';
+      TgText111@1113500103 : TextConst 'DEU=Zertifikat;ENU=Certificate';
+      TgText112@1113500102 : TextConst 'DEU=TÑtigkeit;ENU=Activity';
+      TgText113@1113500101 : TextConst 'DEU=Institut;ENU=Institute';
+      TgText114@1113500100 : TextConst 'DEU=Vertrag;ENU=Contract';
+      TgText115@1113500099 : TextConst 'DEU=Status Historie;ENU=Status History';
+      TgText116@1113500098 : TextConst 'DEU=Anhang;ENU=Attachment';
+      TgText117@1113500097 : TextConst 'DEU=Vorlage;ENU=Template';
+      TgText118@1113500096 : TextConst 'DEU=Bewertungsgrad;ENU=Assessment Level';
+      TgText119@1113500095 : TextConst 'DEU=Aufgabe;ENU=Task';
+      TgText120@1113500094 : TextConst 'DEU=Ort;ENU=Location';
+      TgText121@1113500093 : TextConst 'DEU=Sprache;ENU=Language';
+      TgText122@1113500092 : TextConst 'DEU=Berufserfahrung;ENU=Professional Experience';
+      TgText123@1113500091 : TextConst 'DEU=Arbeitsplan;ENU=Working Program';
+      TgText124@1113500090 : TextConst 'DEU=Favoriten;ENU=Favourites';
+      TgText125@1113500089 : TextConst 'DEU=Mitgliedschaft;ENU=Membership';
+      TgText126@1113500088 : TextConst 'DEU=Auszeichnung;ENU=Award';
+      TgText127@1113500087 : TextConst 'DEU=Allgemeine Info Art;ENU=General Info Type';
+      TgText128@1113500086 : TextConst 'DEU=Budget/VergÅtung;ENU=Budget/Compensation';
+      TgText129@1113500085 : TextConst 'DEU=Grund;ENU=Reason';
+      TgText130@1113500084 : TextConst 'DEU=GesprÑch;ENU=Interview';
+      TgText131@1113500083 : TextConst 'DEU=Allgemeine Info;ENU=General Info';
+      TgText132@1113500082 : TextConst 'DEU=Dimension;ENU=Dimension';
+      TgText133@1113500059 : TextConst 'DEU=Personal Beziehungsmatrix;ENU=Employee Relation Matrix';
+      TgText134@1113500006 : TextConst 'DEU=Kompetenz/Ziel/Potenzial/Eigenschaft;ENU=Competence/Goal/Potential/Property';
+      TgText200@1113500038 : TextConst 'DEU=Eigenschaft Von Datum;ENU=Property From Date';
+      TgText201@1113500081 : TextConst 'DEU=Eigenschaft Bis Datum;ENU=Property To Date';
+      TgText202@1113500080 : TextConst 'DEU=Dimension Leiter Von Datum;ENU=Dimension Head From Date';
+      TgText203@1113500079 : TextConst 'DEU=Dimension Leiter Bis Datum;ENU=Dimension Head To Date';
+      TgText204@1113500078 : TextConst 'DEU=Dimension stellvertretender Leiter Von Datum;ENU=Dimension Head Stand In From Date';
+      TgText205@1113500077 : TextConst 'DEU=Dimension stellvertretender Leiter Bis Datum;ENU=Dimension Head Stand In To Date';
+      TgText206@1113500076 : TextConst 'DEU=Schwerbehindert Ausweis gÅltig von;ENU=Gen Info Disabled Cert Valid From';
+      TgText207@1113500075 : TextConst 'DEU=Schwerbehindert Ausweis gÅltig bis;ENU=Gen Info Disabled Cert Valid To';
+      TgText208@1113500074 : TextConst 'DEU=Ausstattung/Sachbezug Anschaffungsdatum;ENU=Equip Pay Purchase Date';
+      TgText209@1113500073 : TextConst 'DEU=Ausstattung/Sachbezug Garantie Ablaufdatum;ENU=Equip Pay Warranty Expiry Date';
+      TgText210@1113500072 : TextConst 'DEU=Ausstattung/Sachbezug Datum Herausgabe;ENU=Equip Pay Date Of Handing Out';
+      TgText211@1113500071 : TextConst 'DEU=Ausstattung/Sachbezug Datum Genehmigung;ENU=Equip Pay Date Of Approve';
+      TgText212@1113500070 : TextConst 'DEU=Ausstattung/Sachbezug Datum RÅcknahme;ENU=Equip Pay Date Of Take Back';
+      TgText213@1113500069 : TextConst 'DEU=Status Historie Eintrittsdatum;ENU=Status Hist Employment Date';
+      TgText214@1113500068 : TextConst 'DEU=Status Historie Austrittsdatum;ENU=Status Hist Leaving Date';
+      TgText215@1113500066 : TextConst 'DEU=Status Historie Betriebszugehîrigkeitsdatum;ENU=Status Hist Seniority Date';
+      TgText216@1113500065 : TextConst 'DEU=Status Historie Ende Probezeit;ENU=Status Hist End Time Of Probation';
+      TgText217@1113500064 : TextConst 'DEU=Auszeichnung verliehen an Datum;ENU=Award Date';
+      TgText218@1113500063 : TextConst 'DEU=Stellen-Vorschlag Datum;ENU=Job Proposed Date';
+      TgText219@1113500062 : TextConst 'DEU=Stellen-Fîrderung Datum;ENU=Job Promoted Date';
+      TgText220@1113500061 : TextConst 'DEU=Stellen-BefÅrwortung Vorgesetzter Datum;ENU=Job Accepted SV Date';
+      TgText221@1113500060 : TextConst 'DEU=Stellen-BefÅrwortung Stelleninhaber Datum;ENU=Job Accepted JH Date';
+      TgText222@1113500047 : TextConst 'DEU=GesprÑch Datum geplant;ENU=Interview Date Scheduled';
+      TgText223@1113500042 : TextConst 'DEU=GesprÑch Datum stattgefunden;ENU=Interview Date Happened';
+      TgText224@1113500041 : TextConst 'DEU=GesprÑch nÑchster Termin;ENU=Interview Next Appointment';
+      TgText225@1113500040 : TextConst 'DEU=Arbeitsplan Periode bestanden Datum;ENU=Working Prog Period Passed Date';
+      TgError997@1113500005 : TextConst 'DEU=Bearbeitung nur mîglich, wenn dieser Benutzer in TempVision angelegt wurde!;ENU=Processing only possible, if this user has been created in TempVision';
+      TgError998@1113500004 : TextConst 'DEU=Bearbeitung nur mîglich, wenn dieser Benutzer in TempVision einem Personal-Stammsatz zugewiesen wurde!;ENU=Processing only possible, if this user has been assigned to an employee-record within TempVision';
+      GrUserCock@1000000002 : Record 5056430;
+      GrProperty@1000000000 : Record 5056400;
+      GrCockMessage@1113500036 : Record 5056412;
+      GrCockRemLog@1000000005 : Record 5056436;
+      GrCockToDo@1000000017 : Record 5056415;
+      GrCockToDoLine@1000000009 : Record 5056440;
+      GrEmplToDo@1000000008 : Record 5056438;
+      GcEmplNo@1113500018 : Code[20];
+      GoRemSortingEmplProperty@1113500017 : ' ,Type/No/Date/Prio,Type/No/Prio/Date,Type/Prio/No/Date,Type/Prio/Date/No,Type/Date/No/Prio,Type/Date/Prio/No,No/Type/Prio/Date,No/Type/Date/Prio,No/Prio/Type/Date,No/Prio/Date/Type,No/Date/Type/Prio,No/Date/Prio/Type,Prio/Type/No/Date,Prio/Type/Date/No,Prio/No/Type/Date,Prio/No/Date/Type,Prio/Date/Type/No,Prio/Date/No/Type,Date/Type/No/Prio,Date/Type/Prio/No,Date/No/Type/Prio,Date/No/Prio/Type,Date/Prio/Type/No,Date/Prio/No/Type';
+      GbGeneralDeleted@1000000004 : Boolean INDATASET;
+
+    PROCEDURE VarSetupUser@1113500008();
+    BEGIN
+      GoRemSortingEmplProperty := 0;
+
+      IF GrSetupCock.GET('1') THEN BEGIN
+        GoRemSortingEmplProperty := GrSetupCock.RemSortingEmplProperty;
+      END;
+
+      IF UPPERCASE(USERID) <> '' THEN BEGIN
+        GrUserCock.RESET;
+        GrUserCock.SETRANGE(GrUserCock."User No.",UPPERCASE(USERID));
+        IF GrUserCock.FIND('-') THEN BEGIN
+          IF GrUserCock.ControlActive THEN BEGIN
+            GoRemSortingEmplProperty := GrUserCock.RemSortingEmplProperty;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE RecDeleteSetKeys@1113500001();
+    BEGIN
+      CASE GoRemSortingEmplProperty OF
+        GoRemSortingEmplProperty::"Type/No/Prio/Date":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyType,Rec.PropertyNo,Rec.PropertyPriority,Rec.PropertyDateCheck,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Type/No/Date/Prio":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyType,Rec.PropertyNo,Rec.PropertyDateCheck,Rec.PropertyPriority,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Type/Prio/No/Date":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyType,Rec.PropertyPriority,Rec.PropertyNo,Rec.PropertyDateCheck,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Type/Prio/Date/No":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyType,Rec.PropertyPriority,Rec.PropertyDateCheck,Rec.PropertyNo,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Type/Date/No/Prio":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyType,Rec.PropertyDateCheck,Rec.PropertyNo,Rec.PropertyPriority,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Type/Date/Prio/No":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyType,Rec.PropertyDateCheck,Rec.PropertyPriority,Rec.PropertyNo,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"No/Type/Prio/Date":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyNo,Rec.PropertyType,Rec.PropertyPriority,Rec.PropertyDateCheck,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"No/Type/Date/Prio":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyNo,Rec.PropertyType,Rec.PropertyDateCheck,Rec.PropertyPriority,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"No/Prio/Type/Date":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyNo,Rec.PropertyPriority,Rec.PropertyType,Rec.PropertyDateCheck,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"No/Prio/Date/Type":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyNo,Rec.PropertyPriority,Rec.PropertyDateCheck,Rec.PropertyType,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"No/Date/Type/Prio":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyNo,Rec.PropertyDateCheck,Rec.PropertyType,Rec.PropertyPriority,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"No/Date/Prio/Type":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyNo,Rec.PropertyDateCheck,Rec.PropertyPriority,Rec.PropertyType,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Prio/Type/No/Date":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyPriority,Rec.PropertyType,Rec.PropertyNo,Rec.PropertyDateCheck,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Prio/Type/Date/No":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyPriority,Rec.PropertyType,Rec.PropertyDateCheck,Rec.PropertyNo,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Prio/No/Type/Date":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyPriority,Rec.PropertyNo,Rec.PropertyType,Rec.PropertyDateCheck,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Prio/No/Date/Type":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyPriority,Rec.PropertyNo,Rec.PropertyDateCheck,Rec.PropertyType,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Prio/Date/Type/No":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyPriority,Rec.PropertyDateCheck,Rec.PropertyType,Rec.PropertyNo,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Prio/Date/No/Type":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyPriority,Rec.PropertyDateCheck,Rec.PropertyNo,Rec.PropertyType,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Date/Type/No/Prio":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyDateCheck,Rec.PropertyType,Rec.PropertyNo,Rec.PropertyPriority,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Date/Type/Prio/No":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyDateCheck,Rec.PropertyType,Rec.PropertyPriority,Rec.PropertyNo,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Date/No/Type/Prio":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyDateCheck,Rec.PropertyNo,Rec.PropertyType,Rec.PropertyPriority,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Date/No/Prio/Type":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyDateCheck,Rec.PropertyNo,Rec.PropertyPriority,Rec.PropertyType,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Date/Prio/Type/No":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyDateCheck,Rec.PropertyPriority,Rec.PropertyType,Rec.PropertyNo,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Date/Prio/No/Type":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyDateCheck,Rec.PropertyPriority,Rec.PropertyNo,Rec.PropertyType,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+      END;
+      FILTERGROUP(4);
+      Rec.SETRANGE(Rec."Employee No.",GcEmplNo);
+      FILTERGROUP(0);
+    END;
+
+    PROCEDURE ModifyCockMessageProperty@1113500009(PcEmplNo@1113500001 : Code[20]);
+    VAR
+      LiLineNumber@1113500000 : Integer;
+    BEGIN
+      GrCockMessage.RESET;
+      GrCockMessage.SETRANGE(GrCockMessage.SenderEmployeeNo,GcEmplNo);
+      GrCockMessage.SETRANGE(GrCockMessage.RecipientEmployeeNo,PcEmplNo);
+      GrCockMessage.SETRANGE(GrCockMessage.PropertyType,Rec.PropertyType);
+      GrCockMessage.SETRANGE(GrCockMessage.PropertySubType,Rec.PropertySubType);
+      GrCockMessage.SETRANGE(GrCockMessage.PropertyNo,Rec.PropertyNo);
+      GrCockMessage.SETRANGE(GrCockMessage.PropertyLineNo,Rec.PropertyLineNo);
+      GrCockMessage.SETRANGE(GrCockMessage.EmployeePropertyDateCheck,Rec.PropertyDateCheck);
+      IF GrCockMessage.FIND('-') THEN BEGIN
+        REPEAT
+          GrCockMessage.DELETEALL;
+        UNTIL GrCockMessage.NEXT = 0;
+      END;
+
+      LiLineNumber := 1;
+      GrCockMessage.RESET;
+      GrCockMessage.SETRANGE(GrCockMessage.SenderEmployeeNo,GcEmplNo);
+      GrCockMessage.SETRANGE(GrCockMessage.RecipientEmployeeNo,PcEmplNo);
+      IF GrCockMessage.FIND('+') THEN BEGIN
+        LiLineNumber := GrCockMessage.LineNo + 1;
+      END;
+      GrCockMessage.INIT;
+      GrCockMessage.SenderEmployeeNo := GcEmplNo;
+      GrCockMessage.RecipientEmployeeNo := PcEmplNo;
+      GrCockMessage.LineNo := LiLineNumber;
+      GrCockMessage.INSERT;
+      GrCockMessage.SenderProcessingType := GrCockMessage.SenderProcessingType::Outgoing;
+      GrCockMessage.SenderCreatedDate := TODAY;
+      GrCockMessage.SenderCreatedTime := TIME;
+      GrCockMessage.RecipientProcessingType := GrCockMessage.RecipientProcessingType::"In-Box";
+      GrCockMessage.SenderMessage := '';
+      CASE Rec.PropertyType OF
+        Rec.PropertyType::Job:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText100;
+          END;
+        Rec.PropertyType::Position:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText101;
+          END;
+        Rec.PropertyType::"Function":
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText102;
+          END;
+        Rec.PropertyType::Title:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText103;
+          END;
+        Rec.PropertyType::Profession:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText104;
+          END;
+        Rec.PropertyType::Denomination:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText105;
+          END;
+        Rec.PropertyType::"Special Skill/Project":
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText106;
+          END;
+        Rec.PropertyType::"Equipment/Payment in Kind":
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText107;
+          END;
+        Rec.PropertyType::"Individual Perspective":
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText108;
+          END;
+        Rec.PropertyType::Education:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText109;
+          END;
+        Rec.PropertyType::Qualification:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText110;
+          END;
+        Rec.PropertyType::Certificate:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText111;
+          END;
+        Rec.PropertyType::Activity:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText112;
+          END;
+        Rec.PropertyType::Institute:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText113;
+          END;
+        Rec.PropertyType::Contract:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText114;
+          END;
+        Rec.PropertyType::"Status History":
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText115;
+          END;
+        Rec.PropertyType::Attachment:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText116;
+          END;
+        Rec.PropertyType::Template:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText117;
+          END;
+        Rec.PropertyType::"Assessment Level":
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText118;
+          END;
+        Rec.PropertyType::Task:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText119;
+          END;
+        Rec.PropertyType::Location:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText120;
+          END;
+        Rec.PropertyType::Language:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText121;
+          END;
+        Rec.PropertyType::"Professional Experience":
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText122;
+          END;
+        Rec.PropertyType::"Working Program":
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText123;
+          END;
+        Rec.PropertyType::Favourites:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText124;
+          END;
+        Rec.PropertyType::Membership:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText125;
+          END;
+        Rec.PropertyType::Award:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText126;
+          END;
+        Rec.PropertyType::"General Info Type":
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText127;
+          END;
+        Rec.PropertyType::"Budget/Compensation":
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText128;
+          END;
+        Rec.PropertyType::Reason:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText129;
+          END;
+        Rec.PropertyType::Interview:
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText130;
+          END;
+        Rec.PropertyType::"General Info":
+          BEGIN
+            GrCockMessage.SenderMessage := TgText001 + ' / ' + TgText131;
+          END;
+      END;
+      CASE Rec.PropertySubType OF
+        Rec.PropertySubType::"From Date":
+          BEGIN
+            GrCockMessage.SenderMessage := GrCockMessage.SenderMessage + ' / ' + TgText200;
+          END;
+        Rec.PropertySubType::"To Date":
+          BEGIN
+            GrCockMessage.SenderMessage := GrCockMessage.SenderMessage + ' / ' + TgText201;
+          END;
+        Rec.PropertySubType::"Equip Pay Purchase Date":
+          BEGIN
+            GrCockMessage.SenderMessage := GrCockMessage.SenderMessage + ' / ' + TgText208;
+          END;
+        Rec.PropertySubType::"Equip Pay Warranty Expiry Date":
+          BEGIN
+            GrCockMessage.SenderMessage := GrCockMessage.SenderMessage + ' / ' + TgText209;
+          END;
+      END;
+      GrCockMessage.SenderPriority := Rec.PropertyPriority;
+      GrCockMessage.PropertyType := Rec.PropertyType;
+      GrCockMessage.PropertySubType := Rec.PropertySubType;
+      GrCockMessage.PropertyNo := Rec.PropertyNo;
+      GrCockMessage.PropertyLineNo := Rec.PropertyLineNo;
+      GrCockMessage.EmployeePropertyDateCheck := Rec.PropertyDateCheck;
+      GrCockMessage.CockpitToDoNo := Rec.CockpitToDoNo;
+      GrCockMessage.ShowToday := Rec.ShowToday;
+      GrCockMessage.ShowPastInterval3 := Rec.ShowPastInterval3;
+      GrCockMessage.ShowPastInterval2 := Rec.ShowPastInterval2;
+      GrCockMessage.ShowPastInterval1 := Rec.ShowPastInterval1;
+      GrCockMessage.ShowFutureInterval1 := Rec.ShowFutureInterval1;
+      GrCockMessage.ShowFutureInterval2 := Rec.ShowFutureInterval2;
+      GrCockMessage.ShowFutureInterval3 := Rec.ShowFutureInterval3;
+      GrCockMessage.SenderToFinishToDate := Rec.SenderToFinishToDate;
+      GrCockMessage.SenderToFinishToTime := Rec.SenderToFinishToTime;
+      GrCockMessage.RecipientAutoCreateMessage := TRUE;
+      GrCockMessage.MODIFY;
+    END;
+
+    PROCEDURE ModifyCockMessageOtherFields@1113500002(PcEmplNo@1113500000 : Code[20]);
+    BEGIN
+      GrCockMessage.RESET;
+      GrCockMessage.SETRANGE(GrCockMessage.SenderEmployeeNo,GcEmplNo);
+      GrCockMessage.SETRANGE(GrCockMessage.RecipientEmployeeNo,PcEmplNo);
+      GrCockMessage.SETRANGE(GrCockMessage.PropertyType,Rec.PropertyType);
+      GrCockMessage.SETRANGE(GrCockMessage.PropertySubType,Rec.PropertySubType);
+      GrCockMessage.SETRANGE(GrCockMessage.PropertyNo,Rec.PropertyNo);
+      GrCockMessage.SETRANGE(GrCockMessage.PropertyLineNo,PropertyLineNo);
+      GrCockMessage.SETRANGE(GrCockMessage.EmployeePropertyDateCheck,Rec.PropertyDateCheck);
+      GrCockMessage.SETRANGE(GrCockMessage.RecipientAutoCreateMessage,TRUE);
+      IF GrCockMessage.FIND('-') THEN BEGIN
+        REPEAT
+          GrCockMessage.SenderPriority := Rec.PropertyPriority;
+          GrCockMessage.EmployeePropertyDateComment := Rec.PropertyComment;
+          GrCockMessage.CockpitToDoNo := Rec.CockpitToDoNo;
+          GrCockMessage.SenderToFinishToDate := Rec.SenderToFinishToDate;
+          GrCockMessage.SenderToFinishToTime := Rec.SenderToFinishToTime;
+          GrCockMessage.MODIFY;
+        UNTIL GrCockMessage.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE FillCockRemLogComment@1000000000(PcUserNo@1000000001 : Code[50]);
+    VAR
+      LiLineNumber@1000000000 : Integer;
+    BEGIN
+      GrCockRemLog.RESET;
+      GrCockRemLog.SETRANGE(GrCockRemLog."User No.",PcUserNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.CockpitPageType,GrCockRemLog.CockpitPageType::Property);
+      GrCockRemLog.SETRANGE(GrCockRemLog.ProcessingType,GrCockRemLog.ProcessingType::Comment);
+      GrCockRemLog.SETRANGE(GrCockRemLog.Recipient1EmployeeNo,Rec.Recipient1EmployeeNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.Recipient2EmployeeNo,Rec.Recipient2EmployeeNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.RecipientAutoCreateMessage,Rec.RecipientAutoCreateMessage);
+      GrCockRemLog.SETRANGE(GrCockRemLog.SenderToFinishToDate,Rec.SenderToFinishToDate);
+      GrCockRemLog.SETRANGE(GrCockRemLog.SenderToFinishToTime,Rec.SenderToFinishToTime);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyType,Rec.PropertyType);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertySubType,Rec.PropertySubType);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyPriority,Rec.PropertyPriority);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyNo,Rec.PropertyNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyLineNo,Rec.PropertyLineNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyDateCheck,Rec.PropertyDateCheck);
+      GrCockRemLog.SETRANGE(GrCockRemLog.CockpitToDoNo,Rec.CockpitToDoNo);
+      IF NOT GrCockRemLog.FIND('-') THEN BEGIN
+        LiLineNumber := 1;
+        GrCockRemLog.RESET;
+        GrCockRemLog.SETRANGE(GrCockRemLog."User No.",PcUserNo);
+        IF GrCockRemLog.FIND('+') THEN BEGIN
+          LiLineNumber := GrCockRemLog."Line No." + 1;
+        END;
+        GrCockRemLog.INIT;
+        GrCockRemLog."User No." := PcUserNo;
+        GrCockRemLog."Line No." := LiLineNumber;
+        GrCockRemLog.INSERT(TRUE);
+        GrCockRemLog.CockpitPageType := GrCockRemLog.CockpitPageType::Property;
+        GrCockRemLog.ProcessingType := GrCockRemLog.ProcessingType::Comment;
+        GrCockRemLog.Recipient1EmployeeNo := Rec.Recipient1EmployeeNo;
+        GrCockRemLog.Recipient2EmployeeNo := Rec.Recipient2EmployeeNo;
+        GrCockRemLog.RecipientAutoCreateMessage := Rec.RecipientAutoCreateMessage;
+        GrCockRemLog.SenderToFinishToDate := Rec.SenderToFinishToDate;
+        GrCockRemLog.SenderToFinishToTime := Rec.SenderToFinishToTime;
+        GrCockRemLog.PropertyType := Rec.PropertyType;
+        GrCockRemLog.PropertySubType := Rec.PropertySubType;
+        GrCockRemLog.PropertyPriority := Rec.PropertyPriority;
+        GrCockRemLog.PropertyNo := Rec.PropertyNo;
+        GrCockRemLog.PropertyLineNo := Rec.PropertyLineNo;
+        GrCockRemLog.PropertyDateCheck := Rec.PropertyDateCheck;
+        GrCockRemLog.PropertyComment := Rec.PropertyComment;
+        GrCockRemLog.CockpitToDoNo := Rec.CockpitToDoNo;
+        GrCockRemLog.EmployeeDateType := 0;
+        GrCockRemLog.EmployeeDatePriority := 0;
+        GrCockRemLog.EmployeeDateCheck := 0D;
+        GrCockRemLog.EmployeeDateYears := 0;
+        GrCockRemLog.EmployeeDateComment := '';
+        GrCockRemLog.MODIFY(TRUE);
+      END ELSE BEGIN
+        GrCockRemLog.ProcessingType := GrCockRemLog.ProcessingType::Comment;
+        GrCockRemLog.PropertyComment := Rec.PropertyComment;
+        GrCockRemLog.MODIFY(TRUE);
+      END;
+    END;
+
+    PROCEDURE FillCockRemLogCockpitToDo@1000000002(PcUserNo@1000000001 : Code[50]);
+    VAR
+      LiLineNumber@1000000000 : Integer;
+    BEGIN
+      GrCockRemLog.RESET;
+      GrCockRemLog.SETRANGE(GrCockRemLog."User No.",PcUserNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.CockpitPageType,GrCockRemLog.CockpitPageType::Property);
+      GrCockRemLog.SETRANGE(GrCockRemLog.ProcessingType,GrCockRemLog.ProcessingType::"Cockpit ToDo");
+      GrCockRemLog.SETRANGE(GrCockRemLog.Recipient1EmployeeNo,Rec.Recipient1EmployeeNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.Recipient2EmployeeNo,Rec.Recipient2EmployeeNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.RecipientAutoCreateMessage,Rec.RecipientAutoCreateMessage);
+      GrCockRemLog.SETRANGE(GrCockRemLog.SenderToFinishToDate,Rec.SenderToFinishToDate);
+      GrCockRemLog.SETRANGE(GrCockRemLog.SenderToFinishToTime,Rec.SenderToFinishToTime);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyType,Rec.PropertyType);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertySubType,Rec.PropertySubType);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyPriority,Rec.PropertyPriority);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyNo,Rec.PropertyNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyLineNo,Rec.PropertyLineNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyDateCheck,Rec.PropertyDateCheck);
+      GrCockRemLog.SETRANGE(GrCockRemLog.CockpitToDoNo,Rec.CockpitToDoNo);
+      IF NOT GrCockRemLog.FIND('-') THEN BEGIN
+        LiLineNumber := 1;
+        GrCockRemLog.RESET;
+        GrCockRemLog.SETRANGE(GrCockRemLog."User No.",PcUserNo);
+        IF GrCockRemLog.FIND('+') THEN BEGIN
+          LiLineNumber := GrCockRemLog."Line No." + 1;
+        END;
+        GrCockRemLog.INIT;
+        GrCockRemLog."User No." := PcUserNo;
+        GrCockRemLog."Line No." := LiLineNumber;
+        GrCockRemLog.INSERT(TRUE);
+        GrCockRemLog.CockpitPageType := GrCockRemLog.CockpitPageType::Property;
+        GrCockRemLog.ProcessingType := GrCockRemLog.ProcessingType::"Cockpit ToDo";
+        GrCockRemLog.Recipient1EmployeeNo := Rec.Recipient1EmployeeNo;
+        GrCockRemLog.Recipient2EmployeeNo := Rec.Recipient2EmployeeNo;
+        GrCockRemLog.RecipientAutoCreateMessage := Rec.RecipientAutoCreateMessage;
+        GrCockRemLog.SenderToFinishToDate := Rec.SenderToFinishToDate;
+        GrCockRemLog.SenderToFinishToTime := Rec.SenderToFinishToTime;
+        GrCockRemLog.PropertyType := Rec.PropertyType;
+        GrCockRemLog.PropertySubType := Rec.PropertySubType;
+        GrCockRemLog.PropertyPriority := Rec.PropertyPriority;
+        GrCockRemLog.PropertyNo := Rec.PropertyNo;
+        GrCockRemLog.PropertyLineNo := Rec.PropertyLineNo;
+        GrCockRemLog.PropertyDateCheck := Rec.PropertyDateCheck;
+        GrCockRemLog.PropertyComment := Rec.PropertyComment;
+        GrCockRemLog.CockpitToDoNo := Rec.CockpitToDoNo;
+        GrCockRemLog.EmployeeDateType := 0;
+        GrCockRemLog.EmployeeDatePriority := 0;
+        GrCockRemLog.EmployeeDateCheck := 0D;
+        GrCockRemLog.EmployeeDateYears := 0;
+        GrCockRemLog.EmployeeDateComment := '';
+        GrCockRemLog.MODIFY(TRUE);
+      END ELSE BEGIN
+        GrCockRemLog.ProcessingType := GrCockRemLog.ProcessingType::"Cockpit ToDo";
+        GrCockRemLog.CockpitToDoNo := Rec.CockpitToDoNo;
+        GrCockRemLog.MODIFY(TRUE);
+      END;
+    END;
+
+    PROCEDURE FillCockRemLog@1000000001(PcUserNo@1000000001 : Code[50];PbDelete@1000000002 : Boolean);
+    VAR
+      LiLineNumber@1000000000 : Integer;
+    BEGIN
+      GrCockRemLog.RESET;
+      GrCockRemLog.SETRANGE(GrCockRemLog."User No.",PcUserNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.CockpitPageType,GrCockRemLog.CockpitPageType::Property);
+      GrCockRemLog.SETRANGE(GrCockRemLog."Employee No.",Rec."Employee No.");
+      GrCockRemLog.SETRANGE(GrCockRemLog.Recipient1EmployeeNo,Rec.Recipient1EmployeeNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.Recipient2EmployeeNo,Rec.Recipient2EmployeeNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.RecipientAutoCreateMessage,Rec.RecipientAutoCreateMessage);
+      GrCockRemLog.SETRANGE(GrCockRemLog.SenderToFinishToDate,Rec.SenderToFinishToDate);
+      GrCockRemLog.SETRANGE(GrCockRemLog.SenderToFinishToTime,Rec.SenderToFinishToTime);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyType,Rec.PropertyType);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertySubType,Rec.PropertySubType);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyPriority,Rec.PropertyPriority);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyNo,Rec.PropertyNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyLineNo,Rec.PropertyLineNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyDateCheck,Rec.PropertyDateCheck);
+      GrCockRemLog.SETRANGE(GrCockRemLog.CockpitToDoNo,Rec.CockpitToDoNo);
+      IF NOT GrCockRemLog.FIND('-') THEN BEGIN
+        LiLineNumber := 1;
+        GrCockRemLog.RESET;
+        GrCockRemLog.SETRANGE(GrCockRemLog."User No.",PcUserNo);
+        IF GrCockRemLog.FIND('+') THEN BEGIN
+          LiLineNumber := GrCockRemLog."Line No." + 1;
+        END;
+        GrCockRemLog.INIT;
+        GrCockRemLog."User No." := PcUserNo;
+        GrCockRemLog."Line No." := LiLineNumber;
+        GrCockRemLog.INSERT(TRUE);
+        GrCockRemLog.CockpitPageType := GrCockRemLog.CockpitPageType::Property;
+        IF PbDelete THEN BEGIN
+          GrCockRemLog.ProcessingType := GrCockRemLog.ProcessingType::Delete;
+        END ELSE BEGIN
+          GrCockRemLog.ProcessingType := GrCockRemLog.ProcessingType::Comment;
+        END;
+        GrCockRemLog."Employee No." := Rec."Employee No.";
+        GrCockRemLog.Recipient1EmployeeNo := Rec.Recipient1EmployeeNo;
+        GrCockRemLog.Recipient2EmployeeNo := Rec.Recipient2EmployeeNo;
+        GrCockRemLog.RecipientAutoCreateMessage := Rec.RecipientAutoCreateMessage;
+        GrCockRemLog.SenderToFinishToDate := Rec.SenderToFinishToDate;
+        GrCockRemLog.SenderToFinishToTime := Rec.SenderToFinishToTime;
+        GrCockRemLog.PropertyType := Rec.PropertyType;
+        GrCockRemLog.PropertySubType := Rec.PropertySubType;
+        GrCockRemLog.PropertyPriority := Rec.PropertyPriority;
+        GrCockRemLog.PropertyNo := Rec.PropertyNo;
+        GrCockRemLog.PropertyLineNo := Rec.PropertyLineNo;
+        GrCockRemLog.PropertyDateCheck := Rec.PropertyDateCheck;
+        GrCockRemLog.PropertyComment := Rec.PropertyComment;
+        GrCockRemLog.CockpitToDoNo := Rec.CockpitToDoNo;
+        GrCockRemLog.EmployeeDateType := 0;
+        GrCockRemLog.EmployeeDatePriority := 0;
+        GrCockRemLog.EmployeeDateCheck := 0D;
+        GrCockRemLog.EmployeeDateYears := 0;
+        GrCockRemLog.EmployeeDateComment := '';
+        GrCockRemLog.MODIFY(TRUE);
+      END ELSE BEGIN
+        IF PbDelete THEN BEGIN
+          GrCockRemLog.ProcessingType := GrCockRemLog.ProcessingType::Delete;
+        END ELSE BEGIN
+          GrCockRemLog.ProcessingType := GrCockRemLog.ProcessingType::Comment;
+          GrCockRemLog.PropertyComment := Rec.PropertyComment;
+        END;
+        GrCockRemLog.MODIFY(TRUE);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

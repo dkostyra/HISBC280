@@ -1,0 +1,131 @@
+OBJECT Table 5025995 My Job-Budget ToDos
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA11.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Meine Budgetaufgaben;
+               ENU=My Job-Budget ToDos];
+  }
+  FIELDS
+  {
+    { 1   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 2   ;   ;To-Do No.           ;Code10        ;OnValidate=VAR
+                                                                PSAJobBudgetLineLoc@5025850 : Record 5026261;
+                                                              BEGIN
+                                                                PSAJobBudgetLineLoc.RESET;
+                                                                PSAJobBudgetLineLoc.SETCURRENTKEY("To-Do No.",Active);
+                                                                PSAJobBudgetLineLoc.SETRANGE("To-Do No.","To-Do No.");
+                                                                PSAJobBudgetLineLoc.SETRANGE(Active,TRUE);
+                                                                PSAJobBudgetLineLoc.SETFILTER(Type,'0|3');
+                                                                IF PSAJobBudgetLineLoc.FINDLAST THEN BEGIN
+                                                                  "Job No." := PSAJobBudgetLineLoc."Job No.";
+                                                                  "Work Package Code" := PSAJobBudgetLineLoc."Work Package Code";
+                                                                  "Phase Code" := PSAJobBudgetLineLoc."Phase Code";
+                                                                  "Task Code" := PSAJobBudgetLineLoc."Task Code";
+                                                                  "Step Code" := PSAJobBudgetLineLoc."Step Code";
+                                                                  "Line No." := PSAJobBudgetLineLoc."Line No.";
+                                                                END ELSE BEGIN
+                                                                  ERROR(PSA000);
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              PSAJobBudgetLineLoc@5025850 : Record 5026261;
+                                                            BEGIN
+                                                              PSAJobBudgetLineLoc.RESET;
+                                                              PSAJobBudgetLineLoc.FILTERGROUP(2);
+                                                              PSAJobBudgetLineLoc.SETCURRENTKEY("To-Do No.",Active);
+                                                              PSAJobBudgetLineLoc.SETFILTER("To-Do No.",'<>%1','');
+                                                              PSAJobBudgetLineLoc.SETRANGE(Active,TRUE);
+                                                              PSAJobBudgetLineLoc.SETFILTER(Type,'0|3');
+                                                              PSAJobBudgetLineLoc.FILTERGROUP(0);
+                                                              IF PAGE.RUNMODAL(0,PSAJobBudgetLineLoc) = ACTION::LookupOK THEN BEGIN
+                                                                VALIDATE("To-Do No.",PSAJobBudgetLineLoc."To-Do No.");
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Aufgabennr.;
+                                                              ENU=To-Do No.] }
+    { 20  ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 21  ;   ;Work Package Code   ;Code20        ;TableRelation="Work Package";
+                                                   CaptionML=[DEU=Arbeitspaketcode;
+                                                              ENU=Work Package Code];
+                                                   Editable=No }
+    { 22  ;   ;Phase Code          ;Code10        ;TableRelation=Phase;
+                                                   CaptionML=[DEU=Hauptaktivit„tscode;
+                                                              ENU=Phase Code];
+                                                   Editable=No }
+    { 23  ;   ;Task Code           ;Code10        ;TableRelation=Task;
+                                                   CaptionML=[DEU=Unteraktivit„tscode;
+                                                              ENU=Task Code];
+                                                   Editable=No }
+    { 24  ;   ;Step Code           ;Code10        ;TableRelation=Step.Code WHERE (Job No.=FIELD(Job No.));
+                                                   CaptionML=[DEU=Teilaktivit„tscode;
+                                                              ENU=Step Code];
+                                                   Editable=No }
+    { 25  ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Line No.;
+                                                              ENU=Zeilennr.] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("My Job-Budget ToDos"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;User ID,To-Do No.                       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      PSA000@5025850 : TextConst 'DEU=Es konnte keinen Datensatz mit dieser Aufgabennr. gefunden werden.;ENU=There is no Record with this To-Do No.';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      My Job-Budget ToDos
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      dde Daniel Detzel
+      mr  Michael Romano
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  14.03.12    dde  29           created
+      01  20.03.13    mr                UserID enlarged to 50
+      002 2016-02-04  dde  1077         increase field length from Code10 to Code20 for field 21 "Work Package Code"
+      003 2018-05-08  mr                Upgrade NAV2018 CU4: Property DataClassification changed to EndUserIdentifiableInformation in UserID Fields
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-15  stw     195          New Field 90000 "Job No. Filter" Code20
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,239 @@
+OBJECT Table 50601 Job Forecast Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektforecastposten;
+               ENU=Job Forecast Entry];
+    LookupPageID=Page50601;
+    DrillDownPageID=Page50601;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 10  ;   ;Job Forecast No.    ;Code20        ;TableRelation="Job Forecast Header";
+                                                   CaptionML=[DEU=Forecast Nr.;
+                                                              ENU=Forecast No.];
+                                                   Editable=No }
+    { 15  ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   Editable=No }
+    { 20  ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto,Ressourcengruppe,Arbeitspaket;
+                                                                    ENU=Resource,Item,Account (G/L),Group (Resource),Work Package];
+                                                   OptionString=Resource,Item,Account (G/L),Group (Resource),Work Package;
+                                                   Editable=No }
+    { 21  ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(Resource)) Resource
+                                                                 ELSE IF (Type=CONST(Item)) Item
+                                                                 ELSE IF (Type=CONST("Account (G/L)")) "G/L Account"
+                                                                 ELSE IF (Type=CONST("Group (Resource)")) "Resource Group"
+                                                                 ELSE IF (Type=CONST(Work Package)) "Work Package";
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 25  ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date];
+                                                   Editable=No }
+    { 30  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              LoginMgt@50000 : Codeunit 418;
+                                                            BEGIN
+                                                              LoginMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer ID;
+                                                              ENU=User ID];
+                                                   Editable=No }
+    { 31  ;   ;Release Date        ;Date          ;CaptionML=[DEU=Freigabedatum;
+                                                              ENU=Release Date];
+                                                   Editable=No }
+    { 50  ;   ;Total EAC           ;Decimal       ;CaptionML=[DEU=Erwartete GK\GK EAC;
+                                                              ENU=Sum Estimated Total Costs\Sum Total EAC];
+                                                   Editable=No }
+    { 51  ;   ;Sales Profit EAC    ;Decimal       ;CaptionML=[DEU=Erwarteter VK-Erl”s EAC;
+                                                              ENU=Estimated Sales Profit\Sales Profit EAC];
+                                                   Editable=No }
+    { 60  ;   ;Overhead Level 1 (LCY);Decimal     ;CaptionML=[DEU=Gemeinkosten Stufe 1 (MW);
+                                                              ENU=Overhead Level 1 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 61  ;   ;Overhead Level 2 (LCY);Decimal     ;CaptionML=[DEU=Gemeinkosten Stufe 2 (MW);
+                                                              ENU=Overhead Level 2 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 62  ;   ;Administration Overhead (LCY);Decimal;
+                                                   CaptionML=[DEU=Verwaltungsgemeinkostenzuschlag (MW);
+                                                              ENU=Administration Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 63  ;   ;Sales Overhead (LCY);Decimal       ;CaptionML=[DEU=Vertriebsgemeinkostenzuschlag (MW);
+                                                              ENU=Sales Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 64  ;   ;Risk Overhead (LCY) ;Decimal       ;CaptionML=[DEU=Risikogemeinkostenzuschlag (LCY);
+                                                              ENU=Risk Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 65  ;   ;Interest Overhead (LCY);Decimal    ;CaptionML=[DEU=Zinsgemeinkostenzuschlag (MW);
+                                                              ENU=Interest Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 69  ;   ;Total Cost with Overhead (LCY);Decimal;
+                                                   CaptionML=[DEU=Gesamtkosten inkl. GK (MW);
+                                                              ENU=Total Cost including Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 80  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Shortcut Dimensionscode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   Editable=No;
+                                                   CaptionClass='1,2,1' }
+    { 81  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Shortcut Dimensionscode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   Editable=No;
+                                                   CaptionClass='1,2,2' }
+    { 82  ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnLookup=BEGIN
+                                                              ShowDimensions;
+                                                            END;
+
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 90  ;   ;Job Account No.     ;Code20        ;TableRelation="Job Account";
+                                                   CaptionML=[DEU=Projektkontonr;
+                                                              ENU=Job Account No.];
+                                                   Editable=No }
+    { 91  ;   ;Sales Job Account No.;Code20       ;TableRelation="Job Account";
+                                                   CaptionML=[DEU=Verkauf Projektkontonr.;
+                                                              ENU=Sales Job Account No.];
+                                                   Editable=No }
+    { 92  ;   ;Latest Version      ;Boolean       ;CaptionML=[DEU=Aktuellste Version;
+                                                              ENU=Latest Version];
+                                                   Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job Forecast Entry"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Job No.,Job Account No.,Latest Version  ;SumIndexFields=Total EAC,Overhead Level 1 (LCY),Overhead Level 2 (LCY),Administration Overhead (LCY),Sales Overhead (LCY),Risk Overhead (LCY),Interest Overhead (LCY),Total Cost with Overhead (LCY);
+                                                   MaintainSQLIndex=No }
+    {    ;Job No.,Sales Job Account No.,Latest Version;
+                                                   SumIndexFields=Sales Profit EAC;
+                                                   MaintainSQLIndex=No }
+    {    ;Job No.                                 ;MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE ShowDimensions@50001();
+    VAR
+      DimMgt@50000 : Codeunit 408;
+    BEGIN
+      DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));
+    END;
+
+    PROCEDURE GetGenProdPostingGrp@50002() : Code[10];
+    VAR
+      GLAccountLoc@50000 : Record 15;
+      ResourceGroupLoc@50001 : Record 152;
+      ResourceLoc@50002 : Record 156;
+      ItemLoc@50003 : Record 27;
+      WorkPackageLoc@50004 : Record 5026269;
+      ExtWorkPackageLoc@50005 : Codeunit 50123;
+    BEGIN
+      IF "No." = '' THEN BEGIN
+        EXIT;
+      END;
+      CASE Type OF
+        Type::"Account (G/L)":
+          BEGIN
+            GLAccountLoc.GET("No.");
+            GLAccountLoc.TESTFIELD("Gen. Prod. Posting Group");
+            EXIT(GLAccountLoc."Gen. Prod. Posting Group");
+          END;
+        Type::"Group (Resource)":
+          BEGIN
+            ResourceGroupLoc.GET("No.");
+            ResourceGroupLoc.TESTFIELD("Gen. Product Posting Group");
+            EXIT(ResourceGroupLoc."Gen. Product Posting Group");
+          END;
+        Type::Resource:
+          BEGIN
+            ResourceLoc.GET("No.");
+            ResourceLoc.TESTFIELD("Gen. Prod. Posting Group");
+            EXIT(ResourceLoc."Gen. Prod. Posting Group");
+          END;
+        Type::Item:
+          BEGIN
+            ItemLoc.GET("No.");
+            ItemLoc.TESTFIELD("Gen. Prod. Posting Group");
+            EXIT(ItemLoc."Gen. Prod. Posting Group");
+          END;
+        Type::"Work Package":
+          BEGIN
+            WorkPackageLoc.GET("No.");
+            EXIT(ExtWorkPackageLoc.GetProductPostingGrp(WorkPackageLoc));
+          END;
+        ELSE BEGIN
+          FIELDERROR(Type);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     54           Add New Fields:
+                                            - 50500 Overhead Level 1 (LCY) (Decimal)
+                                            - 50501 Overhead Level 2 (LCY) (Decimal)
+                                            - 50502 Administration Overhead (LCY) (Decimal)
+                                            - 50503 Sales Overhead (LCY) (Decimal)
+                                            - 50504 Risk Overhead (LCY) (Decimal)
+                                            - 50505 Interest Overhead (LCY) (Decimal)
+                                            - 50510 Total Cost with Overhead (LCY) (Decimal)
+                                            (Also added for SIFT-Fields) in KEy: Active,Job Status,Job Account No.,Sales Job Account No.,Job No.,Job Budget Name,Global Dimension 1 Code,Global Dimension 2 Code,Date
+                              195          New Field 90000 "Job No. Filter" Code20
+    }
+    END.
+  }
+}
+

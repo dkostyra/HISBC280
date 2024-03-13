@@ -1,0 +1,195 @@
+OBJECT Page 50201 Incoming SAP G/L Data List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Eingehende SAP Fibudaten Liste;
+               ENU=Incoming SAP G/L Data List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table50201;
+    PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Berichte,Allgemein;
+                                ENU=New,Process,Reports,General];
+    ActionList=ACTIONS
+    {
+      { 50023   ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 50022   ;1   ;Action    ;
+                      CaptionML=[DEU=Eingehende Fibudaten Error Liste;
+                                 ENU=SAP Incoming G/L Data Error Log];
+                      RunObject=Page 50206;
+                      RunPageLink=G/L Data Transaction No.=FIELD(Transaction No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Log;
+                      PromotedCategory=Category4 }
+      { 50021   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50020   ;1   ;Action    ;
+                      Name=Transfer G/L Data;
+                      CaptionML=[DEU=Fibudaten Åbergeben;
+                                 ENU=Transfer G/L Data];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=TransferToLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SAPIncomingGLDataMgtLoc@50000 : Codeunit 50207;
+                               BEGIN
+                                 SAPIncomingGLDataMgtLoc.TransferData(Rec."Transaction No.");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 50019   ;1   ;Action    ;
+                      Name=CheckCurrGLData;
+                      CaptionML=[DEU=Fibudaten fÅr akt. Vorgang prÅfen;
+                                 ENU=Check G/L Data for current Transaction];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CheckList;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SAPIncomingGLDataMgtLoc@50001 : Codeunit 50207;
+                               BEGIN
+                                 SAPIncomingGLDataMgtLoc.CheckGLData(Rec."Transaction No.");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 50024   ;1   ;Action    ;
+                      Name=CheckAllGLData;
+                      CaptionML=[DEU=Fibudaten fÅr alle VorgÑnge prÅfen;
+                                 ENU=Check G/L Data all Transactions];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CheckList;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SAPIncomingGLDataMgtLoc@50001 : Codeunit 50207;
+                               BEGIN
+                                 Rec."Transaction No." := '';
+                                 SAPIncomingGLDataMgtLoc.CheckGLData(Rec."Transaction No.");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 50025   ;1   ;Action    ;
+                      Name=Ignore Error Log;
+                      CaptionML=[DEU=Fehlerprotokoll ignorieren;
+                                 ENU=Ignore Error Log];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ClearLog;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SAPIncomingGLDataMgtLoc@50000 : Codeunit 50207;
+                               BEGIN
+                                 // Start KVS001.LUDU
+                                 SAPIncomingGLDataMgtLoc.IgnoreErrorLog(Rec);
+                                 // Stop KVS001.LUDU
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Transaction No.";
+                ImplicitType=Code10 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Line No.";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="Qty. Errors";
+                ImplicitType=Integer }
+
+    { 50016;2  ;Field     ;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Accounting Unit";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Document Date";
+                ImplicitType=Date }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Posting Date";
+                ImplicitType=Date }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="G/L Account";
+                ImplicitType=Code20 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Fiscal Year";
+                ImplicitType=Text30 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Fiscal Period";
+                ImplicitType=Text30 }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Accounting Period";
+                ImplicitType=Date }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Cost Center";
+                ImplicitType=Code20 }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Currency Code";
+                ImplicitType=Code10 }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Amount (LCY)";
+                ImplicitType=Decimal }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Amount Base (LCY)";
+                ImplicitType=Decimal }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="Posting Description";
+                ImplicitType=Text50 }
+
+    { 50018;2  ;Field     ;
+                SourceExpr="Created on/at";
+                ImplicitType=DateTime }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     134         Created
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,199 @@
+OBJECT Page 50200 SAP Interface Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=SAP Schnittstelle Einrichtung;
+               ENU=SAP Interface Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table50200;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 50005   ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 50006   ;1   ;Action    ;
+                      CaptionML=[DEU=Regsioncode Mapping;
+                                 ENU=County Code Mapping];
+                      RunObject=Page 5026208;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=MapSetup;
+                      PromotedCategory=Process }
+      { 50022   ;1   ;Action    ;
+                      CaptionML=[DEU=Protokoll SanktionsprÅfung;
+                                 ENU=Sanction Data Protocol];
+                      RunObject=Page 50210;
+                      Promoted=Yes;
+                      Image=CheckList;
+                      PromotedCategory=Process }
+      { 50025   ;1   ;Action    ;
+                      CaptionML=[DEU=Lohndatenpuffer;
+                                 ENU=Payroll Data Buffer];
+                      RunObject=Page 50207;
+                      Promoted=Yes;
+                      Image=Journal;
+                      PromotedCategory=Process }
+      { 60000   ;1   ;Action    ;
+                      Name=SAP Interface Protocol;
+                      RunObject=Page 50015;
+                      RunPageView=SORTING(Entry No.)
+                                  ORDER(Descending);
+                      Image=ElectronicRegister }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="SAP Interface active";
+                ImplicitType=Boolean }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Accounting Unit";
+                ImplicitType=Code10 }
+
+    { 50004;1  ;Group     ;
+                CaptionML=[DEU=Import Buchhaltungsdaten;
+                           ENU=Import G/L Data];
+                GroupType=Group }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="G/L Data Import Jnl. Tmp. Name";
+                ImplicitType=Code10 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="G/L Data Import Jnl. Batch";
+                ImplicitType=Code10 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="SAP Source Code";
+                ImplicitType=Code10 }
+
+    { 50023;2  ;Field     ;
+                SourceExpr="Inc. G/L Acc. for TE Postings";
+                ImplicitType=Code20 }
+
+    { 50024;2  ;Field     ;
+                SourceExpr="Clearing account for TE Post.";
+                ImplicitType=Code20 }
+
+    { 50013;1  ;Group     ;
+                CaptionML=[DEU=Reisekosten;
+                           ENU=TE-Account];
+                GroupType=Group }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Jnl. Tmp. Name f. bal. Vend.";
+                ImplicitType=Code10 }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Jnl. Batch f. bal. Vend";
+                ImplicitType=Code10 }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="SAP Payment Method Code";
+                ImplicitType=Code10 }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Auto close Vend. Ledg. Entry";
+                ImplicitType=Boolean }
+
+    { 50015;1  ;Group     ;
+                CaptionML=[DEU=Zerberus SanktionsprÅfung;
+                           ENU=Zerberus Sanction Check];
+                GroupType=Group }
+
+    { 50016;2  ;Field     ;
+                SourceExpr="Sanction check active";
+                ImplicitType=Boolean }
+
+    { 50020;2  ;Field     ;
+                SourceExpr="Save Response in Database";
+                ImplicitType=Boolean }
+
+    { 50021;2  ;Field     ;
+                SourceExpr="Transation Nos.";
+                ImplicitType=Code20 }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="S. Check Endpoint Address";
+                ImplicitType=Text250 }
+
+    { 50029;2  ;Field     ;
+                SourceExpr="S. Check Endpoint Address 2";
+                ImplicitType=Text250 }
+
+    { 50018;2  ;Field     ;
+                SourceExpr="Sanction Check Username";
+                ImplicitType=Text50 }
+
+    { 50019;2  ;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="Sanction Check Password";
+                ImplicitType=Text50 }
+
+    { 50026;2  ;Field     ;
+                SourceExpr="S. Check E-Mail Recipient";
+                ImplicitType=Text250 }
+
+    { 50027;2  ;Field     ;
+                SourceExpr="E-Mail Subject";
+                ImplicitType=Text250 }
+
+    { 50028;2  ;Field     ;
+                SourceExpr="E-Mail Body Text Code";
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     131          Created
+                              209          New Group: "Zerberus Sanction Check"
+                                           New Action: Sanction Data Protocol
+                              134          New Fields:
+                                            - "Inc. G/L Acc. for TE Postings"
+                                            - "Clearing account for TE Post."
+                              296          New Action: Payroll Data Buffer
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS030  2020-01-02  DAKO                 New Page Action "Interface Protocol"
+      002 HIS030  2020-01-07  DAKO                 Mask Password field..
+      003 HIS     2022-10-17  DAKO                 New Field "S. Check Endpoint Address 2"
+    }
+    END.
+  }
+}
+

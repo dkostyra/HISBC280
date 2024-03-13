@@ -1,0 +1,1000 @@
+OBJECT Page 5056837 EmployeeCardLicence/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.05.20;
+    Time=22:50:48;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU="Personalkarte FÅhrerschein-Check ";
+               ENU=Employee Card Licence];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5056260;
+    PageType=Card;
+    OnOpenPage=VAR
+                 LdBegActYear@1113500000 : Date;
+                 LdEndActYear@1113500001 : Date;
+               BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetup.GET('1');
+                 GrSetup2.GET('1');
+                 GrSetupTM.GET('1');
+
+                 SETRANGE("Date Filter",GrSetup."GE/Begin of Current Period",GrSetup."GE/End of Current Period");
+                 SETRANGE("Date Filter Time Clocking",GrSetup."GE/Begin of Current Period",TODAY);
+                 GuStdServices.ReadYear(Rec,LdBegActYear,LdEndActYear);
+                 IF LdEndActYear >= TODAY THEN BEGIN
+                   SETRANGE("Vacation Taken - Filter",LdBegActYear,TODAY);
+                 END ELSE BEGIN
+                   SETRANGE("Vacation Taken - Filter",LdBegActYear,LdEndActYear);
+                 END;
+                 SETRANGE("Vacation Planned - Filter",LdBegActYear,LdEndActYear);
+
+                 FILTERGROUP(4);
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GtDynFilter := '';
+                   GrUserLineTM.RESET;
+                   GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                   IF GrUserLineTM.FIND('-') THEN BEGIN
+                     IF GrUserLineTM.AccessOnlyOwnDataUser THEN BEGIN
+                       Rec.SETRANGE(Rec."Employee User ID",UPPERCASE(USERID));
+                     END ELSE BEGIN
+                       GtDynFilter := '';
+                       IF (GrUserLineTM.DimensionValueFrom1 <> '') AND (GrUserLineTM.DimensionValueTo1 <> '') THEN BEGIN
+                         IF GrUserLineTM.DimensionCodeNOT1 THEN BEGIN
+                           GtDynFilter := '<' + GrUserLineTM.DimensionValueFrom1 + '|' + '>' + GrUserLineTM.DimensionValueTo1;
+                         END ELSE BEGIN
+                           GtDynFilter := GrUserLineTM.DimensionValueFrom1 + '..' + GrUserLineTM.DimensionValueTo1;
+                         END;
+                       END ELSE BEGIN
+                         IF GrUserLineTM.DimensionGroupNo1 <> '' THEN BEGIN
+                           GrDimGroupLine.RESET;
+                           GrDimGroupLine.SETRANGE(GrDimGroupLine."Dimension Group No.",GrUserLineTM.DimensionGroupNo1);
+                           IF GrDimGroupLine.FIND('-') THEN BEGIN
+                             REPEAT
+                               IF GrDimGroupLine.DimensionValue <> '' THEN BEGIN
+                                 IF GrUserLineTM.DimensionCodeNOT1 THEN BEGIN
+                                   IF STRLEN(GtDynFilter + '|' + GrDimGroupLine.DimensionValue) <= 1024 THEN BEGIN
+                                     IF GtDynFilter = '' THEN BEGIN
+                                       GtDynFilter := '<>' + GrDimGroupLine.DimensionValue;
+                                     END ELSE BEGIN
+                                       GtDynFilter := GtDynFilter + '&<>' + GrDimGroupLine.DimensionValue;
+                                     END;
+                                   END;
+                                 END ELSE BEGIN
+                                   IF STRLEN(GtDynFilter + '|' + GrDimGroupLine.DimensionValue) <= 1024 THEN BEGIN
+                                     IF GtDynFilter = '' THEN BEGIN
+                                       GtDynFilter := GrDimGroupLine.DimensionValue;
+                                     END ELSE BEGIN
+                                       GtDynFilter := GtDynFilter + '|' + GrDimGroupLine.DimensionValue;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             UNTIL GrDimGroupLine.NEXT = 0;
+                           END;
+                         END;
+                       END;
+                       IF GtDynFilter <> '' THEN BEGIN
+                         IF GrUserLineTM.DimensionCode1 <> '' THEN BEGIN
+                           IF GrUserLineTM.DimensionCode1 = GrSetupTM.DimensionCodeAccess1 THEN BEGIN
+                             Rec.SETFILTER(Rec.DimensionCodeAccess1,GrSetupTM.DimensionCodeAccess1);
+                             Rec.SETFILTER(Rec.DimensionValueAccess1,GtDynFilter);
+                           END ELSE BEGIN
+                             IF GrUserLineTM.DimensionCode1 = GrSetupTM.DimensionCodeAccess2 THEN BEGIN
+                               Rec.SETFILTER(Rec.DimensionCodeAccess2,GrSetupTM.DimensionCodeAccess2);
+                               Rec.SETFILTER(Rec.DimensionValueAccess2,GtDynFilter);
+                             END ELSE BEGIN
+                               IF GrUserLineTM.DimensionCode1 = GrSetupTM.DimensionCodeAccess3 THEN BEGIN
+                                 Rec.SETFILTER(Rec.DimensionCodeAccess3,GrSetupTM.DimensionCodeAccess3);
+                                 Rec.SETFILTER(Rec.DimensionValueAccess3,GtDynFilter);
+                               END ELSE BEGIN
+                                 IF GrUserLineTM.DimensionCode1 = GrSetupTM.DimensionCodeAccess4 THEN BEGIN
+                                   Rec.SETFILTER(Rec.DimensionCodeAccess4,GrSetupTM.DimensionCodeAccess4);
+                                   Rec.SETFILTER(Rec.DimensionValueAccess4,GtDynFilter);
+                                 END;
+                               END;
+                             END;
+                           END;
+                         END;
+                       END;
+
+                       GtDynFilter := '';
+                       IF (GrUserLineTM.DimensionValueFrom2 <> '') AND (GrUserLineTM.DimensionValueTo2 <> '') THEN BEGIN
+                         IF GrUserLineTM.DimensionCodeNOT2 THEN BEGIN
+                           GtDynFilter := '<' + GrUserLineTM.DimensionValueFrom2 + '|' + '>' + GrUserLineTM.DimensionValueTo2;
+                         END ELSE BEGIN
+                           GtDynFilter := GrUserLineTM.DimensionValueFrom2 + '..' + GrUserLineTM.DimensionValueTo2;
+                         END;
+                       END ELSE BEGIN
+                         IF GrUserLineTM.DimensionGroupNo2 <> '' THEN BEGIN
+                           GrDimGroupLine.RESET;
+                           GrDimGroupLine.SETRANGE(GrDimGroupLine."Dimension Group No.",GrUserLineTM.DimensionGroupNo2);
+                           IF GrDimGroupLine.FIND('-') THEN BEGIN
+                             REPEAT
+                               IF GrDimGroupLine.DimensionValue <> '' THEN BEGIN
+                                 IF GrUserLineTM.DimensionCodeNOT2 THEN BEGIN
+                                   IF STRLEN(GtDynFilter + '|' + GrDimGroupLine.DimensionValue) <= 1024 THEN BEGIN
+                                     IF GtDynFilter = '' THEN BEGIN
+                                       GtDynFilter := '<>' + GrDimGroupLine.DimensionValue;
+                                     END ELSE BEGIN
+                                       GtDynFilter := GtDynFilter + '&<>' + GrDimGroupLine.DimensionValue;
+                                     END;
+                                   END;
+                                 END ELSE BEGIN
+                                   IF STRLEN(GtDynFilter + '|' + GrDimGroupLine.DimensionValue) <= 1024 THEN BEGIN
+                                     IF GtDynFilter = '' THEN BEGIN
+                                       GtDynFilter := GrDimGroupLine.DimensionValue;
+                                     END ELSE BEGIN
+                                       GtDynFilter := GtDynFilter + '|' + GrDimGroupLine.DimensionValue;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             UNTIL GrDimGroupLine.NEXT = 0;
+                           END;
+                         END;
+                       END;
+                       IF GtDynFilter <> '' THEN BEGIN
+                         IF GrUserLineTM.DimensionCode2 <> '' THEN BEGIN
+                           IF GrUserLineTM.DimensionCode2 = GrSetupTM.DimensionCodeAccess1 THEN BEGIN
+                             Rec.SETFILTER(Rec.DimensionCodeAccess1,GrSetupTM.DimensionCodeAccess1);
+                             Rec.SETFILTER(Rec.DimensionValueAccess1,GtDynFilter);
+                           END ELSE BEGIN
+                             IF GrUserLineTM.DimensionCode2 = GrSetupTM.DimensionCodeAccess2 THEN BEGIN
+                               Rec.SETFILTER(Rec.DimensionCodeAccess2,GrSetupTM.DimensionCodeAccess2);
+                               Rec.SETFILTER(Rec.DimensionValueAccess2,GtDynFilter);
+                             END ELSE BEGIN
+                               IF GrUserLineTM.DimensionCode2 = GrSetupTM.DimensionCodeAccess3 THEN BEGIN
+                                 Rec.SETFILTER(Rec.DimensionCodeAccess3,GrSetupTM.DimensionCodeAccess3);
+                                 Rec.SETFILTER(Rec.DimensionValueAccess3,GtDynFilter);
+                               END ELSE BEGIN
+                                 IF GrUserLineTM.DimensionCode2 = GrSetupTM.DimensionCodeAccess4 THEN BEGIN
+                                   Rec.SETFILTER(Rec.DimensionCodeAccess4,GrSetupTM.DimensionCodeAccess4);
+                                   Rec.SETFILTER(Rec.DimensionValueAccess4,GtDynFilter);
+                                 END;
+                               END;
+                             END;
+                           END;
+                         END;
+                       END;
+                     END;
+                   END;
+                 END;
+                 FILTERGROUP(0);
+
+                 IF GcEmplNo <> '' THEN BEGIN
+                   Rec.RESET;
+                   FILTERGROUP(4);
+                   Rec.SETRANGE(Rec."No.",GcEmplNo);
+                   FILTERGROUP(0);
+                 END;
+               END;
+
+    OnAfterGetRecord=VAR
+                       LdBegActYear@1113500010 : Date;
+                       LdEndActYear@1113500009 : Date;
+                       LtCompanyAlt@1113500008 : Text[30];
+                       LtCompanyAktuell@1113500007 : Text[30];
+                       LiI@1113500006 : Integer;
+                       LtByte@1113500005 : Text[1];
+                       LbPreName@1113500004 : Boolean;
+                       LiNumPreName@1113500003 : Integer;
+                       LiNumPastName@1113500002 : Integer;
+                       LtPreName@1113500001 : Text[30];
+                       LtPastName@1113500000 : Text[30];
+                     BEGIN
+                     END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1113500000;;Container;
+                ContainerType=ContentArea }
+
+    { 1113500012;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 1113500003;2;Field  ;
+                Name=No.;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 1113500032;2;Field  ;
+                Name=Name;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                OnValidate=VAR
+                             LiI@1113500006 : Integer;
+                             LiNumPastName@1113500005 : Integer;
+                             LiNumPreName@1113500004 : Integer;
+                             LtPastName@1113500003 : Text[30];
+                             LtPreName@1113500002 : Text[30];
+                             LtByte@1113500001 : Text[1];
+                             LbPreName@1113500000 : Boolean;
+                           BEGIN
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 1113500031;2;Field  ;
+                Name=Last Name;
+                CaptionML=[DEU=Nachname;
+                           ENU=Last Name];
+                ApplicationArea=#All;
+                SourceExpr="Last Name";
+                ImplicitType=Text30 }
+
+    { 1113500030;2;Field  ;
+                Name=First Name;
+                CaptionML=[DEU=Vorname;
+                           ENU=First Name];
+                ApplicationArea=#All;
+                SourceExpr="First Name";
+                ImplicitType=Text30 }
+
+    { 1000000000;2;Field  ;
+                Name=Licence-Check;
+                CaptionML=[DEU=FÅhrerschein-Check;
+                           ENU=Licence-Check];
+                ApplicationArea=#All;
+                SourceExpr="Licence-Check";
+                OnValidate=VAR
+                             LiNumTotal@1000000001 : Integer;
+                             LbNot@1000000000 : Boolean;
+                           BEGIN
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1113500070;1;Group  ;
+                CaptionML=[DEU=Kontaktdaten;
+                           ENU=Contact Data];
+                GroupType=Group }
+
+    { 1113500082;2;Field  ;
+                Name=Street;
+                CaptionML=[DEU=Stra·e;
+                           ENU=Street];
+                ApplicationArea=#All;
+                SourceExpr=Street;
+                ImplicitType=Text50 }
+
+    { 1113500074;2;Field  ;
+                Name=Post Code;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
+                ApplicationArea=#All;
+                SourceExpr="Post Code";
+                ImplicitType=Code20 }
+
+    { 1113500073;2;Field  ;
+                Name=City;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
+                ApplicationArea=#All;
+                SourceExpr=City;
+                ImplicitType=Text30 }
+
+    { 1113500170;2;Field  ;
+                Name=County;
+                CaptionML=[DEU=Bundesregion;
+                           ENU=County];
+                ApplicationArea=#All;
+                SourceExpr=County;
+                ImplicitType=Text30 }
+
+    { 1113500171;2;Field  ;
+                Name=CountryRegionCode;
+                CaptionML=[DEU=LÑnder-/Regionscode;
+                           ENU=Country Region Code];
+                ApplicationArea=#All;
+                SourceExpr=CountryRegionCode;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.CountryRegionName);
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 1113500172;2;Field  ;
+                Name=CountryRegionName;
+                CaptionML=[DEU=LÑnder-/Regionsname;
+                           ENU=Country Region Name];
+                ApplicationArea=#All;
+                SourceExpr=CountryRegionName;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1113500002;2;Field  ;
+                Name=c/o;
+                CaptionML=[DEU=c/o;
+                           ENU=c/o];
+                ApplicationArea=#All;
+                SourceExpr="c/o";
+                ImplicitType=Text50 }
+
+    { 1113500066;2;Field  ;
+                Name=StreetAlternative;
+                CaptionML=[DEU=Stra·e alternativ;
+                           ENU=Street Alternative];
+                ApplicationArea=#All;
+                SourceExpr=StreetAlternative;
+                ImplicitType=Text50 }
+
+    { 1113500232;2;Field  ;
+                Name=PostCodeAlternative;
+                CaptionML=[DEU=PLZ alternativ;
+                           ENU=Post Code Alternative];
+                ApplicationArea=#All;
+                SourceExpr=PostCodeAlternative;
+                ImplicitType=Code20 }
+
+    { 1113500233;2;Field  ;
+                Name=CityAlternative;
+                CaptionML=[DEU=Ort alternativ;
+                           ENU=City Alternative];
+                ApplicationArea=#All;
+                SourceExpr=CityAlternative;
+                ImplicitType=Text30 }
+
+    { 1113500091;2;Field  ;
+                Name="Company Phone No.";
+                CaptionML=[DEU=Firma Telefon;
+                           ENU=Business Phone No.];
+                ApplicationArea=#All;
+                SourceExpr="Company Phone No.";
+                ImplicitType=Text30 }
+
+    { 1113500037;2;Field  ;
+                Name=CompanyPhoneNoExtension;
+                CaptionML=[DEU=Firma Durchwahl;
+                           ENU=Company Phone No Extension];
+                ApplicationArea=#All;
+                SourceExpr=CompanyPhoneNoExtension;
+                ImplicitType=Text30 }
+
+    { 1113500001;2;Field  ;
+                Name=CompanyMobilePhoneNo;
+                CaptionML=[DEU=Firma Mobiltelefonnr.;
+                           ENU=Company Mobile Phone No];
+                ApplicationArea=#All;
+                SourceExpr=CompanyMobilePhoneNo;
+                ImplicitType=Text30 }
+
+    { 1113500028;2;Field  ;
+                Name=Fax;
+                CaptionML=[DEU=Firma Fax;
+                           ENU=Fax];
+                ApplicationArea=#All;
+                SourceExpr=Fax;
+                ImplicitType=Text30 }
+
+    { 1113500027;2;Field  ;
+                Name=E-Mail;
+                CaptionML=[DEU=Firma E-Mail;
+                           ENU=E-Mail];
+                ApplicationArea=#All;
+                SourceExpr="E-Mail";
+                ImplicitType=Text80 }
+
+    { 1113500015;2;Field  ;
+                Name=Homepage;
+                CaptionML=[DEU=Firma Homepage;
+                           ENU=Homepage];
+                ApplicationArea=#All;
+                SourceExpr=Homepage;
+                ImplicitType=Text80 }
+
+    { 1113500206;2;Field  ;
+                Name=OfficeRoom;
+                CaptionML=[DEU=BÅro/Zimmer;
+                           ENU=Office Room];
+                ApplicationArea=#All;
+                SourceExpr=OfficeRoom;
+                ImplicitType=Text20 }
+
+    { 1113500096;2;Field  ;
+                Name="Private Phone No.";
+                CaptionML=[DEU=Privat Telefonnr.;
+                           ENU=Private Business Phone No.];
+                ApplicationArea=#All;
+                SourceExpr="Private Phone No.";
+                ImplicitType=Text30 }
+
+    { 1113500095;2;Field  ;
+                Name=PrivateMobilePhoneNo;
+                CaptionML=[DEU=Privat Mobiltelefonnr.;
+                           ENU=Private Mobile Phone No];
+                ApplicationArea=#All;
+                SourceExpr=PrivateMobilePhoneNo;
+                ImplicitType=Text30 }
+
+    { 1113500094;2;Field  ;
+                Name=PrivateEMail;
+                CaptionML=[DEU=Privat E-Mail;
+                           ENU=Private EMail];
+                ApplicationArea=#All;
+                SourceExpr=PrivateEMail;
+                ImplicitType=Text50 }
+
+    { 1113500092;2;Field  ;
+                Name=PrivateHomepage;
+                CaptionML=[DEU=Privat Homepage;
+                           ENU=Private Homepage];
+                ApplicationArea=#All;
+                SourceExpr=PrivateHomepage;
+                ImplicitType=Text50 }
+
+    { 1113500199;1;Group  ;
+                CaptionML=[DEU=Verwaltung;
+                           ENU=Administration];
+                GroupType=Group }
+
+    { 1113500211;2;Field  ;
+                Name=Employment Date;
+                CaptionML=[DEU=Eintrittsdatum;
+                           ENU=Employment Date];
+                ApplicationArea=#All;
+                SourceExpr="Employment Date";
+                ImplicitType=Date }
+
+    { 1113500213;2;Field  ;
+                Name=SeniorityDate;
+                CaptionML=[DEU=Betriebszugehîrigkeitsdatum;
+                           ENU=Seniority Date];
+                ApplicationArea=#All;
+                SourceExpr=SeniorityDate;
+                ImplicitType=Date }
+
+    { 1113500204;2;Field  ;
+                Name=Seniority;
+                CaptionML=[DEU=Betriebszugehîrigkeit;
+                           ENU=Seniority];
+                ApplicationArea=#All;
+                SourceExpr=Seniority;
+                Editable=false;
+                ImplicitType=Integer }
+
+    { 1113500209;2;Field  ;
+                Name=Leaving Date;
+                CaptionML=[DEU=Austrittsdatum;
+                           ENU=Leaving Date];
+                ApplicationArea=#All;
+                SourceExpr="Leaving Date";
+                OnValidate=BEGIN
+                             IF (Rec."Employment Date" <> 0D) AND (Rec."Leaving Date" <> 0D) AND
+                                (Rec."Employment Date" > Rec."Leaving Date") THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500202;2;Field  ;
+                Name=Fixed-term Contract until;
+                CaptionML=[DEU=Befristeter Vertrag bis;
+                           ENU=Fixed-term Contract until];
+                ApplicationArea=#All;
+                SourceExpr="Fixed-term Contract until";
+                ImplicitType=Date }
+
+    { 1113500201;2;Field  ;
+                Name=Begin Time of Probation;
+                CaptionML=[DEU=Beginn Probezeit;
+                           ENU=Begin Time of Probation];
+                ApplicationArea=#All;
+                SourceExpr="Begin Time of Probation";
+                OnValidate=BEGIN
+                             IF (Rec."Begin Time of Probation" <> 0D) AND (Rec."End Time of Probation" <> 0D) AND
+                                (Rec."Begin Time of Probation" > Rec."End Time of Probation") THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500200;2;Field  ;
+                Name=End Time of Probation;
+                CaptionML=[DEU=Ende Probezeit;
+                           ENU=End Time of Probation];
+                ApplicationArea=#All;
+                SourceExpr="End Time of Probation";
+                OnValidate=BEGIN
+                             IF (Rec."Begin Time of Probation" <> 0D) AND (Rec."End Time of Probation" <> 0D) AND
+                                (Rec."Begin Time of Probation" > Rec."End Time of Probation") THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500198;2;Field  ;
+                Name=WorkPermit;
+                CaptionML=[DEU=Arbeitserlaubnis;
+                           ENU=Work Permit];
+                ApplicationArea=#All;
+                SourceExpr=WorkPermit;
+                ImplicitType=Boolean }
+
+    { 1113500197;2;Field  ;
+                Name=Begin Work Permit;
+                CaptionML=[DEU=Beginn Arbeitserlaubnis;
+                           ENU=Begin Work Permit];
+                ApplicationArea=#All;
+                SourceExpr="Begin Work Permit";
+                OnValidate=BEGIN
+                             IF (Rec."Begin Work Permit" <> 0D) AND (Rec."End Work Permit" <> 0D) AND
+                                (Rec."Begin Work Permit" > Rec."End Work Permit") THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500196;2;Field  ;
+                Name=End Work Permit;
+                CaptionML=[DEU=Ende Arbeitserlaubnis;
+                           ENU=End Work Permit];
+                ApplicationArea=#All;
+                SourceExpr="End Work Permit";
+                OnValidate=BEGIN
+                             IF (Rec."Begin Work Permit" <> 0D) AND (Rec."End Work Permit" <> 0D) AND
+                                (Rec."Begin Work Permit" > Rec."End Work Permit") THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500195;2;Field  ;
+                Name=WorkPermitExposed;
+                CaptionML=[DEU=Arbeitserlaubnis ausgestellt am;
+                           ENU=Work Permit Exposed];
+                ApplicationArea=#All;
+                SourceExpr=WorkPermitExposed;
+                ImplicitType=Date }
+
+    { 1113500194;2;Field  ;
+                Name=ResidencePermit;
+                CaptionML=[DEU=Aufenthaltserlaubnis;
+                           ENU=Residence Permit];
+                ApplicationArea=#All;
+                SourceExpr=ResidencePermit;
+                ImplicitType=Boolean }
+
+    { 1113500193;2;Field  ;
+                Name=BeginResidencePermit;
+                CaptionML=[DEU=Begin Aufenthaltserlaubnis;
+                           ENU=Begin Residence Permit];
+                ApplicationArea=#All;
+                SourceExpr=BeginResidencePermit;
+                OnValidate=BEGIN
+                             IF (Rec.BeginResidencePermit <> 0D) AND (Rec.EndResidencePermit <> 0D) AND
+                                (Rec.BeginResidencePermit > Rec.EndResidencePermit) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500192;2;Field  ;
+                Name=EndResidencePermit;
+                CaptionML=[DEU=Ende Aufenthaltserlaubnis;
+                           ENU=End Residence Permit];
+                ApplicationArea=#All;
+                SourceExpr=EndResidencePermit;
+                OnValidate=BEGIN
+                             IF (Rec.BeginResidencePermit <> 0D) AND (Rec.EndResidencePermit <> 0D) AND
+                                (Rec.BeginResidencePermit > Rec.EndResidencePermit) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500191;2;Field  ;
+                Name=ResidencePermitExposed;
+                CaptionML=[DEU=Aufenthaltserlaubnis ausgestellt am;
+                           ENU=Residence Permit Exposed];
+                ApplicationArea=#All;
+                SourceExpr=ResidencePermitExposed;
+                ImplicitType=Date }
+
+    { 1113500114;1;Group  ;
+                CaptionML=[DEU=Persînliche Daten;
+                           ENU=Personal Data];
+                GroupType=Group }
+
+    { 1113500120;2;Field  ;
+                Name=Date of Birth;
+                CaptionML=[DEU=Geburtsdatum;
+                           ENU=Date of Birth];
+                ApplicationArea=#All;
+                SourceExpr="Date of Birth";
+                ImplicitType=Date }
+
+    { 1113500133;2;Field  ;
+                Name=PlaceOfBirth;
+                CaptionML=[DEU=Geburtsort;
+                           ENU=Place Of Birth];
+                ApplicationArea=#All;
+                SourceExpr=PlaceOfBirth;
+                ImplicitType=Text30 }
+
+    { 1113500148;2;Field  ;
+                Name=Age;
+                CaptionML=[DEU=Alter;
+                           ENU=Age];
+                ApplicationArea=#All;
+                SourceExpr=Age;
+                Editable=false;
+                ImplicitType=Integer }
+
+    { 1113500104;2;Field  ;
+                Name=NationalityCode;
+                CaptionML=[DEU=Staatsangehîrigkeit;
+                           ENU=Nationality Code];
+                ApplicationArea=#All;
+                SourceExpr=NationalityCode;
+                ImplicitType=Code10 }
+
+    { 1113500025;2;Field  ;
+                Name=Sex;
+                CaptionML=[DEU=Geschlecht;
+                           ENU=Sex];
+                ApplicationArea=#All;
+                SourceExpr=Sex;
+                ImplicitType=Option }
+
+    { 1113500182;2;Field  ;
+                Name=LanguageCode;
+                CaptionML=[DEU=Sprachcode;
+                           ENU=Language Code];
+                ApplicationArea=#All;
+                SourceExpr=LanguageCode;
+                ImplicitType=Code10 }
+
+    { 1000000019;1;Group  ;
+                CaptionML=[DEU=Gruppierungen/Arbeitsplan;
+                           ENU=Groups/Planning] }
+
+    { 1000000018;2;Field  ;
+                CaptionML=[DEU=Kostenstellennr.;
+                           ENU=Department No.];
+                ApplicationArea=#All;
+                SourceExpr="Department No.";
+                ImplicitType=Code10 }
+
+    { 1000000017;2;Field  ;
+                CaptionML=[DEU=Abteilungsnr.;
+                           ENU=Division No.];
+                ApplicationArea=#All;
+                SourceExpr="Division No.";
+                ImplicitType=Code10 }
+
+    { 1000000016;2;Field  ;
+                CaptionML=[DEU=TÑtigkeitsnr.;
+                           ENU=Activity No.];
+                ApplicationArea=#All;
+                SourceExpr="Activity No.";
+                ImplicitType=Code10 }
+
+    { 1000000015;2;Field  ;
+                CaptionML=[DEU=Firmennr.;
+                           ENU=Company No.];
+                ApplicationArea=#All;
+                SourceExpr="Company No.";
+                ImplicitType=Code10 }
+
+    { 1000000014;2;Field  ;
+                CaptionML=[DEU=Abrechnungskreisnr.;
+                           ENU=Pay Group No.];
+                ApplicationArea=#All;
+                SourceExpr="Pay Group No.";
+                ImplicitType=Code10 }
+
+    { 1000000013;2;Field  ;
+                CaptionML=[DEU=Gruppennr. 1;
+                           ENU=Group No. 1];
+                ApplicationArea=#All;
+                SourceExpr="Group No. 1";
+                ImplicitType=Code10 }
+
+    { 1000000012;2;Field  ;
+                CaptionML=[DEU=Gruppennr. 2;
+                           ENU=Group No. 2];
+                ApplicationArea=#All;
+                SourceExpr="Group No. 2";
+                ImplicitType=Code10 }
+
+    { 1000000011;2;Field  ;
+                CaptionML=[DEU=Gruppennr. 3;
+                           ENU=Group No. 3];
+                ApplicationArea=#All;
+                SourceExpr="Group No. 3";
+                ImplicitType=Code10 }
+
+    { 1000000002;2;Field  ;
+                CaptionML=[DEU=Zeitobjektnr.;
+                           ENU=Time Object No.];
+                ApplicationArea=#All;
+                SourceExpr="Time Object No.";
+                ImplicitType=Code10 }
+
+    { 1000000001;1;Group  ;
+                CaptionML=[DEU=Aktueller Status Details;
+                           ENU=Current Status Details];
+                GroupType=Group }
+
+    { 1113500180;2;Field  ;
+                Name=CurrentDimCodeDept1;
+                CaptionML=[DEU=Dimension Code Kostenstelle;
+                           ENU=Current Dim Code Department];
+                ApplicationArea=#All;
+                SourceExpr=CurrentDimCodeDept;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1113500179;2;Field  ;
+                Name=CurrentDimValueDept1;
+                CaptionML=[DEU=Dimension Wert Kostenstelle;
+                           ENU=Current Dim Value Department];
+                ApplicationArea=#All;
+                SourceExpr=CurrentDimValueDept;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1113500178;2;Field  ;
+                Name=CurrentDimValueDescrDept1;
+                CaptionML=[DEU=Dimension Wert Beschreibung Kostenstelle;
+                           ENU=Current Dim Value Descr Department];
+                ApplicationArea=#All;
+                SourceExpr=CurrentDimValueDescrDept;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1113500055;2;Field  ;
+                Name=CurrentDimValueDescr2Dept1;
+                CaptionML=[DEU=Dimension Wert Beschreibung 2 Kostenstelle;
+                           ENU=Current Dim Value Descr 2 Dept];
+                ApplicationArea=#All;
+                SourceExpr=CurrentDimValueDescr2Dept;
+                ImplicitType=Text30 }
+
+    { 1113500174;2;Field  ;
+                Name=CurrentDimCodeCompany1;
+                CaptionML=[DEU=Dimension Code Mandant;
+                           ENU=Current Dim Code Company];
+                ApplicationArea=#All;
+                SourceExpr=CurrentDimCodeCompany;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1113500176;2;Field  ;
+                Name=CurrentDimValueCompany1;
+                CaptionML=[DEU=Dimension Wert Mandant;
+                           ENU=Current Dim Value Company];
+                ApplicationArea=#All;
+                SourceExpr=CurrentDimValueCompany;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1113500177;2;Field  ;
+                Name=CurrentDimValueDescrCompany1;
+                CaptionML=[DEU=Dimension Wert Beschreibung Mandant;
+                           ENU=Current Dim Value Descr Company];
+                ApplicationArea=#All;
+                SourceExpr=CurrentDimValueDescrCompany;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+    VAR
+      TgText001@1113500090 : TextConst 'DEU=Stelle;ENU=Job';
+      TgText002@1113500089 : TextConst 'DEU=Position;ENU=Position';
+      TgText003@1113500088 : TextConst 'DEU=Funktion;ENU=Function';
+      TgText004@1113500087 : TextConst 'DEU=Titel;ENU=Title';
+      TgText005@1113500086 : TextConst 'DEU=Beruf;ENU=Profession';
+      TgText006@1113500085 : TextConst 'DEU=Besondere Kenntnis/Projekt;ENU=Special Skill/Project';
+      TgText007@1113500084 : TextConst 'DEU=Ausstattung/Sachbezug;ENU=Equipment/Payment in Kind';
+      TgText008@1113500083 : TextConst 'DEU=Individuelle Perspektive;ENU=Individual Perspective';
+      TgText009@1113500082 : TextConst 'DEU=Ausbildung;ENU=Education';
+      TgText010@1113500081 : TextConst 'DEU=Qualifikation;ENU=Qualification';
+      TgText011@1113500080 : TextConst 'DEU=Zertifikat;ENU=Certificate';
+      TgText012@1113500079 : TextConst 'DEU=TÑtigkeit;ENU=Activity';
+      TgText013@1113500078 : TextConst 'DEU=Anhang;ENU=Attachment';
+      TgText014@1113500077 : TextConst 'DEU=Vorlage;ENU=Template';
+      TgText015@1113500076 : TextConst 'DEU=Aufgabe;ENU=Task';
+      TgText016@1113500075 : TextConst 'DEU=Sprache;ENU=Language';
+      TgText017@1113500074 : TextConst 'DEU=Berufserfahrung;ENU=Professional Experience';
+      TgText018@1113500073 : TextConst 'DEU=Arbeitsplan;ENU=Working Program';
+      TgText019@1113500072 : TextConst 'DEU=Favoriten;ENU=Favourites';
+      TgText020@1113500071 : TextConst 'DEU=Mitgliedschaft;ENU=Membership';
+      TgText021@1113500070 : TextConst 'DEU=Auszeichnung;ENU=Award';
+      TgText022@1113500069 : TextConst 'DEU=Budget/VergÅtung;ENU=Budget/Compensation';
+      TgText023@1113500068 : TextConst 'DEU=Grund;ENU=Reason';
+      TgText024@1113500067 : TextConst 'DEU=GesprÑch;ENU=Interview';
+      TgText025@1113500066 : TextConst 'DEU=Allgemeine Info;ENU=General Info';
+      TgText026@1113500065 : TextConst 'DEU=Dimension;ENU=Dimension';
+      TgText027@1113500064 : TextConst 'DEU=Personal Beziehungsmatrix;ENU=Employee Relation Matrix';
+      TgText030@1113500061 : TextConst 'DEU=Kompetenz-Gruppe;ENU=Competence-Group';
+      TgText031@1113500060 : TextConst 'DEU=Ziel-Gruppe;ENU=Goal-Group';
+      TgText032@1113500059 : TextConst 'DEU=Potenzial-Gruppe;ENU=Potential-Group';
+      GfResourceCard@1000000009 : Page 76;
+      GfEmployeeT@1000000007 : Page 5056270;
+      GfEmplFieldLines@1000000008 : Page 5056274;
+      GfEmployeeList1TM@1000000030 : Page 5056800;
+      GfDimCodeList@1000000006 : Page 5056394;
+      GfDimValueList@1000000005 : Page 5056250;
+      GfPropertyList@1000000004 : Page 5056361;
+      GfEmplControlList@1113500004 : Page 5056281;
+      GfEmplControlAdditiveList@1113500024 : Page 5056273;
+      GfEmplControlLicenceList@1000000033 : Page 5056833;
+      GfEmplAssCard@1000000000 : Page 5056705;
+      GfEmplApplSelect@1000000003 : Page 5056718;
+      GfCheckAnal@1113500017 : Page 5056251;
+      GfEmplToDo@1000000031 : Page 5056793;
+      GuStdServices@1113500025 : Codeunit 5056250;
+      GuExpServices@1113500028 : Codeunit 5056251;
+      GuApplServices@1113500023 : Codeunit 5056255;
+      GrCompany@1000000036 : Record 2000000006;
+      GrPostCode@1113500015 : Record 225;
+      GrResource@1113500032 : Record 156;
+      GrSetup@1113500054 : Record 5056250;
+      GrSetup2@1113500053 : Record 5056318;
+      GrUserLine@1113500091 : Record 5056251;
+      GrEmployee@1113500058 : Record 5056260;
+      GrEmployee1@1113500034 : Record 5056260;
+      GvEmployee@1000000034 : TEMPORARY Record 5056260;
+      GrEmplField@1113500048 : Record 5056316;
+      GrEmplFieldLine@1113500043 : Record 5056262;
+      GrTimeObj@1113500096 : Record 5056300;
+      GrTimeEntry@1113500093 : Record 5056324;
+      GrTimeEntry1@1113500094 : Record 5056324;
+      GrVarRec@1113500007 : Record 5056327;
+      GrSetupTM@1113500027 : Record 5056275;
+      GrUserLineTM@1113500021 : Record 5056261;
+      GrDimCode@1113500008 : Record 5056270;
+      GrDimValue@1113500012 : Record 5056315;
+      GrDimGroupLine@1113500056 : Record 5056408;
+      GrProperty@1113500037 : Record 5056400;
+      GrJobCGPGroupLine@1000000019 : Record 5056423;
+      GrJobPropGroupLine@1000000018 : Record 5056428;
+      GrCockControl@1000000017 : Record 5056409;
+      GrCockRemEmpl@1000000015 : Record 5056413;
+      GrCockRemProp@1000000014 : Record 5056414;
+      GrCockRemEmplProp@1000000013 : Record 5056416;
+      GrEmplGroupLine@1000000010 : Record 5056277;
+      GrEmplControl@1113500022 : Record 5056317;
+      GrEmplControlAdditive@1113500019 : Record 5056276;
+      GrEmplCGPGroup@1000000027 : Record 5056431;
+      GrEmplCGPGroupLine@1000000026 : Record 5056432;
+      GrEmplPropGroup@1000000025 : Record 5056433;
+      GrEmplPropGroupLine@1000000024 : Record 5056434;
+      GrEmplComplaint@1000000023 : Record 5056280;
+      GrEmplAppl@1000000022 : Record 5056404;
+      GrEmplApplLine@1000000021 : Record 5056405;
+      GrEmplAss@1000000020 : Record 5056272;
+      GrWorkflowLine@1000000012 : Record 5056277;
+      GoPermissionType@1000000035 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000032 : Boolean;
+      GcUserID@1113500009 : Code[50];
+      GcEmplNo@1113500005 : Code[20];
+      GbEmployeeFile@1000000002 : Boolean;
+      GcFavouritesEmplNo@1113500016 : Code[20];
+      GiRecordCounter@1113500006 : Integer;
+      GoRelatedInformation@1113500018 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      TgText033@1113500044 : TextConst 'DEU=Alle;ENU=All';
+      TgText034@1113500013 : TextConst 'DEU=Vertrag;ENU=Contract';
+      TgText035@1113500014 : TextConst 'DEU=Status Historie;ENU=Status History';
+      TgText036@1113500036 : TextConst 'DEU=Eigenschaft-Gruppe;ENU=Property-Group';
+      TgText100@1113500000 : TextConst 'DEU=Keine DatensÑtze innerhalb der Funktion <Diagnose> gefunden;ENU=No records found in function <Diagnostics>';
+      TgText126@1113500046 : TextConst 'DEU=Mîchten Sie die Bewerberdaten anonymisieren?;ENU=Do you want to anonymize the applicant data?';
+      TgText127@1113500045 : TextConst 'DEU=Es kînnen nur die Daten von Bewerbern anonymisiert werden;ENU=It is only possible to anonymize the applicant''s data';
+      TgText150@1113500049 : TextConst 'DEU=Historie;ENU=History';
+      GoRelatedInformation1@1000000029 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      GtDynFilter@1113500055 : Text[1024];
+      TgText151@1000000001 : TextConst 'DEU=Leistungsbewertung;ENU=Performance Assessment';
+      TgError001@1113500057 : TextConst 'DEU=Kurzzeichen bereits vergeben;ENU=ShortSign already existing';
+      TgError002@1113500038 : TextConst 'DEU=Neuanlage nicht gestattet fÅr Zugriff Åber Personalakte;ENU=Insert not allowed for Employee-File Access';
+      TgError003@1113500040 : TextConst 'DEU=éndern nicht gestattet fÅr Zugriff Åber Personalakte;ENU=Modify not allowed for Employee-File Access';
+      TgError004@1113500039 : TextConst 'DEU=Lîschen nicht gestattet fÅr Zugriff Åber Personalakte;ENU=Delete not allowed for Employee-File Access';
+      TgError005@1000000028 : TextConst 'DEU=Passwort wurde bereits vergeben;ENU=Password already in use';
+      TgError006@1000000011 : TextConst 'DEU=Personal UserID wurde bereits vergeben;ENU=Employee User ID already assigned! Please repeat entry.';
+      TgError900@1113500026 : TextConst 'DEU=Unlogische Datumskonstellation in Status-Historie - bitte ÅberprÅfen;ENU=Date-Fields in Status-History invalid - please check';
+      TgError998@1113500020 : TextConst 'DEU=UngÅltige Datumseingabe;ENU=Date invalid';
+      GdBeginHistory@1113500097 : Date;
+      TgError999@1000000016 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE Def@1113500003(PcEmplNo@1113500000 : Code[20];PbEmployeeFile@1000000000 : Boolean);
+    BEGIN
+      GcEmplNo := PcEmplNo;
+      GbEmployeeFile := PbEmployeeFile;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

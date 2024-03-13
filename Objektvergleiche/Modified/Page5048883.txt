@@ -1,0 +1,324 @@
+OBJECT Page 5048883 Commission Rates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.05.23;
+    Time=11:50:42;
+    Version List=ZPE13.00.00,KVS14.31;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Provisionss„tze;
+               ENU=Commission Rates];
+    ApplicationArea=#KVSComm;
+    SourceTable=Table5048882;
+    DataCaptionExpr=GetCaption;
+    DelayedInsert=Yes;
+    PageType=Worksheet;
+    UsageCategory=Administration;
+    OnInit=BEGIN
+             SalesPersonFilterCtrlEnable := TRUE;
+             "Salesperson CodeEditable" := TRUE;
+           END;
+
+  }
+  CONTROLS
+  {
+    { 5048771;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5048770;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5048769;2;Field     ;
+                CaptionML=[DEU=Verk„ufer Prov.-Art Filter;
+                           ENU=Salesperson Comm.-Type Filter];
+                OptionCaptionML=[DEU=Alle Verk„ufer,,,Verk„ufer,2. Verk„ufer,Keine;
+                                 ENU=All Salespersons,,,Salesperson,2. Salesperson,None];
+                ApplicationArea=#KVSComm;
+                SourceExpr=SalesPersonCommTypeFilter;
+                OnValidate=BEGIN
+                             SalesPersonCommTypeFilterOnAft;
+                           END;
+
+                ImplicitType=Option }
+
+    { 5048768;2;Field     ;
+                CaptionML=[DEU=Startdatumsfilter;
+                           ENU=Starting Date Filter];
+                ApplicationArea=#KVSComm;
+                SourceExpr=StartingDateFilter;
+                OnValidate=BEGIN
+                             StartingDateFilterOnAfterValid;
+                           END;
+
+                ImplicitType=Text30 }
+
+    { 5048767;2;Field     ;
+                Name=SalesPersonFilterCtrl;
+                CaptionML=[DEU=Verk„ufer Filter;
+                           ENU=Salesperson Filter];
+                ApplicationArea=#KVSComm;
+                SourceExpr=SalesPersonFilter;
+                Enabled=SalesPersonFilterCtrlEnable;
+                OnValidate=BEGIN
+                             SalesPersonFilterOnAfterValida;
+                           END;
+
+                OnLookup=VAR
+                           salesPersonListLoc@1140000 : Page 14;
+                         BEGIN
+                           IF SalesPersonCommTypeFilter = SalesPersonCommTypeFilter::"All Salespersons" THEN BEGIN
+                             EXIT;
+                           END;
+
+                           CASE SalesPersonCommTypeFilter OF
+                             SalesPersonCommTypeFilter::Salesperson, SalesPersonCommTypeFilter::"2. Salesperson":
+                               BEGIN
+                                 salesPersonListLoc.LOOKUPMODE := TRUE;
+                                 IF salesPersonListLoc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   Text := salesPersonListLoc.GetSelectionFilter
+                                 END ELSE BEGIN
+                                   EXIT(FALSE);
+                                 END;
+                               END;
+                           END;
+
+                           EXIT(TRUE);
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 5048766;1;Group     ;
+                GroupType=Repeater }
+
+    { 5048765;2;Field     ;
+                ApplicationArea=#KVSComm;
+                SourceExpr="Salesperson Comm.-Type";
+                ImplicitType=Option }
+
+    { 5048764;2;Field     ;
+                ApplicationArea=#KVSComm;
+                SourceExpr="Salesperson Code";
+                Editable="Salesperson CodeEditable";
+                ImplicitType=Code20 }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="Job Commission";
+                ImplicitType=Boolean }
+
+    { 5048763;2;Field     ;
+                ApplicationArea=#KVSComm;
+                SourceExpr="Customer Comm.-Type";
+                ImplicitType=Option }
+
+    { 5048762;2;Field     ;
+                ApplicationArea=#KVSComm;
+                SourceExpr="Customer Code";
+                ImplicitType=Code20 }
+
+    { 5048761;2;Field     ;
+                ApplicationArea=#KVSComm;
+                SourceExpr="Product Comm.-Type";
+                ImplicitType=Option }
+
+    { 5048760;2;Field     ;
+                ApplicationArea=#KVSComm;
+                SourceExpr="Product Code";
+                ImplicitType=Code20 }
+
+    { 5048759;2;Field     ;
+                ApplicationArea=#KVSComm;
+                SourceExpr="Starting Date";
+                ImplicitType=Date }
+
+    { 5048758;2;Field     ;
+                ApplicationArea=#KVSComm;
+                SourceExpr="Ending Date";
+                ImplicitType=Date }
+
+    { 5048757;2;Field     ;
+                ApplicationArea=#KVSComm;
+                SourceExpr="Commission Base";
+                ImplicitType=Option }
+
+    { 5048756;2;Field     ;
+                ApplicationArea=#KVSComm;
+                SourceExpr="Commission %";
+                ImplicitType=Decimal }
+
+    { 5048755;2;Field     ;
+                ApplicationArea=#KVSComm;
+                SourceExpr=Blocked;
+                ImplicitType=Boolean }
+
+    { 5048754;2;Field     ;
+                ApplicationArea=#KVSComm;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 5048753;2;Field     ;
+                ApplicationArea=#KVSComm;
+                SourceExpr="Level of Detail";
+                Visible=FALSE;
+                ImplicitType=Text3 }
+
+    { 5048752;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5048751;1;Part      ;
+                ApplicationArea=#KVSComm;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5048750;1;Part      ;
+                ApplicationArea=#KVSComm;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      SalesPerson@1140002 : Record 13;
+      SalesPersonFilter@1140000 : Text[250];
+      StartingDateFilter@1140003 : Text[30];
+      SalesPersonCommTypeFilter@1140001 : 'All Salespersons,,,Salesperson,2. Salesperson,None';
+      C_KFW001@1140004 : TextConst 'DEU=Alle Verk„ufer;ENU=All Salespersons';
+      "Salesperson CodeEditable"@19071610 : Boolean INDATASET;
+      SalesPersonFilterCtrlEnable@19006254 : Boolean INDATASET;
+
+    PROCEDURE GetRecFilters@2();
+    BEGIN
+      IF GETFILTERS <> '' THEN BEGIN
+        IF GETFILTER("Salesperson Comm.-Type") <> '' THEN BEGIN
+          SalesPersonCommTypeFilter := "Salesperson Comm.-Type"
+        END ELSE BEGIN
+          SalesPersonCommTypeFilter := SalesPersonCommTypeFilter::None;
+        END;
+        SalesPersonFilter := GETFILTER("Salesperson Code");
+      END;
+
+      EVALUATE(StartingDateFilter, GETFILTER("Starting Date"));
+    END;
+
+    PROCEDURE SetRecFilters@1();
+    BEGIN
+      SalesPersonFilterCtrlEnable := TRUE;
+
+      IF SalesPersonCommTypeFilter <> SalesPersonCommTypeFilter::None THEN BEGIN
+        SETRANGE("Salesperson Comm.-Type", SalesPersonCommTypeFilter)
+      END ELSE BEGIN
+        SETRANGE("Salesperson Comm.-Type");
+      END;
+      IF SalesPersonCommTypeFilter IN [SalesPersonCommTypeFilter::"All Salespersons",SalesPersonCommTypeFilter::None] THEN BEGIN
+        SalesPersonFilterCtrlEnable := FALSE;
+        SalesPersonFilter := '';
+      END;
+
+      IF SalesPersonFilter <> '' THEN BEGIN
+        SETFILTER("Salesperson Code", SalesPersonFilter)
+      END ELSE BEGIN
+        SETRANGE("Salesperson Code");
+      END;
+
+      IF StartingDateFilter <> '' THEN BEGIN
+        SETFILTER("Starting Date",StartingDateFilter)
+      END ELSE BEGIN
+        SETRANGE("Starting Date");
+      END;
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE GetCaption@3() : Text[250];
+    VAR
+      objTranslLoc@1000 : Record 377;
+      SourceTableName@1002 : Text[100];
+      salesSrcTableNameLoc@1003 : Text[100];
+      descriptionLoc@1001 : Text[250];
+    BEGIN
+      GetRecFilters;
+      "Salesperson CodeEditable" :=
+        "Salesperson Comm.-Type" <> "Salesperson Comm.-Type"::"All Salespersons";
+
+      salesSrcTableNameLoc := '';
+      CASE SalesPersonCommTypeFilter OF
+        SalesPersonCommTypeFilter::Salesperson:
+          BEGIN
+            salesSrcTableNameLoc := objTranslLoc.TranslateObject(objTranslLoc."Object Type"::Table,13);
+            SalesPerson.Code := SalesPersonFilter;
+            IF SalesPerson.FIND THEN BEGIN
+              descriptionLoc := SalesPerson.Name;
+            END;
+          END;
+        SalesPersonCommTypeFilter::"2. Salesperson":
+          BEGIN
+            salesSrcTableNameLoc := '2. ' + objTranslLoc.TranslateObject(objTranslLoc."Object Type"::Table,13);
+            SalesPerson.Code := SalesPersonFilter;
+            IF SalesPerson.FIND THEN BEGIN
+              descriptionLoc := SalesPerson.Name;
+            END;
+          END;
+        SalesPersonCommTypeFilter::"All Salespersons":
+          BEGIN
+            salesSrcTableNameLoc := C_KFW001;
+            descriptionLoc := '';
+          END;
+      END;
+
+      IF salesSrcTableNameLoc = C_KFW001 THEN BEGIN
+        EXIT(STRSUBSTNO('%1',salesSrcTableNameLoc));
+      END;
+
+      EXIT(STRSUBSTNO('%1 %2 %3',salesSrcTableNameLoc, SalesPersonFilter, descriptionLoc));
+    END;
+
+    LOCAL PROCEDURE SalesPersonFilterOnAfterValida@19047439();
+    BEGIN
+      CurrPage.SAVERECORD;
+      SetRecFilters;
+    END;
+
+    LOCAL PROCEDURE SalesPersonCommTypeFilterOnAft@19016629();
+    BEGIN
+      CurrPage.SAVERECORD;
+      SalesPersonFilter := '';
+      SetRecFilters;
+    END;
+
+    LOCAL PROCEDURE StartingDateFilterOnAfterValid@19055286();
+    BEGIN
+      CurrPage.SAVERECORD;
+      SetRecFilters;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Modul : KUMAVISION Framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MS  Matthias Schubert
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      00  2007-08-24  MS   43-04        Created
+      01  2010-04-29  MS   00-02.02     Forms Properties Heigth, Width etc changed to make it RTC-conform
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2018-11-08  tme 0498  Set Menusuite Properties
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,115 @@
+OBJECT Codeunit 50073 Ext. Release Purchase Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      HIS_txt_RemPmtDisc@50000 : TextConst 'DEU=Der eingegebene Betrag %1 im Feld "Restskonto mîglich" Åbersteigt den ursprÅnglichen Skontobetrag %2.;ENU="The entered value %1 for ""Remaining Pmt. Disc. possible"" is higher than Payment Discount %2. "';
+      C_KVS_NoPermissionsForReleaseErr@50001 : TextConst 'DEU=Sie haben keine Berechtigung den Beleg freizugeben.;ENU=You have no permission to release this document.';
+
+    [EventSubscriber(Codeunit,415,OnCodeOnAfterCheck)]
+    LOCAL PROCEDURE CheckCodeOnAfterCheck@50001(PurchaseHeader@50000 : Record 38;VAR PurchaseLine@50001 : Record 39;VAR LinesWereModified@50002 : Boolean);
+    VAR
+      PurchasesPayablesSetupLoc@50003 : Record 312;
+      HISManagementLoc@50004 : Codeunit 50005;
+      ExtPurchaseHeaderLoc@50005 : Codeunit 50102;
+    BEGIN
+      // HIS087.dako++
+      CheckRemainPmtDiscount(PurchaseHeader);
+      // HIS087.dako--
+      // HIS218.DAKO++
+      ExtPurchaseHeaderLoc.CheckPostingGroupsForInvoice(PurchaseHeader);
+      // HIS218.DAKO--
+      // HIS220.DAKO++
+      IF PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::Order THEN BEGIN
+        PurchasesPayablesSetupLoc.GET();
+        IF PurchasesPayablesSetupLoc."Check Min. Order Value" = PurchasesPayablesSetupLoc."Check Min. Order Value"::Release THEN
+          HISManagementLoc.CheckMinOrderValue(PurchaseHeader);
+      END;
+      // HIS22.DAKO--
+    END;
+
+    [EventSubscriber(Codeunit,415,OnCodeOnBeforeModifyHeader)]
+    LOCAL PROCEDURE FillAwfAmountCodeOnBeforeModifyHeader@50000(VAR PurchaseHeader@50000 : Record 38;VAR PurchaseLine@50001 : Record 39;PreviewMode@50002 : Boolean;VAR LinesWereModified@50003 : Boolean);
+    BEGIN
+      // HIS060.dako++
+      PurchaseHeader.CALCFIELDS(Amount);
+      PurchaseHeader."aWF Amount" := PurchaseHeader.Amount;
+      // HIS060.dako--
+    END;
+
+    [EventSubscriber(Codeunit,415,OnBeforePerformManualCheckAndRelease)]
+    LOCAL PROCEDURE CheckUserAllowanceBeforePerformManualCheckAndRelease@50002(VAR PurchHeader@50000 : Record 38;PreviewMode@50001 : Boolean);
+    VAR
+      UserSetupLoc@50002 : Record 91;
+    BEGIN
+      // Start HIS017.dko
+      UserSetupLoc.GET(USERID);
+      CASE PurchHeader."Document Type" OF
+        PurchHeader."Document Type"::Order:
+          BEGIN
+            IF NOT UserSetupLoc."Allow Purch. Order Release" THEN
+              ERROR(C_KVS_NoPermissionsForReleaseErr);
+          END;
+        PurchHeader."Document Type"::Invoice, PurchHeader."Document Type"::"Credit Memo":
+          BEGIN
+            IF NOT UserSetupLoc."Allow Purch. Invoice Release" THEN
+              ERROR(C_KVS_NoPermissionsForReleaseErr);
+          END;
+      END;//CASE
+      // Stop HIS017.dko
+    END;
+
+    LOCAL PROCEDURE CheckRemainPmtDiscount@60000(pPurchHeader@60000 : Record 38);
+    VAR
+      OrigPmtDiscPossible@60001 : Decimal;
+      Currency@60002 : Record 4;
+      AmountRoundingPrecision@60003 : Decimal;
+    BEGIN
+      // HIS087.dako++
+      IF pPurchHeader."Remaining Pmt. Disc. Possible" = 0 THEN
+        EXIT;
+      IF pPurchHeader."Currency Code" = '' THEN BEGIN
+        Currency.InitRoundingPrecision;
+        AmountRoundingPrecision := Currency."Amount Rounding Precision";
+      END ELSE BEGIN
+        Currency.GET(pPurchHeader."Currency Code");
+        AmountRoundingPrecision := Currency."Amount Rounding Precision";
+      END;
+
+      pPurchHeader.CALCFIELDS("Amount Including VAT");
+      OrigPmtDiscPossible :=
+              ROUND(
+                pPurchHeader."Amount Including VAT" * pPurchHeader."Payment Discount %" / 100,AmountRoundingPrecision);
+      IF ABS(OrigPmtDiscPossible) < ABS(pPurchHeader."Remaining Pmt. Disc. Possible") THEN
+        ERROR(HIS_txt_RemPmtDisc,pPurchHeader."Remaining Pmt. Disc. Possible",OrigPmtDiscPossible);
+      // HIS087.dako--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS017  2019-11-04  DAKO    100044966   Check Permission for Document Release
+      002 HIS060  2020-02-06  DAKO    100050268   Fill "aWF Amount"
+      003 HIS087  2020-05-27  DAKO    100054960   New Function "CheckRemainPmtDiscount"
+      004 HIS220  2021-03-04  DAKO    200044362   Check min. Order Value
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,177 @@
+OBJECT Page 50610 Job Reporting Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektauswertungseinrichtung;
+               ENU=Job Reporting Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table50610;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 50006;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50005;1  ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="Reporting Type";
+                ImplicitType=Option }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="Order Value (LCY) f. Ext.";
+                Editable="Reporting Type" = "Reporting Type"::"by amount";
+                ImplicitType=Decimal }
+
+    { 50002;1  ;Group     ;
+                CaptionML=[DEU=Projektkontenschema;
+                           ENU=Job Account Schedule];
+                GroupType=Group }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Job Acc. Schedule Name";
+                ImplicitType=Code10 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Job Column Layout Name";
+                ImplicitType=Code10 }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Job Result Acc. Sch. Line No.";
+                ImplicitType=Integer }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="Job Result Col. Lay. Line No.";
+                ImplicitType=Integer }
+
+    { 50016;1  ;Group     ;
+                CaptionML=[DEU=Alternatives Projektkontenschema;
+                           ENU=Alternative Job Account Schedule];
+                GroupType=Group }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Alt. Job Column Layout Name";
+                ImplicitType=Code10 }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Alt. Job Acc. Schedule Name";
+                ImplicitType=Code10 }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Alt. Job Res. Acc.Sch.LineNo.";
+                ImplicitType=Integer }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Alt. Job Res. Col.Lay. LineNo.";
+                ImplicitType=Integer }
+
+    { 60001;1  ;Group     ;
+                CaptionML=[DEU=Projektcontrolling;
+                           ENU=Job Controlling];
+                GroupType=Group }
+
+    { 60000;2  ;Field     ;
+                SourceExpr="Job Control Schedule Usage";
+                ImplicitType=Option }
+
+    { 60002;2  ;Field     ;
+                SourceExpr="Calc Actual Result from Plan";
+                ImplicitType=Boolean }
+
+    { 60003;2  ;Field     ;
+                SourceExpr="Surcharge % Material";
+                ImplicitType=Decimal }
+
+    { 60004;2  ;Field     ;
+                SourceExpr="Surcharge % Foreign Power";
+                ImplicitType=Decimal }
+
+    { 60005;2  ;Field     ;
+                SourceExpr="Row No. Prime Costs";
+                ImplicitType=Code10 }
+
+    { 60007;2  ;Field     ;
+                SourceExpr="Row No. Invoiced";
+                ImplicitType=Code10 }
+
+    { 60006;2  ;Field     ;
+                SourceExpr="Line No. Actual Value";
+                ImplicitType=Code10 }
+
+    { 50017;1  ;Group     ;
+                CaptionML=[DEU=ILV;
+                           ENU=Internal Accounting];
+                GroupType=Group }
+
+    { 50018;2  ;Field     ;
+                SourceExpr="Internal Accounting Debit";
+                ImplicitType=Code20 }
+
+    { 50019;2  ;Field     ;
+                SourceExpr="Internal Accounting Credit";
+                ImplicitType=Code20 }
+
+    { 50007;0  ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 50008;1  ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 50009;1  ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     51           created
+                              89           Job Evaluation Value-Fields
+                              539          New Fields:
+                                           - "Job Result Acc. Sch. Line No."
+                                           - "Job Result Col. Lay. Line No."
+                              747          Deleted Job Evaluation Value Fields
+                              785          New fields for alternative Layout
+                              1350         Show Fields Internal Accounting Debit/Credit
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS046  2020-01-06  DAKO                 New Field "Project Control Schedule Usage"
+      002 HIS062  2020-02-12  DAKO                 New Field "Calc Actual Result from Plan"
+      003 HIS062  2020-02-28  DAKO                 New Fields "Surcharge % Material", "Surcharge % Foreign Power"
+      004 HIS062  2020-03-02  DAKO                 New Fields "Row No. Prime Costs", "Line No. Actual Value","Row No. Invoiced"
+    }
+    END.
+  }
+}
+

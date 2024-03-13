@@ -1,0 +1,78 @@
+OBJECT Table 50602 Equipment Imp
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=AusrÅstung Imp;
+               ENU=Equipment Imp];
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;Text10         }
+    { 2   ;   ;P_W                 ;Code10         }
+    { 3   ;   ;WerkzeugTyp         ;Text100        }
+    { 4   ;   ;Hersteller          ;Text100        }
+    { 5   ;   ;Herstellermodell    ;Text100        }
+    { 6   ;   ;SerNr               ;Text100        }
+    { 7   ;   ;SerNr Hersteller    ;Text100        }
+    { 8   ;   ;Nettopreis          ;Text30         }
+    { 9   ;   ;Verantwortlich      ;Text100        }
+    { 10  ;   ;Region              ;Text50         }
+    { 11  ;   ;von                 ;Text30         }
+    { 12  ;   ;bis                 ;Text30         }
+    { 13  ;   ;Kalibmodus          ;Text50         }
+    { 14  ;   ;VDE PrÅfung WZ      ;Text30         }
+    { 15  ;   ;NÑchste VDE PrÅfung ;Text30         }
+    { 16  ;   ;Letzte PSA PrÅfung  ;Text30         }
+    { 17  ;   ;NÑchste PSA PrÅfung ;Text30         }
+    { 18  ;   ;Letzte Kalib        ;Text30         }
+    { 19  ;   ;NÑchste Kalib       ;Text30         }
+    { 20  ;   ;PM Status berechnet ;Text50         }
+    { 21  ;   ;PM Status           ;Text50         }
+    { 22  ;   ;Bemerkung           ;Text100        }
+    { 23  ;   ;Zubehîr             ;Text250        }
+    { 24  ;   ;Beleg               ;Text100        }
+    { 25  ;   ;Beleg Pfad          ;Text150        }
+    { 26  ;   ;Bild Pfad           ;Text150        }
+    { 27  ;   ;Bild Datei          ;Text150        }
+    { 28  ;   ;Verliehen           ;Text20         }
+    { 29  ;   ;Reparatur           ;Text20         }
+    { 30  ;   ;xBereich            ;Text50         }
+    { 31  ;   ;xArt                ;Text50         }
+    { 32  ;   ;xTyp                ;Text50         }
+    { 33  ;   ;xLfdNr              ;Text50         }
+    { 34  ;   ;xSerNoAuto          ;Text50         }
+    { 35  ;   ;Pfad2               ;Text50         }
+    { 36  ;   ;Dateiname2          ;Text50         }
+    { 37  ;   ;Pfad3               ;Text50         }
+    { 38  ;   ;Dateiname3          ;Text50         }
+    { 39  ;   ;Bereichsname        ;Text50         }
+    { 40  ;   ;Beleg Dateiname     ;Text150        }
+    { 41  ;   ;Aufbewahrungsort    ;Text50         }
+    { 42  ;   ;Angelegt            ;Text30         }
+    { 43  ;   ;NurInterneMessung   ;Text50         }
+    { 44  ;   ;Beleg2              ;Text50         }
+    { 45  ;   ;Bemerkung VDE       ;Text150        }
+    { 46  ;   ;Bemerkung PSA       ;Text150        }
+    { 47  ;   ;Bemerkung Kalib     ;Text150        }
+  }
+  KEYS
+  {
+    {    ;ID                                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

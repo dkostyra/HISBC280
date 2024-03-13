@@ -1,0 +1,108 @@
+OBJECT Table 5408920 ECMBridge Job
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=ECMBridge Aufgabe;
+               ENU=ECMBridge Job];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2   ;   ;Company             ;Text250       ;TableRelation=Company;
+                                                   CaptionML=[DEU=Mandant;
+                                                              ENU=Company] }
+    { 3   ;   ;DocumentID          ;Text40        ;CaptionML=[DEU=Dokument ID;
+                                                              ENU=Document ID] }
+    { 10  ;   ;Definition          ;Text250       ;TableRelation="ECMBridge Schema";
+                                                   CaptionML=[DEU=Definition;
+                                                              ENU=Definition] }
+    { 11  ;   ;FieldmappingNo      ;Integer       ;TableRelation="Fieldmapping Header";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Fieldmapping Nr.;
+                                                              ENU=Fieldmapping No.] }
+    { 12  ;   ;IsRevision          ;Boolean       ;CaptionML=[DEU=Revision;
+                                                              ENU=Revision] }
+    { 20  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=State];
+                                                   OptionCaptionML=[DEU=Erzeugt,Master archiviert,Verkettung,Archiviert,Fertig;
+                                                                    ENU=Created,Master archived,Merging,Archived,Completed];
+                                                   OptionString=Created,Master archived,Merging,Archived,Completed }
+    { 21  ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 22  ;   ;DMSUID              ;Text250       ;CaptionML=[DEU=DMS UID;
+                                                              ENU=DMS UID] }
+    { 23  ;   ;MultipleArchiving   ;Boolean       ;CaptionML=[DEU=Mehrfacharchivierung;
+                                                              ENU=Multiple Archiving] }
+    { 24  ;   ;Table Name          ;Text250       ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Tablename] }
+    { 25  ;   ;Record Position     ;Text250       ;CaptionML=[DEU=Datensatzposition;
+                                                              ENU=Record Position] }
+    { 26  ;   ;PrintPath           ;Text250       ;CaptionML=[DEU=Druckpfad PDF;
+                                                              ENU=Printpath PDF] }
+    { 27  ;   ;PrintAsPDF          ;Boolean       ;CaptionML=[DEU=Druck als PDF;
+                                                              ENU=Print as PDF] }
+    { 28  ;   ;Add Business Paper  ;Boolean       ;CaptionML=[DEU=Gesch„ftspapier einblenden;
+                                                              ENU=Add Business Paper] }
+    { 30  ;   ;CreationDate        ;Date          ;CaptionML=[DEU=Erstellungsdatum;
+                                                              ENU=Creation Date] }
+    { 31  ;   ;CreationTime        ;Time          ;CaptionML=[DEU=Erstellungszeitpunkt;
+                                                              ENU=Creation Time] }
+    { 32  ;   ;User                ;Text50        ;CaptionML=[DEU=Benutzer;
+                                                              ENU=User] }
+    { 33  ;   ;Business Paper Code ;Text30         }
+    { 34  ;   ;ServerUrl           ;Text250        }
+    { 100 ;   ;SendFax             ;Boolean       ;InitValue=No;
+                                                   CaptionML=[DEU=Fax versenden;
+                                                              ENU=send Fax] }
+    { 101 ;   ;FaxNo               ;Text80        ;CaptionML=[DEU=Faxnummer;
+                                                              ENU=Fax No.] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;DocumentID                               }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge
+      ------------------------------------------------------------------------------
+      Table for ECMBridge
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      HAG/kh    Klaus Haslach
+      KVS/kh    Klaus Haslach
+
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create table ...
+      001       2015-05-08  HAG/kh              CreationDate, CreationTime and User added
+      002       2015-11-18  HAG/kh              Business Paper Code added
+                                                ServerUrl added
+      003       2017-03-21  KVS/kh              SendFax and FaxNo added
+    }
+    END.
+  }
+}
+

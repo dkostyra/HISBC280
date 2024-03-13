@@ -1,0 +1,61 @@
+OBJECT Table 5056454 Terminal Download/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.20;
+    Time=12:57:32;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Terminal Download;
+               ENU=Terminal Download];
+    Description=GrTermDownload;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Zeilennr.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Filesend.Dat        ;Option        ;CaptionML=[DEU=Filesend.Dat;
+                                                              ENU=Terminal Interface];
+                                                   OptionCaptionML=[DEU=Filesend.Dat1,Filesend.Dat2,Filesend.Dat3,Filesend.Dat Alter.;
+                                                                    ENU=Filesend.Dat1,Filesend.Dat2,Filesend.Dat3,Filesend.Dat Alter.];
+                                                   OptionString=Filesend.Dat1,Filesend.Dat2,Filesend.Dat3,Filesend.Dat Alter. }
+    { 3   ;   ;Filename            ;Text50        ;CaptionML=DEU=Dateiname }
+    { 4   ;   ;Company Name        ;Text50        ;CaptionML=DEU=Firmenname }
+    { 10  ;   ;Record              ;Text250       ;CaptionML=[DEU=Record;
+                                                              ENU=Record] }
+    { 20  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=New,Processed,Error;
+                                                                    ENU=New,Processed,Error];
+                                                   OptionString=New,Processed,Error }
+    { 100 ;   ;Entry Date          ;Date          ;CaptionML=[DEU=Erfassung Datum;
+                                                              ENU=Entry Date] }
+    { 101 ;   ;Entry Time          ;Time          ;CaptionML=[DEU=Erfassung Uhrzeit;
+                                                              ENU=Entry Time] }
+    { 102 ;   ;Entry User No.      ;Code50        ;CaptionML=[DEU=Erfassung User;
+                                                              ENU=Entry User No.] }
+    { 110 ;   ;Processed Date      ;Date          ;CaptionML=[DEU=Verarbeitung Datum;
+                                                              ENU=Processed Date] }
+    { 111 ;   ;Processed Time      ;Time          ;CaptionML=[DEU=Verarbeitung Uhrzeit;
+                                                              ENU=Processed Time] }
+    { 112 ;   ;Processed User No.  ;Code50        ;CaptionML=[DEU=Verarbeitung User;
+                                                              ENU=Processed User No.] }
+  }
+  KEYS
+  {
+    {    ;Line No.                                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

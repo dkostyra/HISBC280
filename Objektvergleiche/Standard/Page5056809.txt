@@ -1,0 +1,60 @@
+OBJECT Page 5056809 Field Selection List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.06.15;
+    Time=01:22:11;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Feldauswahl;
+               ENU=Field Selection];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table2000000041;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                ImplicitType=Integer }
+
+    { 1113500000;2;Field  ;
+                CaptionML=[DEU=Feld Caption;
+                           ENU=Field Caption];
+                SourceExpr="Field Caption";
+                ImplicitType=Text80 }
+
+    { 1113500001;2;Field  ;
+                CaptionML=[DEU=Art;
+                           ENU=Type];
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 1113500002;2;Field  ;
+                CaptionML=[DEU=L„nge;
+                           ENU=Length];
+                SourceExpr=Len;
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

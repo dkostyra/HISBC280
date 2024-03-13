@@ -1,0 +1,362 @@
+OBJECT Page 5000034 Cost Account Ledger Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.10.22;
+    Time=11:52:46;
+    Version List=CO14.03.00.29537;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kostenartenposten;
+               ENU=Cost Account Ledger Entries];
+    ApplicationArea=#Basic,#Suite;
+    SourceTable=Table5000028;
+    DataCaptionExpr=GetCaption;
+    SourceTableView=SORTING(Cost Account No.,Posting Date)
+                    ORDER(Descending);
+    PageType=List;
+    UsageCategory=History;
+    OnOpenPage=BEGIN
+                 IF FINDFIRST THEN;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 18      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry];
+                      Image=Entry }
+      { 19      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen kînnen, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 28      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      CaptionML=[DEU=Kostenarten Dimensionsmatrix;
+                                 ENU=Cost Account Dimension Overview];
+                      ToolTipML=[DEU=Zeigt einen öberblick Åber Kostenartenposten und Dimensionen an.;
+                                 ENU=View an overview of general ledger entries and dimensions.];
+                      ApplicationArea=#Dimensions;
+                      Image=Dimensions;
+                      OnAction=VAR
+                                 CAEntriesDimensionOverview@1000 : Page 5000060;
+                               BEGIN
+                                 IF ISTEMPORARY THEN BEGIN
+                                   CAEntriesDimensionOverview.SetTempCostAccLedgerEntry(Rec);
+                                   CAEntriesDimensionOverview.RUN;
+                                 END ELSE
+                                   PAGE.RUN(PAGE::"CA Entries Dimension Overview",Rec);
+                               END;
+                                }
+      { 27      ;2   ;Action    ;
+                      Name=SetDimensionFilter;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Dimensionsfilter festlegen;
+                                 ENU=Set Dimension Filter];
+                      ToolTipML=[DEU=Grenzen Sie die Posten anhand des angegebenen Dimensionsfilters ein. Hinweis: Wenn Sie eine gro·e Zahl von Dimensionskombinationen verwenden, funktioniert diese Funktion mîglicherweise nicht und kann zu einer Meldung fÅhren, dass der SQL Server nur bis zu 2100 Parameter unterstÅtzt.;
+                                 ENU=Limit the entries according to the dimension filters that you specify. NOTE: If you use a high number of dimension combinations, this function may not work and can result in a message that the SQL server only supports a maximum of 2100 parameters.];
+                      ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      Image=Filter;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 31      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 36      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Posten stornieren;
+                                 ENU=Cancel Entries];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ReverseRegister;
+                      PromotedCategory=Process;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 CostAccLedgEntry@1001 : Record 5000028;
+                                 CancelCostAccEntries@1002 : Report 5000097;
+                               BEGIN
+                                 CostAccLedgEntry.COPY(Rec);
+                                 CurrPage.SETSELECTIONFILTER(CostAccLedgEntry);
+                                 CLEAR(CancelCostAccEntries);
+                                 CancelCostAccEntries.GetCALedgEntry(CostAccLedgEntry);
+                                 CancelCostAccEntries.RUNMODAL;
+                                 CLEAR(CancelCostAccEntries);
+                               END;
+                                }
+      { 24      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      ToolTipML=[DEU=Sucht alle Posten und Belege, die fÅr die Belegnummer und das Buchungsdatum auf dem ausgewÑhlten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 Navigate@1000 : Page 344;
+                               BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the entry's posting date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Posting Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 72  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Entry Type";
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Global Dimension 1 Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50000;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="Global Dimension 2 Code";
+                ImplicitType=Code20 }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kontos an, auf das der Posten gebucht wurde.;
+                           ENU=Specifies the number of the account that the entry has been posted to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Cost Account No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 1119300000;2;Field  ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Kontos an, auf das der Posten gebucht wurde.;
+                           ENU=Specifies the name of the account that the entry has been posted to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Cost Account Name";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 10  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Operational Amount";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 14  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Operational Amount Fix";
+                ImplicitType=Decimal }
+
+    { 16  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Operational Amount Var";
+                ImplicitType=Decimal }
+
+    { 12  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reference Unit Code";
+                ImplicitType=Code10 }
+
+    { 29  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Debit Global Dimension 1 Code";
+                ImplicitType=Code20 }
+
+    { 34  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Quantity;
+                ImplicitType=Decimal }
+
+    { 44  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Source Code";
+                ImplicitType=Code10 }
+
+    { 46  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reason Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 8   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document No.";
+                ImplicitType=Code20 }
+
+    { 48  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 60  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document Date";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 50  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Global Dimension 1 Code";
+                ImplicitType=Code20 }
+
+    { 52  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Cost Account No.";
+                ImplicitType=Code20 }
+
+    { 54  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Global Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 20  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Project Account No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 26  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Entry No. General Ledger Entry";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 32  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Allocated;
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 56  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Orig. Global Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 58  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="User ID";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 62  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 64  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Prod. Posting Group";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 66  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Business Unit Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1105000000;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Performance Type Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 68  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Operational Cost Rate Fix";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 70  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Operational Cost Rate Var";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      CostAcc@1000 : Record 5000002;
+      DimensionSetIDFilter@1005 : Page 481;
+
+    LOCAL PROCEDURE GetCaption@2() : Text[250];
+    BEGIN
+      IF CostAcc."No." <> "Cost Account No." THEN
+        IF NOT CostAcc.GET("Cost Account No.") THEN
+          IF GETFILTER("Cost Account No.") <> '' THEN
+            IF CostAcc.GET(GETRANGEMIN("Cost Account No.")) THEN;
+      EXIT(STRSUBSTNO('%1 %2',CostAcc."No.",CostAcc.Name))
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS412  2022-03-21  DAKO    200069622    New Field "Global Dimension 2 Code"
+    }
+    END.
+  }
+}
+

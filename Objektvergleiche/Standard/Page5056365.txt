@@ -1,0 +1,75 @@
+OBJECT Page 5056365 Soft-Terminal/T .NET
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.12.14;
+    Time=15:22:57;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Soft-Terminal;
+               ENU=Soft-Terminal];
+    OnOpenPage=BEGIN
+                 {XXX
+                 MESSAGE('Exit Soft-Terminal TV');
+
+                 HYPERLINK('tempvision://soft_terminal_tv');
+                 CurrPage.CLOSE;
+                 ERROR('');
+                 }
+
+                 GtSendMessage := 'SoftTerminalWPF' + '|' + USERID + '|' + '' + '|' + COMPANYNAME;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1113500000;;Container;
+                ContainerType=ContentArea }
+
+    { 1113500001;1;Field  ;
+                Name=SendMessage;
+                CaptionML=[DEU=SendMessage;
+                           ENU=SendMessage];
+                SourceExpr=GtSendMessage;
+                ControlAddIn=[TempVision.TVSoftTerminalAddIn;PublicKeyToken=540d315e6b278722];
+                OnControlAddIn=BEGIN
+                                 CASE Index OF
+                                   1: // Page Title
+                                     BEGIN
+                                       CurrPage.CAPTION := Data;
+                                       CurrPage.UPDATE;
+                                     END;
+                                 END;
+                               END;
+                                }
+
+  }
+  CODE
+  {
+    VAR
+      GtSendMessage@1113500000 : Text[1024];
+
+    PROCEDURE Token@1113500000(VAR Text@1113500000 : Text[1024];Separator@1113500001 : Text[1];Token@1113500002 : Text[1024]);
+    VAR
+      Pos@1113500003 : Integer;
+    BEGIN
+      Pos := STRPOS(Text,Separator);
+      IF Pos > 0 THEN BEGIN
+        Token := COPYSTR(Text,1,Pos-1);
+        IF Pos+1 <= STRLEN(Text) THEN
+          Text := COPYSTR(Text,Pos+1)
+        ELSE
+          Text := '';
+      END ELSE BEGIN
+        Token := Text;
+        Text := '';
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

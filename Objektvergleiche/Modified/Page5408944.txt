@@ -1,0 +1,114 @@
+OBJECT Page 5408944 Edit Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dokument bearbeiten;
+               ENU=Edit Document];
+    SourceTable=Table5408911;
+    PageType=NavigatePage;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 ECMBridge.SendCompany;
+               END;
+
+    OnClosePage=BEGIN
+                  IF EcmBridgeAddinInitialized THEN
+                    CurrPage.NavBridgeAddin.CleanUp;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000003;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000004;1 ;Action    ;
+                      CaptionML=[DEU=Archivieren;
+                                 ENU=Archive];
+                      Promoted=Yes;
+                      InFooterBar=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Archive;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF CurrPage.NavBridgeAddin.Save THEN
+                                   CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;;Container;
+                Name=Edit Document;
+                ContainerType=ContentArea }
+
+    { 1000000002;1;Field  ;
+                Name=NavBridgeAddin;
+                CaptionML=[DEU=NavBridgeAddin;
+                           ENU=NavBridgeAddin];
+                SourceExpr=BridgeAddIn;
+                ValuesAllowed=No;
+                Editable=false;
+                ControlAddIn=[EcmBridge4Nav.AddIn.Indexing;PublicKeyToken=feeafc8cfa1f94b1];
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      BridgeAddIn@1000000001 : Boolean;
+      DocumentId@1000000000 : Text;
+      ReturnValue@1000000011 : Text;
+      ECMBridge@1000000010 : Codeunit 5408907;
+      EcmBridgeAddinInitialized@1000000009 : Boolean;
+      SessionManager@1000000002 : Codeunit 5408912;
+
+    PROCEDURE InitECMBridge@1000000000(DocumentIdPar@1000000001 : Text);
+    BEGIN
+      DocumentId := DocumentIdPar;
+    END;
+
+    PROCEDURE ArchiveAction@1000000001();
+    BEGIN
+      IF EcmBridgeAddinInitialized THEN BEGIN
+        CurrPage.NavBridgeAddin.LoadDocument(DocumentId);
+        CurrPage.NavBridgeAddin.ShowPreview := TRUE;
+      END;
+    END;
+
+    EVENT NavBridgeAddin@-1000000002::AddInReady@13(sender@1000000001 : Variant;e@1000000000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+      EcmBridgeAddinInitialized := TRUE;
+      //001.HAG/kh start
+      CurrPage.NavBridgeAddin.ClientSession  := SessionManager.CreateSession();
+      //001.HAG/kh end
+      ArchiveAction;
+    END;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge ()
+      ------------------------------------------------------------------------------
+      Page for ArchivingByFileplan
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      HAG/kh    Klaus Haslach
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2015-08-27  HAG/kh              Create page
+      001       2016-10-13  HAG/kh              Implement Client Session
+    }
+    END.
+  }
+}
+

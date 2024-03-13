@@ -1,0 +1,312 @@
+OBJECT Table 5408912 Fieldmapping Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.05.19;
+    Time=12:00:00;
+    Version List=ECM2.1.07;
+  }
+  PROPERTIES
+  {
+    OnModify=BEGIN
+               IF (Schema <> xRec.Schema) OR ("Table ID" <> xRec."Table ID") THEN BEGIN
+                 FldMapLine.SETRANGE("Entry No.","Entry No.");
+                 IF FldMapLine.FINDFIRST THEN
+                   IF NOT CONFIRM(Text0001,FALSE) THEN
+                     ERROR(Text0002);
+                 FldMapLine.DELETEALL;
+               END;
+
+               LogChanges;
+             END;
+
+    OnDelete=BEGIN
+               IF IsLocked THEN
+                 ERROR(Text50001);
+               FldMapLine.SETRANGE("Entry No.","Entry No.");
+               FldMapLine.DELETEALL;
+               FldMapTrans.SETRANGE("Fieldmapping No.","Entry No.");
+               FldMapTrans.DELETEALL;
+
+               LogChanges;
+             END;
+
+    OnRename=BEGIN
+               FldMapLine.SETRANGE("Entry No.",xRec."Entry No.");
+               IF FldMapLine.FINDFIRST THEN
+                 REPEAT
+                   FldMapLine2 := FldMapLine;
+                   FldMapLine2.RENAME("Entry No.");
+                 UNTIL FldMapLine.NEXT = 0;
+               FldMapTrans.SETRANGE("Fieldmapping No.",xRec."Entry No.");
+               IF FldMapTrans.FINDFIRST THEN
+                 REPEAT
+                   FldMapTrans2 := FldMapTrans;
+                   FldMapTrans2.RENAME("Entry No.");
+                 UNTIL FldMapTrans.NEXT = 0;
+
+               LogChanges;
+             END;
+
+    CaptionML=[DEU=Feldzuordnung Kopf;
+               ENU=Fieldmapping Header];
+    LookupPageID=Page5408916;
+  }
+  FIELDS
+  {
+    { 10  ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 15  ;   ;Schema Type         ;Option        ;OptionCaptionML=[DEU=ECMBridge Schema,SAPERION DDC;
+                                                                    ENU=ECMBridge Schema,SAPERION DDC];
+                                                   OptionString=ECMBridge,SAPERION }
+    { 20  ;   ;Action Type         ;Option        ;OnValidate=BEGIN
+                                                                IF "Action Type" = "Action Type"::Query THEN
+                                                                  Hide := FALSE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Aktionstyp;
+                                                              ENU=Action Type];
+                                                   OptionCaptionML=[DEU=Archivierung,Recherche,Aktenplan;
+                                                                    ENU=Archive,Query,Documents];
+                                                   OptionString=Archive,Query,Category }
+    { 30  ;   ;Action Object       ;Option        ;CaptionML=[DEU=Aktionsobjekt;
+                                                              ENU=Action Object];
+                                                   OptionCaptionML=[DEU=Index,Bericht,Scan,Datei,Bilddatei,Korbdokument,Dokument drucken,Speichere eing. Dokumente,ErgÑnze eing. Dokumente,Dokument anzeigen,Eingangsbelege,ExistenzprÅfung;
+                                                                    ENU=Index,Report,Scan,File,Image,Tray,Print Document,Store Incoming,Update Incoming,Show Document,Incoming Documents,Check Document];
+                                                   OptionString=Index,Report,Scan,File,Image,Tray,Print Document,Store Incoming,Update Incoming,Show Document,Incoming Documents,Check Document }
+    { 40  ;   ;Schema              ;Text250       ;TableRelation="ECMBridge Schema" WHERE (Schema Type=FIELD(Schema Type));
+                                                   CaptionML=[DEU=Schema;
+                                                              ENU=Schema] }
+    { 60  ;   ;Table ID            ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+                                                   CaptionML=[DEU=Tabellen ID;
+                                                              ENU=Table ID] }
+    { 70  ;   ;Hide                ;Boolean       ;CaptionML=[DEU=Verstecken;
+                                                              ENU=Hide] }
+    { 80  ;   ;Description         ;Text50        ;OnValidate=BEGIN
+                                                                CreateTranslation;
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              LookUpTranslation;
+                                                            END;
+
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 90  ;   ;Table Caption       ;Text249       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Table),
+                                                                                                                Object ID=FIELD(Table ID)));
+                                                   CaptionML=[DEU=Tabellenbezeichnung;
+                                                              ENU=Table Caption];
+                                                   Editable=No }
+    { 91  ;   ;Hitlist Result Limit;Integer       ;InitValue=-1;
+                                                   CaptionML=[DEU=max. Anzahl Dokumente in Trefferliste (-1 - alle Dokumente);
+                                                              ENU=max. No. of documents in hitlist (-1 - no limit)] }
+    { 110 ;   ;Multiple Archiving  ;Option        ;OnValidate=BEGIN
+                                                                CheckMultipleArchiving;
+                                                              END;
+
+                                                   CaptionML=[DEU=Mehrfacharchivierung;
+                                                              ENU=Multiple Archiving];
+                                                   OptionCaptionML=[DEU=Ja,Nein,Nachfragen;
+                                                                    ENU=Yes,No,Ask];
+                                                   OptionString=Yes,No,Ask }
+    { 130 ;   ;Revision            ;Boolean       ;CaptionML=[DEU=Revision;
+                                                              ENU=Revision] }
+    { 180 ;   ;Delayed Processing  ;Boolean       ;CaptionML=[DEU=Verzîgerte Verarbeitung;
+                                                              ENU=Delayed Processing] }
+    { 190 ;   ;Disabled            ;Boolean       ;CaptionML=[DEU=Deaktiviert;
+                                                              ENU=Disabled] }
+    { 191 ;   ;IsLocked            ;Boolean       ;CaptionML=[DEU=Gesperrt;
+                                                              ENU=Locked] }
+    { 194 ;   ;Changed by          ;Text50        ;CaptionML=[DEU=GeÑndert von;
+                                                              ENU=Changed by];
+                                                   Editable=No }
+    { 195 ;   ;Changed at          ;Date          ;CaptionML=[DEU=GeÑndert am;
+                                                              ENU=Changed at];
+                                                   Editable=No }
+    { 196 ;   ;Changed on          ;Time          ;CaptionML=[DEU=GeÑndert um;
+                                                              ENU=Changed on];
+                                                   Editable=No }
+    { 197 ;   ;Default Mapping     ;Boolean       ;OnValidate=BEGIN
+                                                                CheckDefaultMapping;
+                                                              END;
+
+                                                   CaptionML=[DEU=Standard Mapping fÅr Tabelle;
+                                                              ENU=Default Mapping for Table] }
+    { 198 ;   ;Add Business Paper  ;Boolean       ;CaptionML=[DEU=GeschÑftspapier einblenden;
+                                                              ENU=Add Business Paper] }
+    { 199 ;   ;Field No. Schema Extension;Integer ;OnLookup=BEGIN
+                                                              Fields.SETRANGE(TableNo,"Table ID");
+                                                              Fields.SETRANGE(Type,Fields.Type::Option);
+                                                              IF PAGE.RUNMODAL(PAGE::Field,Fields) = ACTION::LookupOK THEN
+                                                                "Field No. Schema Extension" := Fields."No.";
+                                                            END;
+
+                                                   CaptionML=[DEU=Feldnr. SchemaergÑnzung;
+                                                              ENU=Field No. Schema Extension] }
+    { 200 ;   ;Mask                ;Text50        ;TableRelation=IF (Action Type=CONST(Archive)) Mask.Name WHERE (DDC Name=FIELD(Schema),
+                                                                                                                  Type=CONST(Index))
+                                                                                                                  ELSE IF (Action Type=CONST(Query)) Mask.Name WHERE (DDC Name=FIELD(Schema),
+                                                                                                                                                                      Type=CONST(Query));
+                                                   CaptionML=[DEU=Maske;
+                                                              ENU=Mask] }
+    { 210 ;   ;Cursor Export       ;Boolean       ;CaptionML=[DEU=Cursor exportieren;
+                                                              ENU=Cursor export] }
+    { 220 ;   ;Filename            ;Text250       ;CaptionML=[DEU=Dateiname;
+                                                              ENU=Filename] }
+    { 230 ;   ;Mode                ;Integer       ;CaptionML=[DEU=Modus;
+                                                              ENU=Mode] }
+    { 240 ;   ;Query Mask          ;Text50        ;TableRelation=Mask.Name WHERE (DDC Name=FIELD(Schema),
+                                                                                  Type=CONST(Query));
+                                                   CaptionML=[DEU=Abfragemaske;
+                                                              ENU=QueryMask] }
+    { 250 ;   ;Use MediaData       ;Boolean       ;CaptionML=[DEU=Nur Abfrage speichern;
+                                                              ENU="Save only Query "] }
+    { 260 ;   ;Only Search Data    ;Boolean       ;CaptionML=[DEU=Nur Abfrage speichern;
+                                                              ENU="Save only Query "] }
+    { 270 ;   ;Direct Query        ;Boolean       ;CaptionML=[DEU=direkt in Saperion suchen;
+                                                              ENU=search Saperion direct] }
+    { 280 ;   ;Delayed Archiving   ;Boolean       ;CaptionML=[DEU=verzîgerte Archivierung;
+                                                              ENU=delayed archiving] }
+    { 290 ;   ;Use Macros          ;Boolean       ;CaptionML=[DEU=Makros verwenden;
+                                                              ENU=Use Macros] }
+    { 300 ;   ;Next Mapping No.    ;Integer       ;TableRelation=IF (Action Type=CONST(Query),
+                                                                     Action Object=CONST(Index)) "Fieldmapping Header"."Entry No." WHERE (Action Object=FILTER(Show Document|Incoming Documents))
+                                                                     ELSE IF (Action Object=FILTER(Store Incoming|Update Incoming)) "Fieldmapping Header"."Entry No." WHERE (Action Object=FILTER(Show Document|Incoming Documents));
+                                                   CaptionML=[DEU=nÑchstes Fieldmapping;
+                                                              ENU=next fieldmapping] }
+    { 310 ;   ;Business Paper Code ;Text30         }
+    { 320 ;   ;ECMBridge Schema    ;Text250       ;TableRelation="ECMBridge Schema" WHERE (Schema Type=CONST(ECMBridge)) }
+    { 330 ;   ;PDF Name Template   ;Text250       ;CaptionML=[DEU=Namensregel fÅr PDF;
+                                                              ENU=PDF name template] }
+    { 340 ;   ;Fileplan Counter    ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=DokumentzÑhler im Aktenplan;
+                                                              ENU=include counter in fileplan] }
+    { 350 ;   ;OpenIndexMask       ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Verschlagwortung mit Indexmaske;
+                                                              ENU=Open mask on indexing] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      FldMapLine@1000000000 : Record 5408913;
+      FldMapLine2@1000000001 : Record 5408913;
+      Text0001@1000000002 : TextConst 'DEU=Durch diese énderung werden die bestehenden Zeilen gelîscht.\Wollen Sie fortfahren?;ENU=Because of this changes the lines will be deleted.\Continue?';
+      Text0002@1000000003 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by user.';
+      FldMapTrans@1116400000 : Record 5408915;
+      FldMapTrans2@1116400001 : Record 5408915;
+      Text50000@1000000004 : TextConst 'DEU=%1/%2/%3;ENU=%1/%2/%3';
+      Text50001@1000000005 : TextConst 'DEU=Gesperrte Fieldmappings dÅrfen nicht gelîscht werden!;ENU=Locked Fieldmappings must not be removed';
+      Text50002@1000000006 : TextConst 'DEU=Das Fieldmapping Nr. %1 ist bereits als Standard - Mapping fÅr Tabelle Nr. %2 definiert worden. Wollen Sie wirklich das aktuelle Fieldmapping zum Standad - Mapping definieren?;ENU=Fieldmapping no. %1 is already defined as standard mapping for table no. %2. Do you really want to define the current fieldmapping as standard mapping!';
+      Text50003@1000000007 : TextConst 'DEU=Beim Aktionsbobjekt Bericht darf Mehrfacharchivierung nur den Wert Ja oder Nein enthalten.;ENU=For action object report only yes or no are allowed values for multiple archiving.';
+      Fields@1000000008 : Record 2000000041;
+
+    PROCEDURE CreateTranslation@1000000000();
+    VAR
+      ArchivingSetup@1000000002 : Record 5408911;
+      FldMapTranslation@1000000000 : Record 5408915;
+    BEGIN
+      ArchivingSetup.GET;
+      FldMapTranslation.INIT;
+      FldMapTranslation."Fieldmapping No." := Rec."Entry No.";
+      FldMapTranslation."Language Code" := ArchivingSetup."Primary Language";
+      FldMapTranslation.Description := Description;
+      IF NOT FldMapTranslation.INSERT THEN
+        FldMapTranslation.MODIFY;
+    END;
+
+    PROCEDURE LookUpTranslation@1000000001();
+    VAR
+      FldMapTranslation@1000000000 : Record 5408915;
+      ArchivingSetup@1000000003 : Record 5408911;
+    BEGIN
+      ArchivingSetup.GET;
+      FldMapTranslation.SETRANGE("Fieldmapping No.","Entry No.");
+      IF ArchivingSetup."Primary Language" <> '' THEN BEGIN
+        FldMapTranslation.SETRANGE("Language Code",ArchivingSetup."Primary Language");
+        IF FldMapTranslation.FINDFIRST THEN;
+      END;
+
+      IF PAGE.RUNMODAL(PAGE::"Fieldmapping Translation",FldMapTranslation) = ACTION::LookupOK THEN
+        IF FldMapTranslation."Language Code" = ArchivingSetup."Primary Language" THEN
+          Description := FldMapTranslation.Description;
+    END;
+
+    PROCEDURE LogChanges@1000000002();
+    BEGIN
+      "Changed by" := COPYSTR(USERID,1,50);
+      "Changed at" := TODAY;
+      "Changed on" := TIME;
+      MODIFY;
+    END;
+
+    PROCEDURE CheckDefaultMapping@1000000003();
+    VAR
+      FldMapHdrLoc@1000000000 : Record 5408912;
+    BEGIN
+      IF "Default Mapping" THEN BEGIN
+        FldMapHdrLoc.SETRANGE("Default Mapping",TRUE);
+        FldMapHdrLoc.SETRANGE("Table ID","Table ID");
+        FldMapHdrLoc.SETRANGE("Action Type","Action Type");
+        FldMapHdrLoc.SETRANGE("Action Object","Action Object");
+        IF FldMapHdrLoc.FINDFIRST THEN
+          IF CONFIRM(STRSUBSTNO(Text50002,FldMapHdrLoc."Entry No.",FldMapHdrLoc."Table ID"),FALSE) THEN BEGIN
+            FldMapHdrLoc."Default Mapping" := FALSE;
+            FldMapHdrLoc.MODIFY;
+          END ELSE BEGIN
+            "Default Mapping" := FALSE;
+            MODIFY;
+          END;
+      END;
+    END;
+
+    PROCEDURE CheckMultipleArchiving@1000000004();
+    BEGIN
+      IF ("Action Object" = "Action Object"::Report) AND ("Schema Type" = "Schema Type"::ECMBridge) THEN
+        IF "Multiple Archiving" = "Multiple Archiving"::Ask THEN
+          ERROR(Text50003);
+    END;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge
+      ------------------------------------------------------------------------------
+      Table for ECMBridge
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      HAG/kh    Klaus Haslach
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create table ...
+      001       2015-12-28  HAG/kh              Added Field 199 - "Field No. Schema Extension"
+      002       2015-08-27  HAG/kh              Added Field 91 - "Hitlist Result Limit"
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      kha Klaus Haslach
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2018-07-02  kha               New Field Fileplan Counter
+      002 2019-05-17  kha               New Field OpenIndexMask
+    }
+    END.
+  }
+}
+

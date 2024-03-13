@@ -1,0 +1,292 @@
+OBJECT Page 5026260 PSA Job Budget (Activity)
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.18;
+    Time=12:00:00;
+    Version List=PSA11.00.20;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Projektbudgetauswahl;
+               ENU=Job Budget Selection];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5026261;
+    DataCaptionFields=Job No.;
+    PageType=List;
+    OnOpenPage=VAR
+                 ___PSA___@5026321 : Integer;
+                 HOAILicenseMgtLoc@5025850 : Codeunit 5026338;
+               BEGIN
+                 // Start PSA012.psc
+                 ShowHOAI := HOAILicenseMgtLoc.CheckHOAIIsActive(FALSE);
+                 // Stop PSA012.psc
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF "No." = '' THEN
+                         HideTypeValue := TRUE
+                       ELSE
+                         HideTypeValue := FALSE;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5025871;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025859;1;Group     ;
+                GroupType=Repeater }
+
+    { 5025854;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025855;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="PSP Line Pos. No.";
+                ImplicitType=Code20 }
+
+    { 5025860;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Package Code";
+                ImplicitType=Code20 }
+
+    { 5025861;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025862;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025863;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025870;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="PSP Line Description";
+                ImplicitType=Text100 }
+
+    { 5025850;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="To-Do No.";
+                ImplicitType=Code10 }
+
+    { 5025856;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Type Code";
+                ImplicitType=Code10 }
+
+    { 5025867;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Description;
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 5025864;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Type;
+                Editable=FALSE;
+                HideValue=HideTypeValue;
+                ImplicitType=Option }
+
+    { 5025865;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5026321;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Budgetzeile aus einem HOAI-Leistungsbild erzeugt wurde. Bei derartigen Budgetzeilen kînnen bestimmte Felder wie der Verkaufspreis nicht direkt verÑndert werden, da sie von den HOAI-Leistungsbildern vorbelegt sind.;
+                           ENU=Specifies if the budget line was created out of a HOAI service scope. For these budget lines certain fields like the sales price cannot be changed directly since they are defined by the HOAI service scopes.];
+                ApplicationArea=#KVSPSAHOAI;
+                SourceExpr="HOAI Line";
+                Visible=ShowHOAI;
+                Enabled=ShowHOAI;
+                ImplicitType=Boolean }
+
+    { 5026323;2;Field     ;
+                ToolTipML=[DEU=Gibt fÅr HOAI-Zeilen den Bauabschnitt der zugehîrigen HOAI-Leistung an.;
+                           ENU=Specifies for HOAI lines the construction section of the related HOAI service.];
+                ApplicationArea=#KVSPSAHOAI;
+                SourceExpr="HOAI Construction Section";
+                Visible=ShowHOAI;
+                Enabled=ShowHOAI;
+                ImplicitType=Code10 }
+
+    { 5026324;2;Field     ;
+                ToolTipML=[DEU=Gibt fÅr HOAI-Zeilen das Leistungsbild der zugehîrigen HOAI-Leistung an.;
+                           ENU=Specifies for HOAI lines the service scope of the related HOAI service.];
+                ApplicationArea=#KVSPSAHOAI;
+                SourceExpr="HOAI Service Scope Code";
+                Visible=ShowHOAI;
+                Enabled=ShowHOAI;
+                ImplicitType=Code20 }
+
+    { 5026322;2;Field     ;
+                ToolTipML=[DEU=Gibt fÅr HOAI-Zeilen die Art der zugehîrigen HOAI-Leistung an.;
+                           ENU=Specifies for HOAI lines the type of the related HOAI service.];
+                ApplicationArea=#KVSPSAHOAI;
+                SourceExpr="HOAI Service Type";
+                Visible=ShowHOAI;
+                Enabled=ShowHOAI;
+                ImplicitType=Option }
+
+    { 5026320;2;Field     ;
+                ToolTipML=[DEU=Gibt fÅr HOAI-Zeilen die zugehîrige HOAI-Leistung an.;
+                           ENU=Specifies for HOAI lines the related HOAI service.];
+                ApplicationArea=#KVSPSAHOAI;
+                SourceExpr="HOAI Service Code";
+                Visible=ShowHOAI;
+                Enabled=ShowHOAI;
+                ImplicitType=Code30 }
+
+    { 5025866;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Starting Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025857;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Fixed Starting Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025869;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Ending Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025858;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Fixed Ending Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025868;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Quantity (Base)";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025851;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 5025852;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Priority;
+                ImplicitType=Option }
+
+    { 5025853;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Progress %";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      HideTypeValue@5025850 : Boolean INDATASET;
+      ShowHOAI@5026320 : Boolean;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      PSA Job Budget (Activity)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      ok
+      stw  Stephan Weidmann
+      psc  Patrick Schwarzfischer
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2002-06-10  ok                Create
+      01  2006-10-26  mr                New Field "PSP Line Description"
+      02  2011-04-28  mr   3352         new fields Status, Priority, Progress %, "To-Do No."
+                                        field deleted: "PSP-Line Work Status"
+      03  2011-12-06  mr   3392         set page to editable=NO
+      04  2012-08-20  mr                Postion of WP changed, because of selection budgetLine by OK doesn't work if focus is
+                                        on a field with TabRelation
+      05  2013-01-24  mr                CardPageID
+      06  2014-07-24  mr   395          set fields to Lookup=No
+      07  2015-03-26  mr   715          fields rearanged, Page-Caption changed
+                                        new field "PSP Line Pos. No."
+      08  2015-04-22  mr                set all fields to Drilldown + Lookup = FALSE (for a better selection in TimePosting)
+      09  2015-05-11  mr                Field "Work Type Code" inserted
+      010 2015-05-15  stw  619          Show Fixed STarting /Ending Date
+      011 2015-12-23  stw  974          Card Page ID deleted (Job Time Role Center)
+      012 2018-05-30  psc  1895         Integration for HOAI:
+                                        Fields added: HOAI Line, HOAI Service Type, HOAI Service Code, HOAI Service Scope Code, HOAI Construction Section
+                                        Code added in OnOpenPage
+                                        Global added: ShowHOAI
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,3956 @@
+OBJECT Codeunit 5025972 Job&Resource Subscribers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.11.23;
+    Time=15:52:01;
+    Version List=PSA14.00.40,HIS14.01,KVS14.39;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 349=rimd;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ResSetup@5025865 : Record 314;
+      ResGrUnitMeasure@5025864 : Record 5025982;
+      ResUnitMeasure@5025863 : Record 205;
+      JobsSetup@5025862 : Record 315;
+      RespCenter@5025859 : Record 5714;
+      PSPHeader@5025858 : Record 5026266;
+      PSPLines@5025857 : Record 5026264;
+      Cust@5025851 : Record 18;
+      UserSetupMgt@5025861 : Codeunit 5700;
+      DimMgt@5025855 : Codeunit 408;
+      PSADimMgt@5025866 : Codeunit 5025947;
+      ItemTrackingMgt@5025852 : Codeunit 6500;
+      JobFixedAssetIntegration@5025853 : Codeunit 5025867;
+      JobLib@5025860 : Codeunit 5026250;
+      MailManagement@5025854 : Codeunit 9520;
+      BlankContactChecked@5025856 : Boolean;
+      C_PSA_ResLedgerEntryExistErr@5025850 : TextConst 'DEU=Sie kînnen %1 nicht Ñndern, da fÅr diese Ressourcengruppe Posten vorhanden sind.;ENU=You cannot change %1 because there are ledger entries for this resource group.';
+      C_PSA_PaymentPlanUpdatedMsg@5025885 : TextConst 'DEU=Es wurde ein Zahlungsplan gefunden und entsprechend geÑndert, bitte prÅfen Sie den Plan auf BetrÑge und auf Zahlungsbedingung.;ENU=Payment Plan found and corrected, please check the plan on amount and payment terms.';
+      C_PSA_AdvancePaymentPlanUpdatedMsg@5025868 : TextConst 'DEU=Es wurde ein Anzahlungsplan gefunden und entsprechend geÑndert, bitte prÅfen Sie den Plan auf BetrÑge und auf Zahlungsbedingung.;ENU=Advance Plan found and corrected, please check the plan on amount and payment terms.';
+      C_PSA_NoMoreChangeEntriesExistErr@5025884 : TextConst 'DEU=%1 kann nicht mehr geÑndert werden, da bereits Projektposten existieren.;ENU=%1 can''t be changed because of existing Job Ledger Entries.';
+      C_PSA_CurrCodeChangeSalesDocMsg@5025883 : TextConst 'DEU=Es existieren bereits Verkaufsbelege zum Projekt %1. Diese mÅssen ggfls. manuell auf den neuen WÑhrungscode geÑndert werden.;ENU=Sales Documents existing for Job %1. Please change these documents manually.';
+      C_PSA_CurrCodeChangePSPExistQst@5025882 : TextConst 'DEU=Es existieren bereits ProjektstrukturplÑne. Eine énderung des WÑhrungscode bewirkt eine Umrechnung aller PSP-Versionen in die neue WÑhrung. Wollen Sie die énderung fortsetzen?;ENU=Project Structure Plans existing. The changing of the Invoice Currency Code changes the PSP-Versions by the Invoice Currency. Do you want to continue with the changing?';
+      C_PSA_ChangeCurrExchRateQst@5025881 : TextConst 'DEU=Mîchten Sie den Wechselkurs Ñndern? Hinweis: Der Wechselkurs gilt fÅr neue PSP-Versionen und neue Verkaufsbelege. Vorhandene PSP-Versionen und Verkaufsbelege kînnen bei Bedarf manuell geÑndert werden.;ENU=Do you want to update the exchange rate? Note: The new Currency Factor is for new PSP-Versions and new Sales Documents. Existing PSP-Versions and Sales Documents can be changed manually if necessary.';
+      C_PSA_VendorOnlyWithExternalResErr@5025880 : TextConst 'DEU=Nur Externe Ressourcen dÅrfen mit einem Kreditor verknÅpft werden.;ENU=Only external resources can be conected to a vendor.';
+      C_PSA_NoDeleteRespCenterErr@5025879 : TextConst 'DEU=Sie kînnen dieses Projekt nicht lîschen. Ihre Benutzereinrichtung lÑsst nur %1 %2 zu.;ENU=You cannot delete this job. Your identification is set up to process from %1 %2 only.';
+      C_PSA_JobNoToLongErr@5025878 : TextConst 'DEU=Aus dem PrÑfix %1 und der Nummernserie %2 kann keine neue Projektnummer erzeugt werden, weil diese mehr als 20 Zeichen hÑtte.;ENU=With Prefix %1 and No. Series %2 no new Job No. may be created, because it would be longer than 20 chars.';
+      C_PSA_AbsenceJobNoCustErr@5025877 : TextConst 'DEU=Abwesenheitssonderprojekte kînnen keinem Debitor zugewiesen werden.;ENU=It is not possible to define a Customer for a Special Absence Job.';
+      C_PSAFixedDateChangeQst@5025876 : TextConst '@@@="1=Date-Fieldcaption,2=TableCaption,3=No., 4=Fixed Date-Caption, 5 = Fixed Date Value";DEU="%1 in %2 %3 ist durch %4 = %5 fixiert. Wollen Sie %1 trotzdem Ñndern?";ENU="%1 in %2 %3 is blocked by %4 = %5. Do you want to change %1 anyway?"';
+      C_PSA_FieldUnsupportedErr@5025875 : TextConst 'DEU=Feld Nr. %1 ist an dieser Stelle nicht unterstÅtzt.;ENU=Field No. %1 is not supported.';
+      C_PSA_ContactCustMissingMsg@5025874 : TextConst 'DEU=Es wurde weder ein Debitor noch ein Kontakt im Projekt definiert. Dies ist nur bei internen Projekten mîglich. ErgÑnzen Sie gegebenenfalls das Projekt um den Debitor.;ENU=Neither Customer nor Contact are defined for the Job. This is possible for internal Jobs only. Please define Customer if necessary.';
+      C_PSA_CreateCustomerFromContactQst@5025873 : TextConst 'DEU=Sie sollten den Status nicht auf Auftrag Ñndern, solange Sie keinen Debitor auf dem Projekt angegeben haben.\Ausnahme sind interne Projekte.\\Mîchten Sie jetzt einen Debitor aus dem angegebenen Kontakt "%1"  erstellen?;ENU=You should not change the status to order unless you specify a customer to contact "%1" on the job.\Exception by internal jobs.\\Do you want to create customer(s) now?';
+      C_PSA_FieldChangeBudgetLinesExistMsg@5025871 : TextConst 'DEU=Sie haben das Feld %1 im Projekt geÑndert, aber die dazugehîrigen Budgetzeilen wurden nicht geÑndert.\;ENU=You have changed %1 on the job, but it has not been changed on the existing budget lines.\';
+      C_PSA_UpdateBudgetLinesManuallyMsg@5025870 : TextConst 'DEU=Sie mÅssen die vorhandenen Budgetzeilen manuell Ñndern.;ENU=You must update the existing budget lines manually.';
+      C_PSA_NoMoreChangeRelatedRecErr@5025869 : TextConst 'DEU=Sie kînnen den %1 nicht manuell Ñndern, weil das %2 %3 mit dem %4 %5 verbunden ist.;ENU=You cannot change %1 manually, because %2 %3 is connected with %4 %5.';
+      C_PSA_CorrectionCheckErr@5025867 : TextConst 'DEU=Bei Stornobuchungen dÅrfen Menge und abrechnungsrelevante Werte nicht geÑndert werden.;ENU=No changing of Qty. and invoicing fields by correction postings.';
+      C_PSA_NoJournalErr@5025886 : TextConst 'DEU=FÅr Benutzer %1 ist kein Projektbuchblatt definiert. Bitte pro Vorlage pro berechtigtem Benutzer einen Buchblattnamen erzeugen und dem Benutzer zuordnen.;ENU=For User %1, no job journal is defined. Please create a journal name for each user per template and assign the user.';
+      C_PSA_DifferenceInSetupErr@5025887 : TextConst 'DEU=Die Basiseinheit in der Ressourceneinrichtung ist %1. Es ist dringend erforderlich diese identisch zu halten.;ENU=The base unit in Resources Setup is %1. It is highly required to synchronise these 2 fields.';
+      C_PSA_PostedDocDeletionErr@5025888 : TextConst 'DEU=Gebuchte Belege dÅrfen nicht gelîscht werden.;ENU=It is not allowed to delete posted documents.';
+      C_PSA_FieldAlreadyUsedWithOtherValueErr@5025889 : TextConst 'DEU=Sie kînnen in %1 %2 den Wert des Feldes %3 nicht auf %4 Ñndern, weil der %1 bereits in %5 %6 verwendet wird und das Feld %3 dort den Wert %7 hat.;ENU=You cannot changes the value of field %3 in %1 %2 to %4, because the %1 will be already used in %5 %6 and the field has in this table the value %7.';
+      C_PSA_SetupResourceUnitFirstErr@5025891 : TextConst 'DEU=Sie mÅssen zunÑchst fÅr Ressource %1 die Einheit %2 definieren, bevor Sie die Ressource %1 zusammen mit Arbeitstyp %3 verwenden kînnen.;ENU=You must define the Unit of Measure %2 for Resource %1, before you can use the Resource %1 together with Work Type %3.';
+      C_PSA_SetupResGroupUnitFirstErr@5025890 : TextConst 'DEU=Sie mÅssen zunÑchst fÅr Ressourcengruppe %1 die Einheit %2 definieren, bevor Sie die Ressourcegruppe %1 zusammen mit Arbeitstyp %3 verwenden kînnen.;ENU=You must define the Unit of Measure %2 for Resource Group %1, before you can use the Resource Group %1 together with Work Type %3.';
+      C_PSA_FieldBetweenMinMaxErr@5025893 : TextConst 'DEU=%1 muss zwischen %2 und %3 liegen.;ENU=%1 must be between %2 and %3.';
+      C_PSA_NoTimeEnteredQst@5025892 : TextConst 'DEU=FÅr %1 wurden noch keine Zeiten erfasst. Wollen Sie trotzdem fortfahren?;ENU=For %1 no Quantity has been entered. Do you want to continue?';
+      C_PSA_ServiceOrderJobNoErr@5025894 : TextConst 'DEU=Die Projektnr. weicht von der Projektnr. des Serviceauftrages ab.;ENU=The job no. is different from the job no. of the service header.';
+      C_PSA_JobMustNotBeCompletedBecauseTxt@5025895 : TextConst 'DEU="Projekt %1 kann nicht abgeschlossen werden weil ";ENU="Job %1 can''t be set to completed because of "';
+      C_PSA_OpenPurchDocExistErr@5025904 : TextConst 'DEU=noch offene Einkaufsbelege existieren.;ENU=existing purchase documents.';
+      C_PSA_InvSuggLinesExistErr@5025903 : TextConst 'DEU=noch Abrechnungsvorschlagszeilen vorhanden sind in %2.;ENU=existing invoice suggestion lines in %2.';
+      C_PSA_OpenTimeEntriesExistErr@5025902 : TextConst 'DEU=noch nicht abgerufene Projektzeitposten vorhanden sind.;ENU=existing job time ledger entries which have not been transfered into the job.';
+      C_PSA_JobJnlLinesExistErr@5025901 : TextConst 'DEU=noch Projekt Buchblattzeilen vorhanden sind in %2.;ENU=existing job journal lines in %2.';
+      C_PSA_JobTimeJnlLinesExistErr@5025900 : TextConst 'DEU=noch Projekt Zeit Buchblattzeilen vorhanden sind in %2.;ENU=existing job Time journal lines in %2.';
+      C_PSA_UnpostedZDELinesExistErr@5025899 : TextConst 'DEU=noch ZDE-Zeilen vorhanden sind in %2 %3.;ENU=existing ZDE lines in %2 %3.';
+      C_PSA_UninvoicedJobLedgerEntriesExistErr@5025898 : TextConst 'DEU=noch nicht abgerechnete Projektposten "nach Aufwand" vorhanden sind.;ENU=existing job ledger entries "on cost".';
+      C_PSA_OpenPaymentPlanExistErr@5025897 : TextConst 'DEU=noch nicht abgerechnete Zahlungsplanposten vorhanden sind.;ENU=existing job payment plan entries.';
+      C_PSA_OpenAdvancePlanExistErr@5025896 : TextConst 'DEU=noch nicht abgerechnete Anzahlungsplanposten vorhanden sind.;ENU=existing advance job payment plan entries.';
+
+    LOCAL PROCEDURE _SUBSCRIBERS_start@5025962();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,83,OnAfterCopyItemJnlLineFromServLine,"",Skip)]
+    LOCAL PROCEDURE FillWPPTSFieldsAfterCopyItemJnlLineFromServLineT83@5025850(VAR ItemJnlLine@5025850 : Record 83;ServLine@5025851 : Record 5902);
+    BEGIN
+      WITH ItemJnlLine DO BEGIN
+        "Work Package Code" := ServLine."Work Package Code";
+        "Phase Code" := ServLine."Phase Code";
+        "Task Code" := ServLine."Task Code";
+        "Step Code" := ServLine."Step Code";
+      END;
+    END;
+
+    [EventSubscriber(Table,83,OnAfterCopyItemJnlLineFromJobJnlLine,"",Skip)]
+    LOCAL PROCEDURE FillPSAFieldsAfterCopyItemJnlLineFromJobJnlLineT83@5025852(VAR ItemJournalLine@5025850 : Record 83;JobJournalLine@5025851 : Record 210);
+    BEGIN
+      WITH ItemJournalLine DO BEGIN
+        "Document Line No." := JobJournalLine."Document Line No.";
+        "Work Package Code" := JobJournalLine."Work Package Code";
+        "Phase Code" := JobJournalLine."Phase Code";
+        "Task Code" := JobJournalLine."Task Code";
+        "Step Code" := JobJournalLine."Step Code";
+        "Budget Line No." := JobJournalLine."Budget Line No.";
+        "Job Return Shipment" := JobJournalLine."Job Return Shipment";
+      END;
+    END;
+
+    [EventSubscriber(Table,152,OnBeforeInsertEvent,"",Skip)]
+    LOCAL PROCEDURE CreateResGrpBaseUnitBeforeInsertT152@5025851(VAR Rec@5025850 : Record 152;RunTrigger@5025851 : Boolean);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger THEN BEGIN
+          EXIT;
+        END;
+
+        ResSetup.GET;
+        IF (ResSetup."Resources Base Unit of Measure" <> '') AND
+           ("Base Unit of Measure" = '')
+        THEN BEGIN
+          IF NOT ResGrUnitMeasure.GET("No.",ResSetup."Resources Base Unit of Measure") THEN BEGIN
+            ResGrUnitMeasure.INIT;
+            ResGrUnitMeasure."Resource Group No." := "No.";
+            ResGrUnitMeasure.Code := ResSetup."Resources Base Unit of Measure";
+            ResGrUnitMeasure."Qty. per Unit of Measure" := 1;
+            ResGrUnitMeasure.INSERT;
+          END;
+          "Base Unit of Measure" := ResSetup."Resources Base Unit of Measure";
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,156,OnAfterInsertEvent,"",Skip)]
+    LOCAL PROCEDURE CreateResBaseUnitAfterInsertT156@5025855(VAR Rec@5025850 : Record 156;RunTrigger@5025851 : Boolean);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger THEN BEGIN
+          EXIT;
+        END;
+
+        ResSetup.GET;
+        IF (ResSetup."Resources Base Unit of Measure" <> '') AND
+           ("Base Unit of Measure" = '')
+        THEN BEGIN
+          IF NOT ResUnitMeasure.GET("No.",ResSetup."Resources Base Unit of Measure") THEN BEGIN
+            ResUnitMeasure.INIT;
+            ResUnitMeasure."Resource No." := "No.";
+            ResUnitMeasure.Code := ResSetup."Resources Base Unit of Measure";
+            ResUnitMeasure."Qty. per Unit of Measure" := 1;
+            ResUnitMeasure."Related to Base Unit of Meas." := TRUE;
+            IF ResUnitMeasure.INSERT THEN;
+          END;
+          "Base Unit of Measure" := ResSetup."Resources Base Unit of Measure";
+          MODIFY(FALSE);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,152,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE DeleteResICPartnerAfterDeleteResourceGroup@5025853(VAR Rec@5025850 : Record 152;RunTrigger@5025851 : Boolean);
+    VAR
+      ResICPartnerRefLoc@5025852 : Record 5025962;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR
+           ISTEMPORARY
+        THEN BEGIN
+          EXIT;
+        END;
+
+        ResICPartnerRefLoc.RESET;
+        ResICPartnerRefLoc.SETRANGE(Type,ResICPartnerRefLoc.Type::"Group (Resource)");
+        ResICPartnerRefLoc.SETRANGE("No.","No.");
+        IF NOT ResICPartnerRefLoc.ISEMPTY THEN BEGIN
+          ResICPartnerRefLoc.DELETEALL;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,152,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE DeleteResGrpUnitOfMeasureAfterDeleteResourceGroup@5025997(VAR Rec@5025850 : Record 152;RunTrigger@5025851 : Boolean);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR
+           ISTEMPORARY
+        THEN BEGIN
+          EXIT;
+        END;
+
+        ResGrUnitMeasure.RESET;
+        ResGrUnitMeasure.SETRANGE("Resource Group No.","No.");
+        IF NOT ResGrUnitMeasure.ISEMPTY THEN BEGIN
+          ResGrUnitMeasure.DELETEALL;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,156,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE DeleteResIcPartnerRefOnAfterDeleteResource@5025857(VAR Rec@5025850 : Record 156;RunTrigger@5025851 : Boolean);
+    VAR
+      ResICPartnerRefLoc@5025853 : Record 5025962;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR
+           ISTEMPORARY
+        THEN BEGIN
+          EXIT;
+        END;
+
+        ResICPartnerRefLoc.RESET;
+        ResICPartnerRefLoc.SETRANGE(Type,ResICPartnerRefLoc.Type::Resource);
+        ResICPartnerRefLoc.SETRANGE("No.","No.");
+        ResICPartnerRefLoc.DELETEALL;
+      END;
+    END;
+
+    [EventSubscriber(Table,156,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE DeleteResTeamMembersAfterDeleteResource@5026016(VAR Rec@5025850 : Record 156;RunTrigger@5025851 : Boolean);
+    VAR
+      ResourceTeamMemberLoc@5025852 : Record 5025885;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR
+           ISTEMPORARY
+        THEN BEGIN
+          EXIT;
+        END;
+
+        ResourceTeamMemberLoc.RESET;
+        ResourceTeamMemberLoc.SETCURRENTKEY("Resource No.");
+        ResourceTeamMemberLoc.SETRANGE("Resource No.","No.");
+        IF NOT ResourceTeamMemberLoc.ISEMPTY THEN BEGIN
+          ResourceTeamMemberLoc.DELETEALL(TRUE);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,156,OnAfterValidateEvent,"E-Mail")]
+    LOCAL PROCEDURE ValidateEmailOnValidateEMailinResource@5025968(VAR Rec@5025850 : Record 156;VAR xRec@5025851 : Record 156;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      // START PSA063.stw
+      MailManagement.ValidateEmailAddressField(Rec."E-Mail");
+      // STOP PSA063.stw
+    END;
+
+    [EventSubscriber(Table,152,OnBeforeValidateEvent,"Base Unit of Measure",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateBaseUnitofMeasureT152@5025854(VAR Rec@5025850 : Record 152;VAR xRec@5025851 : Record 152;CurrFieldNo@5025852 : Integer);
+    VAR
+      ResGrUnitOfMeasureLoc@5025854 : Record 5025982;
+      ResLedgEntryLoc@5025853 : Record 203;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF "Base Unit of Measure" <> xRec."Base Unit of Measure" THEN BEGIN
+          ResLedgEntryLoc.SETCURRENTKEY("Resource Group No.");
+          ResLedgEntryLoc.SETRANGE("Resource Group No.","No.");
+          IF ResLedgEntryLoc.FINDFIRST THEN BEGIN
+            ERROR(C_PSA_ResLedgerEntryExistErr,FIELDCAPTION("Base Unit of Measure"));
+          END;
+        END;
+
+        IF "Base Unit of Measure" <> '' THEN BEGIN
+          ResGrUnitOfMeasureLoc.GET("No.","Base Unit of Measure");
+          ResGrUnitOfMeasureLoc.TESTFIELD("Qty. per Unit of Measure",1);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,156,OnBeforeValidateEvent,"Base Unit of Measure",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateTypeT156@5025856(VAR Rec@5025850 : Record 156;VAR xRec@5025851 : Record 156;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        // Start psa001.mr
+        IF ("Vendor No." <> '') AND
+           (Type <> Type::Extern)
+        THEN
+          //ERROR(C_PSA_VendorOnlyWithExternalResErr);
+          MESSAGE(C_PSA_VendorOnlyWithExternalResErr);
+
+        IF Type = Type::Extern THEN BEGIN
+          JobsSetup.GET;
+          "Use Purch. Inv. Ledger" := JobsSetup."Use Purch. Inv. Entry";
+        END ELSE BEGIN
+          "Use Purch. Inv. Ledger" := FALSE;
+        END;
+        // Stop psa001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,156,OnAfterValidateEvent,"Resource Group No.",Skip)]
+    LOCAL PROCEDURE UpdateResGrpNoInPSATablesAfterValidateResourceGroupNoT156@5025859(VAR Rec@5025850 : Record 156;VAR xRec@5025851 : Record 156;CurrFieldNo@5025852 : Integer);
+    VAR
+      JobBudgetLineLoc@5025854 : Record 5026261;
+      JobBudgetEntryLoc@5025853 : Record 5026262;
+    BEGIN
+      WITH Rec DO BEGIN
+        JobBudgetLineLoc.RESET;
+        JobBudgetLineLoc.SETCURRENTKEY(Type,"No.",Active,Requisition,"Starting Date");
+        JobBudgetLineLoc.SETRANGE(Type,JobBudgetLineLoc.Type::Resource);
+        JobBudgetLineLoc.SETRANGE("No.","No.");
+        JobBudgetLineLoc.MODIFYALL("Resource Group No.","Resource Group No.");
+
+        JobBudgetEntryLoc.RESET;
+        JobBudgetEntryLoc.SETCURRENTKEY("Job No.","No.",Type);
+        JobBudgetEntryLoc.SETRANGE("No.","No.");
+        JobBudgetEntryLoc.SETRANGE(Type,JobBudgetEntryLoc.Type::Resource);
+        JobBudgetEntryLoc.MODIFYALL("Resource Group No.","Resource Group No.");
+      END;
+    END;
+
+    [EventSubscriber(Table,156,OnBeforeValidateEvent,"Vendor No.",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateVendorNoT156@5025862(VAR Rec@5025850 : Record 156;VAR xRec@5025851 : Record 156;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        // Start psa001.mr
+        IF ("Vendor No." <> '') AND
+           (Type <> Type::Extern)
+        THEN
+          //ERROR(C_PSA_VendorOnlyWithExternalResErr);
+          MESSAGE(C_PSA_VendorOnlyWithExternalResErr);
+        // Stop psa001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,160,OnBeforeInsertEvent,"",Skip)]
+    LOCAL PROCEDURE OnBeforeInsertT160@5025861(VAR Rec@5025850 : Record 160;RunTrigger@5025851 : Boolean);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger THEN
+          EXIT;
+        // check! maybe transfer the code to OnAfterInsert
+        // START psa006.mr
+        TESTFIELD(Date);
+        Week := DATE2DWY(Date,2);
+        Year := DATE2DWY(Date,3);
+        // STOP psa006.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnBeforeInsertEvent,"",Skip)]
+    LOCAL PROCEDURE OnBeforeInsertT167@5025858(VAR Rec@5025850 : Record 167;RunTrigger@5025851 : Boolean);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger THEN
+          EXIT;
+
+        JobsSetup.GET;
+        // HIS197.DAKO++
+        IF "Responsibility Center" = '' THEN
+        // HIS197.DAKO--
+          // START PSA007.stw
+          "Responsibility Center" := UserSetupMgt.GetRespCenter(6,"Responsibility Center"); // 6 = Job
+          // STOP PSA007.stw
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterInsertEvent,"",Skip)]
+    LOCAL PROCEDURE OnAfterInsertT167@5025863(VAR Rec@5025850 : Record 167;RunTrigger@5025851 : Boolean);
+    BEGIN
+      // START PSA068.stw
+      IF RunTrigger AND
+         ((Rec."Bill-to Customer No." <> '') OR
+          (Rec."Bill-to Customer Template Code" <> '') OR
+          (Rec."PSP Job Template Code" <> '') OR
+          (Rec."Responsibility Center" <> '') OR
+          (Rec."Salesperson Code" <> ''))
+      THEN BEGIN
+        CreateJobDimensions(
+          DATABASE::Customer,Rec."Bill-to Customer No.",
+          DATABASE::"Customer Template",Rec."Bill-to Customer Template Code",
+          DATABASE::"Job Template",Rec."PSP Job Template Code",
+          DATABASE::"Responsibility Center",Rec."Responsibility Center",
+          DATABASE::"Salesperson/Purchaser",Rec."Salesperson Code",Rec);
+      END;
+      // STOP PSA068.stw
+
+      IF NOT RunTrigger THEN
+        EXIT;
+
+      JobsSetup.GET;
+
+      // Start psa008.mr
+      Rec."Creation UserID" := USERID;
+      // Stop psa008.mr
+
+      // Stop psa001.mr
+      IF JobsSetup."Dimension Integration" <> '' THEN BEGIN
+        CreateIntegrationDimension(Rec);
+      END;
+      // Stop psa001.mr
+
+      Rec.MODIFY(FALSE);
+    END;
+
+    [EventSubscriber(Table,167,OnBeforeModifyEvent,"",Skip)]
+    LOCAL PROCEDURE OnBeforeModifyT167@5025864(VAR Rec@5025850 : Record 167;VAR xRec@5025851 : Record 167;RunTrigger@5025852 : Boolean);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger THEN
+          EXIT;
+
+        // Start psa008.mr
+        "Last UserID Modified" := USERID;
+        // Stop psa008.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnBeforeDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE CheckRespCenterOnBeforeDeleteJob@5025866(VAR Rec@5025850 : Record 167;RunTrigger@5025851 : Boolean);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger THEN
+          EXIT;
+
+        // START PSA007.stw
+        IF NOT UserSetupMgt.CheckRespCenter(6,"Responsibility Center") THEN // 6 = Job
+          ERROR(
+            C_PSA_NoDeleteRespCenterErr,
+            RespCenter.TABLECAPTION,UserSetupMgt.GetJobFilter);
+        // STOP PSA007.stw
+
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE DeletePSPHeaderOnAfterDeleteJob@5025867(VAR Rec@5025850 : Record 167;RunTrigger@5025851 : Boolean);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR ISTEMPORARY THEN
+          EXIT;
+
+        // Start PSA001.mr
+        PSPHeader.SETRANGE("Job No.","No.");
+        IF NOT PSPHeader.ISEMPTY THEN
+          PSPHeader.DELETEALL(TRUE);
+        // Stop PSA001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE DeleteJobEvaluationBookOnAfterDeleteJob@5026023(VAR Rec@5025850 : Record 167;RunTrigger@5025851 : Boolean);
+    VAR
+      JobEvaluationBookLoc@5025857 : Record 5026237;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR ISTEMPORARY THEN
+          EXIT;
+
+        // Start PSA001.mr
+        JobEvaluationBookLoc.SETRANGE("Job No.","No.");
+        IF NOT JobEvaluationBookLoc.ISEMPTY THEN
+          JobEvaluationBookLoc.DELETEALL;
+        // Stop PSA001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE DeleteIntegrationDimsOnAfterDeleteJob@5026029(VAR Rec@5025850 : Record 167;RunTrigger@5025851 : Boolean);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR ISTEMPORARY THEN
+          EXIT;
+
+        // START KVS001.stw
+        // IF Status <> Status::Completed THEN BEGIN
+        IF NOT (Status IN [Status::Completed,Status::Lost]) THEN BEGIN
+        // STOP KVS001.stw
+          // START PSA010.stw
+          DeleteIntegrationDims(Rec);
+          // STOP PSA010.stw
+        END;
+        // Stop PSA001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE DeleteJobBudgetCalcDefaultsOnAfterDeleteJob@5026027(VAR Rec@5025850 : Record 167;RunTrigger@5025851 : Boolean);
+    VAR
+      JobBudCalcDefLoc@5025858 : Record 5025875;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR ISTEMPORARY THEN
+          EXIT;
+
+        // start psa011.mr
+        JobBudCalcDefLoc.SETRANGE("Job No.","No.");
+        JobBudCalcDefLoc.DELETEALL;
+        // stop psa011.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE DeleteJobPaymentPlanningEntryOnAfterDeleteJob@5026026(VAR Rec@5025850 : Record 167;RunTrigger@5025851 : Boolean);
+    VAR
+      JobPaymPlanningEntryLoc@5025852 : Record 5025881;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR ISTEMPORARY THEN
+          EXIT;
+
+        // start PSA001.mr
+        JobPaymPlanningEntryLoc.RESET;
+        JobPaymPlanningEntryLoc.SETCURRENTKEY("Job No.");
+        JobPaymPlanningEntryLoc.SETRANGE("Job No.","No.");
+        IF NOT JobPaymPlanningEntryLoc.ISEMPTY THEN
+          JobPaymPlanningEntryLoc.DELETEALL;
+        // stop PSA001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE DeleteJobTeamSetupOnAfterDeleteJob@5026025(VAR Rec@5025850 : Record 167;RunTrigger@5025851 : Boolean);
+    VAR
+      JobTeamSetuploc@5025855 : Record 5025884;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR ISTEMPORARY THEN
+          EXIT;
+
+        // start PSA001.mr + PSA010.stw
+        JobTeamSetuploc.RESET;
+        JobTeamSetuploc.SETRANGE("Job No.","No.");
+        IF NOT JobTeamSetuploc.ISEMPTY THEN
+          JobTeamSetuploc.DELETEALL;
+        // stop PSA001.mr + PSA010.stw
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE DeletePSPJobTextLineOnAfterDeleteJob@5026024(VAR Rec@5025850 : Record 167;RunTrigger@5025851 : Boolean);
+    VAR
+      PSPJobTextLineLoc@5025869 : Record 5026260;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR ISTEMPORARY THEN
+          EXIT;
+
+        // Start PSA001.mr
+        PSPJobTextLineLoc.RESET;
+        PSPJobTextLineLoc.SETRANGE("Table Name",PSPJobTextLineLoc."Table Name"::Job);
+        PSPJobTextLineLoc.SETRANGE("Job No.","No.");
+        IF NOT PSPJobTextLineLoc.ISEMPTY THEN
+          PSPJobTextLineLoc.DELETEALL;
+        // Stop PSA001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE DeleteJobICPartnerInfoForAllCompaniesOnAfterDeleteJob@5026034(VAR Rec@5025850 : Record 167;RunTrigger@5025851 : Boolean);
+    VAR
+      icPartnerLoc@5025868 : Record 413;
+      icPartnerSourceCompLoc@5025867 : Record 413;
+      icPartnerTransferSourceCompLoc@5025866 : Record 5025961;
+      JobICPartnerLoc@5025865 : Record 5025960;
+      JobICPartnerSourceCompLoc@5025864 : Record 5025960;
+      JobICPartnerResPriceLoc@5025863 : Record 5025964;
+      JobTargetComp@5025862 : Record 167;
+      SourceCompanyCodeLoc@5025854 : Text[30];
+      TargetCompanyCodeLoc@5025853 : Text[30];
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR ISTEMPORARY THEN
+          EXIT;
+
+        // Part 1: Job has a parent-Job in a source Company ?
+        //         --> delete JobICPartner there
+        IF icPartnerLoc.GET("Source IC Partner Code") THEN BEGIN
+          IF (icPartnerLoc."Inbox Type" = icPartnerLoc."Inbox Type"::Database) AND
+             (icPartnerLoc."Inbox Details" <> '')
+          THEN BEGIN
+            SourceCompanyCodeLoc := icPartnerLoc."Inbox Details";
+            icPartnerSourceCompLoc.CHANGECOMPANY(SourceCompanyCodeLoc);
+            icPartnerTransferSourceCompLoc.CHANGECOMPANY(SourceCompanyCodeLoc);
+            icPartnerSourceCompLoc.RESET;
+            IF icPartnerSourceCompLoc.FINDSET THEN
+              REPEAT
+                IF (icPartnerSourceCompLoc."Inbox Type" = icPartnerSourceCompLoc."Inbox Type"::Database) AND
+                   (icPartnerSourceCompLoc."Inbox Details" = COMPANYNAME)
+                THEN BEGIN
+                  JobICPartnerSourceCompLoc.CHANGECOMPANY(SourceCompanyCodeLoc);
+                  IF JobICPartnerSourceCompLoc.GET("Source IC Partner Job No.",icPartnerSourceCompLoc.Code) THEN BEGIN
+                    JobICPartnerSourceCompLoc.DELETE;             // Note: Delete(TRUE) is not possible by using CHANGECOMPANY
+                    icPartnerTransferSourceCompLoc.RESET;
+                    icPartnerTransferSourceCompLoc.SETRANGE("Job No.",JobICPartnerSourceCompLoc."Job No.");
+                    icPartnerTransferSourceCompLoc.SETRANGE("IC Partner Code",JobICPartnerSourceCompLoc."IC Partner Code");
+                    icPartnerTransferSourceCompLoc.DELETEALL;
+                  END;
+                END;
+              UNTIL icPartnerSourceCompLoc.NEXT = 0;
+          END;
+        END;
+        // Part 2: Job has children-Jobs in some target companies ?
+        //         --> clear the Icpartner-fields of Jobs there
+        //         --> delete this JobICPartners here,
+        JobICPartnerLoc.RESET;
+        JobICPartnerLoc.SETRANGE("Job No.","No.");
+        IF JobICPartnerLoc.FINDSET THEN BEGIN
+          REPEAT
+            icPartnerLoc.GET(JobICPartnerLoc."IC Partner Code");
+            IF (icPartnerLoc."Inbox Type" = icPartnerLoc."Inbox Type"::Database) AND
+               (icPartnerLoc."Inbox Details" <> '')
+            THEN BEGIN
+              TargetCompanyCodeLoc := icPartnerLoc."Inbox Details";
+              JobTargetComp.CHANGECOMPANY(TargetCompanyCodeLoc);
+              IF JobTargetComp.GET(JobICPartnerLoc."Job No. (IC Partner)") THEN BEGIN
+                JobTargetComp."Source IC Partner Code" := '';
+                JobTargetComp."Source IC Partner Job No." := '';
+                JobTargetComp."Status IC Post Processing" := JobTargetComp."Status IC Post Processing"::" ";
+                JobTargetComp.MODIFY(FALSE);
+              END;
+            END;
+          UNTIL JobICPartnerLoc.NEXT = 0;
+          JobICPartnerLoc.DELETEALL(TRUE);
+        END;
+
+        JobICPartnerResPriceLoc.RESET;
+        JobICPartnerResPriceLoc.SETRANGE("Job No.","No.");
+        JobICPartnerResPriceLoc.DELETEALL(TRUE);
+        // Stop PSA001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE DeleteMyJobOnAfterDeleteJob@5026033(VAR Rec@5025850 : Record 167;RunTrigger@5025851 : Boolean);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR ISTEMPORARY THEN
+          EXIT;
+
+        // START psa002.mr
+        RemoveFromMyJobs(Rec);
+        // STOP psa002.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE DeletePSAJobAccountEntryOnAfterDeleteJob@5026032(VAR Rec@5025850 : Record 167;RunTrigger@5025851 : Boolean);
+    VAR
+      JobAccountEntryLoc@5025861 : Record 5026272;
+      JobAnalysisViewEntryLoc@5025860 : Record 5025975;
+      JobAnalysisViewBudgetEntryLoc@5025859 : Record 5025976;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR ISTEMPORARY THEN
+          EXIT;
+
+        // START PSA012.stw
+        JobAccountEntryLoc.RESET;
+        JobAccountEntryLoc.SETCURRENTKEY("Job No.");
+        JobAccountEntryLoc.SETRANGE("Job No.","No.");
+        IF NOT JobAccountEntryLoc.ISEMPTY THEN BEGIN
+          JobAccountEntryLoc.DELETEALL(TRUE);
+        END;
+
+        JobAnalysisViewEntryLoc.RESET;
+        JobAnalysisViewEntryLoc.SETRANGE("Job No.","No.");
+        IF NOT JobAnalysisViewEntryLoc.ISEMPTY THEN BEGIN
+          JobAnalysisViewEntryLoc.DELETEALL(TRUE);
+        END;
+
+        JobAnalysisViewBudgetEntryLoc.RESET;
+        JobAnalysisViewBudgetEntryLoc.SETRANGE("Job No.","No.");
+        IF NOT JobAnalysisViewBudgetEntryLoc.ISEMPTY THEN BEGIN
+          JobAnalysisViewBudgetEntryLoc.DELETEALL(TRUE);
+        END;
+        // STOP PSA012.stw
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterRenameEvent,"",Skip)]
+    LOCAL PROCEDURE OnAfterRenameT167@5025868(VAR Rec@5025850 : Record 167;VAR xRec@5025851 : Record 167;RunTrigger@5025852 : Boolean);
+    VAR
+      ICPartnerLoc@5025856 : Record 413;
+      ICPartnerICLoc@5025855 : Record 413;
+      JobICPartnerLoc@5025854 : Record 5025960;
+      JobICLoc@5025853 : Record 167;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger THEN
+          EXIT;
+
+        // START PSA013.stw
+        // Actual Job is from another Company
+        IF "Source IC Partner Code" <> '' THEN BEGIN
+          TESTFIELD("Source IC Partner Job No.");
+          ICPartnerLoc.GET("Source IC Partner Code");
+          ICPartnerLoc.TESTFIELD("Inbox Type",ICPartnerLoc."Inbox Type"::Database);
+          ICPartnerLoc.TESTFIELD("Inbox Details");
+          JobICPartnerLoc.RESET;
+          JobICPartnerLoc.CHANGECOMPANY(ICPartnerLoc."Inbox Details");
+          JobICPartnerLoc.SETRANGE("Job No.","Source IC Partner Job No.");
+          IF JobICPartnerLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+            REPEAT
+              JobICPartnerLoc.TESTFIELD("IC Partner Code");
+              ICPartnerICLoc.RESET;
+              ICPartnerICLoc.CHANGECOMPANY(ICPartnerLoc."Inbox Details");
+              ICPartnerICLoc.GET(JobICPartnerLoc."IC Partner Code");
+              IF ICPartnerICLoc."Inbox Details" = COMPANYNAME THEN BEGIN
+                JobICPartnerLoc.TESTFIELD("Job No. (IC Partner)",xRec."No.");
+                JobICPartnerLoc."Job No. (IC Partner)" := "No.";
+                JobICPartnerLoc.MODIFY(FALSE);
+              END;
+            UNTIL JobICPartnerLoc.NEXT = 0;
+          END;
+        END;
+
+        // Actual Job is transfered to other Companies
+        JobICPartnerLoc.RESET;
+        CLEAR(JobICPartnerLoc);
+        JobICPartnerLoc.SETRANGE("Job No.",xRec."No.");
+        IF JobICPartnerLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+          REPEAT
+            JobICPartnerLoc.TESTFIELD("IC Partner Code");
+            ICPartnerLoc.GET(JobICPartnerLoc."IC Partner Code");
+            ICPartnerLoc.TESTFIELD("Inbox Type",ICPartnerLoc."Inbox Type"::Database);
+            ICPartnerLoc.TESTFIELD("Inbox Details");
+            JobICLoc.RESET;
+            JobICLoc.CHANGECOMPANY(ICPartnerLoc."Inbox Details");
+            JobICLoc.GET(JobICPartnerLoc."Job No. (IC Partner)");
+            JobICLoc.TESTFIELD("Source IC Partner Job No.",xRec."No.");
+            JobICLoc."Source IC Partner Job No." := "No.";
+            JobICLoc.MODIFY(FALSE);
+          UNTIL JobICPartnerLoc.NEXT = 0;
+        END;
+        // STOP PSA013.stw
+
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,Description,Skip)]
+    LOCAL PROCEDURE OnAfterValidateDescriptionT167@5025869(VAR Rec@5025850 : Record 167;VAR xRec@5025851 : Record 167;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      // Start psa001.mr
+      IF Rec."Search Description" <> xRec."Search Description" THEN BEGIN
+        // START PSA010.stw
+        UpdateIntegrationDims(Rec);
+        // STOP PSA010.stw
+      END;
+      // Stop psa001.mr
+    END;
+
+    [EventSubscriber(Table,167,OnBeforeValidateEvent,"Bill-to Customer No.",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateBillToCustomerNoT167@5025870(VAR Rec@5025850 : Record 167;VAR xRec@5025851 : Record 167;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        // Start psa001.mr
+        IF ("Bill-to Customer No." <> '') AND
+           ("Cause of Absence Code" <> '')
+        THEN BEGIN
+          ERROR(C_PSA_AbsenceJobNoCustErr);
+        END;
+        // Stop psa001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,"Starting Date",Skip)]
+    LOCAL PROCEDURE OnAfterValidateStartingDateT167@5025872(VAR Rec@5025851 : Record 167;VAR xRec@5025850 : Record 167;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      // START PSA010.stw
+      CheckFixed(Rec.FIELDNO("Starting Date"),Rec,xRec,CurrFieldNo);
+      // STOP PSA010.stw
+    END;
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,"Ending Date",Skip)]
+    LOCAL PROCEDURE OnAfterValidateEndingDateT167@5025865(VAR Rec@5025850 : Record 167;VAR xRec@5025851 : Record 167;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      // START PSA010.stw
+      CheckFixed(Rec.FIELDNO("Ending Date"),Rec,xRec,CurrFieldNo);
+      // STOP PSA010.stw
+    END;
+
+    [EventSubscriber(Table,167,OnBeforeValidateEvent,Status,Skip)]
+    LOCAL PROCEDURE OnBeforeValidateStatusT167@5025873(VAR Rec@5025850 : Record 167;VAR xRec@5025851 : Record 167;CurrFieldNo@5025852 : Integer);
+    VAR
+      PSPHeaderLoc@5025853 : Record 5026266;
+      Job2@5025854 : Record 167;
+    BEGIN
+      IF xRec.Status <> Rec.Status THEN BEGIN
+        // start psa015.mr
+        // START KVS001.stw
+        // IF xRec.Status = xRec.Status::Completed THEN BEGIN
+        IF xRec.Status IN [xRec.Status::Completed,xRec.Status::Lost] THEN BEGIN
+        // STOP KVS001.stw
+          PSPHeaderLoc.SETRANGE("Job No.",Rec."No.");
+          PSPHeaderLoc.SETRANGE(Active,TRUE);
+          IF PSPHeaderLoc.FINDFIRST THEN BEGIN
+            PSPHeaderLoc.Blocked := FALSE;
+            PSPHeaderLoc.MODIFY;
+          END;
+        END;
+        // stop psa015.mr
+
+        // Start psa001.mr
+        // START KVS001.stw
+        // IF (Rec.Status = Rec.Status::Open) AND (xRec.Status <> xRec.Status::Completed) THEN BEGIN
+        IF (Rec.Status = Rec.Status::Open) AND
+            NOT (xRec.Status IN [xRec.Status::Completed,xRec.Status::Lost])
+        THEN BEGIN
+        // STOP KVS009.stw
+          IF Rec."Sell-to Customer No." = '' THEN
+            IF CheckSellToCustCreated(Rec) THEN
+              Rec.VALIDATE("Sell-to Contact No.");
+
+          IF Rec."Bill-to Customer No." = '' THEN BEGIN
+            IF CheckCustomerCreated(Rec) THEN BEGIN
+              Rec.VALIDATE("Bill-to Contact No.");
+            END;
+          END;
+
+          IF CurrFieldNo = Rec.FIELDNO(Status) THEN
+            ChangeCompletePSPtoOrder(Rec);
+
+          JobsSetup.GET;
+
+          IF JobsSetup."Fix Sales Budget on Order" THEN BEGIN
+            PSPHeaderLoc.SETRANGE("Job No.",Rec."No.");
+            IF PSPHeaderLoc.FINDSET(TRUE,FALSE) THEN
+              REPEAT
+                // start psa018.mr
+                PSPHeaderLoc.VALIDATE("Sales Budget Blocked",TRUE);
+                // stop psa018.mr
+                PSPHeaderLoc.MODIFY;
+              UNTIL PSPHeaderLoc.NEXT = 0;
+          END;
+        END;
+
+        // START KVS001.stw
+        // IF Rec.Status = Rec.Status::Completed THEN BEGIN
+        IF Rec.Status IN [Rec.Status::Completed,Rec.Status::Lost] THEN BEGIN
+        // STOP KVS001.stw
+          TestStatusToComplete(Rec);
+          // START KVS001.stw
+          IF Rec.JobLedgEntryExist(0) THEN BEGIN
+          // STOP KVS001.stw
+            Rec.TESTFIELD("Closing Invoice created",TRUE);
+          // START KVS001.stw
+          END;
+          // STOP KVS001.stw
+        //start psa016.tst + psa078.mr
+          Rec."Closing Date" := TODAY;
+          // START PSA085.stw
+          IF Job2.GET(Rec."No.") THEN BEGIN
+            Rec.MODIFY(TRUE);
+          END;
+          // STOP PSA085.stw
+          CloseJob(Rec);
+        END ELSE BEGIN
+          Rec."Closing Date" := 0D;
+        END;
+        //stop psa016.tst + psa078.mr
+
+         // Stop psa001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,Status,Skip)]
+    LOCAL PROCEDURE OnAfterValidateStatusT167@5025871(VAR Rec@5025850 : Record 167;VAR xRec@5025851 : Record 167;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      IF xRec.Status <> Rec.Status THEN BEGIN
+        // START PSA020.stw
+        UpdateJobInJobTeam(Rec.FIELDNO(Status),Rec);
+        // STOP PSA020.stw
+
+        // Start psa001.mr
+        // START KVS001.stw
+        // IF Rec.Status = Rec.Status::Completed THEN BEGIN
+        IF Rec.Status IN [Rec.Status::Completed,Rec.Status::Lost] THEN BEGIN
+        // STOP KVS001.stw
+          CLEAR(PSPLines);
+          PSPLines.SETRANGE("Job No.",Rec."No.");
+          IF PSPLines.FINDSET(TRUE,FALSE) THEN
+            REPEAT
+              PSPLines.VALIDATE(Requisition,FALSE);
+              PSPLines.MODIFY;
+            UNTIL PSPLines.NEXT = 0;
+        END;
+
+        PSPLines.RESET;
+        PSPLines.SETRANGE("Job No.",Rec."No.");
+        // START KVS001.stw
+        // IF xRec.Status = xRec.Status::Completed THEN
+        IF xRec.Status IN [xRec.Status::Completed,xRec.Status::Lost] THEN
+        // STOP KVS001.stw
+          PSPLines.SETRANGE(Active,TRUE);
+        IF PSPLines.FINDSET(TRUE,FALSE) THEN
+          REPEAT
+            PSPLines.TransferStatusIntoBudgEntries;
+          UNTIL PSPLines.NEXT = 0;
+
+        // START KVS001.stw
+        // IF Rec.Status = Rec.Status::Completed THEN BEGIN
+        IF Rec.Status IN [Rec.Status::Completed,Rec.Status::Lost] THEN BEGIN
+        // STOP KVS001.stw
+          CLEAR(PSPHeader);
+          PSPHeader.SETRANGE("Job No.",Rec."No.");
+          PSPHeader.MODIFYALL(Blocked,TRUE);
+        END;
+        // Stop psa001.mr
+
+        // START PSA010.stw
+        IF (Rec.Status = Rec.Status::Open) AND
+           (Rec."Ending Date On Order" = 0D)
+        THEN BEGIN
+          Rec."Ending Date On Order" := Rec."Ending Date";
+        END;
+        // STOP PSA010.stw
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,"Person Responsible",Skip)]
+    LOCAL PROCEDURE OnAfterValidatePersonResponsibleT167@5025875(VAR Rec@5025850 : Record 167;VAR xRec@5025851 : Record 167;CurrFieldNo@5025852 : Integer);
+    VAR
+      UserSetupLoc@5025853 : Record 91;
+      JobPaymentPlanningEntryLoc@5025854 : Record 5025881;
+    BEGIN
+      WITH Rec DO BEGIN
+        // START PSA010.stw
+        UpdateTeamSetup(xRec."Person Responsible","Person Responsible",FALSE,Rec);
+        // STOP PSA010.stw
+
+        // Start psa001.mr
+        JobPaymentPlanningEntryLoc.SETCURRENTKEY("Job No.");
+        JobPaymentPlanningEntryLoc.SETRANGE("Job No.","No.");
+        JobPaymentPlanningEntryLoc.MODIFYALL("Job Responsible","Person Responsible");
+        // Stop psa001.mr
+
+        // START PSA024.stw
+        CALCFIELDS("Responsible Name");
+        // STOP PSA024.stw
+
+        //start psa025.mr
+        IF "Person Responsible" <> '' THEN BEGIN
+          UserSetupLoc.SETRANGE("Resource No.","Person Responsible");
+          IF UserSetupLoc.FINDFIRST THEN BEGIN
+            "Project Manager" := UserSetupLoc."User ID";
+          END;
+        END;
+        //stop psa025.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,Blocked,Skip)]
+    LOCAL PROCEDURE OnAfterValidateBlockedT167@5025878(VAR Rec@5025850 : Record 167;VAR xRec@5025851 : Record 167;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      // START PSA020.stw
+      IF Rec.Blocked <> xRec.Blocked THEN BEGIN
+        UpdateJobInJobTeam(Rec.FIELDNO(Blocked),Rec);
+      END;
+      // STOP PSA020.stw
+    END;
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,"Customer Disc. Group",Skip)]
+    LOCAL PROCEDURE OnAfterValidateCustomerDiscGroupT167@5025874(VAR Rec@5025850 : Record 167;VAR xRec@5025851 : Record 167;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      // Start psa001.mr
+      IF CurrFieldNo = Rec.FIELDNO("Customer Disc. Group") THEN
+        MessageIfBudgetLinesExist(Rec.FIELDCAPTION("Customer Disc. Group"),Rec);
+      // Stop psa001.mr
+    END;
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,"Customer Price Group",Skip)]
+    LOCAL PROCEDURE OnAfterValidateCustomerPriceGroupT167@5025876(VAR Rec@5025850 : Record 167;VAR xRec@5025851 : Record 167;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      // Start psa001.mr
+      IF CurrFieldNo = Rec.FIELDNO("Customer Price Group") THEN
+        MessageIfBudgetLinesExist(Rec.FIELDCAPTION("Customer Price Group"),Rec);
+      // Stop psa001.mr
+    END;
+
+    [EventSubscriber(Table,167,OnBeforeValidateEvent,"Invoice Currency Code",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateInvoiceCurrencyCodeT167@5025879(VAR Rec@5025850 : Record 167;VAR xRec@5025851 : Record 167;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        // Start psa001.ms
+        IF (CurrFieldNo <> 0) AND
+           ("Source IC Partner Job No." <> '') AND
+           ("Invoice Currency Code" <> xRec."Invoice Currency Code")
+        THEN BEGIN
+          ERROR(
+            C_PSA_NoMoreChangeRelatedRecErr,
+            FIELDCAPTION("Invoice Currency Code"),TABLECAPTION,"No.",
+            FIELDCAPTION("Source IC Partner Job No."),"Source IC Partner Job No.");
+        END;
+        // Stop psa001.ms
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,"Invoice Currency Code",Skip)]
+    LOCAL PROCEDURE OnAfterValidateInvoiceCurrencyCodeT167@5025880(VAR Rec@5025850 : Record 167;VAR xRec@5025851 : Record 167;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      // Start PSA001.mr
+      IF (CurrFieldNo <> Rec.FIELDNO("Invoice Currency Code")) AND
+         (Rec."Invoice Currency Code" = xRec."Invoice Currency Code")
+      THEN
+        UpdateCurrencyFactor(Rec)
+      ELSE BEGIN
+        IF Rec."Invoice Currency Code" <> xRec."Invoice Currency Code" THEN BEGIN
+          IF JobLedgEntryExist(0,Rec) THEN
+            ERROR(C_PSA_NoMoreChangeEntriesExistErr,Rec.FIELDCAPTION("Invoice Currency Code"));
+          IF PSPExist(Rec) THEN
+            IF NOT CONFIRM(C_PSA_CurrCodeChangePSPExistQst,FALSE) THEN BEGIN
+              Rec."Invoice Currency Code" := xRec."Invoice Currency Code";
+              EXIT;
+            END;
+
+          IF SalesDocExist(Rec) THEN
+            MESSAGE(C_PSA_CurrCodeChangeSalesDocMsg,Rec."No.");
+          UpdateCurrencyFactor(Rec);
+
+          IF PSPExist(Rec) THEN
+            UpdatePSPCurrency(Rec);
+
+        END ELSE
+          IF Rec."Invoice Currency Code" <> '' THEN BEGIN
+            UpdateCurrencyFactor(Rec);
+            IF Rec."Invoice Currency Factor" <> xRec."Invoice Currency Factor" THEN
+              ConfirmUpdateCurrencyFactor(Rec,xRec);
+          END;
+      END;
+
+      IF (xRec."Invoice Currency Code" <> Rec."Invoice Currency Code") AND
+         (xRec."Invoice Currency Code" <> '')
+      THEN BEGIN
+        UpdateAdvPlanEntry(Rec.FIELDNO("Invoice Currency Code"),Rec); // check if needed?
+        UpdateInvPlanEntry(Rec.FIELDNO("Invoice Currency Code"),Rec);
+      END;
+
+      IF Rec."Invoice Currency Code" = '' THEN BEGIN
+        Rec."Invoice Currency Date" := 0D;
+      END;
+      // Stop PSA001.mr
+    END;
+
+    [EventSubscriber(Table,169,OnAfterValidateEvent,"Serial No.",Skip)]
+    LOCAL PROCEDURE OnAfterValidateSerialNoT169@5025860(VAR Rec@5025850 : Record 169;VAR xRec@5025851 : Record 169;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        //start psa37.mr
+        IF Type = Type::Item THEN
+          ItemTrackingMgt.LookupLotSerialNoInfo("No.","Variant Code",0,"Serial No.");
+        //stop psa37.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,169,OnAfterValidateEvent,"Lot No.",Skip)]
+    LOCAL PROCEDURE OnAfterValidateLotNoT169@5025881(VAR Rec@5025850 : Record 169;VAR xRec@5025851 : Record 169;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        //start psa37.mr
+        IF Type = Type::Item THEN
+          ItemTrackingMgt.LookupLotSerialNoInfo("No.","Variant Code",1,"Lot No.");
+        //stop psa37.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,200,OnAfterValidateEvent,"Unit of Measure Code",Skip)]
+    LOCAL PROCEDURE OnAfterValidateUnitOfMeasureCodeT200@5025877(VAR Rec@5025850 : Record 200;VAR xRec@5025851 : Record 200;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      // start psa02.ms
+      CheckUOM(Rec.FIELDNO("Unit of Measure Code"),Rec,xRec,CurrFieldNo);
+      // stop psa02.ms
+    END;
+
+    [EventSubscriber(Table,201,OnAfterValidateEvent,Code,Skip)]
+    LOCAL PROCEDURE OnAfterValidateCodeT201@5025884(VAR Rec@5025850 : Record 201;VAR xRec@5025851 : Record 201;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      CheckCodeWorkTypeCode(Rec);
+    END;
+
+    [EventSubscriber(Table,201,OnAfterValidateEvent,"Work Type Code",Skip)]
+    LOCAL PROCEDURE OnAfterValidateWorkTypeCodeT201@5025885(VAR Rec@5025850 : Record 201;VAR xRec@5025851 : Record 201;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      CheckCodeWorkTypeCode(Rec);
+    END;
+
+    [EventSubscriber(Table,202,OnBeforeInsertEvent,"",Skip)]
+    LOCAL PROCEDURE TestUnitCostZeroBeforeInsertT202@5025882(VAR Rec@5025850 : Record 202;RunTrigger@5025851 : Boolean);
+    BEGIN
+      TestUnitCostZero(Rec,RunTrigger);
+    END;
+
+    [EventSubscriber(Table,202,OnAfterValidateEvent,Code,Skip)]
+    LOCAL PROCEDURE OnAfterValidateCodeT202@5025886(VAR Rec@5025850 : Record 202;VAR xRec@5025851 : Record 202;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      CheckCodeWorkTypeCodeResCost(Rec);
+    END;
+
+    [EventSubscriber(Table,202,OnAfterValidateEvent,"Work Type Code",Skip)]
+    LOCAL PROCEDURE OnAfterValidateWorkTypeCodeT202@5025890(VAR Rec@5025850 : Record 202;VAR xRec@5025851 : Record 202;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      CheckCodeWorkTypeCodeResCost(Rec);
+    END;
+
+    [EventSubscriber(Table,202,OnAfterValidateEvent,"Direct Unit Cost",Skip)]
+    LOCAL PROCEDURE FillUnitCostAfterValidateDirectUnitCostT202@5025892(VAR Rec@5025850 : Record 202;VAR xRec@5025851 : Record 202;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        // Start PSA031.rd
+        VALIDATE("Unit Cost",ROUND("Direct Unit Cost" * (1 + "Indirect Cost %" / 100)));
+        // Stop PSA031.rd
+      END;
+    END;
+
+    [EventSubscriber(Table,202,OnAfterValidateEvent,"Unit Cost",Skip)]
+    LOCAL PROCEDURE TestZeroNotAllowedAfterValidateUnitCostT202@5025889(VAR Rec@5025850 : Record 202;VAR xRec@5025851 : Record 202;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestUnitCostZero(Rec,TRUE);
+    END;
+
+    [EventSubscriber(Table,205,OnAfterValidateEvent,Code,Skip)]
+    LOCAL PROCEDURE OnAfterValidateCodeT205@5025888(VAR Rec@5025850 : Record 205;VAR xRec@5025851 : Record 205;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      // start psa032.ms
+      SuggestQtyPerUOM(Rec);
+      // stop psa32.ms
+    END;
+
+    [EventSubscriber(Table,210,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE DeleteJournalCommentOnAfterDeleteJobJournal@5025891(VAR Rec@5025850 : Record 210;RunTrigger@5025851 : Boolean);
+    VAR
+      JournalComment@5025852 : Record 5025856;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR ISTEMPORARY THEN
+          EXIT;
+
+        // start psa001.mr
+        JournalComment.SETRANGE("Table No.",DATABASE::"Job Journal Line");
+        JournalComment.SETRANGE("Journal Template Name","Journal Template Name");
+        JournalComment.SETRANGE("Journal Batch Name","Journal Batch Name");
+        JournalComment.SETRANGE("No.","Line No.");
+        IF NOT JournalComment.ISEMPTY THEN
+          JournalComment.DELETEALL;
+        // stop psa001.mr
+
+      END;
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Job No.",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateJobNoT210@5025894(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnAfterValidateEvent,"Job No.",Skip)]
+    LOCAL PROCEDURE OnAfterValidateJobNoT210@5025895(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      ConnectWithBudgetLine(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Posting Date",Skip)]
+    LOCAL PROCEDURE OnBeforeValidatePostingDateT210@5025896(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+      FillEfficiencyDateT210(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,Type,Skip)]
+    LOCAL PROCEDURE OnBeforeValidateTypeT210@5025899(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"No.",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateNoT210@5025901(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnAfterValidateEvent,"No.",Skip)]
+    LOCAL PROCEDURE OnAfterValidateNoT210@5025903(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      ConnectWithBudgetLine(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,Quantity,Skip)]
+    LOCAL PROCEDURE OnBeforeValidateQuantityT210@5025905(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+
+      WITH Rec DO BEGIN
+        // Start PSA001.ok
+        IF "Posted Time Quantity" <> 0 THEN
+          "Quantity unproductive" := "Posted Time Quantity" - Quantity;
+        IF "Invoicing Type" <> "Invoicing Type"::"without Calc." THEN BEGIN
+          TESTFIELD("Invoicing Qty. per UOM");
+          IF "To-Do No." <> '' THEN BEGIN
+            IF "To-Do Invoicing %" = 0 THEN
+              VALIDATE("Invoicing Quantity",0)
+            ELSE
+              CASE "Entry Type" OF
+                "Entry Type"::Usage:
+                  VALIDATE("Invoicing Quantity",
+                    ROUND(Quantity * ("To-Do Invoicing %" / 100) *
+                     "Qty. per Unit of Measure" / "Invoicing Qty. per UOM",0.00001));
+                "Entry Type"::Sale:
+                  VALIDATE("Invoicing Quantity",0);
+              END;
+          END ELSE
+            CASE "Entry Type" OF
+              "Entry Type"::Usage:
+                VALIDATE("Invoicing Quantity",
+                  ROUND(Quantity * "Qty. per Unit of Measure" / "Invoicing Qty. per UOM",0.00001));
+              "Entry Type"::Sale:
+                VALIDATE("Invoicing Quantity",0);
+            END;
+        END;
+        // Stop PSA001.ok
+      END;
+    END;
+
+    [EventSubscriber(Table,210,OnAfterValidateEvent,Quantity,Skip)]
+    LOCAL PROCEDURE OnAfterValidateQuantityT210@5025907(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        // start psa001.mr
+        IF (Type = Type::Item) AND
+           ("Entry Type" = "Entry Type"::Usage) AND
+           (Quantity < 0)
+        THEN
+          "Job Return Shipment" := TRUE
+        ELSE
+          "Job Return Shipment" := FALSE;
+        // stop psa001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Direct Unit Cost (LCY)",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateDirectUnitCostLCYT210@5025909(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    VAR
+      ItemLoc@5025853 : Record 27;
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+
+      WITH Rec DO BEGIN
+        // start psa001.mr
+        IF CurrFieldNo = FIELDNO("Direct Unit Cost (LCY)") THEN BEGIN
+          IF (Type = Type::Item) AND
+             ItemLoc.GET("No.") AND
+             (ItemLoc."Costing Method" = ItemLoc."Costing Method"::Standard)
+          THEN
+            EXIT;
+          // START KVS001.stw
+          // VALIDATE("Unit Cost (LCY)","Direct Unit Cost (LCY)");
+          // STOP KVS001.stw
+        END;
+        // stop psa001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Unit Cost (LCY)",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateUnitCostLCYT210@5025898(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Unit Price (LCY)",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateUnitPriceLCYT210@5025893(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,Chargeable,Skip)]
+    LOCAL PROCEDURE OnBeforeValidateChargeableT210@5025902(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+
+      // start psa001.mr
+      IF NOT Rec.Chargeable THEN BEGIN
+        Rec.VALIDATE("Invoicing Quantity",0);
+      // stop psa001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,210,OnAfterValidateEvent,Chargeable,Skip)]
+    LOCAL PROCEDURE OnAfterValidateChargeableT210@5025904(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        // start psa001.mr
+        IF "Invoicing Type" = "Invoicing Type"::"without Calc." THEN BEGIN
+          "Invoicing Quantity" := 0;
+          EXIT;
+        END;
+
+        IF (CurrFieldNo = FIELDNO(Chargeable)) AND
+           Chargeable
+        THEN BEGIN
+          IF "To-Do No." <> '' THEN BEGIN
+            IF "To-Do Invoicing %" = 0 THEN
+              "Invoicing Quantity" := 0
+            ELSE
+              "Invoicing Quantity" := Quantity * ("To-Do Invoicing %" / 100);
+          END ELSE
+            "Invoicing Quantity" := Quantity;
+        END;
+        // stop psa001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Shortcut Dimension 1 Code",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateShortcutDimension1CodeT210@5025900(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Shortcut Dimension 2 Code",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateShortcutDimension2CodeT210@5025908(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Work Type Code",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateWorkTypeCodeT210@5025911(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Entry Type",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateEntryTypeT210@5025912(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        // start psa001.ms
+        IF (Type = Type::Resource) AND
+           ("No." <> '')
+        THEN BEGIN
+          VALIDATE("Work Type Code");
+        END;
+        // stop psa001.ms
+      END;
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Document Date",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateDocumentDateT210@5025914(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Unit Price",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateUnitPriceT210@5025910(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Line Discount %",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateLineDiscountPercentT210@5025915(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Line Discount Amount",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateLineDiscountAmountT210@5025916(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Line Amount",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateLineAmountT210@5025917(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Unit Cost",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateUnitCostT210@5025918(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Line Amount (LCY)",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateLineAmountLCYT210@5025919(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeValidateEvent,"Line Discount Amount (LCY)",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateLineDiscountAmountLCYT210@5025920(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      TestCorrection(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnAfterValidateEvent,"Variant Code",Skip)]
+    LOCAL PROCEDURE OnAfterValidateVariantCodeT210@5025924(VAR Rec@5025850 : Record 210;VAR xRec@5025851 : Record 210;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      ConnectWithBudgetLine(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,210,OnAfterAssignItemValues,"",Skip)]
+    LOCAL PROCEDURE OnAfterAssignItemValuesT210@5025926(VAR JobJournalLine@5025850 : Record 210;Item@5025851 : Record 27);
+    BEGIN
+      WITH JobJournalLine DO BEGIN
+        // start psa001.ms
+        CASE "Entry Type" OF
+          "Entry Type"::Usage:
+            VALIDATE("Invoicing Unit of Measure Code",Item."Base Unit of Measure");
+          "Entry Type"::Sale:
+            VALIDATE("Invoicing Unit of Measure Code",'');
+        END;
+      END;
+      GetDefaultBin(JobJournalLine);
+      // stop psa001.mr
+    END;
+
+    [EventSubscriber(Table,210,OnAfterAssignGLAccountValues,"",Skip)]
+    LOCAL PROCEDURE OnAfterAssignGLAccountValuesT210@5025913(VAR JobJournalLine@5025850 : Record 210;GLAccount@5025851 : Record 15);
+    BEGIN
+      // start psa001.ms
+      JobJournalLine."Invoicing Unit of Measure Code" := '';
+      // stop psa001.ms
+    END;
+
+    [EventSubscriber(Table,210,OnAfterDeleteAmounts,"",Skip)]
+    LOCAL PROCEDURE OnAfterDeleteAmountsT210@5025921(VAR JobJournalLine@5025850 : Record 210);
+    BEGIN
+      WITH JobJournalLine DO BEGIN
+        // start psa001.mr
+        "Invoicing Quantity" := 0;
+        "Inv. Discount Amount (LCY)" := 0;
+        "Inv. Discount Amount" := 0;
+        // stop psa001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,210,OnBeforeUpdateAllAmounts,"",Skip)]
+    LOCAL PROCEDURE OnAfterUpdateAllAmountsT210@5025922(VAR Sender@5025850 : Record 210;VAR JobJournalLine@5025851 : Record 210;xJobJournalLine@5025852 : Record 210);
+    BEGIN
+      UpdateHGBCost(JobJournalLine);
+    END;
+
+    [EventSubscriber(Table,246,OnAfterValidateEvent,"Direct Unit Cost",Skip)]
+    LOCAL PROCEDURE OnAfterValidateDirectUnitCostT246@5025906(VAR Rec@5025850 : Record 246;VAR xRec@5025851 : Record 246;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        // Start psa037.mr
+        IF (CurrFieldNo = FIELDNO("Direct Unit Cost")) AND
+           ("Direct Unit Cost" <> xRec."Direct Unit Cost")
+        THEN BEGIN
+          "Manual Job Direct Unit Cost" := FALSE;
+        // Stop psa037.mr
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,279,OnAfterInsertEvent,"",Skip)]
+    LOCAL PROCEDURE OnAfterInsertT279@5025897(VAR Rec@5025850 : Record 279;RunTrigger@5025851 : Boolean);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger THEN
+          EXIT;
+
+        // Start psa038.mr
+        IF "Table Name" = "Table Name"::"Work Package" THEN BEGIN
+          "Use in Doc.Text" := "Use in Doc.Text"::Automatically;
+          "All Language Codes" := TRUE;
+          "Position in Doc. Text" := "Position in Doc. Text"::Ending;
+        END;
+        // Stop psa038.mr
+        MODIFY(FALSE);
+      END;
+    END;
+
+    [EventSubscriber(Table,349,OnAfterRenameEvent,"",Skip)]
+    LOCAL PROCEDURE OnAfterRenameT349@5025927(VAR Rec@5025850 : Record 349;VAR xRec@5025851 : Record 349;RunTrigger@5025852 : Boolean);
+    BEGIN
+      //start psa001.mr
+      RenameJobAnalysisViewEntryDim(Rec,xRec,RunTrigger);
+      //stop psa001.mr
+    END;
+
+    [EventSubscriber(Table,352,OnAfterInsertEvent,"",Skip)]
+    LOCAL PROCEDURE OnAfterInsertT352@5025923(VAR Rec@5025850 : Record 352;RunTrigger@5025851 : Boolean);
+    BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+
+      //start psa001.mr
+      IF (Rec."Table ID" = DATABASE::Job) AND
+          (Rec."Dimension Value Code" <> '')
+      THEN
+        TransferJobDimToPSP(FALSE,TRUE,Rec);
+      //stop psa001.mr
+    END;
+
+    [EventSubscriber(Table,352,OnAfterModifyEvent,"",Skip)]
+    LOCAL PROCEDURE OnAfterModifyT352@5025925(VAR Rec@5025850 : Record 352;VAR xRec@5025851 : Record 352;RunTrigger@5025852 : Boolean);
+    BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+
+      //start psa001.mr
+      IF Rec."Table ID" = DATABASE::Job THEN
+        TransferJobDimToPSP(FALSE,TRUE,Rec);
+      //stop psa001.mr
+    END;
+
+    [EventSubscriber(Table,352,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE TransferJobDimToPSPOnAfterDeleteDefaultDimension@5025929(VAR Rec@5025850 : Record 352;RunTrigger@5025851 : Boolean);
+    BEGIN
+      IF NOT RunTrigger OR Rec.ISTEMPORARY THEN
+        EXIT;
+
+      //start psa001.mr
+      IF Rec."Table ID" = DATABASE::Job THEN
+        TransferJobDimToPSP(TRUE,TRUE,Rec);
+      //stop psa001.mr
+    END;
+
+    [EventSubscriber(Table,951,OnAfterValidateEvent,"Job No.",Skip)]
+    LOCAL PROCEDURE OnAfterValidateJobNoT951@5025928(VAR Rec@5025850 : Record 951;VAR xRec@5025851 : Record 951;CurrFieldNo@5025852 : Integer);
+    VAR
+      PSATimeMgt@5025853 : Codeunit 5025870;
+    BEGIN
+      WITH Rec DO BEGIN
+        // Start psa039.dde
+        //JobSetup.GET;
+
+        IF "Job No." = '' THEN BEGIN
+          "Phase Code" := '';
+          "Task Code" := '';
+          "Step Code" := '';
+          "Work Package Code" := '';
+          "Budget Line No." := 0;
+          "To-Do No." := '';
+          EXIT;
+        END;
+
+        // start psa040.mr
+        // IF (CurrFieldNo = 3) THEN BEGIN
+        IF CurrFieldNo = FIELDNO("Job No.") THEN BEGIN
+        // stop psa040.mr
+          "Phase Code" := '';
+          "Task Code" := '';
+          "Step Code" := '';
+          "Work Package Code" := '';
+          "Budget Line No." := 0;
+          "To-Do No." := '';
+        END;
+
+        // START PSA041.stw
+        CALCFIELDS("Resource No.");
+        PSATimeMgt.JobNoOnValidate("Resource No.","Job No.");
+        // Job.GET;
+        // Job.TestBlocked;
+        // Job.TestBlockedTimes;
+        //
+        // IF Job.Status = Job.Status::Completed THEN
+        //   ERROR(PSA010,Job."No.",Job.FIELDCAPTION(Status),Job.Status);
+        // IF Job.Status = Job.Status::Planning THEN
+        //   ERROR(PSA011,Job."No.",Job.FIELDCAPTION(Status),Job.Status);
+        //
+        // JobSetup.GET;
+        // IF (JobSetup."Job Posting in Quote" = FALSE) AND (Job.Status = Job.Status::Quote) THEN
+        //   ERROR(PSA009,Job."No.",Job.FIELDCAPTION(Status),Job.Status);
+        // STOP PSA041.stw
+      END;
+
+      ConnectWithBudgetLineWithTimeSheetLineT951(Rec,xRec,CurrFieldNo);
+      // Stop psa039.dde
+
+      // Start psa042.dde
+      Rec.CALCFIELDS("Job Description");
+      // Stop psa042.dde
+    END;
+
+    [EventSubscriber(Table,81,OnBeforeValidateEvent,"Bal. Account No.",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateBalAccountNoT81@5025936(VAR Rec@5025850 : Record 81;VAR xRec@5025851 : Record 81;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        // Start psa001.mz
+        IF ("Bal. Account No." <> '') AND
+           ("Account No." = '')
+        THEN
+          "Balance Posting" := TRUE
+        ELSE
+          "Balance Posting" := FALSE;
+        // Stop psa001.mz
+      END;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"Amount (LCY)",Skip)]
+    LOCAL PROCEDURE OnAfterValidateAmountLCYT81@5025935(VAR Rec@5025850 : Record 81;VAR xRec@5025851 : Record 81;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      IF Rec."Currency Code" <> '' THEN BEGIN
+      // Start psa001.mz
+        IF JobTaskIsSet(Rec) AND (CurrFieldNo = Rec.FIELDNO("Amount (LCY)")) THEN
+          CalcJobTotalCostLCY(Rec);
+      // Stop psa001.mz
+      END;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"Bal. VAT Bus. Posting Group",Skip)]
+    LOCAL PROCEDURE OnAfterValidateBalVATBusPostingGroupT81@5025933(VAR Rec@5025850 : Record 81;VAR xRec@5025851 : Record 81;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      // START psa001.DWA
+      IF JobTaskIsSet(Rec) THEN
+        CalcJobTotalCostLCY(Rec);
+      // STOP psa001.DWA
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"Bal. VAT Prod. Posting Group",Skip)]
+    LOCAL PROCEDURE OnAfterValidateBalVATProdPostingGroupT81@5025932(VAR Rec@5025850 : Record 81;VAR xRec@5025851 : Record 81;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      // START psa001.DWA
+      IF JobTaskIsSet(Rec) THEN
+        CalcJobTotalCostLCY(Rec);
+      // STOP psa001.DWA
+    END;
+
+    [EventSubscriber(Table,81,OnAfterUpdatePricesFromJobJnlLine,"",Skip)]
+    LOCAL PROCEDURE OnAfterUpdatePricesFromJobJnlLineT81@5025931(VAR GenJournalLine@5025850 : Record 81;JobJournalLine@5025851 : Record 210);
+    BEGIN
+      WITH GenJournalLine DO BEGIN
+        // Start psa001.mr
+        "Job Inv. Currency Factor" := JobJournalLine."Invoice Currency Factor";
+        "Job Inv. Currency Code" := JobJournalLine."Invoice Currency Code";
+        //Rounding correction:
+        IF "Job Quantity" = 1 THEN BEGIN
+          "Job Unit Price" := "Job Total Price";
+          "Job Unit Price (LCY)" := "Job Total Price (LCY)";
+          "Job Unit Cost" := "Job Total Cost";
+          "Job Unit Cost (LCY)" := "Job Total Cost (LCY)";
+        END;
+        // Stop psa001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,953,OnBeforeInsertEvent,"",Skip)]
+    LOCAL PROCEDURE OnBeforeInsertT953@5025940(VAR Rec@5025850 : Record 953;RunTrigger@5025851 : Boolean);
+    BEGIN
+      TestfieldDateT953(Rec,RunTrigger);
+    END;
+
+    [EventSubscriber(Table,953,OnBeforeModifyEvent,"",Skip)]
+    LOCAL PROCEDURE OnBeforeModifyT953@5025941(VAR Rec@5025850 : Record 953;VAR xRec@5025851 : Record 953;RunTrigger@5025852 : Boolean);
+    BEGIN
+      TestfieldDateT953(Rec,RunTrigger);
+    END;
+
+    [EventSubscriber(Table,953,OnAfterValidateEvent,Date,Skip)]
+    LOCAL PROCEDURE OnAfterValidateDateT953@5025943(VAR Rec@5025850 : Record 953;VAR xRec@5025851 : Record 953;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      CheckDate(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,1012,OnAfterValidateEvent,"Job No.",Skip)]
+    LOCAL PROCEDURE OnAfterValidateJobNoT1012@5025944(VAR Rec@5025850 : Record 1012;VAR xRec@5025851 : Record 1012;CurrFieldNo@5025852 : Integer);
+    VAR
+      JobLoc@5025853 : Record 167;
+    BEGIN
+      WITH Rec DO BEGIN
+        // Start psa001.mr
+        JobLoc.GET("Job No.");
+        "Currency Code" := JobLoc."Invoice Currency Code";
+        // Stop psa001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,1012,OnAfterValidateEvent,Code,Skip)]
+    LOCAL PROCEDURE OnAfterValidateCodeT1012@5025946(VAR Rec@5025850 : Record 1012;VAR xRec@5025851 : Record 1012;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      CheckCodeWorkTypeCodeT1012(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,1012,OnAfterValidateEvent,"Work Type Code",Skip)]
+    LOCAL PROCEDURE OnAfterValidateWorktTypeCodeT1012@5025947(VAR Rec@5025850 : Record 1012;VAR xRec@5025851 : Record 1012;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      CheckCodeWorkTypeCodeT1012(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,1013,OnAfterValidateEvent,"Job No.",Skip)]
+    LOCAL PROCEDURE OnAfterValidateJobNoT1013@5025945(VAR Rec@5025850 : Record 1013;VAR xRec@5025851 : Record 1013;CurrFieldNo@5025852 : Integer);
+    VAR
+      JobLoc@5025853 : Record 167;
+    BEGIN
+      WITH Rec DO BEGIN
+        TESTFIELD("Job No.");
+        JobLoc.GET("Job No.");
+        "Currency Code" := JobLoc."Invoice Currency Code";
+      END;
+    END;
+
+    [EventSubscriber(Table,1014,OnAfterValidateEvent,"Job No.",Skip)]
+    LOCAL PROCEDURE OnAfterValidateJobNoT1014@5025942(VAR Rec@5025850 : Record 1014;VAR xRec@5025851 : Record 1014;CurrFieldNo@5025852 : Integer);
+    VAR
+      JobLoc@5025853 : Record 167;
+    BEGIN
+      WITH Rec DO BEGIN
+        TESTFIELD("Job No.");
+        JobLoc.GET("Job No.");
+        "Currency Code" := JobLoc."Invoice Currency Code";
+      END;
+    END;
+
+    [EventSubscriber(Table,5054,OnAfterInsertEvent,"",Skip)]
+    LOCAL PROCEDURE OnAfterInsertT5054@5025948(VAR Rec@5025850 : Record 5054;RunTrigger@5025851 : Boolean);
+    VAR
+      Job@5025852 : Record 167;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger THEN
+          EXIT;
+
+        //Start psa048.ms
+        IF ("Link to Table" = "Link to Table"::Customer) AND
+           ("No." <> '')
+        THEN BEGIN
+          Job.RESET;
+          Job.SETCURRENTKEY("Bill-to Customer No.");
+          Job.SETRANGE("Bill-to Customer No.","No.");
+          Job.MODIFYALL("Bill-to Contact No. (Cust.)","Contact No.");
+        END;
+        //Stop psa048.ms
+      END;
+    END;
+
+    [EventSubscriber(Table,5207,OnAfterValidateEvent,"Employee No.",Skip)]
+    LOCAL PROCEDURE OnAfterValidateEmployeeNoT5207@5025951(VAR Rec@5025850 : Record 5207;VAR xRec@5025851 : Record 5207;CurrFieldNo@5025852 : Integer);
+    VAR
+      EmployeeLoc@5025854 : Record 5200;
+      ResourceLoc@5025853 : Record 156;
+    BEGIN
+      WITH Rec DO BEGIN
+        //start psa049.mr
+        EmployeeLoc.GET("Employee No.");
+        "Resource No." := EmployeeLoc."Resource No.";
+        IF ("Resource No." <> '') AND
+           ResourceLoc.GET("Resource No.")
+        THEN BEGIN
+          "Res.-Grp. No." := ResourceLoc."Resource Group No.";
+        //stop psa049.mr
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5207,OnAfterValidateEvent,"Quantity (Base)",Skip)]
+    LOCAL PROCEDURE OnAfterValidateQuantityBaseT5207@5025950(VAR Rec@5025850 : Record 5207;VAR xRec@5025851 : Record 5207;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      Rec.Quantity := CalcQty(Rec."Quantity (Base)",Rec);
+    END;
+
+    [EventSubscriber(Table,5218,OnAfterValidateEvent,"Base Unit of Measure",Skip)]
+    LOCAL PROCEDURE OnAfterValidateBaseUnitOFMeasureT5218@5025954(VAR Rec@5025850 : Record 5218;VAR xRec@5025851 : Record 5218;CurrFieldNo@5025852 : Integer);
+    VAR
+      ResourceSetupLoc@5025853 : Record 314;
+    BEGIN
+      WITH Rec DO BEGIN
+        // Start psa050.mr
+        IF ResourceSetupLoc.GET THEN BEGIN
+          IF ResourceSetupLoc."Resources Base Unit of Measure" = '' THEN BEGIN
+            ResourceSetupLoc."Resources Base Unit of Measure" := "Base Unit of Measure";
+            ResourceSetupLoc.MODIFY;
+          END ELSE
+            IF ResourceSetupLoc."Resources Base Unit of Measure" <> "Base Unit of Measure" THEN
+              ERROR(C_PSA_DifferenceInSetupErr,ResourceSetupLoc."Resources Base Unit of Measure");
+        END;
+        // Stop psa050.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,5520,OnAfterValidateEvent,"Demand Order No.",Skip)]
+    LOCAL PROCEDURE OnAfterValidateDemandOrderNoT5520@5025957(VAR Rec@5025850 : Record 5520;VAR xRec@5025851 : Record 5520;CurrFieldNo@5025852 : Integer);
+    VAR
+      JobLoc@5025853 : Record 167;
+    BEGIN
+      WITH Rec DO BEGIN
+        CASE "Demand Type" OF
+          "Demand Type"::Job:
+            BEGIN
+              JobLoc.GET("Demand Order No.");
+              "Sell-to Customer No." := JobLoc."Sell-to Customer No.";
+              Description := JobLoc.Description;
+            END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5901,OnAfterInsertEvent,"",Skip)]
+    LOCAL PROCEDURE OnAfterInsertT5901@5025959(VAR Rec@5025850 : Record 5901;RunTrigger@5025851 : Boolean);
+    VAR
+      ServHeaderLoc@5025852 : Record 5900;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger THEN
+          EXIT;
+
+        ServHeaderLoc.GET("Document Type","Document No.");
+        //start psa001.mr
+        IF (ServHeaderLoc."Job No." <> '') AND
+           ("Job No." = '')
+        THEN BEGIN
+          "Job No." := ServHeaderLoc."Job No.";
+          "Work Package Code" := ServHeaderLoc."Work Package Code";
+          MODIFY(FALSE);
+        END;
+        //stop psa001.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,5902,OnAfterValidateEvent,"Job No.",Skip)]
+    LOCAL PROCEDURE OnBeforeValidateJobNoT5902@5025952(VAR Rec@5025850 : Record 5902;VAR xRec@5025851 : Record 5902;CurrFieldNo@5025852 : Integer);
+    VAR
+      ServHeaderLoc@5025853 : Record 5900;
+    BEGIN
+      //start psa051.mr
+      IF CurrFieldNo = Rec.FIELDNO("Job No.") THEN BEGIN
+        GetServHeader(Rec,ServHeaderLoc);
+        IF (ServHeaderLoc."Job No." <> '') AND
+           (ServHeaderLoc."Job No." <> Rec."Job No.")
+        THEN BEGIN
+          ERROR(C_PSA_ServiceOrderJobNoErr);
+        END;
+      END;
+      //stop psa051.mr
+    END;
+
+    [EventSubscriber(Table,5902,OnAfterAssignHeaderValues,"",Skip)]
+    LOCAL PROCEDURE OnAfterAssignHeaderValuesT5902@5025953(VAR ServiceLine@5025850 : Record 5902;ServiceHeader@5025851 : Record 5900);
+    VAR
+      ServItemLine@5025852 : Record 5901;
+    BEGIN
+      WITH ServiceLine DO BEGIN
+        //start psa051.mr
+        "Job No." := ServiceHeader."Job No.";
+        "Work Package Code" := ServiceHeader."Work Package Code";
+        "Phase Code" := ServiceHeader."Phase Code";
+        "Task Code" := ServiceHeader."Task Code";
+        "Step Code" := ServiceHeader."Step Code";
+        "Work Type Code" := ServiceHeader."Work Type Code";
+
+        IF ServItemLine.GET(ServiceHeader."Document Type",ServiceHeader."No.","Service Item Line No.") THEN BEGIN
+          "Job No." := ServItemLine."Job No.";
+          "Work Package Code" := ServItemLine."Work Package Code";
+          "Phase Code" := ServItemLine."Phase Code";
+          "Task Code" := ServItemLine."Task Code";
+          "Step Code" := ServItemLine."Step Code";
+          "Work Type Code" := ServItemLine."Work Type Code";
+        END;
+        //stop psa051.mr
+      END;
+    END;
+
+    [EventSubscriber(Table,6650,OnBeforeDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE PreventDeleteOnBeforeDeleteReturnShipmentHeader@5025955(VAR Rec@5025850 : Record 6650;RunTrigger@5025851 : Boolean);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR ISTEMPORARY THEN
+          EXIT;
+
+        // start psa052.mr
+        ERROR(C_PSA_PostedDocDeletionErr);
+        // stop psa052.mr
+
+      END;
+    END;
+
+    [EventSubscriber(Table,6660,OnBeforeDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE PreventDeleteOnBeforeDeleteReturnReceiptHeader@5025958(VAR Rec@5025850 : Record 6660;RunTrigger@5025851 : Boolean);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger OR ISTEMPORARY THEN
+          EXIT;
+
+        // start psa052.mr
+        ERROR(C_PSA_PostedDocDeletionErr);
+        // stop psa052.mr
+
+      END;
+    END;
+
+    [EventSubscriber(Table,9179,OnAfterValidateEvent,Selected,Skip)]
+    LOCAL PROCEDURE OnAfterValidateSelectedT9179@5025961(VAR Rec@5025850 : Record 9179;VAR xRec@5025851 : Record 9179;CurrFieldNo@5025852 : Integer);
+    VAR
+      c_psa_deactivatedMsg@5025853 : TextConst 'DEU=Das Aktivieren von Anwendungsbereichen ist derzeit deaktiviert.;ENU=The activation of application areas is not supported.';
+    BEGIN
+      //start psa053.mr
+      ERROR(c_psa_deactivatedMsg);
+      //stop psa053.mr
+    END;
+
+    [EventSubscriber(Page,203,OnNewRecordEvent,"",Skip)]
+    LOCAL PROCEDURE OnNewRecordP203@5025956(VAR Rec@5025850 : Record 202;BelowxRec@5025851 : Boolean;VAR xRec@5025852 : Record 202);
+    VAR
+      ResourceRec@5025853 : Record 156;
+    BEGIN
+      WITH Rec DO BEGIN
+        //start psa054.rd
+        IF Type = Type::Resource THEN
+          IF ResourceRec.GET(Code) THEN BEGIN
+            //start psa055.mr
+            "Personal Cost %" := ResourceRec."Personal Cost %";
+            "Personal Ovhd. Costs" := ResourceRec."Personal Ovhd. Costs";
+            "Personal Cost Rate" := ResourceRec."Personal Cost Rate";
+            "Indirect Cost %" := ResourceRec."Indirect Cost %";
+            //stop psa055.mr
+          END;
+        //stop psa054.rd
+      END;
+    END;
+
+    [EventSubscriber(Page,955,OnNewRecordEvent,"",Skip)]
+    LOCAL PROCEDURE OnNewRecordP955@5025960(VAR Rec@5025850 : Record 953;BelowxRec@5025851 : Boolean;VAR xRec@5025852 : Record 953);
+    BEGIN
+      SetUpNewLine(xRec,Rec);
+    END;
+
+    [EventSubscriber(Codeunit,5025858,OnAfterCopyFieldsFromZDELineToJobTimeJournalLine,"",Skip)]
+    LOCAL PROCEDURE OnAfterCopyFieldsFromZDELineToJobTimeJournalLineC5025972@5025883(ZDELinePar@5025850 : Record 5026243;ZDEHeaderPar@5025851 : Record 5026244;VAR JobTimeJournalLineVar@5025852 : Record 5025850);
+    BEGIN
+      JobTimeJournalLineVar."25er Progress" := ZDELinePar."25er Progress";
+    END;
+
+    [EventSubscriber(Codeunit,5025858,OnAfterCopyFieldsFromTimeSheetToJobTimeJournalLine,"",Skip)]
+    LOCAL PROCEDURE OnAfterCopyFieldsFromTimeSheetToJobTimeJournalLineC5025972@5025939(TimeSheetLinePar@5025850 : Record 951;TimeSheetDetailPar@5025851 : Record 952;VAR JobTimeJournalLineVar@5025852 : Record 5025850);
+    BEGIN
+      JobTimeJournalLineVar."25er Progress" := TimeSheetLinePar."25er Progress";
+    END;
+
+    [EventSubscriber(Table,81,OnAfterAccountNoOnValidateGetFAAccount,"",Skip)]
+    LOCAL PROCEDURE FillJobNoOnAfterAccountNoOnValidateGetFAAccount@5025937(VAR GenJournalLine@5025850 : Record 81;VAR FixedAsset@5025851 : Record 5600);
+    BEGIN
+      // Start PSA062.psc
+      JobFixedAssetIntegration.TransferJobNoFromFAtoGenJnlLine(GenJournalLine, FixedAsset);
+      // Stop PSA062.psc
+    END;
+
+    [EventSubscriber(Table,81,OnAfterAccountNoOnValidateGetFABalAccount,"",Skip)]
+    LOCAL PROCEDURE FillJobNoOnAfterAccountNoOnValidateGetFABalAccount@5025938(VAR GenJournalLine@5025850 : Record 81;VAR FixedAsset@5025851 : Record 5600);
+    BEGIN
+      // Start PSA062.psc
+      JobFixedAssetIntegration.TransferJobNoFromFAtoGenJnlLine(GenJournalLine, FixedAsset);
+      // Stop PSA062.psc
+    END;
+
+    [EventSubscriber(Table,5601,OnAfterMoveToGenJnlLine,"",Skip)]
+    LOCAL PROCEDURE FillJobNoOnMoveFALedgerEntryToGenJnlLine@5025949(VAR GenJournalLine@5025850 : Record 81;FALedgerEntry@5025851 : Record 5601);
+    BEGIN
+      // Start PSA062.psc
+      JobFixedAssetIntegration.TransferJobNoFromFALedgerEntryToGenJnlLine(GenJournalLine, FALedgerEntry);
+      // Stop PSA062.psc
+    END;
+
+    [EventSubscriber(Codeunit,1004,OnAfterCopyFieldsFromJnlLineToLedgEntry,"",Skip)]
+    LOCAL PROCEDURE FillFATotalCostOnAfterCopyFieldsFromJnlLineToLedgEntry@5026003(JobJournalLinePar@5025850 : Record 210;VAR JobLedgerEntryVar@5025851 : Record 169);
+    BEGIN
+      // Start PSA062.psc
+      JobFixedAssetIntegration.TransferFATotalCostFromJobJnlLineToJobLedger(JobLedgerEntryVar, JobJournalLinePar);
+      // Stop PSA062.psc
+    END;
+
+    [EventSubscriber(Table,5601,OnBeforeInsertEvent,"",Skip)]
+    LOCAL PROCEDURE PostJobLedgerEntryOnInsertFALedgerEntry@5026004(VAR Rec@5025850 : Record 5601;RunTrigger@5025851 : Boolean);
+    BEGIN
+      // Start PSA062.psc
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF RunTrigger THEN BEGIN
+        JobFixedAssetIntegration.PostJobLedgerEntryForFixedAsset(Rec);
+      END;
+      // Stop PSA062.psc
+    END;
+
+    [EventSubscriber(Codeunit,408,OnGetRecDefaultDimID,"",Skip)]
+    LOCAL PROCEDURE AddFixedAssetToDimSetOnAfterCreateDimTableIDs@5026015(RecVariant@5025850 : Variant;CurrFieldNo@5025851 : Integer;VAR TableID@5025852 : ARRAY [10] OF Integer;VAR No@5025853 : ARRAY [10] OF Code[20];VAR SourceCode@5025854 : Code[20];VAR InheritFromDimSetID@5025855 : Integer;VAR InheritFromTableNo@5025856 : Integer);
+    BEGIN
+      // Start PSA062.psc
+      JobFixedAssetIntegration.AddFixedAssetToDimensionSet(RecVariant, TableID, No);
+      // Stop PSA062.psc
+    END;
+
+    [EventSubscriber(Codeunit,5604,OnAfterCopyFromGenJnlLine,"",Skip)]
+    LOCAL PROCEDURE FillJoNoOnAfterCopyFromGenJnlLine@5026017(VAR FALedgerEntry@5025850 : Record 5601;GenJournalLine@5025851 : Record 81);
+    BEGIN
+      // Start PSA062.psc
+      JobFixedAssetIntegration.TransferJobNoFromGenJnlLineToFALedgerEntry(FALedgerEntry, GenJournalLine);
+      // Stop PSA062.psc
+    END;
+
+    [EventSubscriber(Codeunit,5604,OnAfterCopyFromFACard,"",Skip)]
+    LOCAL PROCEDURE FillJobNoOnAfterCopyFromFACard@5026018(VAR FALedgerEntry@5025850 : Record 5601;FixedAsset@5025851 : Record 5600;FADepreciationBook@5025852 : Record 5612);
+    BEGIN
+      // Start PSA062.psc
+      JobFixedAssetIntegration.TransferJobNoFromFAToFALedgerEntry(FALedgerEntry, FixedAsset, FADepreciationBook);
+      // Stop PSA062.psc
+    END;
+
+    [EventSubscriber(Table,201,OnAfterRenameEvent,"",Skip)]
+    LOCAL PROCEDURE CloseResPricesOnAfterRenameResourcePrice@5026019(VAR Rec@5025850 : Record 201;VAR xRec@5025851 : Record 201;RunTrigger@5025852 : Boolean);
+    BEGIN
+      //start psa028.mr
+      JobLib.CloseResPrices(Rec,xRec,TRUE);
+      //stop psa028.mr
+    END;
+
+    [EventSubscriber(Table,201,OnAfterInsertEvent,"",Skip)]
+    LOCAL PROCEDURE CloseResPricesOnAfterInsertResourcePrice@5026030(VAR Rec@5025850 : Record 201;RunTrigger@5025851 : Boolean);
+    VAR
+      DummyResourcePrice@5025852 : Record 201;
+    BEGIN
+      // Passed dummy rec insted of non-existing xRec
+      // OnInsert trigger does not contain xRec - it is empty
+      //start psa028.mr
+      JobLib.CloseResPrices(Rec,DummyResourcePrice,TRUE);
+      //stop psa028.mr
+    END;
+
+    [EventSubscriber(Table,337,OnAfterTextCaption,"",Skip)]
+    LOCAL PROCEDURE ChangeLineCaptionOnAfterTextCaptionReservationEntry@5026031(SourceType@5025850 : Integer;VAR NewTextCaption@5025851 : Text[255]);
+    VAR
+      JobBudgetLine@5025852 : Record 5026261;
+    BEGIN
+      //start psa071.mr + psa069.dm
+      CASE SourceType OF
+        DATABASE::"PSA Job Budget Line":
+          NewTextCaption := JobBudgetLine.TABLECAPTION;
+      END;
+      //stop psa071.mr + psa069.dm
+    END;
+
+    [EventSubscriber(Table,952,OnAfterCopyFromTimeSheetLine,"",Skip)]
+    LOCAL PROCEDURE FillResourceNoOnAfterCopyFromTimeSheetLine@5026021(VAR TimeSheetDetail@5025850 : Record 952;TimeSheetLine@5025851 : Record 951);
+    BEGIN
+      //start psa072.mr
+      TimeSheetLine.CALCFIELDS("Resource No.");
+      TimeSheetDetail."Resource No." := TimeSheetLine."Resource No.";
+      //stop psa072.mr
+    END;
+
+    [EventSubscriber(Table,5065,OnAfterCopyFromSegment,"",Skip)]
+    LOCAL PROCEDURE FillAdditionalFieldsOnInteractionLogEntryOnAfterCopyFromSegment@5026022(VAR InteractionLogEntry@5025850 : Record 5065;SegmentLine@5025851 : Record 5077);
+    BEGIN
+      WITH InteractionLogEntry DO BEGIN
+        //start psa069.dm
+        "Job No." := SegmentLine."Job No.";
+        "Work Package Code" := SegmentLine."Work Package Code";
+        //stop psa069.dm
+      END;
+    END;
+
+    [EventSubscriber(Table,5050254,OnBeforeValidateEvent,"Job No./ Customer",Skip)]
+    LOCAL PROCEDURE CheckJobStatusOnBeforeValidateJobNoCustomerOnTeAccount@5026036(VAR Rec@5025850 : Record 5050254;VAR xRec@5025851 : Record 5050254;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      // START PSA073.stw
+      Rec.CheckJobStatus(Rec."Job No./ Customer",CurrFieldNo);
+      // STOP PSA073.stw
+    END;
+
+    [EventSubscriber(Page,179,OnBeforeGetEntryTypeText,"",Skip)]
+    LOCAL PROCEDURE GetJobEntryTypeOnBeforeGetEntryTypeText@5026043(VAR ReversalEntry@5025850 : Record 179;VAR Text@5025851 : Text;VAR IsHandled@5025852 : Boolean);
+    VAR
+      JobLedgEntryLoc@5025853 : Record 169;
+    BEGIN
+      // START PSA074.mr + psa069.dm
+      CASE ReversalEntry."Entry Type" OF
+        ReversalEntry."Entry Type"::Job:
+          BEGIN
+            Text := JobLedgEntryLoc.TABLECAPTION;
+            IsHandled := TRUE;
+          END;
+      END;
+      // STOP PSA074.mr + psa069.dm
+    END;
+
+    [EventSubscriber(Page,5855,OnBeforeCopyLineToDoc,"",Skip)]
+    LOCAL PROCEDURE SetJoBSettingsOnBeforeCopyLineToDoc@5026049(VAR CopyDocumentMgt@5025850 : Codeunit 6620);
+    BEGIN
+      // Start psa074.mr
+      CopyDocumentMgt.SetJobSettings(FALSE,TRUE);
+      // Stop psa074.mr
+    END;
+
+    [EventSubscriber(Codeunit,7302,OnShowSourceDocLine,"",Skip)]
+    LOCAL PROCEDURE FilterInternalJobOrderLineOnShowSourceDocLine@5026037(SourceType@5025850 : Integer;SourceSubType@5025851 : Option;SourceNo@5025852 : Code[20];SourceLineNo@5025853 : Integer;SourceSubLineNo@5025854 : Integer);
+    VAR
+      InternalJobOrderLine@5025856 : Record 5025921;
+      InternalJobLineLookup@5025855 : Page 5025930;
+    BEGIN
+      CASE SourceType OF
+      // Start psa01.kpk
+        DATABASE::"Job Document Line":
+          BEGIN
+            InternalJobOrderLine.SETRANGE("Document Type",SourceSubType);
+            InternalJobOrderLine.SETRANGE("Document No.",SourceNo);
+            InternalJobOrderLine.SETRANGE("Line No.",SourceLineNo);
+            InternalJobLineLookup.SETTABLEVIEW(InternalJobOrderLine);
+            InternalJobLineLookup.RUNMODAL;
+          END;
+      // Stop psa01.kpk
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,99000830,OnAfterSignFactor,"",Skip)]
+    LOCAL PROCEDURE HabdlePSAJobBudgetLineOnAfterSignFactorCreateReservEntry@5026038(ReservationEntry@5025850 : Record 337;VAR Sign@5025851 : Integer);
+    BEGIN
+      CASE ReservationEntry."Source Type" OF
+        //start psa076.mr + psa069.dm
+          DATABASE::"PSA Job Budget Line":
+             Sign := -1;
+          DATABASE::"Job Document Line":
+              Sign := -1;
+        //stop psa076 + psa069.dm
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,99000831,OnAfterCreateText,"",Skip)]
+    LOCAL PROCEDURE CreatePSAJobBudgetLineTextOnAfterCreateText@5026042(ReservationEntry@5025850 : Record 337;VAR SourceTypeText@5025851 : Text);
+    VAR
+      SourceTypeTextConst@5025852 : TextConst 'DEU=Projektbudget;ENU=PSP-Budget';
+    BEGIN
+      WITH ReservationEntry DO BEGIN
+        CASE "Source Type" OF
+          // start psa001.mr + psa069.dm
+          DATABASE::"PSA Job Budget Line":
+            BEGIN
+              SourceTypeText := STRSUBSTNO('%1 %2',SourceTypeTextConst,"Source ID");
+            END;
+          // stop psa001.mr + psa069.dm
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5048853,OnAfterTransferFieldstToExtTextLine,"",Skip)]
+    LOCAL PROCEDURE TransferJobDocumentPrintOnAfterTransferFieldstToExtTextLine@5026039(VAR SalesDocumentTextTemplate@5025850 : Record 5048853;VAR ExtendedTextLine@5025851 : Record 280);
+    BEGIN
+      // start PSA080.dm
+      ExtendedTextLine."Job Document Print" := SalesDocumentTextTemplate."Job Document";
+      // stop PSA080.dm
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforeRevertWarehouseEntry,"",Skip)]
+    LOCAL PROCEDURE PreventNegativeWhseAdjustmentIfPostWithInventory@5026040(VAR WarehouseJournalLine@5025850 : Record 7311;JobNo@5025851 : Code[20];PostJobConsumption@5025852 : Boolean;VAR Result@5025853 : Boolean;VAR IsHandled@5025854 : Boolean);
+    VAR
+      PurchaseLine@5025855 : Record 39;
+    BEGIN
+      // Start PSA086.dm
+      IF PurchaseLine.GET(WarehouseJournalLine."Source Subtype",WarehouseJournalLine."Source No.",WarehouseJournalLine."Source Line No.") THEN BEGIN
+        IF PurchaseLine."Job Purchase w. Inventory" THEN BEGIN
+          IsHandled := TRUE;
+          Result := FALSE;
+        END;
+      END;
+      // Stop PSA086.dm
+    END;
+
+    LOCAL PROCEDURE _SUBSCRIBERS_stop@5025967();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE _STANDARD_functions_COPY_start@5025971();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE RemoveFromMyJobs@28(VAR Rec@5025850 : Record 167);
+    VAR
+      MyJob@1001 : Record 9154;
+    BEGIN
+      WITH Rec DO BEGIN
+        MyJob.SETFILTER("Job No.",'=%1',"No.");
+        IF MyJob.FINDSET THEN
+          REPEAT
+            MyJob.DELETE;
+          UNTIL MyJob.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE JobLedgEntryExist@5(TypePar@5025850 : 'All,Usage,Sale';VAR Rec@5025851 : Record 167) : Boolean;
+    VAR
+      JobLedgEntry@1000 : Record 169;
+    BEGIN
+      CLEAR(JobLedgEntry);
+      JobLedgEntry.SETCURRENTKEY("Job No.");
+      JobLedgEntry.SETRANGE("Job No.",Rec."No.");
+
+      // Start psa001.mr
+      CASE TypePar OF
+        TypePar::Usage:
+          BEGIN
+            JobLedgEntry.SETRANGE("Entry Type",JobLedgEntry."Entry Type"::Usage);
+          END;
+        TypePar::Sale:
+          BEGIN
+            JobLedgEntry.SETRANGE("Entry Type",JobLedgEntry."Entry Type"::Sale);
+          END;
+      END;
+      // Stop psa001.mr
+
+      EXIT(JobLedgEntry.FINDFIRST);
+    END;
+
+    LOCAL PROCEDURE GetDefaultBin@5026014(VAR JobJournalLine@5025851 : Record 210);
+    VAR
+      WMSManagement@5025850 : Codeunit 7302;
+      Location@5025852 : Record 14;
+    BEGIN
+      WITH JobJournalLine DO BEGIN
+        IF Type <> Type::Item THEN
+          EXIT;
+
+        "Bin Code" := '';
+
+        IF ("Location Code" <> '') AND
+           ("No." <> '')
+        THEN BEGIN
+          //GetLocation("Location Code");
+          IF "Location Code" <> '' THEN
+            Location.GET("Location Code");
+
+          IF Location."Bin Mandatory" AND
+             NOT Location."Directed Put-away and Pick"
+          THEN
+            WMSManagement.GetDefaultBin("No.","Variant Code","Location Code","Bin Code");
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetServHeader@14(ServiceLine@5025851 : Record 5902;VAR ServHeader@5025850 : Record 5900);
+    VAR
+      Currency@5025852 : Record 4;
+    BEGIN
+      WITH ServiceLine DO BEGIN
+        TESTFIELD("Document No.");
+        IF ("Document Type" <> ServHeader."Document Type") OR ("Document No." <> ServHeader."No.") THEN BEGIN
+          ServHeader.GET("Document Type","Document No.");
+          IF ServHeader."Currency Code" = '' THEN
+            Currency.InitRoundingPrecision
+          ELSE BEGIN
+            ServHeader.TESTFIELD("Currency Factor");
+            Currency.GET(ServHeader."Currency Code");
+            Currency.TESTFIELD("Amount Rounding Precision");
+          END;
+        END;
+      END;
+    END;
+
+    [External]
+    PROCEDURE SetUpNewLine@1(xRecPar@5025853 : Record 953;VAR Rec@5025852 : Record 953);
+    VAR
+      TimeSheetDetailLoc@5025850 : Record 952;
+      TimeSheetHeader@5025854 : Record 950;
+    BEGIN
+      // START PSA056.stw
+      // TimeSheetCommentLine.SETRANGE("No.","No.");
+      // TimeSheetCommentLine.SETRANGE("Time Sheet Line No.","Time Sheet Line No.");
+      // TimeSheetCommentLine.SETRANGE(Date,WORKDATE);
+      // IF TimeSheetCommentLine.ISEMPTY THEN
+      //   Date := WORKDATE;
+      IF xRecPar.Date <> 0D THEN BEGIN
+        Rec.Date := xRecPar.Date;
+      END ELSE BEGIN
+        GetTimeSheetHeader(Rec,TimeSheetHeader);
+        TimeSheetDetailLoc.RESET;
+        TimeSheetDetailLoc.SETRANGE("Time Sheet No.",Rec."No.");
+        TimeSheetDetailLoc.SETRANGE("Time Sheet Line No.",Rec."Time Sheet Line No.");
+        TimeSheetDetailLoc.SETRANGE(Date,TimeSheetHeader."Starting Date",TimeSheetHeader."Ending Date");
+        TimeSheetDetailLoc.SETFILTER(Quantity,'<>0');
+        IF TimeSheetDetailLoc.FINDFIRST THEN BEGIN
+          Rec.Date := TimeSheetDetailLoc.Date;
+        END ELSE BEGIN
+          Rec.Date := TimeSheetHeader."Starting Date";
+        END;
+      END;
+      // STOP PSA056.stw
+
+      // START PSA057.stw
+      InitPrintInCustDoc(Rec);
+      // STOP PSA057.stw
+
+        //Rec.MODIFY(FALSE);
+    END;
+
+    LOCAL PROCEDURE _STANDARD_functions_COPY_stop@5025972();
+    BEGIN
+    END;
+
+    PROCEDURE UpdateAdvPlanEntry@67421(FieldNoPar@67422 : Integer;VAR Rec@5025850 : Record 167);
+    VAR
+      AdvancePlanEntryLoc@67423 : Record 67420;
+      Cust@5025851 : Record 18;
+    BEGIN
+      WITH Rec DO BEGIN
+        // start az101.mz
+        IF FieldNoPar = 0 THEN
+          EXIT;
+
+        CLEAR(AdvancePlanEntryLoc);
+        AdvancePlanEntryLoc.SETCURRENTKEY("Source Type","Source No.");
+        AdvancePlanEntryLoc.SETRANGE("Source Type",AdvancePlanEntryLoc."Source Type"::Job);
+        AdvancePlanEntryLoc.SETRANGE("Source No.","No.");
+        AdvancePlanEntryLoc.SETRANGE("Advance Invoice No.",'');  //change only not posted entries
+        IF NOT AdvancePlanEntryLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+          EXIT;
+        END;
+
+        REPEAT
+          CASE FieldNoPar OF
+            FIELDNO("Bill-to Customer No."):
+              BEGIN
+                AdvancePlanEntryLoc.VALIDATE("Source Account No.","Bill-to Customer No.");
+                AdvancePlanEntryLoc."Payment Terms Code" := Cust."Payment Terms Code";
+                AdvancePlanEntryLoc."Currency Code" := "Invoice Currency Code";
+              END;
+            FIELDNO("Invoice Currency Code"):
+              BEGIN
+                AdvancePlanEntryLoc."Currency Code" := "Invoice Currency Code";
+              END;
+          END;
+          IF FieldNoPar <> FIELDNO("Invoice Currency Code") THEN  //old inv.Currency would be used again
+            IF AdvancePlanEntryLoc."Percent of Amount" > 0 THEN
+              AdvancePlanEntryLoc.VALIDATE("Percent of Amount");
+          AdvancePlanEntryLoc.MODIFY;
+        UNTIL AdvancePlanEntryLoc.NEXT = 0;
+        MESSAGE(C_PSA_AdvancePaymentPlanUpdatedMsg);
+        // Stop AZ101.mz
+      END;
+    END;
+
+    PROCEDURE CreateIntegrationDimension@5025930(VAR Rec@5025850 : Record 167);
+    BEGIN
+      // START PSA195.stw
+      JobsSetup.GET;
+      IF JobsSetup."Dimension Integration" = '' THEN BEGIN
+        EXIT;
+      END;
+      CreateIntegrationDim(JobsSetup."Dimension Integration",JobsSetup."Dimension Integration Prefix",Rec);
+      // STOP PSA195.stw
+    END;
+
+    PROCEDURE CreateIntegrationDim@5025934(IntegratedDimPar@5025850 : Code[20];PrefixPar@5025855 : Code[20];VAR Rec@5025851 : Record 167);
+    VAR
+      GLSetupLoc@5025854 : Record 98;
+      DimLoc@5025853 : Record 348;
+      DimValueLoc@5025856 : Record 349;
+      DefDimLoc@5025852 : Record 352;
+      NewCodeLoc@5025857 : Code[20];
+      C_PSA003@5025858 : TextConst 'DEU=%1 %2 existiert bereits.;ENU=%1 %2 is already existing.';
+      _KVSLoc_@50000 : Boolean;
+      JobTemplateLoc@50001 : Record 5025876;
+    BEGIN
+      // START PSA195.stw
+      GLSetupLoc.GET;
+
+      DimLoc.GET(IntegratedDimPar);
+
+      NewCodeLoc := CreateCombinedNo(PrefixPar,Rec);
+
+      WITH Rec DO BEGIN
+        IF DimValueLoc.GET(IntegratedDimPar,NewCodeLoc) THEN BEGIN
+          MESSAGE(C_PSA003,DimValueLoc."Dimension Code",DimValueLoc.Code);
+        END ELSE BEGIN
+          DimValueLoc.INIT;
+          DimValueLoc."Dimension Code" := IntegratedDimPar;
+          DimValueLoc.Code := NewCodeLoc;
+          // START PSA081.stw
+          DimValueLoc.Name := COPYSTR(Description,1,MAXSTRLEN(DimValueLoc.Name));
+          // STOP PSA081.stw
+          CASE IntegratedDimPar OF
+            GLSetupLoc."Global Dimension 1 Code":
+              BEGIN
+                DimValueLoc."Global Dimension No." := 1;
+                "Global Dimension 1 Code" := DimValueLoc.Code;
+              END;
+            GLSetupLoc."Global Dimension 2 Code":
+              BEGIN
+                DimValueLoc."Global Dimension No." := 2;
+                "Global Dimension 2 Code" := DimValueLoc.Code;
+              END;
+          END;
+          // START KVS001.stw
+          IF JobTemplateLoc.GET("PSP Job Template Code") THEN BEGIN
+            DimValueLoc."Admin. Project Code" := JobTemplateLoc."Administration Job";
+          END;
+          // STOP KVS001.stw
+          DimValueLoc.INSERT(FALSE);
+        END;
+
+        IF DefDimLoc.GET(DATABASE::Job,"No.",IntegratedDimPar) THEN BEGIN
+          DefDimLoc.DELETE(FALSE);
+        END;
+        DefDimLoc.INIT;
+        DefDimLoc."Table ID" := DATABASE::Job;
+        DefDimLoc."No." := "No.";
+        DefDimLoc."Dimension Code" := IntegratedDimPar;
+        DefDimLoc."Dimension Value Code" := DimValueLoc.Code;
+        DefDimLoc."Value Posting" := DefDimLoc."Value Posting"::"Same Code";
+        DefDimLoc.INSERT;
+      END;
+      // STOP PSA195.stw
+    END;
+
+    LOCAL PROCEDURE DeleteIntegrationDims@5025964(VAR Rec@5025850 : Record 167);
+    VAR
+      JobTemplateLoc@5025851 : Record 5025876;
+      NewCodeLoc@5025852 : Text;
+    BEGIN
+      // STOP PSA010.stw
+      JobsSetup.GET;
+
+      IF JobsSetup."Dimension Integration" <> '' THEN BEGIN
+        NewCodeLoc := CreateCombinedNo(JobsSetup."Dimension Integration Prefix",Rec);
+        DeleteIntegrationDim(JobsSetup."Dimension Integration",NewCodeLoc);
+      END;
+      // Check Template
+      IF Rec."PSP Job Template Code" <> '' THEN BEGIN
+        IF JobTemplateLoc.GET(Rec."PSP Job Template Code") THEN BEGIN
+          IF JobTemplateLoc."Dimension Integration" <> '' THEN BEGIN
+            NewCodeLoc := CreateCombinedNo(JobTemplateLoc."Dimension Integration Prefix",Rec);
+            DeleteIntegrationDim(JobTemplateLoc."Dimension Integration",NewCodeLoc);
+          END;
+        END;
+      END;
+      // STOP PSA010.stw
+    END;
+
+    LOCAL PROCEDURE DeleteIntegrationDim@5025963(DimPar@5025853 : Code[20];ValuePar@5025854 : Code[20]);
+    VAR
+      DimValueLoc@5025850 : Record 349;
+    BEGIN
+      // STOP PSA010.stw
+      IF ValuePar = '' THEN BEGIN
+        EXIT;
+      END;
+
+      IF DimValueLoc.GET(DimPar,ValuePar) THEN BEGIN
+        DimValueLoc.DELETE(FALSE);
+      END;
+      // STOP PSA010.stw
+    END;
+
+    LOCAL PROCEDURE UpdateIntegrationDims@5025970(VAR Rec@5025852 : Record 167);
+    VAR
+      JobTemplateLoc@5025850 : Record 5025876;
+      NewCodeLoc@5025851 : Code[20];
+    BEGIN
+      // STOP PSA010.stw
+      JobsSetup.GET;
+
+      IF JobsSetup."Dimension Integration" <> '' THEN BEGIN
+        NewCodeLoc := CreateCombinedNo(JobsSetup."Dimension Integration Prefix",Rec);
+        UpdateIntegrationDim(JobsSetup."Dimension Integration",NewCodeLoc,Rec);
+      END;
+      // Check Template
+      IF Rec."PSP Job Template Code" <> '' THEN BEGIN
+        IF JobTemplateLoc.GET(Rec."PSP Job Template Code") THEN BEGIN
+          IF JobTemplateLoc."Dimension Integration" <> '' THEN BEGIN
+            NewCodeLoc := CreateCombinedNo(JobTemplateLoc."Dimension Integration Prefix",Rec);
+            UpdateIntegrationDim(JobTemplateLoc."Dimension Integration",NewCodeLoc,Rec);
+          END;
+        END;
+      END;
+      // STOP PSA010.stw
+    END;
+
+    LOCAL PROCEDURE UpdateIntegrationDim@5025969(DimPar@5025851 : Code[20];ValuePar@5025850 : Code[20];VAR Rec@5025853 : Record 167);
+    VAR
+      DimValueLoc@5025852 : Record 349;
+    BEGIN
+      // START PSA010.stw
+      IF ValuePar = '' THEN BEGIN
+        EXIT;
+      END;
+      IF DimValueLoc.GET(DimPar,ValuePar) THEN BEGIN
+        // START PSA081.stw
+        DimValueLoc.Name := COPYSTR(Rec.Description,1,MAXSTRLEN(DimValueLoc.Name));
+        // STOP PSA081.stw
+        DimValueLoc.MODIFY(FALSE);
+      END;
+      // STOP PSA010.stw
+    END;
+
+    LOCAL PROCEDURE CreateCombinedNo@5025966(PrefixPar@5025850 : Code[20];VAR Rec@5025851 : Record 167) NewNoRetVal : Text;
+    VAR
+      StartPosLoc@5025853 : Integer;
+      EndPosLoc@5025852 : Integer;
+      TestTextLoc@5025854 : Text;
+    BEGIN
+      // START PSA010.stw
+      IF PrefixPar = '' THEN BEGIN
+        NewNoRetVal := Rec."No.";
+        EXIT;
+      END;
+
+      GetIntegerPos(Rec."No.",StartPosLoc,EndPosLoc);
+      IF StartPosLoc <> 0 THEN BEGIN
+        NewNoRetVal := PrefixPar + COPYSTR(Rec."No.",StartPosLoc,EndPosLoc);
+      END ELSE BEGIN
+        NewNoRetVal := PrefixPar + Rec."No.";
+      END;
+      IF STRLEN(TestTextLoc) > 20 THEN BEGIN
+        ERROR(C_PSA_JobNoToLongErr,PrefixPar,Rec."No. Series");
+      END;
+      // STOP PSA010.stw
+    END;
+
+    LOCAL PROCEDURE GetIntegerPos@5025965(NumberPar@5025850 : Code[20];VAR StartPosVar@5025851 : Integer;VAR EndPosVar@5025852 : Integer);
+    VAR
+      IsNumberLoc@5025853 : Boolean;
+      iLoc@5025854 : Integer;
+    BEGIN
+      StartPosVar := 0;
+      EndPosVar := 0;
+      IF NumberPar <> '' THEN BEGIN
+        iLoc := STRLEN(NumberPar);
+        REPEAT
+          IsNumberLoc := NumberPar[iLoc] IN ['0'..'9'];
+          IF IsNumberLoc THEN BEGIN
+            IF EndPosVar = 0 THEN
+              EndPosVar := iLoc;
+            StartPosVar := iLoc;
+          END;
+          iLoc := iLoc - 1;
+        UNTIL (iLoc = 0) OR (StartPosVar <> 0) AND NOT IsNumberLoc;
+      END;
+    END;
+
+    PROCEDURE CheckFixed@5025996(FieldNoPar@5025850 : Integer;VAR Rec@5025852 : Record 167;VAR xRec@5025851 : Record 167;CurrFieldNo@5025853 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        // START PSA010.stw
+        CASE FieldNoPar OF
+          FIELDNO("Starting Date"):
+            BEGIN
+              // START PSA014.stw
+              IF (CurrFieldNo = FIELDNO("Starting Date")) AND
+                 (xRec."Starting Date" <> "Starting Date") AND
+                 "Fixed Starting Date"
+              THEN BEGIN
+                IF NOT CONFIRM(C_PSAFixedDateChangeQst,FALSE,
+                     FIELDCAPTION("Starting Date"),TABLECAPTION,"No.",FIELDCAPTION("Fixed Starting Date"),"Fixed Starting Date")
+                THEN BEGIN
+                  ERROR('');
+                END;
+              END;
+              // STOP PSA014.stw
+              IF "Starting Date" = 0D THEN BEGIN
+                VALIDATE("Fixed Starting Date",FALSE);
+              END;
+            END;
+          FIELDNO("Ending Date"):
+            BEGIN
+              // START PSA014.stw
+              IF (CurrFieldNo = FIELDNO("Ending Date")) AND
+                 (xRec."Ending Date" <> "Ending Date") AND
+                 "Fixed Ending date"
+              THEN BEGIN
+                IF NOT CONFIRM(C_PSAFixedDateChangeQst,FALSE,
+                     FIELDCAPTION("Ending Date"),TABLECAPTION,"No.",FIELDCAPTION("Fixed Ending date"),"Fixed Ending date")
+                THEN BEGIN
+                  ERROR('');
+                END;
+              END;
+              // STOP PSA014.stw
+              IF "Ending Date" = 0D THEN BEGIN
+                VALIDATE("Fixed Ending date",FALSE);
+              END;
+            END;
+          FIELDNO("Fixed Starting Date"):
+            BEGIN
+              IF "Fixed Starting Date" THEN BEGIN
+                TESTFIELD("Starting Date");
+              END;
+            END;
+          FIELDNO("Fixed Ending date"):
+            BEGIN
+              IF "Fixed Ending date" THEN BEGIN
+                TESTFIELD("Ending Date");
+              END;
+            END;
+          ELSE
+            ERROR(C_PSA_FieldUnsupportedErr,FieldNoPar);
+        END;
+        // STOP PSA010.stw
+      END;
+    END;
+
+    LOCAL PROCEDURE CloseJob@5025995(VAR Rec@5025850 : Record 167);
+    VAR
+      PSAJobPSPLineLoc@5026101 : Record 5026264;
+      PSAJobPSPHeaderLoc@5026102 : Record 5026266;
+      EVACalculationManagementLoc@5026103 : Codeunit 5026030;
+    BEGIN
+      PSAJobPSPHeaderLoc.SETRANGE("Job No.",Rec."No.");
+      PSAJobPSPHeaderLoc.SETRANGE(Active,TRUE);
+      IF PSAJobPSPHeaderLoc.FINDFIRST THEN BEGIN
+        PSAJobPSPLineLoc.SETRANGE("Job No.",PSAJobPSPHeaderLoc."Job No.");
+        PSAJobPSPLineLoc.SETRANGE("Version No.",PSAJobPSPHeaderLoc."Version No.");
+        PSAJobPSPLineLoc.SETRANGE(Status,PSAJobPSPLineLoc.Status::Order);
+        IF PSAJobPSPLineLoc.FINDSET THEN BEGIN
+          REPEAT
+            // START KVS003.stw
+            PSAJobPSPLineLoc.SetSkipBlockedTest(TRUE);
+            // STOP KVS003.stw
+            IF PSAJobPSPLineLoc."Usage Quantity (Base)" <> 0 THEN BEGIN
+              PSAJobPSPLineLoc.VALIDATE("Work Status",PSAJobPSPLineLoc."Work Status"::finished);
+            END ELSE BEGIN
+              PSAJobPSPLineLoc.VALIDATE("Work Status",PSAJobPSPLineLoc."Work Status"::canceled);
+            END;
+          UNTIL PSAJobPSPLineLoc.NEXT = 0;
+        END;
+        // START KVS003.stw
+        PSAJobPSPLineLoc.SetSkipBlockedTest(FALSE);
+        // STOP KVS003.stw
+        EVACalculationManagementLoc.CalcEVAProject(Rec,2);
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckSellToCustCreated@5025994(VAR Rec@5025854 : Record 167) : Boolean;
+    VAR
+      ContLoc@5025850 : Record 5050;
+      CustTemplateLoc@5025851 : Record 5105;
+      ContBusinessRelationLoc@5025852 : Record 5054;
+      TemplateCodeLoc@5025853 : Code[20];
+    BEGIN
+      WITH Rec DO BEGIN
+      // Start PSA001.rb
+        IF "Sell-to Customer No." <> '' THEN
+          EXIT(TRUE);
+
+        IF "Sell-to Contact No." = '' THEN BEGIN
+          BlankContactChecked := TRUE;
+          MESSAGE(C_PSA_ContactCustMissingMsg);
+          EXIT(TRUE);
+        END;
+
+        IF "Sell-to Customer No." = '' THEN BEGIN
+          IF NOT CONFIRM(C_PSA_CreateCustomerFromContactQst,TRUE,"Sell-to Contact No.") THEN
+            EXIT(FALSE);
+
+          TESTFIELD("Sell-to Contact No.");
+          ContLoc.GET("Sell-to Contact No.");
+
+          IF "Sell-to Customer Template Code" <> '' THEN
+            TemplateCodeLoc := "Sell-to Customer Template Code"
+          ELSE
+            IF PAGE.RUNMODAL(PAGE::"Customer Template List",CustTemplateLoc) = ACTION::LookupOK THEN
+              TemplateCodeLoc := CustTemplateLoc.Code
+            ELSE
+              TemplateCodeLoc := '';
+
+          ContLoc.SetActJobNo("No.");
+          ContLoc.CreateCustomer(TemplateCodeLoc);
+          COMMIT;
+
+          ContBusinessRelationLoc.RESET;
+          ContBusinessRelationLoc.SETCURRENTKEY("Link to Table","Contact No.");
+          ContBusinessRelationLoc.SETRANGE("Link to Table",ContBusinessRelationLoc."Link to Table"::Customer);
+          ContBusinessRelationLoc.SETRANGE("Contact No.",ContLoc."Company No.");
+          IF ContBusinessRelationLoc.FINDFIRST THEN BEGIN
+            "Sell-to Customer No." := ContBusinessRelationLoc."No.";
+          END;
+        END;
+
+        EXIT("Sell-to Customer No." <> '');
+      // Stop psa001.rb
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckCustomerCreated@5025993(VAR Rec@5025850 : Record 167) : Boolean;
+    VAR
+      Cont@5025887 : Record 5050;
+      CustTemplate@5025888 : Record 5105;
+      ContBusinessRelation@5025889 : Record 5054;
+      TemplateCode@5025890 : Code[20];
+    BEGIN
+      IF Rec."Bill-to Customer No." <> '' THEN
+        EXIT(TRUE);
+
+      // Start psa001.mr
+      IF Rec."Bill-to Contact No." = '' THEN BEGIN
+        IF BlankContactChecked THEN
+          EXIT(TRUE);
+        MESSAGE(C_PSA_ContactCustMissingMsg);
+        EXIT(TRUE);
+      END;
+
+      IF NOT CONFIRM(STRSUBSTNO(C_PSA_CreateCustomerFromContactQst,Rec."Bill-to Contact No."),TRUE) THEN
+        EXIT(FALSE);
+      // Stop psa001.mr
+
+      IF Rec."Bill-to Customer No." = '' THEN BEGIN
+        Rec.TESTFIELD("Bill-to Contact No.");
+        Cont.GET(Rec."Bill-to Contact No.");
+
+        IF Rec."Bill-to Customer Template Code" <> '' THEN
+          TemplateCode := Rec."Bill-to Customer Template Code"
+        ELSE
+          IF PAGE.RUNMODAL(PAGE::"Customer Template List",CustTemplate) = ACTION::LookupOK THEN
+            TemplateCode := CustTemplate.Code
+          ELSE
+            TemplateCode := '';
+
+        Cont.SetActJobNo(Rec."No.");
+        Cont.CreateCustomer(TemplateCode);
+        COMMIT;
+
+        ContBusinessRelation.RESET;
+        ContBusinessRelation.SETCURRENTKEY("Link to Table","Contact No.");
+        ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
+        ContBusinessRelation.SETRANGE("Contact No.",Cont."Company No.");
+        IF ContBusinessRelation.FINDFIRST THEN BEGIN
+          Rec."Bill-to Customer No." := ContBusinessRelation."No.";
+          CreateJobDimensions(
+            DATABASE::Customer,Rec."Bill-to Customer No.",
+            DATABASE::"Customer Template",Rec."Bill-to Customer Template Code",
+            DATABASE::"Job Template",Rec."PSP Job Template Code",
+             // START PSA007.stw
+            DATABASE::"Responsibility Center",Rec."Responsibility Center",
+             // STOP PSA007.stw
+             // START PSA019.stw
+            DATABASE::"Salesperson/Purchaser",Rec."Salesperson Code",
+            Rec);
+             // STOP PSA019.stw
+        END;
+      END;
+
+      EXIT(Rec."Bill-to Customer No." <> '');
+    END;
+
+    PROCEDURE ChangeCompletePSPtoOrder@5025992(VAR Rec@5025850 : Record 167);
+    BEGIN
+      WITH Rec DO BEGIN
+        CALCFIELDS("Active Job Budget Name","Active Version No.");
+        IF "Active Job Budget Name" <> '' THEN BEGIN
+          PSPLines.SETRANGE("Job No.","No.");
+          PSPLines.SETRANGE("Job Budget Name","Active Job Budget Name");
+          PSPLines.SETRANGE("Version No.","Active Version No.");
+          PSPLines.MODIFYALL(Status,PSPLines.Status::Order,FALSE);
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateJobDimensions@5025991(Type1Par@5025935 : Integer;No1Par@5025936 : Code[20];Type2Par@5025937 : Integer;No2Par@5025938 : Code[20];Type3Par@5025939 : Integer;No3Par@5025940 : Code[20];Type4Par@5025850 : Integer;No4Par@5025851 : Code[20];Type5Par@5025852 : Integer;No5Par@5025853 : Code[20];VAR Rec@5025854 : Record 167);
+    VAR
+      JobLoc@5025855 : Record 167;
+      TableIdLoc@5025941 : ARRAY [10] OF Integer;
+      NoLoc@5025942 : ARRAY [10] OF Code[20];
+    BEGIN
+      // START PSA001.stw
+      TableIdLoc[1] := Type1Par;
+      NoLoc[1] := No1Par;
+      TableIdLoc[2] := Type2Par;
+      NoLoc[2] := No2Par;
+      TableIdLoc[3] := Type3Par;
+      NoLoc[3] := No3Par;
+      // START PSA007.stw
+      TableIdLoc[4] := Type4Par;
+      NoLoc[4] := No4Par;
+      // STOP PSA007.stw
+      // START PSA019.stw
+      TableIdLoc[5] := Type5Par;
+      NoLoc[5] := No5Par;
+      // STOP PSA019.stw
+      Rec."Global Dimension 1 Code" := '';
+      Rec."Global Dimension 2 Code" := '';
+      // START PSA068.stw
+      IF JobLoc.GET(Rec."No.") THEN BEGIN
+        // STOP PSA068.stw
+        // START PSA079.stw
+        PSADimMgt.UpdateJobDefaultDim(TableIdLoc,NoLoc,Rec);
+        // STOP PSA079.stw
+        // STOP PSA001.stw
+        Rec.MODIFY(FALSE);
+      // START PSA068.stw
+      END;
+      // STOP PSA068.stw
+    END;
+
+    PROCEDURE UpdateJobInJobTeam@5025990(FieldNoPar@5025850 : Integer;VAR Rec@5025852 : Record 167);
+    VAR
+      JobTeamSetupLoc@5025851 : Record 5025884;
+    BEGIN
+      WITH Rec DO BEGIN
+        // START PSA011.stw
+        JobTeamSetupLoc.RESET;
+        JobTeamSetupLoc.SETRANGE("Job No.","No.");
+        IF JobTeamSetupLoc.ISEMPTY THEN BEGIN
+          EXIT;
+        END;
+
+        CASE FieldNoPar OF
+          FIELDNO(Blocked):
+            BEGIN
+              JobTeamSetupLoc.MODIFYALL("Job Blocked",Blocked);
+            END;
+          FIELDNO(Status):
+            BEGIN
+              JobTeamSetupLoc.MODIFYALL("Job Status",Status);
+            END;
+          ELSE
+            ERROR(C_PSA_FieldUnsupportedErr,FieldNoPar);
+        END;
+        // STOP PSA011.stw
+      END;
+    END;
+
+    LOCAL PROCEDURE TestStatusToComplete@5025989(VAR JobVar@5025869 : Record 167);
+    VAR
+      PurchLineLoc@5025850 : Record 39;
+      InvSuggLineLoc@5025853 : Record 5025871;
+      JobTimeLedgerLoc@5025855 : Record 5025854;
+      JobJournalLineLoc@5025857 : Record 210;
+      JobTimeJournalLineLoc@5025858 : Record 5025850;
+      ZdeLineLoc@5025859 : Record 5026243;
+      JobLedgerLoc@5025863 : Record 169;
+      JobPaymPlanLoc@5025865 : Record 5025881;
+      AdvjobPaymPlanLoc@5025867 : Record 67420;
+    BEGIN
+      // START PSA059.stw
+      WITH JobVar DO BEGIN
+        // start psa058.tl
+        CheckToFinish(FALSE);
+        // stop psa058.tl
+        // HIS.DAKO++
+        JobsSetup.GET;
+        // HIS.DAKO--
+
+        PurchLineLoc.SETCURRENTKEY("Job No.");
+        PurchLineLoc.SETRANGE("Job No.","No.");
+        // HIS.DAKO++
+        IF JobsSetup."No Quote Check Job finish" THEN
+          PurchLineLoc.SETFILTER("Document Type",'<>%1',PurchLineLoc."Document Type"::Quote);
+        // HIS.DAKO--
+        PurchLineLoc.SETFILTER("Outstanding Quantity",'<>0');
+        IF PurchLineLoc.FINDFIRST THEN BEGIN
+          ERROR(C_PSA_JobMustNotBeCompletedBecauseTxt + C_PSA_OpenPurchDocExistErr,"No.");
+        END;
+
+        PurchLineLoc.SETRANGE("Outstanding Quantity");
+        PurchLineLoc.SETFILTER("Qty. Rcd. Not Invoiced",'<>0');
+        IF PurchLineLoc.FINDFIRST THEN BEGIN
+          ERROR(C_PSA_JobMustNotBeCompletedBecauseTxt + C_PSA_OpenPurchDocExistErr,"No.");
+        END;
+
+        InvSuggLineLoc.SETCURRENTKEY("Document Type","Job No.");  //=Job No.
+        InvSuggLineLoc.SETRANGE("Job No.","No.");
+        InvSuggLineLoc.SETRANGE(Indentation,3,4);  //PSP-Line Level + JobLedger Level
+        IF InvSuggLineLoc.FINDFIRST THEN BEGIN
+          ERROR(C_PSA_JobMustNotBeCompletedBecauseTxt + C_PSA_InvSuggLinesExistErr,"No.",InvSuggLineLoc."Journal Batch Name");
+        END;
+
+        JobTimeLedgerLoc.SETCURRENTKEY(
+          "Transfered into Job","Correction of Entry No.","Service Document No.","Person Responsible","Posting Date","Job No.");
+        JobTimeLedgerLoc.SETRANGE("Transfered into Job",FALSE);
+        JobTimeLedgerLoc.SETRANGE("Correction of Entry No.",0);
+        JobTimeLedgerLoc.SETRANGE("Job No.","No.");
+        IF JobTimeLedgerLoc.FINDFIRST THEN BEGIN
+          ERROR(C_PSA_JobMustNotBeCompletedBecauseTxt + C_PSA_OpenTimeEntriesExistErr,"No.");
+        END;
+
+        JobJournalLineLoc.SETRANGE("Job No.","No.");
+        IF JobJournalLineLoc.FINDFIRST THEN BEGIN
+          ERROR(C_PSA_JobMustNotBeCompletedBecauseTxt + C_PSA_JobJnlLinesExistErr,"No.",JobJournalLineLoc."Journal Batch Name");
+        END;
+
+        JobTimeJournalLineLoc.SETRANGE("Job No.","No.");
+        IF JobTimeJournalLineLoc.FINDFIRST THEN BEGIN
+          ERROR(C_PSA_JobMustNotBeCompletedBecauseTxt + C_PSA_JobTimeJnlLinesExistErr,"No.",JobTimeJournalLineLoc."Journal Batch Name");
+        END;
+
+        ZdeLineLoc.SETRANGE("Job No.","No.");
+        IF ZdeLineLoc.FINDFIRST THEN BEGIN
+          ERROR(C_PSA_JobMustNotBeCompletedBecauseTxt + C_PSA_UnpostedZDELinesExistErr,"No.",ZdeLineLoc."ZDE No.",FORMAT(ZdeLineLoc.Date));
+        END;
+
+        JobLedgerLoc.SETRANGE("Job No.","No.");
+        JobLedgerLoc.SETRANGE("Entry Type",JobLedgerLoc."Entry Type"::Usage);
+        JobLedgerLoc.SETRANGE("Invoicing Type",JobLedgerLoc."Invoicing Type"::"on Cost");
+        JobLedgerLoc.SETRANGE(Chargeable,TRUE);
+        // START PSA021.stw
+        // jobLedgerLoc.CALCFIELDS("Posted Invoice Ledger Entry");
+        // STOP PSA021.stw
+        JobLedgerLoc.SETRANGE("Posted Invoice Ledger Entry",0);
+        IF JobLedgerLoc.FINDFIRST THEN BEGIN
+          ERROR(C_PSA_JobMustNotBeCompletedBecauseTxt + C_PSA_UninvoicedJobLedgerEntriesExistErr,"No.");
+        END;
+
+        //start psa022.mr
+        JobPaymPlanLoc.SETRANGE("Job No.","No.");
+        JobPaymPlanLoc.SETRANGE("Transfer in Invoice Suggestion",TRUE);
+        IF JobPaymPlanLoc.FINDSET THEN BEGIN
+          REPEAT
+            IF (JobPaymPlanLoc."Invoice No." = '') AND
+               (JobPaymPlanLoc."Doc. No. (Re-Calc.)" = '')
+            THEN BEGIN
+              ERROR(C_PSA_JobMustNotBeCompletedBecauseTxt + C_PSA_OpenPaymentPlanExistErr,"No.");
+            END;
+          UNTIL JobPaymPlanLoc.NEXT = 0;
+        END;
+
+        AdvjobPaymPlanLoc.SETRANGE("Job No.","No.");
+        AdvjobPaymPlanLoc.SETRANGE("Planing Type",AdvjobPaymPlanLoc."Planing Type"::Advance);
+        AdvjobPaymPlanLoc.SETRANGE("Advance Invoice No.",'');
+        IF AdvjobPaymPlanLoc.FINDFIRST THEN BEGIN
+          ERROR(C_PSA_JobMustNotBeCompletedBecauseTxt + C_PSA_OpenAdvancePlanExistErr,"No.");
+        END;
+        //stop psa022.mr
+
+        OnTestStatusForCompletionInJob(JobVar);
+        // STOP PSA059.stw
+      END;
+    END;
+
+    PROCEDURE UpdateTeamSetup@5025988(OldResNoPar@5025850 : Code[20];NewResNoPar@5025851 : Code[20];IsSubstitutePar@5025852 : Boolean;VAR Rec@5025854 : Record 167);
+    VAR
+      JobTeamSetupLoc@5025853 : Record 5025884;
+    BEGIN
+      // START PSA010.stw
+      IF OldResNoPar = NewResNoPar THEN BEGIN
+        EXIT;
+      END;
+      IF OldResNoPar <> '' THEN BEGIN
+        IF JobTeamSetupLoc.GET(Rec."No.",OldResNoPar) THEN BEGIN
+          // START PSA066.stw
+          CASE TRUE OF
+            IsSubstitutePar AND (Rec."Person Responsible" = OldResNoPar):
+              JobTeamSetupLoc.VALIDATE("Job Title",JobTeamSetupLoc."Job Title"::Manager);
+            NOT IsSubstitutePar AND (Rec."Person Responsible Substitute" = OldResNoPar):
+              JobTeamSetupLoc.VALIDATE("Job Title",JobTeamSetupLoc."Job Title"::"Subst. Manager");
+            ELSE
+              JobTeamSetupLoc.VALIDATE("Job Title",JobTeamSetupLoc."Job Title"::" ");
+          END;
+          // STOP PSA066.stw
+          JobTeamSetupLoc.MODIFY;
+        END;
+      END;
+      IF NewResNoPar <> '' THEN BEGIN
+        IF JobTeamSetupLoc.GET(Rec."No.",NewResNoPar) THEN BEGIN
+          IF IsSubstitutePar THEN BEGIN
+            JobTeamSetupLoc.VALIDATE("Job Title",JobTeamSetupLoc."Job Title"::"Subst. Manager");
+          END ELSE BEGIN
+            JobTeamSetupLoc.VALIDATE("Job Title",JobTeamSetupLoc."Job Title"::Manager);
+          END;
+          JobTeamSetupLoc.MODIFY;
+        END ELSE BEGIN
+          JobTeamSetupLoc.INIT;
+          JobTeamSetupLoc."Job No." := Rec."No.";
+          JobTeamSetupLoc.VALIDATE("Resource No.",NewResNoPar);
+          IF IsSubstitutePar THEN BEGIN
+            JobTeamSetupLoc.VALIDATE("Job Title",JobTeamSetupLoc."Job Title"::"Subst. Manager");
+          END ELSE BEGIN
+            JobTeamSetupLoc.VALIDATE("Job Title",JobTeamSetupLoc."Job Title"::Manager);
+          END;
+          JobTeamSetupLoc.INSERT(TRUE);
+        END;
+      END;
+      // STOP PSA010.stw
+    END;
+
+    LOCAL PROCEDURE MessageIfBudgetLinesExist@5025987(ChangedFieldNamePar@5025850 : Text[100];VAR Rec@5025851 : Record 167);
+    BEGIN
+      // Start psa001.mr
+      IF BudgetLinesExist(Rec) THEN BEGIN
+        MESSAGE(
+          C_PSA_FieldChangeBudgetLinesExistMsg +
+          C_PSA_UpdateBudgetLinesManuallyMsg,
+          ChangedFieldNamePar);
+       END;
+      // Stop psa001.mr
+    END;
+
+    LOCAL PROCEDURE BudgetLinesExist@5025986(VAR Rec@5025851 : Record 167) : Boolean;
+    VAR
+      BudgetLinesLoc@5025850 : Record 5026261;
+    BEGIN
+      BudgetLinesLoc.SETRANGE("Job No.",Rec."No.");
+      EXIT(BudgetLinesLoc.FINDFIRST);
+    END;
+
+    PROCEDURE UpdateCurrencyFactor@5025985(VAR Rec@5025851 : Record 167);
+    VAR
+      CurrExchRateLoc@5025850 : Record 330;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF "Invoice Currency Code" <> '' THEN BEGIN
+          IF "Invoice Currency Date" = 0D THEN
+            "Invoice Currency Date" := WORKDATE;
+          "Invoice Currency Factor" := CurrExchRateLoc.ExchangeRate("Invoice Currency Date","Invoice Currency Code");
+        END ELSE
+          "Invoice Currency Factor" := 0;
+      END;
+    END;
+
+    PROCEDURE ConfirmUpdateCurrencyFactor@5025984(VAR Rec@5025850 : Record 167;VAR xRec@5025851 : Record 167);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CONFIRM(C_PSA_ChangeCurrExchRateQst,FALSE) THEN
+          VALIDATE("Invoice Currency Factor")
+        ELSE
+          "Invoice Currency Factor" := xRec."Invoice Currency Factor";
+      END;
+    END;
+
+    LOCAL PROCEDURE PSPExist@5025983(VAR Rec@5025850 : Record 167) : Boolean;
+    VAR
+      pspHeaderLoc@5025975 : Record 5026266;
+    BEGIN
+      pspHeaderLoc.SETRANGE("Job No.",Rec."No.");
+      EXIT(NOT pspHeaderLoc.ISEMPTY);
+    END;
+
+    LOCAL PROCEDURE SalesDocExist@5025973(VAR Rec@5025850 : Record 167) : Boolean;
+    VAR
+      salesLineLoc@5025974 : Record 37;
+    BEGIN
+      salesLineLoc.SETRANGE("Job No.",Rec."No.");
+      EXIT(NOT salesLineLoc.ISEMPTY);
+    END;
+
+    LOCAL PROCEDURE UpdatePSPCurrency@5025982(VAR Rec@5025851 : Record 167);
+    VAR
+      pspHeaderLoc@5025850 : Record 5026266;
+    BEGIN
+      WITH Rec DO BEGIN
+        pspHeaderLoc.SETRANGE("Job No.","No.");
+        IF pspHeaderLoc.FINDSET(TRUE,FALSE) THEN
+          REPEAT
+            pspHeaderLoc."Invoice Currency Factor" := "Invoice Currency Factor";
+            pspHeaderLoc."Invoice Currency Date" := "Invoice Currency Date";
+            pspHeaderLoc.MODIFY;
+            pspHeaderLoc.UpdatePSPLineCurrency;
+          UNTIL pspHeaderLoc.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE UpdateInvPlanEntry@5025981(FieldNoPar@5025850 : Integer;VAR Rec@5025852 : Record 167);
+    VAR
+      invPlanEntryLoc@5025851 : Record 5025881;
+    BEGIN
+      WITH Rec DO BEGIN
+        Cust.GET("Bill-to Customer No."); // check is this okay
+        // start psa001.mr
+        IF FieldNoPar = 0 THEN
+          EXIT;
+
+        CLEAR(invPlanEntryLoc);
+        invPlanEntryLoc.SETCURRENTKEY("Job No.");
+        invPlanEntryLoc.SETRANGE("Job No.","No.");
+        invPlanEntryLoc.SETRANGE("Invoice No.",'');  //only not posted entries
+        IF invPlanEntryLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+          REPEAT
+            CASE FieldNoPar OF
+              FIELDNO("Bill-to Customer No."):
+                BEGIN
+                  invPlanEntryLoc.VALIDATE("Bill-to Customer No.","Bill-to Customer No.");
+                  invPlanEntryLoc."Payment Terms Code" := Cust."Payment Terms Code";
+                  invPlanEntryLoc."Currency Code" := "Invoice Currency Code";
+                END;
+              FIELDNO("Invoice Currency Code"):
+                BEGIN
+                  invPlanEntryLoc."Currency Code" := "Invoice Currency Code";
+                END;
+            END;
+            IF FieldNoPar <> FIELDNO("Invoice Currency Code") THEN BEGIN //old inv.Currency would be used again
+              IF invPlanEntryLoc."Rate %" > 0 THEN BEGIN
+                invPlanEntryLoc.VALIDATE("Rate %");
+              END;
+            END;
+            invPlanEntryLoc.MODIFY(FALSE);
+          UNTIL invPlanEntryLoc.NEXT = 0;
+          MESSAGE(C_PSA_PaymentPlanUpdatedMsg);
+        END;
+        // Stop psa001.mr
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckUOM@5025980(fieldNoPar@5025853 : Integer;VAR Rec@5025857 : Record 200;VAR xRec@5025856 : Record 200;CurrFieldNo@5025855 : Integer);
+    VAR
+      workPackageLoc@5025850 : Record 5026269;
+      psaJobPSPLineLoc@5025851 : Record 5026264;
+      psaJobBudgLineLoc@5025852 : Record 5026261;
+    BEGIN
+      WITH Rec DO BEGIN
+        // start psa02.ms
+        IF Code = '' THEN
+          EXIT;
+
+        workPackageLoc.RESET;
+        IF workPackageLoc.FINDSET THEN
+          REPEAT
+            IF workPackageLoc."Work Type Code" = Code THEN BEGIN
+              CASE fieldNoPar OF
+                FIELDNO("Unit of Measure Code"):
+                  BEGIN
+                    IF workPackageLoc."Unit of Measure Code" <> "Unit of Measure Code" THEN BEGIN
+                      ERROR(
+                        C_PSA_FieldAlreadyUsedWithOtherValueErr,
+                        TABLECAPTION,Code,FIELDCAPTION("Unit of Measure Code"),"Unit of Measure Code",
+                        workPackageLoc.TABLECAPTION,
+                        workPackageLoc.Code,
+                        workPackageLoc."Unit of Measure Code");
+                    END;
+                  END;
+                FIELDNO("Invoicing Unit of Measure Code"):
+                  BEGIN
+                    IF workPackageLoc."Invoicing Unit of Measure Code" <> "Invoicing Unit of Measure Code" THEN BEGIN
+                      ERROR(
+                        C_PSA_FieldAlreadyUsedWithOtherValueErr,
+                        TABLECAPTION,Code,FIELDCAPTION("Invoicing Unit of Measure Code"),"Invoicing Unit of Measure Code",
+                        workPackageLoc.TABLECAPTION,
+                        workPackageLoc.Code,
+                        workPackageLoc."Invoicing Unit of Measure Code");
+                    END;
+                  END;
+              END;
+            END;
+          UNTIL workPackageLoc.NEXT = 0;
+
+        psaJobPSPLineLoc.RESET;
+        IF psaJobPSPLineLoc.FINDSET THEN
+          REPEAT
+            IF psaJobPSPLineLoc."Work Type Code" = Code THEN BEGIN
+              CASE fieldNoPar OF
+                FIELDNO("Unit of Measure Code"):
+                  BEGIN
+                    IF psaJobPSPLineLoc."Unit of Measure Code" <> "Unit of Measure Code" THEN BEGIN
+                      ERROR(
+                        C_PSA_FieldAlreadyUsedWithOtherValueErr,
+                        TABLECAPTION,Code,FIELDCAPTION("Unit of Measure Code"),"Unit of Measure Code",
+                        psaJobPSPLineLoc.TABLECAPTION,
+                        STRSUBSTNO(
+                          '%1 %2 %3 %4',
+                          psaJobPSPLineLoc."Job No.",psaJobPSPLineLoc."Job Budget Name",
+                          psaJobPSPLineLoc."Version No.",psaJobPSPLineLoc."Line No."),
+                        psaJobPSPLineLoc."Unit of Measure Code");
+                    END;
+                  END;
+                FIELDNO("Invoicing Unit of Measure Code"):
+                  BEGIN
+                    IF psaJobPSPLineLoc."Invoicing Unit of Measure Code" <> "Invoicing Unit of Measure Code" THEN BEGIN
+                      ERROR(
+                        C_PSA_FieldAlreadyUsedWithOtherValueErr,
+                        TABLECAPTION,Code,FIELDCAPTION("Invoicing Unit of Measure Code"),"Invoicing Unit of Measure Code",
+                        psaJobPSPLineLoc.TABLECAPTION,
+                        STRSUBSTNO(
+                          '%1 %2 %3 %4',
+                          psaJobPSPLineLoc."Job No.",psaJobPSPLineLoc."Job Budget Name",
+                          psaJobPSPLineLoc."Version No.",psaJobPSPLineLoc."Line No."),
+                        psaJobPSPLineLoc."Invoicing Unit of Measure Code");
+                    END;
+                  END;
+              END;
+            END;
+          UNTIL psaJobPSPLineLoc.NEXT = 0;
+
+        psaJobBudgLineLoc.RESET;
+        IF psaJobBudgLineLoc.FINDSET THEN
+          REPEAT
+            IF psaJobBudgLineLoc."Work Type Code" = Code THEN BEGIN
+              CASE fieldNoPar OF
+                FIELDNO("Unit of Measure Code"):
+                  BEGIN
+                    IF psaJobBudgLineLoc."Unit of Measure Code" <> "Unit of Measure Code" THEN BEGIN
+                      ERROR(
+                        C_PSA_FieldAlreadyUsedWithOtherValueErr,
+                        TABLECAPTION,Code,FIELDCAPTION("Unit of Measure Code"),"Unit of Measure Code",
+                        psaJobBudgLineLoc.TABLECAPTION,
+                        STRSUBSTNO(
+                          '%1 %2 %3 %4 %5',
+                          psaJobBudgLineLoc."Job No.",psaJobBudgLineLoc."Job Budget Name",
+                          psaJobBudgLineLoc."Version No.",psaJobBudgLineLoc."PSP Line No.",psaJobBudgLineLoc."Line No."),
+                        psaJobBudgLineLoc."Unit of Measure Code");
+                    END;
+                  END;
+                FIELDNO("Invoicing Unit of Measure Code"):
+                  BEGIN
+                    IF psaJobBudgLineLoc."Invoicing Unit of Measure Code" <> "Invoicing Unit of Measure Code" THEN BEGIN
+                      ERROR(
+                        C_PSA_FieldAlreadyUsedWithOtherValueErr,
+                        TABLECAPTION,Code,FIELDCAPTION("Invoicing Unit of Measure Code"),"Invoicing Unit of Measure Code",
+                        psaJobBudgLineLoc.TABLECAPTION,
+                        STRSUBSTNO(
+                          '%1 %2 %3 %4 %5',
+                          psaJobBudgLineLoc."Job No.",psaJobBudgLineLoc."Job Budget Name",
+                          psaJobBudgLineLoc."Version No.",psaJobBudgLineLoc."PSP Line No.",psaJobBudgLineLoc."Line No."),
+                        psaJobBudgLineLoc."Invoicing Unit of Measure Code");
+                    END;
+                  END;
+              END;
+            END;
+          UNTIL psaJobBudgLineLoc.NEXT = 0;
+        // stop psa02.ms
+      END;
+    END;
+
+    PROCEDURE CheckCodeWorkTypeCode@5025979(VAR Rec@5025856 : Record 201);
+    VAR
+      WorkTypeLoc@5025850 : Record 200;
+      UomLoc@5025855 : Record 204;
+      ResUOMLoc@5025852 : Record 205;
+      ResGrUOMLoc@5025851 : Record 5025982;
+    BEGIN
+      WITH Rec DO BEGIN
+        // start psa029.ms
+        IF "Work Type Code" = '' THEN
+          EXIT;
+        WorkTypeLoc.GET("Work Type Code");
+        WorkTypeLoc.TESTFIELD("Unit of Measure Code");
+        UomLoc.GET(WorkTypeLoc."Invoicing Unit of Measure Code");
+
+        CASE Type OF
+          Type::Resource:
+            BEGIN
+              IF Code = '' THEN
+                EXIT;
+              IF NOT ResUOMLoc.GET(Code,UomLoc.Code) THEN
+                ERROR(C_PSA_SetupResourceUnitFirstErr,Code,UomLoc.Code,"Work Type Code");
+            END;
+          Type::"Group(Resource)":
+            BEGIN
+              IF Code = '' THEN
+                EXIT;
+              IF NOT ResGrUOMLoc.GET(Code,UomLoc.Code) THEN
+                ERROR(C_PSA_SetupResGroupUnitFirstErr,Code,UomLoc.Code,"Work Type Code");
+            END;
+        END;
+        // stop psa029.ms
+      END;
+    END;
+
+    PROCEDURE CheckCodeWorkTypeCodeResCost@5025978(VAR Rec@5025856 : Record 202);
+    VAR
+      workTypeLoc@5025850 : Record 200;
+      uomLoc@5025855 : Record 204;
+      resUOMLoc@5025852 : Record 205;
+      resGrUOMLoc@5025851 : Record 5025982;
+    BEGIN
+      WITH Rec DO BEGIN
+        // start psa029.ms
+        IF "Work Type Code" = '' THEN
+          EXIT;
+        workTypeLoc.GET("Work Type Code");
+        workTypeLoc.TESTFIELD("Unit of Measure Code");
+        uomLoc.GET(workTypeLoc."Unit of Measure Code");
+
+        CASE Type OF
+          Type::Resource:
+            BEGIN
+              IF Code = '' THEN
+                EXIT;
+              IF NOT resUOMLoc.GET(Code,uomLoc.Code) THEN
+                ERROR(C_PSA_SetupResourceUnitFirstErr,Code,uomLoc.Code,"Work Type Code");
+            END;
+          Type::"Group(Resource)":
+            BEGIN
+              IF Code = '' THEN
+                EXIT;
+              IF NOT resGrUOMLoc.GET(Code,uomLoc.Code) THEN
+                ERROR(C_PSA_SetupResGroupUnitFirstErr,Code,uomLoc.Code,"Work Type Code");
+            END;
+        END;
+        // stop psa029.ms
+      END;
+    END;
+
+    PROCEDURE TestUnitCostZero@5025977(VAR Rec@5025852 : Record 202;RunTrigger@5025851 : Boolean);
+    VAR
+      C_PSA_ZeroErr@5025850 : TextConst 'DEU=%1 darf nicht 0 sein.;ENU=%1 must not be 0.';
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger THEN
+          EXIT;
+
+        //start psa030.mr
+        IF "Unit Cost" = 0 THEN
+          ERROR(C_PSA_ZeroErr,FIELDCAPTION("Unit Cost"));
+        //start psa030.mr
+      END;
+    END;
+
+    LOCAL PROCEDURE SuggestQtyPerUOM@5025976(VAR Rec@5025852 : Record 205);
+    VAR
+      uomLoc@5025851 : Record 204;
+      uomResSetupLoc@5025850 : Record 204;
+    BEGIN
+      WITH Rec DO BEGIN
+        // start psa32.ms
+        IF NOT uomLoc.GET(Code) THEN
+          EXIT;
+        IF uomLoc."Time in Minutes" = 0 THEN
+          EXIT;
+
+        ResSetup.GET;
+        IF NOT uomResSetupLoc.GET(ResSetup."Resources Base Unit of Measure") THEN
+          EXIT;
+        IF uomResSetupLoc."Time in Minutes" = 0 THEN
+          EXIT;
+
+        "Qty. per Unit of Measure" :=
+          ROUND(
+           uomLoc."Time in Minutes" / uomResSetupLoc."Time in Minutes",
+           0.00001);
+        "Related to Base Unit of Meas." := TRUE;
+        // stop psa32.ms
+      END;
+    END;
+
+    PROCEDURE TestCorrection@5025975(VAR Rec@5025852 : Record 210;CurrFieldNo@5025850 : Integer);
+    BEGIN
+      // start psa001.mr
+      IF Rec.Correction AND
+         (CurrFieldNo <> Rec.FIELDNO("Correction of Entry No.")) AND
+         (CurrFieldNo > 0)
+      THEN BEGIN
+        ERROR(C_PSA_CorrectionCheckErr);
+      END;
+      // stop psa001.mr
+    END;
+
+    PROCEDURE ConnectWithBudgetLine@5025974(VAR Rec@5025853 : Record 210;VAR xRec@5025852 : Record 210;CurrFieldNo@5025851 : Integer);
+    VAR
+      EmptyPSAJobBudgetLineLoc@5025850 : Record 5026261;
+      FindPSPAndBudgetLine@5025854 : Codeunit 5026226;
+      PSAJobBudgLine@5025855 : Record 5026261;
+    BEGIN
+      WITH Rec DO BEGIN
+
+        // start psa033.mr
+        IF "Entry Type" = "Entry Type"::Sale THEN BEGIN
+          EXIT;
+        END;
+        // stop psa033.mr
+
+        // START PSA034.stw
+        IF ("Job No." <> '') AND
+           ("Work Package Code" <> '') AND
+           ("No." <> '') AND
+           ("Budget Line No." = 0)
+        THEN BEGIN
+          IF FindPSPAndBudgetLine.FindUniqueBudgetLine(
+               "Job No.","Work Package Code","Phase Code","Task Code","Step Code",Type,"No.","Variant Code",
+               PSAJobBudgLine)
+          THEN BEGIN
+            "Budget Line No." := PSAJobBudgLine."Line No.";
+            "To-Do No." := PSAJobBudgLine."To-Do No.";
+            "To-Do Invoicing %" := PSAJobBudgLine."Invoicing Qty. %";
+            "To-Do Chargeable" := PSAJobBudgLine.Chargeable;
+            IF "Work Type Code" <> PSAJobBudgLine."Work Type Code" THEN BEGIN
+              VALIDATE("Work Type Code",PSAJobBudgLine."Work Type Code");   // Note: this will also upd. UOM, Invoicing UOM
+            END;
+            // START PSA064.stw
+            CreateDim(
+              DATABASE::Job,"Job No.",
+              DimMgt.TypeToTableID2(Type),"No.",
+              DATABASE::"Resource Group","Resource Group No.");
+            // STOP PSA064.stw
+            FindPSPAndBudgetLine.OnAfterConnectJobJournalLineLineWithBudgetLine(Rec,TRUE,PSAJobBudgLine);
+          END ELSE BEGIN
+            "Budget Line No." := 0;
+            FindPSPAndBudgetLine.OnAfterConnectJobJournalLineLineWithBudgetLine(Rec,FALSE,EmptyPSAJobBudgetLineLoc);
+          END;
+        END;
+        // STOP PSA034.stw
+      END;
+    END;
+
+    PROCEDURE UpdateHGBCost@5026013(VAR JobJournalLine@5025850 : Record 210);
+    VAR
+      Res@5025851 : Record 156;
+    BEGIN
+      WITH JobJournalLine DO BEGIN
+        // START PSA001.stw
+        "HGB Total Cost (LCY)" := ROUND(Quantity * "Unit Cost (LCY)");
+        IF Type = Type::Resource THEN BEGIN
+          IF Res.GET("No.") THEN BEGIN
+            IF Res.Type <> Res.Type::Extern THEN BEGIN
+              "HGB Total Cost (LCY)" := ROUND(Quantity * "Direct Unit Cost (LCY)");
+            END;
+          END;
+        END;
+        // STOP PSA001.stw
+      END;
+    END;
+
+    LOCAL PROCEDURE RenameJobAnalysisViewEntryDim@5026012(VAR Rec@5025858 : Record 349;VAR xRec@5025851 : Record 349;RunTrigger@5025850 : Boolean);
+    VAR
+      AnalysisView@5025852 : Record 5025973;
+      AnalysisViewEntry@5025853 : Record 5025975;
+      AnalysisViewEntry2@5025854 : Record 5025975;
+      AnalysisViewBudgEntry@5025855 : Record 5025976;
+      AnalysisViewBudgEntry2@5025856 : Record 5025976;
+      DimensionNo@5025857 : Integer;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger THEN
+          EXIT;
+
+        AnalysisView.LOCKTABLE;
+        IF AnalysisView.FIND('-') THEN
+          REPEAT
+          UNTIL AnalysisView.NEXT = 0;
+
+        FOR DimensionNo := 1 TO 4 DO BEGIN
+          CASE TRUE OF
+            DimensionNo = 1:
+              AnalysisView.SETRANGE("Dimension 1 Code","Dimension Code");
+            DimensionNo = 2:
+              AnalysisView.SETRANGE("Dimension 2 Code","Dimension Code");
+            DimensionNo = 3:
+              AnalysisView.SETRANGE("Dimension 3 Code","Dimension Code");
+            DimensionNo = 4:
+              AnalysisView.SETRANGE("Dimension 4 Code","Dimension Code");
+          END;
+          IF AnalysisView.FIND('-') THEN
+            REPEAT
+              AnalysisViewEntry.SETRANGE("Analysis View Code",AnalysisView.Code);
+              AnalysisViewBudgEntry.SETRANGE("Analysis View Code",AnalysisView.Code);
+              CASE TRUE OF
+                DimensionNo = 1:
+                  BEGIN
+                    AnalysisViewEntry.SETRANGE("Dimension 1 Value Code",xRec.Code);
+                    AnalysisViewBudgEntry.SETRANGE("Dimension 1 Value Code",xRec.Code);
+                  END;
+                DimensionNo = 2:
+                  BEGIN
+                    AnalysisViewEntry.SETRANGE("Dimension 2 Value Code",xRec.Code);
+                    AnalysisViewBudgEntry.SETRANGE("Dimension 2 Value Code",xRec.Code);
+                  END;
+                DimensionNo = 3:
+                  BEGIN
+                    AnalysisViewEntry.SETRANGE("Dimension 3 Value Code",xRec.Code);
+                    AnalysisViewBudgEntry.SETRANGE("Dimension 3 Value Code",xRec.Code);
+                  END;
+                DimensionNo = 4:
+                  BEGIN
+                    AnalysisViewEntry.SETRANGE("Dimension 4 Value Code",xRec.Code);
+                    AnalysisViewBudgEntry.SETRANGE("Dimension 4 Value Code",xRec.Code);
+                  END;
+              END;
+              IF AnalysisViewEntry.FIND('-') THEN
+                REPEAT
+                  AnalysisViewEntry2 := AnalysisViewEntry;
+                  CASE TRUE OF
+                    DimensionNo = 1:
+                      AnalysisViewEntry2."Dimension 1 Value Code" := Code;
+                    DimensionNo = 2:
+                      AnalysisViewEntry2."Dimension 2 Value Code" := Code;
+                    DimensionNo = 3:
+                      AnalysisViewEntry2."Dimension 3 Value Code" := Code;
+                    DimensionNo = 4:
+                      AnalysisViewEntry2."Dimension 4 Value Code" := Code;
+                  END;
+                  AnalysisViewEntry.DELETE;
+                  AnalysisViewEntry2.INSERT;
+                UNTIL AnalysisViewEntry.NEXT = 0;
+              AnalysisViewEntry.RESET;
+              IF AnalysisViewBudgEntry.FIND('-') THEN
+                REPEAT
+                  AnalysisViewBudgEntry2 := AnalysisViewBudgEntry;
+                  CASE TRUE OF
+                    DimensionNo = 1:
+                      AnalysisViewBudgEntry2."Dimension 1 Value Code" := Code;
+                    DimensionNo = 2:
+                      AnalysisViewBudgEntry2."Dimension 2 Value Code" := Code;
+                    DimensionNo = 3:
+                      AnalysisViewBudgEntry2."Dimension 3 Value Code" := Code;
+                    DimensionNo = 4:
+                      AnalysisViewBudgEntry2."Dimension 4 Value Code" := Code;
+                  END;
+                  AnalysisViewBudgEntry.DELETE;
+                  AnalysisViewBudgEntry2.INSERT;
+                UNTIL AnalysisViewBudgEntry.NEXT = 0;
+              AnalysisViewBudgEntry.RESET;
+            UNTIL AnalysisView.NEXT = 0;
+          AnalysisView.RESET;
+        END;
+      END;
+    END;
+
+    PROCEDURE TransferJobDimToPSP@5026011(FromDelete@1109600000 : Boolean;Par_UserQuestion@1140000 : Boolean;VAR Rec@5025850 : Record 352);
+    VAR
+      JobLoc@5025852 : Record 167;
+    BEGIN
+      // START PSA001.stw
+      IF JobLoc.GET(Rec."No.") THEN BEGIN
+        JobLoc.UpdateDimIntoPSP(FromDelete,Rec,Par_UserQuestion);
+      END;
+      // STOP PSA001.stw
+    END;
+
+    PROCEDURE ConnectWithBudgetLineWithTimeSheetLineT951@5026010(VAR Rec@5025852 : Record 951;VAR xRec@5025851 : Record 951;CurrFieldNo@5025850 : Integer);
+    VAR
+      FindPSPAndBudgetLineLoc@5025855 : Codeunit 5026226;
+      PSAJobBudgLineLoc@5025854 : Record 5026261;
+      EmptyPSAJobBudgetLineLoc@5025853 : Record 5026261;
+    BEGIN
+      WITH Rec DO BEGIN
+        // Start psa039.dde + PSA043.stw
+        CALCFIELDS("Resource No.");
+        IF ("Job No." <> '') AND
+           ("Work Package Code" <> '') AND
+           ("Resource No." <> '') AND
+           ("Budget Line No." = 0)
+        THEN BEGIN
+          IF FindPSPAndBudgetLineLoc.FindUniqueBudgetLine(
+               "Job No.","Work Package Code","Phase Code","Task Code","Step Code",PSAJobBudgLineLoc.Type::Resource,"Resource No.",'',
+               PSAJobBudgLineLoc)
+          THEN BEGIN
+            "Budget Line No." := PSAJobBudgLineLoc."Line No.";
+            VALIDATE("Invoicing Type",PSAJobBudgLineLoc."Invoicing Type");
+            FindPSPAndBudgetLineLoc.OnAfterConnectTimeSheetLineWithBudgetLine(Rec,TRUE,PSAJobBudgLineLoc);
+          END ELSE BEGIN
+            "Budget Line No." := 0;
+            FindPSPAndBudgetLineLoc.OnAfterConnectTimeSheetLineWithBudgetLine(Rec,FALSE,EmptyPSAJobBudgetLineLoc);
+          END;
+        END;
+        // Stop psa039.dde + PSA043.stw
+      END;
+    END;
+
+    PROCEDURE GetJobPostingTypeORSetSalesFlag@5026009(VAR Rec@5025852 : Record 81;VAR xRec@5025851 : Record 81;CurrFieldNo@5025850 : Integer);
+    BEGIN
+      // Start psa001.mz
+      IF Rec."Job No." <> '' THEN
+        GetJobPostingType(Rec)
+      ELSE
+        SetSalesFlagInCorrLines(CurrFieldNo,Rec,xRec);
+      // Stop psa001.mz
+    END;
+
+    PROCEDURE SetSalesFlagInCorrLines@5026008(ResetFieldNoPar@5025850 : Integer;VAR Rec@5025853 : Record 81;VAR xRec@5025852 : Record 81);
+    VAR
+      GenJournalLineLoc@5025851 : Record 81;
+    BEGIN
+      WITH Rec DO BEGIN
+        // start psa001.mz
+        IF ResetFieldNoPar <> 0 THEN BEGIN
+          GenJournalLineLoc.SETRANGE("Journal Template Name","Journal Template Name");
+          GenJournalLineLoc.SETRANGE("Journal Batch Name","Journal Batch Name");
+          GenJournalLineLoc.SETRANGE("Account Type","Account Type"::"G/L Account");
+          GenJournalLineLoc.SETRANGE("Bal. Account No.",'');
+          GenJournalLineLoc.SETFILTER("Line No.",'<>%1',"Line No.");
+          IF ResetFieldNoPar = FIELDNO("Document No.") THEN
+            GenJournalLineLoc.SETRANGE("Document No.",xRec."Document No.")
+          ELSE
+            GenJournalLineLoc.SETRANGE("Document No.","Document No.");
+
+          IF ResetFieldNoPar = FIELDNO("Document Type") THEN
+            GenJournalLineLoc.SETRANGE("Document Type",xRec."Document Type")
+          ELSE
+            GenJournalLineLoc.SETRANGE("Document Type","Document Type");
+
+          GenJournalLineLoc.SETFILTER("Job No.",'<>%1','');
+          GenJournalLineLoc.MODIFYALL("Sales Posting",FALSE);
+        END;
+        // stop psa001.mz
+
+        GenJournalLineLoc.SETRANGE("Journal Template Name","Journal Template Name");
+        GenJournalLineLoc.SETRANGE("Journal Batch Name","Journal Batch Name");
+        GenJournalLineLoc.SETFILTER("Line No.",'<>%1',"Line No."); // psa12.mz
+        GenJournalLineLoc.SETRANGE("Document No.","Document No.");
+        // start psa001.mz
+        GenJournalLineLoc.SETRANGE("Account Type","Account Type"::"G/L Account");
+        GenJournalLineLoc.SETRANGE("Bal. Account No.",'');
+        GenJournalLineLoc.SETFILTER("Job No.",'<>%1','');
+        GenJournalLineLoc.SETRANGE("Document Type",
+          GenJournalLineLoc."Document Type"::Invoice,GenJournalLineLoc."Document Type"::"Credit Memo");
+        // stop psa001.mz
+        IF ("Account Type" = "Account Type"::Customer) AND
+           ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"])
+        THEN
+          GenJournalLineLoc.MODIFYALL("Sales Posting",TRUE)
+        ELSE
+          GenJournalLineLoc.MODIFYALL("Sales Posting",FALSE);
+      END;
+    END;
+
+    PROCEDURE GetJobPostingType@5026007(VAR Rec@5025850 : Record 81);
+    VAR
+      GenJournalLineLoc@5025880 : Record 81;
+    BEGIN
+      WITH Rec DO BEGIN
+        GenJournalLineLoc.SETRANGE("Journal Template Name","Journal Template Name");
+        GenJournalLineLoc.SETRANGE("Journal Batch Name","Journal Batch Name");
+        GenJournalLineLoc.SETRANGE("Document No.","Document No.");
+        GenJournalLineLoc.SETRANGE("Account Type",GenJournalLineLoc."Account Type"::Customer,GenJournalLineLoc."Account Type"::Vendor);
+        GenJournalLineLoc.SETRANGE("Bal. Account No.",'');
+        GenJournalLineLoc.SETRANGE("Document Type","Document Type");
+        IF GenJournalLineLoc.FINDFIRST THEN BEGIN
+          IF (GenJournalLineLoc."Account Type" = GenJournalLineLoc."Account Type"::Customer) AND
+             ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"])
+          THEN
+            "Sales Posting" := TRUE
+          ELSE
+            "Sales Posting" := FALSE;
+        END ELSE
+          IF ("Bal. Account No." <> '') AND
+             ("Bal. Account Type" = "Bal. Account Type"::Customer) AND
+             ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"])
+          THEN
+            "Sales Posting" := TRUE
+          ELSE
+            "Sales Posting" := FALSE;
+      END;
+    END;
+
+    PROCEDURE CalcJobTotalCostLCY@5026006(VAR Rec@5025850 : Record 81);
+    BEGIN
+      WITH Rec DO BEGIN
+        // START psa001.DWA
+        IF NOT "Balance Posting" THEN BEGIN
+        // STOP psa001.DWA
+          IF ("Currency Code" <> '') AND
+             ("VAT %" <> 0)
+          THEN BEGIN
+            VALIDATE("Job Total Cost (LCY)",ROUND("Amount (LCY)" / (1 + "VAT %" / 100)));
+          END ELSE BEGIN
+            VALIDATE("Job Total Cost (LCY)","Amount (LCY)" - "VAT Amount (LCY)");
+          END;
+        // START psa001.DWA
+        END ELSE BEGIN
+          IF ("Currency Code" <> '') AND
+             ("Bal. VAT %" <> 0)
+          THEN BEGIN
+            VALIDATE("Job Total Cost (LCY)",ROUND("Amount (LCY)" / (1 + "Bal. VAT %" / 100)));
+          END ELSE BEGIN
+            VALIDATE("Job Total Cost (LCY)","Amount (LCY)" + "Bal. VAT Amount");
+          END;
+        END;
+        // STOP psa001.DWA
+      END;
+    END;
+
+    [External]
+    PROCEDURE JobTaskIsSet@5026005(Rec@5025850 : Record 81) : Boolean;
+    BEGIN
+      WITH Rec DO
+        // Start psa001.mr
+        EXIT(("Job No." <> '') AND ("Work Package Code" <> '') AND ("Account Type" = "Account Type"::"G/L Account"));
+        // Stop psa001.mr
+    END;
+
+    PROCEDURE TestfieldDateT953@5026002(VAR Rec@5025851 : Record 953;RunTrigger@5025850 : Boolean);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF NOT RunTrigger THEN
+          EXIT;
+
+        // START PSA044.stw
+        TESTFIELD(Date);
+        // STOP PSA044.stw
+      END;
+    END;
+
+    PROCEDURE CheckDate@5026001(VAR Rec@5025853 : Record 953;VAR xRec@5025852 : Record 953;CurrFieldNo@5025851 : Integer);
+    VAR
+      TimeSheetDetailLoc@5025850 : Record 952;
+      TimeSheetHeader@5025854 : Record 950;
+    BEGIN
+      // START PSA044.stw
+      GetTimeSheetHeader(Rec,TimeSheetHeader);
+      IF Rec.Date = 0D THEN BEGIN
+        EXIT;
+      END;
+      WITH Rec DO BEGIN
+        IF (Date < TimeSheetHeader."Starting Date") OR
+           (Date > TimeSheetHeader."Ending Date")
+        THEN BEGIN
+          ERROR(C_PSA_FieldBetweenMinMaxErr,FIELDCAPTION(Date),TimeSheetHeader."Starting Date",TimeSheetHeader."Ending Date");
+        END;
+
+        TimeSheetDetailLoc.RESET;
+        TimeSheetDetailLoc.SETRANGE("Time Sheet No.","No.");
+        TimeSheetDetailLoc.SETRANGE("Time Sheet Line No.","Time Sheet Line No.");
+        TimeSheetDetailLoc.SETRANGE(Date,Date);
+        IF TimeSheetDetailLoc.ISEMPTY THEN BEGIN
+          IF NOT CONFIRM(C_PSA_NoTimeEnteredQst,FALSE,Date) THEN BEGIN
+            ERROR('');
+          END;
+        END;
+        // STOP PSA044.stw
+      END;
+    END;
+
+    LOCAL PROCEDURE GetTimeSheetHeader@5026000(VAR Rec@5025852 : Record 953;VAR TimeSheetHeader@5025850 : Record 950);
+    BEGIN
+      // START PSA044.stw
+      Rec.TESTFIELD("No.");
+      TimeSheetHeader.GET(Rec."No.");
+      TimeSheetHeader.TESTFIELD("Starting Date");
+      TimeSheetHeader.TESTFIELD("Ending Date");
+      // STOP PSA044.stw
+    END;
+
+    LOCAL PROCEDURE CalcQty@5025999(BaseQty@5025854 : Decimal;VAR Rec@5025850 : Record 5207) : Decimal;
+    BEGIN
+      Rec.TESTFIELD("Qty. per Unit of Measure");
+      EXIT(ROUND(BaseQty / Rec."Qty. per Unit of Measure",0.00001));
+    END;
+
+    PROCEDURE InitPrintInCustDoc@5025998(VAR Rec@5025850 : Record 953);
+    VAR
+      JobSetup@5025851 : Record 315;
+    BEGIN
+      WITH Rec DO BEGIN
+        // START PSA057.stw
+        JobSetup.GET;
+        "Print in Customer Doc." := JobSetup."Default Print In Cust. Doc.";
+        // STOP PSA057.stw
+      END;
+    END;
+
+    PROCEDURE FillEfficiencyDateT210@5026028(VAR Rec@5025851 : Record 210;CurrFieldNo@5025850 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        //start psa036.mr
+        IF (Type = Type::Resource) AND (CurrFieldNo = 4) THEN BEGIN
+          "Efficiency Date" := "Posting Date";
+        //stop psa036.mr
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckCodeWorkTypeCodeT1012@5026035(VAR Rec@5025858 : Record 1012;VAR xRec@5025857 : Record 1012;CurrFieldNo@5025856 : Integer);
+    VAR
+      workTypeLoc@5025850 : Record 200;
+      uomLoc@5025855 : Record 204;
+      resUOMLoc@5025852 : Record 205;
+      resGrUOMLoc@5025851 : Record 5025982;
+    BEGIN
+      WITH Rec DO BEGIN
+        // start psa046.ms
+        IF "Work Type Code" = '' THEN
+          EXIT;
+        workTypeLoc.GET("Work Type Code");
+        workTypeLoc.TESTFIELD("Unit of Measure Code");
+        uomLoc.GET(workTypeLoc."Invoicing Unit of Measure Code");
+
+        CASE Type OF
+          Type::Resource:
+            BEGIN
+              IF Code = '' THEN
+                EXIT;
+              IF NOT resUOMLoc.GET(Code,uomLoc.Code) THEN
+                ERROR(C_PSA_SetupResourceUnitFirstErr,Code,uomLoc.Code,"Work Type Code");
+            END;
+          Type::"Group(Resource)":
+            BEGIN
+              IF Code = '' THEN
+                EXIT;
+              IF NOT resGrUOMLoc.GET(Code,uomLoc.Code) THEN
+                ERROR(C_PSA_SetupResGroupUnitFirstErr,Code,uomLoc.Code,"Work Type Code");
+            END;
+        END;
+        // stop psa046.ms
+      END;
+    END;
+
+    [EventSubscriber(Page,201,OnBeforeOpenPage)]
+    LOCAL PROCEDURE CheckUserAndSetJournalOnOpenJobJournal@5026020(VAR JobJournalLine@5025850 : Record 210;VAR CurrentJnlBatchName@5025851 : Code[10]);
+    VAR
+      JobJournalBatch@5025852 : Record 237;
+      JobJnlManagement@5025854 : Codeunit 1020;
+      Handled@5025853 : Boolean;
+      JnlSelected@5025855 : Boolean;
+    BEGIN
+      // START PSA082.stw
+      OnBeforeCheckUserAndSetJournalOnOpenJobJournal(JobJournalLine,CurrentJnlBatchName,Handled);
+      IF Handled THEN BEGIN
+        EXIT;
+      END;
+
+      JobJnlManagement.TemplateSelection(PAGE::"Job Journal",FALSE,JobJournalLine,JnlSelected);
+      JobJournalBatch.RESET;
+      JobJournalBatch.SETRANGE("User ID",USERID);
+      JobJournalLine.FILTERGROUP := 2;
+      IF JobJournalLine.GETFILTER("Journal Template Name") <> '' THEN BEGIN
+        JobJournalBatch.SETRANGE("Journal Template Name",JobJournalLine.GETRANGEMAX("Journal Template Name"));
+      END ELSE BEGIN
+        IF JobJournalLine."Journal Template Name" <> '' THEN BEGIN
+          JobJournalBatch.SETRANGE("Journal Template Name",JobJournalLine."Journal Template Name");
+        END;
+      END;
+      IF JobJournalBatch.FINDFIRST THEN BEGIN
+        CurrentJnlBatchName := JobJournalBatch.Name;
+      END ELSE BEGIN
+        JobJournalLine.FILTERGROUP := 0;
+        ERROR(C_PSA_NoJournalErr,USERID);
+      END;
+      JobJournalLine.FILTERGROUP := 0;
+      // STOP PSA082.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckUserAndSetJournalOnOpenJobJournal@5026044(VAR JobJournalLine@5025850 : Record 210;VAR CurrentJnlBatchName@5025851 : Code[10];VAR Handled@5025853 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnTestStatusForCompletionInJob@5025887(VAR JobVar@5025850 : Record 167);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dm   David Maravic
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      MS   Matthias Schubert
+      DDE  Daniel Detzel
+      fsc  Florian Schnitzer
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2018-02-08  dm   1885         Created
+                                        - contains Subscribers from Job&Resource objects
+                                        - Documentation transferred and renumbered
+                                        from the corresponding change from various objects
+                                        - Due to new event logic and functionality of the customisations,
+                                        multiple standard functions copied from T 39
+      001 2018-02-08       1885         Old descriptions
+      002 2016-12-14  mr                upgrade to NAV2017
+      003 31.01.12    ms   2            new field "Base Unit of Measure"
+                                          OnInsert: set "Base Unit of Measure" if it is empty and there is a default in ResSetup
+                                          OnDelete: delete also the Resource Group Units of Measure
+      004 2014-03-07  stw  92           Delete Resource from Resource Team
+      005 2014-02-26  stw  367          Delete Job To-Do
+      006 2017-06-07  fsc  1550         Fields added: 5025850 "Week", 5025851 "Year"
+      007 2014-03-14  stw  357          Responsibility Center
+      008 2013-07-24  mr                BugFix: Fields were not filled: "Creation UserID", "Last UserID Modified"
+      009 2016-10-07  mr   1307         new fields
+                                        5025910 Maintenance
+                                        50259Status Checking Mand. Fields
+                                        5025912 Blocked By
+                                        5025913 Blocked (User)
+      010 2015-04-30  stw  619          New Fields - 5025880 "Planning Direction", 5025881 "Fixed Starting Date", 5025882 "Fixed Ending Date"
+                                        Some Variable Local; DimensionIntegration reworked
+      011 2014-05-23  mr   475          Delete JobBudCalcDefaults
+      012 2013-12-24  stw  371          Delete Job Account Entries
+      013 2013-04-11  stw  129          GLSetup.get in CreateIntegrationDimFromTempl (If external Call )/IC Handling in OnRename
+      014 2015-08-26  stw  842          Extended Planning
+      015 2015-01-26  mr   683          unblock active PSP by changing status from completed into Order
+      016 2017-04-10  tst  1392         EVA Module
+                                        new fieldsClosing Date,Use EVAEVA, Calculation Level
+      017 2015-07-16  mr   814          New function ChangeCompletePSPtoOrder
+      018 2014-07-22  mr   511          Transfer SalesBlocking into PSPLines by Validate in PSP-Header
+      019 2016-07-19  stw  1260         New Fields Salesperson Code + Salesperson Name
+      020 2014-06-06  stw  469          Team Filter in Time Postings
+      021 2016-08-24  stw  1291         Performance
+      022 2016-07-14  mr   1255         test on payment plan + pre payment plan
+      023 2015-02-05  msc  701          Code changed + Global UserSetup deleted
+      024 2015-04-15  mr   750          New fields - 5025865 Responsible Name , 5025866 Responsible Substitute Name
+      025 2016-12-27  mr   1348         Fill "Project Manager" automatically
+      026 2018-02-19  dm   1885         Multiple lines of code moved to subscriber object (CU 5025752, 5025977)
+      027 2012-01-30  ms   2            check of "Unit of Measure Code"
+      028 2016-05-15  mr   1286         AutoCloseFunction: jobLib.CloseResPrices
+      029 2012-02-01  ms   2            NAV-Standard field 5 "Unit Price" renamed to "Unit Price (Base)", check of combination Code - "Work Type Code"
+      030 2016-05-15  mr   1286         new function TestUnitCostZero, AutoCloseFunction: jobLib.CloseResCosts
+      031 2009-09-18  rd   3238         New Fields "Personal Cost Rate","Personal Cost %","Personal Ovhd. Costs"
+      032 2012-02-13  MS                suggest Qty. per UOM
+      033 2017-03-23  mr   1511         No auto Budget connection for Sales Postings
+      034 2017-09-29  stw  1717         New Publisher Call on Connect Budget Line
+      035 2013-08-13  mr   218          PSP-Line Dim by TimeStamp
+      036 2015-01-21  mr   669          Start/Enddate in ResCost
+      037 2005-08-19  mr   ST7-0065     Individual "Direct Unit Cost" from PSP_Budget-Lines
+                                        New Field "Manual Job Direct Unit Cost"
+      038 2010-12-10  mr   3335         New Option in TableName "Work Package"
+                                        Field No: TabRelation enlarged for Work Package
+      039 04.04.13    dde  128          New fields
+      040 2015-02-03  mr   698          BugFix: Clear PSP-Line + BudgetLine Reference by changing the job no.
+      041 2014-06-10  stw  469          Job Team Filter
+      042 2015-06-12  dde  790          new field: - 5025885 "Job Description"
+      043 2017-09-29  stw  1717         New Publisher On Connect With BudgetLine
+      044 2014-05-16  stw  467          Date Handling
+      046 01.02.12    ms   2            NAV-Standard field 6 "Unit Price" renamed to "Unit Price (Base)"
+                                        check of combination Code - "Work Type Code"
+      047 2013-09-13  mr   121          Delete JobContact
+      048 2006-02.02  ms   ST7-0106     New Code in OnInsert:
+                                        If the new record means an relation between Contact and Customer then modify all Jobs of
+                                        the Customer (add the Job."Bill-to Contact No. (Cust.)")
+      049 18.08.11    mr   3378         New fields and keys
+      050 2013-01-15  mr   112          new fields
+      051 2005-09-26  mr   ST7-0056     German Caption for "Job Time Ledger Entry", Dim for WorkPaket, Define Phase Code,Task Code,Step Code, Work Type Code from ServItemLine, Check Job and WP,
+                                        Field "Job No.": ValidateTableRelation=NO
+      052 2014-06-17  mr   482          avoid deletion of posted Documents
+      053 2017-02-14  mr   1459         Application Area deactivated
+      054 2009-09-18  rd   3238         New Fields "Personal Cost Rate","Personal Cost %","Personal Ovhd. Costs"
+      055 2016-08-15  mr   1286         OnNewRecord: No Validation of the Costs because of new Test on UnitCost <>0
+      056 2014-05-16  stw  467          Call SetupNewLine
+      057 2014-04-09  stw  683          Fill Print In Customer Doc. from Setup
+      058 2018-03-22  tl   1845         add check to finish
+      058 2018-04-03  stw  1910         Delete Open Task - Table
+      059 2018-05-28  stw  1851         New Publisher
+      060 2018-06-08  dm   1970         New subscriber OnAfterCopyFieldsFromZDELineToJobTimeJournalLineC5025972
+      061 2018-06-22  stw  1991         Move Deletion of Job Contacts to new Codeunit
+      062 2018-09-10  psc  1952         Functions added:
+                                        - FillJobNoOnAfterAccountNoOnValidateGetFAAccount
+                                        - FillJobNoOnAfterAccountNoOnValidateGetFABalAccount
+                                        - FillJobNoOnMoveFALedgerEntryToGenJnlLine
+                                        - FillFATotalCostOnAfterCopyFieldsFromJnlLineToLedgEntry
+                                        - PostJobLedgerEntryOnInsertFALedgerEntry
+                                        - AddFixedAssetToDimSetOnAfterCreateDimTableIDs
+                                        - FillJoNoOnAfterCopyFromGenJnlLine
+                                        - FillJobNoOnAfterCopyFromFACard
+      063 2018-09-14  stw  2063         New Subscriber: ValidateEmailOnValidateEMailinResource
+      064 2018-09-20  stw  PSAQS        Standardfieldname in Resource Cost - Change in Subscriber necessary
+                                        Renamed Subscribers according to MBS Guide
+      065 2018-09-26  stw  2079         CreateDimFromJobJournal Deleted, use (now global) standardfunction
+      066 2018-11-08  stw  BF           On Update Job Team Setup, check if Resource is used in the corresponding Field
+      067 2019-01-29  dm   2164         OnAfterDeleteT167 spllited - new subscribers created:
+                                        - DeletePSPHeaderOnAfterDeleteJob
+                                        - DeleteJobEvaluationBookOnAfterDeleteJob
+                                        - DeleteIntegrationDimsOnAfterDeleteJob
+                                        - DeleteJobBudgetCalcDefaultsOnAfterDeleteJob
+                                        - DeleteJobPaymentPlanningEntryOnAfterDeleteJob
+                                        - DeleteJobTeamSetupOnAfterDeleteJob
+                                        - DeletePSPJobTextLineOnAfterDeleteJob
+                                        - DeleteJobICPartnerInfoForAllCompaniesOnAfterDeleteJob
+                                        - DeleteMyJobOnAfterDeleteJob
+                                        - DeletePSAJobAccountEntryOnAfterDeleteJob
+
+                                        Subscribers renamed:
+                                        - DeleteResICPartnerAfterDeleteT152 -> DeleteResICPartnerAfterDeleteResourceGroup
+                                        - DeleteResGrpUnitOfMeasureAfterDeleteT152 -> DeleteResGrpUnitOfMeasureAfterDeleteResourceGroup
+                                        - DeleteResTeamMembersAfterDeleteT156 -> DeleteResTeamMembersAfterDeleteResource
+                                        - OnBeforeDeleteT167 -> CheckRespCenterOnBeforeDeleteJob
+                                        - OnAfterDeleteT210 -> DeleteJournalCommentOnAfterDeleteJobJournal
+                                        - OnBeforeDeleteT6650 -> PreventDeleteOnBeforeDeleteReturnShipmentHeader
+                                        - OnBeforeDeleteT6660 -> PreventDeleteOnBeforeDeleteReturnReceiptHeader
+      068 2019-03-06  stw  2194        Handle CreateJobDim from Job-Insertion (If a filter on Customer No. is set, eg).
+      069 2019-03-20  dm   2203         Corrected modification for subscriber structure
+      070 2012-04-07  mr                Use project Form ID
+      071 2006-10-17  mr   1078         TextCaption for JobBudgetLine
+      072 2014-05-09  mr   395          Fill STandardfield ResourceNo by ResNo of TimeSheetLine
+      073 2017-04-05  stw  1524         Allow TE for Jobs in Status Quote (Based on Setup)
+      074             mr   2021         OnFormat in "Entry Type"
+      075 01.03.13    mr   117          SetTransferJobRef
+      076 2005-08-19  mr   ST7-0080     Reservation for JobShipmentLine (Internal JobOrderLine)
+      077 2019-03-27  mr                Fix OnAfterValidateDemandOrderNoT5520
+      078 2019-06-07  mr                PSA016 position changed
+      079 2019-06-14  stw  2249         Moved Function from Standard CU to PSA CU
+      080 2019-06-21  dm   2235         New subscriber: TransferJobDocumentPrintOnAfterTransferFieldstToExtTextLine
+      081 2019-06-24  stw  2249         Check Field Length on Transfers
+      082 2019-07-17  stw  2266         New Function CheckUserAndSetJournalOnOpenJobJournal
+      083 2019-07-25  mr                BugFix: ErrorMessage in Subscriber OnAfterValidateBaseUnitOFMeasureT5218 corrected
+      084 2019-07-25  stw               Use Only Global Text Constants with new names.
+      085 2020-01-08  stw  2487         Check in CloseJob has wrong job status
+      086 2021-05-31  dm   3253         Prevent Negative Whse Adjustment by Purch Receipt if Job Posting with inventory
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     153          Extend Status with Lost
+                              54           Don't Calculate price based on Direct unit cost (LCY)
+      002 2022-03-18  stw     Mail         Add indirect permission for Dimension Value
+      003 2022-11-07  stw                  Set Info to skip blocked Check on closing the job
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS197  2021-02-02  DAKO    200043730    Transfer Responsibility Center from Template
+      002 HIS     2023-11-21  DAKO                 No Quote Check Job finish
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,159 @@
+OBJECT Page 5056373 Time Planning List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.12.03;
+    Time=00:55:15;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=ZeitplanungsÅbersicht;
+               ENU=Scheduling List];
+    SourceTable=Table5056320;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Personalnr.;
+                           ENU=Employee No.];
+                SourceExpr="Employee No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Tagesdatum;
+                           ENU=Current Date];
+                SourceExpr="Current Date";
+                ImplicitType=Date }
+
+    { 45  ;2   ;Field     ;
+                CaptionML=[DEU=Wochentag;
+                           ENU=Weekday];
+                SourceExpr=Weekday;
+                ImplicitType=Text30 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=Name;
+                ImplicitType=Text50 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag;
+                           ENU=Absent Day];
+                SourceExpr="Absent Day";
+                ImplicitType=Text10 }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=ZK Fehltag 1;
+                           ENU=TA No. Absent Day 1];
+                SourceExpr="TA No. Absent Day 1";
+                ImplicitType=Code10 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenbeschr. Fehltag 1;
+                           ENU=TA Descr. Absent Day 1];
+                SourceExpr="TA Descr. Absent Day 1";
+                ImplicitType=Text10 }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenzeichen Fehltag 1;
+                           ENU=TA Char. Absent Day 1];
+                SourceExpr="TA Char. Absent Day 1";
+                ImplicitType=Text1 }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=ZK Fehltag 2;
+                           ENU=TA No. Absent Day 2];
+                SourceExpr="TA No. Absent Day 2";
+                ImplicitType=Code10 }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenbeschr. Fehltag 2;
+                           ENU=TA Descr. Absent Day 2];
+                SourceExpr="TA Descr. Absent Day 2";
+                ImplicitType=Text10 }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenzeichen Fehltag 2;
+                           ENU=TA Char. Absent Day 2];
+                SourceExpr="TA Char. Absent Day 2";
+                ImplicitType=Text1 }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjektnr. Zeitobjekt;
+                           ENU=Day Object No. - Time Object];
+                SourceExpr="Day Object No. - Time Object";
+                ImplicitType=Code10 }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjektbeschr. Zeitobjekt;
+                           ENU=Day Object Descr. - Time Obj.];
+                SourceExpr="Day Object Descr. - Time Obj.";
+                ImplicitType=Text10 }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjektnr. Vorgabe;
+                           ENU=Day Object No. - Default];
+                SourceExpr="Day Object No. - Default";
+                ImplicitType=Code10 }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjektbeschr. Vorgabe;
+                           ENU=Day Object Descr. - Default];
+                SourceExpr="Day Object Descr. - Default";
+                ImplicitType=Text10 }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjektnr. geplant;
+                           ENU=Day Object No. - Planned];
+                SourceExpr="Day Object No. - Planned";
+                ImplicitType=Code10 }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjektbeschr. geplant;
+                           ENU=Day Object Descr. - Planned];
+                SourceExpr="Day Object Descr. - Planned";
+                ImplicitType=Text10 }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjektnr. verarbeitet;
+                           ENU=Day Object No. - Processed];
+                SourceExpr="Day Object No. - Processed";
+                ImplicitType=Code10 }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjektbeschr. verarbeitet;
+                           ENU=Day Object Descr. - Processed];
+                SourceExpr="Day Object Descr. - Processed";
+                ImplicitType=Text10 }
+
+    { 38  ;2   ;Field     ;
+                CaptionML=[DEU=Alternativennr.;
+                           ENU=Alternative No.];
+                SourceExpr="Alternative No.";
+                ImplicitType=Code10 }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Alternativenbeschr.;
+                           ENU=Alternative Description];
+                SourceExpr="Alternative Description";
+                ImplicitType=Text10 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

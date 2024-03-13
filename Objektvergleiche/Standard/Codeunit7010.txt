@@ -1,0 +1,2119 @@
+OBJECT Codeunit 7010 Purch. Price Calc. Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03,ZPE13.00.31,PSA14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GLSetup@1008 : Record 98;
+      Item@1000 : Record 27;
+      SKU@1001 : Record 5700;
+      Vend@1012 : Record 23;
+      ResCost@1009 : Record 202;
+      Currency@1007 : Record 4;
+      TempPurchPrice@1002 : TEMPORARY Record 7012;
+      TempPurchLineDisc@1004 : TEMPORARY Record 7014;
+      LineDiscPerCent@1022 : Decimal;
+      Qty@1021 : Decimal;
+      QtyPerUOM@1016 : Decimal;
+      VATPerCent@1019 : Decimal;
+      PricesInclVAT@1017 : Boolean;
+      VATBusPostingGr@1015 : Code[20];
+      PricesInCurrency@1014 : Boolean;
+      PriceInSKU@1003 : Boolean;
+      CurrencyFactor@1013 : Decimal;
+      ExchRateDate@1011 : Date;
+      FoundPurchPrice@1020 : Boolean;
+      DateCaption@1010 : Text[30];
+      Text000@1024 : TextConst 'DEU=%1 ist geringer als %2 in der Tabelle %3.;ENU=%1 is less than %2 in the %3.';
+      Text001@1006 : TextConst 'DEU=Der %1 in der Tabelle %2 muss dem aus der Tabelle %3 entsprechen.;ENU=The %1 in the %2 must be same as in the %3.';
+      _KFW_@5048750 : Boolean;
+      TempPurchCondLinePrice@5048756 : TEMPORARY Record 5048901;
+      TempPurchCondLineLineDisc@5048755 : TEMPORARY Record 5048901;
+      TempPurchPriceDiscCalcLine0@5048757 : TEMPORARY Record 5048902;
+      PurchaseLib@5048751 : Codeunit 5048883;
+      PurchPriceLib@5048760 : Codeunit 5048889;
+      PurchPriceCalcLib@5048752 : Codeunit 5048888;
+      CalledRecursiveForItemPriceGr@5048758 : Boolean;
+      QtyItemPriceGrp@5048753 : Decimal;
+      QtyItemPriceGrpIsSet@5048754 : Boolean;
+      C_KFW_ParamNegativeErr@5048800 : TextConst 'DEU=Interner Fehler in Codeunit 7010, Funktion %1: Der Parameter %2 ist negativ (%3).;ENU=Internal error in codeunit 7010, function %1: Parameter %2 is negative (%3).';
+      C_KFW_ParamZeroErr@5048801 : TextConst 'DEU=Interner Fehler in Codeunit 7010, Funktion %1: Der Parameter %2 ist null.;ENU=Internal error in codeunit 7010, function %1: Parameter %2 is zero.';
+      C_KFW_ParamBlankErr@5048802 : TextConst 'DEU=Interner Fehler in Codeunit 7010, Funktion %1: Der Parameter %2 ist leer.;ENU=Internal error in codeunit 7010, function %1: Parameter %2 is blank.';
+      C_KFW_ParamFieldBlankErr@5048803 : TextConst 'DEU=Interner Fehler in Codeunit 7010, Funktion %1: Das Feld %2 von Parameter %3 ist leer.;ENU=Internal error in codeunit 7010, function %1: Field %2 of parameter %3 is blank.';
+      _PSA_@5025850 : Boolean;
+      Resource@5025851 : Record 156;
+      TempResPurchPrice@5025852 : TEMPORARY Record 5025888;
+
+    [External]
+    PROCEDURE FindPurchLinePrice@2(VAR PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39;CalledByFieldNo@1002 : Integer);
+    VAR
+      _KFWLoc_@5048757 : Boolean;
+      QtyTotalItemLoc@5048755 : Decimal;
+    BEGIN
+      WITH PurchLine DO BEGIN
+        SetCurrency(
+          PurchHeader."Currency Code",PurchHeader."Currency Factor",PurchHeaderExchDate(PurchHeader));
+        SetVAT(PurchHeader."Prices Including VAT","VAT %","VAT Bus. Posting Group");
+
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+        SetLineDisc("Line Discount %");
+
+        TESTFIELD("Qty. per Unit of Measure");
+        IF PricesInCurrency THEN
+          PurchHeader.TESTFIELD("Currency Factor");
+
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              // START PSA021.stw
+              TESTFIELD("No.");
+              // STOP PSA021.stw
+              Item.GET("No.");
+
+              // start kfw02.MS
+              // Vend.GET("Pay-to Vendor No.");
+              IF NOT Vend.GET("Pay-to Vendor No.") THEN BEGIN
+                Vend.INIT;
+              END;
+              // stop kfw02.MS
+
+              PriceInSKU := SKU.GET("Location Code","No.","Variant Code");
+              PurchLinePriceExists(PurchHeader,PurchLine,FALSE);
+
+              // Start kfw017.wme
+              QtyTotalItemLoc := PurchPriceCalcLib.GetTotalItemQty(PurchHeader,PurchLine);
+              SetUoM(ABS(QtyTotalItemLoc),"Qty. per Unit of Measure");
+              QtyItemPriceGrp := PurchPriceCalcLib.GetTotalItemPriceGrpQty(PurchHeader,PurchLine);
+              QtyItemPriceGrpIsSet := TRUE;
+              // Stop kfw017.wme
+
+              CalcBestDirectUnitCost(TempPurchPrice);
+              IF (FoundPurchPrice OR
+                  NOT ((CalledByFieldNo = FIELDNO(Quantity)) OR
+                       ((CalledByFieldNo = FIELDNO("Variant Code")) AND NOT PriceInSKU))) AND
+                 ("Prepmt. Amt. Inv." = 0)
+              THEN
+              // Start kfw01.MS + kfw03.MS
+              BEGIN
+              // Stop kfw01.MS + kfw03.MS
+
+                "Direct Unit Cost" := TempPurchPrice."Direct Unit Cost";
+
+                // Start kfw01.MS + kfw03.MS + kfw017.wme + KFW018.DM
+                PurchaseLib.CopyPriceUnitFromPurchPriceToPurchLine(TempPurchPrice,PurchLine);
+                PurchaseLib.SetPurchLinePriceOriginFromPurchPrice(PurchLine,TempPurchPrice);
+                // Stop kfw01.MS + kfw03.MS + kfw017.wme + KFW018.DM
+
+                // start kfw07.MS + kfw09.MS + KFW018.DM
+                PurchPriceLib.TransferPurchCondLinesToT39(
+                  PurchLine,
+                  TempPurchCondLinePrice,
+                  TempPurchPrice."Purchase Condition No.", TempPurchPrice."Reference No.",
+                  0); // 0: PurchPriceDiscLine."Line Type"::Price
+                PurchPriceLib.GetTempPurchPriceDiscCalcLine0(
+                  TempPurchPriceDiscCalcLine0,
+                  0); // 0: PurchPriceDiscLine."Line Type"::Price
+                // stop kfw07.MS + kfw09.MS + KFW018.DM
+
+              // Start kfw01.MS + kfw03.MS
+              END;
+              // Stop kfw01.MS + kfw03.MS
+
+              // Start kfw017.wme
+              QtyItemPriceGrp := 0;
+              QtyItemPriceGrpIsSet := FALSE;
+              // Stop kfw017.wme
+            END;
+      // start psa17.mr
+          Type::Resource:
+            BEGIN
+              // START PSA021.stw
+              TESTFIELD("No.");
+              // STOP PSA021.stw
+              Resource.GET("No.");
+              Vend.GET("Pay-to Vendor No.");
+              PurchLineResPriceExists(PurchHeader,PurchLine,FALSE);
+              CalcBestResDirectUnitCost(TempResPurchPrice);
+
+              IF FoundPurchPrice THEN
+                // start psa20.ms
+                // "Direct Unit Cost" := TempResPurchPrice."Direct Unit Cost (Base)";
+                "Direct Unit Cost" := TempResPurchPrice."Direct Unit Cost (Base)" * "Qty. per Unit of Measure";
+                // start psa20.ms
+            END;
+      // stop psa17.mr
+        END;
+        OnAfterFindPurchLinePrice(PurchLine,PurchHeader,TempPurchPrice,CalledByFieldNo);
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindItemJnlLinePrice@3(VAR ItemJnlLine@1000 : Record 83;CalledByFieldNo@1001 : Integer);
+    BEGIN
+      WITH ItemJnlLine DO BEGIN
+        TESTFIELD("Qty. per Unit of Measure");
+        SetCurrency('',0,0D);
+        SetVAT(FALSE,0,'');
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+
+        Item.GET("Item No.");
+        PriceInSKU := SKU.GET("Location Code","Item No.","Variant Code");
+
+        FindPurchPrice(
+          TempPurchPrice,'',"Item No.","Variant Code",
+          "Unit of Measure Code",'',"Posting Date",FALSE,
+
+          // Start kfw04.MS + kfw07.MS + kfw017.wme
+          '', // Responsibility Center
+          TempPurchCondLinePrice,
+          Item."Purch. Price Group");
+          // Stop kfw04.MS + kfw07.MS + kfw017.wme
+
+        OnFindItemJnlLinePriceOnBeforeCalcBestDirectUnitCost(ItemJnlLine,TempPurchPrice);
+        CalcBestDirectUnitCost(TempPurchPrice);
+
+        IF FoundPurchPrice OR
+           NOT ((CalledByFieldNo = FIELDNO(Quantity)) OR
+                ((CalledByFieldNo = FIELDNO("Variant Code")) AND NOT PriceInSKU))
+        THEN
+          "Unit Amount" := TempPurchPrice."Direct Unit Cost";
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindReqLinePrice@9(VAR ReqLine@1000 : Record 246;CalledByFieldNo@1001 : Integer);
+    VAR
+      VendorNo@1002 : Code[20];
+      IsHandled@1003 : Boolean;
+    BEGIN
+      WITH ReqLine DO
+        IF Type = Type::Item THEN BEGIN
+          IF NOT Vend.GET("Vendor No.") THEN
+            Vend.INIT
+          ELSE
+            IF Vend."Pay-to Vendor No." <> '' THEN
+              IF NOT Vend.GET(Vend."Pay-to Vendor No.") THEN
+                Vend.INIT;
+          IF Vend."No." <> '' THEN
+            VendorNo := Vend."No."
+          ELSE
+            VendorNo := "Vendor No.";
+
+          SetCurrency("Currency Code","Currency Factor","Order Date");
+          SetVAT(Vend."Prices Including VAT",0,'');
+          SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+
+          TESTFIELD("Qty. per Unit of Measure");
+          IF PricesInCurrency THEN
+            TESTFIELD("Currency Factor");
+
+          // START PSA021.stw
+          TESTFIELD("No.");
+          // STOP PSA021.stw
+
+          Item.GET("No.");
+          PriceInSKU := SKU.GET("Location Code","No.","Variant Code");
+
+          IsHandled := FALSE;
+          OnBeforeFindReqLinePrice(TempPurchPrice,ReqLine,IsHandled);
+          IF NOT IsHandled THEN
+            FindPurchPrice(
+              TempPurchPrice,VendorNo,"No.","Variant Code",
+              "Unit of Measure Code","Currency Code","Order Date",FALSE,
+
+              // Start kfw04.MS + kfw07.MS + kfw017.wme
+              '', // Responsibility Center
+              TempPurchCondLinePrice,
+              Item."Purch. Price Group");
+              // Stop kfw04.MS + kfw07.MS + kfw017.wme
+
+          CalcBestDirectUnitCost(TempPurchPrice);
+
+          IF FoundPurchPrice OR
+             NOT ((CalledByFieldNo = FIELDNO(Quantity)) OR
+                  ((CalledByFieldNo = FIELDNO("Variant Code")) AND NOT PriceInSKU))
+          THEN
+          // Start kfw01.MS
+          BEGIN
+          // Stop kfw01.MS
+
+            "Direct Unit Cost" := TempPurchPrice."Direct Unit Cost";
+
+            // Start kfw01.MS + KFW018.DM
+            PurchaseLib.CopyPriceUnitFromPurchPriceToReqLine(ReqLine,TempPurchPrice);
+          END
+          // Stop kfw01.MS + KFW018.DM
+
+        END;
+
+      OnAfterFindReqLinePrice(ReqLine,TempPurchPrice,CalledByFieldNo);
+    END;
+
+    [External]
+    PROCEDURE FindPurchLineLineDisc@14(VAR PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39);
+    VAR
+      _KFWLoc_@5048757 : Boolean;
+      TotalItemQtyLoc@5048755 : Decimal;
+    BEGIN
+      WITH PurchLine DO BEGIN
+
+        // start kfw07.MS
+        // SetCurrency(PurchHeader."Currency Code",0,0D);
+        SetCurrency(PurchHeader."Currency Code",PurchHeader."Currency Factor",PurchHeaderExchDate(PurchHeader));
+        // stop kfw04.MS
+
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+
+        TESTFIELD("Qty. per Unit of Measure");
+
+        IF Type = Type::Item THEN BEGIN
+          PurchLineLineDiscExists(PurchHeader,PurchLine,FALSE);
+
+          // Start kfw017.wme
+          TotalItemQtyLoc := PurchPriceCalcLib.GetTotalItemQty(PurchHeader,PurchLine);
+          SetUoM(ABS(TotalItemQtyLoc),"Qty. per Unit of Measure");
+          // Stop kfw017.wme
+
+          CalcBestLineDisc(TempPurchLineDisc);
+
+          "Line Discount %" := TempPurchLineDisc."Line Discount %";
+
+          // start kfw08.MS + KFW018.DM
+          PurchaseLib.SetPurchLineLineDiscOriginFromPurchLineDisc(PurchLine, TempPurchLineDisc);
+          // stop kfw08.MS + KFW018.DM
+
+          // start kfw07.MS + kfw09.MS + KFW018.DM
+          PurchPriceLib.TransferPurchCondLinesToT39(
+            PurchLine,
+            TempPurchCondLineLineDisc,
+            TempPurchLineDisc."Purchase Condition No.", TempPurchLineDisc."Reference No.",
+            1); // 1: PurchPriceDiscLine."Line Type"::"Line Discount"
+          PurchPriceLib.GetTempPurchPriceDiscCalcLine0(
+            TempPurchPriceDiscCalcLine0,
+            1); // 1: PurchPriceDiscLine."Line Type"::"Line Discount"
+          // stop kfw07.MS + kfw09.MS + KFW018.DM
+
+        END;
+
+        OnAfterFindPurchLineLineDisc(PurchLine,PurchHeader,TempPurchLineDisc);
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindStdItemJnlLinePrice@17(VAR StdItemJnlLine@1000 : Record 753;CalledByFieldNo@1001 : Integer);
+    BEGIN
+      WITH StdItemJnlLine DO BEGIN
+        TESTFIELD("Qty. per Unit of Measure");
+        SetCurrency('',0,0D);
+        SetVAT(FALSE,0,'');
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+
+        // START PSA021.stw
+        TESTFIELD("Item No.");
+        // STOP PSA021.stw
+
+        Item.GET("Item No.");
+        PriceInSKU := SKU.GET("Location Code","Item No.","Variant Code");
+
+        FindPurchPrice(
+          TempPurchPrice,'',"Item No.","Variant Code",
+          "Unit of Measure Code",'',WORKDATE,FALSE,
+
+          // Start kfw04.MS + kfw07.MS + kfw017.wme
+          '', // Responsibility Center
+          TempPurchCondLinePrice,
+          Item."Purch. Price Group");
+          // Stop kfw04.MS + kfw07.MS + kfw017.wme
+
+        CalcBestDirectUnitCost(TempPurchPrice);
+
+        IF FoundPurchPrice OR
+           NOT ((CalledByFieldNo = FIELDNO(Quantity)) OR
+                ((CalledByFieldNo = FIELDNO("Variant Code")) AND NOT PriceInSKU))
+        THEN
+          "Unit Amount" := TempPurchPrice."Direct Unit Cost";
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindReqLineDisc@4(VAR ReqLine@1000 : Record 246);
+    VAR
+      IsHandled@1001 : Boolean;
+    BEGIN
+      WITH ReqLine DO BEGIN
+
+        // start kfw07.MS
+        // SetCurrency("Currency Code",0,0D);
+        SetCurrency("Currency Code","Currency Factor","Order Date");
+        // stop kfw07.MS
+
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+
+        TESTFIELD("Qty. per Unit of Measure");
+
+        IF Type = Type::Item THEN BEGIN
+          IsHandled := FALSE;
+          OnBeforeFindReqLineDisc(ReqLine,TempPurchLineDisc,IsHandled);
+          IF NOT IsHandled THEN
+            FindPurchLineDisc(
+              TempPurchLineDisc,"Vendor No.","No.","Variant Code",
+              "Unit of Measure Code","Currency Code","Order Date",FALSE,
+              "Qty. per Unit of Measure",ABS(Quantity)
+
+            // start kfw04.MS + kfw07.MS
+            , '', // "Responsibility Center"
+            TempPurchCondLineLineDisc,
+            ReqLine."Direct Unit Cost"
+            // stop kfw04.MS + kfw07.MS
+          );
+
+          OnAfterFindReqLineDisc(ReqLine);
+          CalcBestLineDisc(TempPurchLineDisc);
+
+          "Line Discount %" := TempPurchLineDisc."Line Discount %";
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcBestDirectUnitCost@1(VAR PurchPrice@1000 : Record 7012);
+    VAR
+      BestPurchPrice@1002 : Record 7012;
+      _KFWLoc_@5048750 : Boolean;
+      bestPriceSetLoc@5048751 : Boolean;
+      MinQtyOKLoc@5048752 : Boolean;
+      IsHandled@1001 : Boolean;
+      BestPurchPriceFound@1003 : Boolean;
+    BEGIN
+      WITH PurchPrice DO BEGIN
+        FoundPurchPrice := FIND('-');
+
+        // start kfw13.SHI
+        bestPriceSetLoc := FALSE;
+        // stop kfw13.SHI
+
+        IF FoundPurchPrice THEN
+          REPEAT
+            // Start kfw017.wme
+            // IF IsInMinQty("Unit of Measure Code","Minimum Quantity") THEN BEGIN
+            IF (Type = Type::"Item Price Group") AND QtyItemPriceGrpIsSet THEN BEGIN
+              // Price is for item price group and total quantity of item price group is set
+              MinQtyOKLoc := IsInPriceGrpMinQty("Unit of Measure Code","Minimum Quantity");
+            END ELSE BEGIN
+              MinQtyOKLoc := IsInMinQty("Unit of Measure Code","Minimum Quantity");
+            END;
+            IF MinQtyOKLoc THEN BEGIN
+            // Stop kfw017.wme
+
+              ConvertPriceToVAT(
+                Vend."Prices Including VAT",Item."VAT Prod. Posting Group",
+                Vend."VAT Bus. Posting Group","Direct Unit Cost");
+              ConvertPriceToUoM("Unit of Measure Code","Direct Unit Cost");
+              ConvertPriceLCYToFCY("Currency Code","Direct Unit Cost");
+
+              // start kfw07.MS
+              IF "Purchase Condition No." <> '' THEN BEGIN
+                "Direct Unit Cost" := "Direct Unit Cost (Calc.)";
+              END;
+              // stop kfw07.Ms
+
+              CASE TRUE OF
+
+                // start kfw13.SHI
+                (bestPriceSetLoc = FALSE):
+                  BEGIN
+                    BestPurchPrice := PurchPrice;
+                    bestPriceSetLoc := TRUE;
+                    // Start ZPE003.tme
+                    BestPurchPriceFound := TRUE;
+                    // Stop ZPE003.tme
+                  END;
+                // stop kfw13.SHI
+
+                ((BestPurchPrice."Currency Code" = '') AND ("Currency Code" <> '')) OR
+                ((BestPurchPrice."Variant Code" = '') AND ("Variant Code" <> '')):
+                  BEGIN
+                    BestPurchPrice := PurchPrice;
+                    BestPurchPriceFound := TRUE;
+                  END;
+                ((BestPurchPrice."Currency Code" = '') OR ("Currency Code" <> '')) AND
+
+                ((BestPurchPrice."Variant Code" = '') OR ("Variant Code" <> '')):
+                  IF (BestPurchPrice."Direct Unit Cost" = 0) OR
+
+                     (CalcLineAmount(BestPurchPrice) > CalcLineAmount(PurchPrice))
+                  THEN BEGIN
+                    BestPurchPrice := PurchPrice;
+                    BestPurchPriceFound := TRUE;
+                  END;
+              END;
+            END;
+          UNTIL NEXT = 0;
+      END;
+
+      // No price found in agreement
+      IF NOT BestPurchPriceFound THEN BEGIN
+        IsHandled := FALSE;
+        OnCalcBestDirectUnitCostOnBeforeNoPriceFound(BestPurchPrice,Item,IsHandled);
+        IF NOT IsHandled THEN BEGIN
+          PriceInSKU := PriceInSKU AND (SKU."Last Direct Cost" <> 0);
+          IF PriceInSKU THEN
+            BestPurchPrice."Direct Unit Cost" := SKU."Last Direct Cost"
+          ELSE
+            BestPurchPrice."Direct Unit Cost" := Item."Last Direct Cost";
+        END;
+        ConvertPriceToVAT(FALSE,Item."VAT Prod. Posting Group",'',BestPurchPrice."Direct Unit Cost");
+        ConvertPriceToUoM('',BestPurchPrice."Direct Unit Cost");
+        ConvertPriceLCYToFCY('',BestPurchPrice."Direct Unit Cost");
+
+        // start kfw03.MS
+        BestPurchPrice."Price Descended From Item" := TRUE;
+        // stop kfw03.MS
+
+        OnCalcBestDirectUnitCostOnAfterSetUnitCost(BestPurchPrice);
+      END;
+
+      PurchPrice := BestPurchPrice;
+    END;
+
+    LOCAL PROCEDURE CalcBestLineDisc@11(VAR PurchLineDisc@1000 : Record 7014);
+    VAR
+      BestPurchLineDisc@1002 : Record 7014;
+      _KFWL_@5048750 : Integer;
+      bestLineDiscSetLoc@5048751 : Boolean;
+    BEGIN
+      // start kfw13.SHI + kfw017.wme
+      bestLineDiscSetLoc := FALSE;
+      // stop kfw13.SHI + kfw017.wme
+      // Start kfw019.wme
+      BestPurchLineDisc."Discount Descended From Item" := TRUE;
+      // Stop kfw019.wme
+
+      WITH PurchLineDisc DO
+        IF FIND('-') THEN
+          REPEAT
+            // start kfw07.MS + kfw017.wme
+            // IF IsInMinQty("Unit of Measure Code","Minimum Quantity") THEN
+            IF IsInMinQty("Unit of Measure Code","Minimum Quantity") THEN BEGIN
+              IF "Purchase Condition No." <> '' THEN BEGIN
+                "Line Discount %" := "Line Discount % (Calc.)";
+              END;
+              // stop kfw07.MS + kfw017.wme
+
+              CASE TRUE OF
+
+                // start kfw13.SHI
+                (bestLineDiscSetLoc = FALSE):
+                  BEGIN
+                    BestPurchLineDisc := PurchLineDisc;
+                    bestLineDiscSetLoc := TRUE;
+                  END;
+                // stop kfw13.SHI
+
+                ((BestPurchLineDisc."Currency Code" = '') AND ("Currency Code" <> '')) OR
+                ((BestPurchLineDisc."Variant Code" = '') AND ("Variant Code" <> '')):
+                  BestPurchLineDisc := PurchLineDisc;
+                ((BestPurchLineDisc."Currency Code" = '') OR ("Currency Code" <> '')) AND
+
+                ((BestPurchLineDisc."Variant Code" = '') OR ("Variant Code" <> '')):
+                  IF BestPurchLineDisc."Line Discount %" < "Line Discount %" THEN
+                    BestPurchLineDisc := PurchLineDisc;
+              END;
+
+            // start kfw07.MS
+            END;
+            // stop kfw07.MS
+
+          UNTIL NEXT = 0;
+
+      // Start kfw08.MS + kfw019.wme
+      // CODE DELETED
+      // Stop kfw08.MS + kfw019.wme
+
+      PurchLineDisc := BestPurchLineDisc;
+    END;
+
+    LOCAL PROCEDURE FindPurchPrice@16(VAR ToPurchPrice@1000 : Record 7012;VendorNo@1008 : Code[20];ItemNo@1007 : Code[20];VariantCode@1006 : Code[10];UOM@1005 : Code[10];CurrencyCode@1004 : Code[10];StartingDate@1003 : Date;ShowAll@1002 : Boolean;respCenterCodePar@5048755 : Code[10];VAR toPurchCondLineVar@5048756 : Record 5048901;ItemPriceGrCodePar@5048750 : Code[10]);
+    VAR
+      FromPurchPrice@1001 : Record 7012;
+    BEGIN
+      // Note: Parameter list of this function enlarged
+      //   KFW04.MS    new parameter: respCenterCodePar
+      //   KFW07.MS    new parameter: toPurchCondLineVar
+      //   kfw017.wme  new parameter: ItemPriceGrCodePar
+
+      OnBeforeFindPurchPrice(
+        ToPurchPrice,FromPurchPrice,VendorNo,ItemNo,VariantCode,UOM,CurrencyCode,StartingDate,ShowAll,Qty,QtyPerUOM);
+
+      WITH FromPurchPrice DO BEGIN
+        SETRANGE("Item No.",ItemNo);
+        SETRANGE("Vendor No.",VendorNo);
+        SETFILTER("Ending Date",'%1|>=%2',0D,StartingDate);
+        SETFILTER("Variant Code",'%1|%2',VariantCode,'');
+        IF NOT ShowAll THEN BEGIN
+          SETRANGE("Starting Date",0D,StartingDate);
+          SETFILTER("Currency Code",'%1|%2',CurrencyCode,'');
+          SETFILTER("Unit of Measure Code",'%1|%2',UOM,'');
+        END;
+
+        // Start KFW04.MS
+        SETFILTER("Responsibility Center", '%1|%2', respCenterCodePar, '');
+        // Stop KFW04.MS
+
+        // Start KFW11.MS + kfw017.wme
+        IF CalledRecursiveForItemPriceGr THEN BEGIN
+          // Function has been called again (recursively) to add the purchase prices
+          // of the item price group to the temporary table ToPurchPrice (see below)
+          SETRANGE("Item No.");
+          SETRANGE("Variant Code");
+          SETRANGE(Type,Type::"Item Price Group");
+          SETRANGE(Code,ItemPriceGrCodePar);
+        END;
+        // Stop KFW11.MS + kfw017.wme
+
+        // start KFW11.MS
+        IF NOT CalledRecursiveForItemPriceGr THEN BEGIN // only delete temp. variables, if fct. was not called recursively
+        // stop KFW11.MS
+
+          ToPurchPrice.RESET;
+
+          // start KFW15.MS
+          IF NOT ToPurchPrice.ISEMPTY THEN
+          // stop KFW15.MS
+
+            ToPurchPrice.DELETEALL;
+
+          // start kfw07.MS + KFW15.MS
+          toPurchCondLineVar.RESET;
+          IF NOT toPurchCondLineVar.ISEMPTY THEN
+            toPurchCondLineVar.DELETEALL;
+          // stop kfw07.MS + KFW15.MS
+
+        // start KFW11.MS
+        END;
+        // stop KFW11.MS
+
+        IF FIND('-') THEN
+          REPEAT
+
+       // start kfw07.MS + kfw11.MS +  kfw017.wme
+            PurchPriceLib.CopyPurchCondLinesPriceCU7010(
+              FromPurchPrice,toPurchCondLineVar,
+              ItemNo,
+              Currency,CurrencyFactor,ExchRateDate,
+              UOM,QtyPerUOM);
+            // stop kfw07.MS + kfw11.MS + kfw017.wme
+
+            // start kfw13.SHI
+            // Start kfw026.dm: Reverse kfw13.SHI (standard NAV was commented out)
+            IF "Direct Unit Cost" <> 0 THEN BEGIN
+            // Stop kfw026.dm
+            // stop kfw13.SHI
+
+              ToPurchPrice := FromPurchPrice;
+              ToPurchPrice.INSERT;
+
+            // start kfw13.SHI
+            // Start kfw026.dm: Reverse kfw13.SHI (standard NAV was commented out)
+            END;
+            // Stop kfw026.dm
+            // stop kfw13.SHI
+          UNTIL NEXT = 0;
+
+        // start kfw04.MS + kfw07.MS + kfw11.MS + KFW018.DM + kfw020.wme
+        IF VendorNo <> '' THEN BEGIN
+          PurchPriceLib.AddPurchPricesHierachCU7010(
+            FromPurchPrice,ToPurchPrice,toPurchCondLineVar,
+            VendorNo,
+            Currency,CurrencyFactor,ExchRateDate,
+            UOM,QtyPerUOM,Qty,
+            ItemNo);
+        END;
+        // stop kfw04.MS + kfw07.MS + kfw11.MS + KFW018.DM + kfw020.wme
+
+      END;
+
+      // Start KFW11.MS + kfw12.MS + kfw017.wme
+      IF NOT CalledRecursiveForItemPriceGr THEN BEGIN
+        IF ItemPriceGrCodePar <> '' THEN BEGIN
+          // Call the same function recursively once again with the same parameters to add the
+          // purchase prices of the item price group to the temporary table ToPurchPrice (see also top)
+          CalledRecursiveForItemPriceGr := TRUE;
+          FindPurchPrice(
+            ToPurchPrice,
+            VendorNo,ItemNo,VariantCode,UOM,CurrencyCode,StartingDate,ShowAll,
+            respCenterCodePar,toPurchCondLineVar,ItemPriceGrCodePar);
+          CalledRecursiveForItemPriceGr := FALSE;
+        END;
+      END;
+      // Stop KFW11.MS + kfw12.MS + kfw017.wme
+
+      OnAfterFindPurchPrice(
+        ToPurchPrice,FromPurchPrice,VendorNo,ItemNo,VariantCode,UOM,CurrencyCode,StartingDate,ShowAll,Qty,QtyPerUOM);
+    END;
+
+    LOCAL PROCEDURE FindPurchLineDisc@12(VAR ToPurchLineDisc@1001 : Record 7014;VendorNo@1008 : Code[20];ItemNo@1007 : Code[20];VariantCode@1006 : Code[10];UOM@1005 : Code[10];CurrencyCode@1004 : Code[10];StartingDate@1003 : Date;ShowAll@1002 : Boolean;QuantityPerUoM@1010 : Decimal;Quantity@1009 : Decimal;respCenterCodePar@5048755 : Code[10];VAR toPurchCondLineVar@5048757 : Record 5048901;initialPricePar@5048756 : Decimal);
+    VAR
+      FromPurchLineDisc@1000 : Record 7014;
+    BEGIN
+      // Note        parameter list of this function enlarged
+      //   KFW04.MS  added new parameter: respCenterCodePar
+      //   KFW07.MS  added new parameter: toPurchCondLineVar, initialPricePar
+
+      WITH FromPurchLineDisc DO BEGIN
+        SETRANGE("Item No.",ItemNo);
+        SETRANGE("Vendor No.",VendorNo);
+        SETFILTER("Ending Date",'%1|>=%2',0D,StartingDate);
+        SETFILTER("Variant Code",'%1|%2',VariantCode,'');
+        IF NOT ShowAll THEN BEGIN
+          SETRANGE("Starting Date",0D,StartingDate);
+          SETFILTER("Currency Code",'%1|%2',CurrencyCode,'');
+          SETFILTER("Unit of Measure Code",'%1|%2',UOM,'');
+        END;
+
+        // Start KFW04.MS
+        SETFILTER("Responsibility Center", '%1|%2', respCenterCodePar, '');
+        // Stop KFW04.MS
+
+        ToPurchLineDisc.RESET;
+
+        // start KFW15.MS
+        IF NOT ToPurchLineDisc.ISEMPTY THEN
+        // stop KFW15.MS
+
+          ToPurchLineDisc.DELETEALL;
+
+        // start kfw07.MS + KFW15.MS
+        toPurchCondLineVar.RESET;
+        IF NOT toPurchCondLineVar.ISEMPTY THEN
+          toPurchCondLineVar.DELETEALL;
+        // stop kfw07.MS + KFW15.MS
+
+        IF FIND('-') THEN
+          REPEAT
+
+            // start kfw07.MS + kfw017.wme + KFW018.DM
+            PurchPriceLib.CopyPurchCondLinesLDiscCU7010(
+              FromPurchLineDisc,toPurchCondLineVar,
+              ItemNo,
+              initialPricePar,
+              Currency,CurrencyFactor,ExchRateDate,
+              UOM,QtyPerUOM);
+            // stop kfw07.MS + kfw017.wme + KFW018.DM
+
+            ToPurchLineDisc := FromPurchLineDisc;
+            ToPurchLineDisc.INSERT;
+
+          UNTIL NEXT = 0;
+
+        // start kfw04.MS + kfw07.MS + KFW018.DM + kfw020.wme
+        IF VendorNo <> '' THEN BEGIN
+          PurchPriceLib.AddPurchLineDiscHierachCU7010(
+            FromPurchLineDisc,ToPurchLineDisc,
+            toPurchCondLineVar,
+            VendorNo,
+            Currency,CurrencyFactor,ExchRateDate,
+            UOM,QtyPerUOM,Qty,
+            ItemNo,
+            initialPricePar);
+        END;
+        // stop kfw04.MS + kfw07.MS + KFW018.DM + kfw020.wme
+
+      END;
+
+      OnAfterFindPurchLineDisc(ToPurchLineDisc,FromPurchLineDisc,ItemNo,QuantityPerUoM,Quantity,ShowAll);
+    END;
+
+    LOCAL PROCEDURE SetCurrency@18(CurrencyCode2@1003 : Code[10];CurrencyFactor2@1001 : Decimal;ExchRateDate2@1002 : Date);
+    BEGIN
+      PricesInCurrency := CurrencyCode2 <> '';
+      IF PricesInCurrency THEN BEGIN
+        Currency.GET(CurrencyCode2);
+        Currency.TESTFIELD("Unit-Amount Rounding Precision");
+        CurrencyFactor := CurrencyFactor2;
+        ExchRateDate := ExchRateDate2;
+
+      // Start kfw017.wme
+      // END ELSE
+      //   GLSetup.GET;
+      END ELSE BEGIN
+        GLSetup.GET;
+        // Global variable Currency is transferred to PurchPriceLib
+        CLEAR(Currency);
+      END;
+      // Stop kfw017.wme
+    END;
+
+    LOCAL PROCEDURE SetVAT@22(PriceInclVAT2@1003 : Boolean;VATPerCent2@1002 : Decimal;VATBusPostingGr2@1000 : Code[20]);
+    BEGIN
+      PricesInclVAT := PriceInclVAT2;
+      VATPerCent := VATPerCent2;
+      VATBusPostingGr := VATBusPostingGr2;
+    END;
+
+    LOCAL PROCEDURE SetUoM@23(Qty2@1000 : Decimal;QtyPerUoM2@1001 : Decimal);
+    BEGIN
+      Qty := Qty2;
+      QtyPerUOM := QtyPerUoM2;
+    END;
+
+    LOCAL PROCEDURE SetLineDisc@29(LineDiscPerCent2@1000 : Decimal);
+    BEGIN
+      LineDiscPerCent := LineDiscPerCent2;
+    END;
+
+    LOCAL PROCEDURE IsInMinQty@7(UnitofMeasureCode@1003 : Code[10];MinQty@1000 : Decimal) : Boolean;
+    BEGIN
+      IF UnitofMeasureCode = '' THEN
+        EXIT(MinQty <= QtyPerUOM * Qty);
+      EXIT(MinQty <= Qty);
+    END;
+
+    LOCAL PROCEDURE ConvertPriceToVAT@13(FromPriceInclVAT@1005 : Boolean;FromVATProdPostingGr@1001 : Code[20];FromVATBusPostingGr@1006 : Code[20];VAR UnitPrice@1004 : Decimal);
+    VAR
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      IF FromPriceInclVAT THEN BEGIN
+        IF NOT VATPostingSetup.GET(FromVATBusPostingGr,FromVATProdPostingGr) THEN
+          VATPostingSetup.INIT;
+        OnBeforeConvertPriceToVAT(VATPostingSetup);
+
+        IF PricesInclVAT THEN BEGIN
+          IF VATBusPostingGr <> FromVATBusPostingGr THEN
+            UnitPrice := UnitPrice * (100 + VATPerCent) / (100 + VATPostingSetup."VAT %");
+        END ELSE
+          UnitPrice := UnitPrice / (1 + VATPostingSetup."VAT %" / 100);
+      END ELSE
+        IF PricesInclVAT THEN
+          UnitPrice := UnitPrice * (1 + VATPerCent / 100);
+    END;
+
+    LOCAL PROCEDURE ConvertPriceToUoM@5(UnitOfMeasureCode@1002 : Code[10];VAR UnitPrice@1001 : Decimal);
+    BEGIN
+      IF UnitOfMeasureCode = '' THEN
+        UnitPrice := UnitPrice * QtyPerUOM;
+    END;
+
+    LOCAL PROCEDURE ConvertPriceLCYToFCY@6(CurrencyCode@1005 : Code[10];VAR UnitPrice@1001 : Decimal);
+    VAR
+      CurrExchRate@1000 : Record 330;
+    BEGIN
+      IF PricesInCurrency THEN BEGIN
+        IF CurrencyCode = '' THEN
+          UnitPrice :=
+            CurrExchRate.ExchangeAmtLCYToFCY(ExchRateDate,Currency.Code,UnitPrice,CurrencyFactor);
+        UnitPrice := ROUND(UnitPrice,Currency."Unit-Amount Rounding Precision");
+      END ELSE
+        UnitPrice := ROUND(UnitPrice,GLSetup."Unit-Amount Rounding Precision");
+    END;
+
+    LOCAL PROCEDURE CalcLineAmount@15(PurchPrice@1000 : Record 7012) : Decimal;
+    BEGIN
+      WITH PurchPrice DO
+        EXIT("Direct Unit Cost" * (1 - LineDiscPerCent / 100));
+    END;
+
+    LOCAL PROCEDURE PurchLinePriceExists@45(VAR PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39;ShowAll@1002 : Boolean) : Boolean;
+    VAR
+      IsHandled@1003 : Boolean;
+    BEGIN
+      // Start kfw07.MS + kfw14.MS + kfw017.wme
+      // Currency and unit of measure data are necessary for calculating condition lines in function FindPurchPrice
+      SetCurrency(
+        PurchHeader."Currency Code",PurchHeader."Currency Factor",PurchHeaderExchDate(PurchHeader));
+
+      // NOTE:
+      // For finding purchase price, "Quantity (Original)" is relevant, not "Quantity"
+      SetUoM(
+        ABS(PurchLine."Quantity (Original)"),PurchLine."Qty. per Unit of Measure");
+      // Stop kfw07.MS + kfw14.MS + kfw017.wme
+
+      WITH PurchLine DO
+        IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
+          IsHandled := FALSE;
+          OnBeforePurchLinePriceExists(PurchLine,PurchHeader,TempPurchPrice,ShowAll,IsHandled);
+          IF NOT IsHandled THEN
+            FindPurchPrice(
+              TempPurchPrice,"Pay-to Vendor No.","No.","Variant Code","Unit of Measure Code",
+              PurchHeader."Currency Code",PurchHeaderStartDate(PurchHeader,DateCaption),ShowAll,
+
+              // Start kfw04.MS + kfw07.MS + kfw017.wme
+              "Responsibility Center",
+              TempPurchCondLinePrice,
+              "Item Price Group");
+              // Stop kfw04.MS + kfw07.MS + kfw017.wme
+
+          OnAfterPurchLinePriceExists(PurchLine);
+          EXIT(TempPurchPrice.FIND('-'));
+        END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE PurchLineLineDiscExists@44(VAR PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39;ShowAll@1002 : Boolean) : Boolean;
+    VAR
+      IsHandled@1003 : Boolean;
+    BEGIN
+      // Start kfw04.MS + kfw14.MS + kfw017.wme
+      // Currency and unit of measure data are necessary for calculating condition lines in function FindPurchLineDisc
+      SetCurrency(
+        PurchHeader."Currency Code",PurchHeader."Currency Factor",PurchHeaderExchDate(PurchHeader));
+
+      // NOTE:
+      // For finding purchase line discount, "Quantity (Original)" is relevant, not "Quantity"
+      SetUoM(
+        ABS(PurchLine."Quantity (Original)"),PurchLine."Qty. per Unit of Measure");
+      // Stop kfw04.MS + kfw14.MS + kfw017.wme
+
+      WITH PurchLine DO
+        IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
+          IsHandled := FALSE;
+          OnBeforePurchLineLineDiscExists(PurchLine,PurchHeader,TempPurchLineDisc,ShowAll,IsHandled);
+          IF NOT IsHandled THEN
+            FindPurchLineDisc(
+              TempPurchLineDisc,"Pay-to Vendor No.","No.","Variant Code","Unit of Measure Code",
+              PurchHeader."Currency Code",PurchHeaderStartDate(PurchHeader,DateCaption),ShowAll,
+              "Qty. per Unit of Measure",Quantity
+
+              // start kfw04.MS + kfw07.MS
+              , "Responsibility Center",
+              TempPurchCondLineLineDisc,
+              PurchLine."Direct Unit Cost"
+              // stop kfw04.MS + kfw07.MS
+
+              );
+          OnAfterPurchLineLineDiscExists(PurchLine);
+          EXIT(TempPurchLineDisc.FIND('-'));
+        END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE PurchHeaderExchDate@25(VAR PurchHeader@1000 : Record 38) : Date;
+    BEGIN
+      WITH PurchHeader DO BEGIN
+        IF "Posting Date" <> 0D THEN
+          EXIT("Posting Date");
+        EXIT(WORKDATE);
+      END;
+    END;
+
+    LOCAL PROCEDURE PurchHeaderStartDate@31(VAR PurchHeader@1000 : Record 38;VAR DateCaption@1001 : Text[30]) : Date;
+    BEGIN
+      WITH PurchHeader DO
+        IF "Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"] THEN BEGIN
+          DateCaption := FIELDCAPTION("Posting Date");
+          EXIT("Posting Date")
+        END ELSE BEGIN
+          DateCaption := FIELDCAPTION("Order Date");
+          EXIT("Order Date");
+        END;
+    END;
+
+    [External]
+    PROCEDURE FindJobPlanningLinePrice@19(VAR JobPlanningLine@1002 : Record 1003;CalledByFieldNo@1001 : Integer);
+    VAR
+      JTHeader@1000 : Record 167;
+    BEGIN
+      WITH JobPlanningLine DO BEGIN
+        SetCurrency("Currency Code","Currency Factor","Planning Date");
+        SetVAT(FALSE,0,'');
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+
+        TESTFIELD("Qty. per Unit of Measure");
+
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              // START PSA021.stw
+              TESTFIELD("No.");
+              // STOP PSA021.stw
+
+              Item.GET("No.");
+              PriceInSKU := SKU.GET('',"No.","Variant Code");
+              JTHeader.GET("Job No.");
+
+              FindPurchPrice(
+                TempPurchPrice,'',"No.","Variant Code","Unit of Measure Code",'',"Planning Date",FALSE,
+
+                // Start kfw04.MS + kfw07.MS + kfw017.wme
+                '', // because field Job."Responsibility Center" is not defined in Standard NAV500 SP1
+                TempPurchCondLinePrice,
+                Item."Purch. Price Group");
+                // Stop kfw04.MS + kfw07.MS + kfw017.wme
+
+              PricesInCurrency := FALSE;
+              GLSetup.GET;
+              CalcBestDirectUnitCost(TempPurchPrice);
+              SetCurrency("Currency Code","Currency Factor","Planning Date");
+
+              IF FoundPurchPrice OR
+                 NOT ((CalledByFieldNo = FIELDNO(Quantity)) OR
+                      ((CalledByFieldNo = FIELDNO("Variant Code")) AND NOT PriceInSKU))
+              THEN
+                "Direct Unit Cost (LCY)" := TempPurchPrice."Direct Unit Cost";
+            END;
+          Type::Resource:
+            BEGIN
+              ResCost.INIT;
+              ResCost.Code := "No.";
+              ResCost."Work Type Code" := "Work Type Code";
+              CODEUNIT.RUN(CODEUNIT::"Resource-Find Cost",ResCost);
+              OnAfterJobPlanningLineFindResCost(JobPlanningLine,CalledByFieldNo,ResCost);
+              // start psa20.ms
+              ResCost."Direct Unit Cost" := ResCost."Direct Unit Cost" * "Qty. per Unit of Measure" ;
+              ResCost."Unit Cost" := ResCost."Unit Cost" * "Qty. per Unit of Measure" ;
+              //ConvertPriceLCYToFCY("Currency Code",ResCost."Unit Cost (Base)");
+              // stop psa20.ms
+              "Direct Unit Cost (LCY)" := ROUND(ResCost."Direct Unit Cost" * "Qty. per Unit of Measure",
+                  Currency."Unit-Amount Rounding Precision");
+              VALIDATE("Unit Cost (LCY)",ROUND(ResCost."Unit Cost" * "Qty. per Unit of Measure",
+                  Currency."Unit-Amount Rounding Precision"));
+            END;
+        END;
+        VALIDATE("Direct Unit Cost (LCY)");
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindJobJnlLinePrice@20(VAR JobJnlLine@1002 : Record 210;CalledByFieldNo@1001 : Integer);
+    VAR
+      Job@1000 : Record 167;
+      IsHandled@1003 : Boolean;
+    BEGIN
+      WITH JobJnlLine DO BEGIN
+        SetCurrency("Currency Code","Currency Factor","Posting Date");
+        SetVAT(FALSE,0,'');
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+
+        TESTFIELD("Qty. per Unit of Measure");
+
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              // START PSA021.stw
+              TESTFIELD("No.");
+              // STOP PSA021.stw
+
+              Item.GET("No.");
+              PriceInSKU := SKU.GET('',"No.","Variant Code");
+              Job.GET("Job No.");
+
+              FindPurchPrice(
+                TempPurchPrice,'',"No.","Variant Code","Unit of Measure Code","Country/Region Code","Posting Date",FALSE,
+
+                // Start kfw04.MS + kfw07.MS + kfw017.wme
+                '', // because field Job."Responsibility Center" is not defined in Standard NAV500 SP1
+                TempPurchCondLinePrice,
+                Item."Purch. Price Group");
+                // Stop kfw04.MS + kfw07.MS + kfw017.wme
+
+              PricesInCurrency := FALSE;
+              GLSetup.GET;
+
+              OnFindJobJnlLinePriceOnBeforeCalcBestDirectUnitCost(JobJnlLine,TempPurchPrice);
+              CalcBestDirectUnitCost(TempPurchPrice);
+              SetCurrency("Currency Code","Currency Factor","Posting Date");
+
+              IF FoundPurchPrice OR
+                 NOT ((CalledByFieldNo = FIELDNO(Quantity)) OR
+                      ((CalledByFieldNo = FIELDNO("Variant Code")) AND NOT PriceInSKU))
+              THEN
+                "Direct Unit Cost (LCY)" := TempPurchPrice."Direct Unit Cost";
+              OnAfterFindJobJnlLinePriceItem(JobJnlLine);
+            END;
+          Type::Resource:
+            BEGIN
+              ResCost.INIT;
+      // start psa18.mr
+              ResCost.Type := ResCost.Type::Resource;
+      // stop psa18.mr
+              ResCost.Code := "No.";
+              ResCost."Work Type Code" := "Work Type Code";
+
+              // start psa26.mr
+              IF JobJnlLine."Efficiency Date" <> 0D THEN
+                ResCost."Starting Date" := JobJnlLine."Efficiency Date"
+              ELSE
+                ResCost."Starting Date" := JobJnlLine."Posting Date";
+              // stop psa26.mr
+              CODEUNIT.RUN(CODEUNIT::"Resource-Find Cost",ResCost);
+              OnAfterJobJnlLineFindResCost(JobJnlLine,CalledByFieldNo,ResCost);
+              // start psa20.ms + psa23.mr
+              //deactivated because of changed standard:
+              // ConvertPriceLCYToFCY("Currency Code",ResCost."Unit Cost (Base)");
+              // stop psa20.ms + psa23.mr
+              "Direct Unit Cost (LCY)" :=
+                ROUND(ResCost."Direct Unit Cost" * "Qty. per Unit of Measure",Currency."Unit-Amount Rounding Precision");
+              VALIDATE("Unit Cost (LCY)",
+                ROUND(ResCost."Unit Cost" * "Qty. per Unit of Measure",Currency."Unit-Amount Rounding Precision"));
+              OnAfterFindJobJnlLinePriceResource(JobJnlLine);
+            END;
+        END;
+        OnAfterFindJobJnlLinePrice(JobJnlLine,IsHandled);
+        IF NOT IsHandled THEN
+          VALIDATE("Direct Unit Cost (LCY)");
+      END;
+    END;
+
+    [External]
+    PROCEDURE NoOfPurchLinePrice@27(VAR PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39;ShowAll@1002 : Boolean) : Integer;
+    BEGIN
+      IF PurchLinePriceExists(PurchHeader,PurchLine,ShowAll) THEN
+        EXIT(TempPurchPrice.COUNT);
+    END;
+
+    [External]
+    PROCEDURE NoOfPurchLineLineDisc@26(VAR PurchHeader@1102628002 : Record 38;VAR PurchLine@1102628001 : Record 39;ShowAll@1102628000 : Boolean) : Integer;
+    BEGIN
+      IF PurchLineLineDiscExists(PurchHeader,PurchLine,ShowAll) THEN
+        EXIT(TempPurchLineDisc.COUNT);
+    END;
+
+    [External]
+    PROCEDURE GetPurchLinePrice@10(VAR PurchHeader@1000 : Record 38;VAR PurchLine@1001 : Record 39);
+    VAR
+      _KFWLoc_@5048757 : Boolean;
+      tempPurchCondLineLoc@5048755 : TEMPORARY Record 5048901;
+      PageGetPurchPriceKFWLoc@5048756 : Page 5048904;
+    BEGIN
+      PurchLinePriceExists(PurchHeader,PurchLine,TRUE);
+
+      WITH PurchLine DO
+        // start kfw07.MS
+        // IF PAGE.RUNMODAL(PAGE::"Get Purchase Price",TempPurchPrice) = ACTION::LookupOK THEN BEGIN
+      BEGIN
+        // Note: It is necessary to use a page variable here (page has property "SourceTableTemporary" = YES)
+        PageGetPurchPriceKFWLoc.LOOKUPMODE(TRUE);
+        PageGetPurchPriceKFWLoc.Set(TempPurchPrice,TempPurchCondLinePrice);
+        IF PageGetPurchPriceKFWLoc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+          PageGetPurchPriceKFWLoc.GetCondition(TempPurchPrice,tempPurchCondLineLoc);
+          // stop kfw07.MS
+
+          SetVAT(PurchHeader."Prices Including VAT","VAT %","VAT Bus. Posting Group");
+          // Start KFW16.MS (already done while running function PurchLinePriceExists; see top)
+          // SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+          // Stop KFW16.MS
+
+          // Start kfw017.wme
+          // NOTE:
+          // For finding purchase price, "Quantity (Original)" is relevant, not "Quantity"
+          // Stop kfw017.wme
+          SetCurrency(PurchHeader."Currency Code",PurchHeader."Currency Factor",PurchHeaderExchDate(PurchHeader));
+          OnGetPurchLinePriceOnAfterLookup(PurchHeader,PurchLine,TempPurchPrice);
+
+          IF NOT IsInMinQty(TempPurchPrice."Unit of Measure Code",TempPurchPrice."Minimum Quantity") THEN
+            ERROR(
+              Text000,
+              // Start kfw017.wme
+              // FIELDCAPTION(Quantity),
+              FIELDCAPTION("Quantity (Original)"),
+              // Stop kfw017.wme
+              TempPurchPrice.FIELDCAPTION("Minimum Quantity"),
+              TempPurchPrice.TABLECAPTION);
+          IF NOT (TempPurchPrice."Currency Code" IN ["Currency Code",'']) THEN
+            ERROR(
+              Text001,
+              FIELDCAPTION("Currency Code"),
+              TABLECAPTION,
+              TempPurchPrice.TABLECAPTION);
+          IF NOT (TempPurchPrice."Unit of Measure Code" IN ["Unit of Measure Code",'']) THEN
+            ERROR(
+              Text001,
+              FIELDCAPTION("Unit of Measure Code"),
+              TABLECAPTION,
+              TempPurchPrice.TABLECAPTION);
+          IF TempPurchPrice."Starting Date" > PurchHeaderStartDate(PurchHeader,DateCaption) THEN
+            ERROR(
+              Text000,
+              DateCaption,
+              TempPurchPrice.FIELDCAPTION("Starting Date"),
+              TempPurchPrice.TABLECAPTION);
+
+          ConvertPriceToVAT(
+            PurchHeader."Prices Including VAT",Item."VAT Prod. Posting Group",
+            "VAT Bus. Posting Group",TempPurchPrice."Direct Unit Cost");
+          ConvertPriceToUoM(TempPurchPrice."Unit of Measure Code",TempPurchPrice."Direct Unit Cost");
+          ConvertPriceLCYToFCY(TempPurchPrice."Currency Code",TempPurchPrice."Direct Unit Cost");
+
+          // Start kfw017.wme
+          PurchaseLib.CopyPriceUnitFromPurchPriceToPurchLine(TempPurchPrice,PurchLine);
+          // Stop kfw017.wme
+
+          // start kfw04.MS + kfw10.MS
+          // VALIDATE("Direct Unit Cost",TempPurchPrice."Direct Unit Cost");
+          PurchLine.SuspendUpdPurchPriceDisc(TRUE);
+          IF TempPurchPrice."Purchase Condition No." = '' THEN
+            VALIDATE("Direct Unit Cost", TempPurchPrice."Direct Unit Cost")
+          ELSE
+            VALIDATE("Direct Unit Cost", TempPurchPrice."Direct Unit Cost (Calc.)");
+          // stop kfw04.MS + kfw10.MS
+
+          // start kfw08.MS
+          VALIDATE("Price Origin", "Price Origin"::Manual);
+          // stop kfw08.MS
+
+          // start kfw04.MS + KFW018.DM
+          PurchPriceLib.TransferPurchCondLinesToT39(
+            PurchLine,
+            tempPurchCondLineLoc,
+            TempPurchPrice."Purchase Condition No.", TempPurchPrice."Reference No.",
+            0);  // 0: PurchPriceDiscLine."Line Type"::Price
+          // stop kfw04.MS + KFW018.DM
+
+          // start kfw10.MS + KFW018.DM
+          PurchPriceLib.GetTempPurchPriceDiscCalcLine0(
+            TempPurchPriceDiscCalcLine0,
+            0); // 0: LineType::Prices
+          PurchPriceLib.UpdPurchPriceDiscCalcLineTab39(
+            PurchLine,
+            TempPurchPriceDiscCalcLine0,
+            0); // 0: LineType::Prices
+          PurchLine.SuspendUpdPurchPriceDisc(FALSE);
+          // stop kfw10.MS + KFW018.DM
+
+        END;
+
+      // start kfw07.MS
+      END;
+      // stop kfw07.MS
+      OnAfterGetPurchLinePrice(PurchHeader,PurchLine,TempPurchPrice);
+    END;
+
+    [External]
+    PROCEDURE GetPurchLineLineDisc@21(VAR PurchHeader@1102628001 : Record 38;VAR PurchLine@1102628000 : Record 39);
+    VAR
+      _KFWLoc_@5048757 : Boolean;
+      tempPurchCondLineLoc@5048755 : TEMPORARY Record 5048901;
+      PageGetPurchLineDiscKFWLoc@5048756 : Page 5048905;
+    BEGIN
+      PurchLineLineDiscExists(PurchHeader,PurchLine,TRUE);
+
+      WITH PurchLine DO
+
+        // start kfw07.MS
+        // IF PAGE.RUNMODAL(PAGE::"Get Purchase Line Disc.",TempPurchLineDisc) = ACTION::LookupOK THEN
+        // BEGIN
+      BEGIN
+        // Note: It is necessary to use a page variable here (page has property "SourceTableTemporary" = YES)
+        PageGetPurchLineDiscKFWLoc.LOOKUPMODE(TRUE);
+        PageGetPurchLineDiscKFWLoc.Set(TempPurchLineDisc,TempPurchCondLineLineDisc);
+        IF PageGetPurchLineDiscKFWLoc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+          PageGetPurchLineDiscKFWLoc.GetCondition(TempPurchLineDisc,tempPurchCondLineLoc);
+          // stop kfw07.MS
+
+          // start kfw07.MS
+          // SetCurrency(PurchHeader."Currency Code",0,0D);
+          SetCurrency(PurchHeader."Currency Code",PurchHeader."Currency Factor",PurchHeaderExchDate(PurchHeader));
+          // stop kfw07.MS
+
+          // Start KFW16.MS (already done while running function PurchLineDiscExists; see top)
+          // SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+          // Stop KFW16.MS
+
+          // Start kfw017.wme
+          // NOTE:
+          // For finding purchase line discount, "Quantity (Original)" is relevant, not "Quantity"
+          // Stop kfw017.wme
+
+          OnGetPurchLineLineDiscOnAfterLookup(PurchHeader,PurchLine,TempPurchLineDisc);
+
+          IF NOT IsInMinQty(TempPurchLineDisc."Unit of Measure Code",TempPurchLineDisc."Minimum Quantity") THEN
+            ERROR(
+              // Start kfw017.wme
+              // Text000,FIELDCAPTION(Quantity),
+              Text000,FIELDCAPTION("Quantity (Original)"),
+              // Stop kfw017.wme
+              TempPurchLineDisc.FIELDCAPTION("Minimum Quantity"),
+              TempPurchLineDisc.TABLECAPTION);
+          IF NOT (TempPurchLineDisc."Currency Code" IN ["Currency Code",'']) THEN
+            ERROR(
+              Text001,
+              FIELDCAPTION("Currency Code"),
+              TABLECAPTION,
+              TempPurchLineDisc.TABLECAPTION);
+          IF NOT (TempPurchLineDisc."Unit of Measure Code" IN ["Unit of Measure Code",'']) THEN
+            ERROR(
+              Text001,
+              FIELDCAPTION("Unit of Measure Code"),
+              TABLECAPTION,
+              TempPurchLineDisc.TABLECAPTION);
+          IF TempPurchLineDisc."Starting Date" > PurchHeaderStartDate(PurchHeader,DateCaption) THEN
+            ERROR(
+              Text000,
+              DateCaption,
+              TempPurchLineDisc.FIELDCAPTION("Starting Date"),
+              TempPurchLineDisc.TABLECAPTION);
+
+          // start kfw07.MS + kfw10.MS + kfw019.wme
+          // VALIDATE("Line Discount %",TempPurchLineDisc."Line Discount %");
+          PurchLine.SuspendUpdPurchPriceDisc(TRUE);
+          IF TempPurchLineDisc."Purchase Condition No." = '' THEN
+            VALIDATE("Line Discount %",TempPurchLineDisc."Line Discount %")
+          ELSE
+            VALIDATE("Line Discount %",TempPurchLineDisc."Line Discount % (Calc.)");
+          // stop kfw07.MS + kfw10.MS + kfw019.wme
+
+          // start kfw08.MS
+          VALIDATE("Line Discount Origin", "Line Discount Origin"::Manual);
+          // stop kfw08.MS
+
+          // start kfw07.MS + KFW018.DM
+          PurchPriceLib.TransferPurchCondLinesToT39(
+            PurchLine,
+            tempPurchCondLineLoc,
+            TempPurchLineDisc."Purchase Condition No.", TempPurchLineDisc."Reference No.",
+            1); // 1: PurchPriceDiscLine."Line Type"::"Line Discount"
+          // stop kfw07.MS + KFW018.DM
+
+          PurchPriceLib.GetTempPurchPriceDiscCalcLine0(
+            TempPurchPriceDiscCalcLine0,
+            1); // 1: LineType::LineDisc)
+          PurchPriceLib.UpdPurchPriceDiscCalcLineTab39(
+            PurchLine,
+            TempPurchPriceDiscCalcLine0,
+            1); // 1: LineType::LineDisc)
+          PurchLine.SuspendUpdPurchPriceDisc(FALSE);
+
+        END;
+      // start kfw07.MS
+      END;
+      // stop kfw07.MS
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindJobJnlLinePrice@48(VAR JobJournalLine@1000 : Record 210;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindJobJnlLinePriceItem@39(VAR JobJournalLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindJobJnlLinePriceResource@47(VAR JobJournalLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindPurchPrice@51(VAR ToPurchPrice@1007 : Record 7012;FromPurchasePrice@1008 : Record 7012;VendorNo@1006 : Code[20];ItemNo@1005 : Code[20];VariantCode@1004 : Code[10];UOM@1003 : Code[10];CurrencyCode@1002 : Code[10];StartingDate@1001 : Date;ShowAll@1000 : Boolean;Qty@1009 : Decimal;QtyPerUOM@1010 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindPurchLinePrice@8(VAR PurchaseLine@1001 : Record 39;VAR PurchaseHeader@1002 : Record 38;VAR PurchasePrice@1003 : Record 7012;CalledByFieldNo@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindPurchLineDisc@35(VAR ToPurchaseLineDiscount@1000 : Record 7014;VAR FromPurchaseLineDiscount@1001 : Record 7014;ItemNo@1002 : Code[20];QuantityPerUoM@1003 : Decimal;Quantity@1004 : Decimal;ShowAll@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindPurchLineLineDisc@32(VAR PurchaseLine@1000 : Record 39;VAR PurchaseHeader@1001 : Record 38;VAR TempPurchLineDisc@1002 : TEMPORARY Record 7014);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindReqLinePrice@36(VAR ReqLine@1000 : Record 246;VAR TempPurchasePrice@1001 : TEMPORARY Record 7012;CalledByFieldNo@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindReqLineDisc@40(VAR ReqLine@1000 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetPurchLinePrice@24(VAR PurchaseHeader@1001 : Record 38;VAR PurchaseLine@1000 : Record 39;VAR TempPurchasePrice@1002 : TEMPORARY Record 7012);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterJobJnlLineFindResCost@38(VAR JobJournalLine@1000 : Record 210;CalledByFieldNo@1001 : Integer;VAR ResourceCost@1002 : Record 202);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterJobPlanningLineFindResCost@42(VAR JobPlanningLine@1002 : Record 1003;CalledByFieldNo@1001 : Integer;VAR ResourceCost@1000 : Record 202);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPurchLineLineDiscExists@43(VAR PurchaseLine@1000 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPurchLinePriceExists@33(VAR PurchaseLine@1000 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeConvertPriceToVAT@49(VAR VATPostingSetup@1000 : Record 325);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindPurchPrice@50(VAR ToPurchPrice@1007 : Record 7012;VAR FromPurchasePrice@1008 : Record 7012;VAR VendorNo@1006 : Code[20];VAR ItemNo@1005 : Code[20];VAR VariantCode@1004 : Code[10];VAR UOM@1003 : Code[10];VAR CurrencyCode@1002 : Code[10];VAR StartingDate@1001 : Date;VAR ShowAll@1000 : Boolean;VAR Qty@1009 : Decimal;VAR QtyPerUOM@1010 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindReqLinePrice@37(VAR TempPurchasePrice@1000 : TEMPORARY Record 7012;VAR ReqLine@1001 : Record 246;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindReqLineDisc@41(VAR ReqLine@1000 : Record 246;VAR TempPurchaseLineDiscount@1001 : TEMPORARY Record 7014;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePurchLinePriceExists@34(VAR PurchaseLine@1000 : Record 39;VAR PurchaseHeader@1004 : Record 38;VAR TempPurchasePrice@1003 : TEMPORARY Record 7012;ShowAll@1002 : Boolean;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePurchLineLineDiscExists@46(VAR PurchaseLine@1000 : Record 39;VAR PurchaseHeader@1001 : Record 38;VAR TempPurchLineDisc@1002 : TEMPORARY Record 7014;ShowAll@1003 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    PROCEDURE _KFWF_@5048755();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE IsInPriceGrpMinQty@5048750(UnitOfMeasureCodePar@5048750 : Code[10];MinQtyPar@5048751 : Decimal) : Boolean;
+    BEGIN
+      // Start kfw017.wme
+      IF UnitOfMeasureCodePar = '' THEN
+        EXIT(MinQtyPar <= QtyPerUOM * QtyItemPriceGrp);
+      EXIT(MinQtyPar <= QtyItemPriceGrp);
+      // Stop kfw017.wme
+    END;
+
+    PROCEDURE GetTempPurchPriceDiscCalcLine0@5048783(VAR purchPriceDiscCalcLineVar@5048755 : Record 5048902;purchPriceDiscCalcLineTypePar@5048756 : 'Price,Line Discount');
+    BEGIN
+      // start kfw09.MS + KFW15.MS
+
+      // This function is called in table 39.
+      // It gives back the records of the temporary variable TempPurchPriceDiscCalcLine0 (global of this codeunit here)
+      // to table 39
+
+      purchPriceDiscCalcLineVar.RESET;
+      purchPriceDiscCalcLineVar.SETRANGE("Line Type", purchPriceDiscCalcLineTypePar);
+      IF NOT purchPriceDiscCalcLineVar.ISEMPTY THEN
+        purchPriceDiscCalcLineVar.DELETEALL;
+
+      TempPurchPriceDiscCalcLine0.RESET;
+      TempPurchPriceDiscCalcLine0.SETRANGE("Line Type", purchPriceDiscCalcLineTypePar);
+      IF TempPurchPriceDiscCalcLine0.FINDSET THEN REPEAT
+        purchPriceDiscCalcLineVar := TempPurchPriceDiscCalcLine0;
+        purchPriceDiscCalcLineVar.INSERT;
+      UNTIL TempPurchPriceDiscCalcLine0.NEXT = 0;
+
+      purchPriceDiscCalcLineVar.RESET;
+      // stop kfw09.MS + KFW15.MS
+    END;
+
+    PROCEDURE FindGenerallyPrice@5048751(PayToVendPar@5048750 : Record 23;ResponsibilityCenterPar@5048751 : Code[10];CurrencyCodePar@5048752 : Code[10];CurrencyFactorPar@5048753 : Decimal;DatePar@5048754 : Date;LocationCodePar@5048755 : Code[10];ItemPar@5048756 : Record 27;VariantCodePar@5048757 : Code[10];QtyPar@5048758 : Decimal;UnitOfMeasureCodePar@5048759 : Code[10];QtyPerUnitOfMeasurePar@5048760 : Decimal;ItemPriceGroupPar@5048761 : Code[10];QtyItemPriceGrpPar@5048762 : Decimal) DirectUnitCost : Decimal;
+    BEGIN
+      // Find purchase price not starting from a certain document line,
+      // but completely defined by parameters
+
+      // Start kfw017.wme
+      IF PayToVendPar."No." = '' THEN
+        ERROR(C_KFW_ParamFieldBlankErr,'FindGenerallyPrice',PayToVendPar.FIELDCAPTION("No."),'PayToVendPar');
+
+      IF CurrencyCodePar <> '' THEN BEGIN
+        IF CurrencyFactorPar = 0 THEN
+          ERROR(C_KFW_ParamZeroErr,'FindGenerallyPrice','CurrencyFactorPar');
+        IF CurrencyFactorPar < 0 THEN
+          ERROR(C_KFW_ParamNegativeErr,'FindGenerallyPrice','CurrencyFactorPar',CurrencyFactorPar);
+      END;
+
+      IF ItemPar."No." = '' THEN
+        ERROR(C_KFW_ParamFieldBlankErr,'FindGenerallyPrice',ItemPar.FIELDCAPTION("No."),'ItemPar');
+
+      IF QtyPerUnitOfMeasurePar = 0 THEN
+        ERROR(C_KFW_ParamZeroErr,'FindGenerallyPrice','QtyPerUnitOfMeasurePar');
+      IF QtyPerUnitOfMeasurePar < 0 THEN
+        ERROR(C_KFW_ParamNegativeErr,'FindGenerallyPrice','QtyPerUnitOfMeasurePar',QtyPerUnitOfMeasurePar);
+
+      SetCurrency(CurrencyCodePar,CurrencyFactorPar,DatePar);
+      SetVAT(
+        FALSE, // "Prices Including VAT"
+        0, // "VAT %"
+        ''); // "VAT Bus. Posting Group"
+      SetUoM(ABS(QtyPar),QtyPerUnitOfMeasurePar);
+      SetLineDisc(0); // "Line Discount %"
+
+      Vend := PayToVendPar;
+      Vend.RESET;
+
+      Item := ItemPar;
+      Item.RESET;
+
+      PriceInSKU := SKU.GET(LocationCodePar,Item."No.",VariantCodePar);
+
+      FindPurchPrice(
+        TempPurchPrice,
+        Vend."No.",
+        Item."No.",
+        VariantCodePar,
+        UnitOfMeasureCodePar,
+        CurrencyCodePar,
+        DatePar,
+        FALSE, // FALSE = ShowAll
+        ResponsibilityCenterPar,
+        TempPurchCondLinePrice,
+        ItemPriceGroupPar);
+
+      QtyItemPriceGrp := QtyItemPriceGrpPar;
+      QtyItemPriceGrpIsSet := QtyItemPriceGrp <> 0;
+
+      CalcBestDirectUnitCost(TempPurchPrice);
+      DirectUnitCost := TempPurchPrice."Direct Unit Cost";
+
+      QtyItemPriceGrp := 0;
+      QtyItemPriceGrpIsSet := FALSE;
+
+      EXIT(DirectUnitCost);
+      // Stop kfw017.wme
+    END;
+
+    PROCEDURE FindGenerallyLineDisc@5048752(PayToVendPar@5048750 : Record 23;ResponsibilityCenterPar@5048751 : Code[10];CurrencyCodePar@5048752 : Code[10];CurrencyFactorPar@5048753 : Decimal;DatePar@5048754 : Date;ItemPar@5048755 : Record 27;VariantCodePar@5048756 : Code[10];QtyPar@5048757 : Decimal;UnitOfMeasureCodePar@5048758 : Code[10];QtyPerUnitOfMeasurePar@5048759 : Decimal;DirectUnitCostPar@5048760 : Decimal) LineDiscountPct : Decimal;
+    BEGIN
+      // Find purchase line discount not starting from a certain document line,
+      // but completely defined by parameters
+
+      // Start kfw017.wme
+      IF PayToVendPar."No." = '' THEN
+        ERROR(C_KFW_ParamFieldBlankErr,'FindGenerallyLineDisc',PayToVendPar.FIELDCAPTION("No."),'PayToVendPar');
+
+      IF ItemPar."No." = '' THEN
+        ERROR(C_KFW_ParamFieldBlankErr,'FindGenerallyLineDisc',ItemPar.FIELDCAPTION("No."),'ItemPar');
+
+      IF QtyPerUnitOfMeasurePar = 0 THEN
+        ERROR(C_KFW_ParamBlankErr,'FindGenerallyLineDisc','QtyPerUnitOfMeasurePar');
+      IF QtyPerUnitOfMeasurePar < 0 THEN
+        ERROR(C_KFW_ParamNegativeErr,'FindGenerallyLineDisc','QtyPerUnitOfMeasurePar',QtyPerUnitOfMeasurePar);
+
+      SetCurrency(CurrencyCodePar,CurrencyFactorPar,DatePar);
+      SetUoM(ABS(QtyPar),QtyPerUnitOfMeasurePar);
+
+      Vend := PayToVendPar;
+      Vend.RESET;
+
+      Item := ItemPar;
+      Item.RESET;
+
+      FindPurchLineDisc(
+        TempPurchLineDisc,
+        Vend."No.",
+        Item."No.",
+        VariantCodePar,
+        UnitOfMeasureCodePar,
+        CurrencyCodePar,
+        DatePar,
+        FALSE, // FALSE = ShowAll
+        // Start ZPEBC001.dm
+        QtyPerUnitOfMeasurePar,
+        QtyPar,
+        // Stop ZPEBC001.dm
+        ResponsibilityCenterPar,
+        TempPurchCondLineLineDisc,
+        DirectUnitCostPar);
+
+      CalcBestLineDisc(TempPurchLineDisc);
+      LineDiscountPct := TempPurchLineDisc."Line Discount %";
+
+      EXIT(LineDiscountPct);
+      // Stop kfw017.wme
+    END;
+
+    LOCAL PROCEDURE ZPEF_@5048754();
+    BEGIN
+    END;
+
+    PROCEDURE FindItemDefaulVendorPriceADisc@5026351(VAR itemVar@5026350 : Record 27;quantityPar@5026352 : Decimal;locationCodePar@5026353 : Code[20];variantCodePar@5026354 : Code[20];priceDatePar@5026355 : Date);
+    VAR
+      currencyLoc@5026356 : Record 4;
+      itemUnitOfMeasureLoc@5026357 : Record 5404;
+      currExchRateLOc@5026358 : Record 330;
+      vendorNoLoc@5026351 : Code[20];
+    BEGIN
+      // start zpe-001.sm
+
+      IF NOT Vend.GET(itemVar."Vendor No.") THEN
+        Vend.INIT
+      ELSE
+        IF Vend."Pay-to Vendor No." <> '' THEN BEGIN
+          IF NOT Vend.GET(Vend."Pay-to Vendor No.") THEN
+            Vend.INIT;
+          END;
+      IF Vend."No."<>'' THEN
+        vendorNoLoc := Vend."No."
+      ELSE
+        vendorNoLoc := itemVar."Vendor No.";
+
+      IF Vend."Currency Code" <> '' THEN
+        currencyLoc.GET(Vend."Currency Code");
+      IF itemVar."Purch. Unit of Measure" <> '' THEN
+        itemUnitOfMeasureLoc.GET(itemVar."No.",itemVar."Purch. Unit of Measure");
+
+      SetCurrency(currencyLoc.Code,currExchRateLOc.ExchangeRate(priceDatePar,currencyLoc.Code),priceDatePar);
+      SetVAT(Vend."Prices Including VAT",0,'');
+      SetUoM(ABS(quantityPar),itemUnitOfMeasureLoc."Qty. per Unit of Measure");
+
+      PriceInSKU := SKU.GET(locationCodePar,itemVar."No.",variantCodePar);
+
+      FindPurchPrice(
+        TempPurchPrice,vendorNoLoc,itemVar."No.",variantCodePar,
+        itemVar."Purch. Unit of Measure",Vend."Currency Code",priceDatePar,FALSE
+        // start kfw04.MS, kfw07.MS
+        , '',          // "Responsibility Center"
+        TempPurchCondLinePrice,
+        // stop Kfw04.MS, kfw07.MS
+        ''
+        );
+      CalcBestDirectUnitCost(TempPurchPrice);
+
+      IF FoundPurchPrice
+      THEN BEGIN
+        IF PricesInCurrency THEN BEGIN
+          IF Vend."Currency Code" <> '' THEN
+            TempPurchPrice."Direct Unit Cost" :=
+              currExchRateLOc.ExchangeAmtFCYToLCY(ExchRateDate,Currency.Code,TempPurchPrice."Direct Unit Cost",CurrencyFactor);
+          TempPurchPrice."Direct Unit Cost" := ROUND(TempPurchPrice."Direct Unit Cost",Currency."Unit-Amount Rounding Precision");
+        END ELSE
+          TempPurchPrice."Direct Unit Cost" := ROUND(TempPurchPrice."Direct Unit Cost",GLSetup."Unit-Amount Rounding Precision");
+
+        IF itemVar."Purch. Unit of Measure" <> '' THEN
+          TempPurchPrice."Direct Unit Cost" := TempPurchPrice."Direct Unit Cost" / QtyPerUOM;
+
+        itemVar."Last Unit Cost" := TempPurchPrice."Direct Unit Cost";
+        itemVar."Up-to-dateness of Unit Cost" := TempPurchPrice."Starting Date";
+
+        FindPurchLineDisc(
+          TempPurchLineDisc,vendorNoLoc,itemVar."No.",variantCodePar,
+          itemVar."Purch. Unit of Measure",Vend."Currency Code",priceDatePar,FALSE,
+          // Start ZPE002.tme
+          itemUnitOfMeasureLoc."Qty. per Unit of Measure",ABS(quantityPar)
+          // Stop ZPE002.tme
+          // start kfw04.MS, kfw07.MS
+          , '',                      // "Responsibility Center"
+          TempPurchCondLineLineDisc,
+          itemVar."Last Unit Cost"
+          // stop Kfw04.MS, kfw07.MS
+
+          );
+
+        CalcBestLineDisc(TempPurchLineDisc);
+
+        itemVar."Last Unit Cost" := itemVar."Last Unit Cost" * (100 - TempPurchLineDisc."Line Discount %") / 100;
+      END;
+      // stop zpe-001.sm
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcBestDirectUnitCostOnAfterSetUnitCost@28(VAR PurchasePrice@1000 : Record 7012);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcBestDirectUnitCostOnBeforeNoPriceFound@30(VAR PurchasePrice@1000 : Record 7012;Item@1001 : Record 27;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetPurchLinePriceOnAfterLookup@52(PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;VAR TempPurchasePrice@1002 : TEMPORARY Record 7012);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetPurchLineLineDiscOnAfterLookup@53(PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;VAR TempPurchaseLineDiscount@1002 : TEMPORARY Record 7014);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindItemJnlLinePriceOnBeforeCalcBestDirectUnitCost@54(VAR ItemJournalLine@1000 : Record 83;VAR TempPurchasePrice@1001 : TEMPORARY Record 7012);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindJobJnlLinePriceOnBeforeCalcBestDirectUnitCost@56(VAR JobJournalLine@1000 : Record 210;VAR TempPurchasePrice@1001 : TEMPORARY Record 7012);
+    BEGIN
+    END;
+
+    PROCEDURE _PSAF_@5025850();
+    BEGIN
+    END;
+
+    PROCEDURE FindPSPJobBudgetLinePrice@5048500(VAR JobBudgetLineVar@1000 : Record 5026261;CalledByFieldNoPar@1002 : Integer);
+    VAR
+      Resource@5025850 : Record 156;
+      Vend@5025851 : Record 23;
+      CurrExchRate@5025852 : Record 330;
+      currFactorLoc@5025853 : Decimal;
+    BEGIN
+      // START PSA028.stw
+      WITH JobBudgetLineVar DO BEGIN
+        SetCurrency('',0,"Starting Date");  //no currcy for UnitCost
+        SetVAT(FALSE,0,'');
+
+        TESTFIELD("Qty. per Unit of Measure");
+        // start psa19.mr
+        CALCFIELDS(Quantity);
+        SetUoM(ABS(Quantity), "Qty. per Unit of Measure");
+        // stop psa19.mr
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              // START PSA021.stw
+              TESTFIELD("No.");
+              // STOP PSA021.stw
+
+              Item.GET("No.");
+              PriceInSKU := SKU.GET('',"No.","Variant Code");
+              // start psa22.mr
+              //JTHeader.GET("Job No.");
+              // stop psa22.mr
+
+              FindPurchPrice(
+                TempPurchPrice,"Purchase By Vendor","No.","Variant Code",
+                "Unit of Measure Code",'',"Starting Date",FALSE
+                , '',               // "Responsibility Center"
+                TempPurchCondLinePrice,Item."Purch. Price Group");
+
+              CalcBestDirectUnitCost(TempPurchPrice);
+              IF (TempPurchPrice."Direct Unit Cost" = 0) AND
+                 ("Unit of Measure Code" = Item."Base Unit of Measure") THEN
+                TempPurchPrice."Direct Unit Cost" := Item."Unit Cost";
+              IF FoundPurchPrice OR
+                 NOT ((CalledByFieldNoPar = FIELDNO("Quantity (Base)")) OR
+                      (((CalledByFieldNoPar = FIELDNO("Variant Code")) AND NOT PriceInSKU)))
+              THEN
+                "Direct Unit Cost (LCY)" := TempPurchPrice."Direct Unit Cost";
+                IF Item."Costing Method" = Item."Costing Method"::Standard THEN
+                  "Unit Cost (LCY)" := Item."Standard Cost" * "Qty. per Unit of Measure"
+                ELSE
+                  "Unit Cost (LCY)" := TempPurchPrice."Direct Unit Cost";
+            END;
+
+          Type::Resource:
+            BEGIN
+              IF "Purchase By Vendor" <> '' THEN BEGIN
+                // START PSA021.stw
+                TESTFIELD("No.");
+                // STOP PSA021.stw
+
+                Resource.GET("No.");
+                Vend.GET("Purchase By Vendor");
+                BudLineResPriceExists(JobBudgetLineVar,FALSE);
+                CalcBestResDirectUnitCost(TempResPurchPrice);
+
+                IF FoundPurchPrice THEN BEGIN
+                  IF TempResPurchPrice."Currency Code" <> '' THEN BEGIN
+                    currFactorLoc := CurrExchRate.ExchangeRate("Starting Date",TempResPurchPrice."Currency Code");
+                    TempResPurchPrice."Direct Unit Cost (Base)" :=
+                      CurrExchRate.ExchangeAmtFCYToLCYAdjmt("Starting Date",TempResPurchPrice."Currency Code",
+                        TempResPurchPrice."Direct Unit Cost (Base)", currFactorLoc);
+                  END;
+
+                  // start psa20.ms
+                  "Direct Unit Cost (LCY)" := TempResPurchPrice."Direct Unit Cost (Base)" * "Qty. per Unit of Measure";
+                  IF Resource."Indirect Cost %" = 0 THEN
+                    VALIDATE("Unit Cost (LCY)", "Direct Unit Cost (LCY)")
+                  ELSE
+                    VALIDATE("Unit Cost (LCY)",  "Direct Unit Cost (LCY)" * (1+ Resource."Indirect Cost %" / 100));
+                  // stop psa20.ms
+
+                  EXIT;
+                END;
+              END;
+
+              ResCost.INIT;
+              ResCost.Type := ResCost.Type::Resource;
+              ResCost.Code := "No.";
+              ResCost."Work Type Code" := "Work Type Code";
+              // start psa029.mr
+              ResCost."Starting Date" := "Starting Date";
+              // stop psa029.mr
+              CODEUNIT.RUN(CODEUNIT::"Resource-Find Cost",ResCost);
+              //ResFindUnitCost.RUN(ResCost);
+
+              ResCost."Direct Unit Cost" := ResCost."Direct Unit Cost" * "Qty. per Unit of Measure" ;
+              ResCost."Unit Cost" := ResCost."Unit Cost" * "Qty. per Unit of Measure" ;
+
+              "Direct Unit Cost (LCY)" := ResCost."Direct Unit Cost";
+              VALIDATE("Unit Cost (LCY)",ResCost."Unit Cost");
+            END;
+          Type::"Group (Resource)":
+            BEGIN
+              ResCost.INIT;
+              ResCost.Type := ResCost.Type::"Group(Resource)";
+              ResCost.Code := "No.";
+              ResCost."Work Type Code" := "Work Type Code";
+              // start psa029.mr
+              ResCost."Starting Date" := "Starting Date";
+              // stop psa029.mr
+              CODEUNIT.RUN(CODEUNIT::"Resource-Find Cost",ResCost);
+              //ResFindUnitCost.RUN(ResCost);
+
+              ResCost."Direct Unit Cost" := ResCost."Direct Unit Cost" * "Qty. per Unit of Measure" ;
+              ResCost."Unit Cost" := ResCost."Unit Cost" * "Qty. per Unit of Measure" ;
+
+              "Direct Unit Cost (LCY)" := ResCost."Direct Unit Cost";
+              VALIDATE("Unit Cost (LCY)",ResCost."Unit Cost");
+            END;
+        END;
+        VALIDATE("Unit Cost (LCY)");
+      END;
+      // STOP PSA028.stw
+    END;
+
+    PROCEDURE FindJobDocumentLinePrice@5048501(JobDocumentHeaderPar@5025850 : Record 5025920;VAR JobDocumentLineVar@1113300000 : Record 5025921;CalledByFieldNoPar@1002 : Integer);
+    VAR
+      Job@1001 : Record 167;
+    BEGIN
+      // START PSA028.stw
+      WITH JobDocumentLineVar DO BEGIN
+        SetCurrency('',0,0D);
+        SetVAT(FALSE,0,'');
+        SetUoM(ABS(Quantity),1);
+
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              // START PSA021.stw
+              TESTFIELD("No.");
+              // STOP PSA021.stw
+              // START PSA024.stw
+              TESTFIELD("Job No.");
+              // STOP PSA024.stw
+              Item.GET("No.");
+              PriceInSKU := SKU.GET('',"No.","Variant Code");
+              Job.GET("Job No.");
+
+              FindPurchPrice(TempPurchPrice,'',"No.","Variant Code",'','',JobDocumentHeaderPar."Posting Date",FALSE
+              , '',               // "Responsibility Center"
+              TempPurchCondLinePrice,Item."Purch. Price Group");
+
+              CalcBestDirectUnitCost(TempPurchPrice);
+
+              IF FoundPurchPrice OR
+                 NOT ((CalledByFieldNoPar = FIELDNO(Quantity)) OR
+                      (((CalledByFieldNoPar = FIELDNO("Variant Code")) AND NOT PriceInSKU)))
+              THEN
+                "Direct Unit Cost (LCY)" := TempPurchPrice."Direct Unit Cost";
+            END;
+          Type::Resource:
+            BEGIN
+              ResCost.INIT;
+              ResCost.Type := ResCost.Type::Resource;
+              ResCost.Code := "No.";
+              ResCost."Work Type Code" := "Work Type Code";
+              // start psa029.mr
+              IF JobDocumentHeaderPar."Order Date" <> 0D THEN
+                ResCost."Starting Date" := JobDocumentHeaderPar."Order Date"
+              ELSE IF JobDocumentHeaderPar."Posting Date" <> 0D THEN
+                ResCost."Starting Date" := JobDocumentHeaderPar."Posting Date"
+              ELSE
+                ResCost."Starting Date" := TODAY;
+              // stop psa029.mr
+              CODEUNIT.RUN(CODEUNIT::"Resource-Find Cost",ResCost);
+              //ResFindUnitCost.RUN(ResCost);
+
+              ResCost."Direct Unit Cost" := ResCost."Direct Unit Cost" * "Qty. per Unit of Measure" ;
+              ResCost."Unit Cost" := ResCost."Unit Cost" * "Qty. per Unit of Measure" ;
+
+              ConvertPriceLCYToFCY('',ResCost."Direct Unit Cost");
+              ConvertPriceLCYToFCY('',ResCost."Unit Cost");
+              "Direct Unit Cost (LCY)" := ResCost."Direct Unit Cost";
+              VALIDATE("Unit Cost (LCY)",ResCost."Unit Cost");
+            END;
+        END;
+        VALIDATE("Direct Unit Cost (LCY)");
+      END;
+      // STOP PSA028.stw
+    END;
+
+    LOCAL PROCEDURE PurchLineResPriceExists@5025854(PurchHeaderPar@1001 : Record 38;VAR PurchLineVar@1000 : Record 39;ShowAllPar@1002 : Boolean) : Boolean;
+    BEGIN
+      // start psa030.mr
+      PurchHeaderPar.GET(PurchLineVar."Document Type",PurchLineVar."Document No.");
+      // stop psa030.mr
+
+      // START PSA028.stw
+      WITH PurchLineVar DO
+        IF (Type = Type::Resource) AND Resource.GET("No.") THEN BEGIN
+          FindResPurchPrice(
+            TempResPurchPrice,"Pay-to Vendor No.","No.","Work Type Code",
+            PurchHeaderPar."Currency Code",PurchHeaderStartDate(PurchHeaderPar,DateCaption),ShowAllPar);
+          EXIT(TempResPurchPrice.FIND('-'));
+        END;
+      EXIT(FALSE);
+      // STOP PSA028.stw
+    END;
+
+    LOCAL PROCEDURE FindResPurchPrice@5025855(VAR ToResPurchPriceVar@1000 : Record 5025888;VendorNoPar@1008 : Code[20];ResNoPar@1007 : Code[20];WorkTypeCodePar@1005 : Code[10];CurrencyCode@1004 : Code[10];StartingDatePar@1003 : Date;ShowAllPar@1002 : Boolean);
+    VAR
+      FromResPurchPriceLoc@1001 : Record 5025888;
+    BEGIN
+      // START PSA028.stw
+      WITH FromResPurchPriceLoc DO BEGIN
+        SETRANGE("Resource No.",ResNoPar);
+        SETRANGE("Vendor No.",VendorNoPar);
+        SETRANGE("Work Type Code",WorkTypeCodePar);
+        IF NOT ShowAllPar THEN BEGIN
+          SETRANGE("Starting Date",0D,StartingDatePar);
+          SETRANGE("Currency Code",CurrencyCode);
+          IF NOT FIND('-') THEN
+            SETRANGE("Currency Code",'');
+        END;
+
+        ToResPurchPriceVar.RESET;
+        ToResPurchPriceVar.DELETEALL;
+        // start psa27.mr
+        IF FINDLAST THEN BEGIN
+          ToResPurchPriceVar := FromResPurchPriceLoc;
+          ToResPurchPriceVar.INSERT;
+        END;
+        // stop psa27.mr
+      END;
+      // STOP PSA028.stw
+    END;
+
+    LOCAL PROCEDURE CalcBestResDirectUnitCost@5025858(VAR ResPurchPriceVar@1000 : Record 5025888);
+    VAR
+      BestResPurchPrice@1002 : Record 5025888;
+      __PSAVLoc__@5025853 : Integer;
+      uomCodeLoc@5025852 : Code[10];
+      qtyPerUOMLoc@5025851 : Decimal;
+      directUnitCostLoc@5025850 : Decimal;
+    BEGIN
+      // START PSA028.stw
+      WITH ResPurchPriceVar DO BEGIN
+        FoundPurchPrice := FIND('-');
+        IF FoundPurchPrice THEN BEGIN
+          // start psa20.ms
+          REPEAT
+          // stop psa20.ms
+
+            ConvertPriceToVAT(
+              Vend."Prices Including VAT",Resource."VAT Prod. Posting Group",
+              Vend."VAT Bus. Posting Group","Direct Unit Cost (Base)");
+            ConvertPriceLCYToFCY("Currency Code","Direct Unit Cost (Base)");
+
+          // start psa20.ms
+            IF (BestResPurchPrice."Direct Unit Cost (Base)" = 0) OR
+               (BestResPurchPrice."Direct Unit Cost (Base)" > "Direct Unit Cost (Base)")
+            THEN
+               BestResPurchPrice := ResPurchPriceVar;
+          UNTIL NEXT = 0;
+          // stop psa20.ms
+        END;
+      END;
+
+      ResPurchPriceVar := BestResPurchPrice;
+      // STOP PSA028.stw
+    END;
+
+    LOCAL PROCEDURE BudLineResPriceExists@5025851(VAR JobBudgetLineVar@1000 : Record 5026261;ShowAllPar@1002 : Boolean) : Boolean;
+    VAR
+      vendLoc@5025850 : Record 23;
+    BEGIN
+      // START PSA028.stw
+      WITH JobBudgetLineVar DO
+        IF (Type = Type::Resource) AND
+           Resource.GET("No.") AND
+           vendLoc.GET("Purchase By Vendor")
+        THEN BEGIN
+          FindResPurchPrice(
+            TempResPurchPrice,"Purchase By Vendor","No.","Work Type Code",
+            vendLoc."Currency Code","Starting Date",ShowAllPar);
+          EXIT(TempResPurchPrice.FIND('-'));
+        END;
+      EXIT(FALSE);
+      // STOP PSA028.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MS   Matthias Schubert
+      SHI  Stefan Hillmann
+      WME  Walter Melchior
+      DM   David Maravic
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      01  2007-06-21  MS   40-04        Transfer new fields from "Purchase Price" into "Purchase Line"
+                                        Transfer new fields from "Purchase Price" into "Requisition Line"
+          2008-06-04  MS                Transfer new fields from "Purchase Price" into "Purchase Line" also in function GetPurchLinePrice
+      02  2008-03-21  MS   42-02        Code in FindPurchLinePrice changed:
+                                        A "Vendor No." must not exist in PurchLine because in Quotes
+                                        it is possible to insert lines without a Vendor
+      03  2008-06-04  MS   42-04        Calculate PurchLine."Price Orign"
+      04  2009-01-27  MS   42-06        The founded "Purchase Prices", "Purchase Line Discounts" are dependent on "Responsibility Center"
+                                        Note:
+                                        - parameter list in functions FindPurchPrice, FindPurchLineDisc enlarged by a new
+                                          parameter respCenterCodePar !
+                                        - some calls of functions FindPurchPrice, FindPurchLineDisc enlarged
+      05  2009-02-19  MS   40-04.??     Bugfixing in function GetPurchLinePrice:
+                                        - The "Direct Unit Cost (Price Unit)" of the selected line must to converted by VAT, Currency, UoM
+      06  2009-02-19  MS   ??           NAV Standard-Bugfixing in function GetPurchLinePrice:
+                                        - The conversion of "Direct Unit Cost" by UoM has to do by TempPurchPrice."Unit of Measure Code"
+                                          (not by (Purchase Line)."Unit of Measure Code")
+      07  2009-03-02  MS   42-07        Support the "Purchases Conditions", connected with any records of
+                                        tables "Purchase Price", "Purchase Line Discount":
+                                        - transfer the "Purchase Condition Lines" to a temporary variable TempPurchCondLine
+                                        - calculate the "Unit Price" / "Line Discount % (in separately fields in this PurchPrice /
+                                          PurchLineDisc) on the base of the "Purchase Condition Lines" and use it in functions
+                                          CalcBestUnitPrice / CalcBestLineDisc
+                                        - transfer the calculated TempPurchCondLine to the form GetPurchLinesKFW to show it there
+          2009-03-24  MS   42-07        Bugfixing of chances (KFW07) in function CalcBestLineDisc
+      08  2009-03-02  MS   42-04.01     Calculate fields "Purchase Line"."Price Origin", "Purchase Line"."Line Discount Origin"
+      09  2009-05-13  MS   43-09.KuQS01 Use global TempPurchPriceDiscCalcLine0 also for modfied PurchLines (not only for inserted lines)
+      10  2009-08-25  MS   42-07.KuQS04 Function GetPurchLinePrice, GetPurchLineLineDisc: at last transfer temp. CondLines into CondLines
+      11  2010-11-01  MS   40-15        Enlarged for Item Price Groups:
+                                        - function FindPurchPrice
+      12  2011-03-17  MS   40-15.01     Bugfixing (to avoid Error "Item '' not exist")
+      13  2011-06-16  SHI  40-16        Bugfixing
+                                          - "Charge Conditions" were not used in BestPrice oder BestLineDisc due to InitValue (0).
+                                            While "Charge Conditions" are greater than 0, they won't be used.
+                                          - Correction in handling of multiple price / discount lines with
+                                            Starting Date set and no Ending Date set. Now the system uses the timely latest valid line.
+                                          - Allow prices and Discounts with value 0.
+      14  2011-07-06  MS   42-07.10     calculation of "Direct Unit Cost", "Line Discount %" changed: the qty. of all lines of a
+                                        purchase document with same ItemNo (and some other fields) will be added for the calculation:
+                                        - fct. FindPurchLinePrice, FindPurchLineDisc, PurchLinePriceExists, PurchLineLineDiscExists
+                                            CalcBestDirectUnitCost changed
+                                        - new fct.: SuspendUseQtyWithSameItemInDoc, GetPurchLinesSameItemInDoc,
+                                            UpdPricPurchLinesSameItemInDoc, UpdDiscPurchLinesSameItemInDoc, NewCalcPricesInxPurchLines
+                                            CalcPriceDiscountOriginIsValid
+      15  2011-09-09  MS   43-09.15     use "xx.deleteall" only in not empty tables (to avoid table locking)
+      16  2011-11-15  MS   42-07.10     changes for calculation of "Direct Unit Cost", "Line Discount %":
+                                        - the total quantity of all lines with same item in Document contains also the
+                                          lines with "price origin" / "Discount Orign"::Manually
+                                        - fct. NewCalcPricesInxPurchLines:
+                                          Changes of Quantity in manually-changed lines will also change other lines with same item
+      017 2016-12-14  wme  545          Redesign of direct unit cost and line discount % calculation:
+                                        - Compare "Minimum Quantity" of purchase price or purchase line discount with "Quantity (Original)"
+                                          of purchase line.
+                                        - Do not update direct unit cost or line discount % of other purchase document lines here
+                                          on finding direct unit cost or line discount % (but using new codeunit 5048888 "Purch.
+                                          Price Calc. Lib").
+                                        - Do not copy "Direct Unit Cost (Price Unit)" from purchase price record. Instead, recalculate it
+                                          from "Direct Unit Cost" and "Price Unit".
+                                        - Functions PurchPriceLib.CopyPurchCondLinesPriceCU7010 and CopyPurchCondLinesLDiscCU7010
+                                          without parameter docQtyPar.
+                                        - Get "Item Price Group Code" from purchase line.
+                                          Function FindPurchPrice with new parameter ItemPriceGrCodePar
+                                        New functions:
+                                        - IsInPriceGrpMinQty
+                                        - FindGenerallyPrice
+                                        - FindGenerallyLineDisc
+                                        Functions deleted (functionality in new codeunit 5048888, in other functions):
+                                        - NewCalcPricesInxPurchLines
+                                        - SuspendUseQtyWithSameItemInDoc
+                                        - GetPurchLinesSameItemInDoc
+                                        - UpdPricPurchLinesSameItemInDoc
+                                        - UpdDiscPurchLinesSameItemInDoc
+                                        - CalcPriceDiscountOriginIsValid
+                                        Unused function deleted:
+                                        - InsertTempPurchPriceDiscCalcL0
+                                        Global variable deleted:
+                                        - UseQtyWithSameItemInDocSuspend
+      018 2017-12-04  dm   123          Extraction of KFW from TRD
+                                        - Trade price adjustments adopted
+                           1707         OMA Tool suggestions applied
+      019 2017-11-02  wme  1702         Function FindPurchLineDisc:
+                                        Include Purchase Line Discount records with "Line Discount %" = 0,
+                                        as in NAV 10 Cumulative Update 10.
+                                        Function CalcBestLineDisc:
+                                        Calculation of "Discount Descended From Item" adapted.
+                                        Function GetPurchLineLineDisc:
+                                        Error corrected (TempPurchLineDisc instead of TempPurchPrice).
+      020 2017-11-22  wme  1767         Get prices/line discounts in vendor hierarchy only if vendor no. is not blank.
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No.  Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001  2012-07-31  SM  0253  New function "FindDefaultVendorPriceAndDisc"
+      002  2018-11-02  tme       At function "FindDefaultVendorPriceAndDisc" set new Parameter
+      003  2019-04-03  tme 0584  Workaround for ZPE  (new "BestPurchPriceFound" Variable)
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project PSA
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  2003-03-24  mr                new function: "FindPSPJobBudgetLinePrice"
+      02  2003-03-27  mr                new function: "FindIntJoborderLinePrice"
+      03  2003-07-14  mr                new function: FindConstBOMJnlLinePrice
+      04  2004-01-27  mr                Price Functions Updated to 3.70
+      05  2004-05-13  mr                Price for ResGrp in Budget
+      06  2004-05-25  mr                New Function FindJobInvLedEntriePrice
+      07  2004-06-02  mr                New Function FindJobToDoPrice
+      08  2005-03-17  mr   ST6-0071     Calculate JobToDo Cost with InvoiceResource
+      09  2007-04-26  mr                Update to 5.0
+                                        function FindJobInvLedEntriePrice deleted
+      10  2007-09-04  ms                Function "FindPSPJobBudgetLinePrice":
+                                         Calculate the Prices in JobBudgetline on base of field "Quantity" and "Qty. per UOM",
+                                         not on Base of field "Quantity (Base)" and 1 ("Base UOM" of the Item)
+                                         Multiply the founded Price with QtyPerUOM in case of Type::Resource, Type::"Group Resource"
+      11  2007-11-12  mr                 Unitcost for budgetLine: Validate UnitCost not DirectUnitCost
+                                         Unitcost for Items in Budgetline
+      12  2009-01-22  mr   3179         UnitPrice for JobBudgetLine incl. Vendor
+      13  2009-01-29  mr                FindResCost incl Type
+      14  2009-03-04  mr                Construction Deleted
+      15  2009-11-20  mr                BugFix: Item without "Direct Unit cost" have to use "Unit Cost"
+      16  2009-11-20  mr   3249         No BudgetCurrency for costs
+      17  2009-12-14  mr   3260         ResPurchPrice
+      18  2009-12-17  mr                BugFix: Find ResCost in JobJnl if Cost is defined in ResGrp
+      19  2011-01-19  mr                BugFix: Find ItemCost in JobBudgetLine use Qty
+      20  2012-02-14  ms   2            Consider "Qty per UOM":
+                                        - fcts. FindJobPlanningLinePrice, FindJobJnlLinePrice,
+                                        - fcts. FindPSPJobBudgetLinePrice, FindIntJoborderLinePrice
+                                        - fct. CalcBestResDirectUnitCost (this fct. also completed)
+      21              sw                test on No
+      22  2012-10-31  mr   100          Find Price for BudgetLine even if there is no JobNo
+                                         not used LocVaribale JTHeader in function FindPSPJobBudgetLinePrice deleted
+      23  2013-02-14  mr                BugFix: UnitPrice into JobJournal
+      24  2013-02-28  stw               Bugfix: Testfield on Job.
+      25  2014-02-14  stw  397          Delete Job To-Do
+      26  2015-01-21  mr   669          New fields in ResourceCost
+                                          5025990 Starting Date
+                                          5025991 Ending Date
+      27  2015-01-22  mr                No Best-Price in ResPurchPrices, the newest is the valide one
+      28  2015-04-24  stw  710          Job Document Line Posting DAte, Cleanup Var-Names, Ids
+      29  2015-05-20  mr   669          Enlarge the StartingDate in JobBudgetLine
+      30  2019-06-27  mr                BugFix: ResPrice, PurchHeader not existing, no Date for ResPriceFinding
+    }
+    END.
+  }
+}
+

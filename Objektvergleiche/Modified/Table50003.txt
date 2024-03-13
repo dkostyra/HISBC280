@@ -1,0 +1,95 @@
+OBJECT Table 50003 Active Session Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Aktive Anmeldungen Protokoll;
+               ENU=Active Session Log];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Company             ;Text50        ;CaptionML=[DEU=Firmenname;
+                                                              ENU=Company] }
+    { 3   ;   ;No. Limited User    ;Decimal       ;CaptionML=[DEU=Anz. eingeschr„nkte User;
+                                                              ENU=No. Limited User] }
+    { 4   ;   ;No. Full User       ;Decimal       ;CaptionML=[DEU=Anz. vollst„ndige Benutzer;
+                                                              ENU=No. Full User] }
+    { 5   ;   ;Date and Time       ;DateTime      ;CaptionML=[DEU=Datum und Uhrzeit;
+                                                              ENU=Date and Time] }
+    { 6   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 7   ;   ;Time                ;Time          ;CaptionML=[DEU=Zeit;
+                                                              ENU=Time] }
+    { 8   ;   ;Avg. Limited User   ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Average("Active Session Log"."No. Limited User" WHERE (Date=FIELD(Date),
+                                                                                                                      Company=FIELD(Company),
+                                                                                                                      Identation=CONST(1)));
+                                                   CaptionML=[DEU=Durchschn. lim Benutzer;
+                                                              ENU=Avg. Limited User];
+                                                   Editable=No }
+    { 9   ;   ;Avg. Full User      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Average("Active Session Log"."No. Full User" WHERE (Date=FIELD(Date),
+                                                                                                                   Company=FIELD(Company),
+                                                                                                                   Identation=CONST(1)));
+                                                   CaptionML=[DEU=Durchschn. vollst. Benutzer;
+                                                              ENU=Avg. Full User] }
+    { 10  ;   ;Max. Limited User   ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Active Session Log"."No. Limited User" WHERE (Date=FIELD(Date Filter),
+                                                                                                                  Company=FIELD(Company),
+                                                                                                                  Identation=CONST(1)));
+                                                   CaptionML=[DEU=Max. eingeschr. Benutzer;
+                                                              ENU=Max. Limited User] }
+    { 11  ;   ;Max Full User       ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Active Session Log"."No. Full User" WHERE (Date=FIELD(Date Filter),
+                                                                                                               Company=FIELD(Company),
+                                                                                                               Identation=CONST(1)));
+                                                   CaptionML=[DEU=Max. vollst. Benutzer;
+                                                              ENU=Max. Full User] }
+    { 100 ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=DEU=Datumsfilter }
+    { 101 ;   ;Identation          ;Integer        }
+    { 102 ;   ;Company Code        ;Code10        ;CaptionML=[DEU=Firmencode;
+                                                              ENU=Company Code] }
+    { 103 ;   ;Link to Database    ;Text250       ;CaptionML=[DEU=Link zur Datenbank;
+                                                              ENU=Link to Database] }
+    { 104 ;   ;No. of licensed full User;Integer  ;CaptionML=[DEU=Anzahl lizensierter User;
+                                                              ENU=No. of licensed full User] }
+    { 105 ;   ;No of licensed limited User;Integer;CaptionML=[DEU=Anzahl lizensierter limitierter User;
+                                                              ENU=No of licensed limited User] }
+    { 106 ;   ;Usage Full User %   ;Decimal        }
+    { 107 ;   ;Usage Limited User %;Decimal        }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Company,Date                             }
+    {    ;Company Code,Date                        }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 KVS014  2019-09-27  dko/stw 802          created
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,111 @@
+OBJECT Page 14123819 ES Field Level Sec.Obj FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=ENU=Field Level Security Objects;
+    ApplicationArea=#All;
+    SourceTable=Table14123806;
+    PageType=ListPart;
+    CardPageID=ES Field Level Security Object;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520029;1 ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=ENU=Open;
+                      ApplicationArea=#ALL;
+                      Image=View;
+                      OnAction=BEGIN
+                                 OpenForm;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source Table ID";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Field Level Security Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Type";
+                ImplicitType=Option }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object ID";
+                ImplicitType=Integer }
+
+    { 1240520017;2;Field  ;
+                CaptionML=ENU=Object Caption;
+                ApplicationArea=#ALL;
+                SourceExpr=ObjectCaption;
+                ImplicitType=Text250 }
+
+    { 1240520019;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="General Permission";
+                ImplicitType=Option }
+
+    { 1240520021;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Fields;
+                ImplicitType=Integer }
+
+    { 1240520023;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Controls;
+                ImplicitType=Integer }
+
+    { 1240520025;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Code Implemented";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1240520027;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Comment;
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+
+    PROCEDURE OpenForm@1240520008();
+    VAR
+      ESFieldLevelSecurityObject@1240520008 : Record 14123806;
+    BEGIN
+      ESFieldLevelSecurityObject := Rec;
+      ESFieldLevelSecurityObject.COPYFILTERS(Rec);
+      PAGE.RUNMODAL(PAGE::"ES Field Level Security Object",ESFieldLevelSecurityObject);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

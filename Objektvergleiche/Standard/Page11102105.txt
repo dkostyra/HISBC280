@@ -1,0 +1,2213 @@
+OBJECT Page 11102105 OM - Show Table Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.01.21;
+    Time=12:00:00;
+    Version List=OMA15.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Table Setup;
+               ENU=Table Setup;
+               ESP=Table Setup;
+               FRA=Table Setup;
+               NLD=Tabel Setup;
+               DEA=Table Setup];
+    ApplicationArea=#All;
+    SourceTable=Table11102035;
+    DataCaptionExpr='OM - Setup';
+    DelayedInsert=Yes;
+    PageType=List;
+    OnInit=BEGIN
+             Ctr1Visible := TRUE;
+             Ctr2Visible := TRUE;
+             Ctr3Visible := TRUE;
+             Ctr4Visible := TRUE;
+             Ctr5Visible := TRUE;
+             Ctr6Visible := TRUE;
+             Ctr7Visible := TRUE;
+             Ctr8Visible := TRUE;
+             Ctr9Visible := TRUE;
+             Ctr10Visible := TRUE;
+             Ctr11Visible := TRUE;
+             Ctr12Visible := TRUE;
+             Ctr13Visible := TRUE;
+             Ctr14Visible := TRUE;
+             Ctr31Visible := TRUE;
+             Ctr33Visible := TRUE;
+             Ctr35Visible := TRUE;
+             Ctr37Visible := TRUE;
+             Ctr39Visible := TRUE;
+             Ctr42Visible := TRUE;
+             Ctr43Visible := TRUE;
+             Ctr44Visible := TRUE;
+             Ctr45Visible := TRUE;
+             Ctr46Visible := TRUE;
+             Ctr47Visible := TRUE;
+             Ctr48Visible := TRUE;
+             Ctr50Visible := TRUE;
+             Ctr51Visible := TRUE;
+             Ctr52Visible := TRUE;
+             Ctr53Visible := TRUE;
+             Ctr54Visible := TRUE;
+             Ctr55Visible := TRUE;
+             Ctr56Visible := TRUE;
+             Ctr57Visible := TRUE;
+             Ctr58Visible := TRUE;
+             Ctr59Visible := TRUE;
+             Ctr60Visible := TRUE;
+             Ctr61Visible := TRUE;
+             Ctr62Visible := TRUE;
+             Ctr64Visible := TRUE;
+             Ctr65Visible := TRUE;
+             Ctr67Visible := TRUE;
+             Ctr68Visible := TRUE;
+             Ctr69Visible := TRUE;
+             Ctr70Visible := TRUE;
+             Ctr71Visible := TRUE;
+             Ctr72Visible := TRUE;
+             Ctr73Visible := TRUE;
+             Ctr74Visible := TRUE;
+             Ctr75Visible := TRUE;
+             Ctr76Visible := TRUE;
+             Ctr77Visible := TRUE;
+             Ctr78Visible := TRUE;
+             Ctr79Visible := TRUE;
+             Ctr80Visible := TRUE;
+             Ctr81Visible := TRUE;
+             Ctr82Visible := TRUE;
+             Ctr83Visible := TRUE;
+             Ctr84Visible := TRUE;
+             Ctr85Visible := TRUE;
+             Ctr86Visible := TRUE;
+             Ctr88Visible := TRUE;
+             Ctr89Visible := TRUE;
+             Ctr90Visible := TRUE;
+             Ctr91Visible := TRUE;
+             Ctr92Visible := TRUE;
+             Ctr93Visible := TRUE;
+             Ctr94Visible := TRUE;
+             Ctr95Visible := TRUE;
+             Ctr96Visible := TRUE;
+             Ctr97Visible := TRUE;
+             Ctr98Visible := TRUE;
+             Ctr99Visible := TRUE;
+             Ctr100Visible := TRUE;
+             Ctr101Visible := TRUE;
+             Ctr102Visible := TRUE;
+             Ctr103Visible := TRUE;
+             Ctr104Visible := TRUE;
+             Ctr105Visible := TRUE;
+             Ctr106Visible := TRUE;
+             Ctr107Visible := TRUE;
+             Ctr108Visible := TRUE;
+             Ctr109Visible := TRUE;
+             Ctr110Visible := TRUE;
+             Ctr111Visible := TRUE;
+             Ctr112Visible := TRUE;
+             Ctr113Visible := TRUE;
+             Ctr114Visible := TRUE;
+             Ctr115Visible := TRUE;
+             Ctr116Visible := TRUE;
+             Ctr117Visible := TRUE;
+             Ctr118Visible := TRUE;
+             Ctr119Visible := TRUE;
+             Ctr120Visible := TRUE;
+             Ctr121Visible := TRUE;
+             Ctr122Visible := TRUE;
+             Ctr123Visible := TRUE;
+             Ctr124Visible := TRUE;
+             Ctr125Visible := TRUE;
+             Ctr126Visible := TRUE;
+             Ctr127Visible := TRUE;
+             Ctr128Visible := TRUE;
+             Ctr129Visible := TRUE;
+             Ctr130Visible := TRUE;
+             Ctr131Visible := TRUE;
+             Ctr132Visible := TRUE;
+             Ctr133Visible := TRUE;
+             Ctr134Visible := TRUE;
+             Ctr135Visible := TRUE;
+             Ctr136Visible := TRUE;
+             Ctr137Visible := TRUE;
+             Ctr138Visible := TRUE;
+             Ctr139Visible := TRUE;
+             Ctr140Visible := TRUE;
+             Ctr141Visible := TRUE;
+             Ctr150Visible := TRUE;
+             Ctr151Visible := TRUE;
+             Ctr152Visible := TRUE;
+             Ctr153Visible := TRUE;
+             Ctr154Visible := TRUE;
+             Ctr155Visible := TRUE;
+             Ctr156Visible := TRUE;
+             Ctr157Visible := TRUE;
+             Ctr158Visible := TRUE;
+             Ctr159Visible := TRUE;
+             Ctr160Visible := TRUE;
+             Ctr161Visible := TRUE;
+             Ctr162Visible := TRUE;
+             Ctr163Visible := TRUE;
+             Ctr164Visible := TRUE;
+             Ctr165Visible := TRUE;
+             Ctr166Visible := TRUE;
+             Ctr167Visible := TRUE;
+             Ctr168Visible := TRUE;
+             Ctr170Visible := TRUE;
+             Ctr171Visible := TRUE;
+             Ctr172Visible := TRUE;
+             Ctr173Visible := TRUE;
+             Ctr174Visible := TRUE;
+             Ctr175Visible := TRUE;
+             Ctr176Visible := TRUE;
+             Ctr177Visible := TRUE;
+             Ctr178Visible := TRUE;
+             Ctr179Visible := TRUE;
+             Ctr180Visible := TRUE;
+             Ctr181Visible := TRUE;
+             Ctr182Visible := TRUE;
+             Ctr183Visible := TRUE;
+             Ctr184Visible := TRUE;
+             Ctr185Visible := TRUE;
+             Ctr200Visible := TRUE;
+             Ctr201Visible := TRUE;
+             Ctr202Visible := TRUE;
+             Ctr203Visible := TRUE;
+             Ctr204Visible := TRUE;
+             Ctr205Visible := TRUE;
+             Ctr206Visible := TRUE;
+             Ctr207Visible := TRUE;
+             Ctr250Visible := TRUE;
+             Ctr251Visible := TRUE;
+             Ctr252Visible := TRUE;
+             Ctr253Visible := TRUE;
+             Ctr254Visible := TRUE;
+             Ctr255Visible := TRUE;
+             Ctr256Visible := TRUE;
+             Ctr257Visible := TRUE;
+             Ctr258Visible := TRUE;
+             Ctr259Visible := TRUE;
+             Ctr260Visible := TRUE;
+             Ctr261Visible := TRUE;
+             Ctr262Visible := TRUE;
+             Ctr263Visible := TRUE;
+           END;
+
+    OnOpenPage=VAR
+                 TableFilterMgt@1000 : Codeunit 11102100;
+                 RecRef@1001 : RecordRef;
+               BEGIN
+                 gCompanyName := COMPANYNAME;
+
+                 IF FORMAT(TmpAction.Filter) <> '' THEN BEGIN
+                   RecRef.OPEN(11102035);
+                   TableFilterMgt.FilterRecRef(RecRef, FORMAT(TmpAction.Filter), 0);
+                   SETVIEW(RecRef.GETVIEW);
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 2       ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unctions;
+                                 ENU=F&unctions;
+                                 ESP=F&unctions;
+                                 FRA=F&unctions;
+                                 NLD=F&uncties;
+                                 DEA=F&unctions] }
+      { 3       ;2   ;Action    ;
+                      CaptionML=[DEU=Edit Table &Data;
+                                 ENU=Edit Table &Data;
+                                 ESP=Edit Table &Data;
+                                 FRA=Edit Table &Data;
+                                 NLD=Tabelinhoud &wijzigen;
+                                 DEA=Edit Table &Data];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Table;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.EditTableData(11102035);
+                               END;
+                                }
+      { 4       ;2   ;Separator  }
+      { 5       ;2   ;ActionGroup;
+                      CaptionML=[DEU=Export;
+                                 ENU=Export;
+                                 ESP=Export;
+                                 FRA=Export;
+                                 NLD=Exporteren;
+                                 DEA=Export];
+                      Image=Export }
+      { 6       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &CSV;
+                                 ENU=Export as &CSV;
+                                 ESP=Export as &CSV;
+                                 FRA=Export as &CSV;
+                                 NLD=Exporteren in &CSV formaat;
+                                 DEA=Export as &CSV];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsCsv;
+                               END;
+                                }
+      { 7       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &TAB Delimited;
+                                 ENU=Export as &TAB Delimited;
+                                 ESP=Export as &TAB Delimited;
+                                 FRA=Export as &TAB Delimited;
+                                 NLD=Tab gescheiden exporteren;
+                                 DEA=Export as &TAB Delimited];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsTab;
+                               END;
+                                }
+      { 8       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &FAB;
+                                 ENU=Export as &FAB;
+                                 ESP=Export as &FAB;
+                                 FRA=Export as &FAB;
+                                 NLD=Exporteren in &FAB formaat;
+                                 DEA=Export as &FAB];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsFab;
+                               END;
+                                }
+      { 9       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &XML;
+                                 ENU=Export as &XML;
+                                 ESP=Export as &XML;
+                                 FRA=Export as &XML;
+                                 NLD=Exporteren in &XML formaat;
+                                 DEA=Export as &XML];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsXml;
+                               END;
+                                }
+      { 18      ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &JSON;
+                                 ENU=Export as &JSON;
+                                 ESP=Export as &JSON;
+                                 FRA=Export as &JSON;
+                                 NLD=Exporteren in &JSON formaat;
+                                 DEA=Export as &JSON];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsJson;
+                               END;
+                                }
+      { 10      ;2   ;Separator  }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=Hide all Columns;
+                                 ENU=Hide all Columns;
+                                 ESP=Hide all Columns;
+                                 FRA=Hide all Columns;
+                                 NLD=Alle kolommen &verbergen;
+                                 DEA=Hide all Columns];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Column;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowColumns(FALSE);
+                                 CurrPage.ACTIVATE(TRUE);
+                               END;
+                                }
+      { 12      ;2   ;Action    ;
+                      CaptionML=[DEU=Show all Columns;
+                                 ENU=Show all Columns;
+                                 ESP=Show all Columns;
+                                 FRA=Show all Columns;
+                                 NLD=Alle kolommen &tonen;
+                                 DEA=Show all Columns];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AllLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowColumns(TRUE);
+                                 CurrPage.ACTIVATE(TRUE);
+                               END;
+                                }
+      { 13      ;2   ;Action    ;
+                      CaptionML=[DEU=Select &Columns;
+                                 ENU=Select &Columns;
+                                 ESP=Select &Columns;
+                                 FRA=Select &Columns;
+                                 NLD=Kolommen selecteren;
+                                 DEA=Select &Columns];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SetupColumns;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SelectColumns;
+                                 CurrPage.ACTIVATE(TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 14  ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 15  ;1   ;Group      }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Company Name;
+                           ENU=Company Name;
+                           ESP=Company Name;
+                           FRA=Company Name;
+                           NLD=Bedrijfsnaam;
+                           DEA=Company Name];
+                ApplicationArea=#All;
+                SourceExpr=gCompanyName;
+                OnValidate=BEGIN
+                             CHANGECOMPANY(gCompanyName);
+                             CurrPage.UPDATE(FALSE);
+                           END;
+
+                OnLookup=VAR
+                           TableMgt@1000 : Codeunit 11102053;
+                         BEGIN
+                           EXIT(TableMgt.LookupCompanyName(Text, 11102035));
+                         END;
+
+                ImplicitType=Text }
+
+    { 17  ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 19  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Primary Key";
+                Visible=Ctr1Visible;
+                Editable=TRUE;
+                ImplicitType=Code50 }
+
+    { 20  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Initialized;
+                Visible=Ctr2Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 21  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 3";
+                Visible=Ctr3Visible;
+                Editable=TRUE;
+                ImplicitType=Integer }
+
+    { 22  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 4";
+                Visible=Ctr4Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 23  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 5";
+                Visible=Ctr5Visible;
+                Editable=TRUE;
+                ImplicitType=Integer }
+
+    { 24  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 6";
+                Visible=Ctr6Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 25  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 7";
+                Visible=Ctr7Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 26  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 8";
+                Visible=Ctr8Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 27  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 9";
+                Visible=Ctr9Visible;
+                Editable=TRUE;
+                ImplicitType=Text100 }
+
+    { 28  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 10";
+                Visible=Ctr10Visible;
+                Editable=TRUE;
+                ImplicitType=Text100 }
+
+    { 29  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 11";
+                Visible=Ctr11Visible;
+                Editable=TRUE;
+                ImplicitType=Code20 }
+
+    { 30  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 12";
+                Visible=Ctr12Visible;
+                Editable=TRUE;
+                ImplicitType=Code20 }
+
+    { 31  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Trace Modifications";
+                Visible=Ctr13Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 32  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 14";
+                Visible=Ctr14Visible;
+                Editable=TRUE;
+                ImplicitType=Integer }
+
+    { 33  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 31";
+                Visible=Ctr31Visible;
+                Editable=TRUE;
+                ImplicitType=Code20 }
+
+    { 34  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 33";
+                Visible=Ctr33Visible;
+                Editable=TRUE;
+                ImplicitType=Code20 }
+
+    { 35  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 35";
+                Visible=Ctr35Visible;
+                Editable=TRUE;
+                ImplicitType=Code20 }
+
+    { 36  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 37";
+                Visible=Ctr37Visible;
+                Editable=TRUE;
+                ImplicitType=Code20 }
+
+    { 37  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 39";
+                Visible=Ctr39Visible;
+                Editable=TRUE;
+                ImplicitType=Code20 }
+
+    { 38  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 42";
+                Visible=Ctr42Visible;
+                Editable=TRUE;
+                ImplicitType=Text30 }
+
+    { 39  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 43";
+                Visible=Ctr43Visible;
+                Editable=TRUE;
+                ImplicitType=Text30 }
+
+    { 40  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 44";
+                Visible=Ctr44Visible;
+                Editable=TRUE;
+                ImplicitType=Text200 }
+
+    { 41  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 45";
+                Visible=Ctr45Visible;
+                Editable=TRUE;
+                ImplicitType=Text200 }
+
+    { 42  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 46";
+                Visible=Ctr46Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 43  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 47";
+                Visible=Ctr47Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 44  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 48";
+                Visible=Ctr48Visible;
+                Editable=TRUE;
+                ImplicitType=Code20 }
+
+    { 45  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 50";
+                Visible=Ctr50Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 46  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 51";
+                Visible=Ctr51Visible;
+                Editable=TRUE;
+                ImplicitType=Text200 }
+
+    { 47  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 52";
+                Visible=Ctr52Visible;
+                Editable=TRUE;
+                ImplicitType=Text200 }
+
+    { 48  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 53";
+                Visible=Ctr53Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 49  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 54";
+                Visible=Ctr54Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 50  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 55";
+                Visible=Ctr55Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 51  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 56";
+                Visible=Ctr56Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 52  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 57";
+                Visible=Ctr57Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 53  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 58";
+                Visible=Ctr58Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 54  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 59";
+                Visible=Ctr59Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 55  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 60";
+                Visible=Ctr60Visible;
+                Editable=TRUE;
+                ImplicitType=Text30 }
+
+    { 56  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 61";
+                Visible=Ctr61Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 57  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 62";
+                Visible=Ctr62Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 58  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 64";
+                Visible=Ctr64Visible;
+                Editable=TRUE;
+                ImplicitType=Integer }
+
+    { 59  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Setup Version No.";
+                Visible=Ctr65Visible;
+                Editable=TRUE;
+                ImplicitType=Integer }
+
+    { 60  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 67";
+                Visible=Ctr67Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 61  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Lock Object at Saving";
+                Visible=Ctr68Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 62  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 69";
+                Visible=Ctr69Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 63  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 70";
+                Visible=Ctr70Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 64  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 71";
+                Visible=Ctr71Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 65  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Database Locked";
+                Visible=Ctr72Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 66  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="SQL Check Object Lock Type";
+                Visible=Ctr73Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 67  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 74";
+                Visible=Ctr74Visible;
+                Editable=TRUE;
+                ImplicitType=Integer }
+
+    { 68  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Skip SQL Trigger";
+                Visible=Ctr75Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 69  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 76";
+                Visible=Ctr76Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 70  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 77";
+                Visible=Ctr77Visible;
+                Editable=TRUE;
+                ImplicitType=Integer }
+
+    { 71  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 78";
+                Visible=Ctr78Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 72  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 79";
+                Visible=Ctr79Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 73  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 80";
+                Visible=Ctr80Visible;
+                Editable=TRUE;
+                ImplicitType=Code20 }
+
+    { 74  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 81";
+                Visible=Ctr81Visible;
+                Editable=TRUE;
+                ImplicitType=Text100 }
+
+    { 75  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 82";
+                Visible=Ctr82Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 76  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 83";
+                Visible=Ctr83Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 77  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 84";
+                Visible=Ctr84Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 78  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 85";
+                Visible=Ctr85Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 79  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 86";
+                Visible=Ctr86Visible;
+                Editable=TRUE;
+                ImplicitType=Text200 }
+
+    { 80  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 88";
+                Visible=Ctr88Visible;
+                Editable=TRUE;
+                ImplicitType=Code20 }
+
+    { 81  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 89";
+                Visible=Ctr89Visible;
+                Editable=TRUE;
+                ImplicitType=Text100 }
+
+    { 82  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 90";
+                Visible=Ctr90Visible;
+                Editable=TRUE;
+                ImplicitType=Code20 }
+
+    { 83  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 91";
+                Visible=Ctr91Visible;
+                Editable=TRUE;
+                ImplicitType=Code20 }
+
+    { 84  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 92";
+                Visible=Ctr92Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 85  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 93";
+                Visible=Ctr93Visible;
+                Editable=TRUE;
+                ImplicitType=Text30 }
+
+    { 86  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 94";
+                Visible=Ctr94Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 87  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 95";
+                Visible=Ctr95Visible;
+                Editable=TRUE;
+                ImplicitType=Text30 }
+
+    { 88  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 96";
+                Visible=Ctr96Visible;
+                Editable=TRUE;
+                ImplicitType=Text30 }
+
+    { 89  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 97";
+                Visible=Ctr97Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 90  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 98";
+                Visible=Ctr98Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 91  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 99";
+                Visible=Ctr99Visible;
+                Editable=TRUE;
+                ImplicitType=Integer }
+
+    { 92  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 100";
+                Visible=Ctr100Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 93  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 101";
+                Visible=Ctr101Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 94  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 102";
+                Visible=Ctr102Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 95  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 103";
+                Visible=Ctr103Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 96  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 104";
+                Visible=Ctr104Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 97  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 105";
+                Visible=Ctr105Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 98  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 106";
+                Visible=Ctr106Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 99  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 107";
+                Visible=Ctr107Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 100 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 108";
+                Visible=Ctr108Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 101 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 109";
+                Visible=Ctr109Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 102 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 110";
+                Visible=Ctr110Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 103 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 111";
+                Visible=Ctr111Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 104 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 112";
+                Visible=Ctr112Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 105 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 113";
+                Visible=Ctr113Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 106 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 114";
+                Visible=Ctr114Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 107 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 115";
+                Visible=Ctr115Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 108 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 116";
+                Visible=Ctr116Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 109 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 117";
+                Visible=Ctr117Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 110 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 118";
+                Visible=Ctr118Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 111 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 119";
+                Visible=Ctr119Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 112 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 120";
+                Visible=Ctr120Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 113 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 121";
+                Visible=Ctr121Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 114 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 122";
+                Visible=Ctr122Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 115 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 123";
+                Visible=Ctr123Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 116 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 124";
+                Visible=Ctr124Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 117 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 125";
+                Visible=Ctr125Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 118 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 126";
+                Visible=Ctr126Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 119 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 127";
+                Visible=Ctr127Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 120 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 128";
+                Visible=Ctr128Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 121 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 129";
+                Visible=Ctr129Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 122 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 130";
+                Visible=Ctr130Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 123 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 131";
+                Visible=Ctr131Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 124 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 132";
+                Visible=Ctr132Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 125 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 133";
+                Visible=Ctr133Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 126 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 134";
+                Visible=Ctr134Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 127 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 135";
+                Visible=Ctr135Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 128 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 136";
+                Visible=Ctr136Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 129 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 137";
+                Visible=Ctr137Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 130 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 138";
+                Visible=Ctr138Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 131 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 139";
+                Visible=Ctr139Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 132 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 140";
+                Visible=Ctr140Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 133 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 141";
+                Visible=Ctr141Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 134 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 150";
+                Visible=Ctr150Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 135 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 151";
+                Visible=Ctr151Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 136 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 152";
+                Visible=Ctr152Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 137 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 153";
+                Visible=Ctr153Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 138 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 154";
+                Visible=Ctr154Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 139 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 155";
+                Visible=Ctr155Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 140 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 156";
+                Visible=Ctr156Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 141 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 157";
+                Visible=Ctr157Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 142 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 158";
+                Visible=Ctr158Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 143 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 159";
+                Visible=Ctr159Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 144 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 160";
+                Visible=Ctr160Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 145 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 161";
+                Visible=Ctr161Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 146 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 162";
+                Visible=Ctr162Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 147 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 163";
+                Visible=Ctr163Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 148 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 164";
+                Visible=Ctr164Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 149 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 165";
+                Visible=Ctr165Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 150 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 166";
+                Visible=Ctr166Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 151 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 167";
+                Visible=Ctr167Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 152 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 168";
+                Visible=Ctr168Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 153 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 170";
+                Visible=Ctr170Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 154 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 171";
+                Visible=Ctr171Visible;
+                Editable=TRUE;
+                ImplicitType=Code100 }
+
+    { 155 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 172";
+                Visible=Ctr172Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 156 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 173";
+                Visible=Ctr173Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 157 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 174";
+                Visible=Ctr174Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 158 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 175";
+                Visible=Ctr175Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 159 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 176";
+                Visible=Ctr176Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 160 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 177";
+                Visible=Ctr177Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 161 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 178";
+                Visible=Ctr178Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 162 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 179";
+                Visible=Ctr179Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 163 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 180";
+                Visible=Ctr180Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 164 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 181";
+                Visible=Ctr181Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 165 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 182";
+                Visible=Ctr182Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 166 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 183";
+                Visible=Ctr183Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 167 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 184";
+                Visible=Ctr184Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 168 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 185";
+                Visible=Ctr185Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 169 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 200";
+                Visible=Ctr200Visible;
+                Editable=TRUE;
+                ImplicitType=Integer }
+
+    { 170 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 201";
+                Visible=Ctr201Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 171 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 202";
+                Visible=Ctr202Visible;
+                Editable=TRUE;
+                ImplicitType=Text200 }
+
+    { 172 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 203";
+                Visible=Ctr203Visible;
+                Editable=TRUE;
+                ImplicitType=Text200 }
+
+    { 173 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 204";
+                Visible=Ctr204Visible;
+                Editable=TRUE;
+                ImplicitType=Text200 }
+
+    { 174 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 205";
+                Visible=Ctr205Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 175 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 206";
+                Visible=Ctr206Visible;
+                Editable=TRUE;
+                ImplicitType=Code50 }
+
+    { 176 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 207";
+                Visible=Ctr207Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 177 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 250";
+                Visible=Ctr250Visible;
+                Editable=TRUE;
+                ImplicitType=Text30 }
+
+    { 178 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 251";
+                Visible=Ctr251Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 179 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 252";
+                Visible=Ctr252Visible;
+                Editable=TRUE;
+                ImplicitType=Text100 }
+
+    { 180 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 253";
+                Visible=Ctr253Visible;
+                Editable=TRUE;
+                ImplicitType=Text100 }
+
+    { 181 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 254";
+                Visible=Ctr254Visible;
+                Editable=TRUE;
+                ImplicitType=Text100 }
+
+    { 182 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 255";
+                Visible=Ctr255Visible;
+                Editable=TRUE;
+                ImplicitType=Text100 }
+
+    { 183 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 256";
+                Visible=Ctr256Visible;
+                Editable=TRUE;
+                ImplicitType=Text100 }
+
+    { 184 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 257";
+                Visible=Ctr257Visible;
+                Editable=TRUE;
+                ImplicitType=Text100 }
+
+    { 185 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 258";
+                Visible=Ctr258Visible;
+                Editable=TRUE;
+                ImplicitType=Integer }
+
+    { 186 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 259";
+                Visible=Ctr259Visible;
+                Editable=TRUE;
+                ImplicitType=Integer }
+
+    { 187 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 260";
+                Visible=Ctr260Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 188 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 261";
+                Visible=Ctr261Visible;
+                Editable=TRUE;
+                ImplicitType=Text100 }
+
+    { 189 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 262";
+                Visible=Ctr262Visible;
+                Editable=TRUE;
+                ImplicitType=Text100 }
+
+    { 190 ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Deleted Field 263";
+                Visible=Ctr263Visible;
+                Editable=TRUE;
+                ImplicitType=Text200 }
+
+  }
+  CODE
+  {
+    VAR
+      gCompanyName@1000 : Text;
+      TmpAction@1001 : TEMPORARY Record 11102048;
+      Ctr1Visible@2001 : Boolean INDATASET;
+      Ctr2Visible@2002 : Boolean INDATASET;
+      Ctr3Visible@2003 : Boolean INDATASET;
+      Ctr4Visible@2004 : Boolean INDATASET;
+      Ctr5Visible@2005 : Boolean INDATASET;
+      Ctr6Visible@2006 : Boolean INDATASET;
+      Ctr7Visible@2007 : Boolean INDATASET;
+      Ctr8Visible@2008 : Boolean INDATASET;
+      Ctr9Visible@2009 : Boolean INDATASET;
+      Ctr10Visible@2010 : Boolean INDATASET;
+      Ctr11Visible@2011 : Boolean INDATASET;
+      Ctr12Visible@2012 : Boolean INDATASET;
+      Ctr13Visible@2013 : Boolean INDATASET;
+      Ctr14Visible@2014 : Boolean INDATASET;
+      Ctr31Visible@2031 : Boolean INDATASET;
+      Ctr33Visible@2033 : Boolean INDATASET;
+      Ctr35Visible@2035 : Boolean INDATASET;
+      Ctr37Visible@2037 : Boolean INDATASET;
+      Ctr39Visible@2039 : Boolean INDATASET;
+      Ctr42Visible@2042 : Boolean INDATASET;
+      Ctr43Visible@2043 : Boolean INDATASET;
+      Ctr44Visible@2044 : Boolean INDATASET;
+      Ctr45Visible@2045 : Boolean INDATASET;
+      Ctr46Visible@2046 : Boolean INDATASET;
+      Ctr47Visible@2047 : Boolean INDATASET;
+      Ctr48Visible@2048 : Boolean INDATASET;
+      Ctr50Visible@2050 : Boolean INDATASET;
+      Ctr51Visible@2051 : Boolean INDATASET;
+      Ctr52Visible@2052 : Boolean INDATASET;
+      Ctr53Visible@2053 : Boolean INDATASET;
+      Ctr54Visible@2054 : Boolean INDATASET;
+      Ctr55Visible@2055 : Boolean INDATASET;
+      Ctr56Visible@2056 : Boolean INDATASET;
+      Ctr57Visible@2057 : Boolean INDATASET;
+      Ctr58Visible@2058 : Boolean INDATASET;
+      Ctr59Visible@2059 : Boolean INDATASET;
+      Ctr60Visible@2060 : Boolean INDATASET;
+      Ctr61Visible@2061 : Boolean INDATASET;
+      Ctr62Visible@2062 : Boolean INDATASET;
+      Ctr64Visible@2064 : Boolean INDATASET;
+      Ctr65Visible@2065 : Boolean INDATASET;
+      Ctr67Visible@2067 : Boolean INDATASET;
+      Ctr68Visible@2068 : Boolean INDATASET;
+      Ctr69Visible@2069 : Boolean INDATASET;
+      Ctr70Visible@2070 : Boolean INDATASET;
+      Ctr71Visible@2071 : Boolean INDATASET;
+      Ctr72Visible@2072 : Boolean INDATASET;
+      Ctr73Visible@2073 : Boolean INDATASET;
+      Ctr74Visible@2074 : Boolean INDATASET;
+      Ctr75Visible@2075 : Boolean INDATASET;
+      Ctr76Visible@2076 : Boolean INDATASET;
+      Ctr77Visible@2077 : Boolean INDATASET;
+      Ctr78Visible@2078 : Boolean INDATASET;
+      Ctr79Visible@2079 : Boolean INDATASET;
+      Ctr80Visible@2080 : Boolean INDATASET;
+      Ctr81Visible@2081 : Boolean INDATASET;
+      Ctr82Visible@2082 : Boolean INDATASET;
+      Ctr83Visible@2083 : Boolean INDATASET;
+      Ctr84Visible@2084 : Boolean INDATASET;
+      Ctr85Visible@2085 : Boolean INDATASET;
+      Ctr86Visible@2086 : Boolean INDATASET;
+      Ctr88Visible@2088 : Boolean INDATASET;
+      Ctr89Visible@2089 : Boolean INDATASET;
+      Ctr90Visible@2090 : Boolean INDATASET;
+      Ctr91Visible@2091 : Boolean INDATASET;
+      Ctr92Visible@2092 : Boolean INDATASET;
+      Ctr93Visible@2093 : Boolean INDATASET;
+      Ctr94Visible@2094 : Boolean INDATASET;
+      Ctr95Visible@2095 : Boolean INDATASET;
+      Ctr96Visible@2096 : Boolean INDATASET;
+      Ctr97Visible@2097 : Boolean INDATASET;
+      Ctr98Visible@2098 : Boolean INDATASET;
+      Ctr99Visible@2099 : Boolean INDATASET;
+      Ctr100Visible@2100 : Boolean INDATASET;
+      Ctr101Visible@2101 : Boolean INDATASET;
+      Ctr102Visible@2102 : Boolean INDATASET;
+      Ctr103Visible@2103 : Boolean INDATASET;
+      Ctr104Visible@2104 : Boolean INDATASET;
+      Ctr105Visible@2105 : Boolean INDATASET;
+      Ctr106Visible@2106 : Boolean INDATASET;
+      Ctr107Visible@2107 : Boolean INDATASET;
+      Ctr108Visible@2108 : Boolean INDATASET;
+      Ctr109Visible@2109 : Boolean INDATASET;
+      Ctr110Visible@2110 : Boolean INDATASET;
+      Ctr111Visible@2111 : Boolean INDATASET;
+      Ctr112Visible@2112 : Boolean INDATASET;
+      Ctr113Visible@2113 : Boolean INDATASET;
+      Ctr114Visible@2114 : Boolean INDATASET;
+      Ctr115Visible@2115 : Boolean INDATASET;
+      Ctr116Visible@2116 : Boolean INDATASET;
+      Ctr117Visible@2117 : Boolean INDATASET;
+      Ctr118Visible@2118 : Boolean INDATASET;
+      Ctr119Visible@2119 : Boolean INDATASET;
+      Ctr120Visible@2120 : Boolean INDATASET;
+      Ctr121Visible@2121 : Boolean INDATASET;
+      Ctr122Visible@2122 : Boolean INDATASET;
+      Ctr123Visible@2123 : Boolean INDATASET;
+      Ctr124Visible@2124 : Boolean INDATASET;
+      Ctr125Visible@2125 : Boolean INDATASET;
+      Ctr126Visible@2126 : Boolean INDATASET;
+      Ctr127Visible@2127 : Boolean INDATASET;
+      Ctr128Visible@2128 : Boolean INDATASET;
+      Ctr129Visible@2129 : Boolean INDATASET;
+      Ctr130Visible@2130 : Boolean INDATASET;
+      Ctr131Visible@2131 : Boolean INDATASET;
+      Ctr132Visible@2132 : Boolean INDATASET;
+      Ctr133Visible@2133 : Boolean INDATASET;
+      Ctr134Visible@2134 : Boolean INDATASET;
+      Ctr135Visible@2135 : Boolean INDATASET;
+      Ctr136Visible@2136 : Boolean INDATASET;
+      Ctr137Visible@2137 : Boolean INDATASET;
+      Ctr138Visible@2138 : Boolean INDATASET;
+      Ctr139Visible@2139 : Boolean INDATASET;
+      Ctr140Visible@2140 : Boolean INDATASET;
+      Ctr141Visible@2141 : Boolean INDATASET;
+      Ctr150Visible@2150 : Boolean INDATASET;
+      Ctr151Visible@2151 : Boolean INDATASET;
+      Ctr152Visible@2152 : Boolean INDATASET;
+      Ctr153Visible@2153 : Boolean INDATASET;
+      Ctr154Visible@2154 : Boolean INDATASET;
+      Ctr155Visible@2155 : Boolean INDATASET;
+      Ctr156Visible@2156 : Boolean INDATASET;
+      Ctr157Visible@2157 : Boolean INDATASET;
+      Ctr158Visible@2158 : Boolean INDATASET;
+      Ctr159Visible@2159 : Boolean INDATASET;
+      Ctr160Visible@2160 : Boolean INDATASET;
+      Ctr161Visible@2161 : Boolean INDATASET;
+      Ctr162Visible@2162 : Boolean INDATASET;
+      Ctr163Visible@2163 : Boolean INDATASET;
+      Ctr164Visible@2164 : Boolean INDATASET;
+      Ctr165Visible@2165 : Boolean INDATASET;
+      Ctr166Visible@2166 : Boolean INDATASET;
+      Ctr167Visible@2167 : Boolean INDATASET;
+      Ctr168Visible@2168 : Boolean INDATASET;
+      Ctr170Visible@2170 : Boolean INDATASET;
+      Ctr171Visible@2171 : Boolean INDATASET;
+      Ctr172Visible@2172 : Boolean INDATASET;
+      Ctr173Visible@2173 : Boolean INDATASET;
+      Ctr174Visible@2174 : Boolean INDATASET;
+      Ctr175Visible@2175 : Boolean INDATASET;
+      Ctr176Visible@2176 : Boolean INDATASET;
+      Ctr177Visible@2177 : Boolean INDATASET;
+      Ctr178Visible@2178 : Boolean INDATASET;
+      Ctr179Visible@2179 : Boolean INDATASET;
+      Ctr180Visible@2180 : Boolean INDATASET;
+      Ctr181Visible@2181 : Boolean INDATASET;
+      Ctr182Visible@2182 : Boolean INDATASET;
+      Ctr183Visible@2183 : Boolean INDATASET;
+      Ctr184Visible@2184 : Boolean INDATASET;
+      Ctr185Visible@2185 : Boolean INDATASET;
+      Ctr200Visible@2200 : Boolean INDATASET;
+      Ctr201Visible@2201 : Boolean INDATASET;
+      Ctr202Visible@2202 : Boolean INDATASET;
+      Ctr203Visible@2203 : Boolean INDATASET;
+      Ctr204Visible@2204 : Boolean INDATASET;
+      Ctr205Visible@2205 : Boolean INDATASET;
+      Ctr206Visible@2206 : Boolean INDATASET;
+      Ctr207Visible@2207 : Boolean INDATASET;
+      Ctr250Visible@2250 : Boolean INDATASET;
+      Ctr251Visible@2251 : Boolean INDATASET;
+      Ctr252Visible@2252 : Boolean INDATASET;
+      Ctr253Visible@2253 : Boolean INDATASET;
+      Ctr254Visible@2254 : Boolean INDATASET;
+      Ctr255Visible@2255 : Boolean INDATASET;
+      Ctr256Visible@2256 : Boolean INDATASET;
+      Ctr257Visible@2257 : Boolean INDATASET;
+      Ctr258Visible@2258 : Boolean INDATASET;
+      Ctr259Visible@2259 : Boolean INDATASET;
+      Ctr260Visible@2260 : Boolean INDATASET;
+      Ctr261Visible@2261 : Boolean INDATASET;
+      Ctr262Visible@2262 : Boolean INDATASET;
+      Ctr263Visible@2263 : Boolean INDATASET;
+
+    LOCAL PROCEDURE ShowColumns@1(AllVisible@1000 : Boolean);
+    VAR
+      Fld@1001 : Record 2000000041;
+    BEGIN
+      Fld.SETRANGE(TableNo, 11102035);
+      Fld.SETFILTER(Class, '<>%1', Fld.Class::FlowFilter);
+      IF Fld.FINDSET THEN
+        REPEAT
+          ShowColumn(Fld."No.", AllVisible);
+        UNTIL Fld.NEXT = 0;
+
+      Ctr1Visible := TRUE;
+    END;
+
+    LOCAL PROCEDURE ShowColumn@2(ColumnNo@1000 : Integer;Visible@1001 : Boolean);
+    BEGIN
+      CASE ColumnNo OF
+        1: Ctr1Visible := Visible;
+        2: Ctr2Visible := Visible;
+        3: Ctr3Visible := Visible;
+        4: Ctr4Visible := Visible;
+        5: Ctr5Visible := Visible;
+        6: Ctr6Visible := Visible;
+        7: Ctr7Visible := Visible;
+        8: Ctr8Visible := Visible;
+        9: Ctr9Visible := Visible;
+        10: Ctr10Visible := Visible;
+        11: Ctr11Visible := Visible;
+        12: Ctr12Visible := Visible;
+        13: Ctr13Visible := Visible;
+        14: Ctr14Visible := Visible;
+        31: Ctr31Visible := Visible;
+        33: Ctr33Visible := Visible;
+        35: Ctr35Visible := Visible;
+        37: Ctr37Visible := Visible;
+        39: Ctr39Visible := Visible;
+        42: Ctr42Visible := Visible;
+        43: Ctr43Visible := Visible;
+        44: Ctr44Visible := Visible;
+        45: Ctr45Visible := Visible;
+        46: Ctr46Visible := Visible;
+        47: Ctr47Visible := Visible;
+        48: Ctr48Visible := Visible;
+        50: Ctr50Visible := Visible;
+        51: Ctr51Visible := Visible;
+        52: Ctr52Visible := Visible;
+        53: Ctr53Visible := Visible;
+        54: Ctr54Visible := Visible;
+        55: Ctr55Visible := Visible;
+        56: Ctr56Visible := Visible;
+        57: Ctr57Visible := Visible;
+        58: Ctr58Visible := Visible;
+        59: Ctr59Visible := Visible;
+        60: Ctr60Visible := Visible;
+        61: Ctr61Visible := Visible;
+        62: Ctr62Visible := Visible;
+        64: Ctr64Visible := Visible;
+        65: Ctr65Visible := Visible;
+        67: Ctr67Visible := Visible;
+        68: Ctr68Visible := Visible;
+        69: Ctr69Visible := Visible;
+        70: Ctr70Visible := Visible;
+        71: Ctr71Visible := Visible;
+        72: Ctr72Visible := Visible;
+        73: Ctr73Visible := Visible;
+        74: Ctr74Visible := Visible;
+        75: Ctr75Visible := Visible;
+        76: Ctr76Visible := Visible;
+        77: Ctr77Visible := Visible;
+        78: Ctr78Visible := Visible;
+        79: Ctr79Visible := Visible;
+        80: Ctr80Visible := Visible;
+        81: Ctr81Visible := Visible;
+        82: Ctr82Visible := Visible;
+        83: Ctr83Visible := Visible;
+        84: Ctr84Visible := Visible;
+        85: Ctr85Visible := Visible;
+        86: Ctr86Visible := Visible;
+        88: Ctr88Visible := Visible;
+        89: Ctr89Visible := Visible;
+        90: Ctr90Visible := Visible;
+        91: Ctr91Visible := Visible;
+        92: Ctr92Visible := Visible;
+        93: Ctr93Visible := Visible;
+        94: Ctr94Visible := Visible;
+        95: Ctr95Visible := Visible;
+        96: Ctr96Visible := Visible;
+        97: Ctr97Visible := Visible;
+        98: Ctr98Visible := Visible;
+        99: Ctr99Visible := Visible;
+        100: Ctr100Visible := Visible;
+        101: Ctr101Visible := Visible;
+        102: Ctr102Visible := Visible;
+        103: Ctr103Visible := Visible;
+        104: Ctr104Visible := Visible;
+        105: Ctr105Visible := Visible;
+        106: Ctr106Visible := Visible;
+        107: Ctr107Visible := Visible;
+        108: Ctr108Visible := Visible;
+        109: Ctr109Visible := Visible;
+        110: Ctr110Visible := Visible;
+        111: Ctr111Visible := Visible;
+        112: Ctr112Visible := Visible;
+        113: Ctr113Visible := Visible;
+        114: Ctr114Visible := Visible;
+        115: Ctr115Visible := Visible;
+        116: Ctr116Visible := Visible;
+        117: Ctr117Visible := Visible;
+        118: Ctr118Visible := Visible;
+        119: Ctr119Visible := Visible;
+        120: Ctr120Visible := Visible;
+        121: Ctr121Visible := Visible;
+        122: Ctr122Visible := Visible;
+        123: Ctr123Visible := Visible;
+        124: Ctr124Visible := Visible;
+        125: Ctr125Visible := Visible;
+        126: Ctr126Visible := Visible;
+        127: Ctr127Visible := Visible;
+        128: Ctr128Visible := Visible;
+        129: Ctr129Visible := Visible;
+        130: Ctr130Visible := Visible;
+        131: Ctr131Visible := Visible;
+        132: Ctr132Visible := Visible;
+        133: Ctr133Visible := Visible;
+        134: Ctr134Visible := Visible;
+        135: Ctr135Visible := Visible;
+        136: Ctr136Visible := Visible;
+        137: Ctr137Visible := Visible;
+        138: Ctr138Visible := Visible;
+        139: Ctr139Visible := Visible;
+        140: Ctr140Visible := Visible;
+        141: Ctr141Visible := Visible;
+        150: Ctr150Visible := Visible;
+        151: Ctr151Visible := Visible;
+        152: Ctr152Visible := Visible;
+        153: Ctr153Visible := Visible;
+        154: Ctr154Visible := Visible;
+        155: Ctr155Visible := Visible;
+        156: Ctr156Visible := Visible;
+        157: Ctr157Visible := Visible;
+        158: Ctr158Visible := Visible;
+        159: Ctr159Visible := Visible;
+        160: Ctr160Visible := Visible;
+        161: Ctr161Visible := Visible;
+        162: Ctr162Visible := Visible;
+        163: Ctr163Visible := Visible;
+        164: Ctr164Visible := Visible;
+        165: Ctr165Visible := Visible;
+        166: Ctr166Visible := Visible;
+        167: Ctr167Visible := Visible;
+        168: Ctr168Visible := Visible;
+        170: Ctr170Visible := Visible;
+        171: Ctr171Visible := Visible;
+        172: Ctr172Visible := Visible;
+        173: Ctr173Visible := Visible;
+        174: Ctr174Visible := Visible;
+        175: Ctr175Visible := Visible;
+        176: Ctr176Visible := Visible;
+        177: Ctr177Visible := Visible;
+        178: Ctr178Visible := Visible;
+        179: Ctr179Visible := Visible;
+        180: Ctr180Visible := Visible;
+        181: Ctr181Visible := Visible;
+        182: Ctr182Visible := Visible;
+        183: Ctr183Visible := Visible;
+        184: Ctr184Visible := Visible;
+        185: Ctr185Visible := Visible;
+        200: Ctr200Visible := Visible;
+        201: Ctr201Visible := Visible;
+        202: Ctr202Visible := Visible;
+        203: Ctr203Visible := Visible;
+        204: Ctr204Visible := Visible;
+        205: Ctr205Visible := Visible;
+        206: Ctr206Visible := Visible;
+        207: Ctr207Visible := Visible;
+        250: Ctr250Visible := Visible;
+        251: Ctr251Visible := Visible;
+        252: Ctr252Visible := Visible;
+        253: Ctr253Visible := Visible;
+        254: Ctr254Visible := Visible;
+        255: Ctr255Visible := Visible;
+        256: Ctr256Visible := Visible;
+        257: Ctr257Visible := Visible;
+        258: Ctr258Visible := Visible;
+        259: Ctr259Visible := Visible;
+        260: Ctr260Visible := Visible;
+        261: Ctr261Visible := Visible;
+        262: Ctr262Visible := Visible;
+        263: Ctr263Visible := Visible;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetColumns@3(VAR TableMgt@1000 : Codeunit 11102053);
+    BEGIN
+      TableMgt.AddFieldToBuffer(1, Ctr1Visible);
+      TableMgt.AddFieldToBuffer(2, Ctr2Visible);
+      TableMgt.AddFieldToBuffer(3, Ctr3Visible);
+      TableMgt.AddFieldToBuffer(4, Ctr4Visible);
+      TableMgt.AddFieldToBuffer(5, Ctr5Visible);
+      TableMgt.AddFieldToBuffer(6, Ctr6Visible);
+      TableMgt.AddFieldToBuffer(7, Ctr7Visible);
+      TableMgt.AddFieldToBuffer(8, Ctr8Visible);
+      TableMgt.AddFieldToBuffer(9, Ctr9Visible);
+      TableMgt.AddFieldToBuffer(10, Ctr10Visible);
+      TableMgt.AddFieldToBuffer(11, Ctr11Visible);
+      TableMgt.AddFieldToBuffer(12, Ctr12Visible);
+      TableMgt.AddFieldToBuffer(13, Ctr13Visible);
+      TableMgt.AddFieldToBuffer(14, Ctr14Visible);
+      TableMgt.AddFieldToBuffer(31, Ctr31Visible);
+      TableMgt.AddFieldToBuffer(33, Ctr33Visible);
+      TableMgt.AddFieldToBuffer(35, Ctr35Visible);
+      TableMgt.AddFieldToBuffer(37, Ctr37Visible);
+      TableMgt.AddFieldToBuffer(39, Ctr39Visible);
+      TableMgt.AddFieldToBuffer(42, Ctr42Visible);
+      TableMgt.AddFieldToBuffer(43, Ctr43Visible);
+      TableMgt.AddFieldToBuffer(44, Ctr44Visible);
+      TableMgt.AddFieldToBuffer(45, Ctr45Visible);
+      TableMgt.AddFieldToBuffer(46, Ctr46Visible);
+      TableMgt.AddFieldToBuffer(47, Ctr47Visible);
+      TableMgt.AddFieldToBuffer(48, Ctr48Visible);
+      TableMgt.AddFieldToBuffer(50, Ctr50Visible);
+      TableMgt.AddFieldToBuffer(51, Ctr51Visible);
+      TableMgt.AddFieldToBuffer(52, Ctr52Visible);
+      TableMgt.AddFieldToBuffer(53, Ctr53Visible);
+      TableMgt.AddFieldToBuffer(54, Ctr54Visible);
+      TableMgt.AddFieldToBuffer(55, Ctr55Visible);
+      TableMgt.AddFieldToBuffer(56, Ctr56Visible);
+      TableMgt.AddFieldToBuffer(57, Ctr57Visible);
+      TableMgt.AddFieldToBuffer(58, Ctr58Visible);
+      TableMgt.AddFieldToBuffer(59, Ctr59Visible);
+      TableMgt.AddFieldToBuffer(60, Ctr60Visible);
+      TableMgt.AddFieldToBuffer(61, Ctr61Visible);
+      TableMgt.AddFieldToBuffer(62, Ctr62Visible);
+      TableMgt.AddFieldToBuffer(64, Ctr64Visible);
+      TableMgt.AddFieldToBuffer(65, Ctr65Visible);
+      TableMgt.AddFieldToBuffer(67, Ctr67Visible);
+      TableMgt.AddFieldToBuffer(68, Ctr68Visible);
+      TableMgt.AddFieldToBuffer(69, Ctr69Visible);
+      TableMgt.AddFieldToBuffer(70, Ctr70Visible);
+      TableMgt.AddFieldToBuffer(71, Ctr71Visible);
+      TableMgt.AddFieldToBuffer(72, Ctr72Visible);
+      TableMgt.AddFieldToBuffer(73, Ctr73Visible);
+      TableMgt.AddFieldToBuffer(74, Ctr74Visible);
+      TableMgt.AddFieldToBuffer(75, Ctr75Visible);
+      TableMgt.AddFieldToBuffer(76, Ctr76Visible);
+      TableMgt.AddFieldToBuffer(77, Ctr77Visible);
+      TableMgt.AddFieldToBuffer(78, Ctr78Visible);
+      TableMgt.AddFieldToBuffer(79, Ctr79Visible);
+      TableMgt.AddFieldToBuffer(80, Ctr80Visible);
+      TableMgt.AddFieldToBuffer(81, Ctr81Visible);
+      TableMgt.AddFieldToBuffer(82, Ctr82Visible);
+      TableMgt.AddFieldToBuffer(83, Ctr83Visible);
+      TableMgt.AddFieldToBuffer(84, Ctr84Visible);
+      TableMgt.AddFieldToBuffer(85, Ctr85Visible);
+      TableMgt.AddFieldToBuffer(86, Ctr86Visible);
+      TableMgt.AddFieldToBuffer(88, Ctr88Visible);
+      TableMgt.AddFieldToBuffer(89, Ctr89Visible);
+      TableMgt.AddFieldToBuffer(90, Ctr90Visible);
+      TableMgt.AddFieldToBuffer(91, Ctr91Visible);
+      TableMgt.AddFieldToBuffer(92, Ctr92Visible);
+      TableMgt.AddFieldToBuffer(93, Ctr93Visible);
+      TableMgt.AddFieldToBuffer(94, Ctr94Visible);
+      TableMgt.AddFieldToBuffer(95, Ctr95Visible);
+      TableMgt.AddFieldToBuffer(96, Ctr96Visible);
+      TableMgt.AddFieldToBuffer(97, Ctr97Visible);
+      TableMgt.AddFieldToBuffer(98, Ctr98Visible);
+      TableMgt.AddFieldToBuffer(99, Ctr99Visible);
+      TableMgt.AddFieldToBuffer(100, Ctr100Visible);
+      TableMgt.AddFieldToBuffer(101, Ctr101Visible);
+      TableMgt.AddFieldToBuffer(102, Ctr102Visible);
+      TableMgt.AddFieldToBuffer(103, Ctr103Visible);
+      TableMgt.AddFieldToBuffer(104, Ctr104Visible);
+      TableMgt.AddFieldToBuffer(105, Ctr105Visible);
+      TableMgt.AddFieldToBuffer(106, Ctr106Visible);
+      TableMgt.AddFieldToBuffer(107, Ctr107Visible);
+      TableMgt.AddFieldToBuffer(108, Ctr108Visible);
+      TableMgt.AddFieldToBuffer(109, Ctr109Visible);
+      TableMgt.AddFieldToBuffer(110, Ctr110Visible);
+      TableMgt.AddFieldToBuffer(111, Ctr111Visible);
+      TableMgt.AddFieldToBuffer(112, Ctr112Visible);
+      TableMgt.AddFieldToBuffer(113, Ctr113Visible);
+      TableMgt.AddFieldToBuffer(114, Ctr114Visible);
+      TableMgt.AddFieldToBuffer(115, Ctr115Visible);
+      TableMgt.AddFieldToBuffer(116, Ctr116Visible);
+      TableMgt.AddFieldToBuffer(117, Ctr117Visible);
+      TableMgt.AddFieldToBuffer(118, Ctr118Visible);
+      TableMgt.AddFieldToBuffer(119, Ctr119Visible);
+      TableMgt.AddFieldToBuffer(120, Ctr120Visible);
+      TableMgt.AddFieldToBuffer(121, Ctr121Visible);
+      TableMgt.AddFieldToBuffer(122, Ctr122Visible);
+      TableMgt.AddFieldToBuffer(123, Ctr123Visible);
+      TableMgt.AddFieldToBuffer(124, Ctr124Visible);
+      TableMgt.AddFieldToBuffer(125, Ctr125Visible);
+      TableMgt.AddFieldToBuffer(126, Ctr126Visible);
+      TableMgt.AddFieldToBuffer(127, Ctr127Visible);
+      TableMgt.AddFieldToBuffer(128, Ctr128Visible);
+      TableMgt.AddFieldToBuffer(129, Ctr129Visible);
+      TableMgt.AddFieldToBuffer(130, Ctr130Visible);
+      TableMgt.AddFieldToBuffer(131, Ctr131Visible);
+      TableMgt.AddFieldToBuffer(132, Ctr132Visible);
+      TableMgt.AddFieldToBuffer(133, Ctr133Visible);
+      TableMgt.AddFieldToBuffer(134, Ctr134Visible);
+      TableMgt.AddFieldToBuffer(135, Ctr135Visible);
+      TableMgt.AddFieldToBuffer(136, Ctr136Visible);
+      TableMgt.AddFieldToBuffer(137, Ctr137Visible);
+      TableMgt.AddFieldToBuffer(138, Ctr138Visible);
+      TableMgt.AddFieldToBuffer(139, Ctr139Visible);
+      TableMgt.AddFieldToBuffer(140, Ctr140Visible);
+      TableMgt.AddFieldToBuffer(141, Ctr141Visible);
+      TableMgt.AddFieldToBuffer(150, Ctr150Visible);
+      TableMgt.AddFieldToBuffer(151, Ctr151Visible);
+      TableMgt.AddFieldToBuffer(152, Ctr152Visible);
+      TableMgt.AddFieldToBuffer(153, Ctr153Visible);
+      TableMgt.AddFieldToBuffer(154, Ctr154Visible);
+      TableMgt.AddFieldToBuffer(155, Ctr155Visible);
+      TableMgt.AddFieldToBuffer(156, Ctr156Visible);
+      TableMgt.AddFieldToBuffer(157, Ctr157Visible);
+      TableMgt.AddFieldToBuffer(158, Ctr158Visible);
+      TableMgt.AddFieldToBuffer(159, Ctr159Visible);
+      TableMgt.AddFieldToBuffer(160, Ctr160Visible);
+      TableMgt.AddFieldToBuffer(161, Ctr161Visible);
+      TableMgt.AddFieldToBuffer(162, Ctr162Visible);
+      TableMgt.AddFieldToBuffer(163, Ctr163Visible);
+      TableMgt.AddFieldToBuffer(164, Ctr164Visible);
+      TableMgt.AddFieldToBuffer(165, Ctr165Visible);
+      TableMgt.AddFieldToBuffer(166, Ctr166Visible);
+      TableMgt.AddFieldToBuffer(167, Ctr167Visible);
+      TableMgt.AddFieldToBuffer(168, Ctr168Visible);
+      TableMgt.AddFieldToBuffer(170, Ctr170Visible);
+      TableMgt.AddFieldToBuffer(171, Ctr171Visible);
+      TableMgt.AddFieldToBuffer(172, Ctr172Visible);
+      TableMgt.AddFieldToBuffer(173, Ctr173Visible);
+      TableMgt.AddFieldToBuffer(174, Ctr174Visible);
+      TableMgt.AddFieldToBuffer(175, Ctr175Visible);
+      TableMgt.AddFieldToBuffer(176, Ctr176Visible);
+      TableMgt.AddFieldToBuffer(177, Ctr177Visible);
+      TableMgt.AddFieldToBuffer(178, Ctr178Visible);
+      TableMgt.AddFieldToBuffer(179, Ctr179Visible);
+      TableMgt.AddFieldToBuffer(180, Ctr180Visible);
+      TableMgt.AddFieldToBuffer(181, Ctr181Visible);
+      TableMgt.AddFieldToBuffer(182, Ctr182Visible);
+      TableMgt.AddFieldToBuffer(183, Ctr183Visible);
+      TableMgt.AddFieldToBuffer(184, Ctr184Visible);
+      TableMgt.AddFieldToBuffer(185, Ctr185Visible);
+      TableMgt.AddFieldToBuffer(200, Ctr200Visible);
+      TableMgt.AddFieldToBuffer(201, Ctr201Visible);
+      TableMgt.AddFieldToBuffer(202, Ctr202Visible);
+      TableMgt.AddFieldToBuffer(203, Ctr203Visible);
+      TableMgt.AddFieldToBuffer(204, Ctr204Visible);
+      TableMgt.AddFieldToBuffer(205, Ctr205Visible);
+      TableMgt.AddFieldToBuffer(206, Ctr206Visible);
+      TableMgt.AddFieldToBuffer(207, Ctr207Visible);
+      TableMgt.AddFieldToBuffer(250, Ctr250Visible);
+      TableMgt.AddFieldToBuffer(251, Ctr251Visible);
+      TableMgt.AddFieldToBuffer(252, Ctr252Visible);
+      TableMgt.AddFieldToBuffer(253, Ctr253Visible);
+      TableMgt.AddFieldToBuffer(254, Ctr254Visible);
+      TableMgt.AddFieldToBuffer(255, Ctr255Visible);
+      TableMgt.AddFieldToBuffer(256, Ctr256Visible);
+      TableMgt.AddFieldToBuffer(257, Ctr257Visible);
+      TableMgt.AddFieldToBuffer(258, Ctr258Visible);
+      TableMgt.AddFieldToBuffer(259, Ctr259Visible);
+      TableMgt.AddFieldToBuffer(260, Ctr260Visible);
+      TableMgt.AddFieldToBuffer(261, Ctr261Visible);
+      TableMgt.AddFieldToBuffer(262, Ctr262Visible);
+      TableMgt.AddFieldToBuffer(263, Ctr263Visible);
+    END;
+
+    LOCAL PROCEDURE SelectColumns@4();
+    VAR
+      Fld@1000 : Record 2000000041;
+      TmpSelectedField@1001 : TEMPORARY Record 2000000041;
+      TableMgt@1002 : Codeunit 11102053;
+      RecRef@1003 : RecordRef;
+    BEGIN
+      RecRef.GETTABLE(Rec);
+      TableMgt.SetRecRef(RecRef);
+      SetColumns(TableMgt);
+      TableMgt.SelectFields(TmpSelectedField, FALSE);
+
+      Fld.SETRANGE(TableNo, 11102035);
+      Fld.SETFILTER(Class, '<>%1', Fld.Class::FlowFilter);
+      IF Fld.FINDSET THEN
+        REPEAT
+          ShowColumn(Fld."No.", TmpSelectedField.GET(0, Fld."No."));
+        UNTIL Fld.NEXT = 0;
+    END;
+
+    PROCEDURE SetAction@5(VAR Actions@1000 : Record 11102048);
+    BEGIN
+      TmpAction := Actions;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

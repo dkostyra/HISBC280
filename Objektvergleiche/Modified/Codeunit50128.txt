@@ -1,0 +1,58 @@
+OBJECT Codeunit 50128 Ext. Fixed Asset
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      FASetup@50000 : Record 5603;
+      HasGotFASetup@50001 : Boolean;
+
+    PROCEDURE CalculateHGBBookValue@50001(VAR FixedAssetVar@50000 : Record 5600) : Decimal;
+    VAR
+      FADepreciationBookLoc@50001 : Record 5612;
+    BEGIN
+      GetFASetup;
+      FADepreciationBookLoc.SETAUTOCALCFIELDS("Book Value");
+      IF NOT FADepreciationBookLoc.GET(FixedAssetVar."No.",FASetup."Default Depr. Book") THEN BEGIN
+        EXIT(0);
+      END;
+      IF FADepreciationBookLoc."Disposal Date" > 0D THEN BEGIN
+        EXIT(0);
+      END;
+      EXIT(FADepreciationBookLoc."Book Value");
+    END;
+
+    LOCAL PROCEDURE GetFASetup@50002();
+    BEGIN
+      IF HasGotFASetup THEN BEGIN
+        EXIT;
+      END;
+      FASetup.GET;
+      HasGotFASetup := TRUE;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-02  stw     66           New Function added
+                                           -  CalculateBookValue
+    }
+    END.
+  }
+}
+

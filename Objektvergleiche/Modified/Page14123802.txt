@@ -1,0 +1,232 @@
+OBJECT Page 14123802 ES Source Table Setups
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Quelltabelleneinrichtungen;
+               ENU=Source Table Setups];
+    ApplicationArea=#All;
+    SourceTable=Table14123802;
+    PageType=List;
+    UsageCategory=Administration;
+    OnOpenPage=BEGIN
+                 ESFLADSSetup.GET;
+                 ESFLADSSetup.UpdateLookupData(FALSE,TRUE);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520022;1 ;ActionGroup;
+                      CaptionML=[DEU=&Tabelle;
+                                 ENU=Ta&ble] }
+      { 1240520033;2 ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Objekte;
+                                 ENU=Objects];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123810;
+                      RunPageLink=Relation Object Type=CONST(Table),
+                                  Type=FILTER(Source Table|Data Item),
+                                  Relation Object ID=FIELD(Source Table ID);
+                      Promoted=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520034;2 ;Action    ;
+                      CaptionML=[DEU=Benutzersicherheitseinrichtungen;
+                                 ENU=User Security Setups];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123805;
+                      RunPageLink=Source Table ID=FIELD(Source Table ID);
+                      Promoted=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520023;2 ;Action    ;
+                      CaptionML=[DEU=Feldebenensicherheitscodes;
+                                 ENU=Field Level Security Codes];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123803;
+                      RunPageLink=Source Table ID=FIELD(Source Table ID);
+                      Promoted=Yes;
+                      Image=ListPage;
+                      PromotedCategory=Process }
+      { 1240520024;2 ;Action    ;
+                      CaptionML=[DEU=Datensicherheitscodes;
+                                 ENU=Data Security Codes];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123804;
+                      RunPageLink=Source Table ID=FIELD(Source Table ID);
+                      Promoted=Yes;
+                      Image=ListPage;
+                      PromotedCategory=Process }
+      { 1240520040;2 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Objekt Verwendung;
+                                 ENU=Object Where-Used];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Where-Used;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ObjectWhereUsed;
+                               END;
+                                }
+      { 1240520039;2 ;Action    ;
+                      CaptionML=[DEU=Relationen;
+                                 ENU=Relations];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123810;
+                      RunPageLink=Object Type=FILTER(TableData|Table),
+                                  Object ID=FIELD(Source Table ID);
+                      Promoted=Yes;
+                      Image=Track;
+                      PromotedCategory=Process }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520041;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1240520001;2 ;Action    ;
+                      CaptionML=[DEU=DBM Tabellennummer setzen;
+                                 ENU=Set DBM Table No.];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Delegate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetDBMTableNo(TRUE);
+                               END;
+                                }
+      { 1240520047;2 ;Action    ;
+                      CaptionML=[DEU=SchreibgeschÅtzten Feldebenensicherheitscode einfÅgen;
+                                 ENU=Insert Read-Only Field Level Security Code];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateReadOnlySecurityCode(FALSE,TRUE);
+                               END;
+                                }
+      { 1240520048;2 ;Action    ;
+                      CaptionML=[DEU=Zugehîrige Daten lîschen;
+                                 ENU=Delete Related Data];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=DeleteExpiredComponents;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 DeleteRelatedData(TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source Table ID";
+                LookupPageID=ES AllObjWithCaptions;
+                ImplicitType=Integer }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source Table Name";
+                Visible=FALSE;
+                ImplicitType=Text30 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source Table Caption";
+                ImplicitType=Text249 }
+
+    { 1240520044;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Do Not Modify Objects";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1000000000;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="No HideValue in Page Parts";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1240520002;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Filter Codeunit Number";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520004;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Lookup Codeunit Number";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520025;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Field Level Security Codes";
+                ImplicitType=Integer }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Def Fld Level Sec Code Exists";
+                ImplicitType=Boolean }
+
+    { 1240520027;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Data Security Codes";
+                ImplicitType=Integer }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Default Data Sec. Code Exists";
+                ImplicitType=Boolean }
+
+    { 1240520031;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Pages;
+                ImplicitType=Integer }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900190907;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Source Table ID=FIELD(Source Table ID);
+                PagePartID=Page14123823;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1902597307;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Source Table ID=FIELD(Source Table ID);
+                PagePartID=Page14123824;
+                Visible=TRUE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      ESFLADSSetup@1240520008 : Record 14123801;
+
+    BEGIN
+    END.
+  }
+}
+

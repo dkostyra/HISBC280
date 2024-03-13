@@ -1,0 +1,1408 @@
+OBJECT Report 5025960 Transfer Job into Company
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA11.00.20,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projekt in Mandant Åbertragen;
+               ENU=Transfer Job into Company];
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   JobCounterTotal := 0;
+                   PSPHeaderCounterTotal := 0;
+                   PSPLineCounterTotal := 0;
+                   BudgetLineCounterTotal := 0;
+                   JobResPriceCounterTotal := 0;
+                 END;
+
+    OnPreReport=BEGIN
+                  GLSetup.GET;
+
+                  IF ICPartner.Code = '' THEN
+                    ERROR(C_PSA004,ICPartner.TABLECAPTION);
+                  ICPartner.GET(ICPartner.Code);
+                  IF ICPartner."Inbox Type" <> ICPartner."Inbox Type"::Database THEN BEGIN
+                    ICPartner."Inbox Type" := ICPartner."Inbox Type"::Database;
+                    ERROR(C_PSA014,ICPartner.TABLECAPTION,ICPartner.FIELDCAPTION("Inbox Type"),FORMAT(ICPartner."Inbox Type"));
+                  END;
+                  ICPartner.TESTFIELD("Inbox Details");
+                  TargetCompanyCode := ICPartner."Inbox Details";
+                  IF COMPANYNAME = TargetCompanyCode THEN
+                    ERROR(C_PSA005);
+                  IF ICPartner."Vendor No." = '' THEN
+                    ERROR(C_PSA017,ICPartner.TABLECAPTION,ICPartner.Code);
+                  Vend.GET(ICPartner."Vendor No.");
+
+                  GLSetupTC.CHANGECOMPANY(TargetCompanyCode);
+                  JobSetupTC.CHANGECOMPANY(TargetCompanyCode);
+                  ICPartnerTC.CHANGECOMPANY(TargetCompanyCode);
+                  CustTC.CHANGECOMPANY(TargetCompanyCode);
+                  CurrencyTC.CHANGECOMPANY(TargetCompanyCode);
+
+                  JobTC.CHANGECOMPANY(TargetCompanyCode);
+                  PSPHeaderTC.CHANGECOMPANY(TargetCompanyCode);
+                  PSPLineTC.CHANGECOMPANY(TargetCompanyCode);
+                  PSAJobBudgLineTC.CHANGECOMPANY(TargetCompanyCode);
+                  PhaseTC.CHANGECOMPANY(TargetCompanyCode);
+                  TaskTC.CHANGECOMPANY(TargetCompanyCode);
+                  StepTC.CHANGECOMPANY(TargetCompanyCode);
+                  JobResPriceTC.CHANGECOMPANY(TargetCompanyCode);
+
+                  GLSetupTC.GET;
+                  JobSetupTC.GET;
+
+                  ICPartnerTC.SETRANGE("Inbox Type",ICPartnerTC."Inbox Type"::Database);
+                  ICPartnerTC.SETRANGE("Inbox Details",COMPANYNAME);
+                  IF ICPartnerTC.COUNT <> 1 THEN
+                    ERROR(C_PSA008,TargetCompanyCode,COMPANYNAME);
+                  ICPartnerTC.FINDFIRST;
+                  IF ICPartnerTC."Customer No." = '' THEN
+                    ERROR(C_PSA009,TargetCompanyCode,COMPANYNAME);
+                  CustTC.GET(ICPartnerTC."Customer No.");
+
+                  IF GLSetup."LCY Code" = GLSetupTC."LCY Code" THEN BEGIN
+                    CLEAR(CurrencyTC);
+                    CurrencyTC.InitRoundingPrecision;
+                  END ELSE BEGIN
+                    IF NOT CurrencyTC.GET(GLSetup."LCY Code") THEN
+                      ERROR(
+                        C_PSA016,
+                        TargetCompanyCode,
+                        CurrencyTC.TABLECAPTION,GLSetup."LCY Code",GLSetup.FIELDCAPTION("LCY Code"),GLSetup.TABLECAPTION);
+                    CurrencyTC.TESTFIELD("Amount Rounding Precision");
+                  END;
+                END;
+
+    OnPostReport=BEGIN
+                   MESSAGE(
+                     C_PSA012,
+                     TargetCompanyCode,
+                     JobCounterTotal,PSPHeaderCounterTotal,PSPLineCounterTotal,BudgetLineCounterTotal,JobResPriceCounterTotal);
+                 END;
+
+  }
+  DATASET
+  {
+    { 5025852; ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               DataItemTableView=SORTING(No.);
+               OnPreDataItem=BEGIN
+                               FilterText := GETFILTER("No.");
+                               IF FilterText = '' THEN
+                                 ERROR(C_PSA010);
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  JobNoLoc@5025850 : Code[20];
+                                  NextTransferNoLoc@5025851 : Integer;
+                                  OldResTypeLoc@5025855 : Integer;
+                                  OldResCodeLoc@5025854 : Code[20];
+                                  NewResTypeLoc@5025852 : 'Resource,Item,Account (G/L),Group (Resource)';
+                                  NewResCodeLoc@5025853 : Code[20];
+                                  NewWorkTypeCode@5025856 : Code[10];
+                                BEGIN
+                                  // start psa01.ms
+                                  TESTFIELD("Bill-to Customer No.");     // necessary to get VAT% etc.
+                                  TESTFIELD("Sell-to Customer No.");
+                                  // stop psa01.ms
+
+                                  IF "Source IC Partner Code" <> '' THEN
+                                    ERROR(C_PSA002,"No.",ICPartner.TABLECAPTION,ICPartner.Code,"Source IC Partner Code");
+
+                                  // START KVS001.stw
+                                  // IF Status = Status::Completed THEN
+                                  IF Status IN [Status::Completed,Status::Lost] THEN
+                                  // STOP KVS001.stw
+                                    ERROR(C_PSA001,"No.");
+
+                                  IF Blocked IN [Blocked::All] THEN
+                                    ERROR(C_PSA003,"No.");
+
+                                  CALCFIELDS("Active Job Budget Name");
+                                  IF "Active Job Budget Name" = '' THEN
+                                    ERROR(C_PSA011,"No.");
+
+                                  JobICExisting := FALSE;
+                                  IF JobICPartner.GET("No.",ICPartner.Code) THEN BEGIN
+                                    JobICPartner.TESTFIELD("Job No. (IC Partner)");
+                                    JobTC.GET(JobICPartner."Job No. (IC Partner)");
+                                    IF NOT CONFIRM(C_PSA006,FALSE,"No.",TargetCompanyCode) THEN
+                                      ERROR(C_PSA007);
+                                    JobICExisting := TRUE;
+                                  END;
+
+                                  IF NOT JobICExisting THEN BEGIN
+                                    JobTC.INIT;
+                                    // START PSA002.stw
+                                    // JobTC.INSERT(TRUE);  // to get a new "No." of the JobIC
+                                    CASE ICPartner."Outbound Job No." OF
+                                      ICPartner."Outbound Job No."::"New No.":
+                                        BEGIN
+                                          JobSetup.GET;
+                                          JobSetup.TESTFIELD("Job Nos.");
+                                          JobTC."No." := NoSeriesMgt.GetNextNo(JobSetup."Job Nos.",TODAY,TRUE);
+                                          JobTC.INSERT(FALSE); // Old Logic: No. Series from Source Company, Jobs Setup will be used.
+                                        END;
+                                      ICPartner."Outbound Job No."::"Same Job No.":
+                                        BEGIN
+                                          JobTC."No." := Job."No.";
+                                          JobTC.INSERT(FALSE);
+                                        END;
+                                      ICPartner."Outbound Job No."::"No. Series":
+                                        BEGIN
+                                          ICPartner.TESTFIELD("Outbound Job No. Series");
+                                          JobTC."No." := NoSeriesMgt.GetNextNo(ICPartner."Outbound Job No. Series",TODAY,TRUE);
+                                          JobTC.INSERT(FALSE);
+                                        END;
+                                    END;
+                                    // STOP PSA002.stw
+
+                                    JobNoLoc := JobTC."No.";
+                                    // START PSA002.stw
+                                    // JobTC.TRANSFERFIELDS(Job);
+                                    JobTC.TRANSFERFIELDS(Job,FALSE);
+                                    // STOP PSA002.stw
+                                    JobTC."No." := JobNoLoc;
+
+                                    InitFieldsOfJobTC(JobTC);
+
+                                    JobTC."Sell-to Customer No." := CustTC."No.";
+                                    IF CustTC."Bill-to Customer No." = '' THEN
+                                      JobTC."Bill-to Customer No." := CustTC."No."
+                                    ELSE
+                                      JobTC."Bill-to Customer No." := CustTC."Bill-to Customer No.";
+
+                                    JobTC."Invoice Currency Code" := CurrencyTC.Code;
+
+                                    JobTC."Source IC Partner Code" := ICPartnerTC.Code;
+                                    JobTC."Source IC Partner Job No." := "No.";
+                                    JobTC."Status IC Post Processing" := JobTC."Status IC Post Processing"::Open;
+                                    JobTC.Blocked := JobTC.Blocked::Posting;
+
+                                    JobTC.MODIFY;
+
+                                    JobICPartner.INIT;
+                                    JobICPartner."Job No." := "No.";
+                                    JobICPartner."IC Partner Code" := ICPartner.Code;
+                                    JobICPartner."Job No. (IC Partner)" := JobTC."No.";
+                                    JobICPartner.INSERT;
+
+                                    JobCounterTotal := JobCounterTotal + 1;
+                                  END;
+
+                                  // create a new JobICPartnerTransfer:
+
+                                  JobICPartnerTransfer.RESET;
+                                  JobICPartnerTransfer.SETRANGE("Job No.",JobICPartner."Job No.");
+                                  JobICPartnerTransfer.SETRANGE("IC Partner Code",JobICPartner."IC Partner Code");
+                                  IF JobICPartnerTransfer.FINDLAST THEN
+                                    NextTransferNoLoc := JobICPartnerTransfer."Transfer No." + 1
+                                  ELSE
+                                    NextTransferNoLoc := 1;
+                                  JobICPartnerTransfer.INIT;
+                                  JobICPartnerTransfer."Job No." := JobICPartner."Job No.";
+                                  JobICPartnerTransfer."IC Partner Code" := JobICPartner."IC Partner Code";
+                                  JobICPartnerTransfer."Transfer No." := NextTransferNoLoc;
+                                  JobICPartnerTransfer."Transfer Date" := TODAY;
+                                  JobICPartnerTransfer."Transfer Time" := TIME;
+                                  JobICPartnerTransfer."User ID" := USERID;
+                                  IF NOT JobICExisting THEN BEGIN
+                                    JobICPartnerTransfer."No. of Jobs" := 1;
+                                  END;
+                                  JobICPartnerTransfer.INSERT;
+
+                                  // transfer also the JobICPartnerResPrice to the JobResPriceTC:
+
+                                  JobResPriceCounter := 0;
+
+                                  JobICPartnerResPrice.RESET;
+                                  JobICPartnerResPrice.SETRANGE("Job No.","No.");
+                                  JobICPartnerResPrice.SETRANGE("IC Partner Code",ICPartner.Code);
+                                  IF JobICPartnerResPrice.FINDSET THEN
+                                    REPEAT
+                                      JobResPriceTC.INIT;
+                                      JobResPriceTC."Job No." := JobTC."No.";
+                                      CASE JobICPartnerResPrice.Type OF
+                                        JobICPartnerResPrice.Type::Resource,JobResPriceTC.Type::"Group(Resource)":
+                                          BEGIN
+                                            OldResTypeLoc := ConvertResTypePrice2BudgLine(JobICPartnerResPrice.Type);
+                                            OldResCodeLoc := JobICPartnerResPrice.Code;
+                                            CalcNewResTypeNo(
+                                              OldResTypeLoc,OldResCodeLoc,ICPartner,
+                                              NewResTypeLoc,NewResCodeLoc);
+                                            JobResPriceTC.Type := ConvertResTypeBudgLine2Price(NewResTypeLoc);
+                                            JobResPriceTC.Code := NewResCodeLoc;
+                                          END;
+                                        JobICPartnerResPrice.Type::All:
+                                          BEGIN
+                                            JobICPartnerResPrice.TESTFIELD(Code,'');
+                                            JobResPriceTC.Type := JobResPriceTC.Type::All;
+                                            JobResPriceTC.Code := '';
+                                          END;
+                                        ELSE
+                                          ERROR(C_PSA_InvalidFunctionCallErr);
+                                      END;
+
+                                      CalcNewWorkTypeCode(
+                                        JobICPartnerResPrice."Work Type Code",ICPartner,
+                                        NewWorkTypeCode);
+                                      JobResPriceTC."Work Type Code" := NewWorkTypeCode;
+
+                                      JobResPriceTC."Currency Code" := JobTC."Invoice Currency Code";
+                                      JobResPriceTC."Unit Price" := JobICPartnerResPrice."Direct Unit Cost (LCY) (Base)";
+                                      JobResPriceTC."Line Discount %" := JobICPartnerResPrice."Line Discount %";
+
+                                      JobResPriceTC."Status IC Post Processing" := JobResPriceTC."Status IC Post Processing"::Open;
+
+                                      IF JobResPriceTC.INSERT THEN BEGIN
+                                        JobResPriceCounterTotal := JobResPriceCounterTotal + 1;
+                                        JobResPriceCounter := JobResPriceCounter + 1;
+                                      END;
+                                    UNTIL JobICPartnerResPrice.NEXT = 0;
+
+                                  IF JobResPriceCounter <> 0 THEN BEGIN
+                                    JobICPartnerTransfer."No. of IC Partner Res. Prices" :=
+                                      JobICPartnerTransfer."No. of IC Partner Res. Prices" + JobResPriceCounter;
+                                    JobICPartnerTransfer.MODIFY;
+                                    IF JobTC."Status IC Post Processing" <> JobTC."Status IC Post Processing"::Open THEN BEGIN
+                                      JobTC."Status IC Post Processing" := JobTC."Status IC Post Processing"::Open;
+                                      JobTC.MODIFY;
+                                    END;
+                                  END;
+
+                                  COMMIT;
+                                END;
+
+               ReqFilterFields=No. }
+
+    { 5025853;1;DataItem;PSA Job PSP-Header  ;
+               DataItemTable=Table5026266;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.)
+                                 WHERE(Active=CONST(Yes));
+               OnPreDataItem=BEGIN
+                               PSPHeaderCounter := 0;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF JobICExisting THEN BEGIN
+                                    PSPHeaderTC.RESET;
+                                    PSPHeaderTC.SETRANGE("Job No.",JobTC."No.");
+                                    IF PSPHeaderTC.COUNT = 1 THEN BEGIN
+                                      PSPHeaderTC.FINDFIRST;
+                                    END ELSE BEGIN
+                                      PSPHeaderTC.SETRANGE(Active,TRUE);
+                                      IF PSPHeaderTC.COUNT = 1 THEN BEGIN
+                                        PSPHeaderTC.FINDFIRST;
+                                      END ELSE BEGIN
+                                        ERROR(
+                                          C_PSA015,
+                                          Job."No.",ICPartner.TABLECAPTION,ICPartner.Code,JobTC."No.");
+                                      END;
+                                    END;
+                                  END ELSE BEGIN
+                                    PSPHeaderTC.INIT;
+                                    PSPHeaderTC.TRANSFERFIELDS("PSA Job PSP-Header");
+                                    PSPHeaderTC."Job No." := JobTC."No.";
+                                    PSPHeaderTC."Job Budget Name" := PSPHeaderTC.FindStandardBudget;
+                                    PSPHeaderTC."Version No." := '1';
+
+                                    InitFieldsOfPSPHeaderTC(PSPHeaderTC);
+                                    PSPHeaderTC.Active := FALSE;
+
+                                    PSPHeaderTC.INSERT;
+                                    PSPHeaderCounterTotal := PSPHeaderCounterTotal + 1;
+                                    PSPHeaderCounter := PSPHeaderCounter + 1;
+                                  END;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                IF PSPHeaderCounter <> 0 THEN BEGIN
+                                  JobICPartnerTransfer."No. of PSP Headers" := JobICPartnerTransfer."No. of PSP Headers" + PSPHeaderCounter;
+                                  JobICPartnerTransfer.MODIFY;
+                                  IF JobTC."Status IC Post Processing" <> JobTC."Status IC Post Processing"::Open THEN BEGIN
+                                    JobTC."Status IC Post Processing" := JobTC."Status IC Post Processing"::Open;
+                                    JobTC.Blocked := JobTC.Blocked::Posting;
+                                    JobTC.MODIFY;
+                                  END;
+                                END;
+                              END;
+
+               DataItemLink=Job No.=FIELD(No.) }
+
+    { 5025850;2;DataItem;PSA Job PSP Line    ;
+               DataItemTable=Table5026264;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.,Line No.);
+               OnPreDataItem=BEGIN
+                               PSPLineCounter := 0;
+
+                               SETRANGE("IC Partner Code",ICPartner.Code);
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  PspJobTextLineLoc@5025850 : Record 5026260;
+                                  PspJobTextLineTCLoc@5025851 : Record 5026260;
+                                  NewActivCodeLoc@5025852 : Code[10];
+                                  LineNoLoc@5025853 : Integer;
+                                BEGIN
+                                  PSPLineCreated := FALSE;
+
+                                  // start psa04.mr
+                                  IF NOT JobICExisting AND ("PSA Job PSP Line".Type <> "PSA Job PSP Line".Type::"Work Package") THEN BEGIN
+                                  //Wenn Projekt zum ersten Mal Åbertragen wird, dann kompletten PSP Åbertragen
+                                    PSPLineTC.INIT;
+                                    PSPLineTC.TRANSFERFIELDS("PSA Job PSP Line");
+                                    PSPLineTC."Job No." := PSPHeaderTC."Job No.";
+                                    PSPLineTC."Job Budget Name" := PSPHeaderTC."Job Budget Name";
+                                    PSPLineTC."Version No." := PSPHeaderTC."Version No.";
+                                    PSPLineTC.Status := PSPLineTC.Status::Quote;
+                                    PSPLineTC."IC Partner Code" := '';
+                                    PSPLineTC.INSERT;
+                                    PSPLineCounterTotal := PSPLineCounterTotal + 1;
+                                    PSPLineCounter := PSPLineCounter + 1;
+                                    EXIT;
+                                  END;
+
+                                  IF "Work Status" > "Work Status"::"in progress" THEN
+                                    EXIT;
+                                  // stop psa04.mr
+
+                                  PSPLineTC.RESET;
+                                  PSPLineTC.SETCURRENTKEY(
+                                    "Job No.","Job Budget Name","Version No.",
+                                    "Source IC Partner Work Package","Source IC Partner Phase Code",
+                                    "Source IC Partner Task Code","Source IC Partner Step Code");
+                                  PSPLineTC.SETRANGE("Job No.",PSPHeaderTC."Job No.");
+                                  PSPLineTC.SETRANGE("Job Budget Name",PSPHeaderTC."Job Budget Name");
+                                  PSPLineTC.SETRANGE("Version No.",PSPHeaderTC."Version No.");
+                                  PSPLineTC.SETRANGE("Source IC Partner Work Package","No.");
+                                  PSPLineTC.SETRANGE("Source IC Partner Phase Code","Phase Code");
+                                  PSPLineTC.SETRANGE("Source IC Partner Task Code","Task Code");
+                                  PSPLineTC.SETRANGE("Source IC Partner Step Code","Step Code");
+                                  IF NOT PSPLineTC.FINDFIRST THEN BEGIN     // line has been transfered by other call of the report before
+                                    IF NOT PSPLineTC.GET(
+                                       PSPHeaderTC."Job No.",PSPHeaderTC."Job Budget Name",PSPHeaderTC."Version No.",
+                                       "Line No.")
+                                    THEN BEGIN
+                                      LineNoLoc := "Line No.";                    // use the same "Line No." in TC as in source company, if it is possible
+                                    END ELSE BEGIN
+                                      PSPLineTC.RESET;
+                                      PSPLineTC.SETRANGE("Job No.",PSPHeaderTC."Job No.");
+                                      PSPLineTC.SETRANGE("Job Budget Name",PSPHeaderTC."Job Budget Name");
+                                      PSPLineTC.SETRANGE("Version No.",PSPHeaderTC."Version No.");
+                                      PSPLineTC.FINDLAST;
+                                      LineNoLoc := PSPLineTC."Line No." + 10000;  // in other case add it in TC at the end of already existing PSP-Lines
+                                    END;
+
+                                    TESTFIELD(Type,Type::"Work Package");
+                                    TESTFIELD("No.");     // only Work Packages can be transfered because line will be identified in TC by Source Work Package
+                                    // start psa04.mr
+                                    //TESTFIELD("Work Status", "Work Status"::"in progress");
+                                    // stop psa04.mr
+
+                                    PSPLineTC.INIT;
+                                    PSPLineTC.TRANSFERFIELDS("PSA Job PSP Line");
+                                    PSPLineTC."Job No." := PSPHeaderTC."Job No.";
+                                    PSPLineTC."Job Budget Name" := PSPHeaderTC."Job Budget Name";
+                                    PSPLineTC."Version No." := PSPHeaderTC."Version No.";
+                                    PSPLineTC."Line No." := LineNoLoc;
+
+                                    InitFieldsOfPSPLineTC(PSPLineTC);
+
+                                    CalcNewWorkPackageCode(
+                                      "No.",ICPartner,
+                                      NewActivCodeLoc);
+                                    PSPLineTC."No." := NewActivCodeLoc;
+
+                                    IF JobSetupTC."Auto Activity Code" = JobSetupTC."Auto Activity Code"::"Phase Code" THEN BEGIN
+                                      PSPLineTC."Phase Code" := FORMAT(PSPLineTC."Line No.");
+                                      PhaseTC.INIT;
+                                      PhaseTC.Code := PSPLineTC."Phase Code";
+                                      IF PhaseTC.INSERT THEN;
+                                    END ELSE BEGIN
+                                      CalcNewPhaseCode(
+                                        "Phase Code",ICPartner,
+                                        NewActivCodeLoc);
+                                      PSPLineTC."Phase Code" := NewActivCodeLoc;
+                                    END;
+
+                                    IF JobSetupTC."Auto Activity Code" = JobSetupTC."Auto Activity Code"::"Task Code" THEN BEGIN
+                                      PSPLineTC."Task Code" := FORMAT(PSPLineTC."Line No.");
+                                      TaskTC.INIT;
+                                      TaskTC.Code := PSPLineTC."Task Code";
+                                      IF TaskTC.INSERT THEN;
+                                    END ELSE BEGIN
+                                      CalcNewTaskCode(
+                                        "Task Code",ICPartner,
+                                        NewActivCodeLoc);
+                                      PSPLineTC."Task Code" := NewActivCodeLoc;
+                                    END;
+
+                                    IF JobSetupTC."Auto Activity Code" = JobSetupTC."Auto Activity Code"::"Step Code" THEN BEGIN
+                                      PSPLineTC."Step Code" := FORMAT(PSPLineTC."Line No.");
+                                      StepTC.INIT;
+                                      StepTC."Job No." := PSPLineTC."Job No.";
+                                      StepTC.Code := PSPLineTC."Step Code";
+                                      IF StepTC.INSERT THEN;
+                                    END ELSE BEGIN
+                                      CalcNewStepCode(
+                                        "Step Code","Job No.",ICPartner,
+                                        NewActivCodeLoc);
+                                      PSPLineTC."Step Code" := NewActivCodeLoc;
+                                    END;
+
+                                    CalcNewWorkTypeCode(
+                                      "Work Type Code",ICPartner,
+                                      NewActivCodeLoc);
+                                    PSPLineTC."Work Type Code" := NewActivCodeLoc;
+
+                                    // start psa01.ms
+                                    PSPLineTC."Invoicing Unit of Measure Code" := "Unit of Measure Code";  // set both (!) (UOM, Qty) in TC equal with (Inv.UOM, Qty)
+                                    PSPLineTC."Invoicing Quantity" := Quantity;
+                                    PSPLineTC."Unit of Measure Code" := PSPLineTC."Invoicing Unit of Measure Code";
+                                    PSPLineTC.Quantity := PSPLineTC."Invoicing Quantity";
+                                    // stop psa01.ms
+
+                                    PSPLineTC."Source IC Partner Work Package" := "No.";
+                                    PSPLineTC."Source IC Partner Phase Code" := "Phase Code";
+                                    PSPLineTC."Source IC Partner Task Code" := "Task Code";
+                                    PSPLineTC."Source IC Partner Step Code" := "Step Code";
+                                    PSPLineTC."Status IC Post Processing" := PSPLineTC."Status IC Post Processing"::Open;
+
+                                    PSPLineTC.INSERT;
+
+                                    // transfer also Text Lines:
+                                    PspJobTextLineTCLoc.CHANGECOMPANY(TargetCompanyCode);
+
+                                    PspJobTextLineLoc.RESET;
+                                    PspJobTextLineLoc.SETRANGE("Table Name",DATABASE::"PSA Job PSP Line");
+                                    PspJobTextLineLoc.SETRANGE("Job No.","Job No.");
+                                    PspJobTextLineLoc.SETRANGE("Job Budget Name","Job Budget Name");
+                                    PspJobTextLineLoc.SETRANGE("Version No.","Version No.");
+                                    PspJobTextLineLoc.SETRANGE("Table Line","Line No.");
+                                    PspJobTextLineLoc.SETRANGE("Budget Line No.",0);
+                                    PspJobTextLineLoc.SETRANGE(Position,PspJobTextLineLoc.Position::"Beginning Text",PspJobTextLineLoc.Position::"Ending Text");
+                                    // START PSA010.stw
+                                    PspJobTextLineLoc.SETAUTOCALCFIELDS("Formatted Text");
+                                    // STOP PSA010.stw
+                                    IF PspJobTextLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+                                      REPEAT
+                                        PspJobTextLineTCLoc.INIT;
+                                        PspJobTextLineTCLoc.TRANSFERFIELDS(PspJobTextLineLoc);
+                                        PspJobTextLineTCLoc."Job No." := PSPLineTC."Job No.";
+                                        PspJobTextLineTCLoc."Job Budget Name" := PSPLineTC."Job Budget Name";
+                                        PspJobTextLineTCLoc."Version No." := PSPLineTC."Version No.";
+                                        PspJobTextLineTCLoc."Table Line" := PSPLineTC."Line No.";
+                                        PspJobTextLineTCLoc.INSERT;
+                                      UNTIL PspJobTextLineLoc.NEXT = 0;
+                                    END;
+
+                                    PSPLineCounterTotal := PSPLineCounterTotal + 1;
+                                    PSPLineCounter := PSPLineCounter + 1;
+
+                                    PSPLineCreated := TRUE;
+                                  // start psa03.mr
+                                  END ELSE
+                                    PSPLineCreated := TRUE;  //PSP-Line has been created before
+                                  // stop psa03.mr
+                                END;
+
+               OnPostDataItem=BEGIN
+                                IF PSPLineCounter <> 0 THEN BEGIN
+                                  JobICPartnerTransfer."No. of PSP Lines" := JobICPartnerTransfer."No. of PSP Lines" + PSPLineCounter;
+                                  JobICPartnerTransfer.MODIFY;
+                                  IF JobTC."Status IC Post Processing" <> JobTC."Status IC Post Processing"::Open THEN BEGIN
+                                    JobTC."Status IC Post Processing" := JobTC."Status IC Post Processing"::Open;
+                                    JobTC.Blocked := JobTC.Blocked::Posting;
+                                    JobTC.MODIFY;
+                                  END;
+                                END;
+                              END;
+
+               DataItemLink=Job No.=FIELD(Job No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Version No.=FIELD(Version No.) }
+
+    { 5025851;3;DataItem;PSA Job Budget Line ;
+               DataItemTable=Table5026261;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.,PSP Line No.,Line No.)
+                                 WHERE(No IC-Transfer=CONST(No));
+               OnPreDataItem=BEGIN
+                               BudgetLineCounter := 0;
+
+                               // start psa05.mr
+                               // sETFILTER(Type, '%1|%2', Type::Resource, Type::"Group (Resource)");
+                               SETFILTER(Type,'%1|%2|%3',Type::Resource,Type::"Group (Resource)",Type::Item);
+                               // stop psa05.mr
+                               SETFILTER("No.",'<>%1','');
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  PsaJobBudgetEntryLoc@5025851 : Record 5026262;
+                                  PsaJobBudgetEntryTCLoc@5025852 : Record 5026262;
+                                  PspJobTextLineLoc@5025857 : Record 5026260;
+                                  PspJobTextLineTCLoc@5025856 : Record 5026260;
+                                  NewTypeLoc@5025855 : 'Resource,,,Group (Resource)';
+                                  NewNoLoc@5025850 : Code[20];
+                                  NewWorkTypeCode@5025854 : Code[10];
+                                  NextBudgEntryNoTCLoc@5025853 : Integer;
+                                BEGIN
+                                  IF NOT PSPLineCreated THEN
+                                  // Note: Budget Lines will be transfered only, if the PSP Line is transfered with this call of te report
+                                    CurrReport.SKIP;
+
+                                  // start psa03.mr
+                                  PSAJobBudgLineTC.SETRANGE("Job No.",PSPLineTC."Job No.");
+                                  PSAJobBudgLineTC.SETRANGE("Job Budget Name",PSPLineTC."Job Budget Name");
+                                  PSAJobBudgLineTC.SETRANGE("Version No.",PSPLineTC."Version No.");
+                                  PSAJobBudgLineTC.SETRANGE("PSP Line No.",PSPLineTC."Line No.");
+                                  PSAJobBudgLineTC.SETRANGE("Source IC Partner Bud.Line No.","PSA Job Budget Line"."Line No.");
+                                  IF PSAJobBudgLineTC.FINDFIRST THEN  //has been transfered in former transfering
+                                    CurrReport.SKIP;
+                                  // stop psa03.mr
+
+                                  PSAJobBudgLineTC.INIT;
+                                  PSAJobBudgLineTC.TRANSFERFIELDS("PSA Job Budget Line");
+                                  PSAJobBudgLineTC."Job No." := PSPLineTC."Job No.";
+                                  PSAJobBudgLineTC."Job Budget Name" := PSPLineTC."Job Budget Name";
+                                  PSAJobBudgLineTC."Version No." := PSPLineTC."Version No.";
+                                  PSAJobBudgLineTC."PSP Line No." := PSPLineTC."Line No.";     // Note: use the same "Budget Line No." in TC as in source company
+
+                                  InitFieldsOfBudgLineTC(PSAJobBudgLineTC);
+
+                                  PSAJobBudgLineTC."Work Package Code" := PSPLineTC."No.";
+                                  // start psa01.ms             MS: will be new calculated - see below.
+                                  //PSAJobBudgLineTC."Work Type Code" := PSPLineTC."Work Type Code";
+                                  // stop psa01.ms
+                                  PSAJobBudgLineTC."Phase Code" := PSPLineTC."Phase Code";
+                                  PSAJobBudgLineTC."Task Code" := PSPLineTC."Task Code";
+                                  PSAJobBudgLineTC."Step Code" := PSPLineTC."Step Code";
+
+                                  // start psa05.mr
+                                  IF "PSA Job Budget Line".Type = "PSA Job Budget Line".Type::Item THEN BEGIN
+                                    CalcNewItemNo(
+                                      "No.",ICPartner,
+                                      NewNoLoc,"Variant Code","Unit of Measure Code");
+                                    PSAJobBudgLineTC.Type := PSAJobBudgLineTC.Type::Item;
+                                    PSAJobBudgLineTC."No." := NewNoLoc;
+                                  END ELSE BEGIN
+                                    CalcNewResTypeNo(
+                                      Type,"No.",ICPartner,
+                                      NewTypeLoc,NewNoLoc);
+                                    PSAJobBudgLineTC.Type := NewTypeLoc;
+                                    PSAJobBudgLineTC."No." := NewNoLoc;
+                                  END;
+                                  // stop psa05.mr
+
+                                  // start psa01.ms
+                                  CalcNewWorkTypeCode(
+                                    "Work Type Code",ICPartner,
+                                    NewWorkTypeCode);
+                                  PSAJobBudgLineTC."Work Type Code" := NewWorkTypeCode;
+                                  PSAJobBudgLineTC."Invoicing Unit of Measure Code" := "Unit of Measure Code";
+                                  PSAJobBudgLineTC."Unit of Measure Code" := PSAJobBudgLineTC."Invoicing Unit of Measure Code"; // use same UOM (!)
+                                  // stop psa01.ms
+
+                                  PSAJobBudgLineTC."Source IC Partner Bud.Line No." := "Line No.";
+                                  PSAJobBudgLineTC."Status IC Post Processing" := PSAJobBudgLineTC."Status IC Post Processing"::Open;
+                                  PSAJobBudgLineTC."Source IC Partner To-Do No." := "To-Do No.";
+
+                                  PSAJobBudgLineTC.INSERT;
+
+                                  // transfer also Budget Entries:
+
+                                  PsaJobBudgetEntryTCLoc.CHANGECOMPANY(TargetCompanyCode);
+                                  PsaJobBudgetEntryTCLoc.LOCKTABLE;
+                                  PsaJobBudgetEntryTCLoc.RESET;
+                                  IF PsaJobBudgetEntryTCLoc.FINDLAST THEN
+                                    NextBudgEntryNoTCLoc := PsaJobBudgetEntryTCLoc."Entry No." + 1
+                                  ELSE
+                                    NextBudgEntryNoTCLoc := 1;
+
+                                  PsaJobBudgetEntryLoc.RESET;
+                                  PsaJobBudgetEntryLoc.SETCURRENTKEY(
+                                    "Job No.","Job Budget Name","Version No.","PSP Line No.","Line No.","Sales Budget");
+                                  PsaJobBudgetEntryLoc.SETRANGE("Job No.","Job No.");
+                                  PsaJobBudgetEntryLoc.SETRANGE("Job Budget Name","Job Budget Name");
+                                  PsaJobBudgetEntryLoc.SETRANGE("Version No.","Version No.");
+                                  PsaJobBudgetEntryLoc.SETRANGE("PSP Line No.","PSP Line No.");
+                                  PsaJobBudgetEntryLoc.SETRANGE("Line No.","Line No.");
+                                  // start psa01.ms
+                                  PsaJobBudgetEntryLoc.SETRANGE("Sales Budget",FALSE);
+                                  // stop psa01.ms
+                                  IF PsaJobBudgetEntryLoc.FINDSET THEN
+                                    REPEAT
+                                      PsaJobBudgetEntryTCLoc.INIT;
+                                      PsaJobBudgetEntryTCLoc.TRANSFERFIELDS(PsaJobBudgetEntryLoc);
+                                      PsaJobBudgetEntryTCLoc."Entry No." := NextBudgEntryNoTCLoc;
+
+                                      InitFieldsOfBudgEntryTC(PsaJobBudgetEntryTCLoc);
+
+                                      PsaJobBudgetEntryTCLoc."Job No." := PSAJobBudgLineTC."Job No.";
+                                      PsaJobBudgetEntryTCLoc."Job Budget Name" := PSAJobBudgLineTC."Job Budget Name";
+                                      PsaJobBudgetEntryTCLoc."Version No." := PSAJobBudgLineTC."Version No.";
+                                      PsaJobBudgetEntryTCLoc."PSP Line No." := PSAJobBudgLineTC."PSP Line No.";
+                                      PsaJobBudgetEntryTCLoc."Line No." := PSAJobBudgLineTC."Line No.";
+                                      PsaJobBudgetEntryTCLoc.Type := PSAJobBudgLineTC.Type;
+                                      PsaJobBudgetEntryTCLoc."No." := PSAJobBudgLineTC."No.";
+                                      PsaJobBudgetEntryTCLoc."Work Package Code" := PSAJobBudgLineTC."Work Package Code";
+                                      PsaJobBudgetEntryTCLoc."Phase Code" := PSAJobBudgLineTC."Phase Code";
+                                      PsaJobBudgetEntryTCLoc."Task Code" := PSAJobBudgLineTC."Task Code";
+                                      PsaJobBudgetEntryTCLoc."Step Code" := PSAJobBudgLineTC."Step Code";
+
+                                      // start psa01.ms
+                                      PsaJobBudgetEntryTCLoc."Sales Budget" := TRUE;  // always insert it as Sales Budget(!) in TC
+                                      // stop psa01.ms
+                                      // START PSA007.stw
+                                      PsaJobBudgetEntryTCLoc."Responsibility Center" := JobTC."Responsibility Center";
+                                      // STOP PSA007.stw
+                                      PsaJobBudgetEntryTCLoc.INSERT(FALSE);     // False: to avoid auto. insert of a "Sales-Budget"-Entry of psaJobBudgetEntryTCLoc
+                                      NextBudgEntryNoTCLoc := NextBudgEntryNoTCLoc + 1;
+
+                                      // start psa01.ms
+                                      PsaJobBudgetEntryTCLoc."Entry No." := NextBudgEntryNoTCLoc;
+                                      PsaJobBudgetEntryTCLoc."Sales Budget" := FALSE;  // and also insert it as non-Sales Budget in TC
+                                      PsaJobBudgetEntryTCLoc.INSERT(FALSE);     // False: to avoid auto. insert of a "Sales-Budget"-Entry of psaJobBudgetEntryTCLoc
+                                      NextBudgEntryNoTCLoc := NextBudgEntryNoTCLoc + 1;
+                                      // stop psa01.ms
+                                    UNTIL PsaJobBudgetEntryLoc.NEXT = 0;
+
+                                  // transfer also Text Lines:
+
+                                  PspJobTextLineTCLoc.CHANGECOMPANY(TargetCompanyCode);
+
+                                  PspJobTextLineLoc.RESET;
+                                  PspJobTextLineLoc.SETRANGE("Table Name",DATABASE::"PSA Job Budget Line");
+                                  PspJobTextLineLoc.SETRANGE("Job No.","Job No.");
+                                  PspJobTextLineLoc.SETRANGE("Job Budget Name","Job Budget Name");
+                                  PspJobTextLineLoc.SETRANGE("Version No.","Version No.");
+                                  PspJobTextLineLoc.SETRANGE("Table Line","PSP Line No.");
+                                  PspJobTextLineLoc.SETRANGE("Budget Line No.","Line No.");
+                                  PspJobTextLineLoc.SETRANGE(Position,PspJobTextLineLoc.Position::"Beginning Text",PspJobTextLineLoc.Position::"Ending Text");
+                                  // START PSA010.stw
+                                  PspJobTextLineLoc.SETAUTOCALCFIELDS("Formatted Text");
+                                  // STOP PSA010.stw
+                                  IF PspJobTextLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+                                    REPEAT
+                                      PspJobTextLineTCLoc.INIT;
+                                      PspJobTextLineTCLoc.TRANSFERFIELDS(PspJobTextLineLoc);
+                                      PspJobTextLineTCLoc."Job No." := PSAJobBudgLineTC."Job No.";
+                                      PspJobTextLineTCLoc."Job Budget Name" := PSAJobBudgLineTC."Job Budget Name";
+                                      PspJobTextLineTCLoc."Version No." := PSAJobBudgLineTC."Version No.";
+                                      PspJobTextLineTCLoc."Table Line" := PSAJobBudgLineTC."PSP Line No.";
+                                      PspJobTextLineTCLoc."Budget Line No." := PSAJobBudgLineTC."Line No.";
+                                      PspJobTextLineTCLoc.INSERT;
+                                    UNTIL PspJobTextLineLoc.NEXT = 0;
+                                  END;
+
+                                  BudgetLineCounterTotal := BudgetLineCounterTotal + 1;
+                                  BudgetLineCounter := BudgetLineCounter + 1;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                IF BudgetLineCounter <> 0 THEN BEGIN
+                                  JobICPartnerTransfer."No. of Budget Lines" := JobICPartnerTransfer."No. of Budget Lines" + BudgetLineCounter;
+                                  JobICPartnerTransfer.MODIFY;
+                                  IF JobTC."Status IC Post Processing" <> JobTC."Status IC Post Processing"::Open THEN BEGIN
+                                    JobTC."Status IC Post Processing" := JobTC."Status IC Post Processing"::Open;
+                                    JobTC.Blocked := JobTC.Blocked::Posting;
+                                    JobTC.MODIFY;
+                                  END;
+                                END;
+                              END;
+
+               DataItemLink=Job No.=FIELD(Job No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Version No.=FIELD(Version No.),
+                            PSP Line No.=FIELD(Line No.) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 5025851;0;Container ;
+                  ContainerType=ContentArea }
+
+      { 5025852;1;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 5025850;2;Field     ;
+                  CaptionML=[DEU=IC Partner;
+                             ENU=IC Partner];
+                  ToolTipML=[DEU=Geben Sie hier den ICPartner an. DarÅber wird definiert, in welchem Mandanten das Projekt angelegt wird.;
+                             ENU=Enter the IC Partner here. Then the company will be found where the job is created.];
+                  ApplicationArea=#KVSPSAIC;
+                  SourceExpr=ICPartner.Code;
+                  TableRelation="IC Partner";
+                  ShowMandatory=TRUE }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      C_PSA_InvalidFunctionCallErr@5025877 : TextConst 'DEU=UngÅltiger Funktionsaufruf;ENU=Invalid call of function.';
+      C_PSA001@5025884 : TextConst 'DEU=Projekt %1 ist bereits abgeschlossen.;ENU=Job %1 is already finished.';
+      C_PSA002@5025885 : TextConst 'DEU=Das Projekt %1 kann nicht an %2 %3 Åbertragen werden, weil es zuvor selbst von  %2 %4 Åbertragen worden ist.;ENU=The Job %1 cannot be transfered to %2 %3, because it was been transfered itself from %2 %4 before.';
+      C_PSA003@5025886 : TextConst 'DEU=Projekt %1 ist gesperrt.;ENU=Job %1 is blocked.';
+      GLSetup@5025870 : Record 98;
+      ICPartner@5025851 : Record 413;
+      JobICPartner@5025852 : Record 5025960;
+      JobICPartnerTransfer@5025856 : Record 5025961;
+      Vend@5025873 : Record 23;
+      JobICPartnerResPrice@5025875 : Record 5025964;
+      GLSetupTC@5025869 : Record 98;
+      JobSetupTC@5025862 : Record 315;
+      JobSetup@5025880 : Record 315;
+      ICPartnerTC@5025866 : Record 413;
+      CustTC@5025855 : Record 18;
+      CurrencyTC@5025871 : Record 4;
+      JobTC@5025867 : Record 167;
+      PSPHeaderTC@5025900 : Record 5026266;
+      PSPLineTC@5025901 : Record 5026264;
+      PSAJobBudgLineTC@5025853 : Record 5026261;
+      PhaseTC@5025863 : Record 5025859;
+      TaskTC@5025864 : Record 5025860;
+      StepTC@5025865 : Record 5025861;
+      JobResPriceTC@5025876 : Record 1012;
+      NoSeriesMgt@5025881 : Codeunit 396;
+      TargetCompanyCode@5025887 : Text[30];
+      C_PSA004@5025888 : TextConst 'DEU=Sie mÅssen einen %1 auswÑhlen.;ENU=You have to choose a %1.';
+      C_PSA005@5025889 : TextConst 'DEU=Sie haben den eigenen Mandanten ausgewÑhlt.;ENU=You had chosen the actual Company.';
+      FilterText@5025895 : Text[100];
+      JobICExisting@5025890 : Boolean;
+      C_PSA006@5025891 : TextConst 'DEU=Das Projekt %1 ist im Mandant %2 bereits vorhanden.\Sollen neue PSP-Zeilen, deren Projektbudgetzelen sowie neue IC-Partner Preise Åbertragen werden?;ENU=Job %1 already exist in Company %2.\Do you want to add new PSP-Lines with Budget Lines and IC Partner Prices?';
+      C_PSA007@5025892 : TextConst 'DEU=Verarbeitung wurde abgebrochen.;ENU=Processing has been stopped.';
+      C_PSA008@5025893 : TextConst 'DEU=Im Zielmandant %1 wurde kein (eindeutiger) IC Partner fÅr den Mandant %2 definiert.;ENU=In target company %1 no (unique) IC Partner is defined for company %2.';
+      C_PSA009@5025894 : TextConst 'DEU=Im Zielmandant %1 wurde im IC Partner fÅr den Mandant %2 kein Debitor definiert.;ENU=In target company %1 in IC Partner for Company %2 no customer is defined.';
+      C_PSA010@5025896 : TextConst 'DEU=Bitte Filter fÅr Projektnr. angeben.;ENU=Please enter Filter on Job No.';
+      PSPLineCreated@5025861 : Boolean;
+      JobCounterTotal@5025897 : Integer;
+      PSPHeaderCounterTotal@5025898 : Integer;
+      PSPLineCounterTotal@5025899 : Integer;
+      BudgetLineCounterTotal@5025854 : Integer;
+      C_PSA011@5025902 : TextConst 'DEU=Es ist kein aktiver PSP-Kopf fÅr Projekt %1 vorhanden.;ENU=There is no active PSP Header for Job %1.';
+      C_PSA012@5025903 : TextConst 'DEU=In den Mandanten %1 wurden folgende Records Åbertragen:\ %2 Projekt(e),\ %3 PSP-Header,\ %4 PSP-Zeilen,\ %5 Budgetzeilen, \ %6 Project IC-Partner Ressourcenpreise.;ENU=Following records have been transfered into company %1:\ %2 Job(s),\ %3 PSP Header(s),\ %4 PSP Lines,\ %5 Budget Lines,\ %6 Job IC Partner Resource Prices.';
+      C_PSA014@5025850 : TextConst 'DEU=Der gewÑhlte %1 muss in Field %2 den Optionswert %3 besitzen.;ENU=The choosen %1 must have the option value %3 in field %2';
+      JobResPriceCounterTotal@5025879 : Integer;
+      PSPHeaderCounter@5025859 : Integer;
+      PSPLineCounter@5025858 : Integer;
+      BudgetLineCounter@5025857 : Integer;
+      C_PSA015@5025868 : TextConst 'DEU=Das Projekt %1 kann nicht an %2 %3 Åbertragen werden, weil es in diesem Mandanten bereits als Projekt %4 existiert, aber dort kein eindeutiges oder aktives Budget besitzt.;ENU=The Job %1 cannot be transfered to %2 %3, because it already exist as Job %4 in this company, but it is no unique or active Budget of the Job there.';
+      C_PSA016@5025872 : TextConst 'DEU=Im Zielmandant %1 muss die %2 %3 eingerichtet werden, weil beide Mandanten unterschiedliche EintrÑge im Feld %4 der %5 besitzen.;ENU=The %2 %3 must be created in the target company %1, because there are differetly values of field %4 of %5 in both companies.';
+      C_PSA017@5025874 : TextConst 'DEU=Dem %1 %2 wurde kein Kreditor zugewiesen.;ENU=%1 %2 has not been connected with a Vendor';
+      JobResPriceCounter@5025878 : Integer;
+      C_PSA_DefineErr@5025860 : TextConst 'DEU=Sie mÅssen fÅr %1 %2 und %3 %4 einen %5 definieren.;ENU=You must specify a %5 for %1 %2 and %3 %4.';
+      C_PSA_Define2Err@5025882 : TextConst 'DEU=Sie mÅssen fÅr %1 %2 %3 und %4 %5 einen %6 definieren.;ENU=You must specify a %6 for %1 %2 %3 and %4 %5.';
+      C_PSA_UnsupportedErr@5025883 : TextConst 'DEU=Die %1 %2 %3 wird derzeit nicht unterstÅtzt.;ENU=The %1 %2 %3 is not supported.';
+
+    LOCAL PROCEDURE InitFieldsOfJobTC@5025850(VAR JobVar@5025850 : Record 167);
+    BEGIN
+      WITH JobVar DO BEGIN
+        "Sell-to Customer No." := '';
+
+        "Sell-to Name" := '';
+        "Sell-to Name 2" := '';
+        "Sell-to Name 3" := '';
+        "Sell-to Address" := '';
+        "Sell-to Address 2" := '';
+        "Sell-to City" := '';
+        "Sell-to Contact" := '';
+        "Sell-to Post Code" := '';
+        "Sell-to County" := '';
+        "Sell-to Country/Region Code" := '';
+        "Sell-to Contact No." := '';
+        "Sell-to Customer Template Code" := '';
+        "Sell-to Contact No. (Cust.)" := '';
+
+        "Bill-to Customer No." := '';
+        "Bill-to Customer Template Code" := '';
+        "Bill-to Name" := '';
+        "Bill-to Address" := '';
+        "Bill-to Address 2" := '';
+        "Bill-to City" := '';
+        "Bill-to Contact" := '';
+        "Bill-to County" := '';
+        "Bill-to Post Code" := '';
+        "Bill-to Country/Region Code" := '';
+        "Bill-to Name 2" := '';
+        // START PSA009.stw
+        "Bill-to Name 3" := '';
+        // STOP PSA009.stw
+        //start psa013.mr
+        "Bill-to Contact No." := '';
+        "Bill-to Contact No. (Cust.)" := '';
+        //stop psa013.mr
+
+        "Ship-to Code" := '';
+        "Ship-to Name" := '';
+        "Ship-to Name 2" := '';
+        // START PSA009.stw
+        "Ship-to Name 3" := '';
+        // STOP PSA009.stw
+        "Ship-to Address" := '';
+        "Ship-to Address 2" := '';
+        "Ship-to City" := '';
+        "Ship-to Contact" := '';
+        "Ship-to Post Code" := '';
+        "Ship-to County" := '';
+        "Ship-to Country/Region Code" := '';
+
+        "Payment Terms Code" := '';
+
+        "Person Responsible" := '';
+        "Person Responsible Substitute" := '';
+
+        "Global Dimension 1 Code" := '';
+        "Global Dimension 2 Code" := '';
+        // start psa04.mr
+        Status := Status::Quote;
+        // stop psa04.mr
+      END;
+    END;
+
+    LOCAL PROCEDURE InitFieldsOfPSPHeaderTC@5025851(VAR PSPHeaderVar@5025850 : Record 5026266);
+    BEGIN
+      WITH PSPHeaderVar DO BEGIN
+        Budgetstatus := Budgetstatus::" ";
+      END;
+    END;
+
+    LOCAL PROCEDURE InitFieldsOfPSPLineTC@5025852(VAR PSPLineVar@5025850 : Record 5026264);
+    BEGIN
+      WITH PSPLineVar DO BEGIN
+        CLEAR("Transfer in Sales Doc");   // clear to Init-Value, because it will be new-calc. in post-processing by Work-Package
+        // start psa04.mr
+        // status := Status::Order;
+        Status := Status::Quote;
+        // stop psa04.mr
+        "Work Status" := "Work Status"::" ";
+
+        "Direct Unit Cost (LCY)" := 0;
+        "Unit Cost (LCY)" := 0;
+        "Unit Price (LCY)" := 0;
+        "Total Cost (LCY)" := 0;
+        "Total Price (LCY)" := 0;
+
+        "Job Progress %" := 0;
+        "Posting Progress %" := 0;
+        "Posting Progress incl. Commit." := 0;
+        Profit := 0;
+        "Profit %" := 0;
+
+        "Shortcut Dimension 1 Code" := '';
+        "Shortcut Dimension 2 Code" := '';
+        // start psa04.mr
+        "Dimension Set ID" := 0;
+        // stop psa04.mr
+        Indentation := 0;
+
+        "IC Partner Code" := '';
+      END;
+    END;
+
+    LOCAL PROCEDURE InitFieldsOfBudgLineTC@5025854(VAR PSAJobBudgLineVar@5025850 : Record 5026261);
+    BEGIN
+      WITH PSAJobBudgLineVar DO BEGIN
+        CLEAR("Work Type Code"); // clear to Init-Value, because it will be new-calc. in post-processing by Work-Package
+
+        "Direct Unit Cost (LCY)" := 0;
+        "Unit Cost (LCY)" := 0;
+        "Unit Price (LCY)" := 0;
+        "Purch. Unit Price (LCY)" := 0;
+        "Unit Price (ICY)" := 0;
+
+        "Line Discount %" := 0;
+        "Customer Disc. Group" := '';
+        "Customer Price Group" := '';
+
+        Status := Status::"Not Started";
+        "Progress %" := 0;
+
+        "To-Do No." := '';
+
+        "Shortcut Dimension 1 Code" := '';
+        "Shortcut Dimension 2 Code" := '';
+        // start psa04.mr
+        "Dimension Set ID" := 0;
+        // stop psa04.mr
+
+      END;
+    END;
+
+    LOCAL PROCEDURE InitFieldsOfBudgEntryTC@5025857(VAR PSAJobBudgetEntryVar@5025850 : Record 5026262);
+    BEGIN
+      WITH PSAJobBudgetEntryVar DO BEGIN
+        "Resource Group No." := '';
+
+        "Total Cost (LCY)" := 0;
+        "Total Price (LCY)" := 0;
+        "Total Price (ICY)" := 0;
+
+        "Line Discount %" := 0;
+        "Line Discount Amount (LCY)" := 0;
+
+        "Job Account No." := '';
+        "Sales Job Account No." := '';
+        // START PSA006.stw
+        // "Job To-Do No." := '';
+        // STOP PSA006.stw
+        "Global Dimension 1 Code" := '';
+        "Global Dimension 2 Code" := '';
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcNewWorkPackageCode@5025853(OldCodePar@5025857 : Code[10];IcPartnerPar@5025853 : Record 413;VAR NewCodeVar@5025852 : Code[10]);
+    VAR
+      ActivityICPartnerRefLoc@5025854 : Record 5025963;
+      WorkPackageLoc@5025850 : Record 5026269;
+      WorkPackageTCLoc@5025851 : Record 5026269;
+    BEGIN
+      IF OldCodePar = '' THEN BEGIN
+        NewCodeVar := '';
+        EXIT;
+      END;
+
+      IcPartnerPar.TESTFIELD("Inbox Type",IcPartnerPar."Inbox Type"::Database);
+      IcPartnerPar.TESTFIELD("Inbox Details");
+      WorkPackageTCLoc.CHANGECOMPANY(IcPartnerPar."Inbox Details");
+
+      CASE IcPartnerPar."Outb. Job Work Pack. Code Type" OF
+        IcPartnerPar."Outb. Job Work Pack. Code Type"::"Internal Code":
+          BEGIN
+            NewCodeVar := OldCodePar;
+            EXIT;
+          END;
+        IcPartnerPar."Outb. Job Work Pack. Code Type"::"Common Code":
+          BEGIN
+            WorkPackageLoc.GET(OldCodePar);
+            WorkPackageLoc.TESTFIELD("Common Code");
+            NewCodeVar := WorkPackageLoc."Common Code";
+            EXIT;
+          END;
+        IcPartnerPar."Outb. Job Work Pack. Code Type"::"Activity IC Partner Reference":
+          BEGIN
+            IcPartnerPar.TESTFIELD("Vendor No.");
+            IF ActivityICPartnerRefLoc.GET(
+               ActivityICPartnerRefLoc.Type::"Work Package",OldCodePar,'',
+               ActivityICPartnerRefLoc."Reference Type"::Vendor,IcPartnerPar."Vendor No.")
+            THEN BEGIN
+              ActivityICPartnerRefLoc.TESTFIELD("New No.");
+              NewCodeVar := ActivityICPartnerRefLoc."New No.";
+              EXIT;
+            END;
+            ActivityICPartnerRefLoc."Reference Type" := ActivityICPartnerRefLoc."Reference Type"::Vendor;
+            ERROR(C_PSA_DefineErr,
+              WorkPackageLoc.TABLECAPTION,OldCodePar,
+              FORMAT(ActivityICPartnerRefLoc."Reference Type"),IcPartnerPar."Vendor No.",
+              ActivityICPartnerRefLoc.TABLECAPTION);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcNewPhaseCode@5025858(OldCodePar@5025851 : Code[10];IcPartnerPar@5025853 : Record 413;VAR NewCodeVar@5025852 : Code[10]);
+    VAR
+      ActivityICPartnerRefLoc@5025854 : Record 5025963;
+      PhaseLoc@5025850 : Record 5025859;
+    BEGIN
+      IF OldCodePar = '' THEN BEGIN
+        NewCodeVar := '';
+        EXIT;
+      END;
+
+      CASE IcPartnerPar."Outbound Job Phase Code Type" OF
+        IcPartnerPar."Outbound Job Phase Code Type"::"Internal Code":
+          BEGIN
+            NewCodeVar := OldCodePar;
+            EXIT;
+          END;
+        IcPartnerPar."Outbound Job Phase Code Type"::"Common Code":
+          BEGIN
+            PhaseLoc.GET(OldCodePar);
+            PhaseLoc.TESTFIELD("Common Code");
+            NewCodeVar := PhaseLoc."Common Code";
+            EXIT;
+          END;
+        IcPartnerPar."Outbound Job Phase Code Type"::"Activity IC Partner Reference":
+          BEGIN
+            IcPartnerPar.TESTFIELD("Vendor No.");
+            IF ActivityICPartnerRefLoc.GET(
+               ActivityICPartnerRefLoc.Type::Phase,OldCodePar,'',
+               ActivityICPartnerRefLoc."Reference Type"::Vendor,IcPartnerPar."Vendor No.")
+            THEN BEGIN
+              ActivityICPartnerRefLoc.TESTFIELD("New No.");
+              NewCodeVar := ActivityICPartnerRefLoc."New No.";
+              EXIT;
+            END;
+            ActivityICPartnerRefLoc."Reference Type" := ActivityICPartnerRefLoc."Reference Type"::Vendor;
+            ERROR(C_PSA_DefineErr,
+              PhaseLoc.TABLECAPTION,OldCodePar,
+              FORMAT(ActivityICPartnerRefLoc."Reference Type"),IcPartnerPar."Vendor No.",
+              ActivityICPartnerRefLoc.TABLECAPTION);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcNewTaskCode@5025855(OldCodePar@5025856 : Code[10];IcPartnerPar@5025853 : Record 413;VAR NewCodeVar@5025852 : Code[10]);
+    VAR
+      ActivityICPartnerRefLoc@5025854 : Record 5025963;
+      TaskLoc@5025850 : Record 5025860;
+    BEGIN
+      IF OldCodePar = '' THEN BEGIN
+        NewCodeVar := '';
+        EXIT;
+      END;
+
+      CASE IcPartnerPar."Outbound Job Task Code Type" OF
+        IcPartnerPar."Outbound Job Task Code Type"::"Internal Code":
+          BEGIN
+            NewCodeVar := OldCodePar;
+            EXIT;
+          END;
+        IcPartnerPar."Outbound Job Task Code Type"::"Common Code":
+          BEGIN
+            TaskLoc.GET(OldCodePar);
+            TaskLoc.TESTFIELD("Common Code");
+            NewCodeVar := TaskLoc."Common Code";
+            EXIT;
+          END;
+        IcPartnerPar."Outbound Job Task Code Type"::"Activity IC Partner Reference":
+          BEGIN
+            IcPartnerPar.TESTFIELD("Vendor No.");
+            IF ActivityICPartnerRefLoc.GET(
+               ActivityICPartnerRefLoc.Type::Task,OldCodePar,'',
+               ActivityICPartnerRefLoc."Reference Type"::Vendor,IcPartnerPar."Vendor No.")
+            THEN BEGIN
+              ActivityICPartnerRefLoc.TESTFIELD("New No.");
+              NewCodeVar := ActivityICPartnerRefLoc."New No.";
+              EXIT;
+            END;
+            ActivityICPartnerRefLoc."Reference Type" := ActivityICPartnerRefLoc."Reference Type"::Vendor;
+            ERROR(C_PSA_DefineErr,
+              TaskLoc.TABLECAPTION,OldCodePar,
+              FORMAT(ActivityICPartnerRefLoc."Reference Type"),IcPartnerPar."Vendor No.",
+              ActivityICPartnerRefLoc.TABLECAPTION);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcNewStepCode@5025860(OldCodePar@5025856 : Code[10];OldJobNoPar@5025851 : Code[20];ICPartnerPar@5025853 : Record 413;VAR NewCodeVar@5025852 : Code[10]);
+    VAR
+      ActivityICPartnerRefLoc@5025854 : Record 5025963;
+      StepLoc@5025850 : Record 5025861;
+    BEGIN
+      IF OldCodePar = '' THEN BEGIN
+        NewCodeVar := '';
+        EXIT;
+      END;
+
+      CASE ICPartnerPar."Outbound Job Step Code Type" OF
+        ICPartnerPar."Outbound Job Step Code Type"::"Internal Code":
+          BEGIN
+            NewCodeVar := OldCodePar;
+            EXIT;
+          END;
+        ICPartnerPar."Outbound Job Step Code Type"::"Common Code":
+          BEGIN
+            StepLoc.GET(OldJobNoPar,OldCodePar);
+            StepLoc.TESTFIELD("Common Code");
+            NewCodeVar := StepLoc."Common Code";
+            EXIT;
+          END;
+        ICPartnerPar."Outbound Job Step Code Type"::"Activity IC Partner Reference":
+          BEGIN
+            ICPartnerPar.TESTFIELD("Vendor No.");
+            IF ActivityICPartnerRefLoc.GET(
+               ActivityICPartnerRefLoc.Type::Step,OldCodePar,OldJobNoPar,
+               ActivityICPartnerRefLoc."Reference Type"::Vendor,ICPartnerPar."Vendor No.")
+            THEN BEGIN
+              ActivityICPartnerRefLoc.TESTFIELD("New No.");
+              NewCodeVar := ActivityICPartnerRefLoc."New No.";
+              EXIT;
+            END;
+            ActivityICPartnerRefLoc."Reference Type" := ActivityICPartnerRefLoc."Reference Type"::Vendor;
+            ERROR(C_PSA_Define2Err,
+              StepLoc.TABLECAPTION,OldJobNoPar,OldCodePar,
+              FORMAT(ActivityICPartnerRefLoc."Reference Type"),ICPartnerPar."Vendor No.",
+              ActivityICPartnerRefLoc.TABLECAPTION);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcNewWorkTypeCode@5025859(OldCodePar@5025851 : Code[10];ICPartnerPar@5025853 : Record 413;VAR NewCodeVar@5025852 : Code[10]);
+    VAR
+      ActivityICPartnerRefLoc@5025854 : Record 5025963;
+      WorkTypeLoc@5025850 : Record 200;
+    BEGIN
+      IF OldCodePar = '' THEN BEGIN
+        NewCodeVar := '';
+        EXIT;
+      END;
+
+      CASE ICPartnerPar."Outb. Job Work Type Code Type" OF
+        ICPartnerPar."Outb. Job Work Type Code Type"::"Internal Code":
+          BEGIN
+            NewCodeVar := OldCodePar;
+            EXIT;
+          END;
+        ICPartnerPar."Outb. Job Work Type Code Type"::"Common Code":
+          BEGIN
+            WorkTypeLoc.GET(OldCodePar);
+            WorkTypeLoc.TESTFIELD("Common Code");
+            NewCodeVar := WorkTypeLoc."Common Code";
+            EXIT;
+          END;
+        ICPartnerPar."Outb. Job Work Type Code Type"::"Activity IC Partner Reference":
+          BEGIN
+            ICPartnerPar.TESTFIELD("Vendor No.");
+            IF ActivityICPartnerRefLoc.GET(
+               ActivityICPartnerRefLoc.Type::"Work Type",OldCodePar,'',
+               ActivityICPartnerRefLoc."Reference Type"::Vendor,ICPartnerPar."Vendor No.")
+            THEN BEGIN
+              ActivityICPartnerRefLoc.TESTFIELD("New No.");
+              NewCodeVar := ActivityICPartnerRefLoc."New No.";
+              EXIT;
+            END;
+            ActivityICPartnerRefLoc."Reference Type" := ActivityICPartnerRefLoc."Reference Type"::Vendor;
+            ERROR(C_PSA_DefineErr,
+              WorkTypeLoc.TABLECAPTION,OldCodePar,
+              FORMAT(ActivityICPartnerRefLoc."Reference Type"),ICPartnerPar."Vendor No.",
+              ActivityICPartnerRefLoc.TABLECAPTION);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcNewResTypeNo@5025856(OldTypePar@5025860 : 'Resource,,,Group (Resource)';OldNoPar@5025854 : Code[20];IcPartnerPar@5025851 : Record 413;VAR NewTypeVar@5025852 : 'Resource,,,Group (Resource)';VAR NewNoVar@5025853 : Code[20]);
+    VAR
+      ResLoc@5025857 : Record 156;
+      ResGrLoc@5025855 : Record 152;
+      ResICPartnerRefLoc@5025858 : Record 5025962;
+      C_PSA000Loc@5025856 : TextConst 'DEU=UngÅltiger Funktionsaufruf;ENU=Invalid call of function.';
+      C_PSA001Loc@5025859 : TextConst 'DEU=Sie mÅssen fÅr %1 %2 und %3 %4 einen %5 definieren.;ENU=You must specify a %5 for %1 %2 and %3 %4.';
+    BEGIN
+      IF NOT (OldTypePar IN [OldTypePar::Resource,OldTypePar::"Group (Resource)"]) THEN
+        ERROR(C_PSA000Loc);
+
+      IF OldNoPar = '' THEN BEGIN
+        NewTypeVar := OldTypePar;
+        NewNoVar := '';
+        EXIT;
+      END;
+
+      CASE IcPartnerPar."Outbound Job Resource No. Type" OF
+        IcPartnerPar."Outbound Job Resource No. Type"::"Internal No.":
+          BEGIN
+            NewTypeVar := OldTypePar;
+            NewNoVar := OldNoPar;
+            EXIT;
+          END;
+
+        IcPartnerPar."Outbound Job Resource No. Type"::"Common Resource No.":
+          BEGIN
+            CASE OldTypePar OF
+              OldTypePar::Resource:
+                BEGIN
+                  ResLoc.GET(OldNoPar);
+                  NewTypeVar := ResLoc."Common Type";
+                  ResLoc.TESTFIELD("Common No.");
+                  NewNoVar := ResLoc."Common No.";
+                  EXIT;
+                END;
+              OldTypePar::"Group (Resource)":
+                BEGIN
+                  ResGrLoc.GET(OldNoPar);
+                  NewTypeVar := ResGrLoc."Common Type";
+                  ResGrLoc.TESTFIELD("Common No.");
+                  NewNoVar := ResGrLoc."Common No.";
+                  EXIT;
+                END;
+            END;
+          END;
+
+        IcPartnerPar."Outbound Job Resource No. Type"::"Cross Reference":
+          BEGIN
+            IcPartnerPar.TESTFIELD("Vendor No.");
+            IF ResICPartnerRefLoc.GET(
+               OldTypePar,OldNoPar,
+               ResICPartnerRefLoc."Reference Type"::Vendor,IcPartnerPar."Vendor No.")
+            THEN BEGIN
+              ResICPartnerRefLoc.TESTFIELD("New No.");
+              NewTypeVar := ResICPartnerRefLoc."New Type";
+              NewNoVar := ResICPartnerRefLoc."New No.";
+              EXIT;
+            END;
+            ResICPartnerRefLoc."Reference Type" := ResICPartnerRefLoc."Reference Type"::Vendor;
+            ERROR(C_PSA001Loc,
+              FORMAT(OldTypePar),OldNoPar,
+              FORMAT(ResICPartnerRefLoc."Reference Type"),IcPartnerPar."Vendor No.",
+              ResICPartnerRefLoc.TABLECAPTION);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ConvertResTypePrice2BudgLine@5025862(PriceTypePar@5025850 : Integer) : Integer;
+    VAR
+      PsaJobBudgLineLoc@5025852 : Record 5026261;
+      JobICPartnerResPriceLoc@5025853 : Record 5025964;
+      BudgLineTypeLoc@5025851 : Integer;
+    BEGIN
+      JobICPartnerResPriceLoc.Type := PriceTypePar;
+      CASE JobICPartnerResPriceLoc.Type OF
+        JobICPartnerResPriceLoc.Type::Resource:
+          BudgLineTypeLoc := PsaJobBudgLineLoc.Type::Resource;
+        JobICPartnerResPriceLoc.Type::"Group(Resource)":
+          BudgLineTypeLoc := PsaJobBudgLineLoc.Type::"Group (Resource)";
+        ELSE
+          ERROR(C_PSA_InvalidFunctionCallErr);
+      END;
+      EXIT(BudgLineTypeLoc);
+    END;
+
+    LOCAL PROCEDURE ConvertResTypeBudgLine2Price@5025863(BudgetLineTypePar@5025850 : Integer) : Integer;
+    VAR
+      PsaJobBudgLineLoc@5025853 : Record 5026261;
+      JobResPriceLoc@5025852 : Record 1012;
+      PriceTypeLoc@5025851 : Integer;
+    BEGIN
+      PsaJobBudgLineLoc.Type := BudgetLineTypePar;
+      CASE PsaJobBudgLineLoc.Type OF
+        PsaJobBudgLineLoc.Type::Resource:
+          PriceTypeLoc := JobResPriceLoc.Type::Resource;
+        PsaJobBudgLineLoc.Type::"Group (Resource)":
+          PriceTypeLoc := JobResPriceLoc.Type::"Group(Resource)";
+        ELSE
+          ERROR(C_PSA_InvalidFunctionCallErr);
+      END;
+      EXIT(PriceTypeLoc);
+    END;
+
+    LOCAL PROCEDURE CalcNewItemNo@5025861(OldNoPar@5025854 : Code[20];IcPartnerPar@5025851 : Record 413;VAR NewNoVar@5025853 : Code[20];VariantPar@5025850 : Code[20];UnitPar@5025852 : Code[20]);
+    VAR
+      ItemLoc@5025857 : Record 27;
+      ItemCrossRefLoc@5025858 : Record 5717;
+      C_itemLoc@5025860 : TextConst 'DEU=Artikel;ENU=Item';
+    BEGIN
+      IF OldNoPar = '' THEN BEGIN
+        NewNoVar := '';
+        EXIT;
+      END;
+
+      CASE IcPartnerPar."Outbound Purch. Item No. Type" OF
+        IcPartnerPar."Outbound Purch. Item No. Type"::"Internal No.":
+          BEGIN
+            NewNoVar := OldNoPar;
+            EXIT;
+          END;
+
+        IcPartnerPar."Outbound Purch. Item No. Type"::"Common Item No.":
+          BEGIN
+            ItemLoc.GET(OldNoPar);
+            ItemLoc.TESTFIELD("Common Item No.");
+            NewNoVar := ItemLoc."Common Item No.";
+            EXIT;
+          END;
+
+        IcPartnerPar."Outbound Purch. Item No. Type"::"Cross Reference":
+          BEGIN
+            IcPartnerPar.TESTFIELD("Vendor No.");
+            IF ItemCrossRefLoc.GET(OldNoPar,VariantPar,UnitPar,ItemCrossRefLoc."Cross-Reference Type"::Vendor,IcPartnerPar."Vendor No.") THEN BEGIN
+              ItemCrossRefLoc.TESTFIELD("Cross-Reference No.");
+              NewNoVar := ItemCrossRefLoc."Cross-Reference No.";
+              EXIT;
+            END;
+            IF ItemCrossRefLoc.GET(OldNoPar,'',UnitPar,ItemCrossRefLoc."Cross-Reference Type"::Vendor,IcPartnerPar."Vendor No.") THEN BEGIN
+              ItemCrossRefLoc.TESTFIELD("Cross-Reference No.");
+              NewNoVar := ItemCrossRefLoc."Cross-Reference No.";
+              EXIT;
+            END;
+            IF ItemCrossRefLoc.GET(OldNoPar,'','',ItemCrossRefLoc."Cross-Reference Type"::Vendor,IcPartnerPar."Vendor No.") THEN BEGIN
+              ItemCrossRefLoc.TESTFIELD("Cross-Reference No.");
+              NewNoVar := ItemCrossRefLoc."Cross-Reference No.";
+              EXIT;
+            END;
+
+            ItemCrossRefLoc.SETRANGE("Item No.",OldNoPar);
+            ItemCrossRefLoc.SETRANGE("Cross-Reference Type",ItemCrossRefLoc."Cross-Reference Type"::Vendor);
+            ItemCrossRefLoc.SETRANGE("Cross-Reference Type No.",IcPartnerPar."Vendor No.");
+            IF ItemCrossRefLoc.FINDFIRST THEN BEGIN
+              ItemCrossRefLoc.TESTFIELD("Cross-Reference No.");
+              NewNoVar := ItemCrossRefLoc."Cross-Reference No.";
+              EXIT;
+            END;
+
+            ItemCrossRefLoc."Cross-Reference Type" := ItemCrossRefLoc."Cross-Reference Type"::Vendor;
+            ERROR(C_PSA_DefineErr,
+              C_itemLoc,OldNoPar,
+              FORMAT(ItemCrossRefLoc."Cross-Reference Type"),IcPartnerPar."Vendor No.",
+              ItemCrossRefLoc.TABLECAPTION);
+          END;
+
+        IcPartnerPar."Outbound Purch. Item No. Type"::"Vendor Item No.":
+          BEGIN
+            ERROR(C_PSA_UnsupportedErr,IcPartnerPar.TABLECAPTION,IcPartnerPar.FIELDCAPTION("Outbound Purch. Item No. Type"),FORMAT(IcPartnerPar."Outbound Purch. Item No. Type"::"Vendor Item No."));
+          END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Modul : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MS   Matthias Schubert
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      00  2011-12-05  MS   3355         created.
+      01  2012-04-25  MS   2            init UOM, Invoicing UOM, Invoicing Qty in PSPLine, BudgetLine of target Company
+                                        (see OnAfterGetrecord of both Dataitems)
+                                        check Job enlarged: Customer No
+      002 2013-04-11  stw  129          3 Variants for Job No.-Generation
+      03  2013-07-04  mr                Hotfix: Neue Budgetzeilen Åbertragen auch wenn PSP-Zeile bereits Åbertragen wurde
+      04  2013-07-09  mr   191          Transfer All PSP-Line Types by first Transfer
+                                        Job and PSP-Lines transfer as Quote
+                                        new field in BudgetLine "no ic-Transfer"
+                                        Clear DimSetID
+      05  2013-01-03  mr   381          Transfer Items
+      005 2014-01-21  stw               Old Fields deleted
+      006 2014-02-28  stw  397          Delete Job To-Do
+      007 2014-03-26  stw  357          Fill Responsibility with from Job
+      008 2015-08-19  stw  868          Delete Name4 Fields and Decrease Addr Array from 11 to 10 (1 Line of Code Deleted)
+                                        (Localized all Functions)
+      009 2016-02-17  stw  1097         Missing Name 3-Handling
+      010 2017-01-23  stw  951          Transfer Formatted Texts
+      011 2017-09-07  dm   1694         OMA Tool suggestions applied
+      012 2018-08-17  stw  2016         Add Tooltips, applied more guidelines
+      013 2018-11-21  mr                init Bill-to Contact No.
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-17  stw     153          Extend Status with Lost
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

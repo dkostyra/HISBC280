@@ -1,0 +1,212 @@
+OBJECT Codeunit 5050287 CRK Fill Extern Payroll Table
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.21;
+    Time=12:00:00;
+    Version List=CRK7.13.03.03;
+  }
+  PROPERTIES
+  {
+    TableNo=5050264;
+    Permissions=TableData 5050287=r,
+                TableData 5050289=rim;
+    OnRun=BEGIN
+            FillTransferTable(Rec);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TESetup@1113400000 : Record 5050253;
+      CommonHooks@1113400001 : Codeunit 5050277;
+      AggregationNoneTxt@1113400002 : TextConst 'DEU=ohne Verdichtung;ENU=no aggregation';
+      TaxFlatTxt@1113400006 : TextConst 'DEU=Steuer pauschal;ENU=Tax flat';
+      TaxRegularTxt@1113400005 : TextConst 'DEU=Steuer normal;ENU=Tax regular';
+      TaxFlatReverseTxt@1113400004 : TextConst 'DEU=Steuer pauschal (Storno);ENU=Tax flat (Reverse)';
+      TaxRegularReverseTxt@1113400003 : TextConst 'DEU=Steuer normal (Storno);ENU=Tax regular (Reverse)';
+
+    LOCAL PROCEDURE FillTransferTable@1113400000(pPostedAccount@1113400000 : Record 5050264);
+    VAR
+      lSetup@1113400002 : Record 5050253;
+    BEGIN
+      lSetup.GET();
+      IF lSetup."Payroll Version" <> lSetup."Payroll Version"::Others THEN
+        EXIT;
+      IF AccountNoAlreadyFilled(pPostedAccount."No.") THEN
+        EXIT;
+
+      CASE lSetup."Summary Posting" OF
+        lSetup."Summary Posting"::"No Summary":
+          TransferAggregationNone(pPostedAccount);
+        lSetup."Summary Posting"::"GL-Account":
+          TransferAggregationGLAccount(pPostedAccount);
+        lSetup."Summary Posting"::"Vouch No.":
+          TransferAggregationVouchNo(pPostedAccount);
+        lSetup."Summary Posting"::"Vouch Type":
+          TransferAggregationVouchType(pPostedAccount);
+      END;
+    END;
+
+    LOCAL PROCEDURE AccountNoAlreadyFilled@1113400001(pAccountNo@1113400000 : Code[20]) rAlreadyFilled : Boolean;
+    VAR
+      lExternalPayrollTransfer@1113400001 : Record 5050289;
+    BEGIN
+      lExternalPayrollTransfer.SETCURRENTKEY("Account No.");
+      lExternalPayrollTransfer.SETRANGE("Account No.",pAccountNo);
+      rAlreadyFilled := NOT lExternalPayrollTransfer.ISEMPTY();
+    END;
+
+    LOCAL PROCEDURE TransferAggregationNone@1113400003(pPostedAccount@1113400003 : Record 5050264);
+    VAR
+      lDetailedLedgerEntry@1113400001 : Record 5050287;
+      lExternalPayrollTransfer@1113400002 : Record 5050289;
+      lEmployee@1113400000 : Record 5050250;
+    BEGIN
+      lDetailedLedgerEntry.SETCURRENTKEY("TE Account No.");
+      lDetailedLedgerEntry.SETRANGE("TE Account No.",pPostedAccount."No.");
+      IF NOT lDetailedLedgerEntry.FINDSET() THEN
+        EXIT;
+      REPEAT
+        CLEAR(lExternalPayrollTransfer);
+        lExternalPayrollTransfer."Entry No." := 0;
+        lExternalPayrollTransfer."Account No." := lDetailedLedgerEntry."TE Account No.";
+        lExternalPayrollTransfer."Account Date" := lDetailedLedgerEntry."Document Date";
+        lExternalPayrollTransfer."Posting Date" := lDetailedLedgerEntry."Posting Date";
+        lExternalPayrollTransfer."Pay Date" := lDetailedLedgerEntry."Pay Date";
+        lExternalPayrollTransfer."External Document No." := lDetailedLedgerEntry."External Document No.";
+        lExternalPayrollTransfer."Account Postdescription" := pPostedAccount.Postdescription;
+        lExternalPayrollTransfer."Employee No." := lDetailedLedgerEntry."Employee No.";
+        IF lEmployee.GET(lExternalPayrollTransfer."Employee No.") THEN
+          lExternalPayrollTransfer."Employee No.(Payroll)" := lEmployee."Employee No. (Pay)";
+        lExternalPayrollTransfer."Voucher Type" := lDetailedLedgerEntry."Voucher Type";
+        lExternalPayrollTransfer."Voucher Category" := lDetailedLedgerEntry."Voucher Category";
+        lExternalPayrollTransfer."Document Date" := lDetailedLedgerEntry."Document Date";
+        lExternalPayrollTransfer."Pay Type" := lDetailedLedgerEntry."Pay Type";
+        lExternalPayrollTransfer.Description := lDetailedLedgerEntry.Postdescription;
+        lExternalPayrollTransfer.Aggregation := AggregationNoneTxt;
+        lExternalPayrollTransfer."Global Dimension 1 Code" := lDetailedLedgerEntry."Global Dimension 1 Code";
+        lExternalPayrollTransfer."Global Dimension 2 Code" := lDetailedLedgerEntry."Global Dimension 2 Code";
+        lExternalPayrollTransfer."Dimension Set ID" := lDetailedLedgerEntry."Dimension Set ID";
+        lExternalPayrollTransfer."Currency Code" := lDetailedLedgerEntry."Currency Code";
+        lExternalPayrollTransfer."Currency Factor" := lDetailedLedgerEntry."Currency Factor";
+        lExternalPayrollTransfer.Quantity := lDetailedLedgerEntry.Quantity;
+        lExternalPayrollTransfer.Amount := lDetailedLedgerEntry.Amount;
+        lExternalPayrollTransfer."Amount (LCY)" := lDetailedLedgerEntry."Amount (LCY)";
+        lExternalPayrollTransfer."Liable To Tax" := lDetailedLedgerEntry."Liable To Tax";
+        lExternalPayrollTransfer."Taxfree Amount" := lDetailedLedgerEntry."Taxfree Amount";
+        lExternalPayrollTransfer."Taxfree Amount (LCY)" := lDetailedLedgerEntry."Taxfree Amount (LCY)";
+        lExternalPayrollTransfer."Amount Payment" := lDetailedLedgerEntry."Amount Payment";
+        lExternalPayrollTransfer."Amount Payment (LCY)" := lDetailedLedgerEntry."Amount Payment (LCY)";
+        lExternalPayrollTransfer."Amount Liable Tax" := lDetailedLedgerEntry."Amount Liable Tax";
+        lExternalPayrollTransfer."Amount Liable Tax (LCY)" := lDetailedLedgerEntry."Amount Liable Tax (LCY)";
+        lExternalPayrollTransfer."VAT %" := lDetailedLedgerEntry."VAT %";
+        lExternalPayrollTransfer."VAT Amount" := lDetailedLedgerEntry."VAT Amount";
+        lExternalPayrollTransfer."VAT Amount (LCY)" := lDetailedLedgerEntry."VAT Amount (LCY)";
+        lExternalPayrollTransfer."Tax Flat (LCY)" := lDetailedLedgerEntry."Tax Flat (LCY)";
+        lExternalPayrollTransfer."Tax Regular (LCY)" := lDetailedLedgerEntry."Tax Regular (LCY)";
+        lExternalPayrollTransfer."Taxfree not Utilised (LCY)" := lDetailedLedgerEntry."Taxfree not Utilised (LCY)";
+        lExternalPayrollTransfer."ISV Job No." := lDetailedLedgerEntry."ISV Job No.";
+        lExternalPayrollTransfer."ISV Job Task" := lDetailedLedgerEntry."ISV Job Task";
+        lExternalPayrollTransfer."ISV Job Task Line No." := lDetailedLedgerEntry."ISV Job Task Line No.";
+        lExternalPayrollTransfer.INSERT(TRUE);
+
+        IF (lDetailedLedgerEntry."Tax Flat (LCY)" <> 0) OR (lDetailedLedgerEntry."Tax Regular (LCY)" <> 0) THEN
+          InsertTaxLines(lDetailedLedgerEntry,lExternalPayrollTransfer."Account Postdescription");
+      UNTIL lDetailedLedgerEntry.NEXT() = 0;
+    END;
+
+    LOCAL PROCEDURE TransferAggregationGLAccount@1113400004(pPostedAccount@1113400000 : Record 5050264);
+    BEGIN
+      TransferAggregationNone(pPostedAccount);
+    END;
+
+    LOCAL PROCEDURE TransferAggregationVouchNo@1113400005(pPostedAccount@1113400000 : Record 5050264);
+    BEGIN
+      TransferAggregationNone(pPostedAccount);
+    END;
+
+    LOCAL PROCEDURE TransferAggregationVouchType@1113400006(pPostedAccount@1113400000 : Record 5050264);
+    BEGIN
+      TransferAggregationNone(pPostedAccount);
+    END;
+
+    LOCAL PROCEDURE InsertTaxLines@1113400002(pDetailedLedgerEntry@1113400000 : Record 5050287;pPostdescription@1113400004 : Text[50]);
+    VAR
+      lSetup@1113400001 : Record 5050253;
+      lVoucherType@1113400002 : Record 5050251;
+      lExternalPayrollTransfer@1113400003 : Record 5050289;
+    BEGIN
+      IF (pDetailedLedgerEntry."Tax Flat (LCY)" = 0) AND (pDetailedLedgerEntry."Tax Regular (LCY)" = 0) THEN
+        EXIT;
+
+      CLEAR(lExternalPayrollTransfer);
+      lExternalPayrollTransfer."Account No." := pDetailedLedgerEntry."TE Account No.";
+      lExternalPayrollTransfer."Account Date" := pDetailedLedgerEntry."Document Date";
+      lExternalPayrollTransfer."Posting Date" := pDetailedLedgerEntry."Posting Date";
+      lExternalPayrollTransfer."Pay Date" := pDetailedLedgerEntry."Pay Date";
+      lExternalPayrollTransfer."External Document No." := pDetailedLedgerEntry."External Document No.";
+      lExternalPayrollTransfer."Account Postdescription" := pPostdescription;
+      lExternalPayrollTransfer."Employee No." := pDetailedLedgerEntry."Employee No.";
+      lExternalPayrollTransfer."Document Date" := pDetailedLedgerEntry."Document Date";
+      lExternalPayrollTransfer."Global Dimension 1 Code" := pDetailedLedgerEntry."Global Dimension 1 Code";
+      lExternalPayrollTransfer."Global Dimension 2 Code" := pDetailedLedgerEntry."Global Dimension 2 Code";
+      lExternalPayrollTransfer."Dimension Set ID" := pDetailedLedgerEntry."Dimension Set ID";
+      lExternalPayrollTransfer.Quantity := 1;
+      lExternalPayrollTransfer."Currency Factor" := 1;
+      lExternalPayrollTransfer."ISV Job No." := pDetailedLedgerEntry."ISV Job No.";
+      lExternalPayrollTransfer."ISV Job Task" := pDetailedLedgerEntry."ISV Job Task";
+      lExternalPayrollTransfer."ISV Job Task Line No." := pDetailedLedgerEntry."ISV Job Task Line No.";
+
+      lSetup.GET;
+      IF lVoucherType.GET(pDetailedLedgerEntry."Voucher Type") THEN;
+      IF pDetailedLedgerEntry."Tax Regular (LCY)" <> 0 THEN BEGIN
+        lExternalPayrollTransfer."Entry No." := 0;
+        lExternalPayrollTransfer.Amount := pDetailedLedgerEntry."Tax Regular (LCY)";
+        lExternalPayrollTransfer."Amount (LCY)" := pDetailedLedgerEntry."Tax Regular (LCY)";
+
+        lExternalPayrollTransfer."Pay Type" := lSetup."Pay Type Tax Regular";
+        IF lVoucherType."Pay Type Tax Regular" <> '' THEN
+          lExternalPayrollTransfer."Pay Type" := lVoucherType."Pay Type Tax Regular";
+        lExternalPayrollTransfer.Description := TaxRegularTxt;
+
+        IF pDetailedLedgerEntry."Tax Regular (LCY)" < 0 THEN BEGIN
+          lExternalPayrollTransfer."Pay Type" := lSetup."Pay Type Tax Regular Reverse";
+          IF lVoucherType."Pay Type Tax Regular Reverse" <> '' THEN
+            lExternalPayrollTransfer."Pay Type" := lVoucherType."Pay Type Tax Regular Reverse";
+          lExternalPayrollTransfer.Description := TaxRegularReverseTxt;
+        END;
+
+        lExternalPayrollTransfer.INSERT(TRUE);
+      END;
+
+      IF pDetailedLedgerEntry."Tax Flat (LCY)" <> 0 THEN BEGIN
+        lExternalPayrollTransfer."Entry No." := 0;
+        lExternalPayrollTransfer.Amount := pDetailedLedgerEntry."Tax Flat (LCY)";
+        lExternalPayrollTransfer."Amount (LCY)" := pDetailedLedgerEntry."Tax Flat (LCY)";
+
+        lExternalPayrollTransfer."Pay Type" := lSetup."Pay Type Tax Flat";
+        IF lVoucherType."Pay Type Tax Flat" <> '' THEN
+          lExternalPayrollTransfer."Pay Type" := lVoucherType."Pay Type Tax Flat";
+        lExternalPayrollTransfer.Description := TaxFlatTxt;
+
+        IF pDetailedLedgerEntry."Tax Flat (LCY)" < 0 THEN BEGIN
+          lExternalPayrollTransfer."Pay Type" := lSetup."Pay Type Tax Flat Reverse";
+          IF lVoucherType."Pay Type Tax Flat Reverse" <> '' THEN
+            lExternalPayrollTransfer."Pay Type" := lVoucherType."Pay Type Tax Flat Reverse";
+          lExternalPayrollTransfer.Description := TaxFlatReverseTxt;
+        END;
+
+        lExternalPayrollTransfer.INSERT(TRUE);
+      END;
+    END;
+
+    BEGIN
+    {
+      Transfer "Detailed Ledger Entries" of posted account to table for external payroll-systems
+    }
+    END.
+  }
+}
+

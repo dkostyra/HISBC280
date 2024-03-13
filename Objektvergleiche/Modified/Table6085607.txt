@@ -1,0 +1,48 @@
+OBJECT Table 6085607 CDC Lookup Value Temp
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW13.70.00.5.50,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lookup Wert (CDC);
+               ENU=Lookup Value (CDC)];
+    Description=KVS: Table Caption Unique;
+    LookupPageID=Page6085623;
+    DrillDownPageID=Page6085623;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 2   ;   ;Value               ;Text50        ;CaptionML=[DEU=Wert;
+                                                              ENU=Value];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
+    END.
+  }
+}
+

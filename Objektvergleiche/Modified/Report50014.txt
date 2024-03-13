@@ -1,0 +1,105 @@
+OBJECT Report 50014 Copy Job
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projekt kopieren;
+               ENU=Copy Job];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  IF SourceJobNo = '' THEN BEGIN
+                    ERROR(C_SourceJobNoErr);
+                  END;
+                END;
+
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               DataItemTableView=SORTING(No.);
+               OnAfterGetRecord=BEGIN
+                                  SourceJob.GET(SourceJobNo);
+
+                                  TESTFIELD("No.");
+
+                                  VALIDATE("Sell-to Customer No.",SourceJob."Sell-to Customer No.");
+                                  VALIDATE(Status,SourceJob.Status);
+                                  VALIDATE("Person Responsible",SourceJob."Person Responsible");
+                                  VALIDATE("Person Responsible Substitute",SourceJob."Person Responsible Substitute");
+                                  VALIDATE("Salesperson Code",SourceJob."Salesperson Code");
+                                  VALIDATE("Responsibility Center",SourceJob."Responsibility Center");
+                                  VALIDATE(Description,SourceJob.Description);
+                                  "Description 2" := SourceJob."Description 2";
+                                  "Individual Field Caption 1" := SourceJob."Individual Field Caption 1";
+                                  "Individual Field Caption 2" := SourceJob."Individual Field Caption 2";
+                                  "Individual Field Caption 3" := SourceJob."Individual Field Caption 3";
+                                  "Individual Field Caption 4" := SourceJob."Individual Field Caption 4";
+                                  "Individual Field Caption 5" := SourceJob."Individual Field Caption 5";
+                                  "Individual Field Caption 6" := SourceJob."Individual Field Caption 6";
+                                  "Individual Field Value 1" := SourceJob."Individual Field Value 1";
+                                  "Individual Field Value 2" := SourceJob."Individual Field Value 2";
+                                  "Individual Field Value 3" := SourceJob."Individual Field Value 3";
+                                  "Individual Field Value 4" := SourceJob."Individual Field Value 4";
+                                  "Individual Field Value 5" := SourceJob."Individual Field Value 5";
+                                  "Individual Field Value 6" := SourceJob."Individual Field Value 6";
+                                  MODIFY(TRUE);
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 50000;   ;Container ;
+                  ContainerType=ContentArea }
+
+      { 50001;1  ;Group     ;
+                  Name=Options;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 50002;2  ;Field     ;
+                  CaptionML=[DEU=Ausgangsprojektnr.;
+                             ENU=Source Job No.];
+                  SourceExpr=SourceJobNo;
+                  TableRelation=Job }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      SourceJobNo@50000 : Code[20];
+      C_SourceJobNoErr@50001 : TextConst 'DEU=Es muss das Ausgangsprojekt angegeben sein von dem kopiert werden soll.;ENU=The source project must be specified from which the copy is to be made.';
+      SourceJob@50002 : Record 167;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-19  stw     528          Created
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

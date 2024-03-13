@@ -1,0 +1,401 @@
+OBJECT Page 5056350 Rounding Object Card/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.17;
+    Time=15:22:46;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Karenzobjektkarte;
+               ENU=Rounding Object Card];
+    SourceTable=Table5056311;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserAccessCheck('F5056350');
+
+                 FILTERGROUP(4);
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     IF GrUserLine."Filter Rounding Objects" <> '' THEN BEGIN
+                       Rec.SETFILTER(Rec."No.",GrUserLine."Filter Rounding Objects");
+                     END;
+                   END;
+                 END;
+                 FILTERGROUP(0);
+               END;
+
+    OnClosePage=BEGIN
+                  GrVarRec.RESET;
+                  IF GrVarRec.FIND('-') THEN BEGIN
+                    REPEAT
+                      GrVarRec.DELETEALL;
+                    UNTIL GrVarRec.NEXT = 0;
+                  END;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500000;  ;ActionContainer;
+                      Name=<Action1113500000>;
+                      CaptionML=DEU=<Action1113500000>;
+                      ActionContainerType=ActionItems }
+      { 1113500001;1 ;ActionGroup;
+                      Name=<Action1113500001>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      ActionContainerType=NewDocumentItems }
+      { 26      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+D;
+                      CaptionML=[DEU=&Diagnose;
+                                 ENU=&Diagnostics];
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GiRecCount := 100000;
+                                 GcUserID := UPPERCASE(USERID);
+                                 IF GcUserID = '' THEN
+                                   GcUserID := '4711';
+
+                                 GrVarRec.RESET;
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     GrVarRec.DELETEALL;
+                                   UNTIL GrVarRec.NEXT = 0;
+                                 END;
+
+                                 GrRoundGroupLine.RESET;
+                                 GrRoundGroupLine.SETRANGE(GrRoundGroupLine."Rounding Object No.","No.");
+                                 RoundGroupCreate;
+
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   CLEAR(GfDiagAnal);
+                                   GfDiagAnal.Def(5056320);
+                                   GfDiagAnal.RUN;
+                                 END ELSE BEGIN
+                                   MESSAGE(TgText001);
+                                 END;
+                               END;
+                                }
+      { 22      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=&Kopieren nach;
+                                 ENU=&Copy to];
+                      Promoted=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "No." <> '' THEN BEGIN
+                                   CLEAR(GfCopyTo);
+                                   IF GfCopyTo.RUNMODAL = ACTION::OK THEN BEGIN
+                                     IF GfCopyTo.CopyBack <> '' THEN BEGIN
+                                       IF GrRoundObj1.GET(GfCopyTo.CopyBack) THEN
+                                         ERROR(TgText002);
+                                       GrRoundObj1.COPY(Rec);
+                                       GrRoundObj1."No." := GfCopyTo.CopyBack;
+                                       GrRoundObj1.INSERT;
+                                       Rec.RESET;
+                                       Rec.SETRANGE(Rec."No.",GfCopyTo.CopyBack);
+                                       IF Rec.FIND('-') THEN;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Description;
+                OnValidate=BEGIN
+                             IF "Description 2" = '' THEN BEGIN
+                               IF (STRLEN(Description) > 0) AND  (STRLEN(Description) <= 10) THEN BEGIN
+                                 "Description 2" := PADSTR(Description,STRLEN(Description));
+                               END ELSE BEGIN
+                                 "Description 2" := PADSTR(Description,10);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                SourceExpr="Description 2";
+                ImplicitType=Text10 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Terminaltaste;
+                           ENU=Terminal Key];
+                SourceExpr="Terminal Key";
+                ImplicitType=Option }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Relation;
+                           ENU=Relation];
+                SourceExpr=Relation;
+                ImplicitType=Option }
+
+    { 65  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzierung deaktiv;
+                           ENU=Rounding Inactive];
+                SourceExpr="Rounding Inactive";
+                ImplicitType=Option }
+
+    { 69  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzierung deaktiv Info-ZK;
+                           ENU=Rounding Inactive Info-TA];
+                SourceExpr="Rounding Inactive Info-TA";
+                ImplicitType=Code10 }
+
+    { 67  ;2   ;Field     ;
+                CaptionML=[DEU=Terminalnr.;
+                           ENU=Terminal No.];
+                SourceExpr="Terminal No.";
+                ImplicitType=Code10 }
+
+    { 31  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzierung auf Istbuchung;
+                           ENU=Rounding to Actual Clocking];
+                SourceExpr="Rounding to Actual Clocking";
+                ImplicitType=Boolean }
+
+    { 71  ;2   ;Field     ;
+                CaptionML=[DEU=Karenz. relational zu Kom-Ist;
+                           ENU=Round. in Relation to Com-Act.];
+                SourceExpr="Round. in Relation to Com-Act.";
+                ImplicitType=Boolean }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=Beg.Karenz Buchung;
+                           ENU=Beg.Round.Clock/Ref.];
+                SourceExpr="Begin Rounding Clocking";
+                ImplicitType=Time }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Beginn Karenzierung Bezug;
+                           ENU=Begin Rounding Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Begin Rounding Reference";
+                ImplicitType=Code1 }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=End.Karenz Buchung;
+                           ENU=End.Round.Clock/Ref.];
+                SourceExpr="End Rounding Clocking";
+                ImplicitType=Time }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Ende Karenzierung Bezug;
+                           ENU=End Rounding Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="End Rounding Reference";
+                ImplicitType=Code1 }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Ergebnis Buchung;
+                           ENU=Result Clocking];
+                SourceExpr="Result Clocking";
+                ImplicitType=Time }
+
+    { 38  ;2   ;Field     ;
+                CaptionML=[DEU=Ergebnis Bezug;
+                           ENU=Result Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Result Reference";
+                ImplicitType=Code1 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Aufrundung;
+                           ENU=Rounding up];
+                BlankZero=Yes;
+                SourceExpr="Rounding up";
+                ImplicitType=Integer }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Toleranz bei Aufrundung;
+                           ENU=Tolerance on Rounding up];
+                BlankZero=Yes;
+                SourceExpr="Tolerance on Rounding up";
+                ImplicitType=Integer }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Abrundung;
+                           ENU=Rounding off];
+                BlankZero=Yes;
+                SourceExpr="Rounding off";
+                ImplicitType=Integer }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Toleranz bei Abrundung;
+                           ENU=Tolerance on Rounding off];
+                BlankZero=Yes;
+                SourceExpr="Tolerance on Rounding off";
+                ImplicitType=Integer }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=ZK-Nr. Karenzierung Mehr;
+                           ENU=Overtime Rounding TA No.];
+                SourceExpr="Overtime Rounding TA No.";
+                ImplicitType=Code10 }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=ZK-Nr. Karenzierung Fezt;
+                           ENU=Absent Time Rounding TA No.];
+                SourceExpr="Absent Time Rounding TA No.";
+                ImplicitType=Code10 }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Von Minute 1;
+                           ENU=From Minutes 1];
+                BlankZero=Yes;
+                SourceExpr="From Minutes 1";
+                ImplicitType=Integer }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=Bis Minute 1;
+                           ENU=To Minutes 1];
+                BlankZero=Yes;
+                SourceExpr="To Minutes 1";
+                ImplicitType=Integer }
+
+    { 44  ;2   ;Field     ;
+                CaptionML=[DEU=Dann Minute 1;
+                           ENU=Then Minutes 1];
+                BlankZero=Yes;
+                SourceExpr="Then Minutes 1";
+                ImplicitType=Integer }
+
+    { 46  ;2   ;Field     ;
+                CaptionML=[DEU=Von Minute 2;
+                           ENU=From Minutes 2];
+                BlankZero=Yes;
+                SourceExpr="From Minutes 2";
+                ImplicitType=Integer }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=Bis Minute 2;
+                           ENU=To Minutes 2];
+                BlankZero=Yes;
+                SourceExpr="To Minutes 2";
+                ImplicitType=Integer }
+
+    { 50  ;2   ;Field     ;
+                CaptionML=[DEU=Dann Minute 2;
+                           ENU=Then Minutes 2];
+                BlankZero=Yes;
+                SourceExpr="Then Minutes 2";
+                ImplicitType=Integer }
+
+    { 52  ;2   ;Field     ;
+                CaptionML=[DEU=Von Minute 3;
+                           ENU=From Minutes 3];
+                BlankZero=Yes;
+                SourceExpr="From Minutes 3";
+                ImplicitType=Integer }
+
+    { 54  ;2   ;Field     ;
+                CaptionML=[DEU=Bis Minute 3;
+                           ENU=To Minutes 3];
+                BlankZero=Yes;
+                SourceExpr="To Minutes 3";
+                ImplicitType=Integer }
+
+    { 56  ;2   ;Field     ;
+                CaptionML=[DEU=Dann Minute 3;
+                           ENU=Then Minutes 3];
+                BlankZero=Yes;
+                SourceExpr="Then Minutes 3";
+                ImplicitType=Integer }
+
+    { 58  ;2   ;Field     ;
+                CaptionML=[DEU=Von Minute 4;
+                           ENU=From Minutes 4];
+                BlankZero=Yes;
+                SourceExpr="From Minutes 4";
+                ImplicitType=Integer }
+
+    { 60  ;2   ;Field     ;
+                CaptionML=[DEU=Bis Minute 4;
+                           ENU=To Minutes 4];
+                BlankZero=Yes;
+                SourceExpr="To Minutes 4";
+                ImplicitType=Integer }
+
+    { 62  ;2   ;Field     ;
+                CaptionML=[DEU=Dann Minute 4;
+                           ENU=Then Minutes 4];
+                BlankZero=Yes;
+                SourceExpr="Then Minutes 4";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      GfDiagAnal@1113500000 : Page 5056251;
+      GfCopyTo@1113500001 : Page 5056503;
+      GuStdServices@1113500002 : Codeunit 5056250;
+      GrUserLine@1113500003 : Record 5056251;
+      GrRoundObj1@1113500005 : Record 5056311;
+      GrRoundGroup@1000000000 : Record 5056309;
+      GrRoundGroupLine@1000000001 : Record 5056310;
+      GrVarRec@1113500006 : Record 5056327;
+      GcUserID@1113500007 : Code[50];
+      GiRecCount@1113500008 : Integer;
+      TgText001@1113500009 : TextConst 'DEU=Keine Datens„tze innerhalb der Funktion <Diagnose> gefunden;ENU=No records found in function <Diagnostics>';
+      TgText002@1113500010 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+
+    PROCEDURE RoundGroupCreate@1();
+    BEGIN
+      IF GrRoundGroupLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecCount := GiRecCount + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecCount);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecCount);
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Longtext 7" := Description;
+          IF GrRoundGroup.GET(GrRoundGroupLine."Rounding Group No.") THEN BEGIN
+            GrVarRec."Longtext 2" := GrRoundGroup.TABLECAPTION;
+            GrVarRec."Longtext 8" := GrRoundGroup.Description;
+            GrVarRec."Code 6" := GrRoundGroup."No.";
+          END;
+          GrVarRec.MODIFY;
+        UNTIL (GrRoundGroupLine.NEXT = 0) OR (GiRecCount = 200000);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

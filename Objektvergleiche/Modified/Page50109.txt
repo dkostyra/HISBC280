@@ -1,0 +1,294 @@
+OBJECT Page 50109 FilePlan Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.10.22;
+    Time=16:02:42;
+    Version List=ECM14.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktenplan Zeile;
+               ENU=Fileplan Line];
+    SourceTable=Table50040;
+    PopulateAllFields=Yes;
+    PageType=CardPart;
+    OnInit=BEGIN
+             EcmBridgeSetup.GET;
+             EcmBridgeActive := EcmBridgeSetup."Archiving Active";
+           END;
+
+    OnOpenPage=BEGIN
+                 IF NOT EcmBridgeActive THEN
+                   EXIT;
+                 ECMBridge.SendCompany;
+               END;
+
+    OnClosePage=BEGIN
+                  IF EcmBridgeAddinInitialized THEN
+                    CurrPage.DocAddin.CleanUp;
+                END;
+
+    OnAfterGetCurrRecord=VAR
+                           TextLoc@50000 : Text;
+                         BEGIN
+                           RecPosition := BuildRecPosition();
+                           IF (RecPosition <> '') AND (EcmBridgeActive)THEN
+                             IF RecPosition <> RecPositionOld THEN BEGIN
+                               RecPositionOld := RecPosition;
+                               Initialised := FALSE;
+                               ArchiveActionFileplan;
+                             END;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000002;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000004;1 ;Action    ;
+                      CaptionML=[DEU=aktualisieren;
+                                 ENU=refresh];
+                      Image=Refresh;
+                      OnAction=BEGIN
+                                 IF Initialised THEN CurrPage.DocAddin.Refresh;
+                               END;
+                                }
+      { 1000000003;1 ;Action    ;
+                      CaptionML=[DEU=Dokumente zÑhlen;
+                                 ENU=count documents];
+                      Image=NumberSetup;
+                      OnAction=BEGIN
+                                 IF Initialised THEN BEGIN
+                                   CurrPage.DocAddin.CountDocuments := TRUE;
+                                   CurrPage.DocAddin.Refresh();
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;;Container;
+                Name=FilePlan;
+                CaptionML=[DEU=ECMBridgeAktenplan;
+                           ENU=ECMBridgeFileplan];
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Field  ;
+                Name=DocAddin;
+                CaptionML=[DEU=Aktenplan-Addin;
+                           ENU=Fileplan-Addin];
+                ControlAddIn=[EcmBridge4Nav.AddIn.RecordTree;PublicKeyToken=feeafc8cfa1f94b1] }
+
+  }
+  CODE
+  {
+    VAR
+      TableNames@1000000001 : Text[250];
+      RecPosition@1000000002 : Text[1024];
+      ReturnValue@1000000000 : Text;
+      ECMBridge@1000000005 : Codeunit 5408907;
+      Text50001@1000000006 : TextConst 'DEU=Es ist kein Standard - Mapping fÅr Tabelle Nr. %1 mit Aktionstyp %2 vorhanden! Bitte definieren Sie ein Standard - Mapping.;ENU=No Default - Mapping for this table available! Please define a Default - Mapping.';
+      FieldMapNoQuery@1000000003 : Integer;
+      FieldMapNoArc@1000000004 : Integer;
+      Initialised@1000000007 : Boolean;
+      ContextId@1000000008 : Text;
+      EcmBridgeAddinInitialized@1000000009 : Boolean;
+      EcmBridgeSetup@1000000010 : Record 5408911;
+      SessionManager@1000000011 : Codeunit 5408912;
+      EcmBridgeActive@1000000012 : Boolean;
+      __ECM__@5007200 : Boolean;
+      RecPositionOld@5007201 : Text;
+      Text50002@50000 : TextConst 'DEU=Bitte ziehen Sie zum Erstellen eines neuen Dokuments eine Datei auf den Aktenplan;ENU=To create a new document, please drop a file onto recordtree';
+      TableIDGlo@50001 : Integer;
+      ECMManagement@60002 : Codeunit 50052;
+      FilePlanActive@60000 : Boolean;
+
+    PROCEDURE InitECMBridge@1000000000(TableNamePar@1000000001 : Text[250];RecPositionPar@1000000000 : Text[1024];FieldMapNoQueryPar@1000000003 : Integer;FieldMapNoArcPar@1000000004 : Integer;ForceInit@1000000005 : Boolean;ContextIdPar@1000000006 : Text);
+    VAR
+      CategoryLoc@1000000002 : Text[250];
+    BEGIN
+      IF NOT EcmBridgeActive THEN
+        EXIT;
+      TableNames := TableNamePar;
+      FieldMapNoQuery := FieldMapNoQueryPar;
+      FieldMapNoArc := FieldMapNoArcPar;
+      ContextId := ContextIdPar;
+      IF ForceInit THEN
+        Initialised := FALSE;
+    END;
+
+    PROCEDURE ArchiveActionFileplan@1000000002();
+    VAR
+      RecRefLoc@1000000000 : RecordRef;
+      FieldMappingHeaderLoc@1000000004 : Record 5408912;
+      FieldMapNoLoc@1000000003 : Integer;
+      FieldMapNoLocString@1000000002 : Text[10];
+      ParameterBuilderLoc@1000000001 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder" RUNONCLIENT;
+      FieldLoc@50000 : FieldRef;
+    BEGIN
+      IF NOT EcmBridgeActive THEN
+        EXIT;
+      // Start KVS001.HHX24
+      IF NOT ECMManagement.ECMActive("Table Id",2) THEN
+        EXIT;
+      // Stop KVS001.HHX24
+      RecRefLoc.OPEN("Table Id");
+      RecRefLoc.SETPOSITION(RecPosition);
+      IF RecRefLoc.GET(RecRefLoc.RECORDID) THEN BEGIN
+        IF FieldMapNoQuery = 0 THEN
+          ReturnValue := ECMBridge.PerformDefaultMapping(2,RecRefLoc.NAME,RecRefLoc.GETPOSITION(FALSE))
+        ELSE
+          ReturnValue := ECMBridge.PerformMapping(2,RecRefLoc.NAME,RecRefLoc.GETPOSITION(FALSE),FieldMapNoQuery);
+        IF EcmBridgeAddinInitialized THEN BEGIN
+          IF NOT Initialised THEN BEGIN
+            CurrPage.DocAddin.CountDocuments := EcmBridgeSetup."Fileplan Counter";
+            IF EcmBridgeSetup."Fileplan Counter" THEN BEGIN
+              ParameterBuilderLoc := ParameterBuilderLoc.ParameterBuilder;
+              ParameterBuilderLoc.ParseParameterString(ReturnValue);
+              FieldMapNoLocString := ParameterBuilderLoc.GetPropertyByName('FldMappingNo');
+              EVALUATE(FieldMapNoLoc, FieldMapNoLocString);
+              IF FieldMappingHeaderLoc.GET(FieldMapNoLoc) THEN
+                CurrPage.DocAddin.CountDocuments := FieldMappingHeaderLoc."Fileplan Counter";
+            END;
+            CurrPage.DocAddin.DisassembleEMail := EcmBridgeSetup.DisassembleEMail;
+            CurrPage.DocAddin.ClientSession  := SessionManager.CreateSession();
+            CurrPage.DocAddin.SetFilter(ReturnValue);
+            Initialised := TRUE;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckDefaultMapping@1000000001() : Boolean;
+    VAR
+      FldMapHeadLoc@1000000003 : Record 5408912;
+      TableIDLoc@1000000002 : Integer;
+      ArchivingSetupLoc@1000000001 : Record 5408911;
+      CategoryLoc@1000000000 : Text[1024];
+    BEGIN
+      TableIDLoc := ECMBridge.GetTableID(TableNames);
+
+      TableIDGlo := TableIDLoc;
+
+      FldMapHeadLoc.SETRANGE("Default Mapping",TRUE);
+      FldMapHeadLoc.SETRANGE(Hide,FALSE);
+      FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+      FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Archive);
+      IF NOT FldMapHeadLoc.FINDFIRST THEN
+        ERROR(Text50001,TableIDLoc,FldMapHeadLoc."Action Type"::Archive)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE IsActive@1000000006() : Boolean;
+    BEGIN
+      EXIT(EcmBridgeActive);
+    END;
+
+    LOCAL PROCEDURE BuildRecPosition@50009() : Text;
+    VAR
+      RecPositionLoc@50000 : Text;
+      FieldsLoc@50004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+      FieldStringLoc@50003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
+      SeparatorLoc@50002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
+      i@50001 : Integer;
+      j@50010 : Integer;
+      RecRefLoc@50005 : RecordRef;
+      KeyRefLoc@50006 : KeyRef;
+      FieldRefLoc@50007 : FieldRef;
+      RecRef2Loc@50008 : RecordRef;
+      FieldRef2Loc@50009 : FieldRef;
+      ValueLoc@50011 : Text;
+    BEGIN
+      IF "Table Id" = 0 THEN
+        EXIT;
+      RecRefLoc.OPEN("Table Id");
+      KeyRefLoc := RecRefLoc.KEYINDEX(1);
+      RecPositionLoc := '';
+      SeparatorLoc := ',';
+      FieldStringLoc := Template;
+      FieldsLoc := FieldStringLoc.Split(SeparatorLoc.ToCharArray());
+      FOR i := 0 TO FieldsLoc.Length-1 DO BEGIN
+        IF i < KeyRefLoc.FIELDCOUNT THEN BEGIN
+          FieldRefLoc := KeyRefLoc.FIELDINDEX(i+1);
+
+          RecRef2Loc.GETTABLE(Rec);
+          FOR j := 10 TO 99 DO BEGIN
+            IF RecRef2Loc.FIELDEXIST(j) THEN BEGIN
+              FieldRef2Loc := RecRef2Loc.FIELD(j);
+              IF FieldRef2Loc.NAME = FORMAT(FieldsLoc.GetValue(i)) THEN
+                ValueLoc := FORMAT(FieldRef2Loc.VALUE);
+            END;
+          END;
+
+          IF i > 0 THEN
+            RecPositionLoc := RecPositionLoc + ',';
+          RecPositionLoc := RecPositionLoc + 'Field' + FORMAT(FieldRefLoc.NUMBER) + '=0(' + ValueLoc + ')';
+        END;
+      END;
+
+      EXIT(RecPositionLoc);
+    END;
+
+    EVENT DocAddin@-1000000001::AddInReady@4(sender@1000000001 : Variant;e@1000000000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+      EcmBridgeAddinInitialized := TRUE;
+    END;
+
+    EVENT DocAddin@-1000000001::FilesReceived@5(sender@1000000002 : Variant;category@1000000001 : Text;fileNames@1000000000 : Text);
+    VAR
+      ArchivingByFileplanLoc@50000 : Page 5408931;
+    BEGIN
+      IF CheckDefaultMapping THEN BEGIN
+        CLEAR(ArchivingByFileplanLoc);
+        ArchivingByFileplanLoc.InitECMBridge(TableNames,RecPosition,fileNames,category,FieldMapNoArc);
+        ArchivingByFileplanLoc.RUNMODAL;
+      END;
+    END;
+
+    EVENT DocAddin@-1000000001::QueryCategory@6(sender@1000000001 : Variant;category@1000000000 : Text);
+    VAR
+      ECMBridgeQueryLoc@1000000002 : Page 5408932;
+    BEGIN
+      CLEAR(ECMBridgeQueryLoc);
+      ECMBridgeQueryLoc.InitECMBridge(TableNames,RecPosition,category,FieldMapNoQuery,ContextId);
+      //ECMBridgeQueryLoc.RUNMODAL;
+      ECMBridgeQueryLoc.RUN;
+      // stop kfw001.mr
+    END;
+
+    EVENT DocAddin@-1000000001::CreateDocument@7(sender@1000000001 : Variant;category@1000000000 : Text);
+    VAR
+      ArchivingByFileplanLoc@1000000002 : Page 5408931;
+    BEGIN
+      IF CheckDefaultMapping THEN BEGIN
+        CLEAR(ArchivingByFileplanLoc);
+        ArchivingByFileplanLoc.InitECMBridge(TableNames,RecPosition,'',category,FieldMapNoArc);
+        ArchivingByFileplanLoc.RUNMODAL;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION Projekt KVS HIS
+      ---------------------------------------------------------------
+      Developer
+      ---------------------------------------------------------------
+      Code  Code(HIS) Name
+      ---------------------------------------------------------------
+      MFE   HHX24     Michael Feise
+
+      ---------------------------------------------------------------
+      No.         Date        Dev       ToDo         Description
+      ---------------------------------------------------------------
+      000         2022-02-10  MFE       KT1587       Create Page
+      001         2022-04-12  MFE/HHX24              Check, if defaultmapping for table is configured.
+
+      000         2022-07-14  MFE/HHX24              Merged from NAV2016
+    }
+    END.
+  }
+}
+

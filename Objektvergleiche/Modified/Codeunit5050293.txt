@@ -1,0 +1,372 @@
+OBJECT Codeunit 5050293 CRK Tax Calculation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.01.22;
+    Time=12:00:00;
+    Version List=CRK7.13.03.07;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE TaxCalculationForAccount@1113400000(pAccountNo@1000 : Code[20];VAR pAllowance@1001 : Decimal;VAR pTaxFlat@1002 : Decimal;VAR pTaxNormal@1003 : Decimal;VAR pTempDetailedTaxBuffer@1113400009 : TEMPORARY Record 5050259);
+    VAR
+      lPartAccountLine@1004 : Record 5050256;
+      lPostedPartAccountLine@1113400013 : Record 5050266;
+      lTESetup@1113400011 : Record 5050253;
+      lBufferAmount@1014 : Decimal;
+      lTravelOld@1015 : Code[20];
+      lAmount2@1016 : Decimal;
+      lDifference1@1113400000 : Decimal;
+      lDifference2@1113400001 : Decimal;
+      lTaxNormalCache@1113400003 : Decimal;
+      lTaxFlatCache@1113400002 : Decimal;
+      lPayType1@1113400004 : Code[20];
+      lPayType2@1113400005 : Code[20];
+      lDec1@1113400007 : Decimal;
+      lDec2@1113400006 : Decimal;
+      lIsPostedAccount@1113400010 : Boolean;
+      lEntryNo@1113400008 : Integer;
+      lIsCreditMemo@1113400012 : Boolean;
+    BEGIN
+      pAllowance := 0;
+      pTaxFlat := 0;
+      pTaxNormal := 0;
+
+      lTESetup.GET();
+      lIsPostedAccount := AccountNoIsPostedAccount(pAccountNo);
+      lIsCreditMemo := AccountNoIsCreditMemo(pAccountNo);
+      IF lIsPostedAccount THEN BEGIN
+        lPostedPartAccountLine.SETRANGE("Account No.",pAccountNo);
+        IF lPostedPartAccountLine.FINDSET() THEN
+          REPEAT
+            lPartAccountLine.TRANSFERFIELDS(lPostedPartAccountLine);
+            BuildUpBuffer(lPartAccountLine,lIsPostedAccount,lIsCreditMemo,pTempDetailedTaxBuffer,lEntryNo);
+          UNTIL lPostedPartAccountLine.NEXT() = 0;
+      END ELSE BEGIN
+        lPartAccountLine.SETRANGE("Account No.",pAccountNo);
+        IF lPartAccountLine.FINDSET() THEN
+          REPEAT
+            BuildUpBuffer(lPartAccountLine,lIsPostedAccount,lIsCreditMemo,pTempDetailedTaxBuffer,lEntryNo);
+          UNTIL lPartAccountLine.NEXT() = 0;
+      END;
+
+      IF pTempDetailedTaxBuffer.FINDSET() THEN
+        REPEAT
+          pAllowance += pTempDetailedTaxBuffer."Taxfree not Utilised";
+          pTaxFlat += pTempDetailedTaxBuffer."Tax Flat";
+          pTaxNormal += pTempDetailedTaxBuffer."Tax Regular";
+        UNTIL pTempDetailedTaxBuffer.NEXT() = 0;
+
+      //wozu wird dieser n„chste Kram ben”tigt?
+      //lTaxFlatCache := pTaxFlat;
+      //lTaxNormalCache := pTaxNormal;
+      //ReCalculation(pAccountNo,pTaxFlat,pTaxNormal,lDifference1,lDifference2,lPayType1,lPayType2,lDec1,lDec2);
+      //pTaxFlat := lTaxFlatCache + lDifference1;
+      //pTaxNormal := lTaxNormalCache + lDifference2;
+    END;
+
+    PROCEDURE ReCalculation@1113400004(pAccountNo@1000 : Code[20];VAR pTaxFlatRecalculation@1002 : Decimal;VAR pTaxNormalRecalculation@1003 : Decimal;VAR pTaxFlatDifference@1113400000 : Decimal;VAR pTaxNormalDifference@1113400001 : Decimal;VAR pPayType1@1113400005 : Code[20];VAR pPayType2@1113400006 : Code[20];VAR pTax@1113400009 : Decimal;VAR pPayamount@1113400010 : Decimal);
+    VAR
+      lAccount@1113400002 : Record 5050254;
+      lPartAccountLine@1004 : Record 5050256;
+      lPostedPartAccountLine@1113400007 : Record 5050266;
+      lVouchType@1006 : Record 5050251;
+      lTaxFlat@1113400004 : Decimal;
+    BEGIN
+      pTax := 0;
+      pPayamount := 0;
+
+      IF lAccount.GET(pAccountNo) THEN BEGIN
+        lPartAccountLine.SETRANGE("Account No.",pAccountNo);
+        IF lPartAccountLine.FINDSET() THEN
+          REPEAT
+            IF lVouchType.GET(lPartAccountLine."Voucher Type") THEN
+              IF lVouchType."100% Rule" THEN BEGIN
+                pTax += lPartAccountLine."Tax Free Amount (LCY)";
+                pPayamount += lPartAccountLine."Total Amount (LCY)";
+                IF lVouchType."Pay Type Tax Regular" <> '' THEN
+                  pPayType1 := lVouchType."Pay Type Tax Regular";
+                IF lVouchType."Pay Type Tax Flat" <> '' THEN
+                  pPayType2 := lVouchType."Pay Type Tax Flat";
+              END;
+          UNTIL lPartAccountLine.NEXT() = 0;
+      END ELSE BEGIN
+        lPostedPartAccountLine.SETRANGE("Account No.",pAccountNo);
+        IF lPostedPartAccountLine.FINDSET() THEN
+          REPEAT
+            IF lVouchType.GET(lPostedPartAccountLine."Voucher Type") THEN
+              IF lVouchType."100% Rule" THEN BEGIN
+                pTax += lPostedPartAccountLine."Tax Free Amount (LCY)";
+                pPayamount += lPostedPartAccountLine."Total Amount (LCY)";
+                IF lVouchType."Pay Type Tax Regular" <> '' THEN
+                  pPayType1 := lVouchType."Pay Type Tax Regular";
+                IF lVouchType."Pay Type Tax Flat" <> '' THEN
+                  pPayType2 := lVouchType."Pay Type Tax Flat";
+              END;
+          UNTIL lPostedPartAccountLine.NEXT() = 0;
+      END;
+
+      IF pPayamount >= pTax * 2  THEN
+        lTaxFlat := pTax
+      ELSE
+        lTaxFlat := pPayamount - pTax;
+      IF lTaxFlat > 0 THEN BEGIN
+        pTaxFlatDifference := lTaxFlat - pTaxFlatRecalculation;
+        pTaxNormalDifference := pTaxFlatRecalculation - lTaxFlat;
+        pTaxNormalRecalculation := pTaxNormalRecalculation - pTaxNormalDifference;
+        IF pTaxNormalRecalculation < 0 THEN BEGIN
+          pTaxNormalDifference := pTaxNormalDifference - pTaxNormalRecalculation;
+          pTaxFlatDifference := pTaxFlatDifference + pTaxNormalRecalculation;
+          pTaxNormalRecalculation := 0;
+        END;
+        pTaxFlatRecalculation := pTaxFlatRecalculation - pTaxNormalDifference;
+      END;
+    END;
+
+    PROCEDURE FillTempTableWages@1113400011(VAR Paymentamount@1000 : Decimal;VAR ProposedPayType@1001 : Code[20];VAR Paytext@1002 : Text[50];VAR PayEmployer@1003 : Code[20];VAR JournalBatch@1004 : Code[20];VAR "JobNo."@1005 : Code[20];VAR Postdate@1006 : Date;VAR Temptablewages@1113400001 : Record 5050259);
+    VAR
+      TESetup@1113400000 : Record 5050253;
+      Taxfree@1113400002 : Decimal;
+    BEGIN
+      Temptablewages.FINDLAST;
+      Temptablewages.Type := Temptablewages.Type::Payroll;
+      Temptablewages.Account := PayEmployer;
+      Temptablewages."Bal. Account Type" := Temptablewages."Bal. Account Type"::Payroll;
+      Temptablewages."Bal. Account No." := ProposedPayType;
+      Temptablewages."Global Dimension 1 Code" := '';
+      Temptablewages."Global Dimension 2 Code" := '';
+      Temptablewages."Job No." := '';
+      Temptablewages."TE-Voucher Type" := '';
+      Taxfree := Paymentamount;
+      Temptablewages.SETRANGE(Account,Temptablewages.Account);
+      Temptablewages.SETRANGE("Bal. Account Type",Temptablewages."Bal. Account Type");
+      Temptablewages.SETRANGE("Bal. Account No.",Temptablewages."Bal. Account No.");
+      Temptablewages.SETRANGE("Global Dimension 1 Code",Temptablewages."Global Dimension 1 Code");
+      Temptablewages.SETRANGE("Global Dimension 2 Code",Temptablewages."Global Dimension 2 Code");
+      Temptablewages.SETRANGE("Job No.",Temptablewages."Job No.");
+      Temptablewages.SETRANGE("TE-Voucher Type",Temptablewages."TE-Voucher Type");
+      Temptablewages.SETRANGE("Purchase Posting Type",Temptablewages."Purchase Posting Type");
+      Temptablewages.SETRANGE("Business Posting Group",Temptablewages."Business Posting Group");
+      Temptablewages.SETRANGE("Product Posting Group",Temptablewages."Product Posting Group");
+      Temptablewages.SETRANGE("VAT Business Posting Group",Temptablewages."VAT Business Posting Group");
+      Temptablewages.SETRANGE("VAT Product Posting Group",Temptablewages."VAT Product Posting Group");
+      Temptablewages.SETRANGE("Reason Code",Temptablewages."Reason Code");
+      Temptablewages.SETRANGE(Summary,Temptablewages.Summary);
+      Temptablewages.SETRANGE("Dimension No.",Temptablewages."Dimension No.");
+      Temptablewages.SETRANGE("Payed By",Temptablewages."Payed By");
+      Temptablewages.SETRANGE("Tax Clearance",Temptablewages."Tax Clearance");
+
+      IF Temptablewages.FINDFIRST THEN
+        Temptablewages."Total Amount" := Temptablewages."Total Amount" + Taxfree
+      ELSE BEGIN
+        Temptablewages."Entry No." := Temptablewages."Entry No." + 1;
+        Temptablewages."Total Amount" := Taxfree;
+        Temptablewages.INSERT;
+      END;
+      Temptablewages.MODIFY;
+    END;
+
+    LOCAL PROCEDURE "-- local Functions"@1113400001();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE AccountNoIsPostedAccount@1113400005(pAccountNo@1113400000 : Code[20]) rIsPosted : Boolean;
+    VAR
+      lAccount@1113400001 : Record 5050254;
+      lPostedAccount@1113400002 : Record 5050264;
+    BEGIN
+      rIsPosted := FALSE;
+      IF lAccount.GET(pAccountNo) THEN
+        EXIT;
+      rIsPosted := lPostedAccount.GET(pAccountNo);
+    END;
+
+    LOCAL PROCEDURE AccountNoIsCreditMemo@1113400008(pAccountNo@1113400000 : Code[20]) rIsCreditMemo : Boolean;
+    VAR
+      lAccount@1113400001 : Record 5050254;
+      lPostedAccount@1113400002 : Record 5050264;
+    BEGIN
+      rIsCreditMemo := FALSE;
+      IF lAccount.GET(pAccountNo) THEN
+        EXIT(lAccount."Document Type" = lAccount."Document Type"::"Credit-Memo");
+      lPostedAccount.GET(pAccountNo);
+      rIsCreditMemo := lPostedAccount."Document-Type" = lPostedAccount."Document-Type"::"Credit Memo";
+    END;
+
+    LOCAL PROCEDURE BuildUpBuffer@1113400010(pPartAccountLine@1113400001 : Record 5050256;pIsPostedAccount@1113400008 : Boolean;pIsCreditMemo@1113400007 : Boolean;VAR pTempDetailedTaxBuffer@1113400000 : TEMPORARY Record 5050259;VAR pEntryNo@1113400006 : Integer);
+    VAR
+      lVouchType@1113400003 : Record 5050251;
+      lTaxFree@1113400002 : Decimal;
+      lTaxFlat@1113400005 : Decimal;
+      lTaxRegular@1113400004 : Decimal;
+    BEGIN
+      lTaxFree := 0;
+      lTaxFlat := 0;
+      lTaxRegular := 0;
+
+      IF lVouchType.GET(pPartAccountLine."Voucher Type") THEN BEGIN
+        IF lVouchType."100% Rule" THEN
+          Calc100PercentRule(lVouchType,pPartAccountLine,lTaxFree,lTaxFlat,lTaxRegular)
+        ELSE
+          CASE lVouchType."Flat Tax Maximum" OF
+            lVouchType."Flat Tax Maximum"::" ":
+              CASE lVouchType."Tax-Calculation" OF
+                lVouchType."Tax-Calculation"::" ":
+                  lTaxRegular := pPartAccountLine."Total Liable Tax (LCY)";
+                lVouchType."Tax-Calculation"::"Regular Tax":
+                  lTaxRegular := pPartAccountLine."Total Liable Tax (LCY)";
+                lVouchType."Tax-Calculation"::"Flat Tax":
+                  lTaxFlat := pPartAccountLine."Total Liable Tax (LCY)";
+              END;
+            lVouchType."Flat Tax Maximum"::Tagespauschale:
+              CalcDayFlatrate(pPartAccountLine,lTaxFlat,lTaxRegular);
+            lVouchType."Flat Tax Maximum"::"Aktuelle Pauschale":
+              CalcActualFlatrate(pPartAccountLine,lTaxFlat,lTaxRegular);
+          END;
+
+        FillTempBuffer(pPartAccountLine,lVouchType,lTaxFlat,lTaxRegular,pIsPostedAccount,pIsCreditMemo,pTempDetailedTaxBuffer,pEntryNo);
+      END;
+    END;
+
+    LOCAL PROCEDURE Calc100PercentRule@1113400002(pVouchType@1113400003 : Record 5050251;pPartAccountLine@1113400004 : Record 5050256;VAR pTaxFree@1113400002 : Decimal;VAR pTaxFlat@1113400001 : Decimal;VAR pTaxRegular@1113400000 : Decimal);
+    BEGIN
+      IF (pVouchType."Additional VT. Calculation" = pVouchType."Additional VT. Calculation"::Splitting) AND (pPartAccountLine."Connected Line" <> 0) THEN BEGIN
+        pPartAccountLine."Total Paid Amount (LCY)" := ROUND(pPartAccountLine."Total Paid Amount (LCY)" * 100 / pVouchType.Key);
+        pPartAccountLine."Total Liable Tax (LCY)" := pPartAccountLine."Total Paid Amount (LCY)" - pPartAccountLine."Total Taxfree Amount (LCY)";
+      END;
+
+      pTaxFree := pPartAccountLine."Total Paid Amount (LCY)" - pPartAccountLine."Total Liable Tax (LCY)";
+
+      //wenn der Auszahlungsbetrag kleiner als der doppelte Steuerfreibetrag ist => alles Pauschal-Steuer
+      //anderfalls Aufteilung in Pauschal- und Rest als Normal-Steuer
+      IF ABS(pPartAccountLine."Total Paid Amount (LCY)") < ABS(pPartAccountLine."Total Taxfree Amount (LCY)" * 2) THEN
+        pTaxFlat := pPartAccountLine."Total Liable Tax (LCY)"
+      ELSE BEGIN
+        pTaxRegular := pPartAccountLine."Total Paid Amount (LCY)" - (pPartAccountLine."Total Taxfree Amount (LCY)" * 2);
+        pTaxFlat := pPartAccountLine."Total Liable Tax (LCY)" - pTaxRegular;
+      END
+    END;
+
+    LOCAL PROCEDURE CalcDayFlatrate@1113400006(pPartAccountLine@1113400003 : Record 5050256;VAR pTaxFlat@1113400004 : Decimal;VAR pTaxRegular@1113400005 : Decimal);
+    VAR
+      lTravel@1113400006 : Record 5050255;
+      lRate@1113400007 : Record 5050252;
+      lDayamount1@1113400002 : Decimal;
+      lDayamount2@1113400001 : Decimal;
+    BEGIN
+      lTravel.GET(pPartAccountLine."Account No.",pPartAccountLine."Part Account No.");
+      IF pPartAccountLine.FindValidRate(lTravel."Voucher Type Lodging",lRate) THEN BEGIN
+        IF lRate."Day Rate" <> 0 THEN
+          lDayamount1 := lRate."Day Rate"
+        ELSE BEGIN
+          lDayamount1 := pPartAccountLine.FindSubsistance(25,lRate,pPartAccountLine) / 100 * lRate."Proposed Pay Amount";
+          lDayamount2 := pPartAccountLine.Findsurcharge(25,lRate) / 100 * lRate."Proposed Pay Amount";
+          lDayamount1 := lDayamount1 + lDayamount2;
+        END;
+
+        IF (lDayamount1 > lRate."Maximum Day Rate") AND (lRate."Maximum Day Rate" <> 0) THEN
+          lDayamount1 := lRate."Maximum Day Rate";
+        IF lDayamount1 > pPartAccountLine."Total Liable Tax (LCY)" THEN
+          pTaxFlat := pPartAccountLine."Total Liable Tax (LCY)"
+        ELSE BEGIN
+          pTaxFlat := lDayamount1;
+          pTaxRegular := pPartAccountLine."Total Liable Tax (LCY)" - lDayamount1;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcActualFlatrate@1113400007(pPartAccountLine@1113400002 : Record 5050256;VAR pTaxFlat@1113400001 : Decimal;VAR pTaxRegular@1113400000 : Decimal);
+    VAR
+      lTravel@1113400007 : Record 5050255;
+      lTELine@1113400003 : Record 5050256;
+      lDayamount1@1113400005 : Decimal;
+      lDayamount2@1113400004 : Decimal;
+    BEGIN
+      lTravel.GET(pPartAccountLine."Account No.",pPartAccountLine."Part Account No.");
+
+      lTELine.SETRANGE("Account No.",pPartAccountLine."Account No.");
+      lTELine.SETRANGE("Part Account No.",pPartAccountLine."Part Account No.");
+      lTELine.SETRANGE("Voucher Type",lTravel."Voucher Type Lodging");
+      lTELine.SETRANGE(Date,pPartAccountLine.Date);
+      lTELine."Total Amount (LCY)" := 0;
+      IF lTELine.FINDLAST() THEN;
+      IF lTELine."Total Amount (LCY)" > pPartAccountLine."Total Liable Tax (LCY)" THEN
+        pTaxFlat := pPartAccountLine."Total Liable Tax (LCY)"
+      ELSE BEGIN
+        pTaxFlat := lTELine."Total Amount (LCY)";
+        pTaxRegular := pPartAccountLine."Total Liable Tax (LCY)" - lTELine."Total Amount (LCY)";
+      END;
+    END;
+
+    LOCAL PROCEDURE FillTempBuffer@1113400013(pPartAccountLine@1113400003 : Record 5050256;pVouchType@1113400004 : Record 5050251;pTaxFlat@1113400001 : Decimal;pTaxRegular@1113400000 : Decimal;pIsPostedAccount@1113400007 : Boolean;pIsCreditMemo@1113400005 : Boolean;VAR pTempBuffer@1113400002 : TEMPORARY Record 5050259;VAR pEntryNo@1113400006 : Integer);
+    BEGIN
+      pTempBuffer."Ref Account No." := pPartAccountLine."Account No.";
+      pTempBuffer."Ref Part Account No." := pPartAccountLine."Part Account No.";
+      pTempBuffer."Ref Part Account Line No." := pPartAccountLine."Line No.";
+      pTempBuffer."Ref Is Posted Account" := pIsPostedAccount;
+
+      pTempBuffer.Type := pTempBuffer.Type::Payroll;
+      pTempBuffer.Account := pPartAccountLine."Employee No.";
+      pTempBuffer."Bal. Account Type" := pTempBuffer."Bal. Account Type"::Payroll;
+      pTempBuffer."Global Dimension 1 Code":= '';
+      pTempBuffer."Global Dimension 2 Code" := '';
+      pTempBuffer."TE-Voucher Type" := pPartAccountLine."Voucher Type";
+      pTempBuffer."Payed By" := pPartAccountLine."Paid By";
+      pTempBuffer.Quantity := pPartAccountLine.Quantity;
+      pTempBuffer."Job No." := '';
+
+      pTempBuffer."Tax Clearance" := pTempBuffer."Tax Clearance"::TaxNotClearable;
+      IF NOT pVouchType."Tax Not Clearable" THEN
+        IF pVouchType."100% Rule" THEN
+          pTempBuffer."Tax Clearance" := pTempBuffer."Tax Clearance"::Tax100
+        ELSE
+          pTempBuffer."Tax Clearance" := pTempBuffer."Tax Clearance"::TaxRegular;
+
+      pTempBuffer."Tax Flat" := pTaxFlat;
+      pTempBuffer."Tax Regular" := pTaxRegular;
+      pTempBuffer."Taxfree not Utilised" := 0;
+      IF pTempBuffer.Quantity < 0 THEN BEGIN
+        IF pTempBuffer."Tax Flat" > 0 THEN BEGIN
+          pTempBuffer."Taxfree not Utilised" += pTempBuffer."Tax Flat" * -1;
+          pTempBuffer."Tax Flat" := 0;
+        END;
+        IF pTempBuffer."Tax Regular" > 0 THEN BEGIN
+          pTempBuffer."Taxfree not Utilised" += pTempBuffer."Tax Regular" * -1;
+          pTempBuffer."Tax Regular" := 0;
+        END;
+      END;
+      IF pTempBuffer.Quantity > 0 THEN BEGIN
+        IF pTempBuffer."Tax Flat" < 0 THEN BEGIN
+          pTempBuffer."Taxfree not Utilised" += pTempBuffer."Tax Flat" * -1;
+          pTempBuffer."Tax Flat" := 0;
+        END;
+        IF pTempBuffer."Tax Regular" < 0 THEN BEGIN
+          pTempBuffer."Taxfree not Utilised" += pTempBuffer."Tax Regular" * -1;
+          pTempBuffer."Tax Regular" := 0;
+        END;
+      END;
+
+      IF pIsCreditMemo THEN BEGIN
+        pTempBuffer."Tax Flat" *= -1;
+        pTempBuffer."Tax Regular" *= -1;
+        pTempBuffer."Taxfree not Utilised" *= -1;
+      END;
+
+      pTempBuffer."Entry No." := pEntryNo;
+      pTempBuffer.INSERT();
+      pEntryNo += 1;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

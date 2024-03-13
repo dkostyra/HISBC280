@@ -1,0 +1,1842 @@
+OBJECT Codeunit 67420 Management Advance
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.18;
+    Time=12:00:00;
+    Version List=AZ11.00,PSA11.00.20;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SalesSetup@67420 : Record 311;
+      Text67420@67421 : TextConst 'DEU=Beleg %1 %2 %3 exitiert nicht;ENU="Document %1 %2 %3 not exists "';
+      Text67421@67422 : TextConst 'DEU=Projekt %1 ist nicht im Status Auftrag.;ENU=Job %1 have to be in Status Order.';
+      PurchSetup@67423 : Record 312;
+      SaveSalesHeader@67424 : Record 36;
+      SavePurchHeader@67425 : Record 38;
+      SalesAdvMgt@67426 : Codeunit 67421;
+      LastEntryNo@67427 : Integer;
+      C_AZ001@67428 : TextConst 'DEU="Regul.Betrag durch Zahlungen ";ENU=Regul. Amount from Payments';
+      C_AZ002@67429 : TextConst 'DEU=Kursdiff. bei Schlussgutschrift;ENU=Exchange Rate from ClosingCredit Memo';
+      AdvInvoicesCounter@67430 : Integer;
+      C_AZAdvAmtLargerOrderAmt@67431 : TextConst 'DEU=Mit der aktuellen Anzahlung von %1 wird der Bestell./Auftragsbetrag von %2 Åberschritten! Soll die Bearbeitung beendet werden?;ENU=With the actual Advance of %1 the Order Amount of %2 will be exceed!Do you want to stopp the processing?';
+      SaveLastEntryNo@67432 : Integer;
+      C_AZErrorDelOrderPostAdvInv@67433 : TextConst 'DEU=Sie kînnen den Auftrag / die Bestellung nicht lîschen, da noch Abgerufene Planposten zu dem Auftrag existieren.;ENU=You cannot delete the Order, because retrieved Advance Planning Entries are exists for this Order.';
+      CumAdvPlanEntry@5026321 : Record 67420;
+
+    PROCEDURE CalcSalesAmount@67420(SalesHeader@67420 : Record 36;VAR Amount@67421 : Decimal;VAR AmountInclVAT@67422 : Decimal);
+    VAR
+      SalesPost@67423 : Codeunit 80;
+      Rec@67424 : Record 36;
+      TempSalesLine@67425 : TEMPORARY Record 37;
+      TotalSalesLine@67426 : Record 37;
+      TotalSalesLineLCY@67427 : Record 37;
+      VATAmount@67428 : Decimal;
+      VATAmountText@67429 : Text[30];
+      ProfitLCY@67430 : Decimal;
+      ProfitPct@67431 : Decimal;
+      TotalAdjCostLCY@67432 : Decimal;
+    BEGIN
+      Rec := SalesHeader;
+
+      TempSalesLine.DELETEALL;
+
+      CLEAR(TempSalesLine);
+      CLEAR(SalesPost);
+      SalesPost.GetSalesLines(Rec,TempSalesLine,0);
+      CLEAR(SalesPost);
+
+      SalesPost.SumSalesLinesTemp(
+        Rec,TempSalesLine,0,TotalSalesLine,TotalSalesLineLCY,
+        VATAmount,VATAmountText,ProfitLCY,ProfitPct,TotalAdjCostLCY);
+
+      IF Rec."Prices Including VAT" THEN BEGIN
+        AmountInclVAT := TotalSalesLine.Amount;
+        Amount := TotalSalesLine."Line Amount" - TotalSalesLine."Inv. Discount Amount";
+      END ELSE BEGIN
+        Amount := TotalSalesLine.Amount;
+        AmountInclVAT := TotalSalesLine."Amount Including VAT";
+      END;
+    END;
+
+    PROCEDURE CalcPurchaseAmount@67421(PurchHeader@67420 : Record 38;VAR Amount@67421 : Decimal;VAR AmountInclVAT@67422 : Decimal);
+    VAR
+      PurchPost@67423 : Codeunit 90;
+      Rec@67424 : Record 38;
+      TempPurchLine@67425 : TEMPORARY Record 39;
+      TotalPurchLine@67426 : Record 39;
+      TotalPurchLineLCY@67427 : Record 39;
+      VATAmount@67428 : Decimal;
+      VATAmountText@67429 : Text[30];
+    BEGIN
+      Rec := PurchHeader;
+
+      TempPurchLine.DELETEALL;
+
+      CLEAR(TempPurchLine);
+      CLEAR(PurchPost);
+      PurchPost.GetPurchLines(Rec,TempPurchLine,0);
+      CLEAR(PurchPost);
+
+      PurchPost.SumPurchLinesTemp(
+        Rec,TempPurchLine,0,TotalPurchLine,TotalPurchLineLCY,
+        VATAmount,VATAmountText);
+
+      IF Rec."Prices Including VAT" THEN BEGIN
+        AmountInclVAT := TotalPurchLine.Amount;
+        Amount := TotalPurchLine."Line Amount" - TotalPurchLine."Inv. Discount Amount";
+      END ELSE BEGIN
+        Amount := TotalPurchLine.Amount;
+        AmountInclVAT := TotalPurchLine."Amount Including VAT";
+      END;
+    END;
+
+    PROCEDURE CheckSalesOrderOpenAdvance@67422(VAR SalesOrderNo@67420 : Code[20];VAR ExistingOfAdvance@67421 : Boolean);
+    VAR
+      SalesOrder@67422 : Record 36;
+      CustLedgEntry@67423 : Record 21;
+    BEGIN
+      ExistingOfAdvance := FALSE;
+
+      IF SalesOrder.GET(SalesOrder."Document Type"::Order,SalesOrderNo) THEN BEGIN
+        CustLedgEntry.RESET;
+        CustLedgEntry.SETCURRENTKEY("Customer No.","Advance Document Type",Advance,"Adv. Source Type","Adv. Source No.",
+        "Posting Date");
+        CustLedgEntry.SETRANGE("Customer No.",SalesOrder."Bill-to Customer No.");
+        CustLedgEntry.SETRANGE(Advance,TRUE);
+        CustLedgEntry.SETRANGE("Advance Document Type",CustLedgEntry."Advance Document Type"::AdvInvoice);
+        CustLedgEntry.SETRANGE("Adv. Source Type",CustLedgEntry."Adv. Source Type"::Sales);
+        CustLedgEntry.SETRANGE("Adv. Source No.",SalesOrder."No.");
+        IF CustLedgEntry.FIND('-') THEN
+          REPEAT
+            CustLedgEntry.CALCFIELDS("Amount Closing",Amount,"Amount Credit");
+            // start az015.mz
+            // IF ABS(CustLedgEntry.Amount + CustLedgEntry."Amount Credit") > ABS(CustLedgEntry."Amount Closing") THEN
+            IF (ABS(CustLedgEntry.Amount + CustLedgEntry."Amount Credit" + SalesAdvMgt.CalcRealAmt(CustLedgEntry)) >
+              ABS(CustLedgEntry."Amount Closing")) THEN
+            // stop az015.mz
+              ExistingOfAdvance := TRUE;
+          UNTIL (CustLedgEntry.NEXT = 0) OR ExistingOfAdvance;
+      END;
+    END;
+
+    PROCEDURE CheckSalesDocOpenAdvance@67423(DocType@67420 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';DocNo@67421 : Code[20];VAR SkipCreating@67422 : Boolean;VAR ErrorMessage@67423 : Boolean;VAR ExistingOfAdvance@67424 : Boolean;VAR SourceType@67425 : 'Sales,Job';VAR SourceNo@67426 : Code[20]);
+    VAR
+      Invoice@67427 : Record 36;
+      InvoiceLine@67428 : Record 37;
+      Shipment@67429 : Record 110;
+      ShipmentLine@67430 : Record 111;
+      OrderBuffer@67431 : TEMPORARY Record 36;
+      Order@67432 : Record 36;
+      OrderLine@67433 : Record 37;
+    BEGIN
+      SkipCreating := FALSE;
+      ErrorMessage := FALSE;
+      ExistingOfAdvance := FALSE;
+      SourceNo := '';
+
+      SalesSetup.GET;
+
+      IF SalesSetup."Auto. Posting Closing Invoice" = SalesSetup."Auto. Posting Closing Invoice"::" " THEN BEGIN
+        EXIT;
+      END;
+
+      // start az100.mz
+      IF DocType = DocType::Invoice THEN BEGIN
+      // stop az100.mz
+        Invoice.RESET;
+        IF NOT Invoice.GET(Invoice."Document Type"::Invoice,DocNo) THEN
+          ERROR(Text67420,Invoice.TABLENAME,Invoice."Document Type"::Invoice,DocNo);
+
+        // start az016.mz + az019.mz
+        IF (Invoice."Real. Adv.Invoice Entry No." <> 0) OR (Invoice."Advance Document Type" <> Invoice."Advance Document Type"::" ") THEN BEGIN
+          SkipCreating := TRUE;
+          EXIT;
+        END;
+        // stop az016.mz + az019.mz
+
+        // AuftrÑge prÅfen
+        InvoiceLine.RESET;
+        InvoiceLine.SETRANGE("Document Type",Invoice."Document Type"::Invoice);
+        InvoiceLine.SETRANGE("Document No.",DocNo);
+        InvoiceLine.SETFILTER("Shipment No.",'<>%1','');
+        // start az99.mz
+        InvoiceLine.SETRANGE("Job No.",'');
+        // stop az99.mz
+        IF InvoiceLine.FIND('-') THEN
+          REPEAT
+            ShipmentLine.RESET;
+            IF NOT ShipmentLine.GET(InvoiceLine."Shipment No.",InvoiceLine."Shipment Line No.") THEN
+              ERROR(Text67420,ShipmentLine.TABLENAME,InvoiceLine."Shipment No.",InvoiceLine."Shipment Line No.");
+            IF ShipmentLine."Order No." <> '' THEN BEGIN
+              CheckSalesOrderOpenAdvance(ShipmentLine."Order No.",ExistingOfAdvance);
+
+              OrderBuffer.INIT;
+              OrderBuffer."Document Type" := OrderBuffer."Document Type"::Order;
+              OrderBuffer."No." := ShipmentLine."Order No.";
+              OrderBuffer."Adv. Source Type" := OrderBuffer."Adv. Source Type"::Sales;
+              OrderBuffer."Adv. Source No." := ShipmentLine."Order No.";
+              IF ExistingOfAdvance THEN
+                OrderBuffer."Post ClosingInvoice" := OrderBuffer."Post ClosingInvoice"::"SR erstellen"
+              ELSE
+                OrderBuffer."Post ClosingInvoice" := OrderBuffer."Post ClosingInvoice"::"Keine SR" ;
+              IF NOT OrderBuffer.INSERT THEN;
+            END;
+          UNTIL InvoiceLine.NEXT = 0;
+
+        // Projekte prÅfen
+        InvoiceLine.RESET;
+        InvoiceLine.SETRANGE("Document Type",Invoice."Document Type"::Invoice);
+        InvoiceLine.SETRANGE("Document No.",DocNo);
+        InvoiceLine.SETFILTER("Job No.",'<>%1','');
+        IF InvoiceLine.FIND('-') THEN
+          REPEAT
+            CheckJobOpenAdvance(Invoice,InvoiceLine."Job No.",ExistingOfAdvance);
+
+            OrderBuffer.INIT;
+            OrderBuffer."Document Type" := OrderBuffer."Document Type"::Order;
+            OrderBuffer."No." := InvoiceLine."Job No.";
+            OrderBuffer."Adv. Source Type" := OrderBuffer."Adv. Source Type"::Job;
+            OrderBuffer."Adv. Source No." := InvoiceLine."Job No.";
+            IF ExistingOfAdvance THEN
+              OrderBuffer."Post ClosingInvoice" := OrderBuffer."Post ClosingInvoice"::"SR erstellen"
+            ELSE
+              OrderBuffer."Post ClosingInvoice" := OrderBuffer."Post ClosingInvoice"::"Keine SR" ;
+            IF NOT OrderBuffer.INSERT THEN;
+          UNTIL InvoiceLine.NEXT = 0;
+
+      // start az100.mz
+      END ELSE BEGIN
+        // aus Auftrag heraus
+        Order.RESET;
+        IF NOT Order.GET(Order."Document Type"::Order,DocNo) THEN
+          ERROR(Text67420,Order.TABLENAME,Order."Document Type"::Order,DocNo);
+
+        // PrÅfen Auftrag:
+        CheckSalesOrderOpenAdvance(DocNo,ExistingOfAdvance);
+        IF ExistingOfAdvance THEN BEGIN // hier nur fÅr den Auftrag anlegung wenn auch Anzahlungs vorhanden, ansonsten immer mehrere
+
+          OrderBuffer.INIT;
+          OrderBuffer."Document Type" := OrderBuffer."Document Type"::Order;
+          OrderBuffer."No." := Order."No.";
+          OrderBuffer."Adv. Source Type" := OrderBuffer."Adv. Source Type"::Sales;
+          OrderBuffer."Adv. Source No." := Order."No.";
+          OrderBuffer."Post ClosingInvoice" := OrderBuffer."Post ClosingInvoice"::"SR erstellen";
+          IF NOT OrderBuffer.INSERT THEN;
+        END;
+        //start psa001.mr
+        // check Job
+        IF Order."Job No." <> '' THEN BEGIN
+          CheckJobOpenAdvance(Order,Order."Job No.",ExistingOfAdvance);
+          IF ExistingOfAdvance THEN BEGIN // hier nur fÅr den Auftrag anlegung wenn auch Anzahlungs vorhanden, ansonsten immer mehrere
+            OrderBuffer.INIT;
+            OrderBuffer."Document Type" := OrderBuffer."Document Type"::Order;
+            OrderBuffer."No." := Order."Job No.";
+            OrderBuffer."Adv. Source Type" := OrderBuffer."Adv. Source Type"::Job;
+            OrderBuffer."Adv. Source No." := Order."Job No.";
+            //IF ExistingOfAdvance THEN
+            OrderBuffer."Post ClosingInvoice" := OrderBuffer."Post ClosingInvoice"::"SR erstellen";
+            //ELSE
+            //  OrderBuffer."Post ClosingInvoice" := OrderBuffer."Post ClosingInvoice"::"Keine SR" ;
+            IF NOT OrderBuffer.INSERT THEN;
+          END;
+        END;
+        //stop psa001.mr
+      END;
+      // stop az100.mz
+
+      // Immer abbrechen, wenn mehrere Anzahlungs-AuftrÑge fakt. werden (nicht mîglich bei AZ)
+      ExistingOfAdvance := FALSE;
+      OrderBuffer.SETRANGE("Post ClosingInvoice",OrderBuffer."Post ClosingInvoice"::"SR erstellen");
+      IF OrderBuffer.COUNT > 1 THEN
+        ErrorMessage := TRUE
+      ELSE
+        IF OrderBuffer.FIND('-') THEN BEGIN
+          SourceType := OrderBuffer."Adv. Source Type";
+          SourceNo := OrderBuffer."Adv. Source No.";
+          ExistingOfAdvance := TRUE;
+        END;
+
+      // mehrere AuftrÑge  / Projekte aber nur eine mit AZ
+      OrderBuffer.SETRANGE("Post ClosingInvoice");
+      IF OrderBuffer.COUNT > 1 THEN BEGIN
+        IF SalesSetup."Several orders in invoice" = SalesSetup."Several orders in invoice"::Error THEN
+          ErrorMessage := TRUE
+        ELSE
+          IF SalesSetup."Several orders in invoice" = SalesSetup."Several orders in invoice"::"Skip Closing Invoice" THEN
+            SkipCreating := TRUE;
+      END;
+    END;
+
+    PROCEDURE CheckJobOpenAdvance@67424(VAR InvoiceHeader@67420 : Record 36;VAR JobNo@67421 : Code[20];VAR ExistingOfAdvance@67422 : Boolean);
+    VAR
+      Job@67423 : Record 167;
+      CustLedgEntry@67424 : Record 21;
+    BEGIN
+      ExistingOfAdvance := FALSE;
+
+      IF Job.GET(JobNo) THEN BEGIN
+        IF Job.Status < Job.Status::Open THEN BEGIN
+          ERROR(Text67421,JobNo);
+        END;
+
+        CustLedgEntry.RESET;
+        CustLedgEntry.SETCURRENTKEY("Customer No.","Advance Document Type",Advance,"Adv. Source Type","Adv. Source No.",
+        "Posting Date");
+        CustLedgEntry.SETRANGE("Customer No.",InvoiceHeader."Bill-to Customer No.");
+        CustLedgEntry.SETRANGE(Advance,TRUE);
+        CustLedgEntry.SETRANGE("Advance Document Type",CustLedgEntry."Advance Document Type"::AdvInvoice);
+        CustLedgEntry.SETRANGE("Adv. Source Type",CustLedgEntry."Adv. Source Type"::Job);
+        CustLedgEntry.SETRANGE("Adv. Source No.",Job."No.");
+        IF CustLedgEntry.FIND('-') THEN
+          REPEAT
+            CustLedgEntry.CALCFIELDS("Amount Closing",Amount,
+              // start az101.mz
+              CustLedgEntry."Amount Credit"
+              // start az101.mz
+              );
+            // start az101.mz + az015.mz
+            // IF ABS(CustLedgEntry.Amount + CustLedgEntry."Amount Credit") > ABS(CustLedgEntry."Amount Closing") THEN
+            IF (ABS(CustLedgEntry.Amount + CustLedgEntry."Amount Credit" + SalesAdvMgt.CalcRealAmt(CustLedgEntry)) >
+                ABS(CustLedgEntry."Amount Closing")) THEN
+            // stop az101.mz + az015.mz
+              ExistingOfAdvance := TRUE;
+          UNTIL (CustLedgEntry.NEXT = 0) OR ExistingOfAdvance;
+      END;
+    END;
+
+    PROCEDURE CheckPurchOrderOpenAdvance@67425(VAR PurchOrderNo@67420 : Code[20];VAR ExistingOfAdvance@67421 : Boolean);
+    VAR
+      PurchOrder@67422 : Record 38;
+      VendLedgEntry@67423 : Record 25;
+    BEGIN
+      ExistingOfAdvance := FALSE;
+
+      IF PurchOrder.GET(PurchOrder."Document Type"::Order,PurchOrderNo) THEN BEGIN
+        VendLedgEntry.RESET;
+        VendLedgEntry.SETCURRENTKEY("Vendor No.","Advance Document Type",Advance,"Adv. Source Type","Adv. Source No.",
+        "Posting Date");
+        VendLedgEntry.SETRANGE("Vendor No.",PurchOrder."Pay-to Vendor No.");
+        VendLedgEntry.SETRANGE(Advance,TRUE);
+        VendLedgEntry.SETRANGE("Advance Document Type",VendLedgEntry."Advance Document Type"::AdvInvoice);
+        VendLedgEntry.SETRANGE("Adv. Source Type",VendLedgEntry."Adv. Source Type"::Purchase);
+        VendLedgEntry.SETRANGE("Adv. Source No.",PurchOrder."No.");
+        IF VendLedgEntry.FIND('-') THEN
+          REPEAT
+            VendLedgEntry.CALCFIELDS("Amount Closing",Amount,"Amount Credit");
+            IF ABS(VendLedgEntry.Amount + VendLedgEntry."Amount Credit") > ABS(VendLedgEntry."Amount Closing") THEN
+              ExistingOfAdvance := TRUE;
+          UNTIL (VendLedgEntry.NEXT = 0) OR ExistingOfAdvance;
+      END;
+    END;
+
+    PROCEDURE CheckPurchInvoiceOpenAdvance@67426(InvoiceNo@67420 : Code[20];VAR SkipCreating@67421 : Boolean;VAR ErrorMessage@67422 : Boolean;VAR ExistingOfAdvance@67423 : Boolean;VAR SourceType@67424 : 'Purchase';VAR SourceNo@67425 : Code[20]);
+    VAR
+      Invoice@67426 : Record 38;
+      InvoiceLine@67427 : Record 39;
+      Receipt@67428 : Record 120;
+      ReceiptLine@67429 : Record 121;
+      OrderBuffer@67430 : TEMPORARY Record 38;
+    BEGIN
+      SkipCreating := FALSE;
+      ErrorMessage := FALSE;
+      ExistingOfAdvance := FALSE;
+      SourceNo := '';
+
+      PurchSetup.GET;
+      IF PurchSetup."Auto. Posting Closing Invoice" = PurchSetup."Auto. Posting Closing Invoice"::" " THEN BEGIN
+        EXIT;
+      END;
+
+      Invoice.RESET;
+      IF NOT Invoice.GET(Invoice."Document Type"::Invoice,InvoiceNo) THEN
+        ERROR(Text67420,Invoice.TABLENAME,FORMAT(Invoice."Document Type"::Invoice),InvoiceNo);
+
+      // Bestellungen prÅfen
+      InvoiceLine.RESET;
+      InvoiceLine.SETRANGE("Document Type",Invoice."Document Type"::Invoice);
+      InvoiceLine.SETRANGE("Document No.",InvoiceNo);
+      InvoiceLine.SETFILTER("Receipt No.",'<>%1','');
+      IF InvoiceLine.FIND('-') THEN
+        REPEAT
+          ReceiptLine.RESET;
+          IF NOT ReceiptLine.GET(InvoiceLine."Receipt No.",InvoiceLine."Receipt Line No.") THEN
+            ERROR(Text67420,ReceiptLine.TABLENAME,InvoiceLine."Receipt No.",InvoiceLine."Receipt Line No.");
+          IF ReceiptLine."Order No." <> '' THEN BEGIN
+            CheckPurchOrderOpenAdvance(ReceiptLine."Order No.",ExistingOfAdvance);
+
+            OrderBuffer.INIT;
+            OrderBuffer."Document Type" := OrderBuffer."Document Type"::Order;
+            OrderBuffer."No." := ReceiptLine."Order No.";
+            OrderBuffer."Adv. Source Type" := OrderBuffer."Adv. Source Type"::Purchase;
+            OrderBuffer."Adv. Source No." := ReceiptLine."Order No.";
+            IF ExistingOfAdvance THEN
+              OrderBuffer."Post ClosingInvoice" := OrderBuffer."Post ClosingInvoice"::"SR erstellen"
+            ELSE
+              OrderBuffer."Post ClosingInvoice" := OrderBuffer."Post ClosingInvoice"::"Keine SR" ;
+            IF NOT OrderBuffer.INSERT THEN;
+          END;
+        UNTIL InvoiceLine.NEXT = 0;
+
+      // Immer abbrechen, wenn mehrere Anzahlungs-AuftrÑge fakt. werden (nicht mîglich bei AZ)
+      ExistingOfAdvance := FALSE;
+      OrderBuffer.SETRANGE("Post ClosingInvoice",OrderBuffer."Post ClosingInvoice"::"SR erstellen");
+      IF OrderBuffer.COUNT > 1 THEN
+        ErrorMessage := TRUE
+      ELSE
+        IF OrderBuffer.FIND('-') THEN BEGIN
+          SourceType := OrderBuffer."Adv. Source Type";
+          SourceNo := OrderBuffer."Adv. Source No.";
+          ExistingOfAdvance := TRUE;
+        END;
+
+      // mehrere AuftrÑge  / Projekte aber nur eine mit AZ
+      OrderBuffer.SETRANGE("Post ClosingInvoice");
+      IF OrderBuffer.COUNT > 1 THEN BEGIN
+        IF PurchSetup."Several orders in invoice" = PurchSetup."Several orders in invoice"::Error THEN
+          ErrorMessage := TRUE
+        ELSE
+          IF PurchSetup."Several orders in invoice" = PurchSetup."Several orders in invoice"::"Skip Closing Invoice" THEN
+            SkipCreating := TRUE;
+      END;
+    END;
+
+    PROCEDURE CreateDocumentBuffer@67427(SourceType@67420 : 'Sales,Job,Purchase';SourceNo@67421 : Code[20];VAR AdvBuffer@67422 : Record 67423);
+    VAR
+      TempAdvBuffer2@67423 : TEMPORARY Record 67423;
+      CustLedgEntry@67424 : Record 21;
+      ApplCustLedgEntry@67425 : Record 21;
+      ApplDtldCustLedgEntry@67426 : Record 379;
+      TempCustLedgEntry@67427 : TEMPORARY Record 21;
+      VendLedgEntry@67428 : Record 25;
+      ApplVendLedgEntry@67429 : Record 25;
+      ApplDtldVendLedgEntry@67430 : Record 380;
+      TempVendLedgEntry@67431 : TEMPORARY Record 25;
+      AdvPostClCMEntry@67432 : Record 67422;
+      ApplyFound@67433 : Boolean;
+    BEGIN
+      IF SourceNo = '' THEN
+        EXIT;
+
+      AdvBuffer.RESET;
+      AdvBuffer.SETRANGE("Source Type",SourceType);
+      AdvBuffer.SETRANGE("Source No.",SourceNo);
+      AdvBuffer.SETFILTER("Entry No.",'1..');
+      AdvBuffer.DELETEALL;
+      LastEntryNo := 0;
+
+      CASE SourceType OF
+        SourceType::Sales,SourceType::Job:
+          BEGIN
+            CustLedgEntry.RESET;
+            CustLedgEntry.SETCURRENTKEY("Adv. Source No.","Adv. Source Type","Posting Date");
+            CustLedgEntry.SETRANGE("Adv. Source Type",SourceType);
+            CustLedgEntry.SETRANGE("Adv. Source No.",SourceNo);
+            IF CustLedgEntry.FINDFIRST THEN
+              REPEAT
+                IF CustLedgEntry."Advance Document Type" = CustLedgEntry."Advance Document Type"::AdvInvoice THEN BEGIN
+                  CustLedgEntry.CALCFIELDS(Amount,"Amount (LCY)","Net Amount","Net Amount (LCY)",
+                  "Adv.Pay.Exch.Rate Amt","Adv.Pay.Exch.Rate NetAmt");
+                  TempCustLedgEntry := CustLedgEntry;
+                  InsertDocBufferLine(CustLedgEntry."Entry No.",CustLedgEntry."Posting Date",SourceType,SourceNo,AdvBuffer,
+                    TempCustLedgEntry);
+                  IF CustLedgEntry."Adv.Pay.Exch.Rate Amt" <> 0 THEN BEGIN
+                    TempCustLedgEntry := CustLedgEntry;
+                    TempCustLedgEntry.Description := C_AZ001;
+                    TempCustLedgEntry.Amount := 0;
+                    TempCustLedgEntry."Amount (LCY)" := CustLedgEntry."Adv.Pay.Exch.Rate Amt";
+                    TempCustLedgEntry."Net Amount" := 0;
+                    TempCustLedgEntry."Net Amount (LCY)" := CustLedgEntry."Adv.Pay.Exch.Rate NetAmt";
+                    InsertDocBufferLine(CustLedgEntry."Entry No.",CustLedgEntry."Posting Date",SourceType,SourceNo,AdvBuffer,
+                      TempCustLedgEntry);
+                  END;
+                  ApplDtldCustLedgEntry.RESET;
+                  ApplDtldCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type","Document Type","Posting Date");
+                  ApplDtldCustLedgEntry.SETRANGE("Cust. Ledger Entry No.",CustLedgEntry."Entry No.");
+                  ApplDtldCustLedgEntry.SETRANGE("Entry Type",ApplDtldCustLedgEntry."Entry Type"::Application);
+                  ApplDtldCustLedgEntry.SETRANGE("Applied Cust. Ledger Entry No.",0);
+                  IF ApplDtldCustLedgEntry.FINDFIRST THEN BEGIN
+                    ApplCustLedgEntry.RESET;
+                    ApplCustLedgEntry.SETCURRENTKEY("Closed by Entry No.");
+                    ApplCustLedgEntry.SETRANGE("Closed by Entry No.",CustLedgEntry."Entry No.");
+                    IF ApplCustLedgEntry.FINDFIRST THEN
+                      REPEAT
+                        TempCustLedgEntry := ApplCustLedgEntry;
+                        TempCustLedgEntry.Amount := ApplCustLedgEntry."Closed by Amount";
+                        TempCustLedgEntry."Amount (LCY)" := ApplCustLedgEntry."Closed by Amount (LCY)";
+                        TempCustLedgEntry."Net Amount" := ROUND(TempCustLedgEntry.Amount / (1 + (CustLedgEntry."VAT Factor" / 100)));
+                        TempCustLedgEntry."Net Amount (LCY)" :=
+                          ROUND(TempCustLedgEntry."Amount (LCY)" /
+                            (1 + (CustLedgEntry."VAT Factor" / 100)));
+                        InsertDocBufferLine
+                          (ApplCustLedgEntry."Entry No.",ApplCustLedgEntry."Posting Date",SourceType,SourceNo,AdvBuffer,
+                           TempCustLedgEntry);
+                      UNTIL ApplCustLedgEntry.NEXT = 0;
+                    IF CustLedgEntry."Closed by Entry No." <> 0 THEN BEGIN
+                      ApplCustLedgEntry.RESET;
+                      IF ApplCustLedgEntry.GET(CustLedgEntry."Closed by Entry No.") THEN BEGIN
+                        TempCustLedgEntry := ApplCustLedgEntry;
+                        TempCustLedgEntry.Amount := - CustLedgEntry."Closed by Amount";
+                        TempCustLedgEntry."Amount (LCY)" := - CustLedgEntry."Closed by Amount (LCY)";
+                        TempCustLedgEntry."Net Amount" := ROUND(TempCustLedgEntry.Amount / (1 + (CustLedgEntry."VAT Factor" / 100)));
+                        TempCustLedgEntry."Net Amount (LCY)" :=
+                          ROUND(TempCustLedgEntry."Amount (LCY)" /
+                            (1 + (CustLedgEntry."VAT Factor" / 100)));
+                        InsertDocBufferLine(ApplCustLedgEntry."Entry No.",ApplCustLedgEntry."Posting Date",
+                          SourceType,SourceNo,AdvBuffer,TempCustLedgEntry);
+                      END;
+                    END;
+                  END ELSE BEGIN
+                    ApplDtldCustLedgEntry.SETRANGE("Applied Cust. Ledger Entry No.");
+                    IF ApplDtldCustLedgEntry.FINDSET THEN
+                      REPEAT
+                        ApplCustLedgEntry.GET(ApplDtldCustLedgEntry."Applied Cust. Ledger Entry No.");
+
+                        TempCustLedgEntry := ApplCustLedgEntry;
+                        TempCustLedgEntry.Amount := ApplDtldCustLedgEntry.Amount;
+                        TempCustLedgEntry."Amount (LCY)" := ApplDtldCustLedgEntry."Amount (LCY)";
+                        TempCustLedgEntry."Net Amount" := ApplDtldCustLedgEntry."Net Amount";
+                        TempCustLedgEntry."Net Amount (LCY)" := ApplDtldCustLedgEntry."Net Amount (LCY)";
+                        IF NOT TempCustLedgEntry.Reversed THEN BEGIN
+                          TempCustLedgEntry.Reversed := ApplDtldCustLedgEntry.Unapplied;
+                          TempCustLedgEntry."Reversed by Entry No." := ApplDtldCustLedgEntry."Unapplied by Entry No.";
+                        END;
+                        InsertDocBufferLine
+                          (ApplCustLedgEntry."Entry No.",ApplCustLedgEntry."Posting Date",SourceType,SourceNo,AdvBuffer,
+                           TempCustLedgEntry);
+                      UNTIL ApplDtldCustLedgEntry.NEXT = 0;
+                  END;
+
+                  AdvPostClCMEntry.RESET;
+                  AdvPostClCMEntry.SETCURRENTKEY("C/V Ledg. Entry No. Adv. Inv.");
+                  AdvPostClCMEntry.SETRANGE("C/V Ledg. Entry No. Adv. Inv.",CustLedgEntry."Entry No.");
+                  IF AdvPostClCMEntry.FINDSET THEN
+                    REPEAT
+                      ApplCustLedgEntry.RESET;
+                      ApplCustLedgEntry.SETCURRENTKEY("Document No.","Document Type","Customer No.");
+                      ApplCustLedgEntry.SETRANGE("Document Type",AdvPostClCMEntry."Document Type");
+                      ApplCustLedgEntry.SETRANGE("Document No.",AdvPostClCMEntry."Document No.");
+                      ApplCustLedgEntry.SETRANGE("Customer No.",AdvPostClCMEntry."Cust./Vend. No.");
+                      ApplCustLedgEntry.SETRANGE("Posting Date",AdvPostClCMEntry."Posting Date");
+                      IF NOT ApplCustLedgEntry.FINDSET THEN BEGIN
+                        ApplCustLedgEntry.SETRANGE("Posting Date");
+                        IF NOT ApplCustLedgEntry.FINDSET THEN
+                          ApplCustLedgEntry.INIT;
+                      END;
+                      TempCustLedgEntry := ApplCustLedgEntry;
+                      IF AdvPostClCMEntry."Entry Type" = AdvPostClCMEntry."Entry Type"::"Exchange Rate Difference" THEN BEGIN
+                        TempCustLedgEntry.Description := C_AZ002;
+                        TempCustLedgEntry.Amount := 0;
+                        TempCustLedgEntry."Amount (LCY)" := AdvPostClCMEntry."Adv. Cl. Exch.Rate. Diff.";
+                        TempCustLedgEntry."Net Amount" := 0;
+                        TempCustLedgEntry."Net Amount (LCY)" := AdvPostClCMEntry."Adv. Cl. Exch.Rate. Net Diff.";
+                        IF NOT TempCustLedgEntry.Reversed THEN BEGIN
+                          TempCustLedgEntry.Reversed := AdvPostClCMEntry.Correction;
+                          TempCustLedgEntry."Reversed by Entry No." := 0;
+                        END;
+                      END ELSE BEGIN
+                        // "Closing Credit Memo"
+                        TempCustLedgEntry.Amount := AdvPostClCMEntry.Amount;
+                        TempCustLedgEntry."Amount (LCY)" := AdvPostClCMEntry."Amount (LCY)";
+                        TempCustLedgEntry."Net Amount" := AdvPostClCMEntry."Net Amount";
+                        TempCustLedgEntry."Net Amount (LCY)" := AdvPostClCMEntry."Net Amount (LCY)";
+                        IF NOT TempCustLedgEntry.Reversed THEN BEGIN
+                          TempCustLedgEntry.Reversed := AdvPostClCMEntry.Correction;
+                          TempCustLedgEntry."Reversed by Entry No." := 0;
+                        END;
+                      END;
+                      InsertDocBufferLine(ApplCustLedgEntry."Entry No.",AdvPostClCMEntry."Posting Date",
+                        SourceType,SourceNo,AdvBuffer,TempCustLedgEntry);
+                    UNTIL AdvPostClCMEntry.NEXT = 0;
+
+                END;
+              UNTIL CustLedgEntry.NEXT = 0;
+          END;
+        SourceType::Purchase:
+          BEGIN
+            VendLedgEntry.RESET;
+            VendLedgEntry.SETCURRENTKEY("Adv. Source No.","Adv. Source Type","Posting Date");
+            VendLedgEntry.SETRANGE("Adv. Source Type",VendLedgEntry."Adv. Source Type"::Purchase);
+            VendLedgEntry.SETRANGE("Adv. Source No.",SourceNo);
+            IF VendLedgEntry.FINDFIRST THEN
+              REPEAT
+                IF VendLedgEntry."Advance Document Type" = VendLedgEntry."Advance Document Type"::AdvInvoice THEN BEGIN
+                  VendLedgEntry.CALCFIELDS(Amount,"Amount (LCY)","Net Amount","Net Amount (LCY)",
+                  "Adv.Pay.Exch.Rate Amt","Adv.Pay.Exch.Rate NetAmt");
+                  TempVendLedgEntry := VendLedgEntry;
+                  InsertPurchDocBufferLine(VendLedgEntry."Entry No.",VendLedgEntry."Posting Date",SourceType,SourceNo,AdvBuffer,
+                    TempVendLedgEntry);
+                  IF VendLedgEntry."Adv.Pay.Exch.Rate Amt" <> 0 THEN BEGIN
+                    TempVendLedgEntry := VendLedgEntry;
+                    TempVendLedgEntry.Description := C_AZ001;
+                    TempVendLedgEntry.Amount := 0;
+                    TempVendLedgEntry."Amount (LCY)" := VendLedgEntry."Adv.Pay.Exch.Rate Amt";
+                    TempVendLedgEntry."Net Amount" := 0;
+                    TempVendLedgEntry."Net Amount (LCY)" := VendLedgEntry."Adv.Pay.Exch.Rate NetAmt";
+                    InsertPurchDocBufferLine(VendLedgEntry."Entry No.",VendLedgEntry."Posting Date",SourceType,SourceNo,AdvBuffer,
+                      TempVendLedgEntry);
+                  END;
+
+                  ApplDtldVendLedgEntry.RESET;
+                  ApplDtldVendLedgEntry.SETCURRENTKEY("Vendor Ledger Entry No.","Entry Type","Document Type","Posting Date");
+                  ApplDtldVendLedgEntry.SETRANGE("Vendor Ledger Entry No.",VendLedgEntry."Entry No.");
+                  ApplDtldVendLedgEntry.SETRANGE("Entry Type",ApplDtldVendLedgEntry."Entry Type"::Application);
+                  ApplDtldVendLedgEntry.SETRANGE("Applied Vend. Ledger Entry No.",0);
+                  IF ApplDtldVendLedgEntry.FINDFIRST THEN BEGIN
+                    ApplVendLedgEntry.RESET;
+                    ApplVendLedgEntry.SETCURRENTKEY("Closed by Entry No.");
+                    ApplVendLedgEntry.SETRANGE("Closed by Entry No.",VendLedgEntry."Entry No.");
+                    IF ApplVendLedgEntry.FINDFIRST THEN
+                      REPEAT
+                        TempVendLedgEntry := ApplVendLedgEntry;
+                        TempVendLedgEntry.Amount := ApplVendLedgEntry."Closed by Amount";
+                        TempVendLedgEntry."Amount (LCY)" := ApplVendLedgEntry."Closed by Amount (LCY)";
+                        TempVendLedgEntry."Net Amount" := ROUND(TempVendLedgEntry.Amount / (1 + (VendLedgEntry."VAT Factor" / 100)));
+                        TempVendLedgEntry."Net Amount (LCY)" :=
+                          ROUND(TempVendLedgEntry."Amount (LCY)" /
+                            (1 + (VendLedgEntry."VAT Factor" / 100)));
+                        InsertPurchDocBufferLine
+                          (ApplVendLedgEntry."Entry No.",ApplVendLedgEntry."Posting Date",SourceType,SourceNo,AdvBuffer,
+                           TempVendLedgEntry);
+                      UNTIL ApplVendLedgEntry.NEXT = 0;
+                    IF VendLedgEntry."Closed by Entry No." <> 0 THEN BEGIN
+                      ApplVendLedgEntry.RESET;
+                      IF ApplVendLedgEntry.GET(VendLedgEntry."Closed by Entry No.") THEN BEGIN
+                        TempVendLedgEntry := ApplVendLedgEntry;
+                        TempVendLedgEntry.Amount := - VendLedgEntry."Closed by Amount";
+                        TempVendLedgEntry."Amount (LCY)" := - VendLedgEntry."Closed by Amount (LCY)";
+                        TempVendLedgEntry."Net Amount" := ROUND(TempVendLedgEntry.Amount / (1 + (VendLedgEntry."VAT Factor" / 100)));
+                        TempVendLedgEntry."Net Amount (LCY)" :=
+                          ROUND(TempVendLedgEntry."Amount (LCY)" /
+                            (1 + (VendLedgEntry."VAT Factor" / 100)));
+                        InsertPurchDocBufferLine(ApplVendLedgEntry."Entry No.",ApplVendLedgEntry."Posting Date",
+                          SourceType,SourceNo,AdvBuffer,TempVendLedgEntry);
+                      END;
+                    END;
+                  END ELSE BEGIN
+                    ApplDtldVendLedgEntry.SETRANGE("Applied Vend. Ledger Entry No.");
+                    IF ApplDtldVendLedgEntry.FINDSET THEN
+                      REPEAT
+                        ApplVendLedgEntry.GET(ApplDtldVendLedgEntry."Applied Vend. Ledger Entry No.");
+
+                        TempVendLedgEntry := ApplVendLedgEntry;
+                        TempVendLedgEntry.Amount := ApplDtldVendLedgEntry.Amount;
+                        TempVendLedgEntry."Amount (LCY)" := ApplDtldVendLedgEntry."Amount (LCY)";
+                        TempVendLedgEntry."Net Amount" := ApplDtldVendLedgEntry."Net Amount";
+                        TempVendLedgEntry."Net Amount (LCY)" := ApplDtldVendLedgEntry."Net Amount (LCY)";
+                        IF NOT TempVendLedgEntry.Reversed THEN BEGIN
+                          TempVendLedgEntry.Reversed := ApplDtldVendLedgEntry.Unapplied;
+                          TempVendLedgEntry."Reversed by Entry No." := ApplDtldVendLedgEntry."Unapplied by Entry No.";
+                        END;
+                        InsertPurchDocBufferLine
+                          (ApplVendLedgEntry."Entry No.",ApplVendLedgEntry."Posting Date",SourceType,SourceNo,AdvBuffer,
+                           TempVendLedgEntry);
+                      UNTIL ApplDtldVendLedgEntry.NEXT = 0;
+                  END;
+
+                  AdvPostClCMEntry.RESET;
+                  AdvPostClCMEntry.SETCURRENTKEY("C/V Ledg. Entry No. Adv. Inv.");
+                  AdvPostClCMEntry.SETRANGE("C/V Ledg. Entry No. Adv. Inv.",VendLedgEntry."Entry No.");
+                  IF AdvPostClCMEntry.FINDFIRST THEN
+                    REPEAT
+                      ApplVendLedgEntry.RESET;
+                      ApplVendLedgEntry.SETCURRENTKEY("Document No.","Document Type","Vendor No.");
+                      ApplVendLedgEntry.SETRANGE("Document Type",AdvPostClCMEntry."Document Type");
+                      ApplVendLedgEntry.SETRANGE("Document No.",AdvPostClCMEntry."Document No.");
+                      ApplVendLedgEntry.SETRANGE("Vendor No.",AdvPostClCMEntry."Cust./Vend. No.");
+                      ApplVendLedgEntry.SETRANGE("Posting Date",AdvPostClCMEntry."Posting Date");
+                      IF NOT ApplVendLedgEntry.FINDFIRST THEN BEGIN
+                        ApplVendLedgEntry.SETRANGE("Posting Date");
+                        IF NOT ApplVendLedgEntry.FINDSET THEN
+                          ApplVendLedgEntry.INIT;
+                      END;
+                      TempVendLedgEntry := ApplVendLedgEntry;
+                      IF AdvPostClCMEntry."Entry Type" = AdvPostClCMEntry."Entry Type"::"Exchange Rate Difference" THEN BEGIN
+                        TempVendLedgEntry.Description := C_AZ002;
+                        TempVendLedgEntry.Amount := 0;
+                        TempVendLedgEntry."Amount (LCY)" := AdvPostClCMEntry."Adv. Cl. Exch.Rate. Diff.";
+                        TempVendLedgEntry."Net Amount" := 0;
+                        TempVendLedgEntry."Net Amount (LCY)" := AdvPostClCMEntry."Adv. Cl. Exch.Rate. Net Diff.";
+
+                        IF NOT TempVendLedgEntry.Reversed THEN BEGIN
+                          TempVendLedgEntry.Reversed := AdvPostClCMEntry.Correction;
+                          TempVendLedgEntry."Reversed by Entry No." := 0;
+                        END;
+                      END ELSE BEGIN
+                        // "Closing Credit Memo"
+                        TempVendLedgEntry.Amount := AdvPostClCMEntry.Amount;
+                        TempVendLedgEntry."Amount (LCY)" := AdvPostClCMEntry."Amount (LCY)";
+                        TempVendLedgEntry."Net Amount" := AdvPostClCMEntry."Net Amount";
+                        TempVendLedgEntry."Net Amount (LCY)" := AdvPostClCMEntry."Net Amount (LCY)";
+                        IF NOT TempVendLedgEntry.Reversed THEN BEGIN
+                          TempVendLedgEntry.Reversed := AdvPostClCMEntry.Correction;
+                          TempVendLedgEntry."Reversed by Entry No." := 0;
+                        END;
+                      END;
+                      InsertPurchDocBufferLine(ApplVendLedgEntry."Entry No.",AdvPostClCMEntry."Posting Date",
+                        SourceType,SourceNo,AdvBuffer,TempVendLedgEntry);
+                    UNTIL AdvPostClCMEntry.NEXT = 0;
+                END;
+              UNTIL VendLedgEntry.NEXT = 0;
+          END;
+      END;
+
+      TempAdvBuffer2.DELETEALL;
+      AdvBuffer.RESET;
+      AdvBuffer.SETCURRENTKEY("Source Type","Source No.");
+      AdvBuffer.SETRANGE("Source Type",SourceType);
+      AdvBuffer.SETRANGE("Source No.",SourceNo);
+      IF AdvBuffer.FIND('-') THEN
+        REPEAT
+          TempAdvBuffer2 := AdvBuffer;
+          TempAdvBuffer2.INSERT;
+        UNTIL AdvBuffer.NEXT = 0;
+
+      AdvBuffer.RESET;
+      AdvBuffer.SETCURRENTKEY("Source Type","Source No.");
+      AdvBuffer.SETRANGE("Source Type",SourceType);
+      AdvBuffer.SETRANGE("Source No.",SourceNo);
+      IF AdvBuffer.FIND('-') THEN
+        REPEAT
+          IF (AdvBuffer."Advance Document Type" = AdvBuffer."Advance Document Type"::"AdvClos. Credit Memo") AND
+             (AdvBuffer.Correction) AND (AdvBuffer."Correction by EntryNo" = 0)
+          THEN BEGIN
+            IF AdvBuffer."Source Type" = AdvBuffer."Source Type"::Purchase THEN BEGIN
+              VendLedgEntry.RESET;
+              VendLedgEntry.SETCURRENTKEY("Document No.","Document Type");
+              VendLedgEntry.SETRANGE("Document Type",AdvBuffer."Document Type");
+              VendLedgEntry.SETRANGE("Document No.",AdvBuffer."Document No.");
+              VendLedgEntry.SETRANGE("Advance Document Type",AdvBuffer."Advance Document Type");
+              IF VendLedgEntry.FINDFIRST THEN BEGIN // stollte nur einer sein
+                ApplVendLedgEntry.RESET;
+                ApplVendLedgEntry.SETCURRENTKEY("Closed by Entry No.");
+                ApplVendLedgEntry.SETRANGE("Closed by Entry No.",VendLedgEntry."Entry No.");
+                IF ApplVendLedgEntry.FINDSET THEN
+                  REPEAT
+                    TempAdvBuffer2.RESET;
+                    TempAdvBuffer2.SETCURRENTKEY("Source Type","Source No.");
+                    TempAdvBuffer2.SETRANGE("Source Type",SourceType);
+                    TempAdvBuffer2.SETRANGE("Source No.",SourceNo);
+                    TempAdvBuffer2.SETRANGE("Cust./Vend. Ledg. Entry No.",ApplVendLedgEntry."Entry No.");
+                    TempAdvBuffer2.SETRANGE("Advance Document Type",AdvBuffer."Advance Document Type");
+                    IF TempAdvBuffer2.FIND('-') THEN
+                      REPEAT
+                        TempAdvBuffer2.Correction := AdvBuffer.Correction;
+                        TempAdvBuffer2."Correction by EntryNo" := AdvBuffer."Cust./Vend. Ledg. Entry No.";
+                        TempAdvBuffer2.MODIFY;
+                      UNTIL TempAdvBuffer2.NEXT = 0;
+                  UNTIL ApplVendLedgEntry.NEXT = 0;
+
+                IF VendLedgEntry."Closed by Entry No." <> 0 THEN BEGIN
+                  ApplVendLedgEntry.RESET;
+                  IF ApplVendLedgEntry.GET(VendLedgEntry."Closed by Entry No.") THEN BEGIN
+                    TempAdvBuffer2.RESET;
+                    TempAdvBuffer2.SETCURRENTKEY("Source Type","Source No.");
+                    TempAdvBuffer2.SETRANGE("Source Type",SourceType);
+                    TempAdvBuffer2.SETRANGE("Source No.",SourceNo);
+                    TempAdvBuffer2.SETRANGE("Cust./Vend. Ledg. Entry No.",ApplVendLedgEntry."Entry No.");
+                    TempAdvBuffer2.SETRANGE("Advance Document Type",AdvBuffer."Advance Document Type");
+                    IF TempAdvBuffer2.FIND('-') THEN
+                      REPEAT
+                        TempAdvBuffer2.Correction := AdvBuffer.Correction;
+                        TempAdvBuffer2."Correction by EntryNo" := AdvBuffer."Cust./Vend. Ledg. Entry No.";
+                        TempAdvBuffer2.MODIFY;
+                      UNTIL TempAdvBuffer2.NEXT = 0;
+                  END;
+                END;
+              END;
+            END ELSE BEGIN
+              CustLedgEntry.RESET;
+              CustLedgEntry.SETCURRENTKEY("Document No.","Document Type");
+              CustLedgEntry.SETRANGE("Document Type",AdvBuffer."Document Type");
+              CustLedgEntry.SETRANGE("Document No.",AdvBuffer."Document No.");
+              CustLedgEntry.SETRANGE("Advance Document Type",AdvBuffer."Advance Document Type");
+              IF CustLedgEntry.FINDFIRST THEN BEGIN // stollte nur einer sein
+                ApplCustLedgEntry.RESET;
+                ApplCustLedgEntry.SETCURRENTKEY("Closed by Entry No.");
+                ApplCustLedgEntry.SETRANGE("Closed by Entry No.",CustLedgEntry."Entry No.");
+                IF ApplCustLedgEntry.FINDSET THEN
+                  REPEAT
+                    TempAdvBuffer2.RESET;
+                    TempAdvBuffer2.SETCURRENTKEY("Source Type","Source No.");
+                    TempAdvBuffer2.SETRANGE("Source Type",SourceType);
+                    TempAdvBuffer2.SETRANGE("Source No.",SourceNo);
+                    TempAdvBuffer2.SETRANGE("Cust./Vend. Ledg. Entry No.",ApplCustLedgEntry."Entry No.");
+                    TempAdvBuffer2.SETRANGE("Advance Document Type",AdvBuffer."Advance Document Type");
+                    IF TempAdvBuffer2.FIND('-') THEN
+                      REPEAT
+                        TempAdvBuffer2.Correction := AdvBuffer.Correction;
+                        TempAdvBuffer2."Correction by EntryNo" := AdvBuffer."Cust./Vend. Ledg. Entry No.";
+                        TempAdvBuffer2.MODIFY;
+                      UNTIL TempAdvBuffer2.NEXT = 0;
+                  UNTIL ApplCustLedgEntry.NEXT = 0;
+
+                IF CustLedgEntry."Closed by Entry No." <> 0 THEN BEGIN
+                  ApplCustLedgEntry.RESET;
+                  IF ApplCustLedgEntry.GET(CustLedgEntry."Closed by Entry No.") THEN BEGIN
+                    TempAdvBuffer2.RESET;
+                    TempAdvBuffer2.SETCURRENTKEY("Source Type","Source No.");
+                    TempAdvBuffer2.SETRANGE("Source Type",SourceType);
+                    TempAdvBuffer2.SETRANGE("Source No.",SourceNo);
+                    TempAdvBuffer2.SETRANGE("Cust./Vend. Ledg. Entry No.",ApplCustLedgEntry."Entry No.");
+                    TempAdvBuffer2.SETRANGE("Advance Document Type",AdvBuffer."Advance Document Type");
+                    IF TempAdvBuffer2.FIND('-') THEN
+                      REPEAT
+                        TempAdvBuffer2.Correction := AdvBuffer.Correction;
+                        TempAdvBuffer2."Correction by EntryNo" := AdvBuffer."Cust./Vend. Ledg. Entry No.";
+                        TempAdvBuffer2.MODIFY;
+                      UNTIL TempAdvBuffer2.NEXT = 0;
+                  END;
+                END;
+              END;
+            END;
+          END;
+        UNTIL AdvBuffer.NEXT = 0;
+      TempAdvBuffer2.RESET;
+      IF TempAdvBuffer2.FIND('-') THEN
+        REPEAT
+          IF AdvBuffer.GET(TempAdvBuffer2."Source Type",TempAdvBuffer2."Source No.",TempAdvBuffer2."Entry No.") THEN BEGIN
+            AdvBuffer := TempAdvBuffer2;
+            AdvBuffer.MODIFY;
+          END;
+        UNTIL TempAdvBuffer2.NEXT = 0;
+    END;
+
+    PROCEDURE InsertDocBufferLine@67428(CVEntryNo@67420 : Integer;CVPostingDate@67421 : Date;SourceType@67422 : 'Sales,Job,Purchase';SourceNo@67423 : Code[20];VAR AdvBuffer@67424 : Record 67423;TempCustLedgEntry@67425 : TEMPORARY Record 21);
+    BEGIN
+      WITH AdvBuffer DO BEGIN
+        INIT;
+        "Source Type" := SourceType;
+        "Source No." := SourceNo;
+        LastEntryNo := LastEntryNo + 1;
+        "Entry No." := LastEntryNo;
+        "Cust./Vend. Ledg. Entry No." := CVEntryNo;
+        "Cust./Vend. Posting Date" := CVPostingDate;
+        "Document Type" := TempCustLedgEntry."Document Type";
+        "Document No." := TempCustLedgEntry."Document No.";
+        Description := TempCustLedgEntry.Description;
+        Advance := TempCustLedgEntry.Advance;
+        "Advance Document Type" := TempCustLedgEntry."Advance Document Type";
+        "Currency Code" := TempCustLedgEntry."Currency Code";
+        Amount := TempCustLedgEntry.Amount;
+        "Amount (LCY)" := TempCustLedgEntry."Amount (LCY)";
+        "Net Amount" := TempCustLedgEntry."Net Amount";
+        "Net Amount (LCY)" := TempCustLedgEntry."Net Amount (LCY)";
+        "Regulated Amount Payment" := Description = C_AZ001;
+        "Exchange Rate ClosingCredMemo" := Description = C_AZ002;
+        Correction := TempCustLedgEntry.Reversed;
+        "Correction by EntryNo" := TempCustLedgEntry."Reversed by Entry No.";
+        INSERT;
+      END;
+    END;
+
+    PROCEDURE InsertPurchDocBufferLine@67429(CVEntryNo@67420 : Integer;CVPostingDate@67421 : Date;SourceType@67422 : 'Sales,Job,Purchase';SourceNo@67423 : Code[20];VAR AdvBuffer@67424 : Record 67423;TempVendLedgEntry@67425 : TEMPORARY Record 25);
+    BEGIN
+      WITH AdvBuffer DO BEGIN
+        INIT;
+        "Source Type" := SourceType;
+        "Source No." := SourceNo;
+        LastEntryNo := LastEntryNo + 1;
+        "Entry No." := LastEntryNo;
+        "Cust./Vend. Ledg. Entry No." := CVEntryNo;
+        "Cust./Vend. Posting Date" := CVPostingDate;
+        "Document Type" := TempVendLedgEntry."Document Type";
+        "Document No." := TempVendLedgEntry."Document No.";
+        Description := TempVendLedgEntry.Description;
+        Advance := TempVendLedgEntry.Advance;
+        "Advance Document Type" := TempVendLedgEntry."Advance Document Type";
+        "Currency Code" := TempVendLedgEntry."Currency Code";
+        Amount := TempVendLedgEntry.Amount;
+        "Amount (LCY)" := TempVendLedgEntry."Amount (LCY)";
+        "Net Amount" := TempVendLedgEntry."Net Amount";
+        "Net Amount (LCY)" := TempVendLedgEntry."Net Amount (LCY)";
+        "Regulated Amount Payment" := Description = C_AZ001;
+        "Exchange Rate ClosingCredMemo" := Description = C_AZ002;
+        Correction := TempVendLedgEntry.Reversed;
+        "Correction by EntryNo" := TempVendLedgEntry."Reversed by Entry No.";
+        INSERT;
+      END;
+    END;
+
+    PROCEDURE CalcCustPayDebitCreditAmtLCY@67430(VAR CustPar@67420 : Record 18;FromDatePar@67421 : Date;ToDatePar@67422 : Date;VAR DebitAmtLCY@67423 : Decimal;VAR CreditAmtLCY@67424 : Decimal;VAR TotalBalanceLCY@67425 : Decimal);
+    VAR
+      C_AZ001@67426 : TextConst 'DEU=Ja;ENU=Yes';
+    BEGIN
+      IF (FromDatePar <> 0D) AND (ToDatePar <> 0D) THEN
+        CustPar.SETRANGE("Date Filter",FromDatePar,ToDatePar);
+
+      WITH CustPar DO BEGIN
+        IF GETFILTER("Advance Filter") <> '' THEN BEGIN
+          CALCFIELDS("Debit Adv.Payment (LCY)","Credit Adv.Payment (LCY)");
+          IF GETFILTER("Advance Filter") = C_AZ001 THEN BEGIN
+            DebitAmtLCY := DebitAmtLCY + "Debit Adv.Payment (LCY)";
+            CreditAmtLCY := CreditAmtLCY + "Credit Adv.Payment (LCY)";
+            TotalBalanceLCY := TotalBalanceLCY + "Debit Adv.Payment (LCY)" - "Credit Adv.Payment (LCY)";
+          END ELSE BEGIN
+            DebitAmtLCY := DebitAmtLCY - "Debit Adv.Payment (LCY)";
+            CreditAmtLCY := CreditAmtLCY - "Credit Adv.Payment (LCY)";
+            TotalBalanceLCY := TotalBalanceLCY - "Debit Adv.Payment (LCY)" + "Credit Adv.Payment (LCY)";
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE CalcCustLedgEntryPayAmtLCY@67431(VAR CustLedgEntryPar@67420 : Record 21;VAR AmtPar@67421 : Decimal;VAR AmtLCYPar@67422 : Decimal;InclExchangeRate@67423 : Boolean);
+    VAR
+      DtldCustLedgEntryLoc@67424 : Record 379;
+      ApplCustLedgEntryLoc@67425 : Record 21;
+    BEGIN
+      AmtPar := 0;
+      AmtLCYPar := 0;
+
+      ApplCustLedgEntryLoc.RESET;
+      ApplCustLedgEntryLoc.SETCURRENTKEY("Closed by Entry No.");
+      ApplCustLedgEntryLoc.SETRANGE("Closed by Entry No.",CustLedgEntryPar."Entry No.");
+      IF ApplCustLedgEntryLoc.FIND('-') THEN
+        REPEAT
+          IF ApplCustLedgEntryLoc.Advance THEN BEGIN
+            AmtPar += - ApplCustLedgEntryLoc."Closed by Amount";
+            AmtLCYPar += - ApplCustLedgEntryLoc."Closed by Amount (LCY)";
+          END;
+        UNTIL ApplCustLedgEntryLoc.NEXT = 0;
+      IF CustLedgEntryPar."Closed by Entry No." <> 0 THEN BEGIN
+        ApplCustLedgEntryLoc.RESET;
+        IF ApplCustLedgEntryLoc.GET(CustLedgEntryPar."Closed by Entry No.") THEN BEGIN
+          IF ApplCustLedgEntryLoc.Advance THEN BEGIN
+            AmtPar += CustLedgEntryPar."Closed by Amount";
+            AmtLCYPar += CustLedgEntryPar."Closed by Amount (LCY)";
+          END;
+        END;
+      END;
+
+      IF InclExchangeRate THEN BEGIN
+        DtldCustLedgEntryLoc.RESET;
+
+        DtldCustLedgEntryLoc.SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type","Posting Date");
+        DtldCustLedgEntryLoc.SETRANGE("Cust. Ledger Entry No.",CustLedgEntryPar."Entry No.");
+        DtldCustLedgEntryLoc.SETFILTER("Entry Type",'%1|%2',DtldCustLedgEntryLoc."Entry Type"::"Realized Gain",
+          DtldCustLedgEntryLoc."Entry Type"::"Realized Loss");
+        DtldCustLedgEntryLoc.SETFILTER("Posting Date",CustLedgEntryPar.GETFILTER("Date Filter"));
+        DtldCustLedgEntryLoc.SETFILTER("Adv.Inv.Ledg.EntryNo",'<>0');
+        IF DtldCustLedgEntryLoc.FINDSET THEN
+          REPEAT
+            AmtPar += -DtldCustLedgEntryLoc.Amount;
+            AmtLCYPar += -DtldCustLedgEntryLoc."Amount (LCY)";
+          UNTIL DtldCustLedgEntryLoc.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CalcVendPayDebitCreditAmtLCY@67432(VAR VendPar@67420 : Record 23;FromDatePar@67421 : Date;ToDatePar@67422 : Date;VAR DebitAmtLCY@67423 : Decimal;VAR CreditAmtLCY@67424 : Decimal;VAR TotalBalanceLCY@67425 : Decimal);
+    VAR
+      C_AZ001@67426 : TextConst 'DEU=Ja;ENU=Yes';
+    BEGIN
+      IF (FromDatePar <> 0D) AND (ToDatePar <> 0D) THEN
+        VendPar.SETRANGE("Date Filter",FromDatePar,ToDatePar);
+
+      WITH VendPar DO BEGIN
+        IF GETFILTER("Advance Filter") <> '' THEN BEGIN
+          CALCFIELDS("Debit Adv.Payment (LCY)","Credit Adv.Payment (LCY)");
+          IF GETFILTER("Advance Filter") = C_AZ001 THEN BEGIN
+            DebitAmtLCY := DebitAmtLCY + "Debit Adv.Payment (LCY)";
+            CreditAmtLCY := CreditAmtLCY + "Credit Adv.Payment (LCY)";
+            TotalBalanceLCY := TotalBalanceLCY + "Debit Adv.Payment (LCY)" - "Credit Adv.Payment (LCY)";
+          END ELSE BEGIN
+            DebitAmtLCY := DebitAmtLCY - "Debit Adv.Payment (LCY)";
+            CreditAmtLCY := CreditAmtLCY - "Credit Adv.Payment (LCY)";
+            TotalBalanceLCY := TotalBalanceLCY - "Debit Adv.Payment (LCY)" + "Credit Adv.Payment (LCY)";
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE CalcVendLedgEntryPayAmtLCY@67433(VAR VendLedgEntryPar@67420 : Record 25;VAR AmtPar@67421 : Decimal;VAR AmtLCYPar@67422 : Decimal;InclExchangeRate@67423 : Boolean);
+    VAR
+      DtldVendLedgEntryLoc@67424 : Record 380;
+      ApplVendLedgEntryLoc@67425 : Record 25;
+    BEGIN
+      AmtPar := 0;
+      AmtLCYPar := 0;
+
+      ApplVendLedgEntryLoc.RESET;
+      ApplVendLedgEntryLoc.SETCURRENTKEY("Closed by Entry No.");
+      ApplVendLedgEntryLoc.SETRANGE("Closed by Entry No.",VendLedgEntryPar."Entry No.");
+      IF ApplVendLedgEntryLoc.FIND('-') THEN
+        REPEAT
+          IF ApplVendLedgEntryLoc.Advance THEN BEGIN
+            AmtPar += - ApplVendLedgEntryLoc."Closed by Amount";
+            AmtLCYPar += - ApplVendLedgEntryLoc."Closed by Amount (LCY)";
+          END;
+        UNTIL ApplVendLedgEntryLoc.NEXT = 0;
+      IF VendLedgEntryPar."Closed by Entry No." <> 0 THEN BEGIN
+        ApplVendLedgEntryLoc.RESET;
+        IF ApplVendLedgEntryLoc.GET(VendLedgEntryPar."Closed by Entry No.") THEN BEGIN
+          IF ApplVendLedgEntryLoc.Advance THEN BEGIN
+            AmtPar += VendLedgEntryPar."Closed by Amount";
+            AmtLCYPar += VendLedgEntryPar."Closed by Amount (LCY)";
+          END;
+        END;
+      END;
+
+      IF InclExchangeRate THEN BEGIN
+        DtldVendLedgEntryLoc.RESET;
+        DtldVendLedgEntryLoc.SETCURRENTKEY("Vendor Ledger Entry No.","Entry Type","Posting Date");
+        DtldVendLedgEntryLoc.SETRANGE("Vendor Ledger Entry No.",VendLedgEntryPar."Entry No.");
+        DtldVendLedgEntryLoc.SETFILTER("Entry Type",'%1|%2',DtldVendLedgEntryLoc."Entry Type"::"Realized Gain",
+          DtldVendLedgEntryLoc."Entry Type"::"Realized Loss");
+        DtldVendLedgEntryLoc.SETFILTER("Posting Date",VendLedgEntryPar.GETFILTER("Date Filter"));
+        DtldVendLedgEntryLoc.SETFILTER("Adv.Inv.Ledg.EntryNo",'<>0');
+        IF DtldVendLedgEntryLoc.FINDSET THEN
+          REPEAT
+            AmtPar += -DtldVendLedgEntryLoc.Amount;
+            AmtLCYPar += -DtldVendLedgEntryLoc."Amount (LCY)";
+          UNTIL DtldVendLedgEntryLoc.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateSalesInvoicesForAdvPlan@67434(VAR advPlanLineVar@67420 : Record 67420;VAR advInvoiceNoVar@67421 : Code[20];VAR advInvCounterVar@67422 : Integer);
+    VAR
+      salesHeaderLoc@67423 : Record 36;
+      salesLineLoc@67424 : Record 37;
+      advPlanLineLoc@67425 : Record 67420;
+      jobLoc@67426 : Record 167;
+      orderHeadLoc@67427 : Record 36;
+      custLedgEntryLoc@67429 : Record 21;
+      salesInvHeaderLoc@67431 : Record 112;
+      NextLineNoLoc@67428 : Integer;
+      CumTotalAmtLoc@67430 : Decimal;
+      CreateSalesHeaderLoc@67432 : Boolean;
+      firstCumulateLineLoc@67433 : Boolean;
+    BEGIN
+      // start az13.mz
+      salesHeaderLoc.INIT;  //New SalesHeader, blank it for testing if it has been created
+      // start az021.mz
+      IF advInvoiceNoVar <> '' THEN BEGIN
+        salesHeaderLoc.GET(salesHeaderLoc."Document Type"::Invoice,advInvoiceNoVar);
+        IF advPlanLineVar."Payment Terms Code" <> salesHeaderLoc."Payment Terms Code" THEN BEGIN
+          salesHeaderLoc.VALIDATE("Payment Terms Code",advPlanLineVar."Payment Terms Code");
+          salesHeaderLoc.MODIFY(TRUE);
+        END;
+        SaveSalesHeader := salesHeaderLoc;
+        CreateSalesHeaderLoc := FALSE;
+        NextLineNoLoc := 10000;
+
+        salesLineLoc.RESET;
+        salesLineLoc.SETRANGE("Document Type",salesLineLoc."Document Type"::Invoice);
+        salesLineLoc.SETRANGE("Document No.",advInvoiceNoVar);
+        IF salesLineLoc.FINDLAST THEN
+          NextLineNoLoc := salesLineLoc."Line No." + 10000;
+      END ELSE
+        CreateSalesHeaderLoc := TRUE;
+
+
+      advPlanLineLoc.RESET;
+      advPlanLineLoc.COPYFILTERS(advPlanLineVar);
+      IF advPlanLineVar.FINDSET THEN REPEAT
+        advPlanLineLoc := advPlanLineVar;
+        advPlanLineLoc.MARK(TRUE);
+      UNTIL advPlanLineVar.NEXT = 0;
+      advPlanLineLoc.MARKEDONLY(TRUE);
+
+      IF advPlanLineLoc.FINDSET THEN REPEAT
+        advPlanLineLoc.CALCFIELDS("Refer to Sales");
+        advPlanLineLoc.TESTFIELD("Refer to Sales", FALSE);
+        advPlanLineLoc.TESTFIELD("Advance Invoice No.", '');
+        IF NOT firstCumulateLineLoc THEN BEGIN
+          firstCumulateLineLoc := advPlanLineLoc."Cumulative Advance"
+        END ELSE BEGIN
+          IF advPlanLineLoc."Cumulative Advance" THEN
+            advPlanLineLoc."Cumulative Advance" := FALSE;
+        END;
+        // stop az021.mz
+
+        IF advPlanLineLoc."Source Type" = advPlanLineLoc."Source Type"::Sales THEN BEGIN
+          orderHeadLoc.GET(orderHeadLoc."Document Type"::Order,advPlanLineLoc."Source No.");
+        END ELSE BEGIN
+          jobLoc.GET(advPlanLineLoc."Source No.");
+        END;
+        // start az021.mz
+        IF CreateSalesHeaderLoc THEN BEGIN
+        // stop az021.mz
+          IF (SaveSalesHeader."No." <> '') AND // salesHeader has been inserted
+             (SaveSalesHeader."Bill-to Customer No." = advPlanLineLoc."Source Account No.") AND
+             (SaveSalesHeader."Adv. Source No." = advPlanLineLoc."Source No.") AND
+             // start az021.mz
+             (SaveSalesHeader."Payment Terms Code" = advPlanLineLoc."Payment Terms Code") AND
+             (SaveSalesHeader."Posting Date" = advPlanLineLoc."Date of Invoice")
+             // stop az021.mz
+          THEN BEGIN
+            //use the same SalesHeader
+            salesHeaderLoc := SaveSalesHeader;
+            // start az017.mz
+            NextLineNoLoc := SaveLastEntryNo;
+            // stop az017.mz
+          END ELSE BEGIN
+            salesHeaderLoc.INIT;
+            salesHeaderLoc."Document Type" := salesHeaderLoc."Document Type"::Invoice;
+            salesHeaderLoc.Advance := TRUE;
+            salesHeaderLoc."Advance Document Type" := salesHeaderLoc."Advance Document Type"::AdvInvoice;
+            salesHeaderLoc."No." := '';
+            salesHeaderLoc.INSERT(TRUE);
+            IF advPlanLineLoc."Date of Invoice" <> 0D THEN
+              salesHeaderLoc."Posting Date" := advPlanLineLoc."Date of Invoice";
+            IF salesHeaderLoc."Posting Date" = 0D THEN
+              salesHeaderLoc."Posting Date" := WORKDATE;
+
+            IF advPlanLineLoc."Source Type" = advPlanLineLoc."Source Type"::Job THEN BEGIN
+              salesHeaderLoc.VALIDATE("Sell-to Customer No.", jobLoc."Bill-to Customer No.");
+              salesHeaderLoc.VALIDATE("Adv. Source Type", salesHeaderLoc."Adv. Source Type"::Job);
+              salesHeaderLoc.VALIDATE("Adv. Source No.", advPlanLineLoc."Source No.");
+            END ELSE BEGIN
+              salesHeaderLoc.VALIDATE("Adv. Source Type", salesHeaderLoc."Adv. Source Type"::Sales);
+              salesHeaderLoc.VALIDATE("Adv. Source No.", advPlanLineLoc."Source No.");
+            END;
+            // start az020.mz
+            IF advPlanLineLoc."Date of Invoice" <> 0D THEN
+              salesHeaderLoc."Posting Date" := advPlanLineLoc."Date of Invoice";
+            // stop az020.mz
+            // start az018.mz
+            salesHeaderLoc.VALIDATE("Posting Date");
+            // stop az018.mz
+
+            IF salesHeaderLoc."Payment Terms Code" <> advPlanLineLoc."Payment Terms Code" THEN
+              salesHeaderLoc.VALIDATE("Payment Terms Code", advPlanLineLoc."Payment Terms Code");
+            IF advPlanLineLoc."Prices Including VAT" <> salesHeaderLoc."Prices Including VAT" THEN
+              salesHeaderLoc."Prices Including VAT" := advPlanLineLoc."Prices Including VAT";
+
+            salesHeaderLoc.MODIFY(TRUE);
+            NextLineNoLoc := 10000;
+            AdvInvoicesCounter := AdvInvoicesCounter + 1;
+            SaveSalesHeader := salesHeaderLoc;
+          END;
+        // start az021.mz
+        END;
+
+        IF advPlanLineLoc."Cumulative Advance" THEN BEGIN
+          CumTotalAmtLoc := advPlanLineLoc."Adv. Amount";
+          custLedgEntryLoc.SETCURRENTKEY(
+            "Customer No.","Advance Document Type",Advance,"Adv. Source Type","Adv. Source No.","Posting Date");
+            custLedgEntryLoc.SETRANGE("Customer No.",salesHeaderLoc."Bill-to Customer No.");
+          custLedgEntryLoc.SETRANGE("Advance Document Type",custLedgEntryLoc."Advance Document Type"::AdvInvoice);
+          custLedgEntryLoc.SETRANGE(Advance,TRUE);
+          IF salesHeaderLoc."Adv. Source Type" = salesHeaderLoc."Adv. Source Type"::Sales THEN
+            custLedgEntryLoc.SETRANGE("Adv. Source Type",custLedgEntryLoc."Adv. Source Type"::Sales)
+          ELSE
+            custLedgEntryLoc.SETRANGE("Adv. Source Type",custLedgEntryLoc."Adv. Source Type"::Job);
+          custLedgEntryLoc.SETRANGE("Adv. Source No.",salesHeaderLoc."Adv. Source No.");
+          IF custLedgEntryLoc.FINDSET(FALSE,FALSE) THEN REPEAT
+            custLedgEntryLoc.CALCFIELDS(Amount,"Amount Credit");
+            IF ((custLedgEntryLoc.Amount - custLedgEntryLoc."Amount Credit") > 0) AND
+               (salesInvHeaderLoc.GET(custLedgEntryLoc."Document No."))
+            THEN BEGIN
+              salesInvHeaderLoc.CALCFIELDS(Amount);
+              advPlanLineLoc."Adv. Amount" := salesInvHeaderLoc.Amount;
+              // Start PSA002.psc
+              IF IncludeCumulativeAdvPlEntryInSalesInvoice(salesInvHeaderLoc, advPlanLineLoc, custLedgEntryLoc) THEN BEGIN
+              // Stop PSA002.psc
+                CumTotalAmtLoc += salesInvHeaderLoc.Amount;
+                TransferAdvPlanToSalesLine(salesHeaderLoc,advPlanLineLoc,NextLineNoLoc,FALSE);
+              // Start PSA002.psc
+              END;
+              // Stop PSA002.psc
+            END;
+          UNTIL custLedgEntryLoc.NEXT = 0;
+          advPlanLineLoc."Adv. Amount" := CumTotalAmtLoc;
+          TransferAdvPlanToSalesLine(salesHeaderLoc,advPlanLineLoc,NextLineNoLoc,TRUE);
+        END ELSE
+        // Start PSA002.psc
+          BEGIN
+            CreateSalesLinesForCorrectedAdvPayments(salesHeaderLoc, advPlanLineLoc, NextLineNoLoc);
+        // Stop PSA002.psc
+            TransferAdvPlanToSalesLine(salesHeaderLoc,advPlanLineLoc,NextLineNoLoc,TRUE);
+        // Start PSA002.psc
+        END;
+        // Stop PSA002.psc
+      UNTIL advPlanLineLoc.NEXT = 0;
+
+      // stop az021.mz
+
+      advInvCounterVar := AdvInvoicesCounter;
+      IF AdvInvoicesCounter = 1 THEN
+        advInvoiceNoVar := salesHeaderLoc."No.";
+
+      // stop az13.mz
+    END;
+
+    LOCAL PROCEDURE TransferAdvPlanToSalesLine@67444(SalesHeaderPar@67420 : Record 36;AdvPlanLinePar@67423 : Record 67420;VAR NextLineNoVar@67421 : Integer;TotalLinePar@67422 : Boolean);
+    VAR
+      salesLineLoc@67424 : Record 37;
+    BEGIN
+      // start az021.mz
+      WITH salesLineLoc DO BEGIN
+        INIT;
+        "Document Type" := SalesHeaderPar."Document Type";
+        "Document No." := SalesHeaderPar."No.";
+        "Line No." := NextLineNoVar;
+        NextLineNoVar := NextLineNoVar + 10000;
+        salesLineLoc.INSERT(TRUE);
+        SaveLastEntryNo := NextLineNoVar;
+        VALIDATE(Type, Type::"G/L Account");   // this is incl. finding SalesLineLoc."No."
+        Description := COPYSTR(AdvPlanLinePar.Description, 1, MAXSTRLEN(Description));
+        IF NOT TotalLinePar THEN BEGIN
+          // Start PSA002.psc
+          "Cum. Adv. Pl. Entry No." := CumAdvPlanEntry."Entry No.";
+          Description := COPYSTR(CumAdvPlanEntry.Description, 1, MAXSTRLEN(Description));
+          // Stop PSA002.psc
+          salesLineLoc.VALIDATE("Unit Price", AdvPlanLinePar."Adv. Amount" * -1);
+        END ELSE BEGIN
+          "Entry No. Planning Entry" := AdvPlanLinePar."Entry No.";
+          salesLineLoc.VALIDATE("Unit Price", AdvPlanLinePar."Adv. Amount");
+        END;
+        salesLineLoc."Adv. Source Type" := AdvPlanLinePar."Source Type";
+        salesLineLoc."Adv. Source No." := AdvPlanLinePar."Source No.";
+        "Job No." := AdvPlanLinePar."Job No.";
+        //start psa001.mr
+        salesLineLoc."Phase Code" := AdvPlanLinePar."Phase Code";
+        salesLineLoc."Task Code" := AdvPlanLinePar."Task Code";
+        salesLineLoc."Step Code" := AdvPlanLinePar."Step Code";
+        salesLineLoc.VALIDATE("Work Package Code", AdvPlanLinePar."Work Package Code");
+        //stop psa001.mr
+        // Todo Task No
+        IF AdvPlanLinePar."Dimension Set ID" <> 0 THEN BEGIN
+          "Shortcut Dimension 1 Code" := AdvPlanLinePar."Shortcut Dimension 1 Code";
+          "Shortcut Dimension 2 Code" := AdvPlanLinePar."Shortcut Dimension 2 Code";
+          VALIDATE("Dimension Set ID",AdvPlanLinePar."Dimension Set ID");
+        END;
+
+        MODIFY(TRUE);
+      END;
+      // stop az021.mz
+    END;
+
+    PROCEDURE CreatePurchInvoicesForAdvPlan@67435(VAR advPlanLineVar@67420 : Record 67420;VAR advInvoiceNoVar@67421 : Code[20];VAR advInvCounterVar@67422 : Integer);
+    VAR
+      purchHeaderLoc@67423 : Record 38;
+      purchLineLoc@67424 : Record 39;
+      advPlanLineLoc@67425 : Record 67420;
+      jobLoc@67426 : Record 167;
+      orderHeadLoc@67427 : Record 38;
+      vendLedgEntryLoc@67429 : Record 25;
+      purchInvHeaderLoc@67431 : Record 122;
+      NextLineNoLoc@67428 : Integer;
+      CumTotalAmtLoc@67430 : Decimal;
+      CreatePurchHeaderLoc@67432 : Boolean;
+      firstCumulateLineLoc@67433 : Boolean;
+    BEGIN
+      // start az13.mz
+      purchHeaderLoc.INIT;  //New PurchHeader, blank it for testing if it has been created
+
+      // start az021.mz
+      IF advInvoiceNoVar <> '' THEN BEGIN
+        purchHeaderLoc.GET(purchHeaderLoc."Document Type"::Invoice,advInvoiceNoVar);
+        IF advPlanLineVar."Payment Terms Code" <> purchHeaderLoc."Payment Terms Code" THEN BEGIN
+          purchHeaderLoc.VALIDATE("Payment Terms Code",advPlanLineVar."Payment Terms Code");
+          purchHeaderLoc.MODIFY(TRUE);
+        END;
+        SavePurchHeader := purchHeaderLoc;
+        CreatePurchHeaderLoc := FALSE;
+        NextLineNoLoc := 10000;
+
+        purchLineLoc.RESET;
+        purchLineLoc.SETRANGE("Document Type",purchLineLoc."Document Type"::Invoice);
+        purchLineLoc.SETRANGE("Document No.",advInvoiceNoVar);
+        IF purchLineLoc.FINDLAST THEN
+          NextLineNoLoc := purchLineLoc."Line No." + 10000;
+      END ELSE
+        CreatePurchHeaderLoc := TRUE;
+
+      advPlanLineLoc.RESET;
+      advPlanLineLoc.COPYFILTERS(advPlanLineVar);
+      IF advPlanLineVar.FINDSET THEN REPEAT
+        advPlanLineLoc := advPlanLineVar;
+        advPlanLineLoc.MARK(TRUE);
+      UNTIL advPlanLineVar.NEXT = 0;
+      advPlanLineLoc.MARKEDONLY(TRUE);
+
+      IF advPlanLineLoc.FINDSET THEN REPEAT
+        advPlanLineLoc.CALCFIELDS("Refer to Purchase");
+        advPlanLineLoc.TESTFIELD("Refer to Purchase", FALSE);
+        advPlanLineLoc.TESTFIELD("Advance Invoice No.", '');
+        IF NOT firstCumulateLineLoc THEN BEGIN
+          firstCumulateLineLoc := advPlanLineLoc."Cumulative Advance"
+        END ELSE BEGIN
+          IF advPlanLineLoc."Cumulative Advance" THEN
+            advPlanLineLoc."Cumulative Advance" := FALSE;
+        END;
+        // stop az021.mz
+
+        orderHeadLoc.GET(orderHeadLoc."Document Type"::Order,advPlanLineLoc."Source No.");
+        // start az021.mz
+        IF CreatePurchHeaderLoc THEN BEGIN
+        // stop az021.mz
+          IF (SavePurchHeader."No." <> '') AND // PurchHeader has been inserted
+             (SavePurchHeader."Pay-to Vendor No." = advPlanLineLoc."Source Account No.") AND
+             (SavePurchHeader."Adv. Source No." = advPlanLineLoc."Source No.") AND
+             // start az021.mz
+             (SavePurchHeader."Payment Terms Code" = advPlanLineLoc."Payment Terms Code") AND
+             (SavePurchHeader."Posting Date" = advPlanLineLoc."Date of Invoice")
+             // stop az021.mz
+          THEN BEGIN
+            //use the same PurchHeader
+            purchHeaderLoc := SavePurchHeader;
+            // start az017.mz
+            NextLineNoLoc := SaveLastEntryNo;
+            // stop az017.mz
+
+          END ELSE BEGIN
+            purchHeaderLoc.INIT;
+            purchHeaderLoc."Document Type" := purchHeaderLoc."Document Type"::Invoice;
+            purchHeaderLoc.Advance := TRUE;
+            purchHeaderLoc."Advance Document Type" := purchHeaderLoc."Advance Document Type"::AdvInvoice;
+            purchHeaderLoc."No." := '';
+            purchHeaderLoc.INSERT(TRUE);
+            IF advPlanLineLoc."Date of Invoice" <> 0D THEN
+              purchHeaderLoc."Posting Date" := advPlanLineLoc."Date of Invoice";
+            IF purchHeaderLoc."Posting Date" = 0D THEN
+              purchHeaderLoc."Posting Date" := WORKDATE;
+
+            purchHeaderLoc.VALIDATE("Adv. Source Type", purchHeaderLoc."Adv. Source Type"::Purchase);
+            purchHeaderLoc.VALIDATE("Adv. Source No.", advPlanLineLoc."Source No.");
+            // start az020.mz
+            IF advPlanLineLoc."Date of Invoice" <> 0D THEN
+              purchHeaderLoc."Posting Date" := advPlanLineLoc."Date of Invoice";
+            purchHeaderLoc.VALIDATE("Posting Date");
+            // stop az020.mz
+
+            IF purchHeaderLoc."Payment Terms Code" <> advPlanLineLoc."Payment Terms Code" THEN
+              purchHeaderLoc.VALIDATE("Payment Terms Code", advPlanLineLoc."Payment Terms Code");
+            IF advPlanLineLoc."Prices Including VAT" <> purchHeaderLoc."Prices Including VAT" THEN
+              purchHeaderLoc."Prices Including VAT" := advPlanLineLoc."Prices Including VAT";
+
+            purchHeaderLoc.MODIFY(TRUE);
+            NextLineNoLoc := 10000;
+            AdvInvoicesCounter := AdvInvoicesCounter + 1;
+            SavePurchHeader := purchHeaderLoc;
+          END;
+        // start az021.mz
+        END;
+        IF advPlanLineLoc."Cumulative Advance" THEN BEGIN
+          CumTotalAmtLoc := advPlanLineLoc."Adv. Amount";
+          vendLedgEntryLoc.SETCURRENTKEY(
+            "Vendor No.","Advance Document Type",Advance,"Adv. Source Type","Adv. Source No.","Posting Date");
+            vendLedgEntryLoc.SETRANGE("Vendor No.",purchHeaderLoc."Pay-to Vendor No.");
+          vendLedgEntryLoc.SETRANGE("Advance Document Type",vendLedgEntryLoc."Advance Document Type"::AdvInvoice);
+          vendLedgEntryLoc.SETRANGE(Advance,TRUE);
+          vendLedgEntryLoc.SETRANGE("Adv. Source Type",vendLedgEntryLoc."Adv. Source Type"::Purchase);
+          vendLedgEntryLoc.SETRANGE("Adv. Source No.",purchHeaderLoc."Adv. Source No.");
+          IF vendLedgEntryLoc.FINDSET(FALSE,FALSE) THEN REPEAT
+            vendLedgEntryLoc.CALCFIELDS(Amount,"Amount Credit");
+            IF ((vendLedgEntryLoc.Amount - vendLedgEntryLoc."Amount Credit") < 0) AND
+               (purchInvHeaderLoc.GET(vendLedgEntryLoc."Document No."))
+            THEN BEGIN
+              purchInvHeaderLoc.CALCFIELDS(Amount);
+              advPlanLineLoc."Adv. Amount" := purchInvHeaderLoc.Amount;
+              CumTotalAmtLoc += purchInvHeaderLoc.Amount;
+              TransferAdvPlanToPurchLine(purchHeaderLoc,advPlanLineLoc,NextLineNoLoc,FALSE);
+            END;
+          UNTIL vendLedgEntryLoc.NEXT = 0;
+          advPlanLineLoc."Adv. Amount" := CumTotalAmtLoc;
+          TransferAdvPlanToPurchLine(purchHeaderLoc,advPlanLineLoc,NextLineNoLoc,TRUE);
+        END ELSE
+          TransferAdvPlanToPurchLine(purchHeaderLoc,advPlanLineLoc,NextLineNoLoc,TRUE);
+      UNTIL advPlanLineLoc.NEXT = 0;
+      // stop az021.mz
+
+      advInvCounterVar := AdvInvoicesCounter;
+      IF AdvInvoicesCounter = 1 THEN
+        advInvoiceNoVar := purchHeaderLoc."No.";
+      // stop az13.mz
+    END;
+
+    LOCAL PROCEDURE TransferAdvPlanToPurchLine@67445(PurchHeaderPar@67420 : Record 38;AdvPlanLinePar@67423 : Record 67420;VAR NextLineNoVar@67421 : Integer;TotalLinePar@67422 : Boolean);
+    VAR
+      purchLineLoc@67424 : Record 39;
+    BEGIN
+      // start az021.mz
+      WITH purchLineLoc DO BEGIN
+        INIT;
+        "Document Type" := PurchHeaderPar."Document Type";
+        "Document No." := PurchHeaderPar."No.";
+        "Line No." := NextLineNoVar;
+        NextLineNoVar := NextLineNoVar + 10000;
+        INSERT(TRUE);
+        // start az017.mz
+        SaveLastEntryNo := NextLineNoVar;
+        // stop az017.mz
+        VALIDATE(Type, Type::"G/L Account");   // this is incl. finding SalesLineLoc."No."
+        Description := COPYSTR(AdvPlanLinePar.Description, 1, MAXSTRLEN(Description));
+        IF NOT TotalLinePar THEN BEGIN
+          VALIDATE("Direct Unit Cost", AdvPlanLinePar."Adv. Amount" * -1);
+        END ELSE BEGIN
+          "Entry No. Planning Entry" := AdvPlanLinePar."Entry No.";
+          VALIDATE("Direct Unit Cost", AdvPlanLinePar."Adv. Amount");
+        END;
+        "Adv. Source Type" := AdvPlanLinePar."Source Type";
+        "Adv. Source No." := AdvPlanLinePar."Source No.";
+        "Job No." := AdvPlanLinePar."Job No.";
+        //start psa001.mr
+        "Phase Code" := AdvPlanLinePar."Phase Code";
+        "Task Code" := AdvPlanLinePar."Task Code";
+        "Step Code" := AdvPlanLinePar."Step Code";
+        VALIDATE("Work Package Code", AdvPlanLinePar."Work Package Code");
+        //stop psa001.mr
+        // Todo Task No
+        IF AdvPlanLinePar."Dimension Set ID" <> 0 THEN BEGIN
+          "Shortcut Dimension 1 Code" := AdvPlanLinePar."Shortcut Dimension 1 Code";
+          "Shortcut Dimension 2 Code" := AdvPlanLinePar."Shortcut Dimension 2 Code";
+          VALIDATE("Dimension Set ID",AdvPlanLinePar."Dimension Set ID");
+        END;
+
+        MODIFY(TRUE);
+      END;
+      // stop az021.mz
+    END;
+
+    PROCEDURE CheckAdvAmount@67436(SourceTypePar@67420 : 'Sales,Job,Purchase';SourceNoPar@67421 : Code[20];ActAdvAmtPar@67422 : Decimal;ActCurrCodePar@67423 : Code[10];ActCurrFactorPar@67424 : Decimal) : Boolean;
+    VAR
+      SalesSetupLoc@67425 : Record 311;
+      PurchSetupLoc@67426 : Record 312;
+      SalesHeaderLoc@67427 : Record 36;
+      SalesHeaderArchLoc@67428 : Record 5107;
+      PurchHeaderLoc@67429 : Record 38;
+      PurchHeaderArchLoc@67430 : Record 5109;
+      JobLoc@67431 : Record 167;
+      CustLedgEntryLoc@67432 : Record 21;
+      VendLedgEntryLoc@67433 : Record 25;
+      CurrencyLoc@67434 : Record 4;
+      CurrencyExchangeRateLoc@67435 : Record 330;
+      TotalAmtOrderLoc@67436 : Decimal;
+      TotalNetAmtOrderLoc@67437 : Decimal;
+      TotalAmtAdvLoc@67438 : Decimal;
+      TotalNetAmtAdvLoc@67439 : Decimal;
+      BaseCurrCodeLoc@67440 : Code[10];
+      BaseCurrFactLoc@67441 : Decimal;
+    BEGIN
+      // start az014.mz
+      IF SourceNoPar = '' THEN
+        EXIT;
+
+      SalesSetupLoc.GET;
+      PurchSetupLoc.GET;
+      IF SourceTypePar = SourceTypePar::Purchase THEN BEGIN
+        IF NOT PurchSetupLoc."Message Adv.Amt > Order Amt" THEN
+          EXIT;
+      END ELSE BEGIN
+        IF NOT SalesSetupLoc."Message Adv.Amt > Order Amt" THEN
+          EXIT;
+      END;
+
+      TotalAmtOrderLoc := 0;
+      TotalNetAmtOrderLoc := 0;
+      TotalAmtAdvLoc := 0;
+      TotalNetAmtAdvLoc := 0;
+      // BasisBetrag ermitteln
+      CASE SourceTypePar OF
+        SourceTypePar::Sales:
+          BEGIN
+            IF SalesHeaderLoc.GET(SalesHeaderLoc."Document Type"::Order,SourceNoPar) THEN BEGIN
+              CalcSalesAmount(SalesHeaderLoc,TotalNetAmtOrderLoc,TotalAmtOrderLoc);
+              BaseCurrCodeLoc := SalesHeaderLoc."Currency Code";
+              BaseCurrFactLoc := SalesHeaderLoc."Currency Factor";
+            END ELSE BEGIN
+              SalesHeaderArchLoc.RESET;
+              SalesHeaderArchLoc.SETRANGE("Document Type",SalesHeaderArchLoc."Document Type"::Order);
+              SalesHeaderArchLoc.SETRANGE("No.",SourceNoPar);
+              IF SalesHeaderArchLoc.FINDLAST THEN BEGIN
+                TotalAmtOrderLoc := SalesHeaderArchLoc."Amount Including VAT";
+                TotalNetAmtOrderLoc := SalesHeaderArchLoc.Amount;
+                BaseCurrCodeLoc := SalesHeaderArchLoc."Currency Code";
+                BaseCurrFactLoc := SalesHeaderArchLoc."Currency Factor";
+              END;
+            END;
+          END;
+        SourceTypePar::Job:
+          BEGIN
+            IF JobLoc.GET(SourceNoPar) THEN BEGIN
+              // Standard
+              //start psa001.mr
+              //CalcJobAmount(JobLoc,TotalNetAmtOrderLoc,TotalAmtOrderLoc);
+
+              JobLoc.CALCFIELDS("Active Job Budget Name","Active Version No.");
+              JobLoc.SETFILTER("PSP Job-Version Filter",JobLoc."Active Version No.");
+              JobLoc.SETFILTER("PSP Job-Budgetfilter",JobLoc."Active Job Budget Name");
+              JobLoc.SETFILTER("Ignore Inv. Plan Filter", '%1', FALSE);
+              JobLoc.CALCFIELDS("Budgeted Price PSP (ICY)");
+
+              TotalNetAmtOrderLoc := JobLoc."Budgeted Price PSP (ICY)";
+              BaseCurrCodeLoc := JobLoc."Invoice Currency Code";
+              BaseCurrFactLoc := JobLoc."Invoice Currency Factor";
+              //stop psa001.mr
+            END;
+          END;
+        SourceTypePar::Purchase:
+          BEGIN
+            IF PurchHeaderLoc.GET(PurchHeaderLoc."Document Type"::Order,SourceNoPar) THEN BEGIN
+              CalcPurchaseAmount(PurchHeaderLoc,TotalNetAmtOrderLoc,TotalAmtOrderLoc);
+              BaseCurrCodeLoc := PurchHeaderLoc."Currency Code";
+              BaseCurrFactLoc := PurchHeaderLoc."Currency Factor";
+            END ELSE BEGIN
+              PurchHeaderArchLoc.RESET;
+              PurchHeaderArchLoc.SETRANGE("Document Type",PurchHeaderArchLoc."Document Type"::Order);
+              PurchHeaderArchLoc.SETRANGE("No.",SourceNoPar);
+              IF PurchHeaderArchLoc.FINDLAST THEN BEGIN
+                TotalAmtOrderLoc := PurchHeaderArchLoc."Amount Including VAT";
+                TotalNetAmtOrderLoc := PurchHeaderArchLoc.Amount;
+                BaseCurrCodeLoc := PurchHeaderArchLoc."Currency Code";
+                BaseCurrFactLoc := PurchHeaderArchLoc."Currency Factor";
+              END;
+
+            END;
+          END;
+      END;
+      // bisherige Anzahlungen zusammenaddieren
+      CASE SourceTypePar OF
+        SourceTypePar::Sales,SourceTypePar::Job:
+          BEGIN
+            CustLedgEntryLoc.SETCURRENTKEY("Adv. Source No.","Adv. Source Type","Posting Date");
+            CustLedgEntryLoc.SETRANGE(Advance,TRUE);
+            CustLedgEntryLoc.SETRANGE("Adv. Source Type",SourceTypePar);
+            CustLedgEntryLoc.SETRANGE("Adv. Source No.",SourceNoPar);
+            CustLedgEntryLoc.SETRANGE("Advance Document Type",CustLedgEntryLoc."Advance Document Type"::AdvInvoice,CustLedgEntryLoc."Advance Document Type"::"AdvCredit Memo");
+            IF CustLedgEntryLoc.FINDSET(FALSE,FALSE) THEN REPEAT
+              CustLedgEntryLoc.CALCFIELDS(Amount,"Amount (LCY)","Net Amount","Net Amount (LCY)");
+              IF (BaseCurrCodeLoc <> CustLedgEntryLoc."Currency Code") THEN BEGIN
+                IF BaseCurrCodeLoc <> '' THEN
+                  CustLedgEntryLoc."Net Amount" := CurrencyExchangeRateLoc.ExchangeAmtLCYToFCYOnlyFactor(CustLedgEntryLoc."Net Amount (LCY)",BaseCurrFactLoc)
+                ELSE
+                  CustLedgEntryLoc."Net Amount" := CustLedgEntryLoc."Net Amount (LCY)";
+              END;
+              TotalNetAmtAdvLoc += CustLedgEntryLoc."Net Amount";
+            UNTIL CustLedgEntryLoc.NEXT = 0;
+          END;
+        SourceTypePar::Purchase:
+          BEGIN
+            VendLedgEntryLoc.SETCURRENTKEY("Adv. Source No.","Adv. Source Type","Posting Date");
+            VendLedgEntryLoc.SETRANGE(Advance,TRUE);
+            VendLedgEntryLoc.SETRANGE("Adv. Source Type",VendLedgEntryLoc."Adv. Source Type"::Purchase);
+            VendLedgEntryLoc.SETRANGE("Adv. Source No.",SourceNoPar);
+            VendLedgEntryLoc.SETRANGE("Advance Document Type",VendLedgEntryLoc."Advance Document Type"::AdvInvoice,VendLedgEntryLoc."Advance Document Type"::"AdvCredit Memo");
+            IF VendLedgEntryLoc.FINDSET(FALSE,FALSE) THEN REPEAT
+              VendLedgEntryLoc.CALCFIELDS(Amount,"Amount (LCY)","Net Amount","Net Amount (LCY)");
+              IF (BaseCurrCodeLoc <> VendLedgEntryLoc."Currency Code") THEN BEGIN
+                IF BaseCurrCodeLoc <> '' THEN
+                  VendLedgEntryLoc."Net Amount" := CurrencyExchangeRateLoc.ExchangeAmtLCYToFCYOnlyFactor(VendLedgEntryLoc."Net Amount (LCY)",BaseCurrFactLoc)
+                ELSE
+                  VendLedgEntryLoc."Net Amount" := VendLedgEntryLoc."Net Amount (LCY)";
+              END;
+              TotalNetAmtAdvLoc += VendLedgEntryLoc."Net Amount";
+            UNTIL VendLedgEntryLoc.NEXT = 0;
+            TotalNetAmtAdvLoc := TotalNetAmtAdvLoc * -1; // Vorzeichen rausnehmen
+          END;
+      END;
+
+      // aktueller Betrag
+      IF ActAdvAmtPar <> 0 THEN BEGIN
+        IF (ActCurrCodePar <> BaseCurrCodeLoc) THEN BEGIN
+          IF (ActCurrCodePar <> '') THEN BEGIN
+            ActAdvAmtPar := CurrencyExchangeRateLoc.ExchangeAmtFCYToLCY(TODAY,ActCurrCodePar,ActAdvAmtPar,ActCurrFactorPar);
+          END;
+          IF (BaseCurrCodeLoc <> '') THEN BEGIN
+            ActAdvAmtPar := CurrencyExchangeRateLoc.ExchangeAmtLCYToFCY(TODAY,BaseCurrCodeLoc,ActAdvAmtPar,BaseCurrFactLoc);
+          END;
+        END;
+        TotalNetAmtAdvLoc += ActAdvAmtPar;
+      END;
+      IF NOT CurrencyLoc.GET(BaseCurrCodeLoc) THEN
+        CurrencyLoc.InitRoundingPrecision;
+      TotalNetAmtAdvLoc := ROUND(TotalNetAmtAdvLoc,CurrencyLoc."Invoice Rounding Precision");
+      TotalNetAmtOrderLoc := ROUND(TotalNetAmtOrderLoc,CurrencyLoc."Invoice Rounding Precision");
+      IF (TotalNetAmtAdvLoc > TotalNetAmtOrderLoc) AND GUIALLOWED THEN BEGIN
+        IF CONFIRM(C_AZAdvAmtLargerOrderAmt, TRUE,FORMAT(TotalNetAmtAdvLoc) + ' ' + BaseCurrCodeLoc,FORMAT(TotalNetAmtOrderLoc) + ' ' + BaseCurrCodeLoc) THEN
+          EXIT(TRUE);
+      END;
+
+      // stop az014.mz
+    END;
+
+    PROCEDURE CalcJobAmount@67437(JobPar@67420 : Record 167;VAR Amount@67421 : Decimal;VAR AmountInclVAT@67422 : Decimal);
+    VAR
+      JobTaskLoc@67423 : Record 1001;
+    BEGIN
+      // start kvs001.mz
+      JobTaskLoc.RESET;
+      JobTaskLoc.SETRANGE("Job No.",JobPar."No.");
+      JobTaskLoc.SETRANGE("Job Task Type",JobTaskLoc."Job Task Type"::Posting);
+      IF JobTaskLoc.FINDSET(FALSE,FALSE) THEN REPEAT
+        JobTaskLoc.CALCFIELDS(JobTaskLoc."Contract (Total Price)");
+        // AmountInclVAT += JobTaskLoc."Contract (Total Price)";
+        Amount += JobTaskLoc."Contract (Total Price)";
+      UNTIL JobTaskLoc.NEXT = 0;
+      // stop kvs001.mz
+    END;
+
+    [EventSubscriber(Table,25,OnAfterCopyVendLedgerEntryFromCVLedgEntryBuffer,"",Skip)]
+    PROCEDURE TransferAdvFieldsT25OnAfterCopyVendorLedgerEntryFromCVLedgEntryBuf@67438(VAR VendorLedgerEntry@67420 : Record 25;CVLedgerEntryBuffer@67421 : Record 382);
+    BEGIN
+      // start az021.mz
+      WITH VendorLedgerEntry DO BEGIN
+        Advance := CVLedgerEntryBuffer.Advance;
+        "Advance Document Type" := CVLedgerEntryBuffer."Advance Document Type";
+        "Adv. Source Type" := CVLedgerEntryBuffer."Adv. Source Type";
+        "Adv. Source No." := CVLedgerEntryBuffer."Adv. Source No.";
+        "VAT Factor" := CVLedgerEntryBuffer."VAT Factor";
+      END;
+      // stop az021.mz
+    END;
+
+    [EventSubscriber(Table,382,OnAfterCopyFromVendLedgerEntry,"",Skip)]
+    PROCEDURE TransferAdvFieldsT382OnAfterCopyFromVendLedgerEntry@67439(VAR CVLedgerEntryBuffer@67420 : Record 382;VendorLedgerEntry@67421 : Record 25);
+    BEGIN
+      // start az021.mz
+      WITH CVLedgerEntryBuffer DO BEGIN
+        Advance := VendorLedgerEntry.Advance;
+        "Advance Document Type" := VendorLedgerEntry."Advance Document Type";
+        "Adv. Source Type" := VendorLedgerEntry."Adv. Source Type";
+        "Adv. Source No." := VendorLedgerEntry."Adv. Source No.";
+        "VAT Factor" := VendorLedgerEntry."VAT Factor";
+      END;
+      // stop az021.mz
+    END;
+
+    [EventSubscriber(Table,36,OnAfterDeleteEvent,"",Skip)]
+    PROCEDURE DeleteAdvPlanOnDeleteSalesHeader@67440(VAR Rec@67420 : Record 36;RunTrigger@67421 : Boolean);
+    VAR
+      AdvancePlanEntryLoc@67422 : Record 67420;
+    BEGIN
+      // start az021.mz
+      WITH Rec DO BEGIN
+        // START AZ022.stw
+        IF ISTEMPORARY OR
+           NOT RunTrigger
+        THEN BEGIN
+          EXIT;
+        END;
+        // STOP AZ022.stw
+
+        IF "Document Type" <> "Document Type"::Order THEN
+          EXIT;
+        AdvancePlanEntryLoc.RESET;
+        AdvancePlanEntryLoc.SETRANGE("Source Type",AdvancePlanEntryLoc."Source Type"::Sales);
+        AdvancePlanEntryLoc.SETRANGE("Source No.","No.");
+        AdvancePlanEntryLoc.SETRANGE("Refer to Sales",TRUE);
+        IF AdvancePlanEntryLoc.FINDFIRST THEN BEGIN
+          ERROR(C_AZErrorDelOrderPostAdvInv)
+        END ELSE BEGIN
+          AdvancePlanEntryLoc.SETRANGE("Refer to Sales");
+          IF NOT AdvancePlanEntryLoc.ISEMPTY THEN BEGIN
+            AdvancePlanEntryLoc.DELETEALL;
+          END;
+        END;
+      END;
+
+      // stop az021.mz
+    END;
+
+    [EventSubscriber(Table,36,OnAfterDeleteEvent,"",Skip)]
+    PROCEDURE DeleteAdvClosEntOnDeleteSalesHeader@67441(VAR Rec@67420 : Record 36;RunTrigger@67421 : Boolean);
+    VAR
+      AdvClCredMemoEntryLoc@67422 : Record 67421;
+    BEGIN
+      // start az021.mz
+      WITH Rec DO BEGIN
+        // START AZ022.stw
+        IF ISTEMPORARY OR
+           NOT RunTrigger
+        THEN BEGIN
+          EXIT;
+        END;
+        // STOP AZ022.stw
+
+        IF NOT ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"]) THEN
+          EXIT;
+
+        AdvClCredMemoEntryLoc.RESET;
+        AdvClCredMemoEntryLoc.SETCURRENTKEY("Document Type","Document No.","Document Line No.","Entry Type");
+        IF "Document Type" = "Document Type"::Invoice THEN BEGIN
+          AdvClCredMemoEntryLoc.SETRANGE("Document Type",AdvClCredMemoEntryLoc."Document Type"::Invoice)
+        END ELSE BEGIN
+          AdvClCredMemoEntryLoc.SETRANGE("Document Type",AdvClCredMemoEntryLoc."Document Type"::"Credit Memo");
+        END;
+        AdvClCredMemoEntryLoc.SETRANGE("Document No.","No.");
+        AdvClCredMemoEntryLoc.SETRANGE("Entry Type",AdvClCredMemoEntryLoc."Entry Type"::"Exchange Rate Difference");
+        AdvClCredMemoEntryLoc.SETRANGE("Entry Sourcetype",AdvClCredMemoEntryLoc."Entry Sourcetype"::Customer);
+        IF NOT AdvClCredMemoEntryLoc.ISEMPTY THEN BEGIN
+          AdvClCredMemoEntryLoc.DELETEALL;
+        END;
+      END;
+      // stop az021.mz
+    END;
+
+    [EventSubscriber(Table,38,OnAfterDeleteEvent,"",Skip)]
+    PROCEDURE DeleteAdvPlanOnDeletePurchHeader@67442(VAR Rec@67420 : Record 38;RunTrigger@67421 : Boolean);
+    VAR
+      AdvancePlanEntryLoc@67422 : Record 67420;
+    BEGIN
+      // stop az021.mz
+      WITH Rec DO BEGIN
+        // START AZ022.stw
+        IF ISTEMPORARY OR
+           NOT RunTrigger
+        THEN BEGIN
+          EXIT;
+        END;
+        // STOP AZ022.stw
+        IF "Document Type" <> "Document Type"::Order THEN
+          EXIT;
+        AdvancePlanEntryLoc.RESET;
+        AdvancePlanEntryLoc.SETRANGE("Source Type",AdvancePlanEntryLoc."Source Type"::Purchase);
+        AdvancePlanEntryLoc.SETRANGE("Source No.","No.");
+        AdvancePlanEntryLoc.SETRANGE("Refer to Purchase",TRUE);
+        IF AdvancePlanEntryLoc.FIND('-') THEN
+          ERROR(C_AZErrorDelOrderPostAdvInv)
+        ELSE BEGIN
+          AdvancePlanEntryLoc.SETRANGE("Refer to Purchase");
+          IF NOT AdvancePlanEntryLoc.ISEMPTY THEN
+            AdvancePlanEntryLoc.DELETEALL;
+        END;
+      END;
+
+      // stop az021.mz
+    END;
+
+    [EventSubscriber(Table,38,OnAfterDeleteEvent,"",Skip)]
+    PROCEDURE DeleteAdvClosEntOnDeletePurchHeader@67443(VAR Rec@67420 : Record 38;RunTrigger@67421 : Boolean);
+    VAR
+      AdvClCredMemoEntryLoc@67422 : Record 67421;
+    BEGIN
+      // start az021.mz
+      WITH Rec DO BEGIN
+        // START AZ022.stw
+        IF ISTEMPORARY OR
+           NOT RunTrigger
+        THEN BEGIN
+          EXIT;
+        END;
+        // STOP AZ022.stw
+        IF NOT ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"]) THEN
+          EXIT;
+        AdvClCredMemoEntryLoc.RESET;
+        AdvClCredMemoEntryLoc.SETCURRENTKEY("Document Type","Document No.","Document Line No.","Entry Type");
+        AdvClCredMemoEntryLoc.SETRANGE("Document Type",AdvClCredMemoEntryLoc."Document Type"::"Credit Memo");
+        AdvClCredMemoEntryLoc.SETRANGE("Document No.","No.");
+        AdvClCredMemoEntryLoc.SETRANGE("Entry Type",AdvClCredMemoEntryLoc."Entry Type"::"Exchange Rate Difference");
+        AdvClCredMemoEntryLoc.SETRANGE("Entry Sourcetype",AdvClCredMemoEntryLoc."Entry Sourcetype"::Vendor);
+        IF NOT AdvClCredMemoEntryLoc.ISEMPTY THEN
+          AdvClCredMemoEntryLoc.DELETEALL;
+      END;
+      // stop az021.mz
+    END;
+
+    LOCAL PROCEDURE IncludeCumulativeAdvPlEntryInSalesInvoice@5026321(SalesInvHeaderPar@5026322 : Record 112;AdvPlanLinePar@5026323 : Record 67420;CustLedgEntryPar@5026324 : Record 21) : Boolean;
+    VAR
+      SalesInvLineLoc@5026321 : Record 113;
+      DetailedCustLedgEntryLoc@5026320 : Record 379;
+    BEGIN
+      // Start PSA002.psc
+      //Separate HOAI Invoices and "regular" ones
+      SalesInvLineLoc.SETRANGE("Document No.", SalesInvHeaderPar."No.");
+      SalesInvLineLoc.SETFILTER("Entry No. Planning Entry", '<>%1', 0);
+      SalesInvLineLoc.FINDFIRST;
+      CumAdvPlanEntry.GET(SalesInvLineLoc."Entry No. Planning Entry");
+      IF CumAdvPlanEntry."HOAI Adv. Payment" <> AdvPlanLinePar."HOAI Adv. Payment" THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      //Exclude invoices when there is a credit memo for them (only for HOAI-Invoices)
+      IF (CumAdvPlanEntry."HOAI Adv. Payment") AND (NOT CustLedgEntryPar.Open) THEN BEGIN
+        DetailedCustLedgEntryLoc.SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type","Posting Date");
+        DetailedCustLedgEntryLoc.SETRANGE("Cust. Ledger Entry No.", CustLedgEntryPar."Entry No.");
+        DetailedCustLedgEntryLoc.SETRANGE("Entry Type", DetailedCustLedgEntryLoc."Entry Type"::Application);
+        DetailedCustLedgEntryLoc.SETRANGE("Document Type", DetailedCustLedgEntryLoc."Document Type"::"Credit Memo");
+        IF DetailedCustLedgEntryLoc.FINDFIRST THEN BEGIN
+          IF ABS(DetailedCustLedgEntryLoc.Amount) = ABS(CustLedgEntryPar.Amount) THEN BEGIN
+            EXIT(FALSE);
+          END;
+        END;
+      END;
+
+      EXIT(TRUE);
+      // Stop PSA002.psc
+    END;
+
+    LOCAL PROCEDURE CreateSalesLinesForCorrectedAdvPayments@5026322(SalesHeaderPar@5026323 : Record 36;VAR AdvPlanLineVar@5026322 : Record 67420;VAR NextLineNoVar@5026321 : Integer);
+    VAR
+      CumTotalAmtLoc@5026320 : Decimal;
+    BEGIN
+      // Start PSA002.psc
+      IF (NOT AdvPlanLineVar."HOAI Adv. Payment") OR (AdvPlanLineVar."Correction for Entry No." = 0) OR (AdvPlanLineVar."Cumulative Advance") THEN
+        EXIT;
+
+      CumTotalAmtLoc := AdvPlanLineVar."Adv. Amount";
+      CumAdvPlanEntry := AdvPlanLineVar;
+      WHILE(CumAdvPlanEntry."Correction for Entry No." <> 0) DO BEGIN
+        CumAdvPlanEntry.GET(CumAdvPlanEntry."Correction for Entry No.");
+        CumTotalAmtLoc += CumAdvPlanEntry."Adv. Amount";
+        TransferAdvPlanToSalesLine(SalesHeaderPar,CumAdvPlanEntry,NextLineNoVar,FALSE);
+      END;
+      AdvPlanLineVar."Adv. Amount" := CumTotalAmtLoc;
+      // Stop PSA002.psc
+    END;
+
+    BEGIN
+    {
+      ----------------------------------------------
+      Kumavision AG : Modul Advance (Anzahlungen)
+      ----------------------------------------------
+      No. Date     Sign   ToDo Description
+      ----------------------------------------------
+      01  03.04.03 AZ.mf       created
+      02  03.09.04 AZ.mz       Check for Auto. Posting of Closing Invoice
+      03  05.07.05 az.mz       Correction of Setting 'ExistingOfAdvance'
+      04  28.07.05 az.mz       - false variable called
+                               - ! Without documentation
+                                 Parameter SourceType Option change in function
+                                  CheckPurchInvoiceOpenAdvance(InvoiceNo : Code[20];VAR SkipCreating : Boolean;VAR ErrorMessage : Boolean;VAR E
+                               - Check of Amount changed
+      05  12.07.07 az.mz       new function CalcJobAmount and expand calling of function SalesPost.SumSalesLinesTemp with 1 parameter (5.00)
+      06  13.08.07 az.mz       new function CreateDocumentBuffer,InsertDocBufferLine,InsertPurchDocBufferLine
+      07  03.07.08 az.mz       new function CalcCustomerDebitCreditAmtLCY for Reports
+      08  17.07.08 az.mz       re-activated find of appling Entries
+      09  21.07.08 az.mz       expand CreateDocumentBuffer with Calc of ExchangeRate
+      10  10.09.08 az.mz       Correct calculate of NetAmount in Appl.Amount
+                               Fill Exch.Rate with correct Net Amount
+      11  15.09.08 az.mz       Calc Report-Amt in old Appl-Logic
+      12  25.09.08 az.mz       Fill Advance DocType for Wrong exchangeRate
+      13  28.07.15 mz     835  new function CreateSalesInvoicesForAdvPlan,CreatePurchInvoicesForAdvPlan
+      14  2016-04-08 mz   1144 new function CheckAdvAmount
+      015 2016-04-24 mz        consider Real. Invoice in CheckSalesOrderOpenAdvance,CheckJobOpenAdvance
+      016 2016-08-31  mz       CheckSalesDocOpenAdvance: no check in RealInvoices
+          2017-02-15  mz       CheckSalesDocOpenAdvance: no check for Advance Doctypes
+      017 2016-11-07 mz        CreateSalesInvoicesForAdvPlan,CreatePurchInvoicesForAdvPlan: Correction of Lineno
+      018 2017-01-16 mz        CreateSalesInvoicesForAdvPlan,CreatePurchInvoicesForAdvPlan: Move Validate of Postingdate after getting Cust/Vend
+      019 2016-08-31 mz        CheckSalesDocOpenAdvance: also exit if Adv.DocType <> ''
+      020 2017-11-10 mz        CreateSalesInvoicesForAdvPlan,CreatePurchInvoicesForAdvPlan: Move filling of Postingdate after Source No
+      021 2018-03-21 mz        new subcriber functions:
+                               - DeleteAdvPlanOnDeleteSalesHeader,DeleteAdvClosEntOnDeleteSalesHeader,DeleteAdvPlanOnDeletePurchHeader, DeleteAdvClosEntOnDeletePurchHeader,
+                               new function TransferAdvPlanToSalesLine,CreatePurchInvoicesForAdvPlan
+                               change function CreateSalesInvoicesForAdvPlan, CreatePurchInvoicesForAdvPlan
+      022 2018-04-03 stw       Add "IsEmpty" Condition in several Subscribers
+      023 2018-08-09 mz        Rework EventSubscriber with Skip if no Licence
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : project (PSA)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2018-04-04  mr                PSA upgrade to AZ
+      002 2018-05-30  psc  1895         Integration for HOAI:
+                                        Code added in Functions: CreateSalesInvoicesForAdvPlan, TransferAdvPlanToSalesLine
+                                        Functions added: IncludeCumulativeAdvPlEntryInSalesInvoice, CreateSalesLinesForCorrectedAdvPayments
+                                        Global Variable added: CumulatedAdvPlEntryNo
+    }
+    END.
+  }
+}
+

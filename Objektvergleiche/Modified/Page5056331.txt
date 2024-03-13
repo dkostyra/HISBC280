@@ -1,0 +1,246 @@
+OBJECT Page 5056331 Time Type List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.12.20;
+    Time=23:48:16;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=ZeitartenÅbersicht;
+               ENU=Time Type List];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5056296;
+    PageType=List;
+    UsageCategory=Lists;
+    CardPageID=Time Type Card/T;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 Rec.SETRANGE(Rec.Hide,FALSE);
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000005;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000004;1 ;ActionGroup;
+                      Name=<Action9>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1000000003;2 ;Action    ;
+                      Name=<Action1113500106>;
+                      CaptionML=[DEU=Mit Ausgeblendeten;
+                                 ENU=With Hided];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=AddContacts;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.SETFILTER(Rec.Hide,'%1|%2',TRUE,FALSE);
+                               END;
+                                }
+      { 1000000002;2 ;Action    ;
+                      Name=<Action1113500108>;
+                      CaptionML=[DEU=Ohne Ausgeblendete;
+                                 ENU=Without Hided];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=CancelledEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.SETRANGE(Rec.Hide,FALSE);
+                               END;
+                                }
+      { 1000000001;2 ;Action    ;
+                      Name=<Action1113500107>;
+                      CaptionML=[DEU=Ausgeblendete reaktivieren;
+                                 ENU=Hided reactivate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=DefaultFault;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GrTimeType.RESET;
+                                 GrTimeType.MODIFYALL(GrTimeType.Hide,FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                ImplicitType=Code10 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Satzart;
+                           ENU=Record Type];
+                ApplicationArea=#All;
+                SourceExpr="Record Type";
+                ImplicitType=Option }
+
+    { 1000000000;2;Field  ;
+                CaptionML=[DEU=Ausblenden;
+                           ENU=Hide];
+                ApplicationArea=#All;
+                SourceExpr=Hide;
+                ImplicitType=Boolean }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Org-Form;
+                           ENU=Org-Form];
+                ApplicationArea=#All;
+                SourceExpr="Org-Form 1";
+                ImplicitType=Option }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=von;
+                           ENU=From];
+                ApplicationArea=#All;
+                SourceExpr="Org-Value from 1";
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=bis;
+                           ENU=To];
+                ApplicationArea=#All;
+                SourceExpr="Org-Value to 1";
+                ImplicitType=Code20 }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Org-Gruppe;
+                           ENU=Org-Group];
+                ApplicationArea=#All;
+                SourceExpr="Org-Group No. 1";
+                ImplicitType=Code20 }
+
+    { 29  ;2   ;Field     ;
+                CaptionML=[DEU=NOT;
+                           ENU=NOT];
+                ApplicationArea=#All;
+                SourceExpr="Org-Form NOT 1";
+                ImplicitType=Boolean }
+
+    { 31  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Zeitkontennr.;
+                           ENU=If Time Account No.];
+                ApplicationArea=#All;
+                SourceExpr="If Time Account No.";
+                ImplicitType=Code10 }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Dann Lohnart;
+                           ENU=Then Pay Type];
+                ApplicationArea=#All;
+                SourceExpr="Then Pay Type";
+                ImplicitType=Code10 }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Vortrag;
+                           ENU=Value Car. Fwd.];
+                ApplicationArea=#All;
+                SourceExpr="Then TA No.Value Car. Fwd.";
+                ImplicitType=Code10 }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Kostenstellennr.;
+                           ENU=If Department No.];
+                ApplicationArea=#All;
+                SourceExpr="If Department No.";
+                ImplicitType=Code10 }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Auftragsnr.;
+                           ENU=If Order No.];
+                ApplicationArea=#All;
+                SourceExpr="If Order No.";
+                ImplicitType=Code20 }
+
+    { 27  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Arbeitsgangnr.;
+                           ENU=If Task No.];
+                ApplicationArea=#All;
+                SourceExpr="If Task No.";
+                ImplicitType=Code20 }
+
+    { 33  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Dimension 1;
+                           ENU=If Dimension 1];
+                ApplicationArea=#All;
+                SourceExpr="If Dimension 1";
+                ImplicitType=Code20 }
+
+    { 35  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Dimension 2;
+                           ENU=If Dimension 2];
+                ApplicationArea=#All;
+                SourceExpr="If Dimension 2";
+                ImplicitType=Code20 }
+
+    { 37  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Dimension 3;
+                           ENU=If Dimension 3];
+                ApplicationArea=#All;
+                SourceExpr="If Dimension 3";
+                ImplicitType=Code20 }
+
+    { 39  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Dimension 4;
+                           ENU=If Dimension 4];
+                ApplicationArea=#All;
+                SourceExpr="If Dimension 4";
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500000 : Codeunit 5056250;
+      GrTimeType@1000000000 : Record 5056296;
+      GoPermissionType@1000000002 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000001 : Boolean;
+      TgError999@1000000003 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

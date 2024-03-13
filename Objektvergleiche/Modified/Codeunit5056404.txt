@@ -1,0 +1,2665 @@
+OBJECT Codeunit 5056404 MobileServices/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.10.21;
+    Time=11:22:42;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1000000008 : Codeunit 5056250;
+      GrSetup@1000000000 : Record 5056250;
+      GrSetup2@1000050012 : Record 5056318;
+      GrSetup3@1000000001 : Record 5056443;
+      GrDevice@1000050000 : Record 5056442;
+      TgError030@1000000023 : TextConst 'DEU=Soft-Terminal-Funktion nicht freigegeben;ENU=Soft-Terminal-Function not available';
+      TgError040@1000000028 : TextConst 'DEU=Storno-AntrÑge kînnen nicht storniert werden!;ENU=You cannot cancel cancel-applications!';
+      TgError100@1000000022 : TextConst 'DEU=Das Stellen von AntrÑgen in bereits abgeschlossenen Jahren ist nicht gestattet!;ENU=Applications in closed years are not allowed!';
+      TgError101@1000000021 : TextConst 'DEU=Der Storno-Antrag fÅr den gewÑhlten Zeitraum ist ungÅltig!;ENU=The Cancel-Apllication for the chosen period is invalid!';
+      TgError102@1000000020 : TextConst 'DEU=Innerhalb des erfassten Zeitraums sind bereits Fehltage vorhanden;ENU=There are already absent days existing within the entered period';
+      TgError103@1000000019 : TextConst 'DEU=Es sind nicht verarbeitete AntrÑge in diesem Zeitraum vorhanden. Bitte versuchen Sie es in wenigen Minuten erneut.;ENU=There are unprocessed applications within this time range. Please try again in a few minutes.';
+      TgError104@1000000018 : TextConst 'DEU=Fehlerhafte Einrichtung. Keine Workflow-Steuerung vorhanden! Bitte wenden Sie sich an Ihren Administrator!;ENU=Setup error. Workflow-Control missing! Please contact your administrator!';
+      TgError105@1000000017 : TextConst 'DEU=Es wurde kein Vertreter/Vorgesetzter ausgewÑhlt!;ENU=Substitute/Superior missing!';
+      TgError106@1000000016 : TextConst 'DEU=Es kann ein Vertreter/Vorgesetzter nur einmal zugeordnet werden;ENU=Reference to Substitute/Superior only possible once';
+      TgError107@1000000015 : TextConst 'DEU=Es muss eine Bemerkung erfasst werden!;ENU=You have to enter an remark!';
+      TgError108@1000000026 : TextConst 'DEU=Sie mÅssen einen Antragsgrund auswÑhlen!;ENU=You have to choose an application type!';
+      TgError109@1000000027 : TextConst 'DEU=Von Datum darf nicht grî·er als das Bis Datum sein!;ENU=From Date cannot be greater than To Date!';
+      TgError110@1000000041 : TextConst 'DEU=AntrÑge kînnen nur fÅr die Vergangenheit gestellt werden!;ENU=Applications are only allowed in the past!';
+      TgError111@1000000040 : TextConst 'DEU=AntrÑge kînnen nur fÅr die aktuelle Abrechnungsperiode gestellt werden!;ENU=Applications can only be created for the current billing period!';
+      TgError112@1000000042 : TextConst 'DEU=Es sind offene AntrÑge in diesem Zeitraum vorhanden.;ENU=There are open applications within this time range.';
+      TgText001@1000050001 : TextConst 'DEU=Neues GerÑt;ENU=New Device';
+      TgText010@1000050002 : TextConst 'DEU=Das GerÑt wurde angelegt und muss nun freigeschaltet werden!;ENU=The device has been registered and must now be activated!';
+      TgText011@1000050003 : TextConst 'DEU=Das GerÑt wurde noch nicht freigeschaltet!;ENU=The device has not yet been activated!';
+      TgText012@1000050004 : TextConst 'DEU=Verbindung hergestellt!;ENU=Connection successful!';
+      TgText013@1000050005 : TextConst 'DEU=Das GerÑt ist gesperrt!;ENU=The device is blocked!';
+      TgText014@1000050009 : TextConst 'DEU=GerÑt nicht zugelassen!;ENU=Device not authorized!';
+      GrEmployee@1000000024 : Record 5056260;
+      GrTimeAcc@1000000003 : Record 5056290;
+      GrDepartment@1000000004 : Record 5056316;
+      GrEmplFieldLine@1000000002 : Record 5056262;
+      GrProject@1000000005 : Record 167;
+      GrATAppl@1000000009 : Record 5056321;
+      GrTimePlan@1000000025 : Record 5056320;
+      GrTimeClock@1000000033 : Record 5056323;
+      GrTransfer@1000000007 : Record 5056330;
+      GStringBuilder@1000000006 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.StringBuilder";
+      TgText100@1000000013 : TextConst 'DEU=Offen;ENU=Open';
+      TgText101@1000000014 : TextConst 'DEU=Storniert;ENU=Cancel';
+      TgText190@1000000043 : TextConst 'DEU=Allgemein;ENU=General';
+      TgText191@1000000044 : TextConst 'DEU=Urlaub;ENU=Vacation';
+      TgText192@1000000045 : TextConst 'DEU=Salden;ENU=Balances';
+      TgText200@1000000032 : TextConst 'DEU=Stand der Information;ENU=Status of Information';
+      TgText201@1000000039 : TextConst 'DEU=Zeitraum;ENU=Date Range';
+      TgText202@1000000038 : TextConst 'DEU=Urlaub;ENU=Vacation';
+      TgText203@1000000037 : TextConst 'DEU=öbertrag Vorjahr;ENU=Vacation Car. Fwd.';
+      TgText204@1000000036 : TextConst 'DEU=verplant;ENU=planned';
+      TgText205@1000000035 : TextConst 'DEU=Resturlaub Jahresende;ENU=Rem. Vacation End o. Yr.';
+      TgText210@1000000034 : TextConst 'DEU=VortrÑge;ENU=Values Car. Fwd.';
+      TgText211@1000000030 : TextConst 'DEU=Salden Periode;ENU=Balances Period';
+      TgText212@1000000029 : TextConst 'DEU=Salden Gesamt;ENU=Balances Total';
+      TgText220@1000000031 : TextConst 'DEU=Anwesenheiten;ENU=Presence Times';
+      TgFormatDate@1000000012 : TextConst 'DEU=<Day,2>.<Month,2>.<Year,2>;ENU=<Month,2>/<Day,2>/<Year>';
+      TgFormatTime@1000000011 : TextConst 'DEU=<Hours24,2><Filler Character,0>:<Minutes,2>';
+      TgFormatDecimal@1000000010 : TextConst 'DEU=<Sign><Integer Thousand><1000Character,.><Decimals,3><Comma,,>;ENU=<Sign><Integer Thousand><1000Character,,><Decimals,3><Comma,.>';
+      TgConstWORKFLOW@1000000046 : TextConst 'DEU=WORKFLOW;ENU=WORKFLOW';
+      TgConstWORKFLOWLINE@1000000047 : TextConst 'DEU=WORKFLOWLINE;ENU=WORKFLOWLINE';
+
+    [External]
+    PROCEDURE "*** 100 ***"@1000000000();
+    BEGIN
+    END;
+
+    [External]
+    PROCEDURE AccessCheck100@1000050007(PtUUID@1000050006 : Text[80];PtLanguage@1000000000 : Text[10]) : Boolean;
+    BEGIN
+      //AccessCheck100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup3.GET('1');
+
+      GrDevice.RESET;
+      GrDevice.SETRANGE(GrDevice."Device No.",PtUUID);
+      IF NOT GrDevice.FINDSET THEN BEGIN
+        IF GrSetup3."CC/Reject Unknown Devices" THEN BEGIN
+          EXIT(FALSE);
+        END;
+      END ELSE BEGIN
+        GrDevice."Last Connection Date" := TODAY;
+        GrDevice."Last Connection Time" := TIME;
+        GrDevice.MODIFY;
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE ReadSetup100@1000050002(PtUUID@1000000000 : Text[80];PtLanguage@1000000002 : Text[10];VAR PbtXML@1000050001 : BigText);
+    VAR
+      LbFlag@1000000001 : Boolean;
+    BEGIN
+      //ReadSetup100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      GStringBuilder := GStringBuilder.StringBuilder();
+      GStringBuilder.Append('{"Setup":{');
+      GStringBuilder.Append('"StateNo":' + FORMAT(GrSetup."GE/State No.",0,9) + ',');
+      GStringBuilder.Append('"BeginPeriod":"' + FormatJSONDate(GrSetup."GE/Begin of Current Period",0T) + '",');
+      GStringBuilder.Append('"EndPeriod":"' + FormatJSONDate(GrSetup."GE/End of Current Period",0T) + '",');
+      GStringBuilder.Append('"BeginYear":"' + FormatJSONDate(GrSetup."GE/Begin of Current Year",0T) + '",');
+      GStringBuilder.Append('"EndYear":"' + FormatJSONDate(GrSetup."GE/End of Current Year",0T) + '",');
+      GStringBuilder.Append('"CustomerParameter":"' + FORMAT(GrSetup."GE/Customer Parameter") + '",');
+      GStringBuilder.Append('"LinkDataProtection":"' + FORMAT(GrSetup3."CC/Link Data Protection") + '",');
+      GStringBuilder.Append('"CompanyName":"' + COMPANYNAME + '",');
+
+      LbFlag := FALSE;
+      GrDevice.RESET;
+      GrDevice.SETRANGE(GrDevice."Device No.",PtUUID);
+      IF GrDevice.FINDSET THEN BEGIN
+        IF GrDevice."Device Mode" = GrDevice."Device Mode"::"Single User" THEN BEGIN
+          GStringBuilder.Append('"SingleUser":true,');
+        END ELSE BEGIN
+          GStringBuilder.Append('"SingleUser":false,');
+        END;
+        GStringBuilder.Append('"EmployeeNo":"' + FORMAT(GrDevice."Employee No.") + '",');
+        IF GrEmployee.GET(GrDevice."Employee No.") THEN BEGIN
+          GStringBuilder.Append('"EmployeeName":"' + DeleteSpecialChars(GrEmployee.Name) + '",');
+        END;
+
+        IF GrDevice."CC/Mobile-Term. Control" = TRUE THEN BEGIN
+          LbFlag := TRUE;
+        END;
+      END;
+      IF LbFlag THEN BEGIN
+        GStringBuilder.Append('"SoftTermInactive":' + FormatBool(GrDevice."CC/Mobile Soft-Term. Inactive") + ',');
+        GStringBuilder.Append('"ATWorkflowInactive":' + FormatBool(GrDevice."CC/Mobile AT-Workflow Inactive") + ',');
+        GStringBuilder.Append('"TCWorkflowInactive":' + FormatBool(GrDevice."CC/Mobile TC-Workflow Inactive") + ',');
+        GStringBuilder.Append('"ComingInactive":' + FormatBool(GrDevice."CC/Mobile Coming Inactive") + ',');
+        GStringBuilder.Append('"LeavingInactive":' + FormatBool(GrDevice."CC/Mobile Leaving Inactive") + ',');
+        GStringBuilder.Append('"ErrandInactive":' + FormatBool(GrDevice."CC/Mobile Errand Inactive") + ',');
+        GStringBuilder.Append('"BreakInactive":' + FormatBool(GrDevice."CC/Mobile Break Inactive") + ',');
+        GStringBuilder.Append('"AbsInactive":' + FormatBool(GrDevice."CC/Mobile Abs. Inactive") + ',');
+        GStringBuilder.Append('"DeptInactive":' + FormatBool(GrDevice."CC/Mobile Dept. Inactive") + ',');
+        GStringBuilder.Append('"ProjectInactive":' + FormatBool(GrDevice."CC/Mobile Project Inactive") + ',');
+        GStringBuilder.Append('"InfoInactive":' + FormatBool(GrDevice."CC/Mobile P. Info Inactive") + ',');
+        GStringBuilder.Append('"VacMInactive":' + FormatBool(GrDevice."CC/Mobile Mk.Vac.Appl. ina.") + ',');
+        GStringBuilder.Append('"VacAInactive":' + FormatBool(GrDevice."CC/Mobile A.Vac.Appl. ina.") + ',');
+        GStringBuilder.Append('"CorrMInactive":' + FormatBool(GrDevice."CC/Mobile Make Corr. ina.") + ',');
+        GStringBuilder.Append('"CorrAInactive":' + FormatBool(GrDevice."CC/Mobile Approve Corr. ina.") + '');
+      END ELSE BEGIN
+        GStringBuilder.Append('"SoftTermInactive":' + FormatBool(GrSetup3."CC/Mobile Soft-Term. Inactive") + ',');
+        GStringBuilder.Append('"ATWorkflowInactive":' + FormatBool(GrSetup3."CC/Mobile AT-Workflow Inactive") + ',');
+        GStringBuilder.Append('"TCWorkflowInactive":' + FormatBool(GrSetup3."CC/Mobile TC-Workflow Inactive") + ',');
+        GStringBuilder.Append('"ComingInactive":' + FormatBool(GrSetup3."CC/Mobile Coming Inactive") + ',');
+        GStringBuilder.Append('"LeavingInactive":' + FormatBool(GrSetup3."CC/Mobile Leaving Inactive") + ',');
+        GStringBuilder.Append('"ErrandInactive":' + FormatBool(GrSetup3."CC/Mobile Errand Inactive") + ',');
+        GStringBuilder.Append('"BreakInactive":' + FormatBool(GrSetup3."CC/Mobile Break Inactive") + ',');
+        GStringBuilder.Append('"AbsInactive":' + FormatBool(GrSetup3."CC/Mobile Abs. Inactive") + ',');
+        GStringBuilder.Append('"DeptInactive":' + FormatBool(GrSetup3."CC/Mobile Dept. Inactive") + ',');
+        GStringBuilder.Append('"ProjectInactive":' + FormatBool(GrSetup3."CC/Mobile Project Inactive") + ',');
+        GStringBuilder.Append('"InfoInactive":' + FormatBool(GrSetup3."CC/Mobile P. Info Inactive") + ',');
+        GStringBuilder.Append('"VacMInactive":' + FormatBool(GrSetup3."CC/Mobile Mk.Vac.Appl. ina.") + ',');
+        GStringBuilder.Append('"VacAInactive":' + FormatBool(GrSetup3."CC/Mobile A.Vac.Appl. ina.") + ',');
+        GStringBuilder.Append('"CorrMInactive":' + FormatBool(GrSetup3."CC/Mobile Make Corr. ina.") + ',');
+        GStringBuilder.Append('"CorrAInactive":' + FormatBool(GrSetup3."CC/Mobile Approve Corr. ina.") + '');
+      END;
+      GStringBuilder.Append('}}');
+
+      CLEAR(PbtXML);
+      PbtXML.ADDTEXT(GStringBuilder.ToString());
+    END;
+
+    [External]
+    PROCEDURE PairDevice100@1000050000(PtUUID@1000050001 : Text[80];PtLanguage@1000000000 : Text[10];PtModel@1000050002 : Text[30];PtPlatform@1000050003 : Text[30];PtOSVersion@1000050004 : Text[30];PtAppVersion@1000050006 : Text[30];VAR PbNewDevice@1000050005 : Boolean;VAR PtMessage@1000050007 : Text[250]) RiDeviceState : Integer;
+    BEGIN
+      //PairDevice100
+      SetGlobalLanguage(PtLanguage);
+
+      PbNewDevice := FALSE;
+      PtMessage := '';
+
+      SELECTLATESTVERSION;
+      GrDevice.RESET;
+      GrDevice.SETRANGE(GrDevice."Device No.",PtUUID);
+      IF NOT GrDevice.FINDSET THEN BEGIN
+        GrDevice.INIT;
+        GrDevice."Device No." := PtUUID;
+        GrDevice.Description := TgText001;
+        GrDevice."Description 2" := COPYSTR(GrDevice.Description,1,10);
+        GrDevice."Creation Date" := TODAY;
+        GrDevice."Creation Time" := TIME;
+        GrDevice."Device State" := GrDevice."Device State"::New;
+        GrDevice.INSERT;
+
+        PbNewDevice := TRUE;
+        PtMessage := TgText010;
+      END;
+      GrDevice.Model := PtModel;
+      GrDevice.Platform := PtPlatform;
+      GrDevice."OS Version" := PtOSVersion;
+      GrDevice."App Version" := PtAppVersion;
+      GrDevice."Last Connection Date" := TODAY;
+      GrDevice."Last Connection Time" := TIME;
+      GrDevice.MODIFY;
+
+      IF (GrDevice."Valid from" <> 0D) THEN BEGIN
+        IF (GrDevice."Valid from" > TODAY) THEN BEGIN
+          GrDevice."Device State" := GrDevice."Device State"::Blocked;
+          GrDevice.MODIFY;
+        END;
+      END;
+      IF (GrDevice."Valid Until" <> 0D) THEN BEGIN
+        IF (GrDevice."Valid Until" < TODAY) THEN BEGIN
+          GrDevice."Device State" := GrDevice."Device State"::Blocked;
+          GrDevice.MODIFY;
+        END;
+      END;
+      IF (GrDevice."Device State" <> GrDevice."Device State"::New) THEN BEGIN
+        IF (GrDevice."Device Mode" = GrDevice."Device Mode"::"Single User") THEN BEGIN
+          IF (GrDevice."Employee No." = '') THEN BEGIN
+            GrDevice."Device State" := GrDevice."Device State"::Blocked;
+            GrDevice.MODIFY;
+          END;
+        END;
+      END;
+
+      IF GrDevice."Device State" = GrDevice."Device State"::New THEN BEGIN
+        IF PbNewDevice THEN BEGIN
+          PtMessage := TgText010;
+        END ELSE BEGIN
+          PtMessage := TgText011;
+        END;
+      END;
+      IF GrDevice."Device State" = GrDevice."Device State"::Active THEN BEGIN
+        PtMessage := TgText012;
+      END;
+      IF GrDevice."Device State" = GrDevice."Device State"::Blocked THEN BEGIN
+        PtMessage := TgText013;
+      END;
+
+      RiDeviceState := GrDevice."Device State";
+      EXIT(RiDeviceState);
+    END;
+
+    [External]
+    PROCEDURE GetDeviceState100@1000050001(PtUUID@1000050000 : Text[80];PtLanguage@1000000000 : Text[10];VAR PtMessage@1000050001 : Text[250]) RiDeviceState : Integer;
+    BEGIN
+      //GetDeviceState100
+      SetGlobalLanguage(PtLanguage);
+
+      RiDeviceState := -1;
+      PtMessage := TgText014;
+
+      GrDevice.RESET;
+      GrDevice.SETRANGE(GrDevice."Device No.",PtUUID);
+      IF GrDevice.FINDSET THEN BEGIN
+        RiDeviceState := GrDevice."Device State";
+
+        IF GrDevice."Device State" = GrDevice."Device State"::New THEN BEGIN
+          PtMessage := TgText011;
+        END;
+        IF GrDevice."Device State" = GrDevice."Device State"::Active THEN BEGIN
+          PtMessage := TgText012;
+        END;
+        IF GrDevice."Device State" = GrDevice."Device State"::Blocked THEN BEGIN
+          PtMessage := TgText013;
+        END;
+      END;
+
+      EXIT(RiDeviceState);
+    END;
+
+    [External]
+    PROCEDURE ReadEmployee100@1000000006(PtUUID@1000000001 : Text[80];PtLanguage@1000000003 : Text[10];VAR PbtXML@1000000000 : BigText);
+    VAR
+      LbFirst@1000000002 : Boolean;
+    BEGIN
+      //ReadEmployee100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      GStringBuilder := GStringBuilder.StringBuilder();
+      GStringBuilder.Append('{"Employee":[');
+      LbFirst := TRUE;
+
+      GrEmployee.RESET;
+      GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+      IF GrEmployee.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT LbFirst THEN BEGIN
+            GStringBuilder.Append(',');
+          END;
+          LbFirst := FALSE;
+
+          GStringBuilder.Append('{');
+          GStringBuilder.Append('"No": "' + GrEmployee."No." + '",');
+          GStringBuilder.Append('"Name":"' + DeleteSpecialChars(GrEmployee.Name) + '",');
+          GStringBuilder.Append('"Password":"' + GrEmployee."Soft Terminal Password" + '"');
+          GStringBuilder.Append('}');
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+
+      GStringBuilder.Append(']');
+      GStringBuilder.Append('}');
+
+      CLEAR(PbtXML);
+      PbtXML.ADDTEXT(GStringBuilder.ToString());
+    END;
+
+    [External]
+    PROCEDURE ReadAbsence100@1000000003(PtUUID@1000000001 : Text[80];PtLanguage@1000000003 : Text[10];VAR PbtXML@1000000000 : BigText);
+    VAR
+      LbFirst@1000000002 : Boolean;
+    BEGIN
+      //ReadAbsence100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      GStringBuilder := GStringBuilder.StringBuilder();
+      GStringBuilder.Append('{"Absence":[');
+      LbFirst := TRUE;
+
+      GrTimeAcc.RESET;
+      GrTimeAcc.SETFILTER(GrTimeAcc."Info Clocking Entry",'<>%1','');
+      IF GrTimeAcc.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT LbFirst THEN BEGIN
+            GStringBuilder.Append(',');
+          END;
+          LbFirst := FALSE;
+
+          GStringBuilder.Append('{');
+          GStringBuilder.Append('"No": "' + GrTimeAcc."No." + '",');
+          GStringBuilder.Append('"Description":"' + DeleteSpecialChars(GrTimeAcc.Description) + '"');
+          GStringBuilder.Append('}');
+        UNTIL GrTimeAcc.NEXT = 0;
+      END;
+
+      GStringBuilder.Append(']');
+      GStringBuilder.Append('}');
+
+      CLEAR(PbtXML);
+      PbtXML.ADDTEXT(GStringBuilder.ToString());
+    END;
+
+    [External]
+    PROCEDURE ReadDepartment100@1000000004(PtUUID@1000000001 : Text[80];PtLanguage@1000000003 : Text[10];VAR PbtXML@1000000000 : BigText);
+    VAR
+      LbFirst@1000000002 : Boolean;
+    BEGIN
+      //ReadDepartment100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      GStringBuilder := GStringBuilder.StringBuilder();
+      GStringBuilder.Append('{"Department":[');
+      LbFirst := TRUE;
+
+      GrDepartment.RESET;
+      GrDepartment.SETRANGE(GrDepartment."Org-Form Type",0);
+      IF GrDepartment.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT LbFirst THEN BEGIN
+            GStringBuilder.Append(',');
+          END;
+          LbFirst := FALSE;
+
+          GStringBuilder.Append('{');
+          GStringBuilder.Append('"No": "' + GrDepartment."Org-Form Code" + '",');
+          GStringBuilder.Append('"Description":"' + DeleteSpecialChars(GrDepartment.Description) + '"');
+          GStringBuilder.Append('}');
+        UNTIL GrDepartment.NEXT = 0;
+      END;
+
+      GStringBuilder.Append(']');
+      GStringBuilder.Append('}');
+
+      CLEAR(PbtXML);
+      PbtXML.ADDTEXT(GStringBuilder.ToString());
+    END;
+
+    [External]
+    PROCEDURE ReadProject100@1000000005(PtUUID@1000000001 : Text[80];PtLanguage@1000000003 : Text[10];VAR PbtXML@1000000000 : BigText);
+    VAR
+      LbFirst@1000000002 : Boolean;
+    BEGIN
+      //ReadProject100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      GStringBuilder := GStringBuilder.StringBuilder();
+      GStringBuilder.Append('{"Project":[');
+      LbFirst := TRUE;
+
+      GrProject.RESET;
+      IF GrProject.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT LbFirst THEN BEGIN
+            GStringBuilder.Append(',');
+          END;
+          LbFirst := FALSE;
+
+          GStringBuilder.Append('{');
+          GStringBuilder.Append('"No": "' + GrProject."No." + '",');
+          GStringBuilder.Append('"Description":"' + DeleteSpecialChars(GrProject.Description) + '"');
+          GStringBuilder.Append('}');
+        UNTIL GrProject.NEXT = 0;
+      END;
+
+      GStringBuilder.Append(']');
+      GStringBuilder.Append('}');
+
+      CLEAR(PbtXML);
+      PbtXML.ADDTEXT(GStringBuilder.ToString());
+    END;
+
+    [External]
+    PROCEDURE ReadTimeAccount100@1000000010(PtUUID@1000000001 : Text[80];PtLanguage@1000000007 : Text[10];PcTimeAcc@1000000004 : Code[10];PiClassGeneral@1000000005 : Integer;PiClassStatistics@1000000006 : Integer;PiClassAbsentDay@1000000003 : Integer;VAR PbtXML@1000000000 : BigText);
+    VAR
+      LbFirst@1000000002 : Boolean;
+    BEGIN
+      //ReadTimeAccount100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      GStringBuilder := GStringBuilder.StringBuilder();
+      GStringBuilder.Append('{"TimeAccount":[');
+      LbFirst := TRUE;
+
+      GrTimeAcc.RESET;
+      IF PcTimeAcc <> '' THEN BEGIN
+        GrTimeAcc.SETRANGE(GrTimeAcc."No.",PcTimeAcc);
+      END;
+      IF PiClassGeneral > 0 THEN BEGIN
+        GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",PiClassGeneral);
+      END;
+      IF PiClassStatistics > 0 THEN BEGIN
+        GrTimeAcc.SETRANGE(GrTimeAcc."Class (Statistics)",PiClassStatistics);
+      END;
+      IF PiClassAbsentDay > 0 THEN BEGIN
+        GrTimeAcc.SETRANGE(GrTimeAcc."Class (Absent Days)",PiClassAbsentDay);
+      END;
+      IF GrTimeAcc.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT LbFirst THEN BEGIN
+            GStringBuilder.Append(',');
+          END;
+          LbFirst := FALSE;
+
+          GStringBuilder.Append('{');
+          GStringBuilder.Append('"No": "' + GrTimeAcc."No." + '",');
+          GStringBuilder.Append('"Description":"' + DeleteSpecialChars(GrTimeAcc.Description) + '",');
+          GStringBuilder.Append('"Description2":"' + DeleteSpecialChars(GrTimeAcc."Description 2") + '"');
+          GStringBuilder.Append('}');
+        UNTIL GrTimeAcc.NEXT = 0;
+      END;
+
+      GStringBuilder.Append(']');
+      GStringBuilder.Append('}');
+
+      CLEAR(PbtXML);
+      PbtXML.ADDTEXT(GStringBuilder.ToString());
+    END;
+
+    [External]
+    PROCEDURE ReadEmployeeInfo100@1000000023(PtUUID@1000000005 : Text[80];PtLanguage@1000000021 : Text[10];PcEmplNo@1000000004 : Code[20];PdFrDate@1000000003 : Date;PdToDate@1000000020 : Date;VAR PbtXML@1000000000 : BigText);
+    VAR
+      LnTarifVac@1000000019 : Decimal;
+      LnHandVac@1000000018 : Decimal;
+      LnSpecVac2@1000000017 : Decimal;
+      LnSpecVac3@1000000016 : Decimal;
+      LnTarifVacCar@1000000015 : Decimal;
+      LnHandVacCar@1000000014 : Decimal;
+      LnSpecVac2Car@1000000013 : Decimal;
+      LnSpecVac3Car@1000000012 : Decimal;
+      LnVacPlanned@1000000011 : Decimal;
+      LnRemVac@1000000010 : Decimal;
+      LtCarFwd@1000000009 : Text[10];
+      LtBalTotal@1000000008 : Text[10];
+      LtBalPeriod@1000000007 : Text[10];
+      LtPresent@1000000006 : Text[10];
+      LdFrDate@1000000002 : Date;
+      LdToDate@1000000001 : Date;
+    BEGIN
+      //ReadEmployeeInfo100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      LdFrDate := PdFrDate;
+      LdToDate := PdToDate;
+      IF LdToDate > TODAY THEN BEGIN
+        LdToDate := TODAY;
+      END;
+
+      GStringBuilder := GStringBuilder.StringBuilder();
+      GStringBuilder.Append('[');
+
+      IF GrEmployee.GET(PcEmplNo) THEN BEGIN
+        IF (GrSetup."TP/Vacation in Hours" = TRUE) OR (GrEmployee."Vacation in Hours") THEN BEGIN
+          GuStdServices.CalculateVacDataHours(PcEmplNo,LdToDate,LnTarifVac,LnHandVac,LnSpecVac2,LnSpecVac3,
+            LnTarifVacCar,LnHandVacCar,LnSpecVac2Car,LnSpecVac3Car);
+          LnVacPlanned  := GuStdServices.CalculateVacTakenHours(PcEmplNo,LdToDate);
+          IF LdToDate < GrSetup."GE/Begin of Current Year" THEN BEGIN
+            LnRemVac := GuStdServices.CalculateRemVacHours(PcEmplNo,LdToDate);
+          END ELSE BEGIN
+            LnRemVac := GuStdServices.CalculateRemVacHours(PcEmplNo,GrSetup."GE/End of Current Year");
+          END;
+        END ELSE BEGIN
+          GuStdServices.CalculateVacData(PcEmplNo,LdToDate,LnTarifVac,LnHandVac,LnSpecVac2,LnSpecVac3,
+            LnTarifVacCar,LnHandVacCar,LnSpecVac2Car,LnSpecVac3Car);
+          LnVacPlanned  := GuStdServices.CalculateVacTaken(PcEmplNo,LdToDate);
+          IF LdToDate < GrSetup."GE/Begin of Current Year" THEN BEGIN
+            LnRemVac := GuStdServices.CalculateRemVac(PcEmplNo,LdToDate);
+          END ELSE BEGIN
+            LnRemVac := GuStdServices.CalculateRemVac(PcEmplNo,GrSetup."GE/End of Current Year");
+          END;
+        END;
+
+        IF LdToDate = TODAY THEN BEGIN
+          LdToDate := LdToDate - 1;
+        END;
+
+        LtCarFwd := '';
+        LtBalPeriod := '';
+        LtBalTotal := '';
+        LtPresent := '';
+        GrEmployee.SETRANGE(GrEmployee."Date Filter",LdFrDate,LdToDate);
+        GrEmployee.CALCFIELDS(GrEmployee."Values Car. Fwd.");
+        LtCarFwd := TextFormatDec(GrEmployee."Values Car. Fwd.",FALSE);
+        GrEmployee.CALCFIELDS(GrEmployee."Balances Period");
+        LtBalPeriod := TextFormatDec(GrEmployee."Balances Period",FALSE);
+        GrEmployee.CALCFIELDS(GrEmployee."Balances Total");
+        LtBalTotal := TextFormatDec(GrEmployee."Balances Total",FALSE);
+        GrEmployee.CALCFIELDS(GrEmployee."Presence Times");
+        LtPresent := TextFormatDec(GrEmployee."Presence Times",FALSE);
+
+        //General
+        GStringBuilder.Append('[');
+        GStringBuilder.Append('{');
+        GStringBuilder.Append('"Text": "' + TgText190 + '"');
+        GStringBuilder.Append('}');
+        GStringBuilder.Append(',');
+
+        GStringBuilder.Append('{');
+        GStringBuilder.Append('"Text": "' + TgText200 + '",');
+        GStringBuilder.Append('"Value":"' + FORMAT(TODAY,0,TgFormatDate) + ' - ' + FORMAT(TIME,0,TgFormatTime) + '"');
+        GStringBuilder.Append('}');
+        GStringBuilder.Append(',');
+
+        GStringBuilder.Append('{');
+        GStringBuilder.Append('"Text": "' + TgText201 + '",');
+        GStringBuilder.Append('"Value":"' + FORMAT(LdFrDate,0,TgFormatDate) + ' - ' + FORMAT(LdToDate,0,TgFormatDate) + '"');
+        GStringBuilder.Append('}');
+        GStringBuilder.Append(']');
+        GStringBuilder.Append(',');
+
+        //Vacation
+        GStringBuilder.Append('[');
+        GStringBuilder.Append('{');
+        GStringBuilder.Append('"Text": "' + TgText191 + '"');
+        GStringBuilder.Append('}');
+        GStringBuilder.Append(',');
+
+        GStringBuilder.Append('{');
+        GStringBuilder.Append('"Text": "' + TgText202 + '",');
+        GStringBuilder.Append('"Value":"' + TextFormatDec(LnTarifVac,FALSE) + '"');
+        GStringBuilder.Append('}');
+        GStringBuilder.Append(',');
+
+        GStringBuilder.Append('{');
+        GStringBuilder.Append('"Text": "' + TgText203 + '",');
+        GStringBuilder.Append('"Value":"' + TextFormatDec(LnTarifVacCar,FALSE) + '"');
+        GStringBuilder.Append('}');
+        GStringBuilder.Append(',');
+
+        GStringBuilder.Append('{');
+        GStringBuilder.Append('"Text": "' + TgText204 + '",');
+        GStringBuilder.Append('"Value":"' + TextFormatDec(LnVacPlanned,FALSE) + '"');
+        GStringBuilder.Append('}');
+        GStringBuilder.Append(',');
+
+        GStringBuilder.Append('{');
+        GStringBuilder.Append('"Text": "' + TgText205 + '",');
+        GStringBuilder.Append('"Value":"' + TextFormatDec(LnRemVac,FALSE) + '"');
+        GStringBuilder.Append('}');
+        GStringBuilder.Append(']');
+        GStringBuilder.Append(',');
+
+        //Balances
+        GStringBuilder.Append('[');
+        GStringBuilder.Append('{');
+        GStringBuilder.Append('"Text": "' + TgText192 + '"');
+        GStringBuilder.Append('}');
+        GStringBuilder.Append(',');
+
+        GStringBuilder.Append('{');
+        GStringBuilder.Append('"Text": "' + TgText210 + '",');
+        GStringBuilder.Append('"Value":"' + LtCarFwd + '"');
+        IF GrEmployee."Values Car. Fwd." < 0 THEN BEGIN
+          GStringBuilder.Append(',"Color":"' + 'danger' + '"');
+        END ELSE BEGIN
+          IF GrEmployee."Values Car. Fwd." > 0 THEN BEGIN
+            GStringBuilder.Append(',"Color":"' + 'secondary' + '"');
+          END;
+        END;
+        GStringBuilder.Append('}');
+        GStringBuilder.Append(',');
+
+        GStringBuilder.Append('{');
+        GStringBuilder.Append('"Text": "' + TgText211 + '",');
+        GStringBuilder.Append('"Value":"' + LtBalPeriod + '"');
+        IF GrEmployee."Balances Period" < 0 THEN BEGIN
+          GStringBuilder.Append(',"Color":"' + 'danger' + '"');
+        END ELSE BEGIN
+          IF GrEmployee."Balances Period" > 0 THEN BEGIN
+            GStringBuilder.Append(',"Color":"' + 'secondary' + '"');
+          END;
+        END;
+        GStringBuilder.Append('}');
+        GStringBuilder.Append(',');
+
+        GStringBuilder.Append('{');
+        GStringBuilder.Append('"Text": "' + TgText212 + '",');
+        GStringBuilder.Append('"Value":"' + LtBalTotal + '"');
+        IF GrEmployee."Balances Total" < 0 THEN BEGIN
+          GStringBuilder.Append(',"Color":"' + 'danger' + '"');
+        END ELSE BEGIN
+          IF GrEmployee."Balances Total" > 0 THEN BEGIN
+            GStringBuilder.Append(',"Color":"' + 'secondary' + '"');
+          END;
+        END;
+        GStringBuilder.Append('}');
+        GStringBuilder.Append(',');
+
+        GStringBuilder.Append('{');
+        GStringBuilder.Append('"Text": "' + TgText220 + '",');
+        GStringBuilder.Append('"Value":"' + LtPresent + '"');
+        IF GrEmployee."Presence Times" < 0 THEN BEGIN
+          GStringBuilder.Append(',"Color":"' + 'danger' + '"');
+        END ELSE BEGIN
+          IF GrEmployee."Presence Times" > 0 THEN BEGIN
+            GStringBuilder.Append(',"Color":"' + 'secondary' + '"');
+          END;
+        END;
+        GStringBuilder.Append('}');
+        GStringBuilder.Append(']');
+      END;
+
+      GStringBuilder.Append(']');
+
+      CLEAR(PbtXML);
+      PbtXML.ADDTEXT(GStringBuilder.ToString());
+    END;
+
+    [External]
+    PROCEDURE ReadClocking100@1000000024(PtUUID@1000000006 : Text[80];PtLanguage@1000000005 : Text[10];PcEmplNo@1000000004 : Code[10];PdDate@1000000003 : Date;VAR PbtXML@1000000000 : BigText);
+    VAR
+      LbFirst@1000000001 : Boolean;
+    BEGIN
+      //ReadClocking100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      GStringBuilder := GStringBuilder.StringBuilder();
+      GStringBuilder.Append('{');
+
+      GStringBuilder.Append('"Coming":[');
+      LbFirst := TRUE;
+      GrTimeClock.RESET;
+      GrTimeClock.SETRANGE(GrTimeClock."Employee No.",PcEmplNo);
+      GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate);
+      GrTimeClock.SETFILTER(GrTimeClock."Coming Clocking Original",'<>%1',0T);
+      GrTimeClock.SETFILTER(GrTimeClock."Coming Source",'<>%1',2);
+      IF GrTimeClock.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT LbFirst THEN BEGIN
+            GStringBuilder.Append(',');
+          END;
+          LbFirst := FALSE;
+
+          GStringBuilder.Append('"' + FORMAT(GrTimeClock."Coming Clocking Original",0,TgFormatTime) + GrTimeClock."Coming Ref. Original" + '"');
+        UNTIL GrTimeClock.NEXT = 0;
+      END;
+      GStringBuilder.Append(']');
+
+      GStringBuilder.Append(',"Break":[');
+      LbFirst := TRUE;
+      GrTimeClock.RESET;
+      GrTimeClock.SETRANGE(GrTimeClock."Employee No.",PcEmplNo);
+      GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate);
+      GrTimeClock.SETFILTER(GrTimeClock."Break Clocking Original",'<>%1',0T);
+      GrTimeClock.SETFILTER(GrTimeClock."Break Source",'<>%1',2);
+      IF GrTimeClock.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT LbFirst THEN BEGIN
+            GStringBuilder.Append(',');
+          END;
+          LbFirst := FALSE;
+
+          GStringBuilder.Append('"' + FORMAT(GrTimeClock."Break Clocking Original",0,TgFormatTime) + GrTimeClock."Break Ref. Original" + '"');
+        UNTIL GrTimeClock.NEXT = 0;
+      END;
+      GStringBuilder.Append(']');
+
+      GStringBuilder.Append(',"Errand":[');
+      LbFirst := TRUE;
+      GrTimeClock.RESET;
+      GrTimeClock.SETRANGE(GrTimeClock."Employee No.",PcEmplNo);
+      GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate);
+      GrTimeClock.SETFILTER(GrTimeClock."Errand Clocking Original",'<>%1',0T);
+      GrTimeClock.SETFILTER(GrTimeClock."Errand Source",'<>%1',2);
+      IF GrTimeClock.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT LbFirst THEN BEGIN
+            GStringBuilder.Append(',');
+          END;
+          LbFirst := FALSE;
+
+          GStringBuilder.Append('"' + FORMAT(GrTimeClock."Errand Clocking Original",0,TgFormatTime) + GrTimeClock."Errand Ref. Original" + '"');
+        UNTIL GrTimeClock.NEXT = 0;
+      END;
+      GStringBuilder.Append(']');
+
+      GStringBuilder.Append(',"Leaving":[');
+      LbFirst := TRUE;
+      GrTimeClock.RESET;
+      GrTimeClock.SETRANGE(GrTimeClock."Employee No.",PcEmplNo);
+      GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate);
+      GrTimeClock.SETFILTER(GrTimeClock."Leaving Clocking Original",'<>%1',0T);
+      GrTimeClock.SETFILTER(GrTimeClock."Leaving Source",'<>%1',2);
+      IF GrTimeClock.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT LbFirst THEN BEGIN
+            GStringBuilder.Append(',');
+          END;
+          LbFirst := FALSE;
+
+          GStringBuilder.Append('"' + FORMAT(GrTimeClock."Leaving Clocking Original",0,TgFormatTime) + GrTimeClock."Leaving Ref. Original" + '"');
+        UNTIL GrTimeClock.NEXT = 0;
+      END;
+      GStringBuilder.Append(']');
+
+      GStringBuilder.Append('}');
+
+      CLEAR(PbtXML);
+      PbtXML.ADDTEXT(GStringBuilder.ToString());
+    END;
+
+    [External]
+    PROCEDURE ValidateEmployee100@1000000001(PtUUID@1000000001 : Text[80];PtLanguage@1000000004 : Text[10];PcEmplNo@1000000002 : Code[20];PtPassword@1000000003 : Text[20];VAR PbtXML@1000000000 : BigText);
+    BEGIN
+      //ValidateEmployee100
+      SetGlobalLanguage(PtLanguage);
+
+      GStringBuilder := GStringBuilder.StringBuilder();
+
+      GrEmployee.RESET;
+      GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+      GrEmployee.SETRANGE(GrEmployee."No.",PcEmplNo);
+      GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",PtPassword);
+      IF GrEmployee.FINDSET THEN BEGIN
+        GStringBuilder.Append('{');
+        GStringBuilder.Append('"No": "' + GrEmployee."No." + '",');
+        GStringBuilder.Append('"Name":"' + DeleteSpecialChars(GrEmployee.Name) + '",');
+        GStringBuilder.Append('"Password":"' + GrEmployee."Soft Terminal Password" + '"');
+        GStringBuilder.Append('}');
+      END;
+
+      CLEAR(PbtXML);
+      PbtXML.ADDTEXT(GStringBuilder.ToString());
+    END;
+
+    [External]
+    PROCEDURE SaveClocking100@1000000007(PtUUID@1000000009 : Text[80];PtLanguage@1000000010 : Text[10];PcEmplNo@1000000008 : Code[20];PiKey@1000000007 : Integer;PcRecordType@1000000006 : Code[10];PdDate@1000000005 : Date;PzTime@1000000004 : Time;PcTermNo@1000000003 : Code[80];PcInput@1000000002 : Code[20]);
+    VAR
+      LiLineNumber@1000000000 : Integer;
+    BEGIN
+      //SaveClocking100
+      SetGlobalLanguage(PtLanguage);
+
+      LiLineNumber := 1;
+      GrTransfer.RESET;
+      GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+      IF GrTransfer.FINDLAST THEN BEGIN
+        LiLineNumber := GrTransfer."Line No." + 1;
+      END;
+
+      GrTransfer.INIT;
+      GrTransfer."Line No." := LiLineNumber;
+      GrTransfer."Employee No." := PcEmplNo;
+      GrTransfer.INSERT;
+      GrTransfer."Processing Type" := GrTransfer."Processing Type"::"Time Clockings";
+      GrTransfer."Date of Last Change" := TODAY;
+      GrTransfer."Time of Last Change" := TIME;
+      GrTransfer."User No. of Last Change" := PcEmplNo;
+      GrTransfer."Terminal Key" := PtUUID;
+      GrTransfer."Current Date" := PdDate;
+      GrTransfer."Record Type" := PiKey;
+      GrTransfer."From Clocking" := GuStdServices.TvTimeWoSeconds(PzTime);
+      GrTransfer."From Reference" := '';
+      GrTransfer.Entry := PcInput;
+      GrTransfer.Department := PcInput;
+      GrTransfer.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE ReadAbsentApplication100@1000000008(PtUUID@1000000001 : Text[80];PtLanguage@1000000008 : Text[10];PcEmplNo@1000000003 : Code[20];PdFrDate@1000000004 : Date;PdToDate@1000000005 : Date;PiStatus@1000000006 : Integer;VAR PbtXML@1000000000 : BigText);
+    VAR
+      LbFirst@1000000002 : Boolean;
+      LbSkip@1000000007 : Boolean;
+    BEGIN
+      //ReadAbsentApplication100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      SELECTLATESTVERSION;
+
+      GStringBuilder := GStringBuilder.StringBuilder();
+
+      GStringBuilder.Append('{"Applications":[');
+      LbFirst := TRUE;
+
+      GrATAppl.RESET;
+      GrATAppl.SETCURRENTKEY("From Date");
+      GrATAppl.SETRANGE(GrATAppl."Employee No.",PcEmplNo);
+      GrATAppl.SETRANGE(GrATAppl."From Date",PdFrDate,PdToDate);
+      GrATAppl.SETRANGE(GrATAppl."Clocking Type",0);
+      GrATAppl.SETRANGE(GrATAppl."Status Appl. Management",PiStatus);
+      IF GrATAppl.FINDSET THEN BEGIN
+        REPEAT
+          LbSkip := FALSE;
+          GrTransfer.RESET;
+          GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+          GrTransfer.SETRANGE(GrTransfer.Processed,FALSE);
+          GrTransfer.SETRANGE(GrTransfer."Processing Type",GrTransfer."Processing Type"::"Absent Times-Workflow");
+          GrTransfer.SETRANGE(GrTransfer."M/Process No.",GrATAppl."Process No.");
+          GrTransfer.SETRANGE(GrTransfer."M/Cancel",TRUE);
+          IF GrTransfer.FINDFIRST THEN BEGIN
+            LbSkip := TRUE;
+          END;
+
+          IF NOT LbSkip THEN BEGIN
+            IF NOT LbFirst THEN BEGIN
+              GStringBuilder.Append(',');
+            END;
+            LbFirst := FALSE;
+
+            GStringBuilder.Append('{');
+            GStringBuilder.Append('"Status":"' + FORMAT(GrATAppl."Status Appl. Management",0,9) + '",');
+            GStringBuilder.Append('"EmployeeNo":"' + GrATAppl."Employee No." + '",');
+            GrATAppl.CALCFIELDS(GrATAppl.Name);
+            GStringBuilder.Append('"EmployeeName":"' + GrATAppl.Name + '",');
+            GStringBuilder.Append('"FromDate":"' + FORMAT(GrATAppl."From Date",0,TgFormatDate) + '",');
+            GStringBuilder.Append('"ToDate":"' + FORMAT(GrATAppl."To Date",0,TgFormatDate) + '",');
+
+            GrTimeAcc.RESET;
+            GrTimeAcc.SETRANGE(GrTimeAcc."Class (Absent Days)",9);
+            IF GrTimeAcc.FINDSET THEN BEGIN
+              GrATAppl.CALCFIELDS(GrATAppl."TA Descr. Absent Day 1");
+              GrATAppl.CALCFIELDS(GrATAppl."TA Descr. Absent Day 2");
+              IF GrATAppl."TA Descr. Absent Day 1" <> '' THEN BEGIN
+                GStringBuilder.Append('"AbsentDay1":"' + DeleteSpecialChars(GrATAppl."TA Descr. Absent Day 1") + '",');
+              END ELSE BEGIN
+                GStringBuilder.Append('"AbsentDay1":"-",');
+              END;
+              IF GrATAppl."TA Descr. Absent Day 2" <> '' THEN BEGIN
+                GStringBuilder.Append('"AbsentDay2":"' + DeleteSpecialChars(GrATAppl."TA Descr. Absent Day 2") + '",');
+              END ELSE BEGIN
+                GStringBuilder.Append('"AbsentDay2":"-",');
+              END;
+            END;
+
+            GStringBuilder.Append('"Comment":"' + DeleteSpecialChars(GrATAppl.Comment) + '",');
+            GStringBuilder.Append('"ProcessNo":"' + FORMAT(GrATAppl."Process No.") + '",');
+            GStringBuilder.Append('"EntryDate":"' + FORMAT(GrATAppl."Entry Date",0,TgFormatDate) + '",');
+            GStringBuilder.Append('"EntryTime":"' + FORMAT(GrATAppl."Entry Time",0,TgFormatTime) + '",');
+            GStringBuilder.Append('"Processed":"' + FormatBool(TRUE) + '"');
+            GStringBuilder.Append('}');
+          END;
+        UNTIL GrATAppl.NEXT = 0;
+      END;
+
+      IF (PiStatus = 1) THEN BEGIN
+        GrTransfer.RESET;
+        GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+        GrTransfer.SETRANGE(GrTransfer.Processed,FALSE);
+        GrTransfer.SETRANGE(GrTransfer."Processing Type",GrTransfer."Processing Type"::"Absent Times-Workflow");
+        GrTransfer.SETRANGE(GrTransfer."From Date",PdFrDate,PdToDate);
+        GrTransfer.SETRANGE(GrTransfer."M/Cancel",FALSE);
+        IF GrTransfer.FINDSET THEN BEGIN
+          REPEAT
+            IF NOT LbFirst THEN BEGIN
+              GStringBuilder.Append(',');
+            END;
+            LbFirst := FALSE;
+
+            GStringBuilder.Append('{');
+            GStringBuilder.Append('"Status":"' + FORMAT(GrATAppl."Status Appl. Management"::Open,0,9) + '",');
+            GStringBuilder.Append('"EmployeeNo":"' + GrTransfer."Employee No." + '",');
+            IF GrEmployee.GET(PcEmplNo) THEN BEGIN
+              GStringBuilder.Append('"EmployeeName":"' + GrEmployee.Name + '",');
+            END ELSE BEGIN
+              GStringBuilder.Append('"EmployeeName":"",');
+            END;
+            GStringBuilder.Append('"FromDate":"' + FORMAT(GrTransfer."From Date",0,TgFormatDate) + '",');
+            GStringBuilder.Append('"ToDate":"' + FORMAT(GrTransfer."To Date",0,TgFormatDate) + '",');
+
+            GrTimeAcc.RESET;
+            GrTimeAcc.SETRANGE(GrTimeAcc."Class (Absent Days)",9);
+            IF GrTimeAcc.FINDSET THEN BEGIN
+              IF GrTimeAcc.GET(GrTransfer."M/TA No. Absent Day 1") THEN BEGIN
+                GStringBuilder.Append('"AbsentDay1":"' + DeleteSpecialChars(GrTimeAcc.Description) + '",');
+              END ELSE BEGIN
+                IF GrTransfer."M/TA No. Absent Day 1" <> '' THEN BEGIN
+                  GStringBuilder.Append('"AbsentDay1":"' + GrTransfer."M/TA No. Absent Day 1" + '",');
+                END ELSE BEGIN
+                  GStringBuilder.Append('"AbsentDay1":"-",');
+                END;
+              END;
+              IF GrTimeAcc.GET(GrTransfer."M/TA No. Absent Day 2") THEN BEGIN
+                GStringBuilder.Append('"AbsentDay2":"' + DeleteSpecialChars(GrTimeAcc.Description) + '",');
+              END ELSE BEGIN
+                IF GrTransfer."M/TA No. Absent Day 2" <> '' THEN BEGIN
+                  GStringBuilder.Append('"AbsentDay2":"' + GrTransfer."M/TA No. Absent Day 2" + '",');
+                END ELSE BEGIN
+                  GStringBuilder.Append('"AbsentDay2":"-",');
+                END;
+              END;
+            END;
+
+            GStringBuilder.Append('"Comment":"' + GrTransfer."M/Comment" + '",');
+            GStringBuilder.Append('"ProcessNo":"' + FORMAT(0) + '",');
+            GStringBuilder.Append('"EntryDate":"' + FORMAT(GrTransfer."Date of Last Change",0,TgFormatDate) + '",');
+            GStringBuilder.Append('"EntryTime":"' + FORMAT(GrTransfer."Time of Last Change",0,TgFormatTime) + '",');
+            GStringBuilder.Append('"Processed":"' + FormatBool(FALSE) + '"');
+            GStringBuilder.Append('}');
+          UNTIL GrTransfer.NEXT = 0;
+        END;
+      END;
+
+      IF (PiStatus = 4) THEN BEGIN
+        GrTransfer.RESET;
+        GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+        GrTransfer.SETRANGE(GrTransfer.Processed,FALSE);
+        GrTransfer.SETRANGE(GrTransfer."Processing Type",GrTransfer."Processing Type"::"Absent Times-Workflow");
+        GrTransfer.SETRANGE(GrTransfer."M/Cancel",TRUE);
+        IF GrTransfer.FINDSET THEN BEGIN
+          REPEAT
+            GrATAppl.RESET;
+            GrATAppl.SETRANGE(GrATAppl."Process No.",GrTransfer."M/Process No.");
+            IF GrATAppl.FINDFIRST THEN BEGIN
+              IF NOT LbFirst THEN BEGIN
+                GStringBuilder.Append(',');
+              END;
+              LbFirst := FALSE;
+
+              GStringBuilder.Append('{');
+              GStringBuilder.Append('"Status":"' + FORMAT(GrATAppl."Status Appl. Management",0,9) + '",');
+              GStringBuilder.Append('"EmployeeNo":"' + GrATAppl."Employee No." + '",');
+              GrATAppl.CALCFIELDS(GrATAppl.Name);
+              GStringBuilder.Append('"EmployeeName":"' + GrATAppl.Name + '",');
+              GStringBuilder.Append('"FromDate":"' + FORMAT(GrATAppl."From Date",0,TgFormatDate) + '",');
+              GStringBuilder.Append('"ToDate":"' + FORMAT(GrATAppl."To Date",0,TgFormatDate) + '",');
+
+              GrTimeAcc.RESET;
+              GrTimeAcc.SETRANGE(GrTimeAcc."Class (Absent Days)",9);
+              IF GrTimeAcc.FINDSET THEN BEGIN
+                GrATAppl.CALCFIELDS(GrATAppl."TA Descr. Absent Day 1");
+                GrATAppl.CALCFIELDS(GrATAppl."TA Descr. Absent Day 2");
+                IF GrATAppl."TA Descr. Absent Day 1" <> '' THEN BEGIN
+                  GStringBuilder.Append('"AbsentDay1":"' + DeleteSpecialChars(GrATAppl."TA Descr. Absent Day 1") + '",');
+                END ELSE BEGIN
+                  GStringBuilder.Append('"AbsentDay1":"-",');
+                END;
+                IF GrATAppl."TA Descr. Absent Day 2" <> '' THEN BEGIN
+                  GStringBuilder.Append('"AbsentDay2":"' + DeleteSpecialChars(GrATAppl."TA Descr. Absent Day 2") + '",');
+                END ELSE BEGIN
+                  GStringBuilder.Append('"AbsentDay2":"-",');
+                END;
+              END;
+
+              GStringBuilder.Append('"Comment":"' + DeleteSpecialChars(GrATAppl.Comment) + '",');
+              GStringBuilder.Append('"ProcessNo":"' + FORMAT(GrATAppl."Process No.") + '",');
+              GStringBuilder.Append('"EntryDate":"' + FORMAT(GrATAppl."Entry Date",0,TgFormatDate) + '",');
+              GStringBuilder.Append('"EntryTime":"' + FORMAT(GrATAppl."Entry Time",0,TgFormatTime) + '",');
+              GStringBuilder.Append('"Processed":"' + FormatBool(FALSE) + '"');
+              GStringBuilder.Append('}');
+            END;
+          UNTIL GrTransfer.NEXT = 0;
+        END;
+      END;
+
+      GStringBuilder.Append(']');
+      GStringBuilder.Append('}');
+
+      CLEAR(PbtXML);
+      PbtXML.ADDTEXT(GStringBuilder.ToString());
+    END;
+
+    [External]
+    PROCEDURE CheckAbsentApplication100@1000000009(PtUUID@1000000006 : Text[80];PtLanguage@1000000014 : Text[10];PcEmplNo@1000000005 : Code[20];PdFromDate@1000000004 : Date;PdToDate@1000000003 : Date;PcTimeAcc1@1000000002 : Code[20];PcTimeAcc2@1000000001 : Code[20];PtRemark@1000000000 : Text[80];PbWorkflowEdit@1000000011 : Boolean;VAR PbQuestion@1000000009 : Boolean;VAR PbError@1000000008 : Boolean;VAR PtError@1000000007 : Text[100]);
+    VAR
+      LbFlag@1000000010 : Boolean;
+      LbFlag1@1000000012 : Boolean;
+      LbFound@1000000013 : Boolean;
+    BEGIN
+      //CheckAbsentApplication100
+      SetGlobalLanguage(PtLanguage);
+
+      PbQuestion := FALSE;
+      PbError := FALSE;
+      PtError := '';
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+
+      IF GrEmployee.GET(PcEmplNo) THEN BEGIN
+        IF GrEmployee."Soft-Term. Make Vac. Inactive" = TRUE THEN BEGIN
+          LbFlag := FALSE;
+          PbError := TRUE;
+          PtError := TgError030;
+          EXIT;
+        END;
+      END;
+
+      IF NOT PbWorkflowEdit THEN BEGIN
+        GrEmplFieldLine.RESET;
+        GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",PcEmplNo);
+        GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Workflow-Control",GrEmplFieldLine."Workflow-Control"::"Absent Time Applications");
+        GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",TgConstWORKFLOW);
+        IF NOT GrEmplFieldLine.FINDSET THEN BEGIN
+          PbError := TRUE;
+          PtError := TgError104;
+          EXIT;
+        END ELSE BEGIN
+          IF (GrEmplFieldLine."Stand-In No. 1" = '') AND
+             (GrEmplFieldLine."Stand-In No. 2" = '') AND
+             (GrEmplFieldLine."Stand-In No. 3" = '') AND
+             (GrEmplFieldLine."Stand-In No. 4" = '') AND
+             (GrEmplFieldLine."Stand-In No. 5" = '') AND
+             (GrEmplFieldLine."Stand-In No. 6" = '') AND
+             (GrEmplFieldLine."Superior No. 1" = '') AND
+             (GrEmplFieldLine."Superior No. 2" = '') AND
+             (GrEmplFieldLine."Superior No. 3" = '') AND
+             (GrEmplFieldLine."Superior No. 4" = '') AND
+             (GrEmplFieldLine."Superior No. 5" = '') AND
+             (GrEmplFieldLine."Superior No. 6" = '') THEN BEGIN
+            PbError := TRUE;
+            PtError := TgError104;
+            EXIT;
+          END;
+        END;
+      END;
+
+      IF (PdFromDate < GrSetup."GE/Begin of Current Year") OR (PdToDate < GrSetup."GE/Begin of Current Year") THEN BEGIN
+        PbError := TRUE;
+        PtError := TgError100;
+        EXIT;
+      END;
+
+      IF (PdFromDate > PdToDate) THEN BEGIN
+        PbError := TRUE;
+        PtError := TgError109;
+        EXIT;
+      END;
+
+      IF (PcTimeAcc1 = '') AND (PcTimeAcc2 = '') THEN BEGIN
+        PbError := TRUE;
+        PtError := TgError108;
+        EXIT;
+      END;
+
+      IF PcTimeAcc1 <> '' THEN BEGIN
+        IF GrTimeAcc.GET(PcTimeAcc1) THEN BEGIN
+          IF (GrTimeAcc."AT-Wf Create Remark mandatory") AND (PtRemark = '') THEN BEGIN
+            PbError := TRUE;
+            PtError := TgError107;
+            EXIT;
+          END;
+        END;
+      END;
+      IF PcTimeAcc2 <> '' THEN BEGIN
+        IF GrTimeAcc.GET(PcTimeAcc2) THEN BEGIN
+          IF (GrTimeAcc."AT-Wf Create Remark mandatory") AND (PtRemark = '') THEN BEGIN
+            PbError := TRUE;
+            PtError := TgError107;
+            EXIT;
+          END;
+        END;
+      END;
+
+      LbFlag := FALSE;
+      LbFlag1 := FALSE;
+      IF GrEmployee.GET(PcEmplNo) THEN BEGIN
+        IF PcTimeAcc1 <> '' THEN BEGIN
+          IF GrTimeAcc.GET(PcTimeAcc1) THEN BEGIN
+            IF GrTimeAcc."AT-Workflow Cancel" THEN BEGIN
+              GrTimePlan.RESET;
+              GrTimePlan.SETRANGE(GrTimePlan."Employee No.",GrEmployee."No.");
+              GrTimePlan.SETRANGE(GrTimePlan."Current Date",PdFromDate,PdToDate);
+              IF GrTimePlan.FINDSET THEN BEGIN
+                REPEAT
+                  IF GrTimePlan."TA No. Absent Day 1" <> '' THEN BEGIN
+                    IF GrTimePlan."TA No. Absent Day 1" <> GrTimeAcc."TA No. Dest/AT Appl. Cancel" THEN BEGIN
+                      LbFlag := TRUE;
+                    END;
+                  END;
+                UNTIL (GrTimePlan.NEXT = 0) OR (LbFlag);
+              END;
+
+              LbFound := FALSE;
+              GrTimePlan.RESET;
+              GrTimePlan.SETRANGE(GrTimePlan."Employee No.",GrEmployee."No.");
+              GrTimePlan.SETRANGE(GrTimePlan."Current Date",PdFromDate,PdToDate);
+              IF GrTimePlan.FINDSET THEN BEGIN
+                REPEAT
+                  IF GrTimePlan."TA No. Absent Day 1" = GrTimeAcc."TA No. Dest/AT Appl. Cancel" THEN BEGIN
+                    LbFound := TRUE;
+                  END;
+                UNTIL (GrTimePlan.NEXT = 0);
+              END;
+
+              IF NOT LbFound THEN BEGIN
+                LbFlag := TRUE;
+              END;
+            END ELSE BEGIN
+              GrTimePlan.RESET;
+              GrTimePlan.SETRANGE(GrTimePlan."Employee No.",GrEmployee."No.");
+              GrTimePlan.SETRANGE(GrTimePlan."Current Date",PdFromDate,PdToDate);
+              IF GrTimePlan.FINDSET THEN BEGIN
+                REPEAT
+                  IF GrTimePlan."TA No. Absent Day 1" <> '' THEN BEGIN
+                    LbFlag1 := TRUE;
+                  END;
+                UNTIL (GrTimePlan.NEXT = 0) OR (LbFlag1);
+              END;
+            END;
+          END;
+        END;
+        IF NOT LbFlag THEN BEGIN
+          IF PcTimeAcc2 <> '' THEN BEGIN
+            IF GrTimeAcc.GET(PcTimeAcc2) THEN BEGIN
+              IF GrTimeAcc."AT-Workflow Cancel" THEN BEGIN
+                LbFlag := FALSE;
+                GrTimePlan.RESET;
+                GrTimePlan.SETRANGE(GrTimePlan."Employee No.",GrEmployee."No.");
+                GrTimePlan.SETRANGE(GrTimePlan."Current Date",PdFromDate,PdToDate);
+                IF GrTimePlan.FINDSET THEN BEGIN
+                  REPEAT
+                    IF GrTimePlan."TA No. Absent Day 2" <> '' THEN BEGIN
+                      IF GrTimePlan."TA No. Absent Day 2" <> GrTimeAcc."TA No. Dest/AT Appl. Cancel" THEN BEGIN
+                        LbFlag := TRUE;
+                      END;
+                    END;
+                  UNTIL (GrTimePlan.NEXT = 0) OR (LbFlag);
+                END;
+
+                LbFound := FALSE;
+                GrTimePlan.RESET;
+                GrTimePlan.SETRANGE(GrTimePlan."Employee No.",GrEmployee."No.");
+                GrTimePlan.SETRANGE(GrTimePlan."Current Date",PdFromDate,PdToDate);
+                IF GrTimePlan.FINDSET THEN BEGIN
+                  REPEAT
+                    IF GrTimePlan."TA No. Absent Day 2" = GrTimeAcc."TA No. Dest/AT Appl. Cancel" THEN BEGIN
+                      LbFound := TRUE;
+                    END;
+                  UNTIL (GrTimePlan.NEXT = 0);
+                END;
+
+                IF NOT LbFound THEN BEGIN
+                  LbFlag := TRUE;
+                END;
+              END ELSE BEGIN
+                GrTimePlan.RESET;
+                GrTimePlan.SETRANGE(GrTimePlan."Employee No.",GrEmployee."No.");
+                GrTimePlan.SETRANGE(GrTimePlan."Current Date",PdFromDate,PdToDate);
+                IF GrTimePlan.FINDSET THEN BEGIN
+                  REPEAT
+                    IF GrTimePlan."TA No. Absent Day 2" <> '' THEN BEGIN
+                      LbFlag1 := TRUE;
+                    END;
+                  UNTIL (GrTimePlan.NEXT = 0) OR (LbFlag1);
+                END;
+              END;
+            END;
+          END;
+        END;
+
+        IF LbFlag THEN BEGIN
+          PbError := TRUE;
+          PtError := TgError101;
+          EXIT;
+        END;
+
+        IF LbFlag1 THEN BEGIN
+          PbError := TRUE;
+          PtError := TgError102;
+          EXIT;
+        END
+      END;
+
+      LbFlag := FALSE;
+      GrTransfer.RESET;
+      GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+      GrTransfer.SETRANGE(GrTransfer.Processed,FALSE);
+      GrTransfer.SETRANGE(GrTransfer."Processing Type",GrTransfer."Processing Type"::"Absent Times-Workflow");
+      IF GrTransfer.FINDSET THEN BEGIN
+        REPEAT
+          IF (PdFromDate <= GrTransfer."From Date") AND (PdToDate >= GrTransfer."From Date") AND
+             (PdToDate <= GrTransfer."To Date") THEN BEGIN
+            LbFlag := TRUE;
+          END;
+          IF (PdFromDate >= GrTransfer."From Date") AND (PdFromDate <= GrTransfer."To Date") AND
+             (PdToDate >= GrTransfer."To Date") THEN BEGIN
+            LbFlag := TRUE;
+          END;
+          IF (PdFromDate >= GrTransfer."From Date") AND (PdToDate <= GrTransfer."To Date") THEN BEGIN
+            LbFlag := TRUE;
+          END;
+          IF (PdFromDate <= GrTransfer."From Date") AND (PdToDate >= GrTransfer."To Date") THEN BEGIN
+            LbFlag := TRUE;
+          END;
+        UNTIL GrTransfer.NEXT = 0;
+      END;
+      IF LbFlag THEN BEGIN
+        PbError := TRUE;
+        PtError := TgError103;
+        EXIT;
+      END;
+    END;
+
+    [External]
+    PROCEDURE SaveAbsentApplication100@1000000012(PtUUID@1000000016 : Text[80];PtLanguage@1000000001 : Text[10];PcEmplNo@1000000015 : Code[20];PdFromDate@1000000014 : Date;PdToDate@1000000013 : Date;PcTimeAcc1@1000000012 : Code[20];PcTimeAcc2@1000000011 : Code[20];PtRemark@1000000010 : Text[80]);
+    VAR
+      LiLineNumber@1000000000 : Integer;
+    BEGIN
+      //SaveAbsentApplication100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      LiLineNumber := 1;
+      GrTransfer.RESET;
+      GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+      IF GrTransfer.FINDLAST THEN BEGIN
+        LiLineNumber := GrTransfer."Line No." + 1;
+      END;
+
+      GrTransfer.INIT;
+      GrTransfer."Line No." := LiLineNumber;
+      GrTransfer."Employee No." := PcEmplNo;
+      GrTransfer.INSERT;
+      GrTransfer."Processing Type" := GrTransfer."Processing Type"::"Absent Times-Workflow";
+      GrTransfer."Date of Last Change" := TODAY;
+      GrTransfer."Time of Last Change" := TIME;
+      GrTransfer."User No. of Last Change" := PcEmplNo;
+      GrTransfer."Terminal Key" := PtUUID;
+      GrTransfer."Current Date" := TODAY;
+      GrTransfer."From Date" := PdFromDate;
+      GrTransfer."To Date" := PdToDate;
+      GrTransfer."M/TA No. Absent Day 1" := PcTimeAcc1;
+      GrTransfer."M/TA No. Absent Day 2" := PcTimeAcc2;
+      GrTransfer."M/Comment" := PtRemark;
+
+      GrEmplFieldLine.RESET;
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",PcEmplNo);
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",'WORKFLOW');
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Workflow-Control",GrEmplFieldLine."Workflow-Control"::"Absent Time Applications");
+      IF GrEmplFieldLine.FIND('-') THEN BEGIN
+        GrTransfer."M/Stand-In 1" := GrEmplFieldLine."Stand-In No. 1";
+        GrTransfer."M/Stand-In No. 1 mandatory" := GrEmplFieldLine."Stand-In No. 1 mandatory";
+        GrTransfer."M/Stand-In No. 1 optional" := GrEmplFieldLine."Stand-In No. 1 optional";
+        GrTransfer."M/Stand-In 2" := GrEmplFieldLine."Stand-In No. 2";
+        GrTransfer."M/Stand-In No. 2 mandatory" := GrEmplFieldLine."Stand-In No. 2 mandatory";
+        GrTransfer."M/Stand-In No. 2 optional" := GrEmplFieldLine."Stand-In No. 2 optional";
+        GrTransfer."M/Stand-In 3" := GrEmplFieldLine."Stand-In No. 3";
+        GrTransfer."M/Stand-In No. 3 mandatory" := GrEmplFieldLine."Stand-In No. 3 mandatory";
+        GrTransfer."M/Stand-In No. 3 optional" := GrEmplFieldLine."Stand-In No. 3 optional";
+        GrTransfer."M/Stand-In 4" := GrEmplFieldLine."Stand-In No. 4";
+        GrTransfer."M/Stand-In No. 4 mandatory" := GrEmplFieldLine."Stand-In No. 4 mandatory";
+        GrTransfer."M/Stand-In No. 4 optional" := GrEmplFieldLine."Stand-In No. 4 optional";
+        GrTransfer."M/Stand-In 5" := GrEmplFieldLine."Stand-In No. 5";
+        GrTransfer."M/Stand-In No. 5 mandatory" := GrEmplFieldLine."Stand-In No. 5 mandatory";
+        GrTransfer."M/Stand-In No. 5 optional" := GrEmplFieldLine."Stand-In No. 5 optional";
+        GrTransfer."M/Stand-In 6" := GrEmplFieldLine."Stand-In No. 6";
+        GrTransfer."M/Stand-In No. 6 mandatory" := GrEmplFieldLine."Stand-In No. 6 mandatory";
+        GrTransfer."M/Stand-In No. 6 optional" := GrEmplFieldLine."Stand-In No. 6 optional";
+        GrTransfer."M/Superior 1" := GrEmplFieldLine."Superior No. 1";
+        GrTransfer."M/Superior No. 1 mandatory" := GrEmplFieldLine."Superior No. 1 mandatory";
+        GrTransfer."M/Superior No. 1 optional" := GrEmplFieldLine."Superior No. 1 optional";
+        GrTransfer."M/Superior 2" := GrEmplFieldLine."Superior No. 2";
+        GrTransfer."M/Superior No. 2 mandatory" := GrEmplFieldLine."Superior No. 2 mandatory";
+        GrTransfer."M/Superior No. 2 optional" := GrEmplFieldLine."Superior No. 2 optional";
+        GrTransfer."M/Superior 3" := GrEmplFieldLine."Superior No. 3";
+        GrTransfer."M/Superior No. 3 mandatory" := GrEmplFieldLine."Superior No. 3 mandatory";
+        GrTransfer."M/Superior No. 3 optional" := GrEmplFieldLine."Superior No. 3 optional";
+        GrTransfer."M/Superior 4" := GrEmplFieldLine."Superior No. 4";
+        GrTransfer."M/Superior No. 4 mandatory" := GrEmplFieldLine."Superior No. 4 mandatory";
+        GrTransfer."M/Superior No. 4 optional" := GrEmplFieldLine."Superior No. 4 optional";
+        GrTransfer."M/Superior 5" := GrEmplFieldLine."Superior No. 5";
+        GrTransfer."M/Superior No. 5 mandatory" := GrEmplFieldLine."Superior No. 5 mandatory";
+        GrTransfer."M/Superior No. 5 optional" := GrEmplFieldLine."Superior No. 5 optional";
+        GrTransfer."M/Superior 6" := GrEmplFieldLine."Superior No. 6";
+        GrTransfer."M/Superior No. 6 mandatory" := GrEmplFieldLine."Superior No. 6 mandatory";
+        GrTransfer."M/Superior No. 6 optional" := GrEmplFieldLine."Superior No. 6 optional";
+      END;
+
+      GrTransfer.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE CancelAbsentApplication100@1000000019(PtUUID@1000000016 : Text[80];PtLanguage@1000000004 : Text[10];PcEmplNo@1000000015 : Code[20];PiProcessNo@1000000001 : Integer;VAR PbError@1000000003 : Boolean;VAR PtError@1000000002 : Text[100]);
+    VAR
+      LiLineNumber@1000000000 : Integer;
+    BEGIN
+      //CancelAbsentApplication100
+      SetGlobalLanguage(PtLanguage);
+
+      PbError := FALSE;
+      PtError := '';
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      IF GrEmployee.GET(PcEmplNo) THEN BEGIN
+        IF GrEmployee."Soft-Term. Make Vac. Inactive" = TRUE THEN BEGIN
+          PbError := TRUE;
+          PtError := TgError030;
+          EXIT;
+        END;
+      END;
+
+      GrATAppl.RESET;
+      GrATAppl.SETRANGE(GrATAppl."Process No.",PiProcessNo);
+      IF GrATAppl.FINDSET THEN BEGIN
+        IF GrATAppl."Status Appl. Management" = GrATAppl."Status Appl. Management"::Open THEN BEGIN
+          IF GrATAppl."TA No. Absent Day 1" <> '' THEN BEGIN
+            IF GrTimeAcc.GET(GrATAppl."TA No. Absent Day 1") THEN BEGIN
+              IF GrTimeAcc."TA No. Dest/AT Appl. Cancel" <> '' THEN BEGIN
+                PbError := TRUE;
+                PtError := TgError040;
+                EXIT;
+              END;
+            END;
+          END;
+          IF GrATAppl."TA No. Absent Day 2" <> '' THEN BEGIN
+            IF GrTimeAcc.GET(GrATAppl."TA No. Absent Day 2") THEN BEGIN
+              IF GrTimeAcc."TA No. Dest/AT Appl. Cancel" <> '' THEN BEGIN
+                PbError := TRUE;
+                PtError := TgError040;
+                EXIT;
+              END;
+            END;
+          END;
+        END;
+      END;
+
+      IF NOT PbError THEN BEGIN
+        LiLineNumber := 1;
+        GrTransfer.RESET;
+        GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+        IF GrTransfer.FINDLAST THEN BEGIN
+          LiLineNumber := GrTransfer."Line No." + 1;
+        END;
+
+        GrTransfer.INIT;
+        GrTransfer."Line No." := LiLineNumber;
+        GrTransfer."Employee No." := PcEmplNo;
+        GrTransfer.INSERT;
+        GrTransfer."Processing Type" := 1;
+        GrTransfer."Date of Last Change" := TODAY;
+        GrTransfer."Time of Last Change" := TIME;
+        GrTransfer."User No. of Last Change" := PcEmplNo;
+        GrTransfer."Terminal Key" := PtUUID;
+        GrTransfer."Current Date" := TODAY;
+        GrTransfer."M/Cancel" := TRUE;
+        GrTransfer."M/Process No." := PiProcessNo;
+        GrTransfer.MODIFY;
+      END;
+    END;
+
+    [External]
+    PROCEDURE ReadAbsentApplicationApproval100@1000000018(PtUUID@1000000001 : Text[80];PtLanguage@1000000009 : Text[10];PcEmplNo@1000000003 : Code[20];PdFrDate@1000000004 : Date;PdToDate@1000000005 : Date;PiStatus@1000000006 : Integer;VAR PbtXML@1000000000 : BigText);
+    VAR
+      LbFirst@1000000002 : Boolean;
+      LbSkip@1000000008 : Boolean;
+      LbProcessed@1000000007 : Boolean;
+    BEGIN
+      //ReadAbsentApplicationApproval100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      GStringBuilder := GStringBuilder.StringBuilder();
+      GStringBuilder.Append('{"Applications":[');
+      LbFirst := TRUE;
+
+      GrEmplFieldLine.RESET;
+      GrEmplFieldLine.SETCURRENTKEY("W/From Date");
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",PcEmplNo);
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",TgConstWORKFLOWLINE);
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."W/From Date",PdFrDate,PdToDate);
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."W/Status Appl. Management",PiStatus);
+      IF PiStatus = 1 THEN BEGIN
+        GrEmplFieldLine.SETRANGE(GrEmplFieldLine."W/Status Processing",TRUE);
+      END;
+      IF GrEmplFieldLine.FINDSET THEN BEGIN
+        REPEAT
+          LbSkip := FALSE;
+          GrTransfer.RESET;
+          GrTransfer.SETRANGE(GrTransfer.Processed,FALSE);
+          GrTransfer.SETRANGE(GrTransfer."Processing Type",GrTransfer."Processing Type"::"Absent Times-Workflow");
+          GrTransfer.SETRANGE(GrTransfer."M/Process No.",GrEmplFieldLine."W/Process No.");
+          GrTransfer.SETRANGE(GrTransfer."M/Cancel",TRUE);
+          IF GrTransfer.FINDFIRST THEN BEGIN
+            LbSkip := TRUE;
+          END;
+
+          IF NOT LbSkip THEN BEGIN
+            IF NOT LbFirst THEN BEGIN
+              GStringBuilder.Append(',');
+            END;
+            LbFirst := FALSE;
+
+            GStringBuilder.Append('{');
+            GStringBuilder.Append('"Status":"' + FORMAT(GrEmplFieldLine."W/Status Appl. Management",0,9) + '",');
+            GStringBuilder.Append('"EmployeeNo":"' + GrEmplFieldLine."W/Employee No." + '",');
+            GrEmplFieldLine.CALCFIELDS(GrEmplFieldLine."W/Name");
+            GStringBuilder.Append('"EmployeeName":"' + GrEmplFieldLine."W/Name" + '",');
+            GStringBuilder.Append('"FromDate":"' + FORMAT(GrEmplFieldLine."W/From Date",0,TgFormatDate) + '",');
+            GStringBuilder.Append('"ToDate":"' + FORMAT(GrEmplFieldLine."W/To Date",0,TgFormatDate) + '",');
+
+            GrEmplFieldLine.CALCFIELDS(GrEmplFieldLine."W/Time Acc. Des. - Miss. Day 1");
+            GStringBuilder.Append('"AbsentDay1":"' + GrEmplFieldLine."W/Time Acc. Des. - Miss. Day 1" + '",');
+            GrEmplFieldLine.CALCFIELDS(GrEmplFieldLine."W/Time Acc. Des. - Miss. Day 2");
+            GStringBuilder.Append('"AbsentDay2":"' + GrEmplFieldLine."W/Time Acc. Des. - Miss. Day 2" + '",');
+
+            GStringBuilder.Append('"Comment":"' + GrEmplFieldLine."W/Comment" + '",');
+            GStringBuilder.Append('"ProcessNo":"' + FORMAT(GrEmplFieldLine."W/Process No.") + '",');
+            GStringBuilder.Append('"EntryDate":"' + FORMAT(GrEmplFieldLine."W/Entry Date",0,TgFormatDate) + '",');
+            GStringBuilder.Append('"EntryTime":"' + FORMAT(GrEmplFieldLine."W/Entry Time",0,TgFormatTime) + '",');
+
+            LbProcessed := FALSE;
+            IF GrEmplFieldLine."W/Stand-In No. 1" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Stand-In Confirmation n 1") OR (GrEmplFieldLine."W/Stand-In Confirmation y 1")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Stand-In No. 1" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Stand-In No. 2" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Stand-In Confirmation n 2") OR (GrEmplFieldLine."W/Stand-In Confirmation y 2")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Stand-In No. 2" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Stand-In No. 3" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Stand-In Confirmation n 3") OR (GrEmplFieldLine."W/Stand-In Confirmation y 3")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Stand-In No. 3" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Stand-In No. 4" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Stand-In Confirmation n 4") OR (GrEmplFieldLine."W/Stand-In Confirmation y 4")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Stand-In No. 4" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Stand-In No. 5" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Stand-In Confirmation n 5") OR (GrEmplFieldLine."W/Stand-In Confirmation y 5")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Stand-In No. 5" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Stand-In No. 6" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Stand-In Confirmation n 6") OR (GrEmplFieldLine."W/Stand-In Confirmation y 6")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Stand-In No. 6" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Superior Confirmation n 1") OR (GrEmplFieldLine."W/Superior Confirmation y 1")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Superior No. 1" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Superior Confirmation n 2") OR (GrEmplFieldLine."W/Superior Confirmation y 2")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Superior No. 2" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Superior Confirmation n 3") OR (GrEmplFieldLine."W/Superior Confirmation y 3")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Superior No. 3" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Superior Confirmation n 4") OR (GrEmplFieldLine."W/Superior Confirmation y 4")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Superior No. 4" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Superior Confirmation n 5") OR (GrEmplFieldLine."W/Superior Confirmation y 5")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Superior No. 5" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Superior Confirmation n 6") OR (GrEmplFieldLine."W/Superior Confirmation y 6")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Superior No. 6" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+
+            GrTransfer.RESET;
+            GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+            GrTransfer.SETRANGE(GrTransfer.Processed,FALSE);
+            GrTransfer.SETRANGE(GrTransfer."Processing Type",GrTransfer."Processing Type"::ExternalTP);
+            GrTransfer.SETRANGE(GrTransfer."A/Process No.",GrEmplFieldLine."W/Process No.");
+            IF GrTransfer.FINDFIRST THEN BEGIN
+              LbProcessed := TRUE;
+            END;
+
+            GStringBuilder.Append('"Processed":"' + FormatBool(LbProcessed) + '"');
+            GStringBuilder.Append('}');
+          END;
+        UNTIL GrEmplFieldLine.NEXT = 0;
+      END;
+
+      GStringBuilder.Append(']');
+      GStringBuilder.Append('}');
+
+      CLEAR(PbtXML);
+      PbtXML.ADDTEXT(GStringBuilder.ToString());
+    END;
+
+    [External]
+    PROCEDURE CheckAbsentApplicationApproval100@1000000031(PtUUID@1000000006 : Text[80];PtLanguage@1000000000 : Text[10];PiProcessNo@1000000019 : Integer;PcEmplNo@1000000018 : Code[20];PtRemark@1000000017 : Text[80];PbApproved@1000000016 : Boolean;VAR PbQuestion@1000000009 : Boolean;VAR PbError@1000000008 : Boolean;VAR PtError@1000000007 : Text[100]);
+    BEGIN
+      //CheckAbsentApplicationApproval100
+      SetGlobalLanguage(PtLanguage);
+
+      PbQuestion := FALSE;
+      PbError := FALSE;
+      PtError := '';
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      IF GrEmployee.GET(PcEmplNo) THEN BEGIN
+        IF GrEmployee."Soft-Term. Appr. Vac. Inactive" = TRUE THEN BEGIN
+          PbError := TRUE;
+          PtError := TgError030;
+          EXIT;
+        END;
+      END;
+
+      IF PtRemark = '' THEN BEGIN
+        GrATAppl.RESET;
+        GrATAppl.SETRANGE(GrATAppl."Process No.",PiProcessNo);
+        IF GrATAppl.FIND('-') THEN BEGIN
+          IF GrATAppl."TA No. Absent Day 1" <> '' THEN BEGIN
+            IF GrTimeAcc.GET(GrATAppl."TA No. Absent Day 1") THEN BEGIN
+              IF PbApproved THEN BEGIN
+                IF (GrTimeAcc."AT-Wf Approve Remark mandatory") THEN BEGIN
+                  PbError := TRUE;
+                  PtError := TgError107;
+                  EXIT;
+                END;
+              END ELSE BEGIN
+                IF (GrTimeAcc."AT-Wf Reject Remark mandatory") THEN BEGIN
+                  PbError := TRUE;
+                  PtError := TgError107;
+                  EXIT;
+                END;
+              END;
+            END;
+          END;
+          IF GrATAppl."TA No. Absent Day 2" <> '' THEN BEGIN
+            IF GrTimeAcc.GET(GrATAppl."TA No. Absent Day 2") THEN BEGIN
+              IF PbApproved THEN BEGIN
+                IF (GrTimeAcc."AT-Wf Approve Remark mandatory") THEN BEGIN
+                  PbError := TRUE;
+                  PtError := TgError107;
+                  EXIT;
+                END;
+              END ELSE BEGIN
+                IF (GrTimeAcc."AT-Wf Reject Remark mandatory") THEN BEGIN
+                  PbError := TRUE;
+                  PtError := TgError107;
+                  EXIT;
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    [External]
+    PROCEDURE SaveAbsentApplicationApproval100@1000000034(PtUUID@1000000008 : Text[80];PtLanguage@1000000001 : Text[10];PiProcessNo@1000000007 : Integer;PcEmplNo@1000000006 : Code[20];PtRemark@1000000005 : Text[80];PbApproved@1000000004 : Boolean);
+    VAR
+      LiLineNumber@1000000000 : Integer;
+    BEGIN
+      //SaveAbsentApplicationApproval100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      LiLineNumber := 1;
+      GrTransfer.RESET;
+      GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+      IF GrTransfer.FINDLAST THEN BEGIN
+        LiLineNumber := GrTransfer."Line No." + 1;
+      END;
+
+      GrTransfer.INIT;
+      GrTransfer."Line No." := LiLineNumber;
+      GrTransfer."Employee No." := PcEmplNo;
+      GrTransfer.INSERT;
+      GrTransfer."Processing Type" := 5;
+      GrTransfer."Date of Last Change" := TODAY;
+      GrTransfer."Time of Last Change" := TIME;
+      GrTransfer."User No. of Last Change" := PcEmplNo;
+      GrTransfer."Terminal Key" := PtUUID;
+      GrTransfer."Current Date" := TODAY;
+      GrTransfer."A/Process No." := PiProcessNo;
+
+      GrEmplFieldLine.RESET;
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",PcEmplNo);
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",TgConstWORKFLOWLINE);
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."W/Process No.",PiProcessNo);
+      IF (GrEmplFieldLine.FIND('-')) THEN BEGIN
+        IF GrEmplFieldLine."W/Stand-In No. 1" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Stand-In 1" := PcEmplNo;
+          GrTransfer."A/Comment on Stand-In 1" := PtRemark;
+          GrTransfer."A/Stand-In Date 1" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Stand-In Confirmation y 1" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Stand-In Confirmation n 1" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Stand-In No. 2" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Stand-In 2" := PcEmplNo;
+          GrTransfer."A/Comment on Stand-In 2" := PtRemark;
+          GrTransfer."A/Stand-In Date 2" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Stand-In Confirmation y 2" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Stand-In Confirmation n 2" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Stand-In No. 3" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Stand-In 3" := PcEmplNo;
+          GrTransfer."A/Comment on Stand-In 3" := PtRemark;
+          GrTransfer."A/Stand-In Date 3" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Stand-In Confirmation y 3" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Stand-In Confirmation n 3" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Stand-In No. 4" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Stand-In 4" := PcEmplNo;
+          GrTransfer."A/Comment on Stand-In 4" := PtRemark;
+          GrTransfer."A/Stand-In Date 4" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Stand-In Confirmation y 4" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Stand-In Confirmation n 4" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Stand-In No. 5" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Stand-In 5" := PcEmplNo;
+          GrTransfer."A/Comment on Stand-In 5" := PtRemark;
+          GrTransfer."A/Stand-In Date 5" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Stand-In Confirmation y 5" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Stand-In Confirmation n 5" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Stand-In No. 6" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Stand-In 6" := PcEmplNo;
+          GrTransfer."A/Comment on Stand-In 6" := PtRemark;
+          GrTransfer."A/Stand-In Date 6" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Stand-In Confirmation y 6" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Stand-In Confirmation n 6" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Superior No. 1" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Superior 1" := PcEmplNo;
+          GrTransfer."A/Comment on Superior 1" := PtRemark;
+          GrTransfer."A/Superior Date 1" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Superior Confirmation y 1" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Superior Confirmation n 1" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Superior No. 2" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Superior 2" := PcEmplNo;
+          GrTransfer."A/Comment on Superior 2" := PtRemark;
+          GrTransfer."A/Superior Date 2" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Superior Confirmation y 2" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Superior Confirmation n 2" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Superior No. 3" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Superior 3" := PcEmplNo;
+          GrTransfer."A/Comment on Superior 3" := PtRemark;
+          GrTransfer."A/Superior Date 3" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Superior Confirmation y 3" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Superior Confirmation n 3" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Superior No. 4" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Superior 4" := PcEmplNo;
+          GrTransfer."A/Comment on Superior 4" := PtRemark;
+          GrTransfer."A/Superior Date 4" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Superior Confirmation y 4" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Superior Confirmation n 4" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Superior No. 5" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Superior 5" := PcEmplNo;
+          GrTransfer."A/Comment on Superior 5" := PtRemark;
+          GrTransfer."A/Superior Date 5" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Superior Confirmation y 5" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Superior Confirmation n 5" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Superior No. 6" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Superior 6" := PcEmplNo;
+          GrTransfer."A/Comment on Superior 6" := PtRemark;
+          GrTransfer."A/Superior Date 6" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Superior Confirmation y 6" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Superior Confirmation n 6" := TRUE;
+          END;
+        END;
+      END;
+      GrTransfer.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE ReadTCApplication100@1000000013(PtUUID@1000000001 : Text[80];PtLanguage@1000000010 : Text[10];PcEmplNo@1000000003 : Code[20];PdFrDate@1000000004 : Date;PdToDate@1000000005 : Date;PiStatus@1000000006 : Integer;VAR PbtXML@1000000000 : BigText);
+    VAR
+      LbFirst@1000000002 : Boolean;
+      LbSkip@1000000007 : Boolean;
+      LiRecType@1000000008 : Integer;
+      LiFunction@1000000009 : Integer;
+    BEGIN
+      //ReadTCApplication100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      SELECTLATESTVERSION;
+
+      GStringBuilder := GStringBuilder.StringBuilder();
+
+      GStringBuilder.Append('{"Applications":[');
+      LbFirst := TRUE;
+
+      GrATAppl.RESET;
+      GrATAppl.SETCURRENTKEY("From Date");
+      GrATAppl.SETRANGE(GrATAppl."Employee No.",PcEmplNo);
+      GrATAppl.SETRANGE(GrATAppl."From Date",PdFrDate,PdToDate);
+      GrATAppl.SETFILTER(GrATAppl."Clocking Type",'>%1',0);
+      GrATAppl.SETRANGE(GrATAppl."Status Appl. Management",PiStatus);
+      IF GrATAppl.FINDSET THEN BEGIN
+        REPEAT
+          LbSkip := FALSE;
+          GrTransfer.RESET;
+          GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+          GrTransfer.SETRANGE(GrTransfer.Processed,FALSE);
+          GrTransfer.SETRANGE(GrTransfer."Processing Type",GrTransfer."Processing Type"::"Time Correction-Workflow");
+          GrTransfer.SETRANGE(GrTransfer."M/Process No.",GrATAppl."Process No.");
+          GrTransfer.SETRANGE(GrTransfer."M/Cancel",TRUE);
+          IF GrTransfer.FINDFIRST THEN BEGIN
+            LbSkip := TRUE;
+          END;
+
+          IF NOT LbSkip THEN BEGIN
+            IF NOT LbFirst THEN BEGIN
+              GStringBuilder.Append(',');
+            END;
+            LbFirst := FALSE;
+
+            GStringBuilder.Append('{');
+            GStringBuilder.Append('"Status":"' + FORMAT(GrATAppl."Status Appl. Management",0,9) + '",');
+            GStringBuilder.Append('"EmployeeNo":"' + GrATAppl."Employee No." + '",');
+            GrATAppl.CALCFIELDS(GrATAppl.Name);
+            GStringBuilder.Append('"EmployeeName":"' + GrATAppl.Name + '",');
+
+            GStringBuilder.Append('"CurrentDate":"' + FORMAT(GrATAppl."From Date",0,TgFormatDate) + '",');
+            GStringBuilder.Append('"RecordType":"' + FORMAT(GrATAppl."Clocking Type") + '",');
+            GStringBuilder.Append('"Function":"' + FORMAT(GrATAppl."Clocking Function") + '",');
+            IF GrATAppl."Old Clocking" <> 0T THEN BEGIN
+              GStringBuilder.Append('"OldClocking":"' + FORMAT(GrATAppl."Old Clocking",0,TgFormatTime) + '",');
+            END ELSE BEGIN
+              GStringBuilder.Append('"OldClocking":"",');
+            END;
+            GStringBuilder.Append('"OldReference":"' + FORMAT(GrATAppl."Old Clocking Ref.") + '",');
+            GStringBuilder.Append('"OldEntry":"' + GrATAppl."Old Input" + '",');
+            IF GrATAppl."New Clocking" <> 0T THEN BEGIN
+              GStringBuilder.Append('"NewClocking":"' + FORMAT(GrATAppl."New Clocking",0,TgFormatTime) + '",');
+            END ELSE BEGIN
+              GStringBuilder.Append('"NewClocking":"",');
+            END;
+            GStringBuilder.Append('"NewReference":"' + FORMAT(GrATAppl."New Clocking Ref.") + '",');
+            GStringBuilder.Append('"NewEntry":"' + GrATAppl."New Input" + '",');
+            LiFunction := GrATAppl."Clocking Function";
+            GStringBuilder.Append('"ClockingFunction":"' + FORMAT(LiFunction) + '",');
+
+            GStringBuilder.Append('"Comment":"' + DeleteSpecialChars(GrATAppl.Comment) + '",');
+            GStringBuilder.Append('"ProcessNo":"' + FORMAT(GrATAppl."Process No.") + '",');
+            GStringBuilder.Append('"EntryDate":"' + FORMAT(GrATAppl."Entry Date",0,TgFormatDate) + '",');
+            GStringBuilder.Append('"EntryTime":"' + FORMAT(GrATAppl."Entry Time",0,TgFormatTime) + '",');
+            GStringBuilder.Append('"Processed":"' + FormatBool(TRUE) + '"');
+            GStringBuilder.Append('}');
+          END;
+        UNTIL GrATAppl.NEXT = 0;
+      END;
+
+      IF (PiStatus = 1) THEN BEGIN
+        GrTransfer.RESET;
+        GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+        GrTransfer.SETRANGE(GrTransfer.Processed,FALSE);
+        GrTransfer.SETRANGE(GrTransfer."Processing Type",GrTransfer."Processing Type"::"Time Correction-Workflow");
+        GrTransfer.SETRANGE(GrTransfer."Current Date",PdFrDate,PdToDate);
+        GrTransfer.SETRANGE(GrTransfer."M/Cancel",FALSE);
+        IF GrTransfer.FINDSET THEN BEGIN
+          REPEAT
+            IF NOT LbFirst THEN BEGIN
+              GStringBuilder.Append(',');
+            END;
+            LbFirst := FALSE;
+
+            GStringBuilder.Append('{');
+            GStringBuilder.Append('"Status":"' + FORMAT(GrATAppl."Status Appl. Management"::Open,0,9) + '",');
+            GStringBuilder.Append('"EmployeeNo":"' + GrTransfer."Employee No." + '",');
+            IF GrEmployee.GET(PcEmplNo) THEN BEGIN
+              GStringBuilder.Append('"EmployeeName":"' + GrEmployee.Name + '",');
+            END ELSE BEGIN
+              GStringBuilder.Append('"EmployeeName":"",');
+            END;
+
+            GStringBuilder.Append('"CurrentDate":"' + FORMAT(GrTransfer."Current Date",0,TgFormatDate) + '",');
+            GStringBuilder.Append('"RecordType":"' + FORMAT(GrTransfer."M/Clocking Type") + '",');
+            GStringBuilder.Append('"Function":"' + FORMAT(GrTransfer."M/Clocking Function") + '",');
+            IF GrTransfer."M/Old Clocking" <> 0T THEN BEGIN
+              GStringBuilder.Append('"OldClocking":"' + FORMAT(GrTransfer."M/Old Clocking",0,TgFormatTime) + '",');
+            END ELSE BEGIN
+              GStringBuilder.Append('"OldClocking":"",');
+            END;
+            GStringBuilder.Append('"OldReference":"' + FORMAT(GrTransfer."M/Old Clocking Ref.") + '",');
+            GStringBuilder.Append('"OldEntry":"' + GrTransfer."M/Old Input" + '",');
+            IF GrTransfer."M/New Clocking" <> 0T THEN BEGIN
+              GStringBuilder.Append('"NewClocking":"' + FORMAT(GrTransfer."M/New Clocking",0,TgFormatTime) + '",');
+            END ELSE BEGIN
+              GStringBuilder.Append('"NewClocking":"",');
+            END;
+            GStringBuilder.Append('"NewReference":"' + FORMAT(GrTransfer."M/New Clocking Ref.") + '",');
+            GStringBuilder.Append('"NewEntry":"' + GrTransfer."M/New Input" + '",');
+            LiFunction := GrTransfer."M/Clocking Function";
+            GStringBuilder.Append('"ClockingFunction":"' + FORMAT(LiFunction) + '",');
+
+            GStringBuilder.Append('"Comment":"' + GrTransfer."M/Comment" + '",');
+            GStringBuilder.Append('"ProcessNo":"' + FORMAT(0) + '",');
+            GStringBuilder.Append('"EntryDate":"' + FORMAT(GrTransfer."Date of Last Change",0,TgFormatDate) + '",');
+            GStringBuilder.Append('"EntryTime":"' + FORMAT(GrTransfer."Time of Last Change",0,TgFormatTime) + '",');
+            GStringBuilder.Append('"Processed":"' + FormatBool(FALSE) + '"');
+            GStringBuilder.Append('}');
+          UNTIL GrTransfer.NEXT = 0;
+        END;
+      END;
+
+      IF (PiStatus = 4) THEN BEGIN
+        GrTransfer.RESET;
+        GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+        GrTransfer.SETRANGE(GrTransfer.Processed,FALSE);
+        GrTransfer.SETRANGE(GrTransfer."Processing Type",GrTransfer."Processing Type"::"Time Correction-Workflow");
+        GrTransfer.SETRANGE(GrTransfer."M/Cancel",TRUE);
+        IF GrTransfer.FINDSET THEN BEGIN
+          REPEAT
+            GrATAppl.RESET;
+            GrATAppl.SETRANGE(GrATAppl."Process No.",GrTransfer."M/Process No.");
+            IF GrATAppl.FINDFIRST THEN BEGIN
+              IF NOT LbFirst THEN BEGIN
+                GStringBuilder.Append(',');
+              END;
+              LbFirst := FALSE;
+
+              GStringBuilder.Append('{');
+              GStringBuilder.Append('"Status":"' + FORMAT(GrATAppl."Status Appl. Management",0,9) + '",');
+              GStringBuilder.Append('"EmployeeNo":"' + GrATAppl."Employee No." + '",');
+              GrATAppl.CALCFIELDS(GrATAppl.Name);
+              GStringBuilder.Append('"EmployeeName":"' + GrATAppl.Name + '",');
+
+              GStringBuilder.Append('"CurrentDate":"' + FORMAT(GrATAppl."From Date",0,TgFormatDate) + '",');
+              GStringBuilder.Append('"RecordType":"' + FORMAT(GrATAppl."Clocking Type") + '",');
+              GStringBuilder.Append('"Function":"' + FORMAT(GrATAppl."Clocking Function") + '",');
+              IF GrATAppl."Old Clocking" <> 0T THEN BEGIN
+                GStringBuilder.Append('"OldClocking":"' + FORMAT(GrATAppl."Old Clocking",0,TgFormatTime) + '",');
+              END ELSE BEGIN
+                GStringBuilder.Append('"OldClocking":"",');
+              END;
+              GStringBuilder.Append('"OldReference":"' + FORMAT(GrATAppl."Old Clocking Ref.") + '",');
+              GStringBuilder.Append('"OldEntry":"' + GrATAppl."Old Input" + '",');
+              IF GrATAppl."New Clocking" <> 0T THEN BEGIN
+                GStringBuilder.Append('"NewClocking":"' + FORMAT(GrATAppl."New Clocking",0,TgFormatTime) + '",');
+              END ELSE BEGIN
+                GStringBuilder.Append('"NewClocking":"",');
+              END;
+              GStringBuilder.Append('"NewReference":"' + FORMAT(GrATAppl."New Clocking Ref.") + '",');
+              GStringBuilder.Append('"NewEntry":"' + GrATAppl."New Input" + '",');
+              LiFunction := GrATAppl."Clocking Function";
+              GStringBuilder.Append('"ClockingFunction":"' + FORMAT(LiFunction) + '",');
+
+              GStringBuilder.Append('"Comment":"' + DeleteSpecialChars(GrATAppl.Comment) + '",');
+              GStringBuilder.Append('"ProcessNo":"' + FORMAT(GrATAppl."Process No.") + '",');
+              GStringBuilder.Append('"EntryDate":"' + FORMAT(GrATAppl."Entry Date",0,TgFormatDate) + '",');
+              GStringBuilder.Append('"EntryTime":"' + FORMAT(GrATAppl."Entry Time",0,TgFormatTime) + '",');
+              GStringBuilder.Append('"Processed":"' + FormatBool(FALSE) + '"');
+              GStringBuilder.Append('}');
+            END;
+          UNTIL GrTransfer.NEXT = 0;
+        END;
+      END;
+
+      GStringBuilder.Append(']');
+      GStringBuilder.Append('}');
+
+      CLEAR(PbtXML);
+      PbtXML.ADDTEXT(GStringBuilder.ToString());
+    END;
+
+    [External]
+    PROCEDURE CheckTCApplication100@1000000022(PtUUID@1000000025 : Text[80];PtLanguage@1000000024 : Text[10];PcEmplNo@1000000023 : Code[20];PdDate@1000000021 : Date;VAR PbQuestion@1000000009 : Boolean;VAR PbError@1000000008 : Boolean;VAR PtError@1000000007 : Text[100]);
+    BEGIN
+      //CheckTCApplication100
+      SetGlobalLanguage(PtLanguage);
+
+      PbQuestion := FALSE;
+      PbError := FALSE;
+      PtError := '';
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      IF GrEmployee.GET(PcEmplNo) THEN BEGIN
+        IF GrEmployee."ST Make Corr. Inactive" = TRUE THEN BEGIN
+          PbError := TRUE;
+          PtError := TgError030;
+          EXIT;
+        END;
+      END;
+
+      GrEmplFieldLine.RESET;
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",PcEmplNo);
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Workflow-Control",GrEmplFieldLine."Workflow-Control"::"Time Corrections (only Superiors)");
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",TgConstWORKFLOW);
+      IF NOT GrEmplFieldLine.FIND('-') THEN BEGIN
+        PbError := TRUE;
+        PtError := TgError104;
+        EXIT;
+      END ELSE BEGIN
+        IF (GrEmplFieldLine."Superior No. 1" = '') AND
+           (GrEmplFieldLine."Superior No. 2" = '') AND
+           (GrEmplFieldLine."Superior No. 3" = '') AND
+           (GrEmplFieldLine."Superior No. 4" = '') AND
+           (GrEmplFieldLine."Superior No. 5" = '') AND
+           (GrEmplFieldLine."Superior No. 6" = '') THEN BEGIN
+          PbError := TRUE;
+          PtError := TgError104;
+          EXIT;
+        END;
+      END;
+
+      IF PdDate > TODAY THEN BEGIN
+        PbError := TRUE;
+        PtError := TgError110;
+        EXIT;
+      END;
+
+      IF PdDate < GrSetup."GE/Begin of Current Period" THEN BEGIN
+        PbError := TRUE;
+        PtError := TgError111;
+        EXIT;
+      END;
+
+      GrATAppl.RESET;
+      GrATAppl.SETCURRENTKEY("From Date");
+      GrATAppl.SETRANGE(GrATAppl."Employee No.",PcEmplNo);
+      GrATAppl.SETRANGE(GrATAppl."From Date",PdDate);
+      GrATAppl.SETFILTER(GrATAppl."Clocking Type",'>%1',0);
+      GrATAppl.SETRANGE(GrATAppl."Status Appl. Management",GrATAppl."Status Appl. Management"::Open);
+      IF GrATAppl.FINDSET THEN BEGIN
+        PbError := TRUE;
+        PtError := TgError112;
+        EXIT;
+      END;
+
+      GrTransfer.RESET;
+      GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+      GrTransfer.SETRANGE(GrTransfer.Processed,FALSE);
+      GrTransfer.SETRANGE(GrTransfer."Processing Type",GrTransfer."Processing Type"::"Time Correction-Workflow");
+      GrTransfer.SETRANGE(GrTransfer."Current Date",PdDate);
+      IF GrTransfer.FINDFIRST THEN BEGIN
+        PbError := TRUE;
+        PtError := TgError103;
+        EXIT;
+      END;
+    END;
+
+    [External]
+    PROCEDURE SaveTCApplication100@1000000021(PtUUID@1000000016 : Text[80];PtLanguage@1000000001 : Text[10];PcEmplNo@1000000015 : Code[20];PiRecType@1000000014 : Integer;PdDate@1000000013 : Date;PzClockingOld@1000000012 : Time;PcClockingOldRef@1000000011 : Code[1];PzClockingNew@1000000010 : Time;PcClockingNewRef@1000000002 : Code[1];PcInputOld@1000000005 : Code[10];PcInputNew@1000000006 : Code[10];PiFunction@1000000003 : Integer;PtRemark@1000000004 : Text[100]);
+    VAR
+      LiLineNumber@1000000000 : Integer;
+    BEGIN
+      //SaveTCApplication100
+      SetGlobalLanguage(PtLanguage);
+
+      LiLineNumber := 1;
+      GrTransfer.RESET;
+      GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+      IF GrTransfer.FINDLAST THEN BEGIN
+        LiLineNumber := GrTransfer."Line No." + 1;
+      END;
+
+      GrTransfer.INIT;
+      GrTransfer."Line No." := LiLineNumber;
+      GrTransfer."Employee No." := PcEmplNo;
+      GrTransfer.INSERT;
+      GrTransfer."Processing Type" := GrTransfer."Processing Type"::"Time Correction-Workflow";
+      GrTransfer."Date of Last Change" := TODAY;
+      GrTransfer."Time of Last Change" := TIME;
+      GrTransfer."User No. of Last Change" := PcEmplNo;
+      GrTransfer."Terminal Key" := PtUUID;
+      GrTransfer."M/Clocking Type" := PiRecType;
+      GrTransfer."Current Date" := PdDate;
+      IF PiFunction > 1 THEN BEGIN
+        GrTransfer."M/Old Clocking" := PzClockingOld;
+        GrTransfer."M/Old Clocking Ref." := PcClockingOldRef;
+      END;
+      IF PiFunction < 3 THEN BEGIN
+        GrTransfer."M/New Clocking" := PzClockingNew;
+        GrTransfer."M/New Clocking Ref." := PcClockingNewRef;
+      END;
+      GrTransfer."M/Old Input" := PcInputOld;
+      GrTransfer."M/New Input" := PcInputNew;
+      GrTransfer."M/Clocking Function" := PiFunction;
+      GrTransfer."M/Comment" := PtRemark;
+      GrTransfer.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE CancelTCApplication100@1000000020(PtUUID@1000000016 : Text[80];PtLanguage@1000000004 : Text[10];PcEmplNo@1000000015 : Code[20];PiProcessNo@1000000001 : Integer;VAR PbError@1000000003 : Boolean;VAR PtError@1000000002 : Text[100]);
+    VAR
+      LiLineNumber@1000000000 : Integer;
+    BEGIN
+      //CancelTCApplication100
+      SetGlobalLanguage(PtLanguage);
+
+      PbError := FALSE;
+      PtError := '';
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      IF GrEmployee.GET(PcEmplNo) THEN BEGIN
+        IF GrEmployee."ST Make Corr. Inactive" = TRUE THEN BEGIN
+          PbError := TRUE;
+          PtError := TgError030;
+          EXIT;
+        END;
+      END;
+
+      LiLineNumber := 1;
+      GrTransfer.RESET;
+      GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+      IF GrTransfer.FINDLAST THEN BEGIN
+        LiLineNumber := GrTransfer."Line No." + 1;
+      END;
+
+      GrTransfer.INIT;
+      GrTransfer."Line No." := LiLineNumber;
+      GrTransfer."Employee No." := PcEmplNo;
+      GrTransfer.INSERT;
+      GrTransfer."Processing Type" := GrTransfer."Processing Type"::"Time Correction-Workflow";
+      GrTransfer."Date of Last Change" := TODAY;
+      GrTransfer."Time of Last Change" := TIME;
+      GrTransfer."User No. of Last Change" := PcEmplNo;
+      GrTransfer."Terminal Key" := PtUUID;
+      GrTransfer."M/Cancel" := TRUE;
+      GrTransfer."M/Process No." := PiProcessNo;
+      GrTransfer.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE ReadTCApplicationApproval100@1000000017(PtUUID@1000000001 : Text[80];PtLanguage@1000000011 : Text[10];PcEmplNo@1000000003 : Code[20];PdFrDate@1000000004 : Date;PdToDate@1000000005 : Date;PiStatus@1000000006 : Integer;VAR PbtXML@1000000000 : BigText);
+    VAR
+      LbFirst@1000000002 : Boolean;
+      LbSkip@1000000010 : Boolean;
+      LbProcessed@1000000007 : Boolean;
+      LiRecType@1000000008 : Integer;
+      LiFunction@1000000009 : Integer;
+    BEGIN
+      //ReadTCApplicationApproval100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      GStringBuilder := GStringBuilder.StringBuilder();
+      GStringBuilder.Append('{"Applications":[');
+      LbFirst := TRUE;
+
+      GrEmplFieldLine.RESET;
+      GrEmplFieldLine.SETCURRENTKEY("W/From Date");
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",PcEmplNo);
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",'TIMECORRECTIONLINE');
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."W/From Date",PdFrDate,PdToDate);
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."W/Status Appl. Management",PiStatus);
+      IF PiStatus = 1 THEN BEGIN
+        GrEmplFieldLine.SETRANGE(GrEmplFieldLine."W/Status Processing",TRUE);
+      END;
+      IF GrEmplFieldLine.FINDSET THEN BEGIN
+        REPEAT
+          LbSkip := FALSE;
+          GrTransfer.RESET;
+          GrTransfer.SETRANGE(GrTransfer."Employee No.",GrEmplFieldLine."W/Employee No.");
+          GrTransfer.SETRANGE(GrTransfer.Processed,FALSE);
+          GrTransfer.SETRANGE(GrTransfer."Processing Type",GrTransfer."Processing Type"::"Time Correction-Workflow");
+          GrTransfer.SETRANGE(GrTransfer."M/Process No.",GrEmplFieldLine."W/Process No.");
+          GrTransfer.SETRANGE(GrTransfer."M/Cancel",TRUE);
+          IF GrTransfer.FINDFIRST THEN BEGIN
+            LbSkip := TRUE;
+          END;
+
+          IF NOT LbSkip THEN BEGIN
+            IF NOT LbFirst THEN BEGIN
+              GStringBuilder.Append(',');
+            END;
+            LbFirst := FALSE;
+
+            GStringBuilder.Append('{');
+            GStringBuilder.Append('"Status":"' + FORMAT(GrEmplFieldLine."W/Status Appl. Management",0,9) + '",');
+            GStringBuilder.Append('"EmployeeNo":"' + GrEmplFieldLine."W/Employee No." + '",');
+            GrEmplFieldLine.CALCFIELDS(GrEmplFieldLine."W/Name");
+            GStringBuilder.Append('"EmployeeName":"' + GrEmplFieldLine."W/Name" + '",');
+
+            GStringBuilder.Append('"CurrentDate":"' + FORMAT(GrEmplFieldLine."W/From Date",0,TgFormatDate) + '",');
+            GStringBuilder.Append('"RecordType":"' + FORMAT(GrEmplFieldLine."W/Clocking Type") + '",');
+            GStringBuilder.Append('"Function":"' + FORMAT(GrEmplFieldLine."W/Clocking Function") + '",');
+            IF GrEmplFieldLine."W/Old Clocking" <> 0T THEN BEGIN
+              GStringBuilder.Append('"OldClocking":"' + FORMAT(GrEmplFieldLine."W/Old Clocking",0,TgFormatTime) + '",');
+            END ELSE BEGIN
+              GStringBuilder.Append('"OldClocking":"",');
+            END;
+            GStringBuilder.Append('"OldReference":"' + FORMAT(GrEmplFieldLine."W/Old Clocking Ref.") + '",');
+            GStringBuilder.Append('"OldEntry":"' + GrEmplFieldLine."W/Old Input" + '",');
+            IF GrEmplFieldLine."W/New Clocking" <> 0T THEN BEGIN
+              GStringBuilder.Append('"NewClocking":"' + FORMAT(GrEmplFieldLine."W/New Clocking",0,TgFormatTime) + '",');
+            END ELSE BEGIN
+              GStringBuilder.Append('"NewClocking":"",');
+            END;
+            GStringBuilder.Append('"NewReference":"' + FORMAT(GrEmplFieldLine."W/New Clocking Ref.") + '",');
+            GStringBuilder.Append('"NewEntry":"' + GrEmplFieldLine."W/New Input" + '",');
+            LiFunction := GrEmplFieldLine."W/Clocking Function";
+            GStringBuilder.Append('"ClockingFunction":"' + FORMAT(LiFunction) + '",');
+
+            GStringBuilder.Append('"Comment":"' + GrEmplFieldLine."W/Comment" + '",');
+            GStringBuilder.Append('"ProcessNo":"' + FORMAT(GrEmplFieldLine."W/Process No.") + '",');
+            GStringBuilder.Append('"EntryDate":"' + FORMAT(GrEmplFieldLine."W/Entry Date",0,TgFormatDate) + '",');
+            GStringBuilder.Append('"EntryTime":"' + FORMAT(GrEmplFieldLine."W/Entry Time",0,TgFormatTime) + '",');
+
+            LbProcessed := FALSE;
+            IF GrEmplFieldLine."W/Stand-In No. 1" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Stand-In Confirmation n 1") OR (GrEmplFieldLine."W/Stand-In Confirmation y 1")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Stand-In No. 1" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Stand-In No. 2" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Stand-In Confirmation n 2") OR (GrEmplFieldLine."W/Stand-In Confirmation y 2")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Stand-In No. 2" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Stand-In No. 3" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Stand-In Confirmation n 3") OR (GrEmplFieldLine."W/Stand-In Confirmation y 3")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Stand-In No. 3" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Stand-In No. 4" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Stand-In Confirmation n 4") OR (GrEmplFieldLine."W/Stand-In Confirmation y 4")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Stand-In No. 4" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Stand-In No. 5" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Stand-In Confirmation n 5") OR (GrEmplFieldLine."W/Stand-In Confirmation y 5")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Stand-In No. 5" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Stand-In No. 6" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Stand-In Confirmation n 6") OR (GrEmplFieldLine."W/Stand-In Confirmation y 6")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Stand-In No. 6" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Superior Confirmation n 1") OR (GrEmplFieldLine."W/Superior Confirmation y 1")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Superior No. 1" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Superior Confirmation n 2") OR (GrEmplFieldLine."W/Superior Confirmation y 2")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Superior No. 2" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Superior Confirmation n 3") OR (GrEmplFieldLine."W/Superior Confirmation y 3")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Superior No. 3" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Superior Confirmation n 4") OR (GrEmplFieldLine."W/Superior Confirmation y 4")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Superior No. 4" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Superior Confirmation n 5") OR (GrEmplFieldLine."W/Superior Confirmation y 5")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Superior No. 5" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+            IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+              IF ((GrEmplFieldLine."W/Superior Confirmation n 6") OR (GrEmplFieldLine."W/Superior Confirmation y 6")) THEN BEGIN
+                IF (GrEmplFieldLine."W/Superior No. 6" = PcEmplNo) THEN BEGIN
+                  LbProcessed := TRUE;
+                END;
+              END;
+            END;
+
+            GrTransfer.RESET;
+            GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+            GrTransfer.SETRANGE(GrTransfer.Processed,FALSE);
+            GrTransfer.SETRANGE(GrTransfer."Processing Type",GrTransfer."Processing Type"::"Time Correction Approve");
+            GrTransfer.SETRANGE(GrTransfer."A/Process No.",GrEmplFieldLine."W/Process No.");
+            IF GrTransfer.FINDFIRST THEN BEGIN
+              LbProcessed := TRUE;
+            END;
+
+            GStringBuilder.Append('"Processed":"' + FormatBool(LbProcessed) + '"');
+            GStringBuilder.Append('}');
+          END;
+        UNTIL GrEmplFieldLine.NEXT = 0;
+      END;
+
+      GStringBuilder.Append(']');
+      GStringBuilder.Append('}');
+
+      CLEAR(PbtXML);
+      PbtXML.ADDTEXT(GStringBuilder.ToString());
+    END;
+
+    [External]
+    PROCEDURE CheckTCApplicationApproval100@1000000016(PtUUID@1000000006 : Text[80];PtLanguage@1000000000 : Text[10];PiProcessNo@1000000019 : Integer;PcEmplNo@1000000018 : Code[20];PtRemark@1000000017 : Text[80];PbApproved@1000000016 : Boolean;VAR PbQuestion@1000000009 : Boolean;VAR PbError@1000000008 : Boolean;VAR PtError@1000000007 : Text[100]);
+    BEGIN
+      //CheckTCApplicationApproval100
+      SetGlobalLanguage(PtLanguage);
+
+      PbQuestion := FALSE;
+      PbError := FALSE;
+      PtError := '';
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      IF GrEmployee.GET(PcEmplNo) THEN BEGIN
+        IF GrEmployee."ST Appr. TC Inactive" = TRUE THEN BEGIN
+          PbError := TRUE;
+          PtError := TgError030;
+          EXIT;
+        END;
+      END;
+    END;
+
+    [External]
+    PROCEDURE SaveTCApplicationApproval100@1000000014(PtUUID@1000000008 : Text[80];PtLanguage@1000000001 : Text[10];PiProcessNo@1000000007 : Integer;PcEmplNo@1000000006 : Code[20];PtRemark@1000000005 : Text[80];PbApproved@1000000004 : Boolean);
+    VAR
+      LiLineNumber@1000000000 : Integer;
+    BEGIN
+      //SaveTCApplicationApproval100
+      SetGlobalLanguage(PtLanguage);
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetup3.GET('1');
+
+      LiLineNumber := 1;
+      GrTransfer.RESET;
+      GrTransfer.SETRANGE(GrTransfer."Employee No.",PcEmplNo);
+      IF GrTransfer.FINDLAST THEN BEGIN
+        LiLineNumber := GrTransfer."Line No." + 1;
+      END;
+
+      GrTransfer.INIT;
+      GrTransfer."Line No." := LiLineNumber;
+      GrTransfer."Employee No." := PcEmplNo;
+      GrTransfer.INSERT;
+      GrTransfer."Processing Type" := GrTransfer."Processing Type"::"Time Correction Approve";
+      GrTransfer."Date of Last Change" := TODAY;
+      GrTransfer."Time of Last Change" := TIME;
+      GrTransfer."User No. of Last Change" := PcEmplNo;
+      GrTransfer."Terminal Key" := PtUUID;
+      GrTransfer."Current Date" := TODAY;
+      GrTransfer."A/Process No." := PiProcessNo;
+
+      GrEmplFieldLine.RESET;
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",PcEmplNo);
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",'TIMECORRECTIONLINE');
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."W/Process No.",PiProcessNo);
+      IF (GrEmplFieldLine.FIND('-')) THEN BEGIN
+        IF GrEmplFieldLine."W/Stand-In No. 1" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Stand-In 1" := PcEmplNo;
+          GrTransfer."A/Comment on Stand-In 1" := PtRemark;
+          GrTransfer."A/Stand-In Date 1" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Stand-In Confirmation y 1" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Stand-In Confirmation n 1" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Stand-In No. 2" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Stand-In 2" := PcEmplNo;
+          GrTransfer."A/Comment on Stand-In 2" := PtRemark;
+          GrTransfer."A/Stand-In Date 2" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Stand-In Confirmation y 2" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Stand-In Confirmation n 2" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Stand-In No. 3" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Stand-In 3" := PcEmplNo;
+          GrTransfer."A/Comment on Stand-In 3" := PtRemark;
+          GrTransfer."A/Stand-In Date 3" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Stand-In Confirmation y 3" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Stand-In Confirmation n 3" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Stand-In No. 4" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Stand-In 4" := PcEmplNo;
+          GrTransfer."A/Comment on Stand-In 4" := PtRemark;
+          GrTransfer."A/Stand-In Date 4" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Stand-In Confirmation y 4" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Stand-In Confirmation n 4" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Stand-In No. 5" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Stand-In 5" := PcEmplNo;
+          GrTransfer."A/Comment on Stand-In 5" := PtRemark;
+          GrTransfer."A/Stand-In Date 5" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Stand-In Confirmation y 5" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Stand-In Confirmation n 5" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Stand-In No. 6" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Stand-In 6" := PcEmplNo;
+          GrTransfer."A/Comment on Stand-In 6" := PtRemark;
+          GrTransfer."A/Stand-In Date 6" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Stand-In Confirmation y 6" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Stand-In Confirmation n 6" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Superior No. 1" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Superior 1" := PcEmplNo;
+          GrTransfer."A/Comment on Superior 1" := PtRemark;
+          GrTransfer."A/Superior Date 1" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Superior Confirmation y 1" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Superior Confirmation n 1" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Superior No. 2" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Superior 2" := PcEmplNo;
+          GrTransfer."A/Comment on Superior 2" := PtRemark;
+          GrTransfer."A/Superior Date 2" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Superior Confirmation y 2" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Superior Confirmation n 2" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Superior No. 3" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Superior 3" := PcEmplNo;
+          GrTransfer."A/Comment on Superior 3" := PtRemark;
+          GrTransfer."A/Superior Date 3" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Superior Confirmation y 3" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Superior Confirmation n 3" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Superior No. 4" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Superior 4" := PcEmplNo;
+          GrTransfer."A/Comment on Superior 4" := PtRemark;
+          GrTransfer."A/Superior Date 4" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Superior Confirmation y 4" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Superior Confirmation n 4" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Superior No. 5" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Superior 5" := PcEmplNo;
+          GrTransfer."A/Comment on Superior 5" := PtRemark;
+          GrTransfer."A/Superior Date 5" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Superior Confirmation y 5" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Superior Confirmation n 5" := TRUE;
+          END;
+        END;
+        IF GrEmplFieldLine."W/Superior No. 6" = PcEmplNo THEN BEGIN
+          GrTransfer."A/Superior 6" := PcEmplNo;
+          GrTransfer."A/Comment on Superior 6" := PtRemark;
+          GrTransfer."A/Superior Date 6" := TODAY;
+          IF PbApproved THEN BEGIN
+            GrTransfer."A/Superior Confirmation y 6" := TRUE;
+          END ELSE BEGIN
+            GrTransfer."A/Superior Confirmation n 6" := TRUE;
+          END;
+        END;
+      END;
+      GrTransfer.MODIFY;
+    END;
+
+    LOCAL PROCEDURE "*** Local ***"@1000050003();
+    BEGIN
+    END;
+
+    [External]
+    PROCEDURE SetGlobalLanguage@1000000027(PtLanguage@1000000000 : Text[10]);
+    BEGIN
+      GLOBALLANGUAGE := 1031;
+
+      CASE UPPERCASE(PtLanguage) OF
+        'DE':
+          BEGIN
+            //DEU:
+            GLOBALLANGUAGE := 1031;
+          END;
+        'EN':
+          BEGIN
+            //ENU:
+            GLOBALLANGUAGE := 1033;
+          END;
+        'FR':
+          BEGIN
+            //FRS:
+            //GLOBALLANGUAGE := 4108;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE DeleteSpecialChars@1000000015(PtText@1000000000 : Text[1024]) : Text[1024];
+    BEGIN
+      //DeleteSpecialChars
+
+      PtText := DELCHR(PtText,'=',DELCHR(PtText,'=','0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZôéöabcdefghijklmnopqrstuvwxyzîÑÅ·-+_ '));
+      EXIT(PtText);
+    END;
+
+    [External]
+    PROCEDURE FormatBool@1000000002(PbValue@1000000000 : Boolean) : Text[20];
+    BEGIN
+      //FormatBool
+
+      IF (PbValue) THEN BEGIN
+        EXIT('true');
+      END;
+
+      EXIT('false');
+    END;
+
+    LOCAL PROCEDURE FormatJSONDate@1000000011(PdDate@1000000000 : Date;PzTime@1000000001 : Time) RtDateString : Text[30];
+    BEGIN
+      //FormatJSONDate
+
+      IF PdDate = 0D THEN BEGIN
+        PdDate := 01011754D;
+      END;
+      IF PzTime = 0T THEN BEGIN
+        PzTime := 000000T;
+      END;
+      IF (PdDate = 0D) AND (PzTime = 0T) THEN BEGIN
+        PdDate := 01011753D;
+      END;
+
+      RtDateString := FORMAT(CREATEDATETIME(PdDate,PzTime),0,9);
+      EXIT(RtDateString);
+    END;
+
+    [External]
+    PROCEDURE TextFormatDec@1000000026(PnWert@1113500000 : Decimal;PbBlankZero@1113500002 : Boolean) RtZeit : Text[10];
+    VAR
+      LnI@1000000001 : Decimal;
+      LiI@1000000004 : Integer;
+      LtDec@1000000002 : Text[30];
+      LcOutput@1000000003 : Code[10];
+      LnDecimal@1000000000 : Decimal;
+      LtByte@1000000005 : Text[30];
+      PnVal@1113500001 : Decimal;
+    BEGIN
+      //TextformatDec
+
+      PnVal := PnWert;
+      LnDecimal := ROUND(PnVal,0.01,'=');
+      IF LnDecimal <> 0 THEN BEGIN
+        LnI := ROUND(LnDecimal,1);
+        IF LnI = LnDecimal THEN BEGIN
+          LtDec := FORMAT(LnDecimal,7,0) + ',00';
+        END ELSE BEGIN
+          LnI := ROUND(LnDecimal*10,1);
+          IF LnI = LnDecimal*10 THEN BEGIN
+            LtDec := FORMAT(LnDecimal,9,0) + '0';
+          END ELSE BEGIN
+            LtDec := FORMAT(LnDecimal,10,0);
+          END;
+        END;
+      END ELSE BEGIN
+        IF NOT PbBlankZero THEN BEGIN
+          LtDec := '0,00';
+        END;
+      END;
+
+      LcOutput := '';
+
+      FOR LiI := 1 TO 10 DO BEGIN
+        LtByte := COPYSTR(LtDec,LiI,1);
+        IF LtByte <> '' THEN BEGIN
+          LcOutput := FORMAT(LcOutput + LtByte);
+        END;
+      END;
+
+      IF LcOutput <> '' THEN BEGIN
+        IF COPYSTR(LcOutput,STRLEN(LcOutput) - 2,1) = '.' THEN BEGIN
+          LcOutput := COPYSTR(LcOutput,1,STRLEN(LcOutput) - 3) + ',' + COPYSTR(LcOutput,STRLEN(LcOutput) - 1);
+        END;
+      END;
+
+      EXIT(LcOutput)
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

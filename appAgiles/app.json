@@ -1,0 +1,54 @@
+{
+  "id": "598290e2-a4b7-4545-9b5e-cd2e9b19d9db",
+  "name": "HIS_AddOn Agiles",
+  "publisher": "Hörmann Informationssysteme",
+  "version": "23.1.0.0",
+  "brief": "Agiles Fields",
+  "description": "Fields in Agiles, App as Runtime",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "",
+  "logo": "",
+  "dependencies": [
+    {
+      "id": "e08603bf-f8b6-47f6-8e48-2443bbf4a8ea",
+      "name": "agiles System Application",
+      "publisher": "agiles Informationssysteme GmbH",
+      "version": "21.0.9.230311"
+    },
+    {
+      "id": "fa6cde23-7cca-4fe8-9bc0-e79565f55bd2",
+      "name": "Aptean Advanced Workflow",
+      "publisher": "Aptean",
+      "version": "21.0.26.230311"
+    },
+    {
+      "id": "1cfb3eb7-f5f1-4738-949e-c2931c31ccc8",
+      "name": "Aptean Advanced Workflow Base Application",
+      "publisher": "Aptean",
+      "version": "21.0.26.230311"
+    }
+  ],
+  "idRanges": [
+    {
+      "from": 59950,
+      "to": 59999
+      }
+     ],
+  "screenshots": [],
+  "platform": "23.0.0.0",
+  "application": "23.1.0.0",
+ 
+  "features": [
+    "TranslationFile", 
+    "NoImplicitWith",
+    "NoPromotedActionProperties"
+  ],
+  "resourceExposurePolicy": {
+      "allowDebugging": true, 
+      "allowDownloadingSource": true, 
+      "includeSourceInSymbolFile": true},
+  "runtime": "12.0",
+  "target": "Cloud"
+}

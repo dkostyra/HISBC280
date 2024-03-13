@@ -1,0 +1,299 @@
+OBJECT Page 67471 Posted Adv. Purchase Invoices
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.02.17;
+    Time=12:00:00;
+    Version List=AZ10.00,PSA10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Geb. Einkaufsanzahlungsrechnungen;
+               ENU=Posted Adv. Purchase Invoices];
+    SourceTable=Table122;
+    SourceTableView=WHERE(Advance=CONST(Yes));
+    PageType=List;
+    CardPageID=Posted Purchase Adv. Invoice;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 21      ;1   ;ActionGroup;
+                      CaptionML=[DEU=R&echnung;
+                                 ENU=&Invoice];
+                      Image=Invoice }
+      { 28      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ApplicationArea=#KVSAZBase;
+                      Image=EditLines;
+                      OnAction=BEGIN
+                                 // start az01.mz
+                                 PAGE.RUN(PAGE::"Posted Purchase Adv. Invoice",Rec)
+                                 // stop az01.mz
+                               END;
+                                }
+      { 29      ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ApplicationArea=#KVSAZBase;
+                      RunObject=Page 400;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 30      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ApplicationArea=#KVSAZBase;
+                      RunObject=Page 66;
+                      RunPageLink=Document Type=CONST(Posted Invoice),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 22      ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      ApplicationArea=#KVSAZBase;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // Start PSA002.dde
+                                 PurchInvHeader := Rec;
+                                 // Stop PSA002.dde
+                                 CurrPage.SETSELECTIONFILTER(PurchInvHeader);
+                                 PurchInvHeader.PrintRecords(TRUE);
+                               END;
+                                }
+      { 27      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      ApplicationArea=#KVSAZBase;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Buy-from Vendor No.";
+                ImplicitType=Code20 }
+
+    { 15  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Order Address Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Buy-from Vendor Name";
+                ImplicitType=Text100 }
+
+    { 5025850;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 5025851;2;Field     ;
+                DrillDown=No;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Job Description";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 1119300000;2;Field  ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Adv. Source No.";
+                ImplicitType=Code20 }
+
+    { 35  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Currency Code";
+                ImplicitType=Code10 }
+
+    { 13  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=Amount;
+                OnDrillDown=BEGIN
+                              SETRANGE("No.");
+                              PAGE.RUNMODAL(PAGE::"Posted Purchase Invoice",Rec)
+                            END;
+
+                ImplicitType=Decimal }
+
+    { 17  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Amount Including VAT";
+                OnDrillDown=BEGIN
+                              SETRANGE("No.");
+                              PAGE.RUNMODAL(PAGE::"Posted Purchase Invoice",Rec)
+                            END;
+
+                ImplicitType=Decimal }
+
+    { 31  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Buy-from Post Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 25  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Buy-from Country/Region Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 39  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Buy-from Contact";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 137 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pay-to Vendor No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 135 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pay-to Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 37  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pay-to Post Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 33  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pay-to Country/Region Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 125 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pay-to Contact";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 121 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 119 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 23  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Post Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 19  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Country/Region Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 109 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Contact";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 105 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Posting Date";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 73  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Purchaser Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 87  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 85  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="No. Printed";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      PurchInvHeader@1000 : Record 122;
+
+    BEGIN
+    {
+      ----------------------------------------------
+      Kumavision AG : Modul Advance (Anzahlungen)
+      ----------------------------------------------
+      No. Date     Sign   Description
+      ----------------------------------------------
+      00  31.07.08 mr     Created
+      01  14.01.09 mz     button 'Invoice' 'Card' OnPush -> calling of From
+                          + Propertie Action, runObject, RunObjectLink deleted
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2014-11-26  stw  610          Show Job Description
+      002 2016-03-23  dde  1153         Filter for printing document corrected.
+    }
+    END.
+  }
+}
+

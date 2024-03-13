@@ -1,0 +1,227 @@
+OBJECT Page 5026205 HR Cockpit
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.02.19;
+    Time=12:00:00;
+    Version List=PSA13.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Personalcockpit;
+               ENU=HR Cockpit];
+    ApplicationArea=#KVSPSABasic;
+    SourceTable=Table5025891;
+    PageType=List;
+    UsageCategory=Tasks;
+    CardPageID=HR Cockpit Card;
+    OnInit=BEGIN
+             ShowTEFields := TRUE;
+           END;
+
+    OnOpenPage=VAR
+                 HRSetupLoc@5025850 : Record 5218;
+               BEGIN
+                 HRSetupLoc.GET;
+                 ShowTEFields := HRSetupLoc."Use Comsol TP";
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5025850 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025851 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Personal;
+                                 ENU=HR] }
+      { 5025852 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 5025853 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Errichtete Daten;
+                                 ENU=Created Data] }
+      { 5025854 ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcenkarte;
+                                 ENU=Resource Card];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 76;
+                      RunPageLink=No.=FIELD(Resource No.);
+                      Image=Resource }
+      { 5025855 ;2   ;Action    ;
+                      CaptionML=[DEU=Mitarbeiterkarte;
+                                 ENU=Employee Card];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5200;
+                      RunPageLink=No.=FIELD(Employee No.);
+                      Image=Employee }
+      { 5025856 ;2   ;Action    ;
+                      CaptionML=[DEU=Kreditorenkarte;
+                                 ENU=Vendor Card];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 26;
+                      RunPageLink=No.=FIELD(Vendor No.);
+                      Image=Vendor }
+      { 5025857 ;2   ;Action    ;
+                      CaptionML=[DEU=Kreditor Bankkontokarte;
+                                 ENU=Vendor Bank Account Card];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 425;
+                      RunPageLink=Vendor No.=FIELD(Vendor No.);
+                      Image=Bank }
+      { 5025858 ;2   ;Action    ;
+                      CaptionML=[DEU=Benutzer Einrichtung;
+                                 ENU=User Setup];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 119;
+                      RunPageLink=User ID=FIELD(User ID);
+                      Image=UserSetup }
+      { 5025859 ;2   ;Action    ;
+                      CaptionML=[DEU=Projekt Buch.-Blattnamen;
+                                 ENU=Job Journal Batches];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 276;
+                      RunPageLink=User ID=FIELD(User ID);
+                      Image=JobJournal }
+      { 5025860 ;2   ;Action    ;
+                      CaptionML=[DEU=Proj.-Zeit Buch.-Blattnamen;
+                                 ENU=Job.-Time JournalBatchName];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5025851;
+                      RunPageLink=Res.-No.=FIELD(Resource No.);
+                      Image=Timesheet }
+      { 5025861 ;2   ;Action    ;
+                      CaptionML=[DEU=RK-Mitarbeiter Karte;
+                                 ENU=TE-Employee Card];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5050250;
+                      RunPageLink=No.=FIELD(Employee No.);
+                      Image=Travel }
+      { 5025862 ;2   ;Action    ;
+                      CaptionML=[DEU=TempVision Personalkarte;
+                                 ENU=TempVision Employee Card];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5056270;
+                      RunPageLink=No.=FIELD(Employee No.);
+                      Image=Employee }
+    }
+  }
+  CONTROLS
+  {
+    { 5025863;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025864;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5025865;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 5025866;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Employee No.";
+                ImplicitType=Code20 }
+
+    { 5025867;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="First Name";
+                ImplicitType=Text50 }
+
+    { 5025868;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Last Name";
+                ImplicitType=Text50 }
+
+    { 5025869;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Address;
+                ImplicitType=Text100 }
+
+    { 5025870;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Post Code";
+                ImplicitType=Code20 }
+
+    { 5025871;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=City;
+                ImplicitType=Text30 }
+
+    { 5025872;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Employment Date";
+                ImplicitType=Date }
+
+    { 5025873;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="User ID";
+                ImplicitType=Code50 }
+
+    { 5025874;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Vendor No.";
+                Visible=ShowTEFields;
+                ImplicitType=Code20 }
+
+    { 5025875;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Resource No.";
+                ImplicitType=Code20 }
+
+    { 5025876;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Record Creation Date";
+                ImplicitType=Date }
+
+    { 5025877;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Record Creation UserID";
+                ImplicitType=Code50 }
+
+    { 5025878;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Employee Creation Date";
+                ImplicitType=Date }
+
+    { 5025879;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Employee Creation UserID";
+                ImplicitType=Code50 }
+
+  }
+  CODE
+  {
+    VAR
+      ShowTEFields@5025850 : Boolean INDATASET;
+
+    BEGIN
+    {
+      -------------------------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      HR Cockpit
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2016-01-18  stw     975          created (Combination of Create HR / Synchronisation HR)
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,45 @@
+OBJECT Table 6085609 CDC E-mail (UIC)
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW13.70.00.5.50,KVS14.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=DC E-Mail (UIC);
+               ENU=DC Email (UIC)];
+    Description=KVS TAble Caption Unique;
+  }
+  FIELDS
+  {
+    { 1   ;   ;GUID                ;GUID          ;CaptionML=[DEU=GUID;
+                                                              ENU=GUID] }
+    { 10  ;   ;E-Mail File         ;BLOB          ;CaptionML=[DEU=E-mail datei;
+                                                              ENU=Email File] }
+  }
+  KEYS
+  {
+    {    ;GUID                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
+    END.
+  }
+}
+

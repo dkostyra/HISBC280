@@ -1,0 +1,61 @@
+OBJECT Page 5050352 CRK Entertainment List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.10.18;
+    Time=12:00:00;
+    Version List=CRK13.13.00.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Reisekosten Bewirtete Personen;
+               ENU=TravelExpense Entertainments];
+    MultipleNewLines=Yes;
+    SourceTable=Table5050284;
+    DataCaptionFields=Account No.,Part Account No.,Part Account Line No.;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="Account No.";
+                Visible=false;
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Date;
+                Visible=false;
+                ImplicitType=Date }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Bewirtete Person;
+                           ENU=Entertained Person];
+                ApplicationArea=#All;
+                SourceExpr=Person;
+                ImplicitType=Text100 }
+
+    { 1113400000;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Company;
+                ImplicitType=Text100 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,64 @@
+OBJECT Table 5408925 ECMBridge Filter Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ECMBridge Filterzeile;
+               ENU=ECMBridge Filterline];
+  }
+  FIELDS
+  {
+    { 10  ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 20  ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 40  ;   ;Schema              ;Text250       ;CaptionML=[DEU=Schema;
+                                                              ENU=Schema] }
+    { 50  ;   ;Schema Field No.    ;Integer       ;TableRelation="ECMBridge Schema Field".No. WHERE (Schema Name=FIELD(Schema));
+                                                   CaptionML=[DEU=Schema Feld Nr.;
+                                                              ENU=Schema Field No.] }
+    { 60  ;   ;Schema Field Name   ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("ECMBridge Schema Field".Name WHERE (Schema Name=FIELD(Schema),
+                                                                                                           No.=FIELD(Schema Field No.)));
+                                                   CaptionML=[DEU=Schema Feld Name;
+                                                              ENU=Schema Field Name];
+                                                   Editable=No }
+    { 90  ;   ;Filter Value        ;Text250       ;ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Wert;
+                                                              ENU=Value] }
+  }
+  KEYS
+  {
+    {    ;Entry No.,Line No.                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge
+      ------------------------------------------------------------------------------
+      Table for ECMBridge
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/kh    Klaus Haslach
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2014-05-20  HAG/kh              Create table ...
+    }
+    END.
+  }
+}
+

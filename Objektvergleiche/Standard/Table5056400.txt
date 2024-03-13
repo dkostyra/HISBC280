@@ -1,0 +1,1052 @@
+OBJECT Table 5056400 Property/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.03.18;
+    Time=09:17:55;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageProperties = GrUserLineTM.PageProperties::read) OR
+                      (GrUserLineTM.PageProperties = GrUserLineTM.PageProperties::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageProperties = GrUserLineTM.PageProperties::read) OR
+                      (GrUserLineTM.PageProperties = GrUserLineTM.PageProperties::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+
+               IF (Rec.PropertyType = Rec.PropertyType::Job) AND (Rec.JobType = Rec.JobType::"Job Description") THEN BEGIN
+                 GrJobDescr.RESET;
+                 GrJobDescr.SETRANGE(GrJobDescr."No.",Rec."No.");
+                 GrJobDescr.SETRANGE(GrJobDescr."Line No.",Rec."Line No.");
+                 IF NOT GrJobDescr.FIND('-') THEN BEGIN
+                   GrJobDescr.RESET;
+                   GrJobDescr.INIT;
+                   GrJobDescr."No." := Rec."No.";
+                   GrJobDescr."Line No." := Rec."Line No.";
+                   GrJobDescr.INSERT;
+                 END;
+                 GrJobDescr.Description := Rec.PropertyDescription;
+                 GrJobDescr.Description2 := Rec.PropertyDescription2;
+                 GrJobDescr.JobGroup := Rec.JobDescrJobGroup;
+                 GrJobDescr.RefJobGroupNo := Rec.JobDescrRefJobGroupNo;
+                 GrJobDescr.RefJobGroupLineNo := Rec.JobDescrRefJobGroupLineNo;
+                 GrJobDescr.DimensionCode := Rec.PropertyDimensionCode;
+                 GrJobDescr.DimensionValue := Rec.PropertyDimensionValue;
+                 GrJobDescr.DimensionFromDate := Rec.PropertyDimensionFromDate;
+                 GrJobDescr.DimensionToDate := Rec.PropertyDimensionToDate;
+                 GrJobDescr.MODIFY;
+               END;
+             END;
+
+    OnDelete=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageProperties = GrUserLineTM.PageProperties::read) OR
+                      (GrUserLineTM.PageProperties = GrUserLineTM.PageProperties::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               GrEmployee.RESET;
+               GrEmployee.SETRANGE(GrEmployee.DenominationNo,Rec."No.");
+               GrEmployee.SETRANGE(GrEmployee.DenominationLineNo,Rec."Line No.");
+               IF GrEmployee.FIND('-') THEN
+                 ERROR(TgError001,GrEmployee.TABLECAPTION,GrEmployee."No.");
+
+               GrCGPAssTemp.RESET;
+               GrCGPAssTemp.SETRANGE(GrCGPAssTemp.AssessmentLevelNo,Rec."No.");
+               GrCGPAssTemp.SETRANGE(GrCGPAssTemp.AssessmentLevelLineNo,Rec."Line No.");
+               IF GrCGPAssTemp.FIND('-') THEN
+                 ERROR(TgError002,GrCGPAssTemp.TABLECAPTION,GrCGPAssTemp.StructureNo1,GrCGPAssTemp.StructureNo2);
+
+               GrCGPGroupLine.RESET;
+               GrCGPGroupLine.SETRANGE(GrCGPGroupLine.AssessmentLevelNo,Rec."No.");
+               GrCGPGroupLine.SETRANGE(GrCGPGroupLine.AssessmentLevelLineNo,Rec."Line No.");
+               IF GrCGPGroupLine.FIND('-') THEN
+                 ERROR(TgError002,GrCGPGroupLine.TABLECAPTION,GrCGPGroupLine.CompGoalPotGroupNo,GrCGPGroupLine.LineNo);
+
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.ClassPropertyNo,Rec."No.");
+               GrProperty.SETRANGE(GrProperty.ClassPropertyLineNo,Rec."Line No.");
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.GeneralInfoTypeNo,Rec."No.");
+               GrProperty.SETRANGE(GrProperty.GeneralInfoTypeLineNo,Rec."Line No.");
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.QualiInstituteNo,Rec."No.");
+               GrProperty.SETRANGE(GrProperty.QualiInstituteLineNo,Rec."Line No.");
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.QualiLocationNo,Rec."No.");
+               GrProperty.SETRANGE(GrProperty.QualiLocationLineNo,Rec."Line No.");
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.QualiAttainCertificateNo,Rec."No.");
+               GrProperty.SETRANGE(GrProperty.QualiAttainCertificateLineNo,Rec."Line No.");
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.EquipPayStatusNo,Rec."No.");
+               GrProperty.SETRANGE(GrProperty.EquipPayStatusLineNo,Rec."Line No.");
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.EquipPayLocationNo,Rec."No.");
+               GrProperty.SETRANGE(GrProperty.EquipPayLocationLineNo,Rec."Line No.");
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.JobDescrRefJobGroupNo,Rec."No.");
+               GrProperty.SETRANGE(GrProperty.JobDescrRefJobGroupLineNo,Rec."Line No.");
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.JobMatrixJobNoRelated,Rec."No.");
+               GrProperty.SETRANGE(GrProperty.JobMatrixJobLineNoRelated,Rec."Line No.");
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyNo,Rec."No.");
+               GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyLineNo,Rec."Line No.");
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+
+               GrPropGroupLine.RESET;
+               GrPropGroupLine.SETRANGE(GrPropGroupLine.PropertyNo,Rec."No.");
+               GrPropGroupLine.SETRANGE(GrPropGroupLine.PropertyLineNo,Rec."Line No.");
+               IF GrPropGroupLine.FIND('-') THEN
+                 ERROR(TgError002,GrPropGroupLine.TABLECAPTION,GrPropGroupLine.PropertyGroupNo,GrPropGroupLine.LineNo);
+               GrPropGroupLine.RESET;
+               GrPropGroupLine.SETRANGE(GrPropGroupLine.AssessmentLevelNo,"No.");
+               GrPropGroupLine.SETRANGE(GrPropGroupLine.AssessmentLevelLineNo,"Line No.");
+               IF GrPropGroupLine.FIND('-') THEN
+                 ERROR(TgError002,GrPropGroupLine.TABLECAPTION,GrPropGroupLine.PropertyGroupNo,GrPropGroupLine.LineNo);
+
+               GrJobDescr.RESET;
+               GrJobDescr.SETRANGE(GrJobDescr.RefJobGroupNo,Rec."No.");
+               GrJobDescr.SETRANGE(GrJobDescr.RefJobGroupLineNo,Rec."Line No.");
+               IF GrJobDescr.FIND('-') THEN
+                 ERROR(TgError002,GrJobDescr.TABLECAPTION,GrJobDescr."No.",GrJobDescr."Line No.");
+               GrJobDescr.RESET;
+               GrJobDescr.SETRANGE(GrJobDescr.PositionNo,Rec."No.");
+               GrJobDescr.SETRANGE(GrJobDescr.PositionLineNo,Rec."Line No.");
+               IF GrJobDescr.FIND('-') THEN
+                 ERROR(TgError002,GrJobDescr.TABLECAPTION,GrJobDescr."No.",GrJobDescr."Line No.");
+               GrJobDescr.RESET;
+               GrJobDescr.SETRANGE(GrJobDescr.FunctionNo,Rec."No.");
+               GrJobDescr.SETRANGE(GrJobDescr.FunctionLineNo,Rec."Line No.");
+               IF GrJobDescr.FIND('-') THEN
+                 ERROR(TgError002,GrJobDescr.TABLECAPTION,GrJobDescr."No.",GrJobDescr."Line No.");
+
+               GrJobAdvert.RESET;
+               GrJobAdvert.SETRANGE(GrJobAdvert.JobNo,Rec."No.");
+               GrJobAdvert.SETRANGE(GrJobAdvert.JobLineNo,Rec."Line No.");
+               IF GrJobAdvert.FIND('-') THEN
+                 ERROR(TgError002,GrJobAdvert.TABLECAPTION,GrJobAdvert."No.",GrJobAdvert."Line No.");
+               GrJobAdvert.RESET;
+               GrJobAdvert.SETRANGE(GrJobAdvert.PlaceNo1,Rec."No.");
+               GrJobAdvert.SETRANGE(GrJobAdvert.PlaceLineNo1,Rec."Line No.");
+               IF GrJobAdvert.FIND('-') THEN
+                 ERROR(TgError002,GrJobAdvert.TABLECAPTION,GrJobAdvert."No.",GrJobAdvert."Line No.");
+
+               GrJobCGPGroupLine.RESET;
+               GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.AssessmentLevelNo,Rec."No.");
+               GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.AssessmentLevelLineNo,Rec."Line No.");
+               IF GrJobCGPGroupLine.FIND('-') THEN
+                 ERROR(TgError002,GrJobCGPGroupLine.TABLECAPTION,GrJobCGPGroupLine.JobDescriptionNo,GrJobCGPGroupLine.JobDescriptionLineNo);
+               GrJobCGPGroupLine.RESET;
+               GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.AssessmentLevelNoMatch,Rec."No.");
+               GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.AssessmentLevelLineNoMatch,Rec."Line No.");
+               IF GrJobCGPGroupLine.FIND('-') THEN
+                 ERROR(TgError002,GrJobCGPGroupLine.TABLECAPTION,GrJobCGPGroupLine.JobDescriptionNo,GrJobCGPGroupLine.JobDescriptionLineNo);
+
+               GrJobPropGroupLine.RESET;
+               GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.PropertyNo,Rec."No.");
+               GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.PropertyLineNo,Rec."Line No.");
+               IF GrJobPropGroupLine.FIND('-') THEN
+                 ERROR(TgError002,GrJobPropGroupLine.TABLECAPTION,GrJobPropGroupLine.JobDescriptionNo,GrJobPropGroupLine.JobDescriptionLineNo);
+               GrJobPropGroupLine.RESET;
+               GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.AssessmentLevelNo,Rec."No.");
+               GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.AssessmentLevelLineNo,Rec."Line No.");
+               IF GrJobPropGroupLine.FIND('-') THEN
+                 ERROR(TgError002,GrJobPropGroupLine.TABLECAPTION,GrJobPropGroupLine.JobDescriptionNo,GrJobPropGroupLine.JobDescriptionLineNo);
+               GrJobPropGroupLine.RESET;
+               GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.AssessmentLevelNoMatch,Rec."No.");
+               GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.AssessmentLevelLineNoMatch,Rec."Line No.");
+               IF GrJobPropGroupLine.FIND('-') THEN
+                 ERROR(TgError002,GrJobPropGroupLine.TABLECAPTION,GrJobPropGroupLine.JobDescriptionNo,GrJobPropGroupLine.JobDescriptionLineNo);
+
+               GrCockMessage.RESET;
+               GrCockMessage.SETRANGE(GrCockMessage.PropertyNo,Rec."No.");
+               GrCockMessage.SETRANGE(GrCockMessage.PropertyLineNo,Rec."Line No.");
+               IF GrCockMessage.FIND('-') THEN
+                 ERROR(TgError002,GrCockMessage.TABLECAPTION,GrCockMessage.SenderEmployeeNo,GrCockMessage.RecipientEmployeeNo);
+
+               GrCockRemProp.RESET;
+               GrCockRemProp.SETRANGE(GrCockRemProp.PropertyNo,Rec."No.");
+               GrCockRemProp.SETRANGE(GrCockRemProp.PropertyLineNo,Rec."Line No.");
+               IF GrCockRemProp.FIND('-') THEN
+                 ERROR(TgError002,GrCockRemProp.TABLECAPTION,GrCockRemProp."Employee No.",GrCockRemProp."Line No.");
+
+               GrCockRemEmplProp.RESET;
+               GrCockRemEmplProp.SETRANGE(GrCockRemEmplProp.PropertyNo,Rec."No.");
+               GrCockRemEmplProp.SETRANGE(GrCockRemEmplProp.PropertyLineNo,Rec."Line No.");
+               IF GrCockRemEmplProp.FIND('-') THEN
+                 ERROR(TgError002,GrCockRemEmplProp.TABLECAPTION,GrCockRemEmplProp."Employee No.",GrCockRemEmplProp."Line No.");
+
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.PropertyNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.PropertyLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.ClassPropertyNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.ClassPropertyLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.EquipPayStatusNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.EquipPayStatusLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.EquipPayLocationNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.EquipPayLocationLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.EducationInstituteNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.EducationInstituteLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.EducationMajorSubjectNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.EducationMajorSubjectLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.EducationCertificateNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.EducationCertificateLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.CertificateInstituteNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.CertificateInstituteLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.CertificateMajorSubjectNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.CertificateMajorSubjectLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.ProfExpTitleNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.ProfExpTitleLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.ProfExpJobNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.ProfExpJobLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.ProfExpPositionNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.ProfExpPositionLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.ProfExpFunctionNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.ProfExpFunctionLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.MembershipTitleNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.MembershipTitleLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.MembershipJobNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.MembershipJobLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.MembershipPositionNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.MembershipPositionLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.MembershipFunctionNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.MembershipFunctionLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.AwardInstituteNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.AwardInstituteLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.JobPositionNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.JobPositionLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.JobFunctionNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.JobFunctionLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.StatusHistReasonEmployNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.StatusHistReasonEmployLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.StatusHistReasonLeaveNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.StatusHistReasonLeaveLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.FavouritesGenInfoTypeNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.FavouritesGenInfoTypeLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyNo,Rec."No.");
+               GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyLineNo,Rec."Line No.");
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+
+               GrEmplControlAdditive.RESET;
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,Rec."No.");
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,Rec."Line No.");
+               IF GrEmplControlAdditive.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControlAdditive.TABLECAPTION,GrEmplControlAdditive."Employee No.",GrEmplControlAdditive."Line No.");
+               GrEmplControlAdditive.RESET;
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.ClassPropertyNo,Rec."No.");
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.ClassPropertyLineNo,Rec."Line No.");
+               IF GrEmplControlAdditive.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControlAdditive.TABLECAPTION,GrEmplControlAdditive."Employee No.",GrEmplControlAdditive."Line No.");
+               GrEmplControlAdditive.RESET;
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.QualiInstituteNo,Rec."No.");
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.QualiInstituteLineNo,Rec."Line No.");
+               IF GrEmplControlAdditive.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControlAdditive.TABLECAPTION,GrEmplControlAdditive."Employee No.",GrEmplControlAdditive."Line No.");
+               GrEmplControlAdditive.RESET;
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.QualiAttendAssessLevelNo,Rec."No.");
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.QualiAttendAssessLevelLineNo,Rec."Line No.");
+               IF GrEmplControlAdditive.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControlAdditive.TABLECAPTION,GrEmplControlAdditive."Employee No.",GrEmplControlAdditive."Line No.");
+               GrEmplControlAdditive.RESET;
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.QualiLocationNo,Rec."No.");
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.QualiLocationLineNo,Rec."Line No.");
+               IF GrEmplControlAdditive.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControlAdditive.TABLECAPTION,GrEmplControlAdditive."Employee No.",GrEmplControlAdditive."Line No.");
+               GrEmplControlAdditive.RESET;
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.QualiSupervAssessLevelNo,Rec."No.");
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.QualiSupervAssessLevelLineNo,Rec."Line No.");
+               IF GrEmplControlAdditive.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControlAdditive.TABLECAPTION,GrEmplControlAdditive."Employee No.",GrEmplControlAdditive."Line No.");
+               GrEmplControlAdditive.RESET;
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.QualiAttainCertificateNo,Rec."No.");
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.QualiAttainCertificateLineNo,Rec."Line No.");
+               IF GrEmplControlAdditive.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControlAdditive.TABLECAPTION,GrEmplControlAdditive."Employee No.",GrEmplControlAdditive."Line No.");
+               GrEmplControlAdditive.RESET;
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.InterviewLocationNo,Rec."No.");
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.InterviewLocationLineNo,Rec."Line No.");
+               IF GrEmplControlAdditive.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControlAdditive.TABLECAPTION,GrEmplControlAdditive."Employee No.",GrEmplControlAdditive."Line No.");
+               GrEmplControlAdditive.RESET;
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.WorkingProgAssessLevelNo,Rec."No.");
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.WorkingProgAssessLevelLineNo,Rec."Line No.");
+               IF GrEmplControlAdditive.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControlAdditive.TABLECAPTION,GrEmplControlAdditive."Employee No.",GrEmplControlAdditive."Line No.");
+
+               GrEmplCGPGroupLine.RESET;
+               GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.AssessmentLevelNoDef,Rec."No.");
+               GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.AssessmentLevelLineNoDef,Rec."Line No.");
+               IF GrEmplCGPGroupLine.FIND('-') THEN
+                 ERROR(TgError002,GrEmplCGPGroupLine.TABLECAPTION,GrEmplCGPGroupLine."Employee No.",GrEmplCGPGroupLine.CompGoalPotGroupNo);
+               GrEmplCGPGroupLine.RESET;
+               GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.AssessmentLevelNoAss,Rec."No.");
+               GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.AssessmentLevelLineNoAss,Rec."Line No.");
+               IF GrEmplCGPGroupLine.FIND('-') THEN
+                 ERROR(TgError002,GrEmplCGPGroupLine.TABLECAPTION,GrEmplCGPGroupLine."Employee No.",GrEmplCGPGroupLine.CompGoalPotGroupNo);
+
+               GrEmplPropGroupLine.RESET;
+               GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine.PropertyNo,Rec."No.");
+               GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine.PropertyLineNo,Rec."Line No.");
+               IF GrEmplPropGroupLine.FIND('-') THEN
+                 ERROR(TgError002,GrEmplPropGroupLine.TABLECAPTION,GrEmplPropGroupLine."Employee No.",GrEmplPropGroupLine.PropertyGroupNo);
+               GrEmplPropGroupLine.RESET;
+               GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine.AssessmentLevelNoDef,Rec."No.");
+               GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine.AssessmentLevelLineNoDef,Rec."Line No.");
+               IF GrEmplPropGroupLine.FIND('-') THEN
+                 ERROR(TgError002,GrEmplPropGroupLine.TABLECAPTION,GrEmplPropGroupLine."Employee No.",GrEmplPropGroupLine.PropertyGroupNo);
+               GrEmplPropGroupLine.RESET;
+               GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine.AssessmentLevelNoAss,Rec."No.");
+               GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine.AssessmentLevelLineNoAss,Rec."Line No.");
+               IF GrEmplPropGroupLine.FIND('-') THEN
+                 ERROR(TgError002,GrEmplPropGroupLine.TABLECAPTION,GrEmplPropGroupLine."Employee No.",GrEmplPropGroupLine.PropertyGroupNo);
+
+               GrEmplComplaint.RESET;
+               GrEmplComplaint.SETRANGE(GrEmplComplaint.IssueNo,Rec."No.");
+               GrEmplComplaint.SETRANGE(GrEmplComplaint.IssueLineNo,Rec."Line No.");
+               IF GrEmplComplaint.FIND('-') THEN
+                 ERROR(TgError002,GrEmplComplaint.TABLECAPTION,GrEmplComplaint."Employee No.",GrEmplComplaint."Line No.");
+               GrEmplComplaint.RESET;
+               GrEmplComplaint.SETRANGE(GrEmplComplaint.MeasureNo,Rec."No.");
+               GrEmplComplaint.SETRANGE(GrEmplComplaint.MeasureLineNo,Rec."Line No.");
+               IF GrEmplComplaint.FIND('-') THEN
+                 ERROR(TgError002,GrEmplComplaint.TABLECAPTION,GrEmplComplaint."Employee No.",GrEmplComplaint."Line No.");
+               GrEmplComplaint.RESET;
+               GrEmplComplaint.SETRANGE(GrEmplComplaint.ConsequenceNo,Rec."No.");
+               GrEmplComplaint.SETRANGE(GrEmplComplaint.ConsequenceLineNo,Rec."Line No.");
+               IF GrEmplComplaint.FIND('-') THEN
+                 ERROR(TgError002,GrEmplComplaint.TABLECAPTION,GrEmplComplaint."Employee No.",GrEmplComplaint."Line No.");
+
+               GrEmplAppl.RESET;
+               GrEmplAppl.SETRANGE(GrEmplAppl.AptitudeDegreeAssLevelNo,Rec."No.");
+               GrEmplAppl.SETRANGE(GrEmplAppl.AptitudeDegreeAssLevelLineNo,Rec."Line No.");
+               IF GrEmplAppl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplAppl.TABLECAPTION,GrEmplAppl."Employee No.",GrEmplAppl."Line No.");
+               GrEmplAppl.RESET;
+               GrEmplAppl.SETRANGE(GrEmplAppl.OurInterestEngAssLevelNo,Rec."No.");
+               GrEmplAppl.SETRANGE(GrEmplAppl.OurInterestEngAssLevelLineNo,Rec."Line No.");
+               IF GrEmplAppl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplAppl.TABLECAPTION,GrEmplAppl."Employee No.",GrEmplAppl."Line No.");
+               GrEmplAppl.RESET;
+               GrEmplAppl.SETRANGE(GrEmplAppl.CommApplPriority1No,Rec."No.");
+               GrEmplAppl.SETRANGE(GrEmplAppl.CommApplPriority1LineNo,Rec."Line No.");
+               IF GrEmplAppl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplAppl.TABLECAPTION,GrEmplAppl."Employee No.",GrEmplAppl."Line No.");
+               GrEmplAppl.RESET;
+               GrEmplAppl.SETRANGE(GrEmplAppl.CommApplPriority2No,Rec."No.");
+               GrEmplAppl.SETRANGE(GrEmplAppl.CommApplPriority2LineNo,Rec."Line No.");
+               IF GrEmplAppl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplAppl.TABLECAPTION,GrEmplAppl."Employee No.",GrEmplAppl."Line No.");
+               GrEmplAppl.RESET;
+               GrEmplAppl.SETRANGE(GrEmplAppl.CommApplPriority3No,Rec."No.");
+               GrEmplAppl.SETRANGE(GrEmplAppl.CommApplPriority3LineNo,Rec."Line No.");
+               IF GrEmplAppl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplAppl.TABLECAPTION,GrEmplAppl."Employee No.",GrEmplAppl."Line No.");
+               GrEmplAppl.RESET;
+               GrEmplAppl.SETRANGE(GrEmplAppl.CurrentTendencyAssLevelNo,Rec."No.");
+               GrEmplAppl.SETRANGE(GrEmplAppl.CurrentTendencyAssLevelLineNo,Rec."Line No.");
+               IF GrEmplAppl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplAppl.TABLECAPTION,GrEmplAppl."Employee No.",GrEmplAppl."Line No.");
+
+               GrEmplApplLine.RESET;
+               GrEmplApplLine.SETRANGE(GrEmplApplLine.ActionNo,Rec."No.");
+               GrEmplApplLine.SETRANGE(GrEmplApplLine.ActionLineNo,Rec."Line No.");
+               IF GrEmplApplLine.FIND('-') THEN
+                 ERROR(TgError002,GrEmplApplLine.TABLECAPTION,GrEmplApplLine."Employee No.",GrEmplApplLine."Application Line No.");
+               GrEmplApplLine.RESET;
+               GrEmplApplLine.SETRANGE(GrEmplApplLine.TechnicalCommunicationNo,Rec."No.");
+               GrEmplApplLine.SETRANGE(GrEmplApplLine.TechnicalCommunicationLineNo,Rec."Line No.");
+               IF GrEmplApplLine.FIND('-') THEN
+                 ERROR(TgError002,GrEmplApplLine.TABLECAPTION,GrEmplApplLine."Employee No.",GrEmplApplLine."Application Line No.");
+
+               GrJobDescr.RESET;
+               GrJobDescr.SETRANGE(GrJobDescr."No.",Rec."No.");
+               GrJobDescr.SETRANGE(GrJobDescr."Line No.",Rec."Line No.");
+               IF GrJobDescr.FIND('-') THEN BEGIN
+                 GrJobDescr.DELETE;
+               END;
+             END;
+
+    OnRename=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageProperties = GrUserLineTM.PageProperties::read) OR
+                      (GrUserLineTM.PageProperties = GrUserLineTM.PageProperties::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Eigenschaft;
+               ENU=Property];
+    Description=GrProperty;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;TableRelation=Property/TM.No.;
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;TableRelation=Property/TM."Line No.";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes;
+                                                   BlankZero=Yes }
+    { 5010;   ;PropertyType        ;Option        ;CaptionML=[DEU=Eigenschaft Art;
+                                                              ENU=PropertyType];
+                                                   OptionCaptionML=[DEU=" ,Stelle,Position,Funktion,Titel,Beruf,Konfession,Besondere Kenntnis/Projekt,Ausstattung/Sachbezug,Individuelle Perspektive,Ausbildung,Qualifikation,Zertifikat,TÑtigkeit,Institut,Vertrag,Status Historie,Anhang,Vorlage,Bewertungsgrad,Aufgabe,Ort,Sprache,Berufserfahrung,Arbeitsplan,Favoriten,Mitgliedschaft,Auszeichnung,Allgemeine Info Art,Budget/VergÅtung,Grund,GesprÑch,Allgemeine Info";
+                                                                    ENU=" ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info"];
+                                                   OptionString=[ ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info] }
+    { 5020;   ;PropertyDescription ;Text250       ;CaptionML=[DEU=Eigenschaft Beschreibung;
+                                                              ENU=PropertyDescription] }
+    { 5021;   ;PropertyDescription2;Text30        ;CaptionML=[DEU=Eigenschaft Beschreibung 2;
+                                                              ENU=PropertyDescription2] }
+    { 5022;   ;GeneralInfoEmplGroupNoSend;Code20  ;TableRelation=EmployeeGroup/TM.EmployeeGroupNo;
+                                                   CaptionML=[DEU=Allgemeine Info Personal Gruppe Nr. Sender;
+                                                              ENU=GeneralInfoEmplGroupNoSend] }
+    { 5023;   ;GeneralInfoEmplGroupDescrSend;Text50;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(EmployeeGroup/TM.Description WHERE (EmployeeGroupNo=FIELD(GeneralInfoEmplGroupNoSend)));
+                                                   CaptionML=[DEU=Allgemeine Info Personal Gruppe Beschreibung Sender;
+                                                              ENU=GeneralInfoEmplGroupDescrSend];
+                                                   Editable=No }
+    { 5024;   ;GeneralInfoSendEmplNo;Code20       ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Allgemeine Info Sender Personal Nr.;
+                                                              ENU=GeneralInfoSendEmplNo] }
+    { 5025;   ;GeneralInfoSendEmplName;Text50     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(GeneralInfoSendEmplNo)));
+                                                   CaptionML=[DEU=Allgemeine Info Sender Personal Name;
+                                                              ENU=GeneralInfoSendEmplName];
+                                                   Editable=No }
+    { 5026;   ;GeneralInfoEmplGroupNoRecip;Code20 ;TableRelation=EmployeeGroup/TM.EmployeeGroupNo;
+                                                   CaptionML=[DEU=Allgemeine Info Personal Gruppe Nr. EmpfÑnger;
+                                                              ENU=GeneralInfoEmplGroupNoRecip] }
+    { 5027;   ;GeneralInfoEmplGroupDescrRecip;Text50;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(EmployeeGroup/TM.Description WHERE (EmployeeGroupNo=FIELD(GeneralInfoEmplGroupNoRecip)));
+                                                   CaptionML=[DEU=Allgemeine Info Personal Gruppe Beschreibung EmpfÑnger;
+                                                              ENU=GeneralInfoEmplGroupDescrRecip];
+                                                   Editable=No }
+    { 5028;   ;GeneralInfoRecipEmplNo;Code20      ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Allgemeine Info EmpfÑnger Personal Nr.;
+                                                              ENU=GeneralInfoRecipEmplNo] }
+    { 5029;   ;GeneralInfoRecipEmplName;Text50    ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(GeneralInfoRecipEmplNo)));
+                                                   CaptionML=[DEU=Allgemeine Info EmpfÑnger Personal Name;
+                                                              ENU=GeneralInfoRecipEmplName];
+                                                   Editable=No }
+    { 5030;   ;GeneralInfoTypeNo   ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(General Info Type));
+                                                   CaptionML=[DEU=Allgemeine Info Art Nr.;
+                                                              ENU=GeneralInfoTypeNo] }
+    { 5031;   ;GeneralInfoTypeLineNo;Integer      ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(GeneralInfoTypeNo));
+                                                   CaptionML=[DEU=Allgemeine Info Art Zeile Nr.;
+                                                              ENU=GeneralInfoTypeLineNo];
+                                                   BlankZero=Yes }
+    { 5033;   ;GeneralInfoTypeDescr;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(GeneralInfoTypeNo),
+                                                                                                             Line No.=FIELD(GeneralInfoTypeLineNo)));
+                                                   CaptionML=[DEU=Allgemeine Info Art Beschreibung;
+                                                              ENU=GeneralInfoTypeDescr];
+                                                   Editable=No }
+    { 5035;   ;GeneralInfoDefault  ;Option        ;CaptionML=[DEU=Allgemeine Info Vorgabe;
+                                                              ENU=GeneralInfoDefault];
+                                                   OptionCaptionML=[DEU=" ,Anrede,Handlungsvollmacht,Ausbildung Schwerpunkt,Beschwerde Sachverhalt,Beschwerde Massnahme,Beschwerde Konsequenz,Schwerbehindert,Status SachbezÅge,Textmarke,Technische Kommunikation,Eingang Unterlagen,Ausgang Bescheid,Fachliche Kommunikation intern,Fachliche Kommunikation extern,GesprÑch,Wiedervorlage,Personaleinstellung,Absage,Kommentarzeile";
+                                                                    ENU=" ,Salutation,Authority,Education Major Subject,Complaint Issue,Complaint Measure,Complaint Consequence,Disabled,Status Equipment Payment,Bookmark,Technical Communication,Incoming Documents,Outgoing Note,Functional Communikation Internal,Functional Communikation External,Interview,Reminder,Application Engagements,Application Rejections,Comment Line"];
+                                                   OptionString=[ ,Salutation,Authority,Education Major Subject,Complaint Issue,Complaint Measure,Complaint Consequence,Disabled,Status Equipment Payment,Bookmark,Technical Communication,Incoming Documents,Outgoing Note,Functional Communikation Internal,Functional Communikation External,Interview,Reminder,Application Engagements,Application Rejections,Comment Line] }
+    { 5036;   ;GeneralInfoClassPropertyType;Option;CaptionML=[DEU=Allgemeine Info Kategorie Eigenschaft Art;
+                                                              ENU=GeneralInfoClassPropertyType];
+                                                   OptionCaptionML=[DEU=" ,Stelle,Position,Funktion,Titel,Beruf,Konfession,Besondere Kenntnis/Projekt,Ausstattung/Sachbezug,Individuelle Perspektive,Ausbildung,Qualifikation,Zertifikat,TÑtigkeit,Institut,Vertrag,Status Historie,Anhang,Vorlage,Bewertungsgrad,Aufgabe,Ort,Sprache,Berufserfahrung,Arbeitsplan,Favoriten,Mitgliedschaft,Auszeichnung,Allgemeine Info Art,Budget/VergÅtung,Grund,GesprÑch,Allgemeine Info";
+                                                                    ENU=" ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info"];
+                                                   OptionString=[ ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info] }
+    { 5037;   ;GeneralInfoApplCurrProcStatus;Option;
+                                                   CaptionML=[DEU=Allgemeine Info Bewerbung aktueller Status Bearbeitung;
+                                                              ENU=GeneralInfoApplCurrProcStatus];
+                                                   OptionCaptionML=[DEU=" ,Eingegangen,In Bearbeitung,In Bearbeitung/Tendenz Einstellung,In Bearbeitung/Tendenz Absage,Wiedervorlage,Personaleinstellung,Absage";
+                                                                    ENU=" ,Received,In Processing,In Processing/Tendency Engagement,In Processing/Tendency Rejection,Reminder,Engagement,Rejection"];
+                                                   OptionString=[ ,Received,In Processing,In Processing/Tendency Engagement,In Processing/Tendency Rejection,Reminder,Engagement,Rejection] }
+    { 5040;   ;PositionLeading     ;Boolean       ;CaptionML=[DEU=Leitende Position;
+                                                              ENU=PositionLeading] }
+    { 5042;   ;AttachmentRefEmplCtrlLineNo;Integer;CaptionML=[DEU=Anhang Referenz Personal Steuerung Zeile Nr.;
+                                                              ENU=AttachmentRefEmplCtrlLineNo];
+                                                   BlankZero=Yes }
+    { 5043;   ;AttachmentRefEmplCtrlAddLineNo;Integer;
+                                                   CaptionML=[DEU=Anhang Referenz Personal Steuerung Additiv Zeile Nr.;
+                                                              ENU=AttachmentRefEmplCtrlAddLineNo];
+                                                   BlankZero=Yes }
+    { 5045;   ;AttachmentRefApplicantNo;Code20    ;TableRelation=EmployeeApplication/TM."Employee No.";
+                                                   CaptionML=[DEU=Anhang Referenz Bewerber Nr.;
+                                                              ENU=AttachmentRefApplicantNo] }
+    { 5046;   ;AttachmentRefApplicantLineNo;Integer;
+                                                   TableRelation=EmployeeApplication/TM."Line No." WHERE (Employee No.=FIELD(AttachmentRefApplicantNo));
+                                                   CaptionML=[DEU=Anhang Referenz Bewerber Zeile Nr.;
+                                                              ENU=AttachmentRefApplicantLineNo];
+                                                   BlankZero=Yes }
+    { 5048;   ;AttachmentRefApplicantName;Text250 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(AttachmentRefApplicantNo)));
+                                                   CaptionML=[DEU=Anhang Referenz Bewerber Name;
+                                                              ENU=AttachmentRefApplicantName];
+                                                   Editable=No }
+    { 5050;   ;AttachmentRefPropertyType;Option   ;CaptionML=[DEU=Anhang Referenz Eigenschaft Art;
+                                                              ENU=AttachmentRefPropertyType];
+                                                   OptionCaptionML=[DEU=" ,Stelle,Position,Funktion,Titel,Beruf,Konfession,Besondere Kenntnis/Projekt,Ausstattung/Sachbezug,Individuelle Perspektive,Ausbildung,Qualifikation,Zertifikat,TÑtigkeit,Institut,Vertrag,Status Historie,Anhang,Vorlage,Bewertungsgrad,Aufgabe,Ort,Sprache,Berufserfahrung,Arbeitsplan,Favoriten,Mitgliedschaft,Auszeichnung,Allgemeine Info Art,Budget/VergÅtung,Grund,GesprÑch,Allgemeine Info,Dimension,Personal Beziehungsmatrix,Kompetenz-Gruppe,Ziel-Gruppe,Potenzial-Gruppe,Eigenschaft-Gruppe,Alle,Bewerbung";
+                                                                    ENU=" ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Application"];
+                                                   OptionString=[ ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Application] }
+    { 5051;   ;AttachmentRefPropertyNo;Code20     ;TableRelation=Property/TM.No.;
+                                                   CaptionML=[DEU=Anhang Referenz Eigenschaft Nr.;
+                                                              ENU=AttachmentRefPropertyNo] }
+    { 5052;   ;AttachmentRefPropertyLineNo;Integer;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(AttachmentRefPropertyNo));
+                                                   CaptionML=[DEU=Anhang Referenz Eigenschaft Zeile Nr.;
+                                                              ENU=AttachmentRefPropertyLineNo];
+                                                   BlankZero=Yes }
+    { 5054;   ;AttachmentRefPropertyDescr;Text250 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(AttachmentRefPropertyNo),
+                                                                                                             Line No.=FIELD(AttachmentRefPropertyLineNo)));
+                                                   CaptionML=[DEU=Anhang Referenz Eigenschaft Beschreibung;
+                                                              ENU=AttachmentRefPropertyDescr];
+                                                   Editable=No }
+    { 5055;   ;AttachmentRefCGPType;Option        ;CaptionML=[DEU=Anhang Referenz Kompetenz/Ziel/Potenzial Art;
+                                                              ENU=AttachmentRefCGPType];
+                                                   OptionCaptionML=[DEU=" ,Kompetenz,Ziel,Potenzial";
+                                                                    ENU=" ,Competence,Goal,Potential"];
+                                                   OptionString=[ ,Competence,Goal,Potential] }
+    { 5056;   ;AttachmentRefCGPGroupNo;Code20     ;TableRelation=CompGoalPotGroup/TM.CompGoalPotGroupNo;
+                                                   CaptionML=[DEU=Anhang Referenz Kompetenz/Ziel/Potenzial Gruppe Nr.;
+                                                              ENU=AttachmentRefCGPGroupNo] }
+    { 5058;   ;AttachmentRefCGPGroupDescr;Text250 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotGroup/TM.Description WHERE (CompGoalPotGroupNo=FIELD(AttachmentRefCGPGroupNo)));
+                                                   CaptionML=[DEU=Anhang Referenz Kompetenz/Ziel/Potenzial Gruppe Beschreibung;
+                                                              ENU=AttachmentRefCGPGroupDescr];
+                                                   Editable=No }
+    { 5060;   ;AttachmentTemplateBLOB;BLOB        ;Compressed=No;
+                                                   CaptionML=[DEU=Anhang Vorlage BLOB;
+                                                              ENU=AttachmentTemplateBLOB] }
+    { 5065;   ;AttachmentTemplateFilename;Text250 ;CaptionML=[DEU=Anhang Vorlage Dateiname;
+                                                              ENU=AttachmentTemplateFilename] }
+    { 5066;   ;AttachmentTemplateExtension;Text10 ;CaptionML=[DEU=Anhang Vorlage Zusatz;
+                                                              ENU=AttachmentTemplateExtension] }
+    { 5067;   ;AttachmentReferenceEmplNo;Code20   ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Anhang Referenz Personal Nr.;
+                                                              ENU=AttachmentReferenceEmplNo] }
+    { 5068;   ;AttachmentReferenceEmplName;Text50 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(AttachmentReferenceEmplNo)));
+                                                   CaptionML=[DEU=Anhang Referenz Personal Name;
+                                                              ENU=AttachmentReferenceEmplName];
+                                                   Editable=No }
+    { 5069;   ;AttachmentTemplatePath;Text250     ;CaptionML=[DEU=Anhang Vorlage Pfad;
+                                                              ENU=AttachmentTemplatePath] }
+    { 5070;   ;AssessmentLevelSource;Option       ;CaptionML=[DEU=Bewertungsgrad Herkunft;
+                                                              ENU=AssessmentLevelSource];
+                                                   OptionCaptionML=[DEU=Standard,Stellenbeschreibung Bewertung Sollvorgabe,Qualifikation Bewertung Kompetenz,Qualifikation Umsetzung Erlerntes,Bewerbung Eignungsgrad,Bewerbung aktuelle Tendenz,Bewerbung unser Interesse,Leistungsbewertung,GesprÑch Eindruck,GesprÑch Auftreten,Benotung,Leistungsbewertung Kompetenz (Lookup),Leistungsbewertung Ziel (Lookup),Leistungsbewertung Potenzial (Lookup),Entgeltgruppe,Stellenbeschr. Bewertung Soll Eigenschaft (Alter),Stellenbeschr. Bewertung Soll KZP (Alter),Leistungsbewertung Eigenschaft (Alter),Leistungsbewertung KZP (Alter);
+                                                                    ENU=Standard,Job Description Evaluation Target,Qualification Evaluation Competence,Qualification Performing Skilled,Application Aptitude Degree,Application Current Tendency,Application Our Interest,Performance Assessment,Interview Impression,Interview Appearance,Marking,Perform Ass Competence (Lookup),Perform Ass Goal (Lookup),Perform Ass Potential (Lookup),Payment Group,Job Desc Eval Target Property (Alter),Job Descr Eval Target CGP (Alter),Perform Ass Property (Alter),Perform Ass CGP (Alter)];
+                                                   OptionString=Standard,Job Description Evaluation Target,Qualification Evaluation Competence,Qualification Performing Skilled,Application Aptitude Degree,Application Current Tendency,Application Our Interest,Performance Assessment,Interview Impression,Interview Appearance,Marking,Perform Ass Competence (Lookup),Perform Ass Goal (Lookup),Perform Ass Potential (Lookup),Payment Group,Job Desc Eval Target Property (Alter),Job Descr Eval Target CGP (Alter),Perform Ass Property (Alter),Perform Ass CGP (Alter) }
+    { 5071;   ;AssessmentFactor    ;Decimal       ;CaptionML=[DEU=Bewertungsgrad Faktor;
+                                                              ENU=AssessmentFactor];
+                                                   BlankZero=Yes }
+    { 5072;   ;AssessmentMinValueMarking;Decimal  ;CaptionML=[DEU=Bewertungsgrad Minimalwert Benotung;
+                                                              ENU=AssessmentMinValueMarking];
+                                                   BlankZero=Yes }
+    { 5073;   ;AssessmentMaxValueMarking;Decimal  ;CaptionML=[DEU=Bewertungsgrad Maximalwert Benotung;
+                                                              ENU=AssessmentMaxValueMarking];
+                                                   BlankZero=Yes }
+    { 5075;   ;NumberOfYears       ;Decimal       ;CaptionML=[DEU=Anzahl Jahre;
+                                                              ENU=NumberOfYears];
+                                                   BlankZero=Yes }
+    { 5077;   ;NumOfResourcesAssignedActive;Integer;
+                                                   CaptionML=[DEU=Anzahl der aktiven zugeordneten Ressourcen;
+                                                              ENU=NumOfResourcesAssignedActive];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 5078;   ;NumOfResourcesBalance;Integer      ;CaptionML=[DEU=Saldo der erforderlichen Ressourcen;
+                                                              ENU=NumOfResourcesBalance];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 5079;   ;NumOfResourcesAssignedTotal;Integer;CaptionML=[DEU=Anzahl der insgesamten zugeordneten Ressourcen;
+                                                              ENU=NumOfResourcesAssignedTotal];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 5080;   ;NumOfResourcesRequired;Integer     ;CaptionML=[DEU=Anzahl der erforderlichen Ressourcen;
+                                                              ENU=NumOfResourcesRequired];
+                                                   BlankZero=Yes }
+    { 5081;   ;OutputOfficialDocuments;Boolean    ;CaptionML=[DEU=Ausgabe offizielle Dokumente;
+                                                              ENU=OutputOfficialDocuments] }
+    { 5085;   ;ClassPropertyNo     ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(General Info));
+                                                   CaptionML=[DEU=Kategorie Eigenschaft Nr.;
+                                                              ENU=ClassPropertyNo] }
+    { 5086;   ;ClassPropertyLineNo ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(ClassPropertyNo));
+                                                   CaptionML=[DEU=Kategorie Eigenschaft Zeile Nr.;
+                                                              ENU=ClassPropertyLineNo];
+                                                   BlankZero=Yes }
+    { 5088;   ;ClassPropertyDescr  ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(ClassPropertyNo),
+                                                                                                             Line No.=FIELD(ClassPropertyLineNo)));
+                                                   CaptionML=[DEU=Kategorie Eigenschaft Beschreibung;
+                                                              ENU=ClassPropertyDescr];
+                                                   Editable=No }
+    { 5090;   ;QualiType           ;Option        ;CaptionML=[DEU=Qualifikation Art;
+                                                              ENU=QualiType];
+                                                   OptionCaptionML=[DEU=" ,Seminar,Unterweisung,interne Schulung,externe Schulung,berufliche Weiterbildung";
+                                                                    ENU=" ,Seminar,Briefing,internal Training,external Training,advanced Training"];
+                                                   OptionString=[ ,Seminar,Briefing,internal Training,external Training,advanced Training] }
+    { 5100;   ;QualiInstituteNo    ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Institute));
+                                                   CaptionML=[DEU=Qualifikation Institut Nr.;
+                                                              ENU=QualiInstituteNo] }
+    { 5101;   ;QualiInstituteLineNo;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(QualiInstituteNo));
+                                                   CaptionML=[DEU=Qualifikation Institut Zeile Nr.;
+                                                              ENU=QualiInstituteLineNo];
+                                                   BlankZero=Yes }
+    { 5103;   ;QualiInstituteDescr ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(QualiInstituteNo),
+                                                                                                             Line No.=FIELD(QualiInstituteLineNo)));
+                                                   CaptionML=[DEU=Qualifikation Institut Beschreibung;
+                                                              ENU=QualiInstituteDescr];
+                                                   Editable=No }
+    { 5105;   ;QualiStatus         ;Option        ;CaptionML=[DEU=Qualifikation Status;
+                                                              ENU=QualiStatus];
+                                                   OptionCaptionML=[DEU=" ,geplant,îffentlich ausgeschrieben,ausgebucht,abgesagt,findet aktuell statt,beendet";
+                                                                    ENU=" ,planned,public advertised,booked up,cancelled,currently proceeding,finished"];
+                                                   OptionString=[ ,planned,public advertised,booked up,cancelled,currently proceeding,finished] }
+    { 5107;   ;QualiPriority       ;Option        ;CaptionML=[DEU=Qualifikation PrioritÑt;
+                                                              ENU=QualiPriority];
+                                                   OptionCaptionML=[DEU=" ,sehr wichtig,wichtig,wÅnschenswert";
+                                                                    ENU=" ,very important,important,preferable"];
+                                                   OptionString=[ ,very important,important,preferable] }
+    { 5110;   ;QualiCostsAttendant ;Decimal       ;CaptionML=[DEU=Qualifikation Kosten Teilnehmer;
+                                                              ENU=QualiCostsAttendant] }
+    { 5200;   ;QualiRequiredCompGroupNo;Code20    ;TableRelation=CompGoalPotGroup/TM.CompGoalPotGroupNo WHERE (Type=CONST(Competence));
+                                                   CaptionML=[DEU=Qualifikation Voraussetzung Kompetenz Gruppe Nr.;
+                                                              ENU=QualiRequiredCompGroupNo] }
+    { 5202;   ;QualiRequiredCompGroupDescr;Text250;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotGroup/TM.Description WHERE (CompGoalPotGroupNo=FIELD(QualiRequiredCompGroupNo)));
+                                                   CaptionML=[DEU=Qualifikation Voraussetzung Kompetenz Gruppe Beschreibung;
+                                                              ENU=QualiRequiredCompGroupDescr];
+                                                   Editable=No }
+    { 5210;   ;QualiAttainCompGroupNo;Code20      ;TableRelation=CompGoalPotGroup/TM.CompGoalPotGroupNo WHERE (Type=CONST(Competence));
+                                                   CaptionML=[DEU=Qualifikation Erreichung Kompetenz Gruppe Nr.;
+                                                              ENU=QualiAttainCompGroupNo] }
+    { 5212;   ;QualiAttainCompGroupDescr;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotGroup/TM.Description WHERE (CompGoalPotGroupNo=FIELD(QualiAttainCompGroupNo)));
+                                                   CaptionML=[DEU=Qualifikation Erreichung Kompetenz Gruppe Beschreibung;
+                                                              ENU=QualiAttainCompGroupDescr];
+                                                   Editable=No }
+    { 5215;   ;QualiAttainCertificateNo;Code20    ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Certificate));
+                                                   CaptionML=[DEU=Qualifikation Erreichung Zertifikat Nr.;
+                                                              ENU=QualiAttainCertificateNo] }
+    { 5216;   ;QualiAttainCertificateLineNo;Integer;
+                                                   TableRelation=Property/TM."Line No." WHERE (No.=FIELD(QualiAttainCertificateNo));
+                                                   CaptionML=[DEU=Qualifikation Erreichung Zertifikat Zeile Nr.;
+                                                              ENU=QualiAttainCertificateLineNo];
+                                                   BlankZero=Yes }
+    { 5218;   ;QualiAttainCertificateDescr;Text250;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(QualiAttainCertificateNo),
+                                                                                                             Line No.=FIELD(QualiAttainCertificateLineNo)));
+                                                   CaptionML=[DEU=Qualifikation Erreichung Zertifikat Beschreibung;
+                                                              ENU=QualiAttainCertificateDescr];
+                                                   Editable=No }
+    { 5300;   ;QualiLocationNo     ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Location));
+                                                   CaptionML=[DEU=Qualifikation Ort Nr.;
+                                                              ENU=QualiLocationNo] }
+    { 5301;   ;QualiLocationLineNo ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(QualiLocationNo));
+                                                   CaptionML=[DEU=Qualifikation Ort Zeile Nr.;
+                                                              ENU=QualiLocationLineNo];
+                                                   BlankZero=Yes }
+    { 5303;   ;QualiLocationDescr  ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(QualiLocationNo),
+                                                                                                             Line No.=FIELD(QualiLocationLineNo)));
+                                                   CaptionML=[DEU=Qualifikation Ort Beschreibung;
+                                                              ENU=QualiLocationDescr];
+                                                   Editable=No }
+    { 5310;   ;QualiInternalExternal;Option       ;CaptionML=[DEU=Qualifikation Intern/Extern;
+                                                              ENU=QualiInternalExternal];
+                                                   OptionCaptionML=[DEU=" ,intern,extern";
+                                                                    ENU=" ,internal,external"];
+                                                   OptionString=[ ,internal,external] }
+    { 5320;   ;QualiInstructorEmplNoInt;Code20    ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Qualifikation Referent Personal Nr. Intern;
+                                                              ENU=QualiInstructorEmplNoInt] }
+    { 5321;   ;QualiInstructorEmplNameInt;Text50  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(QualiInstructorEmplNoInt)));
+                                                   CaptionML=[DEU=Qualifikation Referent Personal Name Intern;
+                                                              ENU=QualiInstructorEmplNameInt];
+                                                   Editable=No }
+    { 5322;   ;QualiInstructorEmplNameExt;Text30  ;CaptionML=[DEU=Qualifikation Referent Personal Name Extern;
+                                                              ENU=QualiInstructorEmplNameExt] }
+    { 5400;   ;QualiCostsTotal     ;Decimal       ;CaptionML=[DEU=Qualifikation Kosten gesamt;
+                                                              ENU=QualiCostsTotal] }
+    { 5450;   ;LocationType        ;Option        ;CaptionML=[DEU=Ort Art;
+                                                              ENU=LocationType];
+                                                   OptionCaptionML=[DEU=" ,Raum,Stellenausschreibung Ort,Seminar Ort,Ausstattung/Sachbezug Ort";
+                                                                    ENU=" ,Room,Job Advertisement Place,Seminar Location,Equipment/Payment Location"];
+                                                   OptionString=[ ,Room,Job Advertisement Place,Seminar Location,Equipment/Payment Location] }
+    { 5470;   ;ReasonType          ;Option        ;CaptionML=[DEU=Grund Art;
+                                                              ENU=ReasonType];
+                                                   OptionCaptionML=[DEU=" ,Eintritt,Austritt,Abmahnung";
+                                                                    ENU=" ,Employment,Leaving,Formal Warning"];
+                                                   OptionString=[ ,Employment,Leaving,Formal Warning] }
+    { 5490;   ;InstituteType       ;Option        ;CaptionML=[DEU=Institut Art;
+                                                              ENU=InstituteType];
+                                                   OptionCaptionML=[DEU=" ,Qualifikation/Ausbildung,Qualifikation,Ausbildung,Zertifikat,Auszeichnung";
+                                                                    ENU=" ,Employment,Leaving,Formal Warning,Certificate,Award"];
+                                                   OptionString=[ ,Qualification/Education,Qualification,Education,Certificate,Award] }
+    { 5500;   ;EquipPayManufacturer;Text30        ;CaptionML=[DEU=Ausstattung/Sachbezug Hersteller;
+                                                              ENU=EquipPayManufacturer] }
+    { 5502;   ;EquipPayModel       ;Text50        ;CaptionML=[DEU=Ausstattung/Sachbezug Modell;
+                                                              ENU=EquipPayModel] }
+    { 5510;   ;EquipPaySerialNo    ;Text50        ;CaptionML=[DEU=Ausstattung/Sachbezug Seriennummer;
+                                                              ENU=EquipPaySerialNo] }
+    { 5512;   ;EquipPayLicenseNo   ;Text20        ;CaptionML=[DEU=Ausstattung/Sachbezug Kennzeichen;
+                                                              ENU=EquipPayLicenseNo] }
+    { 5514;   ;EquipPayInventoryNo ;Text20        ;CaptionML=[DEU=Ausstattung/Sachbezug Inventar Nr.;
+                                                              ENU=EquipPayInventoryNo] }
+    { 5520;   ;EquipPayPINCode     ;Code10        ;CaptionML=[DEU=Ausstattung/Sachbezug PIN-Code;
+                                                              ENU=EquipPayPINCode] }
+    { 5521;   ;EquipPayPUKCode     ;Code30        ;CaptionML=[DEU=Ausstattung/Sachbezug PUK-Code;
+                                                              ENU=EquipPayPUKCode] }
+    { 5522;   ;EquipPayPINCode2    ;Code10        ;CaptionML=[DEU=Ausstattung/Sachbezug PIN-Code 2;
+                                                              ENU=EquipPayPINCode2] }
+    { 5523;   ;EquipPayPUKCode2    ;Code30        ;CaptionML=[DEU=Ausstattung/Sachbezug PUK-Code 2;
+                                                              ENU=EquipPayPUKCode2] }
+    { 5524;   ;EquipPayFixedAssetNo;Code20        ;TableRelation="Fixed Asset".No.;
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Ausstattung/Sachbezug Anlage Nr.;
+                                                              ENU=EquipPayFixedAssetNo] }
+    { 5530;   ;EquipPayStatusNo    ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(General Info));
+                                                   CaptionML=[DEU=Ausstattung/Sachbezug Status Nr.;
+                                                              ENU=EquipPayStatusNo] }
+    { 5531;   ;EquipPayStatusLineNo;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(EquipPayStatusNo));
+                                                   CaptionML=[DEU=Ausstattung/Sachbezug Status Zeile Nr.;
+                                                              ENU=EquipPayStatusLineNo];
+                                                   BlankZero=Yes }
+    { 5533;   ;EquipPayStatusDescr ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(EquipPayStatusNo),
+                                                                                                             Line No.=FIELD(EquipPayStatusLineNo)));
+                                                   CaptionML=[DEU=Ausstattung/Sachbezug Status Beschreibung;
+                                                              ENU=EquipPayStatusDescr];
+                                                   Editable=No }
+    { 5535;   ;EquipPayLocationNo  ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Location));
+                                                   CaptionML=[DEU=Ausstattung/Sachbezug Ort Nr.;
+                                                              ENU=EquipPayLocationNo] }
+    { 5536;   ;EquipPayLocationLineNo;Integer     ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(EquipPayLocationNo));
+                                                   CaptionML=[DEU=Ausstattung/Sachbezug Ort Zeile Nr.;
+                                                              ENU=EquipPayLocationLineNo];
+                                                   BlankZero=Yes }
+    { 5538;   ;EquipPayLocationDescr;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(EquipPayLocationNo),
+                                                                                                             Line No.=FIELD(EquipPayLocationLineNo)));
+                                                   CaptionML=[DEU=Ausstattung/Sachbezug Ort Beschreibung;
+                                                              ENU=EquipPayLocationDescr];
+                                                   Editable=No }
+    { 5540;   ;EquipPayPurchaseDate;Date          ;CaptionML=[DEU=Ausstattung/Sachbezug Anschaffungsdatum;
+                                                              ENU=EquipPayPurchaseDate] }
+    { 5541;   ;EquipPayWarrantyExpiryDate;Date    ;CaptionML=[DEU=Ausstattung/Sachbezug Garantie Ablaufdatum;
+                                                              ENU=EquipPayWarrantyExpiryDate] }
+    { 5545;   ;EquipPayVendorNo    ;Code20        ;TableRelation=Vendor.No.;
+                                                   CaptionML=[DEU=Ausstattung/Sachbezug Lieferant Nr.;
+                                                              ENU=EquipPayVendorNo] }
+    { 5546;   ;EquipPayVendorName  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(EquipPayVendorNo)));
+                                                   CaptionML=[DEU=Ausstattung/Sachbezug Lieferant Name;
+                                                              ENU=EquipPayVendorName];
+                                                   Editable=No }
+    { 5550;   ;EquipPayExclusiveAssignment;Boolean;InitValue=Yes;
+                                                   CaptionML=[DEU=Ausstattung/Sachbezug Exklusiv-Zuordnung;
+                                                              ENU=EquipPayExclusiveAssignment] }
+    { 5590;   ;WorkingProgType     ;Option        ;CaptionML=[DEU=Arbeitsplan Art;
+                                                              ENU=WorkingProgType];
+                                                   OptionCaptionML=[DEU=" ,Einarbeitungsplan,Ausbildungsplan";
+                                                                    ENU=" ,Job Training Program,Trainee Program"];
+                                                   OptionString=[ ,Job Training Program,Trainee Program] }
+    { 5600;   ;WorkingProgSupervisorNo;Code20     ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Arbeitsplan Vorgesetzter Nr.;
+                                                              ENU=WorkingProgSupervisorNo] }
+    { 5601;   ;WorkingProgSupervisorName;Text50   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(WorkingProgSupervisorNo)));
+                                                   CaptionML=[DEU=Arbeitsplan Vorgesetzter Name;
+                                                              ENU=WorkingProgSupervisorName];
+                                                   Editable=No }
+    { 5610;   ;WorkingProgStandInNo;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Arbeitsplan Stellvertreter Nr.;
+                                                              ENU=WorkingProgStandInNo] }
+    { 5611;   ;WorkingProgStandInName;Text50      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(WorkingProgStandInNo)));
+                                                   CaptionML=[DEU=Arbeitsplan Stellvertreter Name;
+                                                              ENU=WorkingProgStandInName];
+                                                   Editable=No }
+    { 5620;   ;WorkingProgPropGroupNo;Code20      ;TableRelation=PropertyGroup/TM.PropertyGroupNo;
+                                                   CaptionML=[DEU=Arbeitsplan Eigenschaft Gruppe Nr.;
+                                                              ENU=WorkingProgPropGroupNo] }
+    { 5621;   ;WorkingProgPropGroupDescr;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotGroup/TM.Description WHERE (CompGoalPotGroupNo=FIELD(WorkingProgPropGroupNo)));
+                                                   CaptionML=[DEU=Arbeitsplan Eigenschaft Gruppe Beschreibung;
+                                                              ENU=WorkingProgPropGroupDescr];
+                                                   Editable=No }
+    { 5640;   ;WorkingProgReqCompGroupNo;Code20   ;TableRelation=CompGoalPotGroup/TM.CompGoalPotGroupNo WHERE (Type=CONST(Competence));
+                                                   CaptionML=[DEU=Arbeitsplan Voraussetzung Kompetenz Gruppe Nr.;
+                                                              ENU=WorkingProgReqCompGroupNo] }
+    { 5642;   ;WorkingProgReqCompGroupDescr;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotGroup/TM.Description WHERE (CompGoalPotGroupNo=FIELD(WorkingProgReqCompGroupNo)));
+                                                   CaptionML=[DEU=Arbeitsplan Voraussetzung Kompetenz Gruppe Beschreibung;
+                                                              ENU=WorkingProgReqCompGroupDescr];
+                                                   Editable=No }
+    { 5650;   ;WorkingProgAttCompGroupNo;Code20   ;TableRelation=CompGoalPotGroup/TM.CompGoalPotGroupNo WHERE (Type=CONST(Competence));
+                                                   CaptionML=[DEU=Arbeitsplan Erreichung Kompetenz Gruppe Nr.;
+                                                              ENU=WorkingProgAttCompGroupNo] }
+    { 5652;   ;WorkingProgAttCompGroupDescr;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotGroup/TM.Description WHERE (CompGoalPotGroupNo=FIELD(WorkingProgAttCompGroupNo)));
+                                                   CaptionML=[DEU=Arbeitsplan Erreichung Kompetenz Gruppe Beschreibung;
+                                                              ENU=WorkingProgAttCompGroupDescr];
+                                                   Editable=No }
+    { 5900;   ;ContractWorkTimeFactorPercent;Decimal;
+                                                   CaptionML=[DEU=Vertrag Arbeitszeitfaktor Prozent;
+                                                              ENU=ContractWorkTimeFactorPercent] }
+    { 5905;   ;ContractType        ;Option        ;CaptionML=[DEU=Vertrag Vertragsart;
+                                                              ENU=ContractType];
+                                                   OptionCaptionML=[DEU=" ,eigen,fremd";
+                                                                    ENU=" ,own,others"];
+                                                   OptionString=[ ,own,others] }
+    { 6000;   ;JobType             ;Option        ;CaptionML=[DEU=Stelle Art;
+                                                              ENU=JobType];
+                                                   OptionCaptionML=[DEU=" ,Stellenbeschreibung,Stellenmatrix";
+                                                                    ENU=" ,Job Description,Job Matrix"];
+                                                   OptionString=[ ,Job Description,Job Matrix] }
+    { 6050;   ;JobDescrJobGroup    ;Boolean       ;CaptionML=[DEU=Stellenbeschreibung Stellengruppe;
+                                                              ENU=JobDescrJobGroup] }
+    { 6060;   ;JobDescrRefJobGroupNo;Code20       ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Job),
+                                                                                        JobDescrJobGroup=CONST(Yes));
+                                                   CaptionML=[DEU=Stellenbeschreibung Referenz Stellengruppe Nr.;
+                                                              ENU=JobDescrRefJobGroupNo] }
+    { 6061;   ;JobDescrRefJobGroupLineNo;Integer  ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(JobDescrRefJobGroupNo));
+                                                   CaptionML=[DEU=Stellenbeschreibung Referenz Stellengruppe Zeile Nr.;
+                                                              ENU=JobDescrRefJobGroupLineNo];
+                                                   BlankZero=Yes }
+    { 6063;   ;JobDescrRefJobGroupDescr;Text250   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(JobDescrRefJobGroupNo),
+                                                                                                             Line No.=FIELD(JobDescrRefJobGroupLineNo)));
+                                                   CaptionML=[DEU=Stellenbeschreibung Referenz Stellengruppe Beschreibung;
+                                                              ENU=JobDescrRefJobGroupDescr];
+                                                   Editable=No }
+    { 6100;   ;PropertyDimensionCode;Code20       ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Eigenschaft Dimension Code;
+                                                              ENU=PropertyDimensionCode] }
+    { 6101;   ;PropertyDimensionValue;Code20      ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(PropertyDimensionCode),
+                                                                                                         DimensionValue=FIELD(PropertyDimensionValue));
+                                                   CaptionML=[DEU=Eigenschaft Dimension Wert;
+                                                              ENU=PropertyDimensionValue] }
+    { 6103;   ;PropertyDimensionValueDescr;Text250;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(PropertyDimensionCode),
+                                                                                                                    DimensionValue=FIELD(PropertyDimensionValue)));
+                                                   CaptionML=[DEU=Eigenschaft Dimension Wert Beschreibung;
+                                                              ENU=PropertyDimensionValueDescr];
+                                                   Editable=No }
+    { 6104;   ;PropertyDimensionFromDate;Date     ;CaptionML=[DEU=Eigenschaft Dimension Von Datum;
+                                                              ENU=PropertyDimensionFromDate] }
+    { 6105;   ;PropertyDimensionToDate;Date       ;CaptionML=[DEU=Eigenschaft Dimension Bis Datum;
+                                                              ENU=PropertyDimensionToDate] }
+    { 6200;   ;Points              ;Integer       ;CaptionML=[DEU=Punkte;
+                                                              ENU=Points] }
+    { 6210;   ;TaskDescription1    ;Text250       ;CaptionML=[DEU=Aufgabenbeschreibung 1;
+                                                              ENU=Task Description 1] }
+    { 6215;   ;TaskDescription2    ;Text250       ;CaptionML=[DEU=Aufgabenbeschreibung 2;
+                                                              ENU=Task Description 2] }
+    { 9000;   ;JobMatrixJobStructureType;Option   ;CaptionML=[DEU=Stellenmatrix Stelle Struktur Art;
+                                                              ENU=JobMatrixJobStructureType];
+                                                   OptionCaptionML=[DEU=" ,Åbergeordnet zu,untergeordnet zu,oberste Ebene";
+                                                                    ENU=" ,superior to,inferior to,Top Level"];
+                                                   OptionString=[ ,superior to,inferior to,Top Level] }
+    { 9010;   ;JobMatrixJobNoRelated;Code20       ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Job),
+                                                                                        JobType=FILTER(' '..Job Description));
+                                                   CaptionML=[DEU=Stellenmatrix Stelle in Beziehung stehend;
+                                                              ENU=JobMatrixJobNoRelated] }
+    { 9011;   ;JobMatrixJobLineNoRelated;Integer  ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(JobMatrixJobNoRelated));
+                                                   CaptionML=[DEU=Stellenmatrix Stelle in Beziehung stehend Zeile Nr.;
+                                                              ENU=JobMatrixJobLineNoRelated];
+                                                   BlankZero=Yes }
+    { 9013;   ;JobMatrixJobDescrRelated;Text250   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(JobMatrixJobNoRelated),
+                                                                                                             Line No.=FIELD(JobMatrixJobLineNoRelated)));
+                                                   CaptionML=[DEU=Stellenmatrix Stelle in Beziehung stehend Beschreibung;
+                                                              ENU=JobMatrixJobDescrRelated];
+                                                   Editable=No }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte énderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.,Line No.                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      TgError001@1113500000 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit dem ZugriffsschlÅssel %2 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with key %2 and thus cannot be deleted.';
+      GrEmployee@1113500001 : Record 5056260;
+      GrUserLineTM@1113500009 : Record 5056261;
+      GrCGPAssTemp@1113500003 : Record 5056403;
+      GrCGPGroupLine@1000000002 : Record 5056274;
+      GrProperty@1113500004 : Record 5056400;
+      GrPropGroupLine@1000000011 : Record 5056426;
+      GrJobDescr@1113500010 : Record 5056401;
+      GrJobAdvert@1000000000 : Record 5056424;
+      GrJobCGPGroupLine@1000000008 : Record 5056423;
+      GrJobPropGroupLine@1000000006 : Record 5056428;
+      GrCockMessage@1000000007 : Record 5056412;
+      GrCockRemProp@1000000005 : Record 5056414;
+      GrCockRemEmplProp@1000000004 : Record 5056416;
+      GrEmplControl@1113500005 : Record 5056317;
+      GrEmplControlAdditive@1113500007 : Record 5056276;
+      GrEmplCGPGroupLine@1000000010 : Record 5056432;
+      GrEmplPropGroupLine@1000000009 : Record 5056434;
+      GrEmplComplaint@1113500006 : Record 5056280;
+      TgError002@1113500008 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit den ZugriffsschlÅsseln %2 und %3 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with the keys %2 and %3 and thus cannot be deleted.';
+      GrEmplAppl@1113500002 : Record 5056404;
+      TgError999@1000000001 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+      GrEmplApplLine@1000000003 : Record 5056405;
+
+    BEGIN
+    END.
+  }
+}
+

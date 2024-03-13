@@ -1,0 +1,276 @@
+OBJECT Codeunit 50207 SAP Incoming G/L Data Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            SAPGLDataBufferLoc@50000 : Record 50201;
+          BEGIN
+            SAPGLDataBufferLoc.RESET;
+            SAPGLDataBufferLoc.SETRANGE(Status,SAPGLDataBufferLoc.Status::Imported);
+            SAPGLDataBufferLoc.SETRANGE("Line No.",10000);
+            IF SAPGLDataBufferLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+              REPEAT
+                TransferData(SAPGLDataBufferLoc."Transaction No.");
+              UNTIL SAPGLDataBufferLoc.NEXT = 0;
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_ValuenotExistsErr@50006 : TextConst 'DEU=Der Wert %1 des Feldes %2 exisitiert nicht in Tabelle %3!;ENU=The value%1 of field %2 does not exist in table%3!';
+      C_ValueExistErr@50005 : TextConst 'DEU=Der Wert %1 des Feldes %2 exisitiert bereits in Tabelle %3!;ENU=The value%1 of field %2 already exist in table%3!';
+      C_AccUnitErr@50004 : TextConst 'DEU=Der importierte Buchungskreis %1 entspricht nicht dem Wert in der %2.;ENU=The imported accounting unit %1 does not equal the value in %2.';
+      C_PostingErr@50003 : TextConst 'DEU=Buchungsfehler: %1;ENU=Posting Error: %1';
+      C_GenJnlLineFillErr@50002 : TextConst 'DEU=Fehler beim befÅllen der Buch.-Blatt Zeile: %1;ENU=Error when filling the booklet sheet Line: %1';
+      C_DeleteErrorLogConfirm@50001 : TextConst 'DEU=Sollen die vorhandenen Fehler gelîscht werden? Die DatensÑtze kînnen anschlie·end nicht mehr Åbergeben werden.;ENU=Should the existing errors be deleted? The data records cannot be transferred afterwards.';
+      C_DataAlreadyTransferedErr@50000 : TextConst 'DEU=Der Datensatz wurde bereits Åbertragen.;ENU=The record ist already transfered.';
+      C_ErrorsFoundMsg@50007 : TextConst 'DEU=FÅr die Transaktion %1 wurde mindestens ein fehlerhafter Datensatz gefunden. Transaktionen kînnen nur komplett fehlerfrei Åbergeben werden.;ENU=At least one incorrect data record was found for transaction %1. Transactions can only be transferred completely without errors.';
+
+    PROCEDURE TransferData@50013(IncGLDataNoPar@50000 : Code[10]);
+    VAR
+      SAPGLDataBufferLoc@50005 : Record 50201;
+      SAPGLDataBufferLoc2@50002 : Record 50201;
+      SAPInterfaceSetupLoc@50003 : Record 50200;
+      UserSetupLoc@50004 : Record 91;
+      GenJournalLineLoc@50001 : Record 81;
+    BEGIN
+      IF IncGLDataNoPar = '' THEN BEGIN
+        EXIT;
+      END;
+      SAPInterfaceSetupLoc.GET;
+      IF NOT SAPInterfaceSetupLoc."SAP Interface active" THEN BEGIN
+        EXIT;
+      END;
+
+      UserSetupLoc.GET(USERID);
+      UserSetupLoc.TESTFIELD("SAP Interface Administrator",TRUE);
+
+      SAPGLDataBufferLoc.SETRANGE("Transaction No.",IncGLDataNoPar);
+      IF SAPGLDataBufferLoc.ISEMPTY THEN BEGIN
+        EXIT;
+      END;
+
+      IF NOT CheckGLData(IncGLDataNoPar) THEN BEGIN
+        EXIT;
+      END;
+      IF SAPGLDataBufferLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        SAPGLDataBufferLoc2.SETRANGE("Transaction No.",SAPGLDataBufferLoc."Transaction No.");
+        SAPGLDataBufferLoc2.SETRANGE(Status,SAPGLDataBufferLoc2.Status::Error);
+        IF NOT SAPGLDataBufferLoc2.ISEMPTY THEN BEGIN
+          MESSAGE(C_ErrorsFoundMsg,SAPGLDataBufferLoc."Transaction No.");
+          EXIT;
+        END;
+        IF SAPGLDataBufferLoc.Status = SAPGLDataBufferLoc.Status::Imported THEN BEGIN
+          FillGenJnlLine(SAPGLDataBufferLoc,GenJournalLineLoc);
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckGLData@50002(IncGLDataNoPar@50000 : Code[10]) : Boolean;
+    VAR
+      SAPGLDataBufferLoc@50001 : Record 50201;
+      SAPIncGLDataErrorLogLoc@50002 : Record 50207;
+    BEGIN
+      IF IncGLDataNoPar <> '' THEN BEGIN
+        SAPGLDataBufferLoc.SETRANGE("Transaction No.",IncGLDataNoPar);
+        IF SAPGLDataBufferLoc.ISEMPTY THEN BEGIN
+          EXIT;
+        END;
+        SAPIncGLDataErrorLogLoc.SETRANGE("G/L Data Transaction No.",IncGLDataNoPar);
+      END;
+      IF NOT SAPIncGLDataErrorLogLoc.ISEMPTY THEN BEGIN
+        SAPIncGLDataErrorLogLoc.DELETEALL(FALSE);
+      END;
+      SAPGLDataBufferLoc.SETFILTER(Status,'%1|%2|%3',SAPGLDataBufferLoc.Status::Imported,SAPGLDataBufferLoc.Status::Error,SAPGLDataBufferLoc.Status::"Error in Transfer");
+      IF SAPGLDataBufferLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        CheckGLDataTableRel(IncGLDataNoPar,SAPGLDataBufferLoc);
+      END;
+      EXIT(SAPGLDataBufferLoc.Status = SAPGLDataBufferLoc.Status::Imported);
+    END;
+
+    LOCAL PROCEDURE CheckGLDataTableRel@50005(IncGLDataNoPar@50000 : Code[10];VAR SAPGLDataBufferVar@50002 : Record 50201);
+    VAR
+      SAPInterfaceSetupLoc@50003 : Record 50200;
+      GLAccountLoc@50001 : Record 15;
+      DimensionValueLoc@50004 : Record 349;
+      GLSetupLoc@50005 : Record 98;
+      ErrorsFound@50006 : Boolean;
+    BEGIN
+      SAPInterfaceSetupLoc.GET;
+      GLSetupLoc.GET;
+      REPEAT
+        GLAccountLoc.RESET;
+        DimensionValueLoc.RESET;
+        ErrorsFound := FALSE;
+        IF SAPGLDataBufferVar."Accounting Unit" <> SAPInterfaceSetupLoc."Accounting Unit" THEN BEGIN
+          SetErrorMessage(SAPGLDataBufferVar,0,SAPInterfaceSetupLoc.TABLECAPTION);
+          ErrorsFound := TRUE;
+        END;
+        IF NOT GLAccountLoc.GET(SAPGLDataBufferVar."G/L Account") THEN BEGIN
+          IF SAPGLDataBufferVar."G/L Account" <> SAPInterfaceSetupLoc."Inc. G/L Acc. for TE Postings" THEN BEGIN
+            SetErrorMessage(SAPGLDataBufferVar,1,GLAccountLoc.TABLECAPTION);
+            ErrorsFound := TRUE;
+          END;
+        END;
+        GLSetupLoc.GET;
+        DimensionValueLoc.SETRANGE("Dimension Code",GLSetupLoc."Shortcut Dimension 1 Code");
+        DimensionValueLoc.SETRANGE(Code,SAPGLDataBufferVar."Cost Center");
+        IF NOT DimensionValueLoc.FINDFIRST THEN;
+        IF ErrorsFound THEN BEGIN
+          SAPGLDataBufferVar.Status := SAPGLDataBufferVar.Status::Error;
+          SAPGLDataBufferVar.MODIFY(FALSE);
+        END ELSE BEGIN
+          SAPGLDataBufferVar.Status := SAPGLDataBufferVar.Status::Imported;
+          SAPGLDataBufferVar.MODIFY(FALSE);
+        END;
+      UNTIL SAPGLDataBufferVar.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE SetErrorMessage@50008(VAR SAPGLDataBufferVar@50000 : Record 50201;ErrorTypePar@50002 : '0,1,2,3';TableNamePar@50006 : Text);
+    VAR
+      SAPIncGLDataErrorLogLoc@50001 : Record 50207;
+      LineNoLoc@50007 : Integer;
+    BEGIN
+      SAPIncGLDataErrorLogLoc.SETRANGE("G/L Data Transaction No.",SAPGLDataBufferVar."Transaction No.");
+      SAPIncGLDataErrorLogLoc.SETRANGE("G/L Data Line No.",SAPGLDataBufferVar."Line No.");
+      IF SAPIncGLDataErrorLogLoc.FINDLAST THEN BEGIN
+        LineNoLoc := SAPIncGLDataErrorLogLoc."Line No." + 10000;
+      END ELSE BEGIN
+        LineNoLoc := 10000;
+      END;
+      SAPIncGLDataErrorLogLoc.RESET;
+      SAPIncGLDataErrorLogLoc.INIT;
+      SAPIncGLDataErrorLogLoc."G/L Data Transaction No." := SAPGLDataBufferVar."Transaction No.";
+      SAPIncGLDataErrorLogLoc."G/L Data Line No." := SAPGLDataBufferVar."Line No.";
+      SAPIncGLDataErrorLogLoc."Line No." := LineNoLoc;
+      CASE ErrorTypePar OF
+        0:
+          BEGIN
+            SAPIncGLDataErrorLogLoc.Description := STRSUBSTNO(C_AccUnitErr,SAPGLDataBufferVar."Accounting Unit",TableNamePar);
+          END;
+        1:
+          BEGIN
+            SAPIncGLDataErrorLogLoc.Description := STRSUBSTNO(C_ValuenotExistsErr,SAPGLDataBufferVar."G/L Account",SAPGLDataBufferVar.FIELDCAPTION("G/L Account"),TableNamePar);
+          END;
+        2:
+          BEGIN
+            SAPIncGLDataErrorLogLoc.Description := STRSUBSTNO(C_ValuenotExistsErr,SAPGLDataBufferVar."Cost Center",SAPGLDataBufferVar.FIELDCAPTION("Cost Center"),TableNamePar);
+          END;
+        3: // Error from function FillGenJnlLine
+          BEGIN
+            SAPIncGLDataErrorLogLoc.Description := STRSUBSTNO(C_GenJnlLineFillErr,TableNamePar);
+          END;
+        4: // Error from function PostGenJnlLine
+          BEGIN
+            SAPIncGLDataErrorLogLoc.Description := STRSUBSTNO(C_PostingErr,TableNamePar);
+          END;
+      END;
+      SAPIncGLDataErrorLogLoc.INSERT(FALSE);
+    END;
+
+    LOCAL PROCEDURE FillGenJnlLine@50003(VAR SAPGLDataBufferVar@50000 : Record 50201;VAR GenJournalLineVar@50001 : Record 81);
+    VAR
+      SAPInterfaceSetupLoc@50002 : Record 50200;
+      GenJournalLineLoc@50003 : Record 81;
+      DimensionValueLoc@50005 : Record 349;
+      GLSetupLoc@50006 : Record 98;
+      LineNoLoc@50004 : Integer;
+    BEGIN
+      SAPInterfaceSetupLoc.GET;
+      SAPInterfaceSetupLoc.TESTFIELD("G/L Data Import Jnl. Tmp. Name");
+      SAPInterfaceSetupLoc.TESTFIELD("G/L Data Import Jnl. Batch");
+      SAPInterfaceSetupLoc.TESTFIELD("Inc. G/L Acc. for TE Postings");
+      SAPInterfaceSetupLoc.TESTFIELD("Clearing account for TE Post.");
+      GLSetupLoc.GET;
+
+      GenJournalLineLoc.RESET;
+      GenJournalLineLoc.SETRANGE("Journal Template Name",SAPInterfaceSetupLoc."G/L Data Import Jnl. Tmp. Name");
+      GenJournalLineLoc.SETRANGE("Journal Batch Name",SAPInterfaceSetupLoc."G/L Data Import Jnl. Batch");
+      IF GenJournalLineLoc.FINDLAST THEN BEGIN
+        LineNoLoc := GenJournalLineLoc."Line No." + 10000;
+      END ELSE BEGIN
+        LineNoLoc := 10000;
+      END;
+      REPEAT
+        GenJournalLineVar.INIT;
+        GenJournalLineVar."Journal Template Name" := SAPInterfaceSetupLoc."G/L Data Import Jnl. Tmp. Name";
+        GenJournalLineVar."Journal Batch Name" := SAPInterfaceSetupLoc."G/L Data Import Jnl. Batch";
+        GenJournalLineVar."Line No." := LineNoLoc;
+        GenJournalLineVar."Account Type" := GenJournalLineVar."Account Type"::"G/L Account";
+        IF SAPGLDataBufferVar."G/L Account" = SAPInterfaceSetupLoc."Inc. G/L Acc. for TE Postings" THEN BEGIN
+          GenJournalLineVar.VALIDATE("Account No.",SAPInterfaceSetupLoc."Clearing account for TE Post.");
+        END ELSE BEGIN
+          GenJournalLineVar.VALIDATE("Account No.",SAPGLDataBufferVar."G/L Account");
+        END;
+        GenJournalLineVar."Posting Date" := SAPGLDataBufferVar."Posting Date";
+        GenJournalLineVar."Document Date" := SAPGLDataBufferVar."Document Date";
+        GenJournalLineVar."Document No." := SAPGLDataBufferVar."Transaction No.";
+        GenJournalLineVar.Description := SAPGLDataBufferVar."Posting Description";
+        GenJournalLineVar.VALIDATE("Currency Code",SAPGLDataBufferVar."Currency Code");
+        GenJournalLineVar.VALIDATE("Amount (LCY)",SAPGLDataBufferVar."Amount (LCY)");
+        GenJournalLineVar."Source Code" := SAPInterfaceSetupLoc."SAP Source Code";
+        DimensionValueLoc.SETRANGE("Dimension Code",GLSetupLoc."Shortcut Dimension 1 Code");
+        DimensionValueLoc.SETRANGE(Code,SAPGLDataBufferVar."Cost Center");
+        IF DimensionValueLoc.FINDFIRST THEN BEGIN
+          GenJournalLineVar.VALIDATE("Shortcut Dimension 1 Code",SAPGLDataBufferVar."Cost Center");
+        END;
+        IF GenJournalLineVar.INSERT(TRUE) THEN BEGIN
+          SAPGLDataBufferVar.Status := SAPGLDataBufferVar.Status::"Transferred in General Journal";
+        END ELSE BEGIN
+          SetErrorMessage(SAPGLDataBufferVar,3,GETLASTERRORTEXT);
+          SAPGLDataBufferVar.Status := SAPGLDataBufferVar.Status::"Error in Transfer";
+        END;
+        SAPGLDataBufferVar.MODIFY(FALSE);
+        LineNoLoc += 10000;
+      UNTIL SAPGLDataBufferVar.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE PostGenJnlLine@50004(VAR GenJournalLineVar@50000 : Record 81) : Boolean;
+    VAR
+      TempSAPGLDataBufferLoc@50001 : TEMPORARY Record 50201;
+    BEGIN
+      EXIT(CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post Batch",GenJournalLineVar))
+    END;
+
+    PROCEDURE IgnoreErrorLog@50000(VAR SAPGLDataBufferVar@50002 : Record 50201);
+    VAR
+      GLDataErrorLogLoc@50000 : Record 50207;
+      SAPGLDataBufferLoc@50001 : Record 50201;
+    BEGIN
+      IF SAPGLDataBufferVar.Status = SAPGLDataBufferVar.Status::Error THEN BEGIN
+        GLDataErrorLogLoc.SETRANGE("G/L Data Transaction No.",SAPGLDataBufferVar."Transaction No.");
+        IF NOT GLDataErrorLogLoc.ISEMPTY THEN BEGIN
+          IF CONFIRM(C_DeleteErrorLogConfirm,FALSE) THEN BEGIN
+            GLDataErrorLogLoc.DELETEALL(FALSE);
+            SAPGLDataBufferLoc.SETRANGE("Transaction No.",SAPGLDataBufferVar."Transaction No.");
+            SAPGLDataBufferLoc.SETRANGE("Line No.");
+            SAPGLDataBufferLoc.FINDSET(FALSE,FALSE);
+            SAPGLDataBufferLoc.Status := SAPGLDataBufferLoc.Status::Ignored;
+            SAPGLDataBufferLoc.MODIFYALL(Status,SAPGLDataBufferLoc.Status::Ignored,TRUE);
+          END;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     134         Created
+                              134         added functionality for status = ignored
+    }
+    END.
+  }
+}
+

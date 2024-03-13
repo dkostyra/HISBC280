@@ -1,0 +1,74 @@
+OBJECT Table 5056309 Rounding Group/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.17;
+    Time=15:14:23;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Description;
+    OnDelete=BEGIN
+               IF GrSetup.GET('1') THEN BEGIN
+                 IF (GrSetup."TP/Def. Rounding Group No." = Rec."No.") THEN
+                   ERROR(TgError001,GrSetup.TABLECAPTION,GrSetup."GE/No.");
+               END;
+
+               GrCASE.RESET;
+               GrCASE.SETRANGE(GrCASE."Then Rounding Group No.",Rec."No.");
+               IF GrCASE.FIND('-') THEN
+                 ERROR(TgError001,GrCASE.TABLECAPTION,GrCASE."No.");
+
+               GrDayObj.RESET;
+               GrDayObj.SETRANGE(GrDayObj."Rounding Group No.",Rec."No.");
+               IF GrDayObj.FIND('-') THEN
+                 ERROR(TgError001,GrDayObj.TABLECAPTION,GrDayObj."No.");
+
+               GrRoundGrLine.RESET;
+               GrRoundGrLine.SETRANGE(GrRoundGrLine."Rounding Group No.",Rec."No.");
+               IF GrRoundGrLine.FIND('-') THEN BEGIN
+                 REPEAT
+                   GrRoundGrLine.DELETEALL;
+                 UNTIL GrRoundGrLine.NEXT = 0;
+               END;
+             END;
+
+    CaptionML=[DEU=Karenzgruppe;
+               ENU=Rounding Group];
+    Description=GrRoundGroup;
+    LookupPageID=Page5056348;
+    DrillDownPageID=Page5056348;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Description 2       ;Text10        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrSetup@1113500001 : Record 5056250;
+      GrCASE@1113500002 : Record 5056293;
+      GrDayObj@1113500003 : Record 5056304;
+      GrRoundGrLine@1113500004 : Record 5056310;
+      TgError001@1113500000 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit dem ZugriffsschlÅssel %2 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with key %2 and thus cannot be deleted.';
+      TgError002@1113500006 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit den ZugriffsschlÅsseln %2 und %3 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with the keys %2 and %3 and thus cannot be deleted.';
+
+    BEGIN
+    END.
+  }
+}
+

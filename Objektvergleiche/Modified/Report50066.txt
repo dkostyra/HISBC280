@@ -1,0 +1,66 @@
+OBJECT Report 50066 Equip_Change_IDtoNo
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Equipment           ;
+               DataItemTable=Table50012;
+               DataItemTableView=SORTING(ID);
+               OnAfterGetRecord=BEGIN
+                                  Equipment."Equipment No." := FORMAT(Equipment.ID);
+                                  Equipment."Belongs to Equipment No." := FORMAT(Equipment."Main Equipment No.");
+                                  Equipment.MODIFY;
+                                END;
+
+               ReqFilterFields=ID }
+
+    { 50001;1  ;DataItem;Equipment Check Entry;
+               DataItemTable=Table50013;
+               OnAfterGetRecord=BEGIN
+                                  "Equipment Check Entry"."Equipment No." := FORMAT("Equipment Check Entry".ID);
+                                  "Equipment Check Entry".MODIFY;
+                                END;
+
+               DataItemLink=ID=FIELD(ID) }
+
+    { 50002;1  ;DataItem;Equipment Spare Part;
+               DataItemTable=Table50028;
+               OnAfterGetRecord=BEGIN
+                                  "Equipment Spare Part"."No." := FORMAT("Equipment Spare Part"."Equipment No.");
+                                END;
+
+               DataItemLink=Equipment No.=FIELD(ID) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

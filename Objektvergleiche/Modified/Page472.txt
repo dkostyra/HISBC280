@@ -1,0 +1,338 @@
+OBJECT Page 472 VAT Posting Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.03.23;
+    Time=11:24:28;
+    Version List=NAVW114.00,DTV110.1.19846.0,OPP365.17.00,AZ6.01,KVS14.24;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=MwSt.-Buchungsmatrix Einr.;
+               ENU=VAT Posting Setup];
+    ApplicationArea=#Basic,#Suite;
+    SourceTable=Table325;
+    DataCaptionFields=VAT Bus. Posting Group,VAT Prod. Posting Group;
+    PageType=List;
+    UsageCategory=Administration;
+    CardPageID=VAT Posting Setup Card;
+    OnOpenPage=BEGIN
+                 SetAccountsVisibility(UnrealizedVATVisible,AdjustForPmtDiscVisible);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 11      ;1   ;Action    ;
+                      Name=SuggestAccounts;
+                      CaptionML=[DEU=Konten vorschlagen;
+                                 ENU=Suggest Accounts];
+                      ToolTipML=[DEU=Sachkonten fÅr die ausgewÑhlte Einrichtung vorschlagen.;
+                                 ENU=Suggest G/L Accounts for selected setup.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Default;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 SuggestSetupAccounts;
+                               END;
+                                }
+      { 19      ;1   ;Action    ;
+                      Name=Copy;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Kopieren;
+                                 ENU=&Copy];
+                      ToolTipML=[DEU=Kopiert ausgewÑhlte Felder oder alle Felder aus dem Fenster "MwSt.-Buchungsmatrix Einr." in einen neuen Datensatz. Zuvor mÅssen Sie jedoch den neuen Datensatz erstellen.;
+                                 ENU=Copy selected fields or all fields in the VAT Posting Setup window to a new record. Before you start to copy, you must create the new record.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Copy;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SAVERECORD;
+                                 CopyVATPostingSetup.SetVATSetup(Rec);
+                                 CopyVATPostingSetup.RUNMODAL;
+                                 CLEAR(CopyVATPostingSetup);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die MwSt.-ErklÑrung des beteiligten Debitors oder Kreditors an, um Transaktionen fÅr diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknÅpfen.;
+                           ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Bus. Posting Group";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die MwSt.-Angabe des beteiligten Artikels bzw. der Ressource an, um Transaktionen fÅr diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknÅpfen.;
+                           ENU=Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Prod. Posting Group";
+                ImplicitType=Code20 }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der MwSt.-Buchungsmatrix-Einrichtung an.;
+                           ENU=Specifies a description of the VAT posting setup];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt einen Code fest, um mehrere MwSt.-Buchungsmatrix Einrichtungen mit Ñhnlichen Eigenschaften, zum Beispiel MwSt.-Prozentsatz, zu gruppieren.;
+                           ENU=Specifies a code to group various VAT posting setups with similar attributes, for example VAT percentage.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Identifier";
+                ImplicitType=Code20 }
+
+    { 6   ;2   ;Field     ;
+                Width=1;
+                ToolTipML=[DEU=Legt den relevanten Mehrwertsteuersatz fÅr die Kombination aus MwSt.-GeschÑfts- und MwSt.-Produktbuchungsgruppe fest. Geben Sie kein Prozentzeichen, sondern nur den Wert ein. Wenn der Mehrwertsteuerprozentsatz zum Beispiel 25ˇ% betrÑgt, dann geben Sie in dieses Feld 25 ein.;
+                           ENU=Specifies the relevant VAT rate for the particular combination of VAT business posting group and VAT product posting group. Do not enter the percent sign, only the number. For example, if the VAT rate is 25 %, enter 25 in this field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT %";
+                ImplicitType=Decimal }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, wie die Mehrwertsteuer fÅr den Einkauf und Verkauf von Artikeln mit dieser Kombination aus MwSt.-GeschÑfts- und MwSt.-Produktbuchungsgruppe berechnet werden soll.;
+                           ENU=Specifies how VAT will be calculated for purchases or sales of items with this particular combination of VAT business posting group and VAT product posting group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Calculation Type";
+                ImplicitType=Option }
+
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, wie unrealisierte Mehrwertsteuer gehandhabt wird. Dabei handelt es sich um eine Mehrwertsteuer, die zwar berechnet wird, aber erst beim Zahlen der Rechnung fÑllig wird.;
+                           ENU=Specifies how to handle unrealized VAT, which is VAT that is calculated but not due until the invoice is paid.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unrealized VAT Type";
+                Visible=UnrealizedVATVisible;
+                ImplicitType=Option }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob MehrwertsteuerbetrÑge neu berechnet werden sollen, wenn Sie Zahlungen buchen, die Skonti auslîsen.;
+                           ENU=Specifies whether to recalculate VAT amounts when you post payments that trigger payment discounts.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Adjust for Payment Discount";
+                Visible=AdjustForPmtDiscVisible;
+                ImplicitType=Boolean }
+
+    { 8   ;2   ;Field     ;
+                Width=1;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das die Umsatzsteuer fÅr diese spezielle Kombination aus MwSt.-GeschÑftsbuchungsgruppe und MwSt.-Produktbuchungsgruppe gebucht wird.;
+                           ENU=Specifies the general ledger account number to which to post sales VAT for the particular combination of VAT business posting group and VAT product posting group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sales VAT Account";
+                ShowMandatory=TRUE;
+                ImplicitType=Code20 }
+
+    { 41  ;2   ;Field     ;
+                Width=1;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, in das unrealisierte Umsatzsteuer gebucht werden soll.;
+                           ENU=Specifies the number of the general ledger account to post unrealized sales VAT to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sales VAT Unreal. Account";
+                Visible=UnrealizedVATVisible;
+                ImplicitType=Code20 }
+
+    { 10  ;2   ;Field     ;
+                Width=1;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das fÅr diese Kombination aus GeschÑfts- und Produktbuchungsgruppe beim Buchen der Erwerbssteuer gebucht werden soll.;
+                           ENU=Specifies the general ledger account number to which to post purchase VAT for the particular combination of business group and product group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Purchase VAT Account";
+                ShowMandatory=TRUE;
+                ImplicitType=Code20 }
+
+    { 43  ;2   ;Field     ;
+                Width=1;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, in das unrealisierte Erwerbssteuer gebucht werden soll.;
+                           ENU=Specifies the number of the general ledger account to post unrealized purchase VAT to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Purch. VAT Unreal. Account";
+                Visible=UnrealizedVATVisible;
+                ImplicitType=Code20 }
+
+    { 17  ;2   ;Field     ;
+                Width=1;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das fÅr diese Kombination aus MwSt.-GeschÑfts- und MwSt.-Produktbuchungsgruppe die Erwerbssteuer gebucht werden soll, wenn Sie im Feld "MwSt.-Berechnungsart" die Erwerbsbesteuerung gewÑhlt haben.;
+                           ENU=Specifies the general ledger account number to which you want to post reverse charge VAT (purchase VAT) for this combination of VAT business posting group and VAT product posting group, if you have selected the Reverse Charge VAT option in the VAT Calculation Type field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Reverse Chrg. VAT Acc.";
+                ImplicitType=Code20 }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Geben Sie ein Datum an, ab dem dieser Steuersatz gelten soll.;
+                           ENU=Specify a date from which this tax rate should apply.];
+                ApplicationArea=#All;
+                SourceExpr="OPP Valid From";
+                ImplicitType=Date }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Geben Sie ein Datum an, bis zu dem dieser Steuersatz gelten soll.;
+                           ENU=Specify a date up to which this tax rate should apply.];
+                ApplicationArea=#All;
+                SourceExpr="OPP Valid Until";
+                ImplicitType=Date }
+
+    { 5157802;2;Field     ;
+                AccessByPermission=TableData 5157882=R;
+                ToolTipML=[DEU="Tragen Sie bei den betroffenen Kombinationen der MwSt.-Buchungsmatrix in dem Feld MwSt.- Prd. Grp. Folgemonat (= MwSt. Produktbuchungsgruppe Folgemonat) die MwSt.-Produktbuchungsgruppe ein, die in der der Buchung fÅr den Folgemonat erscheinen soll. ZusÑtzlich mÅssen Sie die MwSt.-Buchungsmatrix um die dadurch neu entstehenden Kombinationen ergÑnzen.";
+                           ENU="For the affected combinations, enter the VAT posting matrix in the VAT Posting Matrix field. Grp. following month (= VAT product posting group following month), enter the VAT product posting group that is to appear in the posting for the following month. In addition, you must supplement the VAT posting matrix with the resulting new combinations."];
+                ApplicationArea=#All;
+                SourceExpr="OPP Income Date VAT Post. Grp.";
+                ImplicitType=Code20 }
+
+    { 5157803;2;Field     ;
+                AccessByPermission=TableData 5157882=R;
+                ToolTipML=[DEU=Mit diesem Feld definieren Sie, dass man mit der Buchungsart Verkauf in einem Einkaufsbeleg und mit der Buchungsart Einkauf in einem Verkaufsbeleg buchen kann.;
+                           ENU=You use this field to define that you can post sales in a purchasing document using the posting type sales and in a sales document using the posting type purchasing.];
+                ApplicationArea=#All;
+                SourceExpr="OPP Shift Post.Type Sal/Prch.";
+                Visible=FALSE;
+                Enabled=FALSE;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 45  ;2   ;Field     ;
+                Width=1;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, in das die BetrÑge der unrealisierten Erwerbsbesteuerung gebucht werden sollen.;
+                           ENU=Specifies the number of the general ledger account to post amounts for unrealized reverse charge VAT to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Reverse Chrg. VAT Unreal. Acc.";
+                Visible=UnrealizedVATVisible;
+                ImplicitType=Code20 }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den MwSt.-Klauselcode fest, der der MwSt.-Buchungsmatrix Einr. zugeordnet ist.;
+                           ENU=Specifies the VAT Clause Code that is associated with the VAT Posting Setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Clause Code";
+                ImplicitType=Code20 }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob diese Kombination aus MwSt.-GeschÑftsbuchungsgruppe und MwSt.-Produktbuchungsgruppe in den regelmÑ·igen MwSt.-ErklÑrungen als Dienstleistung aufgefÅhrt werden soll.;
+                           ENU=Specifies if this combination of VAT business posting group and VAT product posting group are to be reported as services in the periodic VAT reports.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="EU Service";
+                ImplicitType=Boolean }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob Belege, die diese Kombination aus MwSt.-GeschÑftsbuchungsgruppe und MwSt.-Produktbuchungsgruppe verwenden, eine GelangensbestÑtigung erfordern.;
+                           ENU=Specifies if documents that use this combination of VAT business posting group and VAT product posting group require a certificate of supply.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Certificate of Supply Required";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die MwSt.-Kategorie in Verbindung mit dem Senden von elektronischen Belegen an. Wenn Sie beispielsweise Verkaufsbelege durch den PEPPOL-Service senden, wird der Wert in diesem Feld verwendet, um mehrere Felder auszufÅllen, wie das Element "TaxApplied" in der Gruppe "Lieferant". Die Nummer basiert auf dem UNCL5305-Standard.;
+                           ENU=Specifies the VAT category in connection with electronic document sending. For example, when you send sales documents through the PEPPOL service, the value in this field is used to populate the TaxApplied element in the Supplier group. The number is based on the UNCL5305 standard.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Tax Category";
+                ImplicitType=Code10 }
+
+    { 5041050;2;Field     ;
+                SourceExpr="Datev VAT Key";
+                ImplicitType=Text2 }
+
+    { 5041051;2;Field     ;
+                SourceExpr="Datev VAT Case Fact";
+                ImplicitType=Text3 }
+
+    { 5041052;2;Field     ;
+                SourceExpr="Datev Acc. receiv. Prepayments";
+                ImplicitType=Code20 }
+
+    { 5041053;2;Field     ;
+                SourceExpr="Datev Acc. payed Prepayments";
+                ImplicitType=Code20 }
+
+    { 67420;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Receiv. Real. Advance Acc.";
+                ImplicitType=Code20 }
+
+    { 67421;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Payabl. Real. Advance Acc.";
+                ImplicitType=Code20 }
+
+    { 67422;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Adv. Real. VAT Prod. Post. Grp";
+                ImplicitType=Code20 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      CopyVATPostingSetup@1001 : Report 85;
+      UnrealizedVATVisible@1000 : Boolean;
+      AdjustForPmtDiscVisible@1002 : Boolean;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - New Field added
+      -----------------------------------------------------
+      ---------------------------------------------------------------------------
+      Sievers-SNC GmbH & Co. KG
+      ---------------------------------------------------------------------------
+      Module:   SNC/DATEV  DTV    Datev specific modifications by Sievers-SNC
+      ---------------------------------------------------------------------------
+
+      Module Date     Change  Description
+      ---------------------------------------------------------------------------
+      DTV   18.12.17  DAT     NEW German Value Added Tax Act, 13b
+                                 Field: 5041050 "Datev VAT Key"
+                                        5041051 "Datev VAT Case Fact"
+                              MOD page property Editable set to YES
+                              NEW Field: "Datev Acc. receiv. Prepayments", "Datev Acc. payed Prepayments"
+
+      ----------------------------------------------
+      KUMAvision AG : Modul Advance (Anzahlungen)
+      ----------------------------------------------
+      Nr. Update Date       SS     Description
+      ----------------------------------------------
+      01         02.11.2009 mz     insert field "Receiv. Real. Advance Acc.","Payabl. Real. Advance Acc.","Adv. Realized VAT PP-Group"
+                                   (visible = no)
+
+
+      001  HIS.DAKO  03.03.2023  "OPP Shift Post.Type Sal/Prch." disabled
+    }
+    END.
+  }
+}
+

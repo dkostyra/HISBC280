@@ -1,0 +1,402 @@
+OBJECT Table 5000004 Performance Type
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=CO14.03.00.29537,KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               PerformanceTypeFilter@5000000 : Record 5000006;
+             BEGIN
+               PerformanceTypeFilter.SETRANGE("Perf. Type Code",Code);
+               PerformanceTypeFilter.SETRANGE("Table ID","Table ID");
+               PerformanceTypeFilter.DELETEALL;
+               PerformanceTypeFilter.SETRANGE("Table ID","Table ID Archive");
+               PerformanceTypeFilter.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Leistungsart Kostenrechnung;
+               ENU=Performance Type];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 10  ;   ;Table ID            ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Table));
+                                                   OnValidate=BEGIN
+                                                                IF ConfigMgt.IsSystemTable("Table ID") THEN
+                                                                  ERROR(Text001,"Table ID");
+
+                                                                IF "Table ID" <> xRec."Table ID" THEN
+                                                                  "Page ID" := ConfigMgt.FindPage("Table ID");
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              ConfigValidateMgt.LookupTable("Table ID");
+                                                              IF "Table ID" <> 0 THEN
+                                                                VALIDATE("Table ID");
+                                                            END;
+
+                                                   CaptionML=[DEU=Tabellen-ID;
+                                                              ENU=Table ID] }
+    { 11  ;   ;Table Name          ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Table),
+                                                                                                                Object ID=FIELD(Table ID)));
+                                                   CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name];
+                                                   Editable=No }
+    { 12  ;   ;Filtered            ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Performance Type Filter" WHERE (Perf. Type Code=FIELD(Code),
+                                                                                                      Table ID=FIELD(Table ID)));
+                                                   CaptionML=[DEU=Gefiltert;
+                                                              ENU=Filtered];
+                                                   Editable=No }
+    { 13  ;   ;Page ID             ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Page));
+                                                   OnLookup=BEGIN
+                                                              ConfigValidateMgt.LookupPage("Page ID");
+                                                              VALIDATE("Page ID");
+                                                            END;
+
+                                                   CaptionML=[DEU=Seiten-ID;
+                                                              ENU=Page ID] }
+    { 20  ;   ;Table ID Archive    ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Table));
+                                                   OnValidate=BEGIN
+                                                                IF ConfigMgt.IsSystemTable("Table ID Archive") THEN
+                                                                  ERROR(Text001,"Table ID Archive");
+
+                                                                IF "Table ID Archive" <> xRec."Table ID Archive" THEN
+                                                                  "Page ID Archive" := ConfigMgt.FindPage("Table ID Archive");
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              ConfigValidateMgt.LookupTable("Table ID Archive");
+                                                              IF "Table ID Archive" <> 0 THEN
+                                                                VALIDATE("Table ID Archive");
+                                                            END;
+
+                                                   CaptionML=[DEU=Archiv Tabellen-ID;
+                                                              ENU=Table ID Archive] }
+    { 21  ;   ;Table Name Archive  ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Table),
+                                                                                                                Object ID=FIELD(Table ID Archive)));
+                                                   CaptionML=[DEU=Archiv Tabellenname;
+                                                              ENU=Table Name Archive];
+                                                   Editable=No }
+    { 22  ;   ;Filtered Archive    ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Performance Type Filter" WHERE (Perf. Type Code=FIELD(Code),
+                                                                                                      Table ID=FIELD(Table ID Archive)));
+                                                   CaptionML=[DEU=Gefiltert;
+                                                              ENU=Filtered];
+                                                   Editable=No }
+    { 23  ;   ;Page ID Archive     ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Page));
+                                                   OnLookup=BEGIN
+                                                              ConfigValidateMgt.LookupPage("Page ID Archive");
+                                                              VALIDATE("Page ID Archive");
+                                                            END;
+
+                                                   CaptionML=[DEU=Seiten-ID Archiv;
+                                                              ENU=Page ID Archive] }
+    { 30  ;   ;Value Field ID      ;Integer       ;CaptionML=[DEU=Wertart Feld ID;
+                                                              ENU=Value Type Field ID] }
+    { 31  ;   ;Value Field Name    ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Table ID),
+                                                                                             No.=FIELD(Value Field ID)));
+                                                   CaptionML=[DEU=Wert Feldname;
+                                                              ENU=Value Field Name];
+                                                   Editable=No }
+    { 32  ;   ;Value Field Caption ;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table ID),
+                                                                                                   No.=FIELD(Value Field ID)));
+                                                   CaptionML=[DEU=Wert Feldbezeichnung;
+                                                              ENU=Value Field Caption];
+                                                   Editable=No }
+    { 35  ;   ;Use Opposite Sign   ;Boolean       ;CaptionML=[DEU=Umgekehrtes Vorzeichen benutzen;
+                                                              ENU=Use Opposite Sign] }
+    { 40  ;   ;Perf. Date Field ID ;Integer       ;CaptionML=[DEU=Leistungsdatum Feld-ID;
+                                                              ENU=Performance Date Field ID] }
+    { 41  ;   ;Perf. Date Field Name;Text30       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Table ID),
+                                                                                             No.=FIELD(Perf. Date Field ID)));
+                                                   CaptionML=[DEU=Leistungsdatum Feldname;
+                                                              ENU=Performance Date Field Name];
+                                                   Editable=No }
+    { 42  ;   ;Perf. Date  Field Caption;Text80   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table ID),
+                                                                                                   No.=FIELD(Perf. Date Field ID)));
+                                                   CaptionML=[DEU=Leistungsdatum Feldbezeichnung;
+                                                              ENU=Performance Date Field Caption];
+                                                   Editable=No }
+    { 50  ;   ;Reference Unit Code ;Code10        ;TableRelation="Reference Unit";
+                                                   CaptionML=[DEU=Bezugsgr”áencode;
+                                                              ENU=Reference Unit Code] }
+    { 51  ;   ;Standard Project Account No.;Code20;TableRelation="Project Account";
+                                                   OnValidate=BEGIN
+                                                                GetProjAcc;
+                                                                ProjAcc.TESTFIELD(Blocked,FALSE);
+                                                                ProjAcc.TESTFIELD(ProjAcc."Project Account Type",ProjAcc."Project Account Type"::"Project Account");
+                                                              END;
+
+                                                   CaptionML=[DEU=Vorgabe Kostentr„gerkontonr.;
+                                                              ENU=Standard Project Account No.] }
+    { 1000;   ;Perf. Date Filter   ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Leistungsdatumsfilter;
+                                                              ENU=Performance Date Filter] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      ProjAcc@5000037 : Record 5000005;
+      ConfigValidateMgt@5000001 : Codeunit 8617;
+      ConfigMgt@5000000 : Codeunit 8616;
+      Text001@5000002 : TextConst 'DEU=Die Systemtabelle ''%1''  kann nicht verwendet werden.;ENU=You cannot use system table %1.';
+      Text010@5000003 : TextConst 'DEU=Definieren Sie die Drilldownseite im Feld %1.;ENU=Define the drill-down page in the %1 field.';
+      Text055@5000004 : TextConst 'DEU=Die Standardleistungsarten wurden neu erstellt.;ENU=The default Performance Types have been recreated.';
+      Text100@5000005 : TextConst 'DEU=ANZEKANFRAGEN;ENU=QTYPURCHQUOTES';
+      Text101@5000006 : TextConst 'DEU=Anzahl Anfragen;ENU=Quantity of Purchase Quotes';
+      Text102@5000007 : TextConst 'DEU=ANFRAGEN;ENU=PURCHQUOTE';
+      Text103@5000008 : TextConst 'DEU=ANZEKBESTELLUNGEN;ENU=QTYPURCHORDERS';
+      Text104@5000009 : TextConst 'DEU=Anzahl Bestellungen;ENU=Quantity of Purchase Orders';
+      Text105@5000010 : TextConst 'DEU=BESTELLUNG;ENU=PURCHORDER';
+      Text106@5000011 : TextConst 'DEU=ANZVKANGEBOTE;ENU=QTYSALESQUOTES';
+      Text107@5000012 : TextConst 'DEU=Anzahl Angebote;ENU=Quantity of Sales Quotes';
+      Text108@5000013 : TextConst 'DEU=ANGEBOTE;ENU=SALESQUOTE';
+      Text109@5000014 : TextConst 'DEU=ANZVKAUFTRŽGE;ENU=QTYSALESORDERS';
+      Text110@5000015 : TextConst 'DEU=Anzahl Auftr„ge;ENU=Quantity of Sales Orders';
+      Text111@5000016 : TextConst 'DEU=AUFTRŽGE;ENU=SALESORDER';
+      Text112@5000017 : TextConst 'DEU=ANZLOGWA;ENU=QTYWHWHSESHIP';
+      Text113@5000018 : TextConst 'DEU=Anzahl Warenausg„nge;ENU=Quantity iof Warehouse Shipments';
+      Text114@5000019 : TextConst 'DEU=WARENAUSG;ENU=WHSESHIPM';
+      Text115@5000020 : TextConst 'DEU=ANZLOGWE;ENU=QTYWHWHSERECEIPT';
+      Text116@5000021 : TextConst 'DEU=Anzahl Wareneing„nge;ENU=Quantity of Wharehosue Receipts';
+      Text117@5000022 : TextConst 'DEU=WARENEING;ENU=WHSERECEIP';
+      Text118@5000023 : TextConst 'DEU=ANZMITARBBEENDET;ENU=QTYEMPLOYEECLOSED';
+      Text119@5000024 : TextConst 'DEU=Anzahl Mitarbeiter beendet;ENU=Quantity of Employee closed';
+      Text120@5000025 : TextConst 'DEU=MITARB;ENU=EMPLOYEE';
+      Text121@5000026 : TextConst 'DEU=ANZMITARBEITER;ENU=QTYEMPLOYEE';
+      Text122@5000027 : TextConst 'DEU=Anzahl Mitarbeiter;ENU=Quanity Employee';
+      Text123@5000028 : TextConst 'DEU=ARTIKELERW;ENU=ITEMSPURCHASED';
+      Text124@5000029 : TextConst 'DEU=Erworbene Artikel (Menge);ENU=Purchased Items (Quantity)';
+      Text125@5000030 : TextConst 'DEU=ERWARTMGE;ENU=PURITEMQTY';
+      Text126@5000031 : TextConst 'DEU=ARTIKELPROD;ENU=ITMESOUTPUT';
+      Text127@5000032 : TextConst 'DEU=Prodzierte Artikel (Menge);ENU=Manufactured Items (Quantity)';
+      Text128@5000033 : TextConst 'DEU=PRODARTMGE;ENU=OUTITEMQTY';
+      Text129@5000034 : TextConst 'DEU=ARTIKELVERK;ENU=ITEMSSOLD';
+      Text130@5000035 : TextConst 'DEU=Verkaufte Artikel (Menge);ENU=Sold Items (Quantity)';
+      Text131@5000036 : TextConst 'DEU=VERKARTMGE;ENU=SOLDITEMQY';
+
+    PROCEDURE ShowRecords@4(ShowArchive@5000000 : Boolean);
+    VAR
+      ConfigLine@1000 : Record 8622;
+    BEGIN
+      IF ShowArchive THEN BEGIN
+        IF "Page ID Archive" <> 0 THEN
+          PAGE.RUN("Page ID Archive")
+        ELSE
+          ERROR(Text010,FIELDCAPTION("Page ID Archive"));
+      END ELSE BEGIN
+        IF "Page ID" <> 0 THEN
+          PAGE.RUN("Page ID")
+        ELSE
+          ERROR(Text010,FIELDCAPTION("Page ID"));
+      END;
+    END;
+
+    PROCEDURE ShowFilters@10(ShowArchive@5000000 : Boolean);
+    VAR
+      ReferenceUnitTypeFilter@1001 : Record 5000006;
+      ReferenceUnitTypeFilters@1000 : Page 5000006;
+    BEGIN
+      IF ShowArchive THEN BEGIN
+        ReferenceUnitTypeFilter.FILTERGROUP(2);
+        ReferenceUnitTypeFilter.SETRANGE("Perf. Type Code",Code);
+        ReferenceUnitTypeFilter.SETRANGE("Table ID","Table ID Archive");
+        ReferenceUnitTypeFilter.FILTERGROUP(0);
+        ReferenceUnitTypeFilters.SETTABLEVIEW(ReferenceUnitTypeFilter);
+        ReferenceUnitTypeFilters.RUNMODAL;
+        CLEAR(ReferenceUnitTypeFilters);
+      END ELSE BEGIN
+        ReferenceUnitTypeFilter.FILTERGROUP(2);
+        ReferenceUnitTypeFilter.SETRANGE("Perf. Type Code",Code);
+        ReferenceUnitTypeFilter.SETRANGE("Table ID","Table ID");
+        ReferenceUnitTypeFilter.FILTERGROUP(0);
+        ReferenceUnitTypeFilters.SETTABLEVIEW(ReferenceUnitTypeFilter);
+        ReferenceUnitTypeFilters.RUNMODAL;
+        CLEAR(ReferenceUnitTypeFilters);
+      END;
+    END;
+
+    PROCEDURE ResetDefaultPerformanceTypes@1(ShowMessage@1000 : Boolean);
+    VAR
+      PurchHeaderArchive@1001 : Record 5109;
+      SalesHeaderArchive@5000000 : Record 5107;
+      Employee@5000001 : Record 5200;
+      ItemStatBuf@5000002 : Record 5821;
+    BEGIN
+      InsertPerformanceType(
+        Text100,Text101,
+        38,9306,5109,9346,
+        0,FALSE,99,Text102,Text101);
+      InsertPerformanceTypeFilter(
+        Text100,38,1,STRSUBSTNO('=''%1''',FORMAT(PurchHeaderArchive."Document Type"::Quote)));
+      InsertPerformanceTypeFilter(
+        Text100,5109,1,STRSUBSTNO('=''%1''',FORMAT(PurchHeaderArchive."Document Type"::Quote)));
+      InsertPerformanceTypeFilter(
+        Text100,5109,5047,STRSUBSTNO('=''%1''',1));
+
+      InsertPerformanceType(
+        Text103,Text104,
+        38,9307,5109,9347,
+        0,FALSE,99,Text105,Text104);
+      InsertPerformanceTypeFilter(
+        Text103,38,1,STRSUBSTNO('=''%1''',FORMAT(PurchHeaderArchive."Document Type"::Order)));
+      InsertPerformanceTypeFilter(
+        Text103,5109,1,STRSUBSTNO('=''%1''',FORMAT(PurchHeaderArchive."Document Type"::Order)));
+      InsertPerformanceTypeFilter(
+        Text103,5109,5047,STRSUBSTNO('=''%1''',1));
+
+      InsertPerformanceType(
+        Text106,Text107,
+        36,9300,5107,9348,
+        0,FALSE,99,Text108,Text107);
+      InsertPerformanceTypeFilter(
+        Text106,36,1,STRSUBSTNO('=''%1''',FORMAT(SalesHeaderArchive."Document Type"::Quote)));
+      InsertPerformanceTypeFilter(
+        Text106,5107,1,STRSUBSTNO('=''%1''',FORMAT(SalesHeaderArchive."Document Type"::Quote)));
+      InsertPerformanceTypeFilter(
+        Text106,5107,5047,STRSUBSTNO('=''%1''',1));
+
+      InsertPerformanceType(
+        Text109,Text110,
+        36,9305,5107,9349,
+        0,FALSE,99,Text111,Text110);
+      InsertPerformanceTypeFilter(
+        Text109,36,1,STRSUBSTNO('=''%1''',FORMAT(SalesHeaderArchive."Document Type"::Order)));
+      InsertPerformanceTypeFilter(
+        Text109,5108,1,STRSUBSTNO('=''%1''',FORMAT(SalesHeaderArchive."Document Type"::Order)));
+      InsertPerformanceTypeFilter(
+        Text109,5108,5047,STRSUBSTNO('=''%1''',1));
+
+      InsertPerformanceType(
+        Text112,Text113,
+        7320,7339,7322,7340,
+        0,FALSE,39,Text114,Text113);
+
+      InsertPerformanceType(
+        Text115,Text116,
+        7316,7332,7318,7333,
+        0,FALSE,12,Text117,Text116);
+
+      InsertPerformanceType(
+        Text118,Text119,
+        5200,5201,0,0,
+        0,TRUE,34,Text120,Text122);
+      InsertPerformanceTypeFilter(
+        Text118,5200,31,STRSUBSTNO('=''%1''',FORMAT(Employee.Status::Terminated)));
+
+      InsertPerformanceType(
+        Text121,Text122,
+        5200,5201,0,0,
+        0,FALSE,29,Text120,Text122);
+      InsertPerformanceTypeFilter(
+        Text121,5200,31,STRSUBSTNO('=''%1''',FORMAT(Employee.Status::Active)));
+
+      InsertPerformanceType(
+        Text123,Text124,
+        5802,5802,0,0,
+        14,FALSE,3,Text125,Text124);
+      InsertPerformanceTypeFilter(
+        Text123,5802,4,STRSUBSTNO('=''%1''',FORMAT(ItemStatBuf."Item Ledger Entry Type Filter"::Purchase)));
+
+      InsertPerformanceType(
+        Text126,Text127,
+        5802,5802,0,0,
+        14,FALSE,3,Text128,Text127);
+      InsertPerformanceTypeFilter(
+        Text126,5802,4,STRSUBSTNO('=''%1''',FORMAT(ItemStatBuf."Item Ledger Entry Type Filter"::Output)));
+
+      InsertPerformanceType(
+        Text129,Text130,
+        5802,5802,0,0,
+        14,TRUE,3,Text131,Text130);
+      InsertPerformanceTypeFilter(
+        Text129,5802,4,STRSUBSTNO('=''%1''',FORMAT(ItemStatBuf."Item Ledger Entry Type Filter"::Sale)));
+
+      IF ShowMessage THEN
+        MESSAGE(Text055);
+    END;
+
+    LOCAL PROCEDURE InsertPerformanceType@2(Code2@1006 : Code[20];Name2@1000 : Text[50];TableID2@5000000 : Integer;PageID2@5000001 : Integer;TableIDArchive2@5000002 : Integer;PageIDArchive2@5000003 : Integer;ValueFieldID2@5000004 : Integer;UseOppositeSign2@5000005 : Boolean;PerfDateFieldID2@5000006 : Integer;ReferenceUnitCode2@5000007 : Code[10];ReferenceUnitName2@5000009 : Text);
+    VAR
+      PerformanceType@1004 : Record 5000004;
+      ReferenceUnit@5000008 : Record 5000003;
+    BEGIN
+      WITH PerformanceType DO BEGIN
+        INIT;
+        Code := Code2;
+        Name := Name2;
+        VALIDATE("Table ID",TableID2);
+        VALIDATE("Page ID",PageID2);
+        VALIDATE("Table ID Archive",TableIDArchive2);
+        VALIDATE("Page ID Archive",PageIDArchive2);
+        VALIDATE("Value Field ID",ValueFieldID2);
+        "Use Opposite Sign" := UseOppositeSign2;
+        VALIDATE("Perf. Date Field ID",PerfDateFieldID2);
+        IF NOT ReferenceUnit.GET(ReferenceUnitCode2) THEN BEGIN
+          ReferenceUnit.INIT;
+          ReferenceUnit.Code := ReferenceUnitCode2;
+          ReferenceUnit.Name := ReferenceUnitName2;
+          ReferenceUnit.INSERT(TRUE);
+        END;
+        VALIDATE("Reference Unit Code",ReferenceUnitCode2);
+        IF NOT INSERT(TRUE) THEN
+          MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertPerformanceTypeFilter@5000002(Code2@5000004 : Code[20];TableID2@5000001 : Integer;FieldID2@5000002 : Integer;FieldFilter2@5000003 : Text);
+    VAR
+      PerformanceTypeFilter@5000000 : Record 5000006;
+    BEGIN
+      WITH PerformanceTypeFilter DO BEGIN
+        INIT;
+        "Perf. Type Code" := Code2;
+        "Table ID" := TableID2;
+        VALIDATE("Field ID",FieldID2);
+        VALIDATE("Field Filter",FieldFilter2);
+        IF NOT INSERT(TRUE) THEN
+          MODIFY(TRUE);
+      END;
+    END;
+
+    PROCEDURE GetProjAcc@5000000();
+    BEGIN
+      IF ProjAcc."No." <> "Standard Project Account No." THEN
+        ProjAcc.GET("Standard Project Account No.");
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-11  stw     709          Change Double Caption
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,114 @@
+OBJECT Codeunit 5408912 ECMBridge Session Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.02.23;
+    Time=14:39:06;
+    Version List=ECM2.1.00,KVS14.21;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ClientSessionIdClient@1000000000 : Text;
+      ClientSessionIdServer@1000000001 : Text;
+      ClientFactoryClient@1000000003 : DotNet "'EcmBridge.Client.Common, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge.Client.Common.EcmBridgeClientFactory" RUNONCLIENT;
+      ClientFactoryServer@1000000002 : DotNet "'EcmBridge.Client.Common, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge.Client.Common.EcmBridgeClientFactory";
+      _KVSV_@50000 : Boolean;
+      IsPreview@50001 : Boolean;
+      WorkNo@50002 : Text;
+
+    PROCEDURE CreateSession@1000000000() : Text;
+    BEGIN
+      IF ClientSessionIdClient = '' THEN
+        ClientSessionIdClient := ClientFactoryClient.CreateSession();
+      EXIT(ClientSessionIdClient);
+    END;
+
+    PROCEDURE CloseSession@1000000001();
+    BEGIN
+      IF ClientSessionIdClient <> '' THEN
+        ClientFactoryClient.CloseSession(ClientSessionIdClient);
+      ClientSessionIdClient := '';
+    END;
+
+    PROCEDURE CreateSessionServer@1000000003() : Text;
+    BEGIN
+      IF ClientSessionIdServer = '' THEN
+        ClientSessionIdServer := ClientFactoryServer.CreateSession();
+      EXIT(ClientSessionIdServer);
+    END;
+
+    PROCEDURE CloseSessionServer@1000000002();
+    BEGIN
+      IF ClientSessionIdServer <> '' THEN
+        ClientFactoryServer.CloseSession(ClientSessionIdServer);
+      ClientSessionIdServer := '';
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50000();
+    BEGIN
+    END;
+
+    PROCEDURE SetPreview@1000000004(IsPreviewPar@1000000000 : Boolean);
+    BEGIN
+      IsPreview := IsPreviewPar;
+    END;
+
+    PROCEDURE GetPreview@1000000005() : Boolean;
+    BEGIN
+      EXIT(IsPreview);
+    END;
+
+    PROCEDURE AddWorkNo@50001(No@50000 : Text[50]);
+    BEGIN
+      IF WorkNo <> '' THEN
+        WorkNo += ';';
+      WorkNo += No;
+    END;
+
+    PROCEDURE GetWorkNo@50002() : Text;
+    BEGIN
+      EXIT(WorkNo);
+    END;
+
+    PROCEDURE ClearWorkNo@50003();
+    BEGIN
+      WorkNo := ''
+    END;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge
+      ------------------------------------------------------------------------------
+      Codeunit to manage ECMBridge client sessions
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/kh    Klaus Haslach
+
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2016-10-06  HAG/kh              Create codeunit
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-18  stw     1097         Add function SetPreview, GetPreview
+      002 2023-02-09  HHX60   HOER46-61    Add function ClearWorkNo, AddWorkNo, GetWorkNo
+    }
+    END.
+  }
+}
+

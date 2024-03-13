@@ -1,0 +1,31 @@
+OBJECT Codeunit 50077 Ext. Copy Document Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVSECM14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,6620,OnCopyPurchDocUpdateHeaderOnBeforeUpdateVendLedgerEntry)]
+    LOCAL PROCEDURE ClearECMCopyPurchDocUpdateHeaderOnBeforeUpdateVendLedgerEntry@50001(VAR ToPurchaseHeader@50000 : Record 38;FromDocType@50001 : Option;FromDocNo@50002 : Code[20]);
+    BEGIN
+      // START ECM001.stw
+      ToPurchaseHeader.Barcode := '';
+      ToPurchaseHeader."Archived ECM" := FALSE;
+      // STOP ECM001.stw
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

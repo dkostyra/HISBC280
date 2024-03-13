@@ -1,0 +1,68 @@
+OBJECT Table 50500 Addition Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zuschlagseinrichtung;
+               ENU=Addition Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=PrimÑrschlÅssel;
+                                                              ENU=Primary Key] }
+    { 20  ;   ;Sales Overhead Addition;Code10     ;TableRelation=Addition;
+                                                   CaptionML=[DEU=Vertriebsgemeinkostenzuschlagscode;
+                                                              ENU=Sales Overhead Addition Code] }
+    { 21  ;   ;Administr. Overhead Addition;Code10;TableRelation=Addition;
+                                                   CaptionML=[DEU=Verwaltungsgemeinkostenzuschlagscode;
+                                                              ENU=Administration Overhead Addition Code] }
+    { 30  ;   ;Risk Overhead Addition;Code10      ;TableRelation=Addition;
+                                                   CaptionML=[DEU=Risikogemeinkostenzuschlagscode;
+                                                              ENU=Risk Overhead Addition Code] }
+    { 31  ;   ;Interest Overhead Addition;Code10  ;TableRelation=Addition;
+                                                   CaptionML=[DEU=Zinsgemeinkostenzuschlagscode;
+                                                              ENU=Interest Overhead Addition Code] }
+    { 40  ;   ;Ovrhd Level 1 Not in Unit Cost;Boolean;
+                                                   OnValidate=BEGIN
+                                                                IF "Ovrhd Level 1 Not in Unit Cost" <> xRec."Ovrhd Level 1 Not in Unit Cost" THEN BEGIN
+                                                                  IF NOT CONFIRM(C_ConfirmOverheadQst,FALSE) THEN BEGIN
+                                                                    ERROR('');
+                                                                  END;
+                                                                  MESSAGE(C_RunUpdateAdditionsMsg);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=GK Stufe 1 - Nicht Einstandspreisrelevant;
+                                                              ENU=Overhead Level 1 Not in Unit Cost] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      C_ConfirmOverheadQst@50000 : TextConst 'DEU=Wollen Sie wirklich die Berechnungsmethode der ZuschlÑge Ñndern?;ENU=Do you really want to change the calculation method for additions?';
+      C_RunUpdateAdditionsMsg@50001 : TextConst 'DEU=Sie sollten den Bericht "Aktualisierung ZuschlÑge" jetzt ohne Filter laufen lassen.;ENU=You should run report "Update Additions" now without a filter.';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     54           created
+    }
+    END.
+  }
+}
+

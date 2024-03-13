@@ -1,0 +1,58 @@
+OBJECT Table 50505 Job Loss Reason
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               JobLoc@50000 : Record 167;
+             BEGIN
+               JobLoc.RESET;
+               JobLoc.SETRANGE("Job Loss Reason Code",Code);
+               IF NOT JobLoc.ISEMPTY THEN BEGIN
+                 ERROR(C_KVS_ReasonUsedErr,TABLECAPTION,Code);
+               END;
+             END;
+
+    CaptionML=[DEU=Projektverlustgrund;
+               ENU=Job Loss Reason];
+    LookupPageID=Page50505;
+    DrillDownPageID=Page50505;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 10  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      C_KVS_ReasonUsedErr@50000 : TextConst 'DEU=%1 %2 ist in Gebrauch und kann nicht gel”scht werden.;ENU=%1 %2 is in use and must not be deleted.';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     153          Created
+    }
+    END.
+  }
+}
+

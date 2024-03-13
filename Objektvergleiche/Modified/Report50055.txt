@@ -1,0 +1,92 @@
+OBJECT Report 50055 Import EquipmentPic
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   IF NOT CONFIRM(UpdatePicturesQst,TRUE) THEN
+                     CurrReport.QUIT;
+                 END;
+
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Equipment           ;
+               DataItemTable=Table50012;
+               OnPreDataItem=BEGIN
+                               f.OPEN(UpdateProgressPictureTxt);
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  MyFile@50000 : File;
+                                  stream_in@50001 : InStream;
+                                  stream_out@50002 : OutStream;
+                                  MyPath@60000 : Text[250];
+                                  ServerFileName@50003 : Text[250];
+                                BEGIN
+                                  //G:\Einkauf\Lager\Bilder\Werkzeuge\WÅrth Akkuschrauber BS 18-A.jpg  //66
+                                  //C:\Users\HIADK\Pictures\Austattungsbilder\Bilder
+
+                                  IF Equipment."Path to Picture" <> '' THEN BEGIN
+                                    f.UPDATE(2,Equipment.ID);
+                                    IF FileMgt.ClientFileExists(Equipment."Path to Picture") THEN BEGIN
+                                      ServerFileName := FileMgt.UploadFileSilent(Equipment."Path to Picture");
+                                      IF MyFile.OPEN(ServerFileName) THEN BEGIN
+                                        MyFile.CREATEINSTREAM(stream_in);
+                                        Equipment.Picture.CREATEOUTSTREAM(stream_out);
+                                        COPYSTREAM(stream_out,stream_in);
+                                        Equipment.MODIFY;
+                                        i+=1;
+                                        f.UPDATE(1,i);
+                                      END;
+                                      FileMgt.DeleteServerFile(ServerFileName);
+                                    END;
+                                  END;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                f.CLOSE;
+                                MESSAGE(SuccessMsg,i);
+                              END;
+                               }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      FileMgt@50000 : Codeunit 419;
+      f@50002 : Dialog;
+      i@50001 : Integer;
+      UpdatePicturesQst@50003 : TextConst 'DEU=Bilder aktualisieren?;ENU=Update Pictures?';
+      UpdateProgressPictureTxt@50004 : TextConst 'DEU=Bilder werden aktualisiert ######1# #########2#;ENU=Pictures are updating ######1# #########2#';
+      SuccessMsg@50005 : TextConst 'DEU=Es wurden %1 Bilder importiert.;ENU=%1 Pictures have been imported.';
+
+    BEGIN
+    {
+      HIS
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

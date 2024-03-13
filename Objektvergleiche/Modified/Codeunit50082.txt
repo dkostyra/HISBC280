@@ -1,0 +1,37 @@
+OBJECT Codeunit 50082 Run Update Job Item Cost
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.10.23;
+    Time=09:10:10;
+    Version List=KVS14.37;
+  }
+  PROPERTIES
+  {
+    TableNo=472;
+    OnRun=VAR
+            Job@60000 : Record 167;
+          BEGIN
+            Job.SETRANGE(Blocked,Job.Blocked::" ");
+            Job.SETRANGE("Closing Invoice created",FALSE);
+            Job.SETRANGE(Status,Job.Status::Open);
+            rp_UpdJobItemCost.USEREQUESTPAGE(FALSE);
+            rp_UpdJobItemCost.SetProperties(TRUE);
+            rp_UpdJobItemCost.SETTABLEVIEW(Job);
+            rp_UpdJobItemCost.RUNMODAL;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      rp_UpdJobItemCost@60000 : Report 1095;
+
+    BEGIN
+    {
+      2023-10-18 HIS.DAKO
+    }
+    END.
+  }
+}
+

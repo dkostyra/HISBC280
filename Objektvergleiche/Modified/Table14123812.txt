@@ -1,0 +1,51 @@
+OBJECT Table 14123812 ES Security Code Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.02.13;
+    Time=12:00:00;
+    Version List=ES1.30.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sicherheitscodepuffer;
+               ENU=Security Code Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Source Table ID     ;Integer       ;CaptionML=[DEU=Quelltabellen-ID;
+                                                              ENU=Source Table ID] }
+    { 2   ;   ;Object Type         ;Option        ;CaptionML=[DEU=Objektart;
+                                                              ENU=Object Type];
+                                                   OptionCaptionML=[DEU=Tabellendaten,Tabelle,,Report,,Codeunit,XMLport,MenuSuite,Seite,Query,System;
+                                                                    ENU=TableData,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System];
+                                                   OptionString=TableData,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System }
+    { 3   ;   ;Object ID           ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=FIELD(Object Type));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Objekt-ID;
+                                                              ENU=Object ID];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Field Level Security;Boolean       ;CaptionML=[DEU=Feldebenensicherheit;
+                                                              ENU=Field Level Security] }
+    { 11  ;   ;Field Level Security Code;Code20   ;CaptionML=[DEU=Feldebenensicherheitscode;
+                                                              ENU=Field Level Security Code] }
+    { 13  ;   ;Data Security Code  ;Code20        ;CaptionML=[DEU=Datensicherheitscode;
+                                                              ENU=Data Security Code] }
+  }
+  KEYS
+  {
+    {    ;Source Table ID,Object Type,Object ID,Field Level Security;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

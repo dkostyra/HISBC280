@@ -1,0 +1,54 @@
+OBJECT Page 71164 Query Codes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.03.12;
+    Time=12:00:00;
+    Version List=GL6.00.10;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Abfragecodes;
+               ENU=Query Codes];
+    SourceTable=Table71158;
+    PageType=List;
+    RefreshOnActivate=Yes;
+  }
+  CONTROLS
+  {
+    { 1105100000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1105100001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1105100002;2;Field  ;
+                SourceExpr=Code;
+                ImplicitType=Code10 }
+
+    { 1105100003;2;Field  ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 1105100004;2;Field  ;
+                SourceExpr="Allowance %";
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------
+      KUMAvision AG: G/L PRO-Module (GL)
+      ---------------------------------------------
+      Nr. Update Date     SS     Description
+      ---------------------------------------------
+      00         14.02.12 sk     created
+    }
+    END.
+  }
+}
+

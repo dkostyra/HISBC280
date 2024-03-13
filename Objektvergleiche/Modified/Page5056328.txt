@@ -1,0 +1,206 @@
+OBJECT Page 5056328 Algorithm List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=21:46:25;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=AlgorithmenÅbersicht;
+               ENU=Algorithm List];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5056294;
+    PageType=List;
+    UsageCategory=Lists;
+    CardPageID=Algorithm Card/T;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 IF GcAlgoNo <> '' THEN BEGIN
+                   RESET;
+                   SETRANGE("No.",GcAlgoNo);
+                   IF FIND('-') THEN;
+                   RESET;
+                 END ELSE BEGIN
+                   IF GcCASENo <> '' THEN BEGIN
+                     IF NOT GET(GcCASENo) THEN BEGIN
+                       INIT;
+                       "No." := GcCASENo;
+                       INSERT;
+                       Description := GtCASEDescr;
+                       "Description 2" := GtCASEDescr2;
+                       MODIFY;
+                     END;
+                   END;
+                 END;
+
+                 Rec.SETRANGE(Rec.Hide,FALSE);
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000006;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000003;1 ;ActionGroup;
+                      Name=<Action9>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1000000004;2 ;Action    ;
+                      Name=<Action1113500106>;
+                      CaptionML=[DEU=Mit Ausgeblendeten;
+                                 ENU=With Hided];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=AddContacts;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.SETFILTER(Rec.Hide,'%1|%2',TRUE,FALSE);
+                               END;
+                                }
+      { 1000000001;2 ;Action    ;
+                      Name=<Action1113500108>;
+                      CaptionML=[DEU=Ohne Ausgeblendete;
+                                 ENU=Without Hided];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=CancelledEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.SETRANGE(Rec.Hide,FALSE);
+                               END;
+                                }
+      { 1000000002;2 ;Action    ;
+                      Name=<Action1113500107>;
+                      CaptionML=[DEU=Ausgeblendete reaktivieren;
+                                 ENU=Hided reactivate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=DefaultFault;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GrAlgorithm.RESET;
+                                 GrAlgorithm.MODIFYALL(GrAlgorithm.Hide,FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                ApplicationArea=#All;
+                SourceExpr="Description 2";
+                ImplicitType=Text10 }
+
+    { 1000000000;2;Field  ;
+                CaptionML=[DEU=Ausblenden;
+                           ENU=Hide];
+                ApplicationArea=#All;
+                SourceExpr=Hide;
+                ImplicitType=Boolean }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=VerknÅpfung 1;
+                           ENU=Link 1];
+                ApplicationArea=#All;
+                SourceExpr="Link 1";
+                ImplicitType=Option }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Pers-Feld/Individual;
+                           ENU=Empl. Field/Individual];
+                ApplicationArea=#All;
+                SourceExpr="Empl. Field/Individual";
+                ImplicitType=Code20 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=VerknÅpfung 2;
+                           ENU=Link 2];
+                ApplicationArea=#All;
+                SourceExpr="Link 2";
+                ImplicitType=Option }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Konstante (Min/Tag);
+                           ENU=Constant (Min/Day)];
+                ApplicationArea=#All;
+                SourceExpr="Constant (Min/Day)";
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500000 : Codeunit 5056250;
+      GrAlgorithm@1000000000 : Record 5056294;
+      GoPermissionType@1000000002 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000001 : Boolean;
+      GcAlgoNo@1113500004 : Code[10];
+      GcCASENo@1113500003 : Code[10];
+      GtCASEDescr@1113500002 : Text[50];
+      GtCASEDescr2@1113500001 : Text[10];
+      TgError999@1000000003 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE Def@2(PcAlgoNo@1113500000 : Code[10];PcCASENo@1113500001 : Code[10];PtCASEDescr@1113500002 : Text[50];PtCASEDescr2@1113500003 : Text[10]);
+    BEGIN
+      GcAlgoNo := PcAlgoNo;
+      GcCASENo := PcCASENo;
+      GtCASEDescr := PtCASEDescr;
+      GtCASEDescr2 := PtCASEDescr2;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

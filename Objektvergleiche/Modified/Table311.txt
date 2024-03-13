@@ -1,0 +1,993 @@
+OBJECT Table 311 Sales & Receivables Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.11.23;
+    Time=14:14:52;
+    Version List=NAVW114.22,NAVDACH14.22,ZPE13.00.20,AZ11.00,PSA10.00.10,HIS14.00,KVS14.38;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Debitoren & Verkauf Einr.;
+               ENU=Sales & Receivables Setup];
+    LookupPageID=Page459;
+    DrillDownPageID=Page459;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=PrimÑrschlÅssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Discount Posting    ;Option        ;CaptionML=[DEU=Rabattbuchung;
+                                                              ENU=Discount Posting];
+                                                   OptionCaptionML=[DEU=Keine Rabatte,Rechnungsrabatte,Zeilenrabatte,Alle Rabatte;
+                                                                    ENU=No Discounts,Invoice Discounts,Line Discounts,All Discounts];
+                                                   OptionString=No Discounts,Invoice Discounts,Line Discounts,All Discounts }
+    { 4   ;   ;Credit Warnings     ;Option        ;CaptionML=[DEU=Kreditlimitwarnung;
+                                                              ENU=Credit Warnings];
+                                                   OptionCaptionML=[DEU=Beide Warnungen,Kreditlimit,FÑlliger Saldo,Keine Warnung;
+                                                                    ENU=Both Warnings,Credit Limit,Overdue Balance,No Warning];
+                                                   OptionString=Both Warnings,Credit Limit,Overdue Balance,No Warning }
+    { 5   ;   ;Stockout Warning    ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Bestandswarnung;
+                                                              ENU=Stockout Warning] }
+    { 6   ;   ;Shipment on Invoice ;Boolean       ;AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Lieferschein b. VK-Rechnung;
+                                                              ENU=Shipment on Invoice] }
+    { 7   ;   ;Invoice Rounding    ;Boolean       ;CaptionML=[DEU=Rechnungsrundung;
+                                                              ENU=Invoice Rounding] }
+    { 8   ;   ;Ext. Doc. No. Mandatory;Boolean    ;CaptionML=[DEU=Ext. Belegnr. erforderlich;
+                                                              ENU=Ext. Doc. No. Mandatory] }
+    { 9   ;   ;Customer Nos.       ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Debitorennummern;
+                                                              ENU=Customer Nos.] }
+    { 10  ;   ;Quote Nos.          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Angebotsnummern;
+                                                              ENU=Quote Nos.] }
+    { 11  ;   ;Order Nos.          ;Code20        ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Auftragsnummern;
+                                                              ENU=Order Nos.] }
+    { 12  ;   ;Invoice Nos.        ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Rechnungsnummern;
+                                                              ENU=Invoice Nos.] }
+    { 13  ;   ;Posted Invoice Nos. ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Gebuchte Rechnungsnummern;
+                                                              ENU=Posted Invoice Nos.] }
+    { 14  ;   ;Credit Memo Nos.    ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Gutschriftsnummern;
+                                                              ENU=Credit Memo Nos.] }
+    { 15  ;   ;Posted Credit Memo Nos.;Code20     ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Gebuchte Gutschriftsnummern;
+                                                              ENU=Posted Credit Memo Nos.] }
+    { 16  ;   ;Posted Shipment Nos.;Code20        ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Gebuchte Lieferungsnummern;
+                                                              ENU=Posted Shipment Nos.] }
+    { 17  ;   ;Reminder Nos.       ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Mahnungsnummern;
+                                                              ENU=Reminder Nos.] }
+    { 18  ;   ;Issued Reminder Nos.;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Registrierte Mahnungsnummern.;
+                                                              ENU=Issued Reminder Nos.] }
+    { 19  ;   ;Fin. Chrg. Memo Nos.;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Zinsrechnungsnummern;
+                                                              ENU=Fin. Chrg. Memo Nos.] }
+    { 20  ;   ;Issued Fin. Chrg. M. Nos.;Code20   ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Regist. Zinsrechnungsnummern;
+                                                              ENU=Issued Fin. Chrg. M. Nos.] }
+    { 21  ;   ;Posted Prepmt. Inv. Nos.;Code20    ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Geb. Vorauszahlungs-Rechnungsnr.;
+                                                              ENU=Posted Prepmt. Inv. Nos.] }
+    { 22  ;   ;Posted Prepmt. Cr. Memo Nos.;Code20;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Geb. Vorauszahlungs-Gutschriftennr.;
+                                                              ENU=Posted Prepmt. Cr. Memo Nos.] }
+    { 23  ;   ;Blanket Order Nos.  ;Code20        ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Rahmenauftragsnummern;
+                                                              ENU=Blanket Order Nos.] }
+    { 24  ;   ;Calc. Inv. Discount ;Boolean       ;CaptionML=[DEU=Rechnungsrab. berechnen;
+                                                              ENU=Calc. Inv. Discount] }
+    { 25  ;   ;Appln. between Currencies;Option   ;AccessByPermission=TableData 4=R;
+                                                   CaptionML=[DEU=WÑhrungsausgleich;
+                                                              ENU=Appln. between Currencies];
+                                                   OptionCaptionML=[DEU=Kein,EWU,Alle;
+                                                                    ENU=None,EMU,All];
+                                                   OptionString=None,EMU,All }
+    { 26  ;   ;Copy Comments Blanket to Order;Boolean;
+                                                   InitValue=Yes;
+                                                   AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Bem. Rahmenauf. in Auftr. kop.;
+                                                              ENU=Copy Comments Blanket to Order] }
+    { 27  ;   ;Copy Comments Order to Invoice;Boolean;
+                                                   InitValue=Yes;
+                                                   AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Bem. Auftrag in Rechnung kop.;
+                                                              ENU=Copy Comments Order to Invoice] }
+    { 28  ;   ;Copy Comments Order to Shpt.;Boolean;
+                                                   InitValue=Yes;
+                                                   AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Bem. Auftrag in Lieferung kop.;
+                                                              ENU=Copy Comments Order to Shpt.] }
+    { 29  ;   ;Allow VAT Difference;Boolean       ;CaptionML=[DEU=MwSt.-Differenz zulassen;
+                                                              ENU=Allow VAT Difference] }
+    { 30  ;   ;Calc. Inv. Disc. per VAT ID;Boolean;CaptionML=[DEU=Rech.Rab. pro MwSt.Kennz. ber.;
+                                                              ENU=Calc. Inv. Disc. per VAT ID] }
+    { 31  ;   ;Logo Position on Documents;Option  ;CaptionML=[DEU=Logoposition auf Belegen;
+                                                              ENU=Logo Position on Documents];
+                                                   OptionCaptionML=[DEU=Kein Logo,Links,Mitte,Rechts;
+                                                                    ENU=No Logo,Left,Center,Right];
+                                                   OptionString=No Logo,Left,Center,Right }
+    { 32  ;   ;Check Prepmt. when Posting;Boolean ;CaptionML=[DEU=Vorauszahlung beim Buchen prÅfen;
+                                                              ENU=Check Prepmt. when Posting] }
+    { 33  ;   ;Prepmt. Auto Update Frequency;Option;
+                                                   OnValidate=VAR
+                                                                PrepaymentMgt@1000 : Codeunit 441;
+                                                              BEGIN
+                                                                IF "Prepmt. Auto Update Frequency" = xRec."Prepmt. Auto Update Frequency" THEN
+                                                                  EXIT;
+
+                                                                PrepaymentMgt.CreateAndStartJobQueueEntrySales("Prepmt. Auto Update Frequency");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=HÑufigkeit fÅr automatische Aktualisierungen zu Vorauszahlungen;
+                                                              ENU=Prepmt. Auto Update Frequency];
+                                                   OptionCaptionML=[DEU=Nie,TÑglich,Wîchentlich;
+                                                                    ENU=Never,Daily,Weekly];
+                                                   OptionString=Never,Daily,Weekly }
+    { 35  ;   ;Default Posting Date;Option        ;CaptionML=[DEU=Standardbuchungsdatum;
+                                                              ENU=Default Posting Date];
+                                                   OptionCaptionML=[DEU=Arbeitsdatum,Kein Datum;
+                                                                    ENU=Work Date,No Date];
+                                                   OptionString=Work Date,No Date }
+    { 36  ;   ;Default Quantity to Ship;Option    ;AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Zu liefernde Standardmenge;
+                                                              ENU=Default Quantity to Ship];
+                                                   OptionCaptionML=[DEU=Rest,Leer;
+                                                                    ENU=Remainder,Blank];
+                                                   OptionString=Remainder,Blank }
+    { 37  ;   ;Archive Quotes and Orders;Boolean  ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Replaced by new fields Archive Quotes and Archive Orders;
+                                                   CaptionML=[DEU=Angebote und AuftrÑge archivieren;
+                                                              ENU=Archive Quotes and Orders] }
+    { 38  ;   ;Post with Job Queue ;Boolean       ;CaptionML=[DEU=Mit Aufgabenwarteschlange buchen;
+                                                              ENU=Post with Job Queue] }
+    { 39  ;   ;Job Queue Category Code;Code10     ;TableRelation="Job Queue Category";
+                                                   CaptionML=[DEU=Aufgabenwarteschlange - Kategoriencode;
+                                                              ENU=Job Queue Category Code] }
+    { 40  ;   ;Job Queue Priority for Post;Integer;InitValue=1000;
+                                                   OnValidate=BEGIN
+                                                                IF "Job Queue Priority for Post" < 0 THEN
+                                                                  ERROR(Text001);
+                                                              END;
+
+                                                   CaptionML=[DEU=Aufgabenwarteschlange - PrioritÑt fÅr Buchung;
+                                                              ENU=Job Queue Priority for Post];
+                                                   MinValue=0 }
+    { 41  ;   ;Post & Print with Job Queue;Boolean;CaptionML=[DEU=Mit Aufgabenwarteschlange buchen & drucken;
+                                                              ENU=Post & Print with Job Queue] }
+    { 42  ;   ;Job Q. Prio. for Post & Print;Integer;
+                                                   InitValue=1000;
+                                                   OnValidate=BEGIN
+                                                                IF "Job Queue Priority for Post" < 0 THEN
+                                                                  ERROR(Text001);
+                                                              END;
+
+                                                   CaptionML=[DEU=Aufgabenwarteschlange fÅr Buchen und Drucken;
+                                                              ENU=Job Q. Prio. for Post & Print];
+                                                   MinValue=0 }
+    { 43  ;   ;Notify On Success   ;Boolean       ;CaptionML=[DEU=Bei Erfolg benachrichtigen;
+                                                              ENU=Notify On Success] }
+    { 44  ;   ;VAT Bus. Posting Gr. (Price);Code20;TableRelation="VAT Business Posting Group";
+                                                   CaptionML=[DEU=MwSt.-GeschÑftsbuch.-G. (Preis);
+                                                              ENU=VAT Bus. Posting Gr. (Price)] }
+    { 45  ;   ;Direct Debit Mandate Nos.;Code20   ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Lastschrift-Mandat-Nr.;
+                                                              ENU=Direct Debit Mandate Nos.] }
+    { 46  ;   ;Allow Document Deletion Before;Date;CaptionML=[DEU=Lîschen des Belegs zulassen vor;
+                                                              ENU=Allow Document Deletion Before] }
+    { 50  ;   ;Default Item Quantity;Boolean      ;CaptionML=[DEU=Standardartikelmenge;
+                                                              ENU=Default Item Quantity] }
+    { 51  ;   ;Create Item from Description;Boolean;
+                                                   CaptionML=[DEU=Artikel aus Beschreibung erstellen;
+                                                              ENU=Create Item from Description] }
+    { 52  ;   ;Archive Quotes      ;Option        ;CaptionML=[DEU=Angebote archivieren;
+                                                              ENU=Archive Quotes];
+                                                   OptionCaptionML=[DEU=Nie,Fragen,Immer;
+                                                                    ENU=Never,Question,Always];
+                                                   OptionString=Never,Question,Always }
+    { 53  ;   ;Archive Orders      ;Boolean       ;CaptionML=[DEU=AuftrÑge archivieren;
+                                                              ENU=Archive Orders] }
+    { 54  ;   ;Archive Blanket Orders;Boolean     ;CaptionML=[DEU=RahmenauftrÑge archivieren;
+                                                              ENU=Archive Blanket Orders] }
+    { 55  ;   ;Archive Return Orders;Boolean      ;CaptionML=[DEU=Reklamationen archivieren;
+                                                              ENU=Archive Return Orders] }
+    { 57  ;   ;Create Item from Item No.;Boolean  ;CaptionML=[DEU=Artikel aus Artikelnr. erstellen;
+                                                              ENU=Create Item from Item No.] }
+    { 58  ;   ;Copy Customer Name to Entries;Boolean;
+                                                   OnValidate=VAR
+                                                                CustEntryEdit@1000 : Codeunit 103;
+                                                              BEGIN
+                                                                IF "Copy Customer Name to Entries" THEN
+                                                                  CustEntryEdit.UpdateCustomerNamesInLedgerEntries;
+                                                              END;
+
+                                                   CaptionML=[DEU=Debitorenname in Posten kopieren;
+                                                              ENU=Copy Customer Name to Entries] }
+    { 60  ;   ;Batch Archiving Quotes;Boolean     ;CaptionML=[DEU="Angebote stapelarchivieren ";
+                                                              ENU=Batch Archiving Quotes] }
+    { 61  ;   ;Ignore Updated Addresses;Boolean   ;CaptionML=[DEU=Aktualisierte Adressen ignorieren;
+                                                              ENU=Ignore Updated Addresses] }
+    { 65  ;   ;Skip Manual Reservation;Boolean    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Manuelle Reservierung Åberspringen;
+                                                              ENU=Skip Manual Reservation] }
+    { 170 ;   ;Insert Std. Sales Lines Mode;Option;ObsoleteState=Pending;
+                                                   ObsoleteReason=Not needed after refactoring;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Standardverkaufszeilen-EinfÅgemodus;
+                                                              ENU=Insert Std. Sales Lines Mode];
+                                                   OptionCaptionML=[DEU=Manuell,Automatisch,Immer bestÑtigen;
+                                                                    ENU=Manual,Automatic,Always Ask];
+                                                   OptionString=Manual,Automatic,Always Ask }
+    { 171 ;   ;Insert Std. Lines on Quotes;Boolean;ObsoleteState=Pending;
+                                                   ObsoleteReason=Not needed after refactoring;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Standardzeilen in Angebote einfÅgen;
+                                                              ENU=Insert Std. Lines on Quotes] }
+    { 172 ;   ;Insert Std. Lines on Orders;Boolean;ObsoleteState=Pending;
+                                                   ObsoleteReason=Not needed after refactoring;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Standardzeilen in AuftrÑge einfÅgen;
+                                                              ENU=Insert Std. Lines on Orders] }
+    { 173 ;   ;Insert Std. Lines on Invoices;Boolean;
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=Not needed after refactoring;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Standardzeilen in Rechnungen einfÅgen;
+                                                              ENU=Insert Std. Lines on Invoices] }
+    { 174 ;   ;Insert Std. Lines on Cr. Memos;Boolean;
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=Not needed after refactoring;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Standardzeilen in Gutschriften einfÅgen;
+                                                              ENU=Insert Std. Lines on Cr. Memos] }
+    { 200 ;   ;Quote Validity Calculation;DateFormula;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=AngebotsÅberprÅfungsberechnung;
+                                                              ENU=Quote Validity Calculation] }
+    { 5329;   ;Write-in Product Type;Option       ;CaptionML=[DEU=Manuell einzutragender Produkttyp;
+                                                              ENU=Write-in Product Type];
+                                                   OptionCaptionML=[DEU=Artikel,Ressource;
+                                                                    ENU=Item,Resource];
+                                                   OptionString=Item,Resource }
+    { 5330;   ;Write-in Product No.;Code20        ;TableRelation=IF (Write-in Product Type=CONST(Item)) Item.No. WHERE (Type=FILTER(Service|Non-Inventory))
+                                                                 ELSE IF (Write-in Product Type=CONST(Resource)) Resource.No.;
+                                                   CaptionML=[DEU=Nr. des manuell einzutragenden Produkts;
+                                                              ENU=Write-in Product No.] }
+    { 5800;   ;Posted Return Receipt Nos.;Code20  ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 6660=R;
+                                                   CaptionML=[DEU=Gebuchte RÅcksendungsnummern;
+                                                              ENU=Posted Return Receipt Nos.] }
+    { 5801;   ;Copy Cmts Ret.Ord. to Ret.Rcpt;Boolean;
+                                                   InitValue=Yes;
+                                                   AccessByPermission=TableData 6660=R;
+                                                   CaptionML=[DEU=Bem. Rekl. in RÅcksendung kop.;
+                                                              ENU=Copy Cmts Ret.Ord. to Ret.Rcpt] }
+    { 5802;   ;Copy Cmts Ret.Ord. to Cr. Memo;Boolean;
+                                                   InitValue=Yes;
+                                                   AccessByPermission=TableData 6660=R;
+                                                   CaptionML=[DEU=Bem. Rekl. in Gutschrift kop.;
+                                                              ENU=Copy Cmts Ret.Ord. to Cr. Memo] }
+    { 6600;   ;Return Order Nos.   ;Code20        ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 6660=R;
+                                                   CaptionML=[DEU=Reklamationsnummern;
+                                                              ENU=Return Order Nos.] }
+    { 6601;   ;Return Receipt on Credit Memo;Boolean;
+                                                   AccessByPermission=TableData 6660=R;
+                                                   CaptionML=[DEU=RÅcksendung bei Gutschrift;
+                                                              ENU=Return Receipt on Credit Memo] }
+    { 6602;   ;Exact Cost Reversing Mandatory;Boolean;
+                                                   CaptionML=[DEU=Einst.-Pr.-RÅckverfolg. notw.;
+                                                              ENU=Exact Cost Reversing Mandatory] }
+    { 7101;   ;Customer Group Dimension Code;Code20;
+                                                   TableRelation=Dimension;
+                                                   CaptionML=[DEU=Debitorengruppen-Dim.-Code;
+                                                              ENU=Customer Group Dimension Code] }
+    { 7102;   ;Salesperson Dimension Code;Code20  ;TableRelation=Dimension;
+                                                   CaptionML=[DEU=VerkÑufer-Dimensionscode;
+                                                              ENU=Salesperson Dimension Code] }
+    { 7103;   ;Freight G/L Acc. No.;Code20        ;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                CheckGLAccPostingTypeBlockedAndGenProdPostingType("Freight G/L Acc. No.");
+                                                              END;
+
+                                                   CaptionML=[DEU=Fracht-Sachkontonr.;
+                                                              ENU=Freight G/L Account No.] }
+    { 11500;  ;Block ship. when neg. invent.;Boolean;
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=Replaced by W1 feature;
+                                                   CaptionML=[DEU=Lief. bei neg. Lager sperren;
+                                                              ENU=Block ship. when neg. invent.] }
+    { 50000;  ;Text Code for Sales Invoice;Code20 ;TableRelation="Standard Text";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Text Code fÅr Verkaufsrechnung;
+                                                              ENU=Text Code for Sales Invoice];
+                                                   Description=KVS001.stw }
+    { 50001;  ;Text Code for Sales Cr. Memo;Code20;TableRelation="Standard Text";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Text Code fÅr Verkaufsgutschrift;
+                                                              ENU=Text Code for Sales Cr. Memo];
+                                                   Description=KVS001.stw }
+    { 50002;  ;Print Paym. Info on Sales Inv.;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zahlungsinfotext auf Rechnung drucken;
+                                                              ENU=Print Payment Infotext on Sales Invoice];
+                                                   Description=KVS001.stw }
+    { 50003;  ;Performance Date Necessary;Option  ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Leistungsdatum notwendig;
+                                                              ENU=Performance Date Necessary];
+                                                   OptionCaptionML=[DEU=Nein,Bei Freigabe,Bei Buchung;
+                                                                    ENU=No,Release,Posting];
+                                                   OptionString=No,Release,Posting;
+                                                   Description=KVS001.stw }
+    { 50005;  ;Print Resp.-Center Addr.;Boolean   ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Zust.-Einheit Adresse drucken;
+                                                              ENU=Print Resp.-Center Addr.];
+                                                   Description=HIS103.DAKO }
+    { 50010;  ;No Document Posting wo Job No.;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Keine Belegbuchung ohne Projektnr.;
+                                                              ENU=No Document Posting without Job No.];
+                                                   Description=KVS001.stw }
+    { 50015;  ;Allow not to print Sales Lines;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Erlaube Rechnungszeilen nicht zu drucken;
+                                                              ENU=Allow not to Print Invoice Lines];
+                                                   Description=HIS110.DAKO }
+    { 50020;  ;Print VAT Registration No.;Option  ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=UST.IDNr. drucken;
+                                                              ENU=Print VAT Registration No.];
+                                                   OptionCaptionML=[DEU=Debitor,Firma,Keine,Beide;
+                                                                    ENU=Customer,Company,None,Both];
+                                                   OptionString=Customer,Company,None,Both;
+                                                   Description=HIS165.DAKO }
+    { 50021;  ;Advance Entry mandatory;Boolean    ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Anzahlungsplan Lfd. Nr. notwendig;
+                                                              ENU=Advance Entry mandatory];
+                                                   Description=HIS.DAKO }
+    { 50022;  ;Use Job Commission Grp.;Boolean    ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Projektprovisionsgruppe hat Vorrang;
+                                                              ENU=Use Job Commission Grp.];
+                                                   Description=HIS.DAKO }
+    { 67420;  ;Advance Invoice Nos.;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Anzahlungsrechnungsnummern;
+                                                              ENU=Advance Invoice Nos.] }
+    { 67421;  ;Post. Advance Invoice Nos.;Code20  ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Geb. Anzahlungsrechnungsnr.;
+                                                              ENU=Post. Advance Invoice Nos.] }
+    { 67422;  ;Advance Credit Memo Nos.;Code20    ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Anzahlungsgutschriftsnummern;
+                                                              ENU=Advance Credit Memo Nos.] }
+    { 67423;  ;Post. Advance Credit Memo Nos.;Code20;
+                                                   TableRelation="No. Series";
+                                                   CaptionML=[DEU=Geb. Anzahlungsgutschriftsnr.;
+                                                              ENU=Post. Advance Credit Memo Nos.] }
+    { 67424;  ;Advance Closing Cred.Memo Nos.;Code20;
+                                                   TableRelation="No. Series";
+                                                   CaptionML=[DEU=Anzahlungsschlussgutschriftsnr.;
+                                                              ENU=Advance Closing Cred.Memo Nos.] }
+    { 67425;  ;Post. Advance Closing CM.Nos.;Code20;
+                                                   TableRelation="No. Series";
+                                                   CaptionML=[DEU=Geb. Anzahlungsschlussgut.-nr.;
+                                                              ENU=Post. Advance Closing CM.Nos.] }
+    { 67426;  ;Adv. Invoice in Closing CM;Option  ;OnValidate=BEGIN
+                                                                // start az09.mz
+                                                                CheckAndSetAdvSetup(FIELDNO("Adv. Invoice in Closing CM"));
+                                                                // stop az09.mz
+                                                              END;
+
+                                                   CaptionML=[DEU=Anz-Rechn. in Schlussguts.;
+                                                              ENU=Adv. Invoice in Closing CM];
+                                                   OptionCaptionML=[DEU=Gezahlte,Alle;
+                                                                    ENU=Paid,All];
+                                                   OptionString=Paid,All }
+    { 67428;  ;Auto. Posting Closing Invoice;Option;
+                                                   OnValidate=BEGIN
+                                                                // start az09.mz
+                                                                CheckAndSetAdvSetup(FIELDNO("Auto. Posting Closing Invoice"));
+                                                                // stop az09.mz
+                                                              END;
+
+                                                   CaptionML=[DEU=Auto.Verb. Schlussrechnung;
+                                                              ENU=Auto. Posting Closing Invoice];
+                                                   OptionCaptionML=[DEU=" ,Erstellen,Erstellen+Buchen";
+                                                                    ENU=" ,Create,Create+Post"];
+                                                   OptionString=[ ,Create,Create+Post] }
+    { 67429;  ;Several orders in invoice;Option   ;CaptionML=[DEU=Mehrere AuftrÑge in Rechnung;
+                                                              ENU=Several orders in invoice];
+                                                   OptionCaptionML=[DEU=keine Schlussrechnung,Fehlermeldung,Schlussrechnung verbuchen;
+                                                                    ENU=Skip Closing Invoice,Error,Post Closing Invoice];
+                                                   OptionString=Skip Closing Invoice,Error,Post Closing Invoice }
+    { 67430;  ;Auto. Posting Rem.Amount CM;Option ;OnValidate=BEGIN
+                                                                // start az09.mz
+                                                                CheckAndSetAdvSetup(FIELDNO("Auto. Posting Rem.Amount CM"));
+                                                                // stop az09.mz
+                                                              END;
+
+                                                   CaptionML=[DEU=Auto.Verb.RestbetrÑge Gutschrift;
+                                                              ENU=Auto. Posting Rem.Amount CM];
+                                                   OptionCaptionML=[DEU=" ,Erstellen,Erstellen+Buchen";
+                                                                    ENU=" ,Create,Create+Post"];
+                                                   OptionString=[ ,Create,Create+Post] }
+    { 67431;  ;Post Exchange Rate Diff. ClCM;Boolean;
+                                                   CaptionML=[DEU=Kursdiff. bei Schlussguts. buchen;
+                                                              ENU=Post Exchange Rate Diff. ClCM] }
+    { 67432;  ;Def. Numbering of Real.Invoice;Option;
+                                                   OnValidate=BEGIN
+                                                                // start az05.mz
+                                                                IF "Def. Numbering of Real.Invoice" = "Def. Numbering of Real.Invoice"::Extension THEN BEGIN
+                                                                  "Real. Invoice Nos." := '';
+                                                                  "Post. Real. Invoice Nos." := '';
+                                                                END ELSE BEGIN
+                                                                  "Real. Invoice Extenstion" := '';
+                                                                END;
+                                                                // stop az05.mz
+                                                              END;
+
+                                                   CaptionML=[DEU=Def. Nummerierung Real.Rechn.;
+                                                              ENU=Def. Numbering of Real.Invoice];
+                                                   OptionCaptionML=[DEU=Extension,Nummernserie;
+                                                                    ENU=Extension,NoSeries];
+                                                   OptionString=Extension,NoSeries }
+    { 67433;  ;Real. Invoice Extenstion;Code3     ;CaptionML=[DEU=Real. Rechnung Extension;
+                                                              ENU=Real. Invoice Extenstion] }
+    { 67434;  ;Real. Invoice Nos.  ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Real. Rechnung Nummer;
+                                                              ENU=Real. Invoice Nos.];
+                                                   Description=AZ011.stw }
+    { 67435;  ;Auto. Post. of Real.Invoice;Option ;OnValidate=BEGIN
+                                                                // start az09.mz
+                                                                CheckAndSetAdvSetup(FIELDNO("Auto. Posting Rem.Amount CM"));
+                                                                // stop az09.mz
+                                                              END;
+
+                                                   CaptionML=[DEU=Auto.Verb.von Real.Rechnungen;
+                                                              ENU=Auto. Post. of Real.Invoice];
+                                                   OptionCaptionML=[DEU=" ,,Erstellen+Buchen";
+                                                                    ENU=" ,,Create+Post"];
+                                                   OptionString=[ ,,Create+Post] }
+    { 67436;  ;Post. Real. Invoice Nos.;Code20    ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Geb. Real. Rechnung Nummer;
+                                                              ENU=Post. Real. Invoice Nos.];
+                                                   Description=AZ011.stw }
+    { 67437;  ;Def. Numbering Corr.Clos.CM;Option ;OnValidate=BEGIN
+                                                                // start az06.mz
+                                                                IF "Def. Numbering Corr.Clos.CM" = "Def. Numbering Corr.Clos.CM"::Extension THEN BEGIN
+                                                                  "Corr.Clos.CM Nos." := '';
+                                                                  "Post. Corr.Clos.CM Nos." := '';
+                                                                END ELSE BEGIN
+                                                                  "Corr.Clos.CM Extension" := '';
+                                                                END;
+                                                                // stop az06.mz
+                                                              END;
+
+                                                   CaptionML=[DEU=Def. Nummerierung Storno Schlussguts.;
+                                                              ENU=Def. Numbering Corr.Clos.CM];
+                                                   OptionCaptionML=[DEU=Extension,Nummernserie;
+                                                                    ENU=Extension,NoSeries];
+                                                   OptionString=Extension,NoSeries }
+    { 67438;  ;Corr.Clos.CM Extension;Code3       ;CaptionML=[DEU=Storno Schlussguts. Extension;
+                                                              ENU=Corr.Clos.CM Extension] }
+    { 67439;  ;Corr.Clos.CM Nos.   ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Storno Schlussguts. Nummer;
+                                                              ENU=Corr.Clos.CM Nos.];
+                                                   Description=AZ011.stw }
+    { 67440;  ;Post. Corr.Clos.CM Nos.;Code20     ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Geb. Storno Schlussguts. Nummer;
+                                                              ENU=Post. Corr.Clos.CM Nos.];
+                                                   Description=AZ011.stw }
+    { 67441;  ;Message Adv.Amt > Order Amt;Boolean;CaptionML=[DEU=Meld. Anz.Betrag grî·er Auftragssumme;
+                                                              ENU=Message Adv.Amt > Order Amt];
+                                                   Description=AZ012.mz }
+    { 67442;  ;Amt Cl.Cred.Memo max. Inv.Amt;Boolean;
+                                                   CaptionML=[DEU=Schlussgutschrift max. in Hîhe der Rechnung;
+                                                              ENU=Amt Cl.Cred.Memo max. Inv.Amt];
+                                                   Description=AZ012.mz }
+    { 67443;  ;Max Amt. to credit at Overpmt.;Decimal;
+                                                   CaptionML=[DEU=Max. Gutschriftbetrag von öber-Anzahlungen;
+                                                              ENU=Max Cred.Amt. at Over-Advances];
+                                                   Description=AZ013.mz }
+    { 67444;  ;Def. Numbering of Overpaid CM;Option;
+                                                   OnValidate=BEGIN
+                                                                // start az013.mz
+                                                                IF "Def. Numbering of Overpaid CM" = "Def. Numbering of Overpaid CM"::Extension THEN BEGIN
+                                                                  "OverPaid CM Nos." := '';
+                                                                  "Post. OverPaid CM Nos." := '';
+                                                                END ELSE BEGIN
+                                                                  "OverPaid CM Extenstion" := '';
+                                                                END;
+                                                                // stop az013.mz
+                                                              END;
+
+                                                   CaptionML=[DEU=Def. Nummerierung öberzahl. Gutschrift;
+                                                              ENU=Def. Numbering of Overpaid Cred.Memo];
+                                                   OptionCaptionML=[DEU=Extension,Nummernserie;
+                                                                    ENU=Extension,NoSeries];
+                                                   OptionString=Extension,NoSeries;
+                                                   Description=AZ013.mz }
+    { 67445;  ;OverPaid CM Extenstion;Code3       ;CaptionML=[DEU=öberzahl. Gutschrift Extension;
+                                                              ENU=OverPaid Cred.Memo Extenstion];
+                                                   Description=AZ013.mz }
+    { 67446;  ;OverPaid CM Nos.    ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=öberzahl. Gutschrift Nummer;
+                                                              ENU=OverPaid CM Nos.];
+                                                   Description=AZ013.mz }
+    { 67447;  ;Post. OverPaid CM Nos.;Code20      ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Geb. öberzahl. Gutschrift Nummer;
+                                                              ENU=Post. OverPaid CM Nos.];
+                                                   Description=AZ013.mz }
+    { 5005130;;Arch. Orders and Ret. Orders;Boolean;
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=Merged to W1;
+                                                   CaptionML=[DEU=Arch. AuftrÑge und Reklamationen;
+                                                              ENU=Arch. Orders and Ret. Orders] }
+    { 5005132;;Archiving Sales Quote;Option       ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Merged to W1;
+                                                   CaptionML=[DEU=Angebot archivieren;
+                                                              ENU=Archiving Sales Quote];
+                                                   OptionCaptionML=[DEU=Niemals,Auf Nachfrage,Immer;
+                                                                    ENU=Never,Question,Always];
+                                                   OptionString=Never,Question,Always }
+    { 5005133;;Archiving Blanket Sales Order;Boolean;
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=Merged to W1;
+                                                   CaptionML=[DEU=Rahmenauftrag archivieren;
+                                                              ENU=Archiving Blanket Sales Order] }
+    { 5005134;;Batch Archiving Sales Quote;Boolean;InitValue=No;
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=Merged to W1;
+                                                   CaptionML=[DEU=Angebote stapelarchivieren;
+                                                              ENU=Batch Archiving Sales Quote];
+                                                   Editable=No }
+    { 5025850;;Transf. Int.Log Ent. Qty 2 Ord;Boolean;
+                                                   CaptionML=[DEU=Akt.Prot. aus Angebot in Auftrag Åbertragen;
+                                                              ENU=Transfer Interaction Log Entry from Quote to Order] }
+    { 5025851;;Archiving  Interact. Log Entry;Boolean;
+                                                   CaptionML=[DEU=Akt. Prot. archivieren;
+                                                              ENU=Archiving  Interact. Log Entry] }
+    { 5025852;;Job Posting on Pmt. Disc./Tol.;Boolean;
+                                                   CaptionML=[DEU=Projektposten bei Zlg.Toleranz/Skonto;
+                                                              ENU=Job Posting on Pmt. Disc./Tol.] }
+    { 5025853;;Job Posting on Prepayment;Boolean  ;CaptionML=[DEU=Projektposten in Anzahlung;
+                                                              ENU=Job Posting on Prepayment] }
+    { 5048750;;Date Formula Sales History;DateFormula;
+                                                   CaptionML=[DEU=Datumsformel Verkaufshistorie;
+                                                              ENU=Date Formula Sales History] }
+    { 5048755;;Create Order Inflow ;Boolean       ;CaptionML=[DEU=Auftragseingang erstellen;
+                                                              ENU=Create Order Inflow] }
+    { 5048756;;Change Date for Order Inflow;Option;CaptionML=[DEU=énderungsdatum fÅr Auftragseingang;
+                                                              ENU=Change Date for Order Inflow];
+                                                   OptionCaptionML=[DEU=Auftragseingangsdatum,Arbeitsdatum;
+                                                                    ENU=Order Inflow Date,Workdate];
+                                                   OptionString=Order Inflow Date,Workdate }
+    { 5048757;;Comp. OrdFlEntr. Statuschange;Boolean;
+                                                   CaptionML=[DEU=Verdichteter Auftragseingang bei Statuswechsel;
+                                                              ENU=Comp. Order  Inflow on Change Status] }
+    { 5048758;;Create Date for Order Inflow;Option;CaptionML=[DEU=Erstellungsdatum fÅr Auftragseingang;
+                                                              ENU=Create Date for Order Inflow];
+                                                   OptionCaptionML=[DEU=Auftragsdatum,Arbeitsdatum;
+                                                                    ENU=Order Date,Workdate];
+                                                   OptionString=Order Date,Workdate }
+    { 5048760;;Quote Valid Calculation;DateFormula;CaptionML=[DEU=Angebot GÅltigkeitsformel;
+                                                              ENU=Quote Valid Calculation] }
+    { 5048761;;Check Pos.-No. In Sales Lines;Option;
+                                                   CaptionML=[DEU=Pos.-Nr. in Verkaufszeilen prÅfen;
+                                                              ENU=Check Pos.-No. In Sales Lines];
+                                                   OptionCaptionML=[DEU=" ,prÅfen,automatisch vergeben";
+                                                                    ENU=" ,check,automatic numbering"];
+                                                   OptionString=[ ,check,automatic numbering] }
+    { 5048762;;Hierarchy Type Code Pricing;Code20 ;TableRelation="Hierarchy Type";
+                                                   CaptionML=[DEU=Hierarchieartencode Preisfindung;
+                                                              ENU=Hierarchy Type Code Pricing] }
+    { 5048763;;Sales Condition Nos.;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Verkaufskondition Nummern;
+                                                              ENU=Sales Condition Nos.] }
+    { 5048764;;Autom. Pos. Numbering Type;Option  ;OnValidate=BEGIN
+                                                                // start TKFW10.MS
+                                                                CASE "Autom. Pos. Numbering Type" OF
+                                                                  "Autom. Pos. Numbering Type"::Numbering:
+                                                                     BEGIN
+                                                                       IF "Autom. Pos. Numbering By Step" = 0 THEN
+                                                                         "Autom. Pos. Numbering By Step" := 10;
+                                                                     END;
+                                                                  ELSE
+                                                                    BEGIN
+                                                                      "Autom. Pos. Numbering By Step" := 0;
+                                                                    END;
+                                                                END;
+                                                                // stop TKFW10.MS
+                                                              END;
+
+                                                   CaptionML=[DEU=Autom. Pos.-Nummerierung Art;
+                                                              ENU=Autom. Pos. Numbering Type];
+                                                   OptionCaptionML=[DEU=" ,Nummerierung,Gliederung";
+                                                                    ENU=" ,Numbering,Structure"];
+                                                   OptionString=[ ,Numbering,Structure] }
+    { 5048765;;Autom. Pos. Numbering By Step;Integer;
+                                                   CaptionML=[DEU=Autom. Pos.-Nummerierung Schrittweite;
+                                                              ENU=Autom. Pos. Numbering By Step];
+                                                   MinValue=0;
+                                                   BlankZero=Yes }
+    { 5048780;;Allow follow-up to-do;Boolean      ;CaptionML=[DEU=Nachfassaufgabe ermîglichen;
+                                                              ENU=Allow follow-up to-do] }
+    { 5048781;;Document Process ID ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Dokumentenprozess ID;
+                                                              ENU=Document Process ID] }
+    { 5048785;;Check Mandatory Fields Cust.;Boolean;
+                                                   OnValidate=VAR
+                                                                CustLoc@5048750 : Record 18;
+                                                                WindowLoc@5048751 : Dialog;
+                                                              BEGIN
+                                                                // Start KFW017.wme
+                                                                // Update customers with "Maintenance" = "In Progress"
+                                                                CustLoc.RESET;
+                                                                CustLoc.SETRANGE(Maintenance,CustLoc.Maintenance::"In Progress");
+                                                                IF CustLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+                                                                  // Sales setup is read in codeunit "Mandatory Fields Lib"
+                                                                  MODIFY(FALSE);
+
+                                                                  // Clear MandFieldsLib in order to have no old sales setup record in global variable SanctionCheckMgt
+                                                                  // in this codeunit
+                                                                  CLEAR(MandFieldsLib);
+
+                                                                  IF GUIALLOWED THEN BEGIN
+                                                                    WindowLoc.OPEN(C_KFW_UpdateCustMsg);
+                                                                  END;
+
+                                                                  REPEAT
+                                                                    IF GUIALLOWED THEN BEGIN
+                                                                      WindowLoc.UPDATE(1,CustLoc."No.");
+                                                                    END;
+
+                                                                    MandFieldsLib.InitCustMandatoryFieldsCheckStatus(CustLoc);
+                                                                    CustLoc.MODIFY(FALSE);
+                                                                  UNTIL CustLoc.NEXT = 0;
+
+                                                                  IF GUIALLOWED THEN BEGIN
+                                                                    WindowLoc.CLOSE;
+                                                                  END;
+                                                                END;
+                                                                // Stop KFW017.wme
+                                                              END;
+
+                                                   CaptionML=[DEU=PflichtfeldprÅfung Debitor;
+                                                              ENU=Check Mandatory Fields Customer] }
+    { 5048790;;Find Best Price     ;Option        ;CaptionML=[DEU=Bestpreisfindung;
+                                                              ENU=Find Best Price];
+                                                   OptionCaptionML=[DEU=Immer,Nie,GemÑ· Debitor;
+                                                                    ENU=Always,Never,According to Customer];
+                                                   OptionString=Always,Never,According to Customer }
+    { 5048791;;Immediate Price Update;Boolean     ;InitValue=Yes;
+                                                   CaptionML=[DEU=Staffelpreis bei verteilten Zeilen sofort berech.;
+                                                              ENU=Immediate Price Update in Other Lines] }
+    { 5048880;;Transf. Salesperson from Cust.;Option;
+                                                   CaptionML=[DEU=VerkÑufer Åbernehmen von Debitor;
+                                                              ENU=Transf. Salesperson from Cust.];
+                                                   OptionCaptionML=[DEU=Verk. an Debitor,Rech. an Debitor;
+                                                                    ENU=Sell-to Customer,Bill-to Customer];
+                                                   OptionString=Sell-to Customer,Bill-to Customer }
+    { 5048881;;Code of Special Notes;Code10       ;TableRelation="Comment Line Code";
+                                                   CaptionML=[DEU=Code fÅr Besondere Hinweise;
+                                                              ENU=Code of Special Notes] }
+    { 5048882;;Get Invoice No. print. Prof.;Boolean;
+                                                   CaptionML=[DEU=Hole Rechnungsnr. bei Druck Proformarechnung;
+                                                              ENU=Get Invoice No. while printing  Proforma Inv.] }
+    { 5048885;;Transaction Type    ;Code10        ;TableRelation="Transaction Type";
+                                                   CaptionML=[DEU=Art des GeschÑftes;
+                                                              ENU=Transaction Type] }
+    { 5048886;;Transport Method    ;Code10        ;TableRelation="Transport Method";
+                                                   CaptionML=[DEU=Verkehrszweig;
+                                                              ENU=Transport Method] }
+    { 5048887;;Exit Point          ;Code10        ;TableRelation="Entry/Exit Point";
+                                                   CaptionML=[DEU=Einladehafen;
+                                                              ENU=Exit Point] }
+    { 5048888;;Area                ;Code10        ;TableRelation=Area;
+                                                   CaptionML=[DEU=Ursprungsregion;
+                                                              ENU=Area] }
+    { 5048889;;Transaction Specification;Code10   ;TableRelation="Transaction Specification";
+                                                   CaptionML=[DEU=Verfahren;
+                                                              ENU=Transaction Specification] }
+    { 5048891;;Contract Nos.       ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Rahmenvereinbarungsnummern;
+                                                              ENU=Contract Nos.] }
+    { 5048892;;Contract Hierarchy Type Code;Code20;TableRelation="Hierarchy Type";
+                                                   CaptionML=[DEU=Rahmenvereinb. Hierarchieart;
+                                                              ENU=Contract Hierarchy Type Code] }
+    { 5048893;;Contract Pos. Numbering Step;Integer;
+                                                   CaptionML=[DEU=Rahmenvereinb. Pos.-Nummerier. Schrittweite;
+                                                              ENU=Contract Pos. Numbering Step];
+                                                   MinValue=0;
+                                                   BlankZero=Yes }
+    { 5048894;;Minimum Profit %    ;Decimal       ;CaptionML=[DEU=Mindest-DB %;
+                                                              ENU=Minimum Profit %];
+                                                   DecimalPlaces=0:5;
+                                                   MaxValue=100;
+                                                   BlankZero=Yes }
+    { 5048895;;Close Sales Prices and Disc.;Boolean;
+                                                   CaptionML=[DEU=Preise und Rabatte aut. schlie·en;
+                                                              ENU=Close Sales Prices and Conditions] }
+    { 5048896;;Price/Disc. Min. Qty. per Line;Boolean;
+                                                   CaptionML=[DEU=Preis/Rabatt Mindestmenge pro Zeile;
+                                                              ENU=Price/Disc. Min. Qty. per Line] }
+    { 5487260;;Period Order Doublet;DateFormula   ;CaptionML=[DEU=Zeitraum Auftragsdubletten;
+                                                              ENU=Period Order Doublet] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@1000 : TextConst 'DEU=Der Wert fÅr die AufgabenwarteschlangenprioritÑt muss null oder positiv sein.;ENU=Job Queue Priority must be zero or positive.';
+      _KFW_@5048750 : Boolean;
+      ServiceSetup@5048755 : Record 5911;
+      MandFieldsLib@5048752 : Codeunit 5048783;
+      C_KFW_UpdateCustMsg@5048754 : TextConst 'DEU=Debitoren aktualisieren... #1##############;ENU=Updating customers... #1##############';
+      RecordHasBeenRead@1001 : Boolean;
+
+    [External]
+    PROCEDURE GetRecordOnce@3();
+    BEGIN
+      IF RecordHasBeenRead THEN
+        EXIT;
+      GET;
+      RecordHasBeenRead := TRUE;
+    END;
+
+    [External]
+    PROCEDURE GetLegalStatement@11() : Text;
+    BEGIN
+      EXIT('');
+    END;
+
+    [External]
+    PROCEDURE JobQueueActive@1() : Boolean;
+    BEGIN
+      GET;
+      EXIT("Post with Job Queue" OR "Post & Print with Job Queue");
+    END;
+
+    LOCAL PROCEDURE CheckGLAccPostingTypeBlockedAndGenProdPostingType@2(AccNo@1000 : Code[20]);
+    VAR
+      GLAcc@1002 : Record 15;
+    BEGIN
+      IF AccNo <> '' THEN BEGIN
+        GLAcc.GET(AccNo);
+        GLAcc.CheckGLAcc;
+        GLAcc.TESTFIELD("Gen. Prod. Posting Group");
+      END;
+    END;
+
+    PROCEDURE _AZ_Func@67420();
+    BEGIN
+    END;
+
+    PROCEDURE CheckAndSetAdvSetup@67421(fieldNoPar@67422 : Integer);
+    BEGIN
+      // start az09.mz
+      IF fieldNoPar = 0 THEN
+        EXIT;
+      CASE fieldNoPar OF
+        FIELDNO("Adv. Invoice in Closing CM"):
+          BEGIN
+            IF ("Adv. Invoice in Closing CM" = "Adv. Invoice in Closing CM"::All) AND
+               (xRec."Adv. Invoice in Closing CM" <> xRec."Adv. Invoice in Closing CM"::All) THEN BEGIN
+              IF "Auto. Posting Closing Invoice" = "Auto. Posting Closing Invoice"::" " THEN
+                "Auto. Posting Closing Invoice" := "Auto. Posting Closing Invoice"::Create;
+              IF "Auto. Posting Rem.Amount CM" = "Auto. Posting Rem.Amount CM"::" " THEN
+                "Auto. Posting Rem.Amount CM" := "Auto. Posting Rem.Amount CM"::Create;
+              IF "Auto. Post. of Real.Invoice" = "Auto. Post. of Real.Invoice"::" " THEN
+                "Auto. Post. of Real.Invoice" := "Auto. Post. of Real.Invoice"::"Create+Post";
+            END;
+            IF ("Adv. Invoice in Closing CM" = "Adv. Invoice in Closing CM"::Paid) THEN
+              "Auto. Post. of Real.Invoice" := "Auto. Post. of Real.Invoice"::" ";
+          END;
+        FIELDNO("Auto. Posting Closing Invoice"):
+          BEGIN
+            IF ("Auto. Posting Closing Invoice" < "Auto. Posting Rem.Amount CM") THEN
+              "Auto. Posting Rem.Amount CM" := "Auto. Posting Closing Invoice";
+          END;
+        FIELDNO("Auto. Posting Rem.Amount CM"):
+          BEGIN
+            IF ("Auto. Posting Closing Invoice" < "Auto. Posting Rem.Amount CM") THEN
+              "Auto. Posting Rem.Amount CM" := "Auto. Posting Closing Invoice";
+          END;
+        FIELDNO("Auto. Post. of Real.Invoice"):
+          BEGIN
+            IF ("Auto. Post. of Real.Invoice" > 0) AND ("Adv. Invoice in Closing CM" <> "Adv. Invoice in Closing CM"::All) THEN
+              "Auto. Post. of Real.Invoice" := 0;
+          END;
+      END;
+      // stop az09.mz
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      DDE  Daniel Detzel
+      MKL  Michael Kahlert
+      MS   Matthias Schubert
+      WME  Walter Melchior
+      DM   David Maravic
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      01  2007-05-28  MKL  43-02        New field 5048750 "Date Formula Sales History"
+      02  2007-06-26  MS   43-03        New fields
+                                        5048755 "Use Sales Order Flow Statistic"
+                                        5048756 "Cancel Date for Flow Statistic"
+                                        5048757 "Comp. OrdFlEntr. Statuschange"
+                                        5048758 "Create Date for Order Inflow"
+      03  2007-08-29  MS   43-04        New fields
+                                        5048880 "Transf. Salesperson from Cust."
+      04  2008-06-03  MS   01-10        New field
+                                        5048881 "Code of Special Notes"
+      05  2008-06-06  MS   43-07        New field
+                                        5048760 "Quote Valid Calculation"
+      06  2008-12-17  MS   01-06.01     New field
+                                        5048761 "Check Pos.-No. In Sales Lines"
+      07  2009-01-27  MS   43-08        New field
+                                        5048762 "Hierarchy Type Code Pricing"
+      08  2009-01-27  MS   43-09        New field
+                                        5048763 "Sales Condition Nos."
+      09  2010-08-06  MS   01-12.02     New field
+                                        5048882 "Get Invoice No. print. Prof."
+      10  2011-07-14  MS   01-06.08     New fields
+                                        5048864 "Autom. Pos. Numbering Type"
+                                        5048865 "Autom. Pos. Numbering By Step"
+      11  2012-06-11  TM   43-09.17     New field
+                                        5048790 "Find Best Price" (Option)
+      12  2014-02-24  mr   324          TabRelation in field "Code of Special Notes"
+      13  2015-03-20  MFS  733          new Fields
+                                          5048885 Transaction Type
+                                          5048886 Transport Method
+                                          5048887 Exit Point
+                                          5048888 Area
+                                          5048889 Transaction Specification
+      014 2015-07-02  MFS  636          new Field
+                                          5048780 Allow follow-up to-do
+      015 2015-08-07  mr   823          new field
+                                          5048781 Document Process ID
+      016 2015-12-16  wme  943          New field:
+                                        - 5048770 "Sanction Check"
+      017 2016-03-09  wme  943          Update customers with "Maintenance" = "In Progress" when fields
+                                        "Sanction Check" or "Check Mandatory Fields Cust." are validated.
+      018 2016-05-11  wme  1175         If "Sanction Check" is activated in service setup, it must be
+                                        activated in sales setup as well.
+      019 2016-08-01  dde  1233         Mandatory field check transferred from TRD to KFW
+      020 2016-10-21  dde  1299         New field:
+                                        - 5048777 "Price change over/under deliv."
+      021 2016-11-14  wme  1359         Field 5048765 "Autom. Pos. Numbering By Step":
+                                        - BlankZero -> Yes
+                                        - MinValue -> 0
+      022 2016-12-09  wme  545          Undo kfw020.dde: Field 5048777 "Price change over/under deliv." deleted.
+      023 2016-12-30  wme  545          New field:
+                                        - 5048791 "Immediate Price Update"
+                                        Field 5048790 "Find Best Price":
+                                        - OptionString and OptionCaption with capital inital letters.
+      024 2017-11-29  dm   123          Extraction of KFW from TRD
+      025 2017-12-12  mr                Hierarchy Type Code Pricing enlarged to 20
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2017-09-04  GTE 99    add new Field ID 5487260 "Period Order Doublet"
+      002 2018-05-15  tme 369   Fields "Sales Condition Nos.", "Document Process ID", "Contract Nos.", "Contract Hierarchy Type Code" enlarged to Code 20
+      003 2018-06-11  tme 382   Field "Check Pos.-No. In Sales Lines" change Field Type to Option
+      004 2018-12-11  GTE 513   Delete Field "Sanction Check"
+
+      ---------------------------------------------------------------
+      Kumavision AG : Modul Advance (Anzahlungen)
+      ----------------------------------------------
+      No. Date     Sign  ToDo Description
+      ----------------------------------------------
+      01  02.04.03 AZ.mf insert new fields:
+                          - 67420 Advance Invoice Nos./Anzahlungsrechnungsnummern
+                          - 67421 Post. Advance Invoice Nos. /Geb. Anzahlungsrechnungsnr.
+                          - 67422 Advance Credit Memo Nos./Anzahlungsgutschriftsnummern
+                          - 67423 Post. Advance Credit Memo Nos. / Geb. Anzahlungsgutschriftsnr.
+                          - 67424 Advance Closing Cred.Memo Nos. / Anzahlungsschlussgutschriftsnr.
+                          - 67425 Post. Advance Closing CM.Nos. / Geb. Anzahlungsschlussgut.-nr.
+                          - 67426 Adv. Invoice in Closing CM/ Anz-Rechn. in Schlussguts.
+                          - 67427 "Job Posting on Advance"
+      02  29.09.04  AZ.mz - 67428 Auto. Posting Closing Invoice Boolean
+                          - 67429 Several orders in invoice Option
+                          - 67430 Auto. Posting Rem.Amount CM Boolean
+      03  16.07.07  az.mz Delete Field 67427 "Job Posting on Advance"
+      04  02.08.07  az.mz new field 67431 Post Exchange Rate Diff. ClCM
+      05  05.06.08  az.mz new fields
+                          - 67432 Def. Numbering of Real.Invoice
+                          - 67433 Real. Invoice Extenstion
+                          - 67434 Real. Invoice Nos.
+                          - 67435 Auto. Post. of Real.Invoice
+                          - 67436 Post. Real. Invoice Nos.
+      06  29.08.08  az.mz new fields for Corretion of ClosingCred.Memo
+                          - 67437 Def. Numbering Corr.Inv.Cl.CM
+                          - 67438 Corr.Inv. Clos.CM Extenstion
+                          - 67439 Corr.Inv. Clos.CM Nos.
+                          - 67440 Post. Corr.Inv. Clos.CM Nos.
+      07  16.10.08  az.mz correct set of engl. caption in fiels 67432..67440
+      08  11.03.09  az.mz correct caption in field 67432
+      09  14.04.09  az.mz new function CheckAdvSetup and calling in misc.fields
+      10  11.02.13  stw   Bugfix: Translation of OptionStrings, Missing ENU-Captions
+      11  10.07.15  stw   Bugfix: No. Series Default Lenght is 10, not 20
+      12  2016-04-08 mz   new fields
+                          - 67441Message Adv.Amt > Order AmtBoolean
+                          - 67442Amt Cl.Cred.Memo max. Inv.AmtBoolean
+      013 2017-03-23 mz  1144  new fields
+                               - 67443 Max Amt. to credit at Overpmt.
+                               - 67444Def. Numbering of Overpaid CMOptionAZxxx.mz
+                               - 67445OverPaid CM ExtenstionCode3AZxxx.mz
+                               - 67446OverPaid CM Nos.Code10AZxxx.mz
+                               - 67447Post. OverPaid CM Nos.Code10AZxxx.mz
+      014 2018-03-19 mz        Update NAV110
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Sales & Receivables
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      mz   Monika Ziegelin
+      stw  Stephan Weidmann
+      dm   David Maravic
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  18.03.03    mr                new Field: "Transf. Int.Log Ent. Qty 2 Ord" and "Archiving  Interact. Log Entry"
+      02  15.11.11    mz                new field: Job Posting on Pmt. Disc./Tol.
+      001 24.10.12    stw  89           Merge auf 2013
+      002 28-03-2017  dm   1927         Field "Job Posting on Prepayment" transferred from AZ to PSA
+      003 2018-04-10  dm   1932         Enlarged fields: "Sales Condition Nos.","Document Process ID", "Contract Nos." to Code20 - Adapt to NAV2018
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     251          Insert fields: 50000 "Text Code for Sales Invoice" (Code20)
+                                            50001 "Text Code for Sales Cr. Memo" (Code20)
+                                            50002 "Print Paym. Info on Sales Inv." (Boolean)
+                              283          New Field: No Document Posting wo. Job No.
+                              537          New Field "Performance Date necessary On"
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS103  2020-07-31  DAKO    100057685    New Field "Print Resp.-Center Addr."
+      002 HIS110  2020-08-13  DAKO    KT1281       New Field "Allow not to print Sales Lines"
+      003 HIS165  2020-12-16  DAKO    200042794    New Field "Print VAT Registration No."
+      004 HIS     2022-09-29  DAKO                 New Field Advance Entry mandator"
+      005 HIS     2023-03-02  DAKO                 New Field "Use Job Commission Grp."
+      006 HIS     2023-11-07  DAKO                 New Option "Both" in Field "Print VAT Reg. No."
+    }
+    END.
+  }
+}
+

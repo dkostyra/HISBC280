@@ -1,0 +1,93 @@
+OBJECT Table 5408922 ECMBridge Linked Doc
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.12.19;
+    Time=13:10:19;
+    Version List=ECM2.1.08;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=ECMBridge VerknÅpfungen;
+               ENU=ECMBridge Linked Doc];
+  }
+  FIELDS
+  {
+    { 1   ;   ;JobNo               ;Integer       ;TableRelation="ECMBridge Job";
+                                                   CaptionML=[DEU=Job Nr.;
+                                                              ENU=Job No.] }
+    { 2   ;   ;LineNo              ;Integer       ;CaptionML=[DEU=Zeilen Nr.;
+                                                              ENU=Line No.] }
+    { 10  ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=DMS,FILE;
+                                                                    ENU=DMS,FILE];
+                                                   OptionString=DMS,FILE }
+    { 11  ;   ;ID                  ;Text250       ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 12  ;   ;FilePath            ;Text250       ;CaptionML=[DEU=Dateipfad;
+                                                              ENU=Filepath] }
+    { 100 ;   ;Print               ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=drucken;
+                                                              ENU=print] }
+    { 101 ;   ;Archive             ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=archvieren;
+                                                              ENU=archive] }
+    { 102 ;   ;BeforePrimaryDocument;Boolean      ;InitValue=No;
+                                                   CaptionML=[DEU=vor Leitdokument sortieren;
+                                                              ENU=sort in front of primary document] }
+    { 103 ;   ;Remove              ;Boolean       ;InitValue=No;
+                                                   CaptionML=[DEU=Datei lîschen;
+                                                              ENU=remove file] }
+    { 200 ;   ;Content             ;BLOB          ;CaptionML=[DEU=Inhalt;
+                                                              ENU=content];
+                                                   Description=ecm001 }
+  }
+  KEYS
+  {
+    {    ;JobNo,LineNo                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge
+      ------------------------------------------------------------------------------
+      Table for ECMBridge
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      HAG/kh    Klaus Haslach
+      KVS/kh    Klaus Haslach
+
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create table ...
+      001       2014-10-31  HAG/kh              new Field FilePath for Attachments located in FileSystem
+      002       2017-03-21  KVS/kh              Print, Archive, BeforePrimaryDocument, Remove added
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : ECMBRIDGE
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      kha Klaus Haslach
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-12-17  kha               new blob-field "Content"
+    }
+    END.
+  }
+}
+

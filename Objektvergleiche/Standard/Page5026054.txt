@@ -1,0 +1,104 @@
+OBJECT Page 5026054 PSA Work-Hour Templates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.02.19;
+    Time=12:00:00;
+    Version List=PSA13.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektarbeitszeitvorlagen;
+               ENU=Job Work-Hour Templates];
+    ApplicationArea=#KVSPSABasic;
+    SourceTable=Table5026276;
+    PageType=List;
+    UsageCategory=Administration;
+  }
+  CONTROLS
+  {
+    { 5025862;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025850;1;Group     ;
+                GroupType=Repeater }
+
+    { 5025851;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Code;
+                ImplicitType=Code10 }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Description;
+                ImplicitType=Text30 }
+
+    { 5025860;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Monday;
+                ImplicitType=Decimal }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Tuesday;
+                ImplicitType=Decimal }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Wednesday;
+                ImplicitType=Decimal }
+
+    { 5025855;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Thursday;
+                ImplicitType=Decimal }
+
+    { 5025856;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Friday;
+                ImplicitType=Decimal }
+
+    { 5025857;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Saturday;
+                ImplicitType=Decimal }
+
+    { 5025858;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Sunday;
+                ImplicitType=Decimal }
+
+    { 5025859;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Total per Week";
+                ImplicitType=Decimal }
+
+    { 5025861;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Default Break Time";
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      PSA Work-Hour Template
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2016-06-14  stw  1209         Recreated (License!)
+    }
+    END.
+  }
+}
+

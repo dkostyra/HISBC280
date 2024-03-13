@@ -1,0 +1,272 @@
+OBJECT Page 5050362 CRK external Payroll Transfer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.21;
+    Time=12:00:00;
+    Version List=CRK13.13.03.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=RK-Lohndaten Åbertragen;
+               ENU=TE-Transfer Payroll Data];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5050289;
+    DataCaptionFields=Account No.,Posting Date;
+    PageType=List;
+    UsageCategory=Tasks;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Posten;
+                                ENU=New,Process,Report,Entry];
+    OnOpenPage=BEGIN
+                 EnableControls();
+                 MessageIfExportNotVisible();
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1113400008;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1113400029;1 ;ActionGroup;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Entries] }
+      { 1113400009;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Daten exportieren;
+                                 ENU=Export Data];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=ExportVisible;
+                      Enabled=ExportEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Export;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ExportWages();
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 1113400030;2 ;Action    ;
+                      CaptionML=[DEU=nur nicht exportierte anzeigen;
+                                 ENU=show only not exported];
+                      ToolTipML=[DEU=Filtert auf alle Posten, die noch nicht Åbertragen wurden.;
+                                 ENU=Filters all entries, which are not exported until now.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=FilterLines;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 Rec.SETRANGE("No Of Transfers",0);
+                               END;
+                                }
+      { 1113400031;2 ;Action    ;
+                      CaptionML=[DEU=alle anzeigen;
+                                 ENU=show all];
+                      ToolTipML=[DEU=Hebt alle Filter auf.;
+                                 ENU=Reset all filters.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=ClearFilter;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 Rec.RESET();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1113400000;;Container;
+                ContainerType=ContentArea }
+
+    { 1113400001;1;Group  ;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 1113400003;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Account No.";
+                ImplicitType=Code20 }
+
+    { 1113400013;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Account Date";
+                Visible=false;
+                ImplicitType=Date }
+
+    { 1113400012;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Posting Date";
+                ImplicitType=Date }
+
+    { 1113400002;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="External Document No.";
+                Visible=false;
+                ImplicitType=Code35 }
+
+    { 1113400015;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Account Postdescription";
+                ImplicitType=Text50 }
+
+    { 1113400011;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Employee No.";
+                ImplicitType=Code20 }
+
+    { 1113400034;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Employee No.(Payroll)";
+                ImplicitType=Code20 }
+
+    { 1113400004;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Voucher Type";
+                ImplicitType=Code20 }
+
+    { 1113400010;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Voucher Category";
+                ImplicitType=Option }
+
+    { 1113400032;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Document Date";
+                ImplicitType=Date }
+
+    { 1113400018;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type";
+                ImplicitType=Code20 }
+
+    { 1113400005;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 1113400006;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 1 Code";
+                ImplicitType=Code20 }
+
+    { 1113400019;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 2 Code";
+                ImplicitType=Code20 }
+
+    { 1113400014;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Currency Code";
+                ImplicitType=Code10 }
+
+    { 1113400007;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Quantity;
+                ImplicitType=Decimal }
+
+    { 1113400016;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Amount;
+                ImplicitType=Decimal }
+
+    { 1113400020;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Taxfree Amount";
+                ImplicitType=Decimal }
+
+    { 1113400021;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Amount Payment";
+                ImplicitType=Decimal }
+
+    { 1113400022;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Amount Liable Tax";
+                ImplicitType=Decimal }
+
+    { 1113400023;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="VAT %";
+                ImplicitType=Decimal }
+
+    { 1113400024;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Amount";
+                ImplicitType=Decimal }
+
+    { 1113400025;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Tax Flat (LCY)";
+                ImplicitType=Decimal }
+
+    { 1113400026;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Tax Regular (LCY)";
+                ImplicitType=Decimal }
+
+    { 1113400027;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Taxfree not Utilised (LCY)";
+                ImplicitType=Decimal }
+
+    { 1113400033;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Liable To Tax";
+                ImplicitType=Boolean }
+
+    { 1113400028;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Date last Transfer";
+                ImplicitType=Date }
+
+    { 1113400017;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="No Of Transfers";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      ExportEnabled@1113400000 : Boolean INDATASET;
+      ExportVisible@1113400001 : Boolean;
+      PayrollVersionIsNotOthersMsg@1113400002 : TextConst 'DEU=%1 ist in der Einrichtung nicht auf "%2" eingestellt. Die Export-Funktion ist nicht verfÅgbar.;ENU=%1 is not setup as "%2". Export-Function is not available.';
+
+    LOCAL PROCEDURE EnableControls@1113400000();
+    VAR
+      lTESetup@1113400000 : Record 5050253;
+    BEGIN
+      lTESetup.GET();
+      ExportVisible := lTESetup."Payroll Version" = lTESetup."Payroll Version"::Others;
+      ExportEnabled := NOT ISEMPTY;
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE MessageIfExportNotVisible@1113400001();
+    VAR
+      lTESetup@1113400000 : Record 5050253;
+    BEGIN
+      IF NOT ExportVisible THEN
+        MESSAGE(PayrollVersionIsNotOthersMsg,lTESetup.FIELDCAPTION(lTESetup."Payroll Version"),lTESetup."Payroll Version"::Others);
+    END;
+
+    LOCAL PROCEDURE ExportWages@1113400002();
+    VAR
+      lSetup@1113400000 : Record 5050253;
+    BEGIN
+      lSetup.GET();
+      IF lSetup.ObjectIDExportTEWages <> 0 THEN
+        XMLPORT.RUN(lSetup.ObjectIDExportTEWages,TRUE,FALSE)
+      ELSE
+        XMLPORT.RUN(XMLPORT::"CRK Export extern Payrolldata",TRUE,FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

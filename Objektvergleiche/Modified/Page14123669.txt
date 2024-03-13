@@ -1,0 +1,173 @@
+OBJECT Page 14123669 ES Recording Perm. Lookup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aufzeichnungszugriffsrechte;
+               ENU=Recording Permissions];
+    ApplicationArea=#All;
+    SourceTable=Table14123652;
+    PopulateAllFields=Yes;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       UpdateObjectCaption;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520011;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zugriffsrecht;
+                                 ENU=&Permission];
+                      Image=EntriesList }
+      { 1240520044;2 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Objekt Verwendung;
+                                 ENU=Object Where-Used];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Where-Used;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ObjectWhereUsed;
+                               END;
+                                }
+      { 1240520012;2 ;Action    ;
+                      CaptionML=[DEU=Bemerkungen;
+                                 ENU=Comments];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=ViewComments;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Comment(2,'');
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Recording Code";
+                ImplicitType=Code30 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Type";
+                ImplicitType=Option }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object ID";
+                ImplicitType=Integer }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Caption";
+                ImplicitType=Text249 }
+
+    { 1240520042;2;Field  ;
+                CaptionML=[DEU=Zugriffsrechte;
+                           ENU=Permissions];
+                ApplicationArea=#ALL;
+                SourceExpr=FormatPermissionString;
+                ImplicitType=Text30 }
+
+    { 1240520019;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Read Required";
+                ImplicitType=Boolean }
+
+    { 1240520050;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Calculate Flowfield Required";
+                ImplicitType=Boolean }
+
+    { 1240520021;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Insert Required";
+                ImplicitType=Boolean }
+
+    { 1240520023;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Modify Required";
+                ImplicitType=Boolean }
+
+    { 1240520025;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Delete Required";
+                ImplicitType=Boolean }
+
+    { 1240520027;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Execute Required";
+                ImplicitType=Boolean }
+
+    { 1240520029;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Origin;
+                ImplicitType=Option }
+
+    { 1240520031;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Do not include Additional";
+                ImplicitType=Boolean }
+
+    { 1240520036;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source/DataItem Table ID";
+                ImplicitType=Integer }
+
+    { 1240520038;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Limited Access Object";
+                ImplicitType=Boolean }
+
+    { 1240520046;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Free Access Object";
+                ImplicitType=Boolean }
+
+    { 1240520001;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Security Filter Object";
+                ImplicitType=Boolean }
+
+    { 1240520040;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Limited License Object";
+                ImplicitType=Boolean }
+
+    { 1240520003;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Limited User Included Object";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1240520052;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Information Exists";
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,95 @@
+OBJECT Codeunit 50063 Ext. Purch.-Get Receipt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.04.23;
+    Time=14:25:39;
+    Version List=KVS14.30;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      UpdateDifferingValueQst@50000 : TextConst 'DEU=Das Feld %1 %2 der Bestellung ist unterschiedlich zum existierenden Wert %3. M”chten Sie den Rechnungskopf aktualisieren?;ENU=The Order Field %1 %2 is different to existing Value %3. Do you want to update Invoice Header?';
+
+    [EventSubscriber(Codeunit,74,OnBeforeTransferLineToPurchaseDoc)]
+    LOCAL PROCEDURE UpdateSeveralFieldsFromOrderBeforeTransferLineToPurchaseDoc@50001(VAR PurchRcptHeader@50000 : Record 120;VAR PurchRcptLine@50001 : Record 121;VAR PurchaseHeader@50002 : Record 38;VAR TransferLine@50003 : Boolean);
+    VAR
+      OrderPurchaseHeaderLoc@50004 : Record 38;
+      PurchSetup@60000 : Record 312;
+    BEGIN
+      //HIS359.DAKO++
+      IF NOT TransferLine THEN BEGIN
+        EXIT;
+      END;
+
+      IF NOT OrderPurchaseHeaderLoc.GET(OrderPurchaseHeaderLoc."Document Type"::Order,PurchRcptHeader."Order No.") THEN BEGIN
+        EXIT;
+      END;
+
+      PurchSetup.GET;
+
+      // Purchase Order Type
+      IF PurchaseHeader."Purchase Order Type" = '' THEN BEGIN
+        PurchaseHeader."Purchase Order Type" := OrderPurchaseHeaderLoc."Purchase Order Type";
+      END ELSE
+        IF PurchSetup."Get Rcpt. Lines Order Compare" THEN
+          IF OrderPurchaseHeaderLoc."Purchase Order Type" <> PurchaseHeader."Purchase Order Type" THEN
+            IF CONFIRM(UpdateDifferingValueQst,TRUE,OrderPurchaseHeaderLoc.FIELDCAPTION("Purchase Order Type"),OrderPurchaseHeaderLoc."Purchase Order Type",PurchaseHeader."Purchase Order Type") THEN
+              PurchaseHeader."Purchase Order Type" := OrderPurchaseHeaderLoc."Purchase Order Type";
+
+      // Location Code
+      IF PurchaseHeader."Location Code" = '' THEN BEGIN
+        PurchaseHeader."Location Code" := OrderPurchaseHeaderLoc."Location Code";
+      END ELSE
+        IF PurchSetup."Get Rcpt. Lines Order Compare" THEN
+          IF OrderPurchaseHeaderLoc."Location Code" <> PurchaseHeader."Location Code" THEN
+            IF CONFIRM(UpdateDifferingValueQst,TRUE,OrderPurchaseHeaderLoc.FIELDCAPTION("Location Code"),OrderPurchaseHeaderLoc."Location Code",PurchaseHeader."Location Code") THEN
+              PurchaseHeader."Location Code" := OrderPurchaseHeaderLoc."Location Code";
+
+      // Purchaser Code
+      IF PurchaseHeader."Purchaser Code" = '' THEN BEGIN
+        PurchaseHeader."Purchaser Code" := OrderPurchaseHeaderLoc."Purchaser Code";
+      END ELSE
+        IF PurchSetup."Get Rcpt. Lines Order Compare" THEN
+          IF OrderPurchaseHeaderLoc."Purchaser Code" <> PurchaseHeader."Purchaser Code" THEN
+            IF CONFIRM(UpdateDifferingValueQst,TRUE,OrderPurchaseHeaderLoc.FIELDCAPTION("Purchaser Code"),OrderPurchaseHeaderLoc."Purchaser Code",PurchaseHeader."Purchaser Code") THEN
+              PurchaseHeader."Purchaser Code" := OrderPurchaseHeaderLoc."Purchaser Code";
+
+      PurchaseHeader.MODIFY(FALSE);
+      //HIS359.DAKO--
+    END;
+
+    [EventSubscriber(Table,121,OnAfterCopyFromPurchRcptLine)]
+    LOCAL PROCEDURE CreateDCRelationShipAfterCopyFromPurchRcptLine@50002(VAR PurchaseLine@50000 : Record 39;PurchRcptLine@50001 : Record 121);
+    VAR
+      CDCPurchaseLineRelationshipLoc@50002 : Record 6085702;
+    BEGIN
+      //HIS359.DAKO++
+      IF PurchaseLine."Document Type" <> PurchaseLine."Document Type"::Invoice THEN BEGIN
+        CDCPurchaseLineRelationshipLoc.INIT;
+        CDCPurchaseLineRelationshipLoc."Document Type" := PurchaseLine."Document Type";
+        CDCPurchaseLineRelationshipLoc."Document No." := PurchaseLine."Document No.";
+        CDCPurchaseLineRelationshipLoc."Document Line No." := PurchaseLine."Line No.";
+        CDCPurchaseLineRelationshipLoc."Related Document Type" := CDCPurchaseLineRelationshipLoc."Document Type"::Order;
+        CDCPurchaseLineRelationshipLoc."Related Document No." := PurchRcptLine."Order No.";
+        CDCPurchaseLineRelationshipLoc."Related Line No." := PurchRcptLine."Order Line No.";
+        CDCPurchaseLineRelationshipLoc.INSERT;
+      END;
+      //HIS359.DAKO--
+    END;
+
+    BEGIN
+    {
+      001 HIS282  2021-06-15  DAKO  200052119  Transfer "Purchase Order Type"
+      002 HIS359  2021-11-15  DAKO  200061357  Transfer "Location Code", "Purchaser Code"
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,67 @@
+OBJECT Page 5056728 DimensionGroupList/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.01.14;
+    Time=01:22:14;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Dimension Gruppe šbersicht;
+               ENU=Dimension Group List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5056407;
+    PageType=List;
+    CardPageID=DimensionGroupCard/TM;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056728');
+
+                 GrSetupTM.GET('1');
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1113500024;2;Field  ;
+                Name=No.;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 1113500023;2;Field  ;
+                Name=Description;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Description;
+                ImplicitType=Text250 }
+
+    { 1113500022;2;Field  ;
+                Name=Description2;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description2];
+                SourceExpr=Description2;
+                ImplicitType=Text30 }
+
+  }
+  CODE
+  {
+    VAR
+      GuApplServices@1113500012 : Codeunit 5056255;
+      GrSetupTM@1113500013 : Record 5056275;
+
+    BEGIN
+    END.
+  }
+}
+

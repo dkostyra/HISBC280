@@ -1,0 +1,2201 @@
+OBJECT Page 5056429 EmployeeApplicationCard/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.04.18;
+    Time=08:40:23;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Personal Bewerbung Karte;
+               ENU=Employee Application Card];
+    DeleteAllowed=No;
+    SourceTable=Table5056404;
+    SourceTableView=SORTING(Employee No.,Line No.)
+                    ORDER(Ascending);
+    PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Lîschen,Kategorie 5,Kategorie 6,Kategorie 7,Kategorie 8,Kategorie 9,Kategorie 10;
+                                ENU=New_caption,Process_caption,Report_caption,Delete_caption,Category5_caption,Category6_caption,Category7_caption,Category8_caption,Category9_caption,Category10_caption];
+    OnOpenPage=VAR
+                 LiLineNumber@1000000000 : Integer;
+               BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056429');
+
+                 GrSetupTM.GET('1');
+
+                 IF (GcEmplNo <> '') AND (GiLineNo > 0) THEN BEGIN
+                   Rec.RESET;
+                   Rec.FILTERGROUP(4);
+                   Rec.SETRANGE(Rec."Employee No.",GcEmplNo);
+                   Rec.SETRANGE(Rec."Line No.",GiLineNo);
+                   Rec.FILTERGROUP(0);
+                 END ELSE BEGIN
+                   IF GcEmplNo <> '' THEN BEGIN
+                     IF GrEmployee.GET(GcEmplNo) THEN BEGIN
+                       GrEmplAppl.RESET;
+                       GrEmplAppl.SETRANGE(GrEmplAppl."Employee No.",GcEmplNo);
+                       IF NOT GrEmplAppl.FIND('-') THEN BEGIN
+                         Rec.INIT;
+                         Rec."Employee No." := GcEmplNo;
+                         Rec."Line No." := 1;
+                         Rec.INSERT;
+                       END ELSE BEGIN
+                         LiLineNumber := 0;
+                         GrEmplAppl.RESET;
+                         GrEmplAppl.SETRANGE(GrEmplAppl."Employee No.",GcEmplNo);
+                         IF GrEmplAppl.FIND('-') THEN BEGIN
+                           REPEAT
+                             IF GrEmplAppl."Line No." > LiLineNumber THEN BEGIN
+                               LiLineNumber := GrEmplAppl."Line No.";
+                             END;
+                           UNTIL GrEmplAppl.NEXT = 0;
+                         END;
+                         LiLineNumber := LiLineNumber + 1;
+                         Rec.INIT;
+                         Rec."Employee No." := GcEmplNo;
+                         Rec."Line No." := LiLineNumber;
+                         Rec.INSERT;
+                       END;
+                       Rec.CALCFIELDS(Rec.Applicant);
+                     END;
+                   END ELSE BEGIN
+                     IF Rec."Employee No." = '' THEN BEGIN
+                       Rec."Employee No." := GenerateNewCodeApplicant;
+                       IF GrEmployee.GET(Rec."Employee No.") THEN BEGIN
+                         MESSAGE(TgError008,Rec."Employee No.");
+                         Rec."Employee No." := '';
+                         CurrPage.CLOSE;
+                       END;
+                       GcEmplNo := Rec."Employee No.";
+                     END;
+                   END;
+                 END;
+
+                 GbDropZone := TRUE;
+                 IF GrSetupTM.DropZoneInactive THEN BEGIN
+                   GbDropZone := FALSE;
+                 END;
+               END;
+
+    OnClosePage=BEGIN
+                  GuApplServices.EmplCalcAttachmentExisting(Rec."Employee No.");
+                END;
+
+    OnInsertRecord=BEGIN
+                     IF GcEmplNo <> '' THEN BEGIN
+                       Rec."Employee No." := GcEmplNo;
+                     END;
+                   END;
+
+    OnModifyRecord=BEGIN
+                     IF GcEmplNo <> '' THEN BEGIN
+                       Rec."Employee No." := GcEmplNo;
+                     END;
+                   END;
+
+    OnQueryClosePage=BEGIN
+                       IF GcEmplNo <> '' THEN BEGIN
+                         GuApplServices.EmplCalcAttachmentExisting(GcEmplNo);
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500001;  ;ActionContainer;
+                      Name=<Action1113500001>;
+                      ActionContainerType=ActionItems }
+      { 1113500010;1 ;ActionGroup;
+                      Name=<Action1113500002>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1000000082;2 ;Action    ;
+                      Name=<Action1113500003>;
+                      CaptionML=[DEU=Bewerber einstellen;
+                                 ENU=Hire Applicant];
+                      Promoted=Yes;
+                      Visible=TRUE;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=New;
+                      OnAction=VAR
+                                 LcApplicantNo@1000000000 : Code[10];
+                               BEGIN
+                                 IF Rec."Employee No." <> '' THEN BEGIN
+                                   LcApplicantNo := Rec."Employee No.";
+                                   CLEAR(GfHireEmployee);
+                                   IF GfHireEmployee.RUNMODAL = ACTION::OK THEN BEGIN
+                                     IF GfHireEmployee.NewEmployeeNo <> '' THEN BEGIN
+                                       IF GrEmployee.GET(GfHireEmployee.NewEmployeeNo) THEN BEGIN
+                                         MESSAGE(TgError001);
+                                         EXIT;
+                                       END ELSE BEGIN
+                                         GrEmployee.GET(LcApplicantNo);
+                                         GrEmployee.RENAME(GfHireEmployee.NewEmployeeNo);
+                                         GrEmployee.ProcessingStatus := GrEmployee.ProcessingStatus::Employee;
+                                         GrEmployee.MODIFY;
+                                         CurrPage.CLOSE;
+                                         GfEmployeeCard.Def(GfHireEmployee.NewEmployeeNo,FALSE);
+                                         GfEmployeeCard.RUN;
+                                       END;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1113500096;2 ;Action    ;
+                      Name=<Action1113500107>;
+                      CaptionML=[DEU=Aktionen;
+                                 ENU=Actions];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CheckEmplApplLine;
+                                 CLEAR(GfEmplApplLineList);
+                                 GfEmplApplLineList.Def(Rec."Employee No.",Rec."Line No.");
+                                 GfEmplApplLineList.RUNMODAL;
+                                 CurrPage.UPDATE(TRUE);
+                               END;
+                                }
+      { 1000000079;2 ;Action    ;
+                      Name=<Action1113500105>;
+                      CaptionML=[DEU=Persînliche Daten;
+                                 ENU=Personal Data];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExportSalesPerson;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfEmplCardAppl);
+                                 IF Rec."Employee No." <> '' THEN BEGIN
+                                   IF NOT GrEmployee.GET(Rec."Employee No.") THEN BEGIN
+                                     GrEmployee.INIT;
+                                     GrEmployee."No." := Rec."Employee No.";
+                                     GrEmployee.INSERT;
+                                   END;
+                                   IF (GrEmployee.ProcessingStatus = GrEmployee.ProcessingStatus::Applicant) OR
+                                      (GrEmployee.ProcessingStatus = GrEmployee.ProcessingStatus::"Applicant archived") THEN BEGIN
+                                     GfEmplCardAppl.Def(Rec."Employee No.");
+                                     GfEmplCardAppl.RUNMODAL;
+                                   END ELSE BEGIN
+                                     GfEmployeeCard.Def(Rec."Employee No.",FALSE);
+                                     GfEmployeeCard.RUNMODAL;
+                                   END;
+                                   Rec.CALCFIELDS(Rec.Applicant);
+                                 END ELSE BEGIN
+                                   MESSAGE(TgError052);
+                                 END;
+                               END;
+                                }
+      { 1000000000;2 ;Action    ;
+                      Name=<Action1000000000>;
+                      CaptionML=[DEU=Komp./Ziele/Potenziale Eigenschaften;
+                                 ENU=Comp./Goals/Potentials Properties];
+                      Promoted=Yes;
+                      Visible=FALSE;
+                      PromotedIsBig=Yes;
+                      Image=CalculateRemainingUsage;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfEmplAssCard);
+                                 GfEmplAssCard.Def(Rec."Employee No.");
+                                 GfEmplAssCard.RUN;
+                               END;
+                                }
+      { 1000000076;2 ;Action    ;
+                      Name=<Action1000000001>;
+                      CaptionML=[DEU=Matching Stellenbeschreibung<>KZPE;
+                                 ENU=Matching Job Description<>CGPP];
+                      Promoted=Yes;
+                      Visible=FALSE;
+                      PromotedIsBig=Yes;
+                      Image=ImportExport;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LiI@1000000001 : Integer;
+                               BEGIN
+                                 IF Rec."Employee No." <> '' THEN BEGIN
+                                   FOR LiI := 1 TO 1000 DO BEGIN
+                                     GcmJobDescrNo[LiI] := '';
+                                     GimJobDescrLineNo[LiI] := 0;
+                                     GnmExceedingMustHave[LiI] := 0;
+                                     GnmExceedingNiceToHave[LiI] := 0;
+                                     GnmFulfillingMustHave[LiI] := 0;
+                                     GnmFulfillingNiceToHave[LiI] := 0;
+                                     GnmGoingBelowMustHave[LiI] := 0;
+                                     GnmGoingBelowNiceToHave[LiI] := 0;
+                                   END;
+
+                                   GuApplServices.MatchEmplJobCompGoalPotProp(Rec."Employee No.",GcmJobDescrNo,GimJobDescrLineNo,
+                                     GnmExceedingMustHave,GnmExceedingNiceToHave,GnmFulfillingMustHave,GnmFulfillingNiceToHave,
+                                     GnmGoingBelowMustHave,GnmGoingBelowNiceToHave);
+
+                                   IF (GcmJobDescrNo[1] <> '') AND (GimJobDescrLineNo[1] > 0) THEN BEGIN
+                                     CLEAR(GfMatchEmplJobCGPPList);
+                                     GfMatchEmplJobCGPPList.Def(GcmJobDescrNo,GimJobDescrLineNo,
+                                       GnmExceedingMustHave,GnmExceedingNiceToHave,GnmFulfillingMustHave,
+                                       GnmFulfillingNiceToHave,GnmGoingBelowMustHave,GnmGoingBelowNiceToHave);
+                                     GfMatchEmplJobCGPPList.RUN;
+                                   END ELSE BEGIN
+                                     MESSAGE(TgText011);
+                                   END;
+
+                                 END;
+                               END;
+                                }
+      { 1000000058;2 ;Action    ;
+                      Name=<Action66>;
+                      CaptionML=[DEU=Word-Vorlage anwenden;
+                                 ENU=&Apply template];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Word;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GoRelatedInformation1 := GoRelatedInformation1::Template;
+                                 CLEAR(GfPropertyList);
+                                 GfPropertyList.Def('',0,GoRelatedInformation1,0,'ApplyWordTemplate','',FALSE);
+                                 GfPropertyList.LOOKUPMODE(TRUE);
+                                 IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   GfPropertyList.GETRECORD(GrProperty);
+                                   IF (GrProperty."No." <> '') AND (GrProperty."Line No." > 0) THEN BEGIN
+                                     ApplyWordTemplate;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1000000057;2 ;Action    ;
+                      Name=<Action681>;
+                      CaptionML=[DEU=Outlook-Vorlage anwenden;
+                                 ENU=Attachment to send as an E-Mail];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SendTo;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GrTextProc.RESET;
+                                 CLEAR(GfTextProcList);
+                                 GfTextProcList.SETTABLEVIEW(GrTextProc);
+                                 GfTextProcList.LOOKUPMODE(TRUE);
+                                 IF GfTextProcList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   GfTextProcList.GETRECORD(GrTextProc);
+                                   IF GrTextProc."No." <> '' THEN BEGIN
+                                     ApplyOutlookTemplate;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1000000047;2 ;Action    ;
+                      Name=<Action682>;
+                      CaptionML=[DEU=Bewerber lîschen;
+                                 ENU=Delete Applicant];
+                      Promoted=Yes;
+                      Visible=TRUE;
+                      Enabled=TRUE;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 IF Rec."Employee No." <> '' THEN BEGIN
+                                   IF CONFIRM(TgText043,FALSE) THEN BEGIN
+                                     GrEmployee.RESET;
+                                     GrEmployee.SETRANGE(GrEmployee."No.",Rec."Employee No.");
+                                     IF GrEmployee.FIND('-') THEN BEGIN
+                                       IF GrEmployee.ProcessingStatus <> GrEmployee.ProcessingStatus::Applicant THEN BEGIN
+                                         MESSAGE(TgError060);
+                                       END ELSE BEGIN
+                                         GuApplServices.AutoDeleteEmployee(Rec."Employee No.");
+                                         MESSAGE(TgText044);
+                                       END;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1000000081;2 ;Action    ;
+                      Name=<Action1000000081>;
+                      CaptionML=[DEU=Bewerbung lîschen;
+                                 ENU=Delete Application];
+                      Promoted=Yes;
+                      Visible=TRUE;
+                      Enabled=TRUE;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 IF Rec."Employee No." <> '' THEN BEGIN
+                                   IF CONFIRM(TgText045,FALSE) THEN BEGIN
+                                     GuApplServices.DeleteApplication(Rec."Employee No.", Rec."Line No.");
+                                     MESSAGE(TgText046);
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1000000061;2 ;Action    ;
+                      Name=<Action1113500109>;
+                      CaptionML=[DEU=NÑchste freie Bewerbungsvorgang Nr.;
+                                 ENU=Next free Application Process No.];
+                      Promoted=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF Rec.ApplicationProcessNo = '' THEN BEGIN
+                                   Rec.ApplicationProcessNo := GenerateNewCodeApplProcess;
+                                 END;
+                               END;
+                                }
+      { 1000000062;2 ;Action    ;
+                      Name=<Action1113500108>;
+                      CaptionML=[DEU=Neue Zeilennr. gleiche Personalnr.;
+                                 ENU=New Line same Employee No.];
+                      Promoted=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF Rec."Employee No." <> '' THEN BEGIN
+                                   GcEmplNo := Rec."Employee No.";
+                                   Rec.INIT;
+                                   Rec."Employee No." := GcEmplNo;
+                                   Rec."Line No." := GenerateNewCodeApplicantLine;
+                                   Rec.INSERT(TRUE);
+                                 END;
+                               END;
+                                }
+      { 1000000060;2 ;Action    ;
+                      Name=<Action16>;
+                      CaptionML=[DEU=Kopieren auf andere Personalnr. und gleiche Zeilennr.;
+                                 ENU=Copy to other Employee No. and same Line No.];
+                      Promoted=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF (Rec."Employee No." <> '') AND (Rec."Line No." <> 0) THEN BEGIN
+                                   CLEAR(GfCopyTo);
+                                   IF GfCopyTo.RUNMODAL = ACTION::OK THEN BEGIN
+                                     IF GfCopyTo.CopyBack <> '' THEN BEGIN
+                                       IF NOT GrEmployee1.GET(GfCopyTo.CopyBack) THEN BEGIN
+                                         ERROR(TgError051,GfCopyTo.CopyBack);
+                                       END ELSE BEGIN
+                                         IF GrEmplAppl.GET(GfCopyTo.CopyBack,Rec."Line No.") THEN BEGIN
+                                           ERROR(TgText100);
+                                         END ELSE BEGIN
+                                           GrEmplAppl.COPY(Rec);
+                                           GrEmplAppl."Employee No." := GfCopyTo.CopyBack;
+                                           GrEmplAppl."Line No." := Rec."Line No.";
+                                           GrEmplAppl.INSERT;
+                                           Rec.RESET;
+                                           Rec.SETRANGE(Rec."Employee No.",GfCopyTo.CopyBack);
+                                           Rec.SETRANGE(Rec."Line No.",GrEmplAppl."Line No.");
+                                           IF Rec.FIND('-') THEN;
+                                         END;
+                                       END;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1000000059;2 ;Action    ;
+                      Name=<Action17>;
+                      CaptionML=[DEU=Kopieren auf gleiche Personalnr. und andere Zeilennr.;
+                                 ENU=Copy to same Employee No. and other Line No.];
+                      Promoted=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LiLineNumber@1000000001 : Integer;
+                               BEGIN
+                                 IF (Rec."Employee No." <> '') AND (Rec."Line No." <> 0) THEN BEGIN
+                                   CLEAR(GfCopyTo);
+                                   IF GfCopyTo.RUNMODAL = ACTION::OK THEN BEGIN
+                                     IF GfCopyTo.CopyBack <> '' THEN BEGIN
+                                       LiLineNumber := GuStdServices.TvCodeNumeric(GfCopyTo.CopyBack);
+                                       IF LiLineNumber > 0 THEN BEGIN
+                                         IF GrEmplAppl.GET(Rec."Employee No.",LiLineNumber) THEN BEGIN
+                                           ERROR(TgText100);
+                                         END ELSE BEGIN
+                                           GrEmplAppl.COPY(Rec);
+                                           GrEmplAppl."Employee No." := Rec."Employee No.";
+                                           GrEmplAppl."Line No." := LiLineNumber;
+                                           GrEmplAppl.INSERT;
+                                           Rec.RESET;
+                                           Rec.SETRANGE(Rec."Employee No.",GrEmplAppl."Employee No.");
+                                           Rec.SETRANGE(Rec."Line No.",LiLineNumber);
+                                         END;
+                                       END;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1000000078;1 ;ActionGroup;
+                      Name=<Action41>;
+                      CaptionML=[DEU=Dateianhang;
+                                 ENU=&Attachment] }
+      { 1000000077;2 ;Action    ;
+                      Name=<Action46>;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Import;
+                                 ENU=Import];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 LoSource@1000000002 : 'EmplControl,EmplControlAdditive,SpecialProp,Application,Property';
+                                 LoRecPointer@1000000001 : 'EmplControl,EmplControlAdditive';
+                               BEGIN
+                                 LoSource := LoSource::Application;
+                                 GuApplServices.FillBlobImport(LoSource,LoRecPointer,GrEmplControl,GrEmplControlAdditive,Rec,GrProperty,GoRelatedInformation);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1113500000;;Container;
+                ContainerType=ContentArea }
+
+    { 1113500076;1;Group  ;
+                CaptionML=[DEU=Vorgang;
+                           ENU=Process];
+                GroupType=Group }
+
+    { 1000000075;2;Field  ;
+                Name=AttachmentExisting;
+                CaptionML=[DEU=Anhang vorhanden;
+                           ENU=Attachment Existing];
+                SourceExpr=AttachmentExisting;
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                OnAssistEdit=BEGIN
+                               IF Rec.AttachmentExisting = 0 THEN BEGIN
+                                 EXIT;
+                               END;
+                               IF (Rec."Employee No." = '') OR (Rec."Line No." = 0) THEN BEGIN
+                                 EXIT;
+                               END;
+
+                               CLEAR(GfPropertyList);
+                               GfPropertyList.Def(Rec."Employee No.",Rec."Line No.",0,0,'','',FALSE);
+                               GfPropertyList.Def2(TRUE);
+                               GfPropertyList.LOOKUPMODE(TRUE);
+                               GfPropertyList.RUNMODAL;
+                             END;
+
+                ImplicitType=Integer }
+
+    { 1113500033;2;Field  ;
+                Name=Employee No.;
+                CaptionML=[DEU=Personalnr.;
+                           ENU=Employee No.];
+                SourceExpr="Employee No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113500031;2;Field  ;
+                Name=Line No.;
+                CaptionML=[DEU=Zeilennr.;
+                           ENU=Line No.];
+                SourceExpr="Line No.";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 1113500032;2;Field  ;
+                Name=Applicant;
+                CaptionML=[DEU=Bewerber;
+                           ENU=Applicant];
+                SourceExpr=Applicant;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1000000072;2;Field  ;
+                Name=ProcessingStatus;
+                CaptionML=[DEU=Verarbeitungsstatus;
+                           ENU=Processing Status];
+                SourceExpr=ProcessingStatus;
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Option }
+
+    { 1000000073;2;Field  ;
+                Name=EmployeeStatus;
+                CaptionML=[DEU=Mitarbeiterstatus;
+                           ENU=Employee Status];
+                SourceExpr=EmployeeStatus;
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Option }
+
+    { 1000000003;2;Field  ;
+                Name=ApplicationProcessNo;
+                CaptionML=[DEU=Bewerbungsvorgang Nr.;
+                           ENU=Application Process No];
+                SourceExpr=ApplicationProcessNo;
+                ImplicitType=Code20 }
+
+    { 1000000004;2;Field  ;
+                Name=ApplicationProcessDescription;
+                CaptionML=[DEU=Bewerbungsvorgang Beschreibung;
+                           ENU=Application Process Description];
+                SourceExpr=ApplicationProcessDescription;
+                ImplicitType=Text250 }
+
+    { 1000000005;2;Field  ;
+                Name=ApplicationProcessDescription2;
+                CaptionML=[DEU=Bewerbungsvorgang Beschreibung 2;
+                           ENU=Application Process Description2];
+                SourceExpr=ApplicationProcessDescription2;
+                ImplicitType=Text30 }
+
+    { 1000000006;2;Field  ;
+                Name=JobIDExternal;
+                CaptionML=[DEU=Job-Kennung extern;
+                           ENU=Job ID External];
+                SourceExpr=JobIDExternal;
+                ImplicitType=Text30 }
+
+    { 1113500176;2;Field  ;
+                Name=DimensionCode;
+                CaptionML=[DEU=Dimension Code;
+                           ENU=Dimension Code];
+                SourceExpr=DimensionCode;
+                OnValidate=BEGIN
+                             IF Rec.DimensionCode <> xRec.DimensionCode THEN BEGIN
+                               Rec.DimensionValue := '';
+                               Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrDimCode.RESET;
+                           CLEAR(GfDimCodeList);
+                           GfDimCodeList.SETTABLEVIEW(GrDimCode);
+                           GfDimCodeList.LOOKUPMODE(TRUE);
+                           IF GfDimCodeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimCodeList.GETRECORD(GrDimCode);
+                             Rec.DimensionCode := GrDimCode."No.";
+                             Rec.DimensionValue := '';
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500175;2;Field  ;
+                Name=DimensionValue;
+                CaptionML=[DEU=Dimension Wert;
+                           ENU=Dimension Value];
+                SourceExpr=DimensionValue;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+
+                OnLookup=BEGIN
+                           GrDimValue.RESET;
+                           IF Rec.DimensionCode <> '' THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionCode,Rec.DimensionCode);
+                           END;
+                           IF NOT GrSetupTM.LookupInclDimensionBlocked THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionBlocked,FALSE);
+                           END;
+                           CLEAR(GfDimValueList);
+                           GfDimValueList.SETTABLEVIEW(GrDimValue);
+                           GfDimValueList.LOOKUPMODE(TRUE);
+                           IF GfDimValueList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimValueList.GETRECORD(GrDimValue);
+                             Rec.DimensionCode := GrDimValue.DimensionCode;
+                             Rec.DimensionValue := GrDimValue.DimensionValue;
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500174;2;Field  ;
+                Name=DimensionValueDescription;
+                CaptionML=[DEU=Dimension Wert Beschreibung;
+                           ENU=Dimension Value Description];
+                SourceExpr=DimensionValueDescription;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1113500173;2;Field  ;
+                Name=DimensionFromDate;
+                CaptionML=[DEU=Dimension Von Datum;
+                           ENU=Dimension From Date];
+                SourceExpr=DimensionFromDate;
+                OnValidate=BEGIN
+                             IF (Rec.DimensionFromDate <> 0D) AND (Rec.DimensionToDate <> 0D) AND
+                                (Rec.DimensionFromDate > Rec.DimensionToDate) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500172;2;Field  ;
+                Name=DimensionToDate;
+                CaptionML=[DEU=Dimension Bis Datum;
+                           ENU=Dimension To Date];
+                SourceExpr=DimensionToDate;
+                OnValidate=BEGIN
+                             IF (Rec.DimensionFromDate <> 0D) AND (Rec.DimensionToDate <> 0D) AND
+                                (Rec.DimensionFromDate > Rec.DimensionToDate) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500048;2;Field  ;
+                Name=Type;
+                CaptionML=[DEU=Art;
+                           ENU=Type];
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 1000000012;2;Field  ;
+                Name=JobAdvertNo;
+                CaptionML=[DEU=auf Stellenausschreibung Nr.;
+                           ENU=Job Advert No];
+                SourceExpr=JobAdvertNo;
+                OnLookup=BEGIN
+                           GrJobAdvert.RESET;
+                           CLEAR(GfJobAdvertList);
+                           GfJobAdvertList.SETTABLEVIEW(GrJobAdvert);
+                           GfJobAdvertList.LOOKUPMODE(TRUE);
+                           IF GfJobAdvertList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfJobAdvertList.GETRECORD(GrJobAdvert);
+                             Rec.JobAdvertNo := GrJobAdvert."No.";
+                             Rec.JobAdvertLineNo := GrJobAdvert."Line No.";
+                             Rec.CALCFIELDS(Rec.JobAdvertDescr);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000011;2;Field  ;
+                Name=JobAdvertLineNo;
+                CaptionML=[DEU=auf Stellenausschreibung Zeile Nr.;
+                           ENU=Job Advert LineNo];
+                SourceExpr=JobAdvertLineNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.JobAdvertDescr);
+                           END;
+
+                OnLookup=BEGIN
+                           GrJobAdvert.RESET;
+                           IF Rec.JobAdvertNo <> '' THEN BEGIN
+                             GrJobAdvert.SETRANGE(GrJobAdvert."No.",Rec.JobAdvertNo);
+                           END;
+                           CLEAR(GfJobAdvertList);
+                           GfJobAdvertList.SETTABLEVIEW(GrJobAdvert);
+                           GfJobAdvertList.LOOKUPMODE(TRUE);
+                           IF GfJobAdvertList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfJobAdvertList.GETRECORD(GrJobAdvert);
+                             Rec.JobAdvertNo := GrJobAdvert."No.";
+                             Rec.JobAdvertLineNo := GrJobAdvert."Line No.";
+                             Rec.CALCFIELDS(Rec.JobAdvertDescr);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000010;2;Field  ;
+                Name=JobAdvertDescr;
+                CaptionML=[DEU=auf Stellenausschreibung Beschreibung;
+                           ENU=Job Advert Descr];
+                SourceExpr=JobAdvertDescr;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000009;2;Field  ;
+                Name=SpeculativeJobDescrNo;
+                CaptionML=[DEU=Initiativ-Bewerbung auf Stellenbeschreibung Nr.;
+                           ENU=Speculative Job Descr No];
+                SourceExpr=SpeculativeJobDescrNo;
+                OnValidate=BEGIN
+                             IF Rec.SpeculativeJobDescrNo = '' THEN BEGIN
+                               Rec.SpeculativeJobDescrLineNo := 0;
+                               Rec.CALCFIELDS(Rec.SpeculativeJobDescrDescr);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Job;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'SpeculativeJobDescrNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.SpeculativeJobDescrNo := GrProperty."No.";
+                             Rec.SpeculativeJobDescrLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.SpeculativeJobDescrDescr);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000008;2;Field  ;
+                Name=SpeculativeJobDescrLineNo;
+                CaptionML=[DEU=Initiativ-Bewerbung auf Stellenbeschreibung Zeile Nr.;
+                           ENU=Speculative Job Descr LineNo];
+                SourceExpr=SpeculativeJobDescrLineNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.SpeculativeJobDescrDescr);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Job;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'SpeculativeJobDescrNo',Rec.SpeculativeJobDescrNo,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.SpeculativeJobDescrNo := GrProperty."No.";
+                             Rec.SpeculativeJobDescrLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.SpeculativeJobDescrDescr);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000007;2;Field  ;
+                Name=SpeculativeJobDescrDescr;
+                CaptionML=[DEU=Initiativ-Bewerbung auf Stellenbeschreibung Beschreibung;
+                           ENU=Speculative Job Descr Descr];
+                SourceExpr=SpeculativeJobDescrDescr;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1113500058;2;Field  ;
+                Name=EntryType;
+                CaptionML=[DEU=Erfassungsart;
+                           ENU=Entry Type];
+                SourceExpr=EntryType;
+                ImplicitType=Option }
+
+    { 1113500070;2;Field  ;
+                Name=EntryDate;
+                CaptionML=[DEU=Datum Eingang;
+                           ENU=Entry Date];
+                SourceExpr=EntryDate;
+                ImplicitType=Date }
+
+    { 1113500059;2;Field  ;
+                Name=SufficiencyDocuments;
+                CaptionML=[DEU=VollstÑndigkeit Unterlagen;
+                           ENU=Sufficiency Documents];
+                SourceExpr=SufficiencyDocuments;
+                ImplicitType=Option }
+
+    { 1113500115;2;Field  ;
+                Name=MissingDocuments;
+                CaptionML=[DEU=fehlende Unterlagen;
+                           ENU=Missing Documents];
+                SourceExpr=MissingDocuments;
+                ImplicitType=Text50 }
+
+    { 1113500047;2;Field  ;
+                Name=WorkflowNo;
+                CaptionML=[DEU=Workflow Nr.;
+                           ENU=Workflow No];
+                SourceExpr=WorkflowNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.WorkflowDescr);
+                             FillEmplApplLine;
+                           END;
+
+                OnLookup=BEGIN
+                           GrWorkflow.RESET;
+                           CLEAR(GfWorkflowList);
+                           GfWorkflowList.SETTABLEVIEW(GrWorkflow);
+                           GfWorkflowList.LOOKUPMODE(TRUE);
+                           IF GfWorkflowList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfWorkflowList.GETRECORD(GrWorkflow);
+                             Rec.WorkflowNo := GrWorkflow.WorkflowNo;
+                             Rec.CALCFIELDS(Rec.WorkflowDescr);
+                             FillEmplApplLine;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500097;2;Field  ;
+                Name=WorkflowDescr;
+                CaptionML=[DEU=Workflow Beschreibung;
+                           ENU=Workflow Descr];
+                SourceExpr=WorkflowDescr;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000014;2;Field  ;
+                Name=Comment;
+                CaptionML=[DEU=Kommentar;
+                           ENU=Comment];
+                SourceExpr=Comment;
+                ImplicitType=Text250 }
+
+    { 1000000083;2;Field  ;
+                Name=EmployeeGroupAuthorization;
+                CaptionML=[DEU=Personal-Gruppe Berechtigung;
+                           ENU=EmployeeGroupAuthorization];
+                SourceExpr=EmployeeGroupAuthorization;
+                ImplicitType=Code20 }
+
+    { 1113500111;1;Group  ;
+                CaptionML=[DEU=Bewerber;
+                           ENU=Applicant];
+                GroupType=Group }
+
+    { 1000000056;2;Field  ;
+                Name=OurInterestEngAssLevelNo;
+                CaptionML=[DEU=Unser Interesse an Personaleinstellung Bewertungsgrad Nr.;
+                           ENU=Our Interest Engage Ass Level No];
+                SourceExpr=OurInterestEngAssLevelNo;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             IF Rec.OurInterestEngAssLevelNo = '' THEN BEGIN
+                               Rec.OurInterestEngAssLevelLineNo := 0;
+                               Rec.CALCFIELDS(Rec.OurInterestEngAssLevelDescr);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"Assessment Level";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'OurInterestEngAssLevelNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.OurInterestEngAssLevelNo := GrProperty."No.";
+                             Rec.OurInterestEngAssLevelLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.OurInterestEngAssLevelDescr);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000063;2;Field  ;
+                Name=OurInterestEngAssLevelLineNo;
+                CaptionML=[DEU=Unser Interesse an Personaleinstellung Zeile Nr.;
+                           ENU=Our Interest Engage Ass Level LineNo];
+                SourceExpr=OurInterestEngAssLevelLineNo;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.OurInterestEngAssLevelDescr);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"Assessment Level";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'OurInterestEngAssLevelNo',Rec.OurInterestEngAssLevelNo,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.OurInterestEngAssLevelNo := GrProperty."No.";
+                             Rec.OurInterestEngAssLevelLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.OurInterestEngAssLevelDescr);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000064;2;Field  ;
+                Name=OurInterestEngAssLevelDescr;
+                CaptionML=[DEU=Unser Interesse an Personaleinstellung Beschreibung;
+                           ENU=Our Interest Engage Ass Level Descr];
+                SourceExpr=OurInterestEngAssLevelDescr;
+                Visible=FALSE;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000080;2;Field  ;
+                Name=Specialist;
+                CaptionML=[DEU=Experte;
+                           ENU=Specialist];
+                SourceExpr=Specialist;
+                ImplicitType=Boolean }
+
+    { 1000000023;2;Field  ;
+                Name=AptitudeDegreeAssLevelNo;
+                CaptionML=[DEU=Eignungsgrad Bewertungsgrad Nr.;
+                           ENU=Aptitude Degree Ass Level No];
+                SourceExpr=AptitudeDegreeAssLevelNo;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             IF Rec.AptitudeDegreeAssLevelNo = '' THEN BEGIN
+                               Rec.AptitudeDegreeAssLevelLineNo := 0;
+                               Rec.CALCFIELDS(Rec.AptitudeDegreeAssLevelDescr);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"Assessment Level";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'AptitudeDegreeAssLevelNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.AptitudeDegreeAssLevelNo := GrProperty."No.";
+                             Rec.AptitudeDegreeAssLevelLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.AptitudeDegreeAssLevelDescr);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000024;2;Field  ;
+                Name=AptitudeDegreeAssLevelLineNo;
+                CaptionML=[DEU=Eignungsgrad Bewertungsgrad Zeile Nr.;
+                           ENU=Aptitude Degree Ass Level LineNo];
+                SourceExpr=AptitudeDegreeAssLevelLineNo;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.AptitudeDegreeAssLevelDescr);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"Assessment Level";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'AptitudeDegreeAssLevelNo',Rec.AptitudeDegreeAssLevelNo,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.AptitudeDegreeAssLevelNo := GrProperty."No.";
+                             Rec.AptitudeDegreeAssLevelLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.AptitudeDegreeAssLevelDescr);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000025;2;Field  ;
+                Name=AptitudeDegreeAssLevelDescr;
+                CaptionML=[DEU=Eignungsgrad Bewertungsgrad Beschreibung;
+                           ENU=Aptitude Degree Ass Level Descr];
+                SourceExpr=AptitudeDegreeAssLevelDescr;
+                Visible=FALSE;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000026;2;Field  ;
+                Name=FulfillRequiredQualification;
+                CaptionML=[DEU=ErfÅllungsgrad erforderliche Qualifikation Prozent;
+                           ENU=Fulfill Required Qualification];
+                SourceExpr=FulfillRequiredQualification;
+                ImplicitType=Option }
+
+    { 1000000027;2;Field  ;
+                Name=FulfillAdvantageQualification;
+                CaptionML=[DEU=ErfÅllungsgrad vorteilhafte Qualifikation Prozent;
+                           ENU=Fulfill Advantage Qualification];
+                SourceExpr=FulfillAdvantageQualification;
+                ImplicitType=Option }
+
+    { 1000000069;2;Field  ;
+                Name=CurrentEmplStatus;
+                CaptionML=[DEU=aktueller BeschÑftigungsstatus;
+                           ENU=Current Empl Status];
+                SourceExpr=CurrentEmplStatus;
+                ImplicitType=Option }
+
+    { 1000000068;2;Field  ;
+                Name=CurrentEmplCompanyName;
+                CaptionML=[DEU=aktueller Arbeitgeber Firmenname;
+                           ENU=Current Empl Company Name];
+                SourceExpr=CurrentEmplCompanyName;
+                ImplicitType=Text50 }
+
+    { 1000000067;2;Field  ;
+                Name=CurrentEmplEnterprDescr;
+                CaptionML=[DEU=aktueller Arbeitgeber Unternehmensbeschreibung;
+                           ENU=Current Empl Enterpr Descr];
+                SourceExpr=CurrentEmplEnterprDescr;
+                ImplicitType=Text50 }
+
+    { 1000000066;2;Field  ;
+                Name=SeekingWorkSince;
+                CaptionML=[DEU=arbeitssuchend seit;
+                           ENU=Seeking Work Since];
+                SourceExpr=SeekingWorkSince;
+                ImplicitType=Date }
+
+    { 1000000065;2;Field  ;
+                Name=NoticedToLeaveToDate;
+                CaptionML=[DEU=gekÅndigt zum Datum;
+                           ENU=Noticed To Leave To Date];
+                SourceExpr=NoticedToLeaveToDate;
+                ImplicitType=Date }
+
+    { 1000000022;2;Field  ;
+                Name=DesiredSalaryYearly;
+                CaptionML=[DEU=gewÅnschtes Jahresentgelt;
+                           ENU=Desired Salary Yearly];
+                SourceExpr=DesiredSalaryYearly;
+                ImplicitType=Decimal }
+
+    { 1000000028;2;Field  ;
+                Name=DesiredSalaryMonthly;
+                CaptionML=[DEU=gewÅnschtes Monatsentgelt;
+                           ENU=Desired Salary Monthly];
+                SourceExpr=DesiredSalaryMonthly;
+                ImplicitType=Decimal }
+
+    { 1113500159;2;Field  ;
+                Name=SpecialRequestsByApplicant;
+                CaptionML=[DEU=SonderwÅnsche des Bewerbers;
+                           ENU=Special Requests By Applicant];
+                SourceExpr=SpecialRequestsByApplicant;
+                ImplicitType=Text50 }
+
+    { 1113500158;2;Field  ;
+                Name=RestrictionsByApplicant;
+                CaptionML=[DEU=EinschrÑnkungen des Bewerbers;
+                           ENU=Restrictions By Applicant];
+                SourceExpr=RestrictionsByApplicant;
+                ImplicitType=Text50 }
+
+    { 1113500026;2;Field  ;
+                Name=LockFlag;
+                CaptionML=[DEU=Sperrvermerk;
+                           ENU=Lock Flag];
+                SourceExpr=LockFlag;
+                ImplicitType=Boolean }
+
+    { 1113500157;2;Field  ;
+                Name=EarliestEmploymentDate;
+                CaptionML=[DEU=frÅhestmîgliches Eintrittsdatum;
+                           ENU=Earliest Employment Date];
+                SourceExpr=EarliestEmploymentDate;
+                ImplicitType=Date }
+
+    { 1113500156;2;Field  ;
+                Name=Mobility;
+                CaptionML=[DEU=Reisebereitschaft;
+                           ENU=Mobility];
+                SourceExpr=Mobility;
+                ImplicitType=Option }
+
+    { 1000000021;1;Group  ;
+                CaptionML=[DEU=Verwaltung;
+                           ENU=Administration];
+                GroupType=Group }
+
+    { 1000000029;2;Field  ;
+                Name=CommApplPriority1No;
+                CaptionML=[DEU=Kommunikation Bewerber PrioritÑt 1 Nr.;
+                           ENU=Comm Appl Priority1 No];
+                SourceExpr=CommApplPriority1No;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             IF Rec.CommApplPriority1No = '' THEN BEGIN
+                               Rec.CommApplPriority1LineNo := 0;
+                               Rec.CALCFIELDS(Rec.CommApplPriority1Descr);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"General Info";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'CommApplPriority1No','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.CommApplPriority1No := GrProperty."No.";
+                             Rec.CommApplPriority1LineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.CommApplPriority1Descr);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000030;2;Field  ;
+                Name=CommApplPriority1LineNo;
+                CaptionML=[DEU=Kommunikation Bewerber PrioritÑt 1 Zeile Nr.;
+                           ENU=Comm Appl Priority1 LineNo];
+                SourceExpr=CommApplPriority1LineNo;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.CommApplPriority1Descr);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"General Info";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'CommApplPriority1No',Rec.CommApplPriority1No,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.CommApplPriority1No := GrProperty."No.";
+                             Rec.CommApplPriority1LineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.CommApplPriority1Descr);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000031;2;Field  ;
+                Name=CommApplPriority1Descr;
+                CaptionML=[DEU=Kommunikation Bewerber PrioritÑt 1 Beschreibung;
+                           ENU=Comm Appl Priority1 Descr];
+                SourceExpr=CommApplPriority1Descr;
+                Visible=FALSE;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000032;2;Field  ;
+                Name=CommApplPriority2No;
+                CaptionML=[DEU=Kommunikation Bewerber PrioritÑt 2 Nr.;
+                           ENU=Comm Appl Priority2 No];
+                SourceExpr=CommApplPriority2No;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             IF Rec.CommApplPriority2No = '' THEN BEGIN
+                               Rec.CommApplPriority2LineNo := 0;
+                               Rec.CALCFIELDS(Rec.CommApplPriority2Descr);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"General Info";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'CommApplPriority2No','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.CommApplPriority2No := GrProperty."No.";
+                             Rec.CommApplPriority2LineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.CommApplPriority2Descr);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000033;2;Field  ;
+                Name=CommApplPriority2LineNo;
+                CaptionML=[DEU=Kommunikation Bewerber PrioritÑt 2 Zeile Nr.;
+                           ENU=Comm Appl Priority2 LineNo];
+                SourceExpr=CommApplPriority2LineNo;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.CommApplPriority2Descr);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"General Info";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'CommApplPriority2No',Rec.CommApplPriority2No,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.CommApplPriority2No := GrProperty."No.";
+                             Rec.CommApplPriority2LineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.CommApplPriority2Descr);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000034;2;Field  ;
+                Name=CommApplPriority2Descr;
+                CaptionML=[DEU=Kommunikation Bewerber PrioritÑt 2 Beschreibung;
+                           ENU=Comm Appl Priority2 Descr];
+                SourceExpr=CommApplPriority2Descr;
+                Visible=FALSE;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000035;2;Field  ;
+                Name=CommApplPriority3No;
+                CaptionML=[DEU=Kommunikation Bewerber PrioritÑt 3 Nr.;
+                           ENU=Comm Appl Priority3 No];
+                SourceExpr=CommApplPriority3No;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             IF Rec.CommApplPriority3No = '' THEN BEGIN
+                               Rec.CommApplPriority3LineNo := 0;
+                               Rec.CALCFIELDS(Rec.CommApplPriority3Descr);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"General Info";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'CommApplPriority3No','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.CommApplPriority3No := GrProperty."No.";
+                             Rec.CommApplPriority3LineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.CommApplPriority3Descr);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000036;2;Field  ;
+                Name=CommApplPriority3LineNo;
+                CaptionML=[DEU=Kommunikation Bewerber PrioritÑt 3 Zeile Nr.;
+                           ENU=Comm Appl Priority3 LineNo];
+                SourceExpr=CommApplPriority3LineNo;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.CommApplPriority3Descr);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"General Info";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'CommApplPriority3No',Rec.CommApplPriority3No,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.CommApplPriority3No := GrProperty."No.";
+                             Rec.CommApplPriority3LineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.CommApplPriority3Descr);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000037;2;Field  ;
+                Name=CommApplPriority3Descr;
+                CaptionML=[DEU=Kommunikation Bewerber PrioritÑt 3 Beschreibung;
+                           ENU=Comm Appl Priority3 Descr];
+                SourceExpr=CommApplPriority3Descr;
+                Visible=FALSE;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000020;2;Field  ;
+                Name=CorrespondProcessEmplNo;
+                CaptionML=[DEU=Korrespondenz Sachbearbeiter Personal Nr.;
+                           ENU=Correspond Process EmplNo];
+                SourceExpr=CorrespondProcessEmplNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.CorrespondProcessEmplName);
+                           END;
+
+                OnLookup=BEGIN
+                           CLEAR(GfEmployeeList1TM);
+                           GfEmployeeList1TM.Def(TRUE,TRUE,FALSE,FALSE);
+                           GfEmployeeList1TM.LOOKUPMODE(TRUE);
+                           IF GfEmployeeList1TM.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfEmployeeList1TM.GETRECORD(GrEmployee);
+                             Rec.CorrespondProcessEmplNo := GrEmployee."No.";
+                             Rec.CALCFIELDS(Rec.CorrespondProcessEmplName);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000019;2;Field  ;
+                Name=CorrespondProcessEmplName;
+                CaptionML=[DEU=Korrespondenz Sachbearbeiter Personal Name;
+                           ENU=Correspond Process EmplName];
+                SourceExpr=CorrespondProcessEmplName;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1000000018;2;Field  ;
+                Name=CorrespondSignLeftEmplNo;
+                CaptionML=[DEU=Korrespondenz Unterzeichner links Personal Nr.;
+                           ENU=Correspond Sign Left EmplNo];
+                SourceExpr=CorrespondSignLeftEmplNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.CorrespondSignLeftEmplName);
+                           END;
+
+                OnLookup=BEGIN
+                           CLEAR(GfEmployeeList1TM);
+                           GfEmployeeList1TM.Def(TRUE,TRUE,FALSE,FALSE);
+                           GfEmployeeList1TM.LOOKUPMODE(TRUE);
+                           IF GfEmployeeList1TM.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfEmployeeList1TM.GETRECORD(GrEmployee);
+                             Rec.CorrespondSignLeftEmplNo := GrEmployee."No.";
+                             Rec.CALCFIELDS(Rec.CorrespondSignLeftEmplName);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000017;2;Field  ;
+                Name=CorrespondSignLeftEmplName;
+                CaptionML=[DEU=Korrespondenz Unterzeichner links Personal Name;
+                           ENU=Correspond Sign Left EmplName];
+                SourceExpr=CorrespondSignLeftEmplName;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1000000016;2;Field  ;
+                Name=CorrespondSignRightEmplNo;
+                CaptionML=[DEU=Korrespondenz Unterzeichner rechts Personal Nr.;
+                           ENU=Correspond Sign Right EmplNo];
+                SourceExpr=CorrespondSignRightEmplNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.CorrespondSignRightEmplName);
+                           END;
+
+                OnLookup=BEGIN
+                           CLEAR(GfEmployeeList1TM);
+                           GfEmployeeList1TM.Def(TRUE,TRUE,FALSE,FALSE);
+                           GfEmployeeList1TM.LOOKUPMODE(TRUE);
+                           IF GfEmployeeList1TM.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfEmployeeList1TM.GETRECORD(GrEmployee);
+                             Rec.CorrespondSignRightEmplNo := GrEmployee."No.";
+                             Rec.CALCFIELDS(Rec.CorrespondSignRightEmplName);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000015;2;Field  ;
+                Name=CorrespondSignRightEmplName;
+                CaptionML=[DEU=Korrespondenz Unterzeichner rechts Personal Name;
+                           ENU=Correspond Sign Right EmplName];
+                SourceExpr=CorrespondSignRightEmplName;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1113500177;1;Group  ;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                GroupType=Group }
+
+    { 1000000013;2;Field  ;
+                Name=CurrentProcessingStatus;
+                CaptionML=[DEU=aktueller Status Bearbeitung;
+                           ENU=Current Processing Status];
+                SourceExpr=CurrentProcessingStatus;
+                ImplicitType=Option }
+
+    { 1000000038;2;Field  ;
+                Name=CurrentProcessingStatusPerDate;
+                CaptionML=[DEU=aktueller Status Bearbeitung per Datum;
+                           ENU=Current Processing Status Per Date];
+                SourceExpr=CurrentProcessingStatusPerDate;
+                ImplicitType=Date }
+
+    { 1000000039;2;Field  ;
+                Name=WhereIsTheProcessEmplGrpNo;
+                CaptionML=[DEU=wo liegt der Vorgang aktuell / Personal Gruppe Nr.;
+                           ENU=Employee Group No];
+                SourceExpr=WhereIsTheProcessEmplGrpNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.WhereIsTheProcessEmplGrpDescr);
+                           END;
+
+                OnLookup=BEGIN
+                           GrEmplGroup.RESET;
+                           CLEAR(GfEmplGroupList);
+                           GfEmplGroupList.SETTABLEVIEW(GrEmplGroup);
+                           GfEmplGroupList.LOOKUPMODE(TRUE);
+                           IF GfEmplGroupList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfEmplGroupList.GETRECORD(GrEmplGroup);
+                             Rec.WhereIsTheProcessEmplGrpNo := GrEmplGroup.EmployeeGroupNo;
+                             Rec.CALCFIELDS(Rec.WhereIsTheProcessEmplGrpDescr);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000040;2;Field  ;
+                Name=WhereIsTheProcessEmplGrpDescr;
+                CaptionML=[DEU=wo liegt der Vorgang aktuell / Personal Gruppe Beschreibung;
+                           ENU=Employee Group Descr];
+                SourceExpr=WhereIsTheProcessEmplGrpDescr;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1000000041;2;Field  ;
+                Name=WhereIsTheProcessFromWhen;
+                CaptionML=[DEU=wo liegt der Vorgang aktuell / seit wann;
+                           ENU=Where Is The Process From When];
+                SourceExpr=WhereIsTheProcessFromWhen;
+                ImplicitType=Date }
+
+    { 1000000042;2;Field  ;
+                Name=CurrentTendencyAssLevelNo;
+                CaptionML=[DEU=aktuelle Tendenz Bewertungsgrad Nr.;
+                           ENU=Current Tendency Ass Level No];
+                SourceExpr=CurrentTendencyAssLevelNo;
+                OnValidate=BEGIN
+                             IF Rec.CurrentTendencyAssLevelNo = '' THEN BEGIN
+                               Rec.CurrentTendencyAssLevelLineNo := 0;
+                               Rec.CALCFIELDS(Rec.CurrentTendencyAssLevelDescr);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"Assessment Level";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'CurrentTendencyAssLevelNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.CurrentTendencyAssLevelNo := GrProperty."No.";
+                             Rec.CurrentTendencyAssLevelLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.CurrentTendencyAssLevelDescr);
+                             Rec.CurrentTendencyPerDate := TODAY;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000043;2;Field  ;
+                Name=CurrentTendencyAssLevelLineNo;
+                CaptionML=[DEU=aktuelle Tendenz Bewertungsgrad Zeile Nr.;
+                           ENU=Current Tendency Ass Level LineNo];
+                SourceExpr=CurrentTendencyAssLevelLineNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.CurrentTendencyAssLevelDescr);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"Assessment Level";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'CurrentTendencyAssLevelNo',Rec.CurrentTendencyAssLevelNo,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.CurrentTendencyAssLevelNo := GrProperty."No.";
+                             Rec.CurrentTendencyAssLevelLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.CurrentTendencyAssLevelDescr);
+                             Rec.CurrentTendencyPerDate := TODAY;
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000044;2;Field  ;
+                Name=CurrentTendencyAssLevelDescr;
+                CaptionML=[DEU=aktuelle Tendenz Bewertungsgrad Beschreibung;
+                           ENU=Current Tendency Ass Level Descr];
+                SourceExpr=CurrentTendencyAssLevelDescr;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000045;2;Field  ;
+                Name=CurrentTendencyPerDate;
+                CaptionML=[DEU=aktuelle Tendenz per Datum;
+                           ENU=Current Tendency Per Date];
+                SourceExpr=CurrentTendencyPerDate;
+                ImplicitType=Date }
+
+    { 1000000046;2;Field  ;
+                Name=DateReminder;
+                CaptionML=[DEU=Datum Wiedervorlage;
+                           ENU=Date Reminder];
+                SourceExpr=DateReminder;
+                ImplicitType=Date }
+
+    { 1000000048;2;Field  ;
+                Name=DeciderEngagementEmplNo;
+                CaptionML=[DEU=Entscheider Einstellung Personal Nr.;
+                           ENU=Decider Engagement EmplNo];
+                SourceExpr=DeciderEngagementEmplNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.DeciderEngagementEmplName);
+                           END;
+
+                OnLookup=BEGIN
+                           CLEAR(GfEmployeeList1TM);
+                           GfEmployeeList1TM.Def(TRUE,TRUE,FALSE,FALSE);
+                           GfEmployeeList1TM.LOOKUPMODE(TRUE);
+                           IF GfEmployeeList1TM.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfEmployeeList1TM.GETRECORD(GrEmployee);
+                             Rec.DeciderEngagementEmplNo := GrEmployee."No.";
+                             Rec.CALCFIELDS(Rec.DeciderEngagementEmplName);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000049;2;Field  ;
+                Name=DeciderEngagementEmplName;
+                CaptionML=[DEU=Entscheider Einstellung Personal Name;
+                           ENU=Decider Engagement EmplName];
+                SourceExpr=DeciderEngagementEmplName;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1000000050;2;Field  ;
+                Name=DateEngagement;
+                CaptionML=[DEU=Datum Einstellung;
+                           ENU=Date Engagement];
+                SourceExpr=DateEngagement;
+                ImplicitType=Date }
+
+    { 1000000051;2;Field  ;
+                Name=DeciderRejectionEmplNo;
+                CaptionML=[DEU=Entscheider Absage Personal Nr.;
+                           ENU=Decider Rejection EmplNo];
+                SourceExpr=DeciderRejectionEmplNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.DeciderRejectionEmplName);
+                           END;
+
+                OnLookup=BEGIN
+                           CLEAR(GfEmployeeList1TM);
+                           GfEmployeeList1TM.Def(TRUE,TRUE,FALSE,FALSE);
+                           GfEmployeeList1TM.LOOKUPMODE(TRUE);
+                           IF GfEmployeeList1TM.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfEmployeeList1TM.GETRECORD(GrEmployee);
+                             Rec.DeciderRejectionEmplNo := GrEmployee."No.";
+                             Rec.CALCFIELDS(Rec.DeciderRejectionEmplName);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000052;2;Field  ;
+                Name=DeciderRejectionEmplName;
+                CaptionML=[DEU=Entscheider Absage Personal Name;
+                           ENU=Decider Rejection EmplName];
+                SourceExpr=DeciderRejectionEmplName;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1000000053;2;Field  ;
+                Name=RejectionByApplicant;
+                CaptionML=[DEU=Absage durch Bewerber;
+                           ENU=Rejection By Applicant];
+                SourceExpr=RejectionByApplicant;
+                ImplicitType=Boolean }
+
+    { 1000000054;2;Field  ;
+                Name=ReasonRejectionByApplicant;
+                CaptionML=[DEU=BegrÅndung Absage durch Bewerber;
+                           ENU=Reason Rejection By Applicant];
+                SourceExpr=ReasonRejectionByApplicant;
+                ImplicitType=Text50 }
+
+    { 1000000070;2;Field  ;
+                Name=RejectionWithArchiving;
+                CaptionML=[DEU=Absage mit Archivierung;
+                           ENU=Rejection With Archiving];
+                SourceExpr=RejectionWithArchiving;
+                ImplicitType=Boolean }
+
+    { 1000000071;2;Field  ;
+                Name=DateRejection;
+                CaptionML=[DEU=Datum Absage;
+                           ENU=Date Rejection];
+                SourceExpr=DateRejection;
+                ImplicitType=Date }
+
+    { 1000000055;2;Field  ;
+                Name=ProcessFinished;
+                CaptionML=[DEU=Vorgang beendet;
+                           ENU=Process Finished];
+                SourceExpr=ProcessFinished;
+                ImplicitType=Boolean }
+
+    { 1000000001;1;Part   ;
+                Name=EmployeeCGPGroupList;
+                CaptionML=[DEU=Kompetenz/Ziel/Potenzial-Gruppen;
+                           ENU=Competence/Goal/Potential-Groups];
+                SubPageLink=Employee No.=FIELD(Employee No.);
+                PagePartID=Page5056779;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1000000002;1;Part   ;
+                Name=EmployeePropGroupList;
+                CaptionML=[DEU=Eigenschaft-Gruppen;
+                           ENU=Property-Groups];
+                SubPageLink=Employee No.=FIELD(Employee No.);
+                PagePartID=Page5056782;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1000000074;1;Field  ;
+                Name=<GtDropZone>;
+                CaptionML=[DEU=<GtDropZone>;
+                           ENU=<GtDropZone>];
+                SourceExpr=GtDropZone;
+                Visible=GbDropZone;
+                ControlAddIn=[TempVision.TMDropZoneAddIn;PublicKeyToken=60ed58f55324b200];
+                OnControlAddIn=VAR
+                                 LoSource@1000000003 : 'EmplControl,EmplControlAdditive,SpecialProp,Application,Property';
+                                 LoRecPointer@1000000002 : 'EmplControl,EmplControlAdditive';
+                               BEGIN
+                                 FileDropped(Index, Data);
+                               END;
+
+                ImplicitType=Text1024 }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList1TM@1000000041 : Page 5056800;
+      GfEmployeeCard@1000000019 : Page 5056366;
+      GfEmplCardAppl@1113500090 : Page 5056784;
+      GfEmplApplLineList@1000000028 : Page 5056725;
+      GfEmplGroupList@1000000034 : Page 5056768;
+      GfEmplAssCard@1000000002 : Page 5056705;
+      GfMatchEmplJobCGPPList@1000000027 : Page 5056786;
+      GfDimCodeList@1113500049 : Page 5056394;
+      GfDimValueList@1113500010 : Page 5056250;
+      GfPropertyList@1000000013 : Page 5056361;
+      GfJobAdvertList@1113500108 : Page 5056501;
+      GfWorkflowList@1000000029 : Page 5056724;
+      GfTextProcList@1000000010 : Page 5056362;
+      GfCopyTo@1113500015 : Page 5056503;
+      GfHireEmployee@1000000048 : Page 5056843;
+      Gu3TAutoMgt@1000000017 : Codeunit 419;
+      GuMail@1000000014 : Codeunit 397;
+      GuStdServices@1113500018 : Codeunit 5056250;
+      GuApplServices@1113500102 : Codeunit 5056255;
+      GrBLOBRef@1000000015 : Record 99008535;
+      GrEmployee@1113500096 : Record 5056260;
+      GrEmployee1@1113500095 : Record 5056260;
+      GrSetupTM@1113500099 : Record 5056275;
+      GrUserLineTM@1113500100 : Record 5056261;
+      GrDimCode@1113500093 : Record 5056270;
+      GrDimValue@1113500092 : Record 5056315;
+      GrCGPGroup@1113500104 : Record 5056273;
+      GrProperty@1113500014 : Record 5056400;
+      GrProperty1@1113500013 : Record 5056400;
+      GrJobAdvert@1113500107 : Record 5056424;
+      GrEmplControl@1113500012 : Record 5056317;
+      GrEmplControl1@1113500011 : Record 5056317;
+      GrEmplControlAdditive@1000000046 : Record 5056276;
+      GrEmplAppl@1113500091 : Record 5056404;
+      GrEmplApplLine@1000000031 : Record 5056405;
+      GrEmplGroup@1000000033 : Record 5056331;
+      GrWorkflow@1000000030 : Record 5056406;
+      GrWorkflowLine@1000000032 : Record 5056435;
+      GrTextProc@1000000009 : Record 5056418;
+      GrTextProcLine@1000000001 : Record 5056421;
+      TgText001@1000000006 : TextConst 'DEU=AN;ENU=AT';
+      TgText011@1000000037 : TextConst 'DEU=Keine DatensÑtze gefunden;ENU=No Records found';
+      TgText040@1000000005 : TextConst 'DEU=Mîchten Sie eine Kompetenz-Gruppe zu diesem Bewerber erstellen?;ENU=Do you want to create a Competence-Group to this Applicant?';
+      TgText041@1000000007 : TextConst 'DEU=ZulÑssige LÑnge der Nummer Åberschritten;ENU=Number too long';
+      TgText042@1000000008 : TextConst 'DEU=Bewerbung;ENU=Application';
+      TgText043@1000000039 : TextConst 'DEU=Mîchten Sie diesen Bewerber/Mitarbeiter inkl. aller dazugehîriger Daten wirklich lîschen?;ENU=Are you sure you want to delete this Applicant/Employee including all related data?';
+      TgText044@1000000040 : TextConst 'DEU=Stammsatz gelîscht;ENU=Master Record deleted';
+      TgText045@1000000045 : TextConst 'DEU=Mîchten Sie diese Bewerbung wirklich lîschen?;ENU=Are you sure you want to delete this application?';
+      TgText046@1000000044 : TextConst 'DEU=Bewerbung gelîscht;ENU=Application deleted';
+      TgText050@1113500050 : TextConst 'DEU=TEMP;ENU=TEMP';
+      TgText051@1113500086 : TextConst 'DEU=Vorlage anwenden;ENU=Apply template';
+      TgText052@1113500087 : TextConst 'DEU=Soll das Dokument dem Bewerber angehangen werden?;ENU=Should this document be attached to the Applicant?';
+      TgText100@1113500016 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+      TgError001@1000000049 : TextConst 'DEU=Personalnummer existiert bereits!;ENU=EmployeeNo already exists!';
+      TgError008@1000000035 : TextConst 'DEU=Die Bewerber-Nummer %1, die automatisch vom System vorgeschlagen wurde, ist bereits im Personalstamm angelegt. Bitte prÅfen Sie die Nummernserien!;ENU=The Application-No. %1, which has been generated from the system automatically, is already existing in the Employee File Data. Please check the number-series!';
+      TgError009@1000000018 : TextConst 'DEU=DropZone/Import nur mîglich mit gÅltiger Bewerbernr. und Zeilennr.;ENU=DropZone/Import only possible with valid Applicant-No. and Line-No.';
+      TgError050@1113500051 : TextConst 'DEU=Vorlage konnte nicht geladen werden!;ENU=Template could not be loaded!';
+      TgError051@1113500052 : TextConst 'DEU=Personalnr. %1 existiert nicht!;ENU=Employee No. %1 does not exist!';
+      TgError052@1000000004 : TextConst 'DEU=Es ist zuerst eine Bewerber Nr. zu erfassen;ENU=First of all the Applicant No. has to be created';
+      TgError060@1000000043 : TextConst 'DEU=Es handelt sich hierbei um keinen Bewerber. Der Stammsatz muss Åber die Personalkarte gelîscht werden.;ENU=This is not an applicant. The master record must be deleted from the employee card.';
+      TgError998@1113500101 : TextConst 'DEU=UngÅltige Datumseingabe;ENU=Date invalid';
+      GoRelatedInformation@1000000047 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      GoPropertyType@1000000012 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      GcEmplNo@1000000003 : Code[20];
+      GiLineNo@1000000036 : Integer;
+      GtDropZone@1000000016 : Text[1024];
+      GbDropZone@1000000000 : Boolean INDATASET;
+      GcmJobDescrNo@1000000026 : ARRAY [1000] OF Code[20];
+      GimJobDescrLineNo@1000000025 : ARRAY [1000] OF Integer;
+      GnmExceedingMustHave@1000000024 : ARRAY [1000] OF Decimal;
+      GnmExceedingNiceToHave@1000000023 : ARRAY [1000] OF Decimal;
+      GnmFulfillingMustHave@1000000022 : ARRAY [1000] OF Decimal;
+      GnmFulfillingNiceToHave@1000000021 : ARRAY [1000] OF Decimal;
+      GnmGoingBelowMustHave@1000000020 : ARRAY [1000] OF Decimal;
+      GnmGoingBelowNiceToHave@1000000011 : ARRAY [1000] OF Decimal;
+      GoRelatedInformation1@1000000038 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      GbReplace@1000000042 : Boolean;
+
+    PROCEDURE Def@1000000004(PcEmplNo@1000000000 : Code[20]);
+    BEGIN
+      GcEmplNo := PcEmplNo;
+    END;
+
+    PROCEDURE Def1@1000000007(PcEmplNo@1000000000 : Code[20];PiLineNo@1000000001 : Integer);
+    BEGIN
+      GcEmplNo := PcEmplNo;
+      GiLineNo := PiLineNo;
+    END;
+
+    PROCEDURE FillEmplApplLine@1000000006();
+    VAR
+      LiLineNumber@1000000000 : Integer;
+    BEGIN
+      IF (Rec."Employee No." <> '') AND (Rec."Line No." > 0) THEN BEGIN
+        GrEmplApplLine.RESET;
+        GrEmplApplLine.SETRANGE(GrEmplApplLine."Employee No.",Rec."Employee No.");
+        GrEmplApplLine.SETRANGE(GrEmplApplLine."Application Line No.",Rec."Line No.");
+        GrEmplApplLine.SETRANGE(GrEmplApplLine.ProcessingType,GrEmplApplLine.ProcessingType::"Workflow-Attendant");
+        IF GrEmplApplLine.FIND('-') THEN BEGIN
+          GrEmplApplLine.DELETEALL;
+        END;
+        IF Rec.WorkflowNo <> '' THEN BEGIN
+          LiLineNumber := 0;
+          GrEmplApplLine.RESET;
+          GrEmplApplLine.SETRANGE(GrEmplApplLine."Employee No.",Rec."Employee No.");
+          GrEmplApplLine.SETRANGE(GrEmplApplLine."Application Line No.",Rec."Line No.");
+          IF GrEmplApplLine.FIND('-') THEN BEGIN
+            REPEAT
+              IF GrEmplApplLine."Line No." > LiLineNumber THEN BEGIN
+                LiLineNumber := GrEmplApplLine."Line No.";
+              END;
+            UNTIL GrEmplApplLine.NEXT = 0;
+          END;
+          GrWorkflowLine.RESET;
+          GrWorkflowLine.SETRANGE(GrWorkflowLine.WorkflowNo,Rec.WorkflowNo);
+          IF GrWorkflowLine.FIND('-') THEN BEGIN
+            REPEAT
+              IF LiLineNumber = 0 THEN BEGIN
+                LiLineNumber := 1;
+              END ELSE BEGIN
+                LiLineNumber := LiLineNumber + 100;
+              END;
+              GrEmplApplLine.RESET;
+              GrEmplApplLine.INIT;
+              GrEmplApplLine."Employee No." := Rec."Employee No.";
+              GrEmplApplLine."Application Line No." := Rec."Line No.";
+              GrEmplApplLine.ProcessingType := GrEmplApplLine.ProcessingType::"Workflow-Attendant";
+              GrEmplApplLine."Line No." := LiLineNumber;
+              GrEmplApplLine.INSERT;
+              GrEmplApplLine.ProcessingDate := TODAY;
+              GrEmplApplLine.ProcessingTime := TIME;
+              GrEmplApplLine.EmployeeGroupNoSender := GrWorkflowLine.EmployeeGroupNo;
+              GrEmplApplLine.MODIFY(TRUE);
+            UNTIL GrWorkflowLine.NEXT = 0;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckEmplApplLine@1000000005();
+    VAR
+      LiLineNumber@1000000000 : Integer;
+    BEGIN
+      IF (Rec."Employee No." <> '') AND (Rec."Line No." > 0) AND (Rec.WorkflowNo <> '') THEN BEGIN
+        GrEmplApplLine.RESET;
+        GrEmplApplLine.SETRANGE(GrEmplApplLine."Employee No.",Rec."Employee No.");
+        GrEmplApplLine.SETRANGE(GrEmplApplLine."Application Line No.",Rec."Line No.");
+        IF NOT GrEmplApplLine.FIND('-') THEN BEGIN
+          LiLineNumber := 0;
+          GrEmplApplLine.RESET;
+          GrEmplApplLine.SETRANGE(GrEmplApplLine."Employee No.",Rec."Employee No.");
+          GrEmplApplLine.SETRANGE(GrEmplApplLine."Application Line No.",Rec."Line No.");
+          IF GrEmplApplLine.FIND('-') THEN BEGIN
+            REPEAT
+              IF GrEmplApplLine."Line No." > LiLineNumber THEN BEGIN
+                LiLineNumber := GrEmplApplLine."Line No.";
+              END;
+            UNTIL GrEmplApplLine.NEXT = 0;
+          END;
+          GrWorkflowLine.RESET;
+          GrWorkflowLine.SETRANGE(GrWorkflowLine.WorkflowNo,Rec.WorkflowNo);
+          IF GrWorkflowLine.FIND('-') THEN BEGIN
+            REPEAT
+              IF LiLineNumber = 0 THEN BEGIN
+                LiLineNumber := 1;
+              END ELSE BEGIN
+                LiLineNumber := LiLineNumber + 100;
+              END;
+              GrEmplApplLine.RESET;
+              GrEmplApplLine.INIT;
+              GrEmplApplLine."Employee No." := Rec."Employee No.";
+              GrEmplApplLine."Application Line No." := Rec."Line No.";
+              GrEmplApplLine.ProcessingType := GrEmplApplLine.ProcessingType::"Workflow-Attendant";
+              GrEmplApplLine."Line No." := LiLineNumber;
+              GrEmplApplLine.INSERT;
+              GrEmplApplLine.ProcessingDate := TODAY;
+              GrEmplApplLine.ProcessingTime := TIME;
+              GrEmplApplLine.EmployeeGroupNoSender := GrWorkflowLine.EmployeeGroupNo;
+              GrEmplApplLine.MODIFY(TRUE);
+            UNTIL GrWorkflowLine.NEXT = 0;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE GenerateNewCodeApplicant@1000000001() RcKey : Code[20];
+    VAR
+      LcCode@1113500003 : Code[20];
+      LiCode@1113500002 : Integer;
+      LiCodeMax@1000000000 : Integer;
+      LcKey@1113500001 : Code[20];
+      LcPrefix@1113500000 : Code[2];
+    BEGIN
+      LcPrefix := GrSetupTM.ApplicantNoPrefix;
+      LcCode := '';
+      LiCode := 0;
+      LiCodeMax := 0;
+      LcKey := '';
+      GrEmplAppl.RESET;
+      IF GrEmplAppl.FIND('-') THEN BEGIN
+        REPEAT
+          IF STRLEN(LcPrefix) = 2 THEN BEGIN
+            IF STRLEN(GrEmplAppl."Employee No.") = 8 THEN BEGIN
+              IF PADSTR(GrEmplAppl."Employee No.",2) = LcPrefix THEN BEGIN
+                LcCode := COPYSTR(GrEmplAppl."Employee No.",3,6);
+                LiCode := GuStdServices.TvCodeNumeric(LcCode);
+                IF LiCode > LiCodeMax THEN BEGIN
+                  LiCodeMax := LiCode;
+                END;
+              END;
+            END;
+          END ELSE BEGIN
+            IF STRLEN(GrEmplAppl."Employee No.") = 6 THEN BEGIN
+              LcCode := GrEmplAppl."Employee No.";
+              LiCode := GuStdServices.TvCodeNumeric(LcCode);
+              IF LiCode > LiCodeMax THEN BEGIN
+                LiCodeMax := LiCode;
+              END;
+            END;
+          END;
+        UNTIL GrEmplAppl.NEXT = 0;
+      END;
+      IF LiCodeMax = 0 THEN BEGIN
+        LiCodeMax := GrSetupTM.ApplicantNoNumberSeries;
+      END;
+      LiCode := LiCodeMax + 1;
+      LcCode := FORMAT(LiCode);
+
+      IF STRLEN(LcPrefix) = 2 THEN BEGIN
+        IF STRLEN(LcCode) <= 6 THEN BEGIN
+          IF LcCode <> '' THEN BEGIN
+            IF STRLEN(LcCode) < 6 THEN BEGIN
+              WHILE STRLEN(LcCode) < 6 DO BEGIN
+                LcCode := '0' + LcCode;
+              END;
+            END;
+            LcKey := LcPrefix + LcCode;
+          END ELSE BEGIN
+            LcKey := LcPrefix + '000001';
+          END;
+        END;
+      END ELSE BEGIN
+        IF STRLEN(LcCode) <= 6 THEN BEGIN
+          IF LcCode <> '' THEN BEGIN
+            IF STRLEN(LcCode) < 6 THEN BEGIN
+              WHILE STRLEN(LcCode) < 6 DO BEGIN
+                LcCode := '0' + LcCode;
+              END;
+            END;
+            LcKey := LcCode;
+          END ELSE BEGIN
+            LcKey := '000001';
+          END;
+        END;
+      END;
+
+      IF LcKey <> '' THEN BEGIN
+        RcKey := LcKey;
+        EXIT(RcKey);
+      END;
+    END;
+
+    PROCEDURE GenerateNewCodeApplicantLine@1000000003() : Integer;
+    VAR
+      LiLineNumber@1000000001 : Integer;
+    BEGIN
+      LiLineNumber := 0;
+      IF Rec."Employee No." <> '' THEN BEGIN
+        GrEmplAppl.RESET;
+        GrEmplAppl.SETRANGE(GrEmplAppl."Employee No.",Rec."Employee No.");
+        IF GrEmplAppl.FIND('-') THEN BEGIN
+          REPEAT
+            IF GrEmplAppl."Line No." > LiLineNumber THEN BEGIN
+              LiLineNumber := GrEmplAppl."Line No.";
+            END;
+          UNTIL GrEmplAppl.NEXT = 0;
+        END;
+        LiLineNumber := LiLineNumber + 1;
+      END;
+      EXIT(LiLineNumber);
+    END;
+
+    PROCEDURE GenerateNewCodeApplProcess@1000000002() RcKey : Code[20];
+    VAR
+      LcCode@1113500003 : Code[20];
+      LiCode@1113500002 : Integer;
+      LiCodeMax@1000000000 : Integer;
+      LcKey@1113500001 : Code[20];
+      LcPrefix@1113500000 : Code[2];
+    BEGIN
+      LcPrefix := GrSetupTM.ApplProcessNoPrefix;
+
+      LcCode := '';
+      LiCode := 0;
+      LiCodeMax := 0;
+      LcKey := '';
+      GrEmplAppl.RESET;
+      GrEmplAppl.SETFILTER(GrEmplAppl.ApplicationProcessNo,'<>%1','');
+      IF GrEmplAppl.FIND('-') THEN BEGIN
+        REPEAT
+          IF STRLEN(LcPrefix) = 2 THEN BEGIN
+            IF STRLEN(GrEmplAppl.ApplicationProcessNo) = 8 THEN BEGIN
+              IF PADSTR(GrEmplAppl.ApplicationProcessNo,2) = LcPrefix THEN BEGIN
+                LcCode := COPYSTR(GrEmplAppl.ApplicationProcessNo,3,6);
+                LiCode := GuStdServices.TvCodeNumeric(LcCode);
+                IF LiCode > LiCodeMax THEN BEGIN
+                  LiCodeMax := LiCode;
+                END;
+              END;
+            END;
+          END ELSE BEGIN
+            IF STRLEN(GrEmplAppl.ApplicationProcessNo) = 8 THEN BEGIN
+              LcCode := GrEmplAppl.ApplicationProcessNo;
+              LiCode := GuStdServices.TvCodeNumeric(LcCode);
+              IF LiCode > LiCodeMax THEN BEGIN
+                LiCodeMax := LiCode;
+              END;
+            END;
+          END;
+        UNTIL GrEmplAppl.NEXT = 0;
+      END;
+      LiCode := LiCodeMax + 1;
+      LcCode := FORMAT(LiCode);
+
+      IF STRLEN(LcPrefix) = 2 THEN BEGIN
+        IF STRLEN(LcCode) <= 6 THEN BEGIN
+          IF LcCode <> '' THEN BEGIN
+            IF STRLEN(LcCode) < 6 THEN BEGIN
+              WHILE STRLEN(LcCode) < 6 DO BEGIN
+                LcCode := '0' + LcCode;
+              END;
+            END;
+            LcKey := LcPrefix + LcCode;
+          END ELSE BEGIN
+            LcKey := LcPrefix + '000001';
+          END;
+        END;
+      END ELSE BEGIN
+        IF STRLEN(LcCode) <= 8 THEN BEGIN
+          IF LcCode <> '' THEN BEGIN
+            IF STRLEN(LcCode) < 8 THEN BEGIN
+              WHILE STRLEN(LcCode) < 8 DO BEGIN
+                LcCode := '0' + LcCode;
+              END;
+            END;
+            LcKey := LcCode;
+          END ELSE BEGIN
+            LcKey := '00000001';
+          END;
+        END;
+      END;
+
+      IF LcKey <> '' THEN BEGIN
+        RcKey := LcKey;
+        EXIT(RcKey);
+      END;
+    END;
+
+    PROCEDURE ApplyWordTemplate@1140002();
+    VAR
+      WordHelper@1113500004 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Word.WordHelper" RUNONCLIENT;
+      WordApplication@1000000000 : DotNet "'Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.ApplicationClass" RUNONCLIENT;
+      WordHandler@1000000001 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Word.WordHandler" RUNONCLIENT;
+      WordDocument@1113500002 : DotNet "'Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.DocumentClass" RUNONCLIENT;
+      LtTempFileName@1000000007 : Text[260];
+      LbFlag@1000000002 : Boolean;
+      LoSource@1000000008 : 'EmplControl,EmplControlAdditive,Application,ApplicationLine,JobDescription';
+    BEGIN
+      GrSetupTM.GET('1');
+
+      CLEAR(WordDocument);
+      CLEAR(WordApplication);
+      CLEAR(WordHandler);
+
+      LtTempFileName := TgText050;
+      GrProperty.CALCFIELDS(GrProperty.AttachmentTemplateBLOB);
+      IF (GrProperty.AttachmentTemplateFilename <> '') AND (GrProperty.AttachmentTemplateBLOB.HASVALUE) THEN BEGIN
+        GrBLOBRef.Blob := GrProperty.AttachmentTemplateBLOB;
+        LtTempFileName := Gu3TAutoMgt.BLOBExport(GrBLOBRef,LtTempFileName,FALSE);
+      END;
+
+      WordApplication := WordApplication.ApplicationClass;
+      LbFlag := FALSE;
+      WordDocument := WordHelper.CallOpen(WordApplication,LtTempFileName,LbFlag,LbFlag);
+
+      GuApplServices.ReplaceWordBookmark(Rec,WordDocument);
+
+      WordHelper.CallSaveAs(WordDocument,LtTempFileName);
+      WordHandler := WordHandler.WordHandler;
+      WordDocument.ActiveWindow.Caption := TgText051;
+      WordDocument.Application.Visible := TRUE;
+      WordDocument.ActiveWindow.WindowState := 1; // 1 = wdWindowStateMaximize
+      WordDocument.Saved := TRUE;
+      WordDocument.Application.Activate;
+
+      WordHandler.WaitForDocument(WordDocument);
+      CLEAR(WordHandler);
+
+      IF CONFIRM(TgText052,TRUE) THEN BEGIN
+        LoSource := LoSource::Application;
+        GuApplServices.FillApplyWordTemplate(LtTempFileName,LoSource,GrEmplControl,GrEmplControlAdditive,
+          Rec,GrEmplApplLine,GrProperty,GoRelatedInformation);
+        CurrPage.UPDATE;
+      END;
+
+      CLEAR(WordDocument);
+      CLEAR(WordApplication);
+      Gu3TAutoMgt.DeleteClientFile(LtTempFileName);
+    END;
+
+    PROCEDURE ApplyOutlookTemplate@1000000000();
+    BEGIN
+      GuApplServices.ReplaceOutlookString(Rec,GrTextProc."No.");
+    END;
+
+    PROCEDURE FileDropped@1000000008(PiIndex@1000000000 : Integer;PtData@1000000001 : Text);
+    VAR
+      LoSource@1000000003 : 'EmplControl,EmplControlAdditive,SpecialProp,Application,Property';
+      LoRecPointer@1000000002 : 'EmplControl,EmplControlAdditive';
+    BEGIN
+      LoSource := LoSource::Application;
+      GuApplServices.FillDropZone(PtData,LoSource,LoRecPointer,GrEmplControl,GrEmplControlAdditive,Rec,GrProperty,GoRelatedInformation);
+      //XXX GuApplServices.FillDropZoneJS(PtData,LoSource,LoRecPointer,GrEmplControl,GrEmplControlAdditive,Rec,GrProperty,GoRelatedInformation);
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

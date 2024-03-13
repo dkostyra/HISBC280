@@ -1,0 +1,3515 @@
+OBJECT Page 11102064 OM - Edit Table Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.01.21;
+    Time=12:00:00;
+    Version List=OMA15.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Edit Table Data Bestellvorschlagszeile;
+               ENU=Edit Table Data Bestellvorschlagszeile;
+               NLD=Tabeldata wijzigen Bestellvorschlagszeile];
+    ApplicationArea=#All;
+    SourceTable=Table246;
+    DataCaptionExpr='Requisition Line';
+    DelayedInsert=Yes;
+    PageType=List;
+    OnInit=BEGIN
+             Ctr1Visible := TRUE;
+             Ctr2Visible := TRUE;
+             Ctr3Visible := TRUE;
+             Ctr4Visible := TRUE;
+             Ctr5Visible := TRUE;
+             Ctr6Visible := TRUE;
+             Ctr7Visible := TRUE;
+             Ctr8Visible := TRUE;
+             Ctr9Visible := TRUE;
+             Ctr10Visible := TRUE;
+             Ctr12Visible := TRUE;
+             Ctr13Visible := TRUE;
+             Ctr14Visible := TRUE;
+             Ctr15Visible := TRUE;
+             Ctr16Visible := TRUE;
+             Ctr17Visible := TRUE;
+             Ctr18Visible := TRUE;
+             Ctr19Visible := TRUE;
+             Ctr20Visible := TRUE;
+             Ctr21Visible := TRUE;
+             Ctr22Visible := TRUE;
+             Ctr23Visible := TRUE;
+             Ctr24Visible := TRUE;
+             Ctr25Visible := TRUE;
+             Ctr26Visible := TRUE;
+             Ctr28Visible := TRUE;
+             Ctr29Visible := TRUE;
+             Ctr30Visible := TRUE;
+             Ctr480Visible := TRUE;
+             Ctr5401Visible := TRUE;
+             Ctr5402Visible := TRUE;
+             Ctr5403Visible := TRUE;
+             Ctr5404Visible := TRUE;
+             Ctr5407Visible := TRUE;
+             Ctr5408Visible := TRUE;
+             Ctr5520Visible := TRUE;
+             Ctr5521Visible := TRUE;
+             Ctr5522Visible := TRUE;
+             Ctr5525Visible := TRUE;
+             Ctr5526Visible := TRUE;
+             Ctr5527Visible := TRUE;
+             Ctr5530Visible := TRUE;
+             Ctr5532Visible := TRUE;
+             Ctr5533Visible := TRUE;
+             Ctr5538Visible := TRUE;
+             Ctr5539Visible := TRUE;
+             Ctr5540Visible := TRUE;
+             Ctr5541Visible := TRUE;
+             Ctr5542Visible := TRUE;
+             Ctr5552Visible := TRUE;
+             Ctr5553Visible := TRUE;
+             Ctr5554Visible := TRUE;
+             Ctr5560Visible := TRUE;
+             Ctr5563Visible := TRUE;
+             Ctr5590Visible := TRUE;
+             Ctr5701Visible := TRUE;
+             Ctr5702Visible := TRUE;
+             Ctr5703Visible := TRUE;
+             Ctr5706Visible := TRUE;
+             Ctr5707Visible := TRUE;
+             Ctr7002Visible := TRUE;
+             Ctr7110Visible := TRUE;
+             Ctr50000Visible := TRUE;
+             Ctr50001Visible := TRUE;
+             Ctr50002Visible := TRUE;
+             Ctr50003Visible := TRUE;
+             Ctr50004Visible := TRUE;
+             Ctr50005Visible := TRUE;
+             Ctr50006Visible := TRUE;
+             Ctr50030Visible := TRUE;
+             Ctr5026200Visible := TRUE;
+             Ctr5026201Visible := TRUE;
+             Ctr5026202Visible := TRUE;
+             Ctr5026203Visible := TRUE;
+             Ctr5026204Visible := TRUE;
+             Ctr5026208Visible := TRUE;
+             Ctr5026333Visible := TRUE;
+             Ctr5048751Visible := TRUE;
+             Ctr5048752Visible := TRUE;
+             Ctr5048753Visible := TRUE;
+             Ctr5048754Visible := TRUE;
+             Ctr5048755Visible := TRUE;
+             Ctr5048756Visible := TRUE;
+             Ctr5048758Visible := TRUE;
+             Ctr5048760Visible := TRUE;
+             Ctr5048779Visible := TRUE;
+             Ctr5048780Visible := TRUE;
+             Ctr5048781Visible := TRUE;
+             Ctr5048782Visible := TRUE;
+             Ctr5488133Visible := TRUE;
+             Ctr5488134Visible := TRUE;
+             Ctr5488135Visible := TRUE;
+             Ctr5488136Visible := TRUE;
+             Ctr5488137Visible := TRUE;
+             Ctr5488138Visible := TRUE;
+             Ctr5488139Visible := TRUE;
+             Ctr99000750Visible := TRUE;
+             Ctr99000751Visible := TRUE;
+             Ctr99000752Visible := TRUE;
+             Ctr99000754Visible := TRUE;
+             Ctr99000755Visible := TRUE;
+             Ctr99000756Visible := TRUE;
+             Ctr99000757Visible := TRUE;
+             Ctr99000882Visible := TRUE;
+             Ctr99000883Visible := TRUE;
+             Ctr99000884Visible := TRUE;
+             Ctr99000885Visible := TRUE;
+             Ctr99000886Visible := TRUE;
+             Ctr99000887Visible := TRUE;
+             Ctr99000888Visible := TRUE;
+             Ctr99000889Visible := TRUE;
+             Ctr99000890Visible := TRUE;
+             Ctr99000891Visible := TRUE;
+             Ctr99000892Visible := TRUE;
+             Ctr99000894Visible := TRUE;
+             Ctr99000895Visible := TRUE;
+             Ctr99000896Visible := TRUE;
+             Ctr99000897Visible := TRUE;
+             Ctr99000898Visible := TRUE;
+             Ctr99000899Visible := TRUE;
+             Ctr99000900Visible := TRUE;
+             Ctr99000901Visible := TRUE;
+             Ctr99000902Visible := TRUE;
+             Ctr99000903Visible := TRUE;
+             Ctr99000904Visible := TRUE;
+             Ctr99000905Visible := TRUE;
+             Ctr99000906Visible := TRUE;
+             Ctr99000907Visible := TRUE;
+             Ctr99000908Visible := TRUE;
+             Ctr99000911Visible := TRUE;
+             Ctr99000912Visible := TRUE;
+             Ctr99000913Visible := TRUE;
+             Ctr99000914Visible := TRUE;
+             Ctr99000915Visible := TRUE;
+             Ctr99000916Visible := TRUE;
+             Ctr99000917Visible := TRUE;
+             Ctr99000918Visible := TRUE;
+             Ctr99000919Visible := TRUE;
+             Ctr99000920Visible := TRUE;
+             Ctr99000921Visible := TRUE;
+             Ctr99000922Visible := TRUE;
+             Ctr99000923Visible := TRUE;
+             gValidate := TRUE;
+           END;
+
+    OnOpenPage=VAR
+                 TableFilterMgt@1000 : Codeunit 11102100;
+                 RecRef@1001 : RecordRef;
+               BEGIN
+                 gCompanyName := COMPANYNAME;
+
+                 IF FORMAT(TmpAction.Filter) <> '' THEN BEGIN
+                   RecRef.OPEN(246);
+                   TableFilterMgt.FilterRecRef(RecRef, FORMAT(TmpAction.Filter), 0);
+                   SETVIEW(RecRef.GETVIEW);
+                 END;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       FillVariables;
+                     END;
+
+    OnNewRecord=BEGIN
+                  FillVariables;
+                END;
+
+    OnInsertRecord=BEGIN
+                     IF gValidate THEN
+                       EXIT(TRUE)
+                     ELSE BEGIN
+                       INSERT;
+                       EXIT(FALSE);
+                     END;
+                   END;
+
+    OnModifyRecord=BEGIN
+                     IF gValidate THEN
+                       EXIT(TRUE)
+                     ELSE BEGIN
+                       MODIFY;
+                       EXIT(FALSE);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF gValidate THEN
+                       EXIT(TRUE)
+                     ELSE BEGIN
+                       DELETE;
+                       EXIT(FALSE);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 2       ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unctions;
+                                 ENU=F&unctions;
+                                 NLD=F&uncties] }
+      { 3       ;2   ;Action    ;
+                      CaptionML=[DEU=Show Table Data;
+                                 ENU=Show Table Data;
+                                 NLD=Tabelinhoud tonen];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                               BEGIN
+                                 TableMgt.RunTable(246);
+                               END;
+                                }
+      { 4       ;2   ;Separator  }
+      { 5       ;2   ;ActionGroup;
+                      CaptionML=[DEU=Export;
+                                 ENU=Export;
+                                 NLD=Exporteren];
+                      Image=Export }
+      { 6       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &CSV;
+                                 ENU=Export as &CSV;
+                                 NLD=Exporteren in &CSV formaat];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsCsv;
+                               END;
+                                }
+      { 7       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &TAB Delimited;
+                                 ENU=Export as &TAB Delimited;
+                                 NLD=Tab gescheiden exporteren];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsTab;
+                               END;
+                                }
+      { 8       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &FAB;
+                                 ENU=Export as &FAB;
+                                 NLD=Exporteren in &FAB formaat];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsFab;
+                               END;
+                                }
+      { 9       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &XML;
+                                 ENU=Export as &XML;
+                                 NLD=Exporteren in &XML formaat];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsXml;
+                               END;
+                                }
+      { 18      ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &JSON;
+                                 ENU=Export as &JSON;
+                                 NLD=Exporteren in &JSON formaat];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsJson;
+                               END;
+                                }
+      { 10      ;2   ;Separator  }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=Hide all Columns;
+                                 ENU=Hide all Columns;
+                                 NLD=Alle kolommen &verbergen];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Column;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowColumns(FALSE);
+                                 CurrPage.ACTIVATE(TRUE);
+                               END;
+                                }
+      { 12      ;2   ;Action    ;
+                      CaptionML=[DEU=Show all Columns;
+                                 ENU=Show all Columns;
+                                 NLD=Alle kolommen &tonen];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AllLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowColumns(TRUE);
+                                 CurrPage.ACTIVATE(TRUE);
+                               END;
+                                }
+      { 13      ;2   ;Action    ;
+                      CaptionML=[DEU=Select &Columns;
+                                 ENU=Select &Columns;
+                                 NLD=Kolommen selecteren];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SetupColumns;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SelectColumns;
+                                 CurrPage.ACTIVATE(TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 14  ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 15  ;1   ;Group      }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Company Name;
+                           ENU=Company Name;
+                           NLD=Bedrijfsnaam];
+                ApplicationArea=#All;
+                SourceExpr=gCompanyName;
+                OnValidate=BEGIN
+                             CHANGECOMPANY(gCompanyName);
+                             CurrPage.UPDATE(FALSE);
+                           END;
+
+                OnLookup=VAR
+                           TableMgt@1000 : Codeunit 11102053;
+                         BEGIN
+                           EXIT(TableMgt.LookupCompanyName(Text, 246));
+                         END;
+
+                ImplicitType=Text }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Validate;
+                           ENU=Validate;
+                           NLD=Validatie];
+                ApplicationArea=#All;
+                SourceExpr=gValidate;
+                ImplicitType=Boolean }
+
+    { 19  ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=Arbeitsblattvorlagenname;
+                           ENU=Arbeitsblattvorlagenname];
+                ApplicationArea=#All;
+                SourceExpr=Fld1;
+                TableRelation="Req. Wksh. Template";
+                Visible=Ctr1Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Worksheet Template Name", Fld1);
+                               FillVariables;
+                             END ELSE
+                               IF DELETE THEN BEGIN
+                                 "Worksheet Template Name" := Fld1;
+                                 INSERT;
+                               END ELSE
+                                 "Worksheet Template Name" := Fld1;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Buch.-Blattname;
+                           ENU=Buch.-Blattname];
+                ApplicationArea=#All;
+                SourceExpr=Fld2;
+                Visible=Ctr2Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Journal Batch Name", Fld2);
+                               FillVariables;
+                             END ELSE
+                               IF DELETE THEN BEGIN
+                                 "Journal Batch Name" := Fld2;
+                                 INSERT;
+                               END ELSE
+                                 "Journal Batch Name" := Fld2;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 23  ;2   ;Field     ;
+                CaptionML=[DEU=Zeilennr.;
+                           ENU=Zeilennr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld3;
+                Visible=Ctr3Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Line No.", Fld3);
+                               FillVariables;
+                             END ELSE
+                               IF DELETE THEN BEGIN
+                                 "Line No." := Fld3;
+                                 INSERT;
+                               END ELSE
+                                 "Line No." := Fld3;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Art;
+                           ENU=Art];
+                ApplicationArea=#All;
+                SourceExpr=Fld4;
+                Visible=Ctr4Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE(Type, Fld4);
+                               FillVariables;
+                             END ELSE
+                               Type := Fld4;
+                           END;
+
+                ImplicitType=Option }
+
+    { 25  ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=Nr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld5;
+                Visible=Ctr5Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("No.", Fld5);
+                               FillVariables;
+                             END ELSE
+                               "No." := Fld5;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Beschreibung];
+                ApplicationArea=#All;
+                SourceExpr=Fld6;
+                Visible=Ctr6Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE(Description, Fld6);
+                               FillVariables;
+                             END ELSE
+                               Description := Fld6;
+                           END;
+
+                ImplicitType=Text100 }
+
+    { 27  ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Beschreibung 2];
+                ApplicationArea=#All;
+                SourceExpr=Fld7;
+                Visible=Ctr7Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Description 2", Fld7);
+                               FillVariables;
+                             END ELSE
+                               "Description 2" := Fld7;
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=Menge;
+                           ENU=Menge];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld8;
+                Visible=Ctr8Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE(Quantity, Fld8);
+                               FillVariables;
+                             END ELSE
+                               Quantity := Fld8;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 29  ;2   ;Field     ;
+                CaptionML=[DEU=Kreditorennr.;
+                           ENU=Kreditorennr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld9;
+                TableRelation=Vendor;
+                Visible=Ctr9Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Vendor No.", Fld9);
+                               FillVariables;
+                             END ELSE
+                               "Vendor No." := Fld9;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=EK-Preis;
+                           ENU=EK-Preis];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld10;
+                Visible=Ctr10Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Direct Unit Cost", Fld10);
+                               FillVariables;
+                             END ELSE
+                               "Direct Unit Cost" := Fld10;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 31  ;2   ;Field     ;
+                CaptionML=[DEU=FÑlligkeitsdatum;
+                           ENU=FÑlligkeitsdatum];
+                ApplicationArea=#All;
+                SourceExpr=Fld12;
+                Visible=Ctr12Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Due Date", Fld12);
+                               FillVariables;
+                             END ELSE
+                               "Due Date" := Fld12;
+                           END;
+
+                ImplicitType=Date }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=Besteller-ID;
+                           ENU=Besteller-ID];
+                ApplicationArea=#All;
+                SourceExpr=Fld13;
+                Visible=Ctr13Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Requester ID", Fld13);
+                               FillVariables;
+                             END ELSE
+                               "Requester ID" := Fld13;
+                           END;
+
+                ImplicitType=Code50 }
+
+    { 33  ;2   ;Field     ;
+                CaptionML=[DEU=BestÑtigt;
+                           ENU=BestÑtigt];
+                ApplicationArea=#All;
+                SourceExpr=Fld14;
+                Visible=Ctr14Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE(Confirmed, Fld14);
+                               FillVariables;
+                             END ELSE
+                               Confirmed := Fld14;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Shortcutdimensionscode 1;
+                           ENU=Shortcutdimensionscode 1];
+                ApplicationArea=#All;
+                SourceExpr=Fld15;
+                Visible=Ctr15Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Shortcut Dimension 1 Code", Fld15);
+                               FillVariables;
+                             END ELSE
+                               "Shortcut Dimension 1 Code" := Fld15;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 35  ;2   ;Field     ;
+                CaptionML=[DEU=Shortcutdimensionscode 2;
+                           ENU=Shortcutdimensionscode 2];
+                ApplicationArea=#All;
+                SourceExpr=Fld16;
+                Visible=Ctr16Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Shortcut Dimension 2 Code", Fld16);
+                               FillVariables;
+                             END ELSE
+                               "Shortcut Dimension 2 Code" := Fld16;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Lagerortcode;
+                           ENU=Lagerortcode];
+                ApplicationArea=#All;
+                SourceExpr=Fld17;
+                Visible=Ctr17Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Location Code", Fld17);
+                               FillVariables;
+                             END ELSE
+                               "Location Code" := Fld17;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 37  ;2   ;Field     ;
+                CaptionML=[DEU=Wiederholungsart;
+                           ENU=Wiederholungsart];
+                ApplicationArea=#All;
+                SourceExpr=Fld18;
+                Visible=Ctr18Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Recurring Method", Fld18);
+                               FillVariables;
+                             END ELSE
+                               "Recurring Method" := Fld18;
+                           END;
+
+                ImplicitType=Option }
+
+    { 38  ;2   ;Field     ;
+                CaptionML=[DEU=Ablaufdatum;
+                           ENU=Ablaufdatum];
+                ApplicationArea=#All;
+                SourceExpr=Fld19;
+                Visible=Ctr19Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Expiration Date", Fld19);
+                               FillVariables;
+                             END ELSE
+                               "Expiration Date" := Fld19;
+                           END;
+
+                ImplicitType=Date }
+
+    { 39  ;2   ;Field     ;
+                CaptionML=[DEU=Wiederholungsrate;
+                           ENU=Wiederholungsrate];
+                ApplicationArea=#All;
+                SourceExpr=Fld20;
+                Visible=Ctr20Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Recurring Frequency", Fld20);
+                               FillVariables;
+                             END ELSE
+                               "Recurring Frequency" := Fld20;
+                           END;
+
+                ImplicitType=DateFormula }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Bestelldatum;
+                           ENU=Bestelldatum];
+                ApplicationArea=#All;
+                SourceExpr=Fld21;
+                Visible=Ctr21Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Order Date", Fld21);
+                               FillVariables;
+                             END ELSE
+                               "Order Date" := Fld21;
+                           END;
+
+                ImplicitType=Date }
+
+    { 41  ;2   ;Field     ;
+                CaptionML=[DEU=Kred.-Artikelnr.;
+                           ENU=Kred.-Artikelnr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld22;
+                Visible=Ctr22Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Vendor Item No.", Fld22);
+                               FillVariables;
+                             END ELSE
+                               "Vendor Item No." := Fld22;
+                           END;
+
+                ImplicitType=Text30 }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=Verkaufsauftragsnr.;
+                           ENU=Verkaufsauftragsnr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld23;
+                Visible=Ctr23Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Sales Order No.", Fld23);
+                               FillVariables;
+                             END ELSE
+                               "Sales Order No." := Fld23;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 43  ;2   ;Field     ;
+                CaptionML=[DEU=Verkaufsauftragszeilennr.;
+                           ENU=Verkaufsauftragszeilennr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld24;
+                Visible=Ctr24Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Sales Order Line No.", Fld24);
+                               FillVariables;
+                             END ELSE
+                               "Sales Order Line No." := Fld24;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 44  ;2   ;Field     ;
+                CaptionML=[DEU=Verk. an Deb.-Nr.;
+                           ENU=Verk. an Deb.-Nr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld25;
+                TableRelation=Customer;
+                Visible=Ctr25Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Sell-to Customer No.", Fld25);
+                               FillVariables;
+                             END ELSE
+                               "Sell-to Customer No." := Fld25;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 45  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Code;
+                           ENU=Lief. an Code];
+                ApplicationArea=#All;
+                SourceExpr=Fld26;
+                Visible=Ctr26Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Ship-to Code", Fld26);
+                               FillVariables;
+                             END ELSE
+                               "Ship-to Code" := Fld26;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 46  ;2   ;Field     ;
+                CaptionML=[DEU=Bestelladresscode;
+                           ENU=Bestelladresscode];
+                ApplicationArea=#All;
+                SourceExpr=Fld28;
+                Visible=Ctr28Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Order Address Code", Fld28);
+                               FillVariables;
+                             END ELSE
+                               "Order Address Code" := Fld28;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 47  ;2   ;Field     ;
+                CaptionML=[DEU=WÑhrungscode;
+                           ENU=WÑhrungscode];
+                ApplicationArea=#All;
+                SourceExpr=Fld29;
+                TableRelation=Currency;
+                Visible=Ctr29Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Currency Code", Fld29);
+                               FillVariables;
+                             END ELSE
+                               "Currency Code" := Fld29;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=WÑhrungsfaktor;
+                           ENU=WÑhrungsfaktor];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld30;
+                Visible=Ctr30Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Currency Factor", Fld30);
+                               FillVariables;
+                             END ELSE
+                               "Currency Factor" := Fld30;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 49  ;2   ;Field     ;
+                CaptionML=[DEU=Dimensionssatz-ID;
+                           ENU=Dimensionssatz-ID];
+                ApplicationArea=#All;
+                SourceExpr=Fld480;
+                TableRelation="Dimension Set Entry";
+                Visible=Ctr480Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Dimension Set ID", Fld480);
+                               FillVariables;
+                             END ELSE
+                               "Dimension Set ID" := Fld480;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 50  ;2   ;Field     ;
+                CaptionML=[DEU=FA-Nr.;
+                           ENU=FA-Nr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld5401;
+                Visible=Ctr5401Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Prod. Order No.", Fld5401);
+                               FillVariables;
+                             END ELSE
+                               "Prod. Order No." := Fld5401;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 51  ;2   ;Field     ;
+                CaptionML=[DEU=Variantencode;
+                           ENU=Variantencode];
+                ApplicationArea=#All;
+                SourceExpr=Fld5402;
+                Visible=Ctr5402Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Variant Code", Fld5402);
+                               FillVariables;
+                             END ELSE
+                               "Variant Code" := Fld5402;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 52  ;2   ;Field     ;
+                CaptionML=[DEU=Lagerplatzcode;
+                           ENU=Lagerplatzcode];
+                ApplicationArea=#All;
+                SourceExpr=Fld5403;
+                Visible=Ctr5403Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Bin Code", Fld5403);
+                               FillVariables;
+                             END ELSE
+                               "Bin Code" := Fld5403;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 53  ;2   ;Field     ;
+                CaptionML=[DEU=Menge pro Einheit;
+                           ENU=Menge pro Einheit];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld5404;
+                Visible=Ctr5404Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Qty. per Unit of Measure", Fld5404);
+                               FillVariables;
+                             END ELSE
+                               "Qty. per Unit of Measure" := Fld5404;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 54  ;2   ;Field     ;
+                CaptionML=[DEU=Einheitencode;
+                           ENU=Einheitencode];
+                ApplicationArea=#All;
+                SourceExpr=Fld5407;
+                Visible=Ctr5407Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Unit of Measure Code", Fld5407);
+                               FillVariables;
+                             END ELSE
+                               "Unit of Measure Code" := Fld5407;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 55  ;2   ;Field     ;
+                CaptionML=[DEU=Menge (Basis);
+                           ENU=Menge (Basis)];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld5408;
+                Visible=Ctr5408Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Quantity (Base)", Fld5408);
+                               FillVariables;
+                             END ELSE
+                               "Quantity (Base)" := Fld5408;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 56  ;2   ;Field     ;
+                CaptionML=[DEU=Bedarfsart;
+                           ENU=Bedarfsart];
+                ApplicationArea=#All;
+                SourceExpr=Fld5520;
+                Visible=Ctr5520Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Demand Type", Fld5520);
+                               FillVariables;
+                             END ELSE
+                               "Demand Type" := Fld5520;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 57  ;2   ;Field     ;
+                CaptionML=[DEU=Bedarfsunterart;
+                           ENU=Bedarfsunterart];
+                ApplicationArea=#All;
+                SourceExpr=Fld5521;
+                Visible=Ctr5521Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Demand Subtype", Fld5521);
+                               FillVariables;
+                             END ELSE
+                               "Demand Subtype" := Fld5521;
+                           END;
+
+                ImplicitType=Option }
+
+    { 58  ;2   ;Field     ;
+                CaptionML=[DEU=Bedarfsauftragsnr.;
+                           ENU=Bedarfsauftragsnr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld5522;
+                Visible=Ctr5522Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Demand Order No.", Fld5522);
+                               FillVariables;
+                             END ELSE
+                               "Demand Order No." := Fld5522;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 59  ;2   ;Field     ;
+                CaptionML=[DEU=Bedarfszeilennr.;
+                           ENU=Bedarfszeilennr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld5525;
+                Visible=Ctr5525Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Demand Line No.", Fld5525);
+                               FillVariables;
+                             END ELSE
+                               "Demand Line No." := Fld5525;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 60  ;2   ;Field     ;
+                CaptionML=[DEU=Bedarfsref.-Nr.;
+                           ENU=Bedarfsref.-Nr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld5526;
+                Visible=Ctr5526Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Demand Ref. No.", Fld5526);
+                               FillVariables;
+                             END ELSE
+                               "Demand Ref. No." := Fld5526;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 61  ;2   ;Field     ;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                ApplicationArea=#All;
+                SourceExpr=Fld5527;
+                Visible=Ctr5527Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE(Status, Fld5527);
+                               FillVariables;
+                             END ELSE
+                               Status := Fld5527;
+                           END;
+
+                ImplicitType=Option }
+
+    { 62  ;2   ;Field     ;
+                CaptionML=[DEU=Bedarfsdatum;
+                           ENU=Bedarfsdatum];
+                ApplicationArea=#All;
+                SourceExpr=Fld5530;
+                Visible=Ctr5530Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Demand Date", Fld5530);
+                               FillVariables;
+                             END ELSE
+                               "Demand Date" := Fld5530;
+                           END;
+
+                ImplicitType=Date }
+
+    { 63  ;2   ;Field     ;
+                CaptionML=[DEU=Bedarfsmenge;
+                           ENU=Bedarfsmenge];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld5532;
+                Visible=Ctr5532Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Demand Quantity", Fld5532);
+                               FillVariables;
+                             END ELSE
+                               "Demand Quantity" := Fld5532;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 64  ;2   ;Field     ;
+                CaptionML=[DEU=Bedarfsmenge (Basis);
+                           ENU=Bedarfsmenge (Basis)];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld5533;
+                Visible=Ctr5533Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Demand Quantity (Base)", Fld5533);
+                               FillVariables;
+                             END ELSE
+                               "Demand Quantity (Base)" := Fld5533;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 65  ;2   ;Field     ;
+                CaptionML=[DEU=Benîtigte Menge;
+                           ENU=Benîtigte Menge];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld5538;
+                Visible=Ctr5538Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Needed Quantity", Fld5538);
+                               FillVariables;
+                             END ELSE
+                               "Needed Quantity" := Fld5538;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 66  ;2   ;Field     ;
+                CaptionML=[DEU=Benîtigte Menge (Basis);
+                           ENU=Benîtigte Menge (Basis)];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld5539;
+                Visible=Ctr5539Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Needed Quantity (Base)", Fld5539);
+                               FillVariables;
+                             END ELSE
+                               "Needed Quantity (Base)" := Fld5539;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 67  ;2   ;Field     ;
+                CaptionML=[DEU=Reservieren;
+                           ENU=Reservieren];
+                ApplicationArea=#All;
+                SourceExpr=Fld5540;
+                Visible=Ctr5540Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE(Reserve, Fld5540);
+                               FillVariables;
+                             END ELSE
+                               Reserve := Fld5540;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 68  ;2   ;Field     ;
+                CaptionML=[DEU=Menge pro Einheit (Bedarf);
+                           ENU=Menge pro Einheit (Bedarf)];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld5541;
+                Visible=Ctr5541Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Qty. per UOM (Demand)", Fld5541);
+                               FillVariables;
+                             END ELSE
+                               "Qty. per UOM (Demand)" := Fld5541;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 69  ;2   ;Field     ;
+                CaptionML=[DEU=Einheitencode (Bedarf);
+                           ENU=Einheitencode (Bedarf)];
+                ApplicationArea=#All;
+                SourceExpr=Fld5542;
+                Visible=Ctr5542Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Unit Of Measure Code (Demand)", Fld5542);
+                               FillVariables;
+                             END ELSE
+                               "Unit Of Measure Code (Demand)" := Fld5542;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 70  ;2   ;Field     ;
+                CaptionML=[DEU=Liefern von;
+                           ENU=Liefern von];
+                ApplicationArea=#All;
+                SourceExpr=Fld5552;
+                Visible=Ctr5552Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Supply From", Fld5552);
+                               FillVariables;
+                             END ELSE
+                               "Supply From" := Fld5552;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 71  ;2   ;Field     ;
+                CaptionML=[DEU=Originalartikelnr.;
+                           ENU=Originalartikelnr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld5553;
+                TableRelation=Item;
+                Visible=Ctr5553Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Original Item No.", Fld5553);
+                               FillVariables;
+                             END ELSE
+                               "Original Item No." := Fld5553;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 72  ;2   ;Field     ;
+                CaptionML=[DEU=Originalvariantencode;
+                           ENU=Originalvariantencode];
+                ApplicationArea=#All;
+                SourceExpr=Fld5554;
+                Visible=Ctr5554Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Original Variant Code", Fld5554);
+                               FillVariables;
+                             END ELSE
+                               "Original Variant Code" := Fld5554;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 73  ;2   ;Field     ;
+                CaptionML=[DEU=Ebene;
+                           ENU=Ebene];
+                ApplicationArea=#All;
+                SourceExpr=Fld5560;
+                Visible=Ctr5560Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE(Level, Fld5560);
+                               FillVariables;
+                             END ELSE
+                               Level := Fld5560;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 74  ;2   ;Field     ;
+                CaptionML=[DEU=VerfÅgb. Bedarfsmenge;
+                           ENU=VerfÅgb. Bedarfsmenge];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld5563;
+                Visible=Ctr5563Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Demand Qty. Available", Fld5563);
+                               FillVariables;
+                             END ELSE
+                               "Demand Qty. Available" := Fld5563;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 75  ;2   ;Field     ;
+                CaptionML=[DEU=Benutzer-ID;
+                           ENU=Benutzer-ID];
+                ApplicationArea=#All;
+                SourceExpr=Fld5590;
+                Visible=Ctr5590Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("User ID", Fld5590);
+                               FillVariables;
+                             END ELSE
+                               "User ID" := Fld5590;
+                           END;
+
+                ImplicitType=Code50 }
+
+    { 76  ;2   ;Field     ;
+                CaptionML=[DEU=Artikelkategoriencode;
+                           ENU=Artikelkategoriencode];
+                ApplicationArea=#All;
+                SourceExpr=Fld5701;
+                Visible=Ctr5701Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Item Category Code", Fld5701);
+                               FillVariables;
+                             END ELSE
+                               "Item Category Code" := Fld5701;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 77  ;2   ;Field     ;
+                CaptionML=[DEU=Katalog;
+                           ENU=Katalog];
+                ApplicationArea=#All;
+                SourceExpr=Fld5702;
+                Visible=Ctr5702Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE(Nonstock, Fld5702);
+                               FillVariables;
+                             END ELSE
+                               Nonstock := Fld5702;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 78  ;2   ;Field     ;
+                CaptionML=[DEU=Einkaufscode;
+                           ENU=Einkaufscode];
+                ApplicationArea=#All;
+                SourceExpr=Fld5703;
+                TableRelation=Purchasing;
+                Visible=Ctr5703Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Purchasing Code", Fld5703);
+                               FillVariables;
+                             END ELSE
+                               "Purchasing Code" := Fld5703;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 79  ;2   ;Field     ;
+                CaptionML=[DEU=Umlag. von Code;
+                           ENU=Umlag. von Code];
+                ApplicationArea=#All;
+                SourceExpr=Fld5706;
+                Visible=Ctr5706Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Transfer-from Code", Fld5706);
+                               FillVariables;
+                             END ELSE
+                               "Transfer-from Code" := Fld5706;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 80  ;2   ;Field     ;
+                CaptionML=[DEU=Umlagerungsausgangsdatum;
+                           ENU=Umlagerungsausgangsdatum];
+                ApplicationArea=#All;
+                SourceExpr=Fld5707;
+                Visible=Ctr5707Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Transfer Shipment Date", Fld5707);
+                               FillVariables;
+                             END ELSE
+                               "Transfer Shipment Date" := Fld5707;
+                           END;
+
+                ImplicitType=Date }
+
+    { 81  ;2   ;Field     ;
+                CaptionML=[DEU=Zeilenrabatt %;
+                           ENU=Zeilenrabatt %];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld7002;
+                Visible=Ctr7002Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Line Discount %", Fld7002);
+                               FillVariables;
+                             END ELSE
+                               "Line Discount %" := Fld7002;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 82  ;2   ;Field     ;
+                CaptionML=[DEU=Benutzerdefinierte Sortierreihenfolge;
+                           ENU=Benutzerdefinierte Sortierreihenfolge];
+                ApplicationArea=#All;
+                SourceExpr=Fld7110;
+                Visible=Ctr7110Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Custom Sorting Order", Fld7110);
+                               FillVariables;
+                             END ELSE
+                               "Custom Sorting Order" := Fld7110;
+                           END;
+
+                ImplicitType=Code50 }
+
+    { 83  ;2   ;Field     ;
+                CaptionML=[DEU=Kundenreferenz;
+                           ENU=Kundenreferenz];
+                ApplicationArea=#All;
+                SourceExpr=Fld50000;
+                Visible=Ctr50000Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Customer Reference", Fld50000);
+                               FillVariables;
+                             END ELSE
+                               "Customer Reference" := Fld50000;
+                           END;
+
+                ImplicitType=Code30 }
+
+    { 84  ;2   ;Field     ;
+                CaptionML=[DEU=Lief.-an Kreditornr.;
+                           ENU=Lief.-an Kreditornr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld50001;
+                TableRelation=Vendor;
+                Visible=Ctr50001Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Ship-to Vendor No.", Fld50001);
+                               FillVariables;
+                             END ELSE
+                               "Ship-to Vendor No." := Fld50001;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 85  ;2   ;Field     ;
+                CaptionML=[DEU=Lief.-an Kreditoradresse.;
+                           ENU=Lief.-an Kreditoradresse.];
+                ApplicationArea=#All;
+                SourceExpr=Fld50002;
+                Visible=Ctr50002Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Ship-to Vendor Address", Fld50002);
+                               FillVariables;
+                             END ELSE
+                               "Ship-to Vendor Address" := Fld50002;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 86  ;2   ;Field     ;
+                CaptionML=[DEU=Lief.-an Debitornr.;
+                           ENU=Lief.-an Debitornr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld50003;
+                TableRelation=Customer;
+                Visible=Ctr50003Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Ship-to Customer No.", Fld50003);
+                               FillVariables;
+                             END ELSE
+                               "Ship-to Customer No." := Fld50003;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 87  ;2   ;Field     ;
+                CaptionML=[DEU=Lief.-an Debitoradresse;
+                           ENU=Lief.-an Debitoradresse];
+                ApplicationArea=#All;
+                SourceExpr=Fld50004;
+                Visible=Ctr50004Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Ship-to Customer Address", Fld50004);
+                               FillVariables;
+                             END ELSE
+                               "Ship-to Customer Address" := Fld50004;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 88  ;2   ;Field     ;
+                CaptionML=[DEU=An Projektadresse liefern;
+                           ENU=An Projektadresse liefern];
+                ApplicationArea=#All;
+                SourceExpr=Fld50005;
+                Visible=Ctr50005Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Ship-to Job Address", Fld50005);
+                               FillVariables;
+                             END ELSE
+                               "Ship-to Job Address" := Fld50005;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 89  ;2   ;Field     ;
+                CaptionML=[DEU=Aufgabennr.;
+                           ENU=Aufgabennr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld50006;
+                Visible=Ctr50006Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("To-Do No.", Fld50006);
+                               FillVariables;
+                             END ELSE
+                               "To-Do No." := Fld50006;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 90  ;2   ;Field     ;
+                CaptionML=[DEU=Bedarfsverursacher Code;
+                           ENU=Bedarfsverursacher Code];
+                ApplicationArea=#All;
+                SourceExpr=Fld50030;
+                TableRelation="User Setup";
+                Visible=Ctr50030Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Causer of Demand", Fld50030);
+                               FillVariables;
+                             END ELSE
+                               "Causer of Demand" := Fld50030;
+                           END;
+
+                ImplicitType=Code50 }
+
+    { 91  ;2   ;Field     ;
+                CaptionML=[DEU=Projektnr.;
+                           ENU=Projektnr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld5026200;
+                TableRelation=Job;
+                Visible=Ctr5026200Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Job No.", Fld5026200);
+                               FillVariables;
+                             END ELSE
+                               "Job No." := Fld5026200;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 92  ;2   ;Field     ;
+                CaptionML=[DEU=HauptaktivitÑtscode;
+                           ENU=HauptaktivitÑtscode];
+                ApplicationArea=#All;
+                SourceExpr=Fld5026201;
+                TableRelation=Phase;
+                Visible=Ctr5026201Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Phase Code", Fld5026201);
+                               FillVariables;
+                             END ELSE
+                               "Phase Code" := Fld5026201;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 93  ;2   ;Field     ;
+                CaptionML=[DEU=UnteraktivitÑtscode;
+                           ENU=UnteraktivitÑtscode];
+                ApplicationArea=#All;
+                SourceExpr=Fld5026202;
+                TableRelation=Task;
+                Visible=Ctr5026202Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Task Code", Fld5026202);
+                               FillVariables;
+                             END ELSE
+                               "Task Code" := Fld5026202;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 94  ;2   ;Field     ;
+                CaptionML=[DEU=TeilaktivitÑtscode;
+                           ENU=TeilaktivitÑtscode];
+                ApplicationArea=#All;
+                SourceExpr=Fld5026203;
+                Visible=Ctr5026203Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Step Code", Fld5026203);
+                               FillVariables;
+                             END ELSE
+                               "Step Code" := Fld5026203;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 95  ;2   ;Field     ;
+                CaptionML=[DEU=Arbeitspaketcode;
+                           ENU=Arbeitspaketcode];
+                ApplicationArea=#All;
+                SourceExpr=Fld5026204;
+                TableRelation="Work Package";
+                Visible=Ctr5026204Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Work Package Code", Fld5026204);
+                               FillVariables;
+                             END ELSE
+                               "Work Package Code" := Fld5026204;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 96  ;2   ;Field     ;
+                CaptionML=[DEU=Budgetzeilennr.;
+                           ENU=Budgetzeilennr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld5026208;
+                Visible=Ctr5026208Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Budget Line No.", Fld5026208);
+                               FillVariables;
+                             END ELSE
+                               "Budget Line No." := Fld5026208;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 97  ;2   ;Field     ;
+                CaptionML=[DEU=Manueller Projekt Einkaufspreis;
+                           ENU=Manueller Projekt Einkaufspreis];
+                ApplicationArea=#All;
+                SourceExpr=Fld5026333;
+                Visible=Ctr5026333Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Manual Job Direct Unit Cost", Fld5026333);
+                               FillVariables;
+                             END ELSE
+                               "Manual Job Direct Unit Cost" := Fld5026333;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 98  ;2   ;Field     ;
+                CaptionML=[DEU=Rahmenbestellungsnr.;
+                           ENU=Rahmenbestellungsnr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld5048751;
+                Visible=Ctr5048751Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Blanket Order No.", Fld5048751);
+                               FillVariables;
+                             END ELSE
+                               "Blanket Order No." := Fld5048751;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 99  ;2   ;Field     ;
+                CaptionML=[DEU=Rahmenbestellungszeilennr.;
+                           ENU=Rahmenbestellungszeilennr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld5048752;
+                Visible=Ctr5048752Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Blanket Order Line No.", Fld5048752);
+                               FillVariables;
+                             END ELSE
+                               "Blanket Order Line No." := Fld5048752;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 100 ;2   ;Field     ;
+                CaptionML=[DEU=EK-Preis (Preiseinheit);
+                           ENU=EK-Preis (Preiseinheit)];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld5048753;
+                Visible=Ctr5048753Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Direct Unit Cost (Price Unit)", Fld5048753);
+                               FillVariables;
+                             END ELSE
+                               "Direct Unit Cost (Price Unit)" := Fld5048753;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 101 ;2   ;Field     ;
+                CaptionML=[DEU=Preiseinheit;
+                           ENU=Preiseinheit];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld5048754;
+                Visible=Ctr5048754Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Price Unit", Fld5048754);
+                               FillVariables;
+                             END ELSE
+                               "Price Unit" := Fld5048754;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 102 ;2   ;Field     ;
+                CaptionML=[DEU=Fremdfertigende Artikel;
+                           ENU=Fremdfertigende Artikel];
+                ApplicationArea=#All;
+                SourceExpr=Fld5048755;
+                Visible=Ctr5048755Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Subcontracted Item", Fld5048755);
+                               FillVariables;
+                             END ELSE
+                               "Subcontracted Item" := Fld5048755;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 103 ;2   ;Field     ;
+                CaptionML=[DEU=Standardkatalogcode;
+                           ENU=Standardkatalogcode];
+                ApplicationArea=#All;
+                SourceExpr=Fld5048756;
+                TableRelation="Standard Task";
+                Visible=Ctr5048756Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Standard Task Code", Fld5048756);
+                               FillVariables;
+                             END ELSE
+                               "Standard Task Code" := Fld5048756;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 104 ;2   ;Field     ;
+                CaptionML=[DEU=Zugewiesene Benutzer-ID;
+                           ENU=Zugewiesene Benutzer-ID];
+                ApplicationArea=#All;
+                SourceExpr=Fld5048758;
+                TableRelation="User Setup";
+                Visible=Ctr5048758Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Assigned User ID", Fld5048758);
+                               FillVariables;
+                             END ELSE
+                               "Assigned User ID" := Fld5048758;
+                           END;
+
+                ImplicitType=Code50 }
+
+    { 105 ;2   ;Field     ;
+                CaptionML=[DEU=Preisanfrage generieren;
+                           ENU=Preisanfrage generieren];
+                ApplicationArea=#All;
+                SourceExpr=Fld5048760;
+                Visible=Ctr5048760Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Generate Quote Request", Fld5048760);
+                               FillVariables;
+                             END ELSE
+                               "Generate Quote Request" := Fld5048760;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 106 ;2   ;Field     ;
+                CaptionML=[DEU=Bestelldatum (Planungsvorschlag);
+                           ENU=Bestelldatum (Planungsvorschlag)];
+                ApplicationArea=#All;
+                SourceExpr=Fld5048779;
+                Visible=Ctr5048779Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Order Date (Calc. Req.)", Fld5048779);
+                               FillVariables;
+                             END ELSE
+                               "Order Date (Calc. Req.)" := Fld5048779;
+                           END;
+
+                ImplicitType=Date }
+
+    { 107 ;2   ;Field     ;
+                CaptionML=[DEU=Enddatum (Planungsvorschlag);
+                           ENU=Enddatum (Planungsvorschlag)];
+                ApplicationArea=#All;
+                SourceExpr=Fld5048780;
+                Visible=Ctr5048780Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("To Date (Calc. Req.)", Fld5048780);
+                               FillVariables;
+                             END ELSE
+                               "To Date (Calc. Req.)" := Fld5048780;
+                           END;
+
+                ImplicitType=Date }
+
+    { 108 ;2   ;Field     ;
+                CaptionML=[DEU=Planung verwenden (Planungsvorschlag);
+                           ENU=Planung verwenden (Planungsvorschlag)];
+                ApplicationArea=#All;
+                SourceExpr=Fld5048781;
+                Visible=Ctr5048781Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Use Forecast (Calc. Req.)", Fld5048781);
+                               FillVariables;
+                             END ELSE
+                               "Use Forecast (Calc. Req.)" := Fld5048781;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 109 ;2   ;Field     ;
+                CaptionML=[DEU=Plan. Vorher Ausschl. (Planungsvorschlag);
+                           ENU=Plan. Vorher Ausschl. (Planungsvorschlag)];
+                ApplicationArea=#All;
+                SourceExpr=Fld5048782;
+                Visible=Ctr5048782Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Excl. Forec. Bef. (Calc. Req.)", Fld5048782);
+                               FillVariables;
+                             END ELSE
+                               "Excl. Forec. Bef. (Calc. Req.)" := Fld5048782;
+                           END;
+
+                ImplicitType=Date }
+
+    { 110 ;2   ;Field     ;
+                CaptionML=[DEU=BANF Nr. mit Filter;
+                           ENU=BANF Nr. mit Filter];
+                ApplicationArea=#All;
+                SourceExpr=Fld5488133;
+                Visible=Ctr5488133Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("BANF No. with Filter", Fld5488133);
+                               FillVariables;
+                             END ELSE
+                               "BANF No. with Filter" := Fld5488133;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 111 ;2   ;Field     ;
+                CaptionML=[DEU=Pseudo Artikelnr.;
+                           ENU=Pseudo Artikelnr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld5488134;
+                TableRelation="Pseudo Item";
+                Visible=Ctr5488134Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Pseudo Item No.", Fld5488134);
+                               FillVariables;
+                             END ELSE
+                               "Pseudo Item No." := Fld5488134;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 112 ;2   ;Field     ;
+                CaptionML=[DEU=BANF;
+                           ENU=BANF];
+                ApplicationArea=#All;
+                SourceExpr=Fld5488135;
+                Visible=Ctr5488135Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE(BANF, Fld5488135);
+                               FillVariables;
+                             END ELSE
+                               BANF := Fld5488135;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 113 ;2   ;Field     ;
+                CaptionML=[DEU=Korrigiert am;
+                           ENU=Korrigiert am];
+                ApplicationArea=#All;
+                SourceExpr=Fld5488136;
+                Visible=Ctr5488136Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Last Modify on", Fld5488136);
+                               FillVariables;
+                             END ELSE
+                               "Last Modify on" := Fld5488136;
+                           END;
+
+                ImplicitType=DateTime }
+
+    { 114 ;2   ;Field     ;
+                CaptionML=[DEU=Korrigiert von;
+                           ENU=Korrigiert von];
+                ApplicationArea=#All;
+                SourceExpr=Fld5488137;
+                Visible=Ctr5488137Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Last Modify from", Fld5488137);
+                               FillVariables;
+                             END ELSE
+                               "Last Modify from" := Fld5488137;
+                           END;
+
+                ImplicitType=Code50 }
+
+    { 115 ;2   ;Field     ;
+                CaptionML=[DEU=BANF URL;
+                           ENU=BANF URL];
+                ApplicationArea=#All;
+                SourceExpr=Fld5488138;
+                Visible=Ctr5488138Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("BANF URL", Fld5488138);
+                               FillVariables;
+                             END ELSE
+                               "BANF URL" := Fld5488138;
+                           END;
+
+                ImplicitType=Text250 }
+
+    { 116 ;2   ;Field     ;
+                CaptionML=[DEU=Zeilen Betrag;
+                           ENU=Zeilen Betrag];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld5488139;
+                Visible=Ctr5488139Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Line Amount", Fld5488139);
+                               FillVariables;
+                             END ELSE
+                               "Line Amount" := Fld5488139;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 117 ;2   ;Field     ;
+                CaptionML=[DEU=Arbeitsplannr.;
+                           ENU=Arbeitsplannr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000750;
+                TableRelation="Routing Header";
+                Visible=Ctr99000750Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Routing No.", Fld99000750);
+                               FillVariables;
+                             END ELSE
+                               "Routing No." := Fld99000750;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 118 ;2   ;Field     ;
+                CaptionML=[DEU=Arbeitsgangnr.;
+                           ENU=Arbeitsgangnr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000751;
+                Visible=Ctr99000751Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Operation No.", Fld99000751);
+                               FillVariables;
+                             END ELSE
+                               "Operation No." := Fld99000751;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 119 ;2   ;Field     ;
+                CaptionML=[DEU=Arbeitsplatzgruppennr.;
+                           ENU=Arbeitsplatzgruppennr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000752;
+                TableRelation="Work Center";
+                Visible=Ctr99000752Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Work Center No.", Fld99000752);
+                               FillVariables;
+                             END ELSE
+                               "Work Center No." := Fld99000752;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 120 ;2   ;Field     ;
+                CaptionML=[DEU=FA-Zeilennr.;
+                           ENU=FA-Zeilennr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000754;
+                Visible=Ctr99000754Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Prod. Order Line No.", Fld99000754);
+                               FillVariables;
+                             END ELSE
+                               "Prod. Order Line No." := Fld99000754;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 121 ;2   ;Field     ;
+                CaptionML=[DEU=Prod.-Programmplanungsauftrag;
+                           ENU=Prod.-Programmplanungsauftrag];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000755;
+                Visible=Ctr99000755Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("MPS Order", Fld99000755);
+                               FillVariables;
+                             END ELSE
+                               "MPS Order" := Fld99000755;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 122 ;2   ;Field     ;
+                CaptionML=[DEU=PlanungsflexibilitÑt;
+                           ENU=PlanungsflexibilitÑt];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000756;
+                Visible=Ctr99000756Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Planning Flexibility", Fld99000756);
+                               FillVariables;
+                             END ELSE
+                               "Planning Flexibility" := Fld99000756;
+                           END;
+
+                ImplicitType=Option }
+
+    { 123 ;2   ;Field     ;
+                CaptionML=[DEU=Arbeitsplanref.-Nr.;
+                           ENU=Arbeitsplanref.-Nr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000757;
+                Visible=Ctr99000757Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Routing Reference No.", Fld99000757);
+                               FillVariables;
+                             END ELSE
+                               "Routing Reference No." := Fld99000757;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 124 ;2   ;Field     ;
+                CaptionML=[DEU=Produktbuchungsgruppe;
+                           ENU=Produktbuchungsgruppe];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000882;
+                TableRelation="Gen. Product Posting Group";
+                Visible=Ctr99000882Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Gen. Prod. Posting Group", Fld99000882);
+                               FillVariables;
+                             END ELSE
+                               "Gen. Prod. Posting Group" := Fld99000882;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 125 ;2   ;Field     ;
+                CaptionML=[DEU=GeschÑftsbuchungsgrp.;
+                           ENU=GeschÑftsbuchungsgrp.];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000883;
+                TableRelation="Gen. Business Posting Group";
+                Visible=Ctr99000883Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Gen. Business Posting Group", Fld99000883);
+                               FillVariables;
+                             END ELSE
+                               "Gen. Business Posting Group" := Fld99000883;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 126 ;2   ;Field     ;
+                CaptionML=[DEU=StÅcklistenebene;
+                           ENU=StÅcklistenebene];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000884;
+                Visible=Ctr99000884Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Low-Level Code", Fld99000884);
+                               FillVariables;
+                             END ELSE
+                               "Low-Level Code" := Fld99000884;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 127 ;2   ;Field     ;
+                CaptionML=[DEU=Fert.-StÅcklistenversionscode;
+                           ENU=Fert.-StÅcklistenversionscode];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000885;
+                Visible=Ctr99000885Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Production BOM Version Code", Fld99000885);
+                               FillVariables;
+                             END ELSE
+                               "Production BOM Version Code" := Fld99000885;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 128 ;2   ;Field     ;
+                CaptionML=[DEU=Arbeitsplanversionscode;
+                           ENU=Arbeitsplanversionscode];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000886;
+                Visible=Ctr99000886Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Routing Version Code", Fld99000886);
+                               FillVariables;
+                             END ELSE
+                               "Routing Version Code" := Fld99000886;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 129 ;2   ;Field     ;
+                CaptionML=[DEU=Arbeitsplanart;
+                           ENU=Arbeitsplanart];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000887;
+                Visible=Ctr99000887Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Routing Type", Fld99000887);
+                               FillVariables;
+                             END ELSE
+                               "Routing Type" := Fld99000887;
+                           END;
+
+                ImplicitType=Option }
+
+    { 130 ;2   ;Field     ;
+                CaptionML=[DEU=Urspr. Menge;
+                           ENU=Urspr. Menge];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld99000888;
+                Visible=Ctr99000888Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Original Quantity", Fld99000888);
+                               FillVariables;
+                             END ELSE
+                               "Original Quantity" := Fld99000888;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 131 ;2   ;Field     ;
+                CaptionML=[DEU=Fertig gestellte Menge;
+                           ENU=Fertig gestellte Menge];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld99000889;
+                Visible=Ctr99000889Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Finished Quantity", Fld99000889);
+                               FillVariables;
+                             END ELSE
+                               "Finished Quantity" := Fld99000889;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 132 ;2   ;Field     ;
+                CaptionML=[DEU=Restmenge;
+                           ENU=Restmenge];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld99000890;
+                Visible=Ctr99000890Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Remaining Quantity", Fld99000890);
+                               FillVariables;
+                             END ELSE
+                               "Remaining Quantity" := Fld99000890;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 133 ;2   ;Field     ;
+                CaptionML=[DEU=Urspr. FÑlligkeitsdatum;
+                           ENU=Urspr. FÑlligkeitsdatum];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000891;
+                Visible=Ctr99000891Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Original Due Date", Fld99000891);
+                               FillVariables;
+                             END ELSE
+                               "Original Due Date" := Fld99000891;
+                           END;
+
+                ImplicitType=Date }
+
+    { 134 ;2   ;Field     ;
+                CaptionML=[DEU=Ausschuss %;
+                           ENU=Ausschuss %];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld99000892;
+                Visible=Ctr99000892Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Scrap %", Fld99000892);
+                               FillVariables;
+                             END ELSE
+                               "Scrap %" := Fld99000892;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 135 ;2   ;Field     ;
+                CaptionML=[DEU=Startdatum;
+                           ENU=Startdatum];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000894;
+                Visible=Ctr99000894Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Starting Date", Fld99000894);
+                               FillVariables;
+                             END ELSE
+                               "Starting Date" := Fld99000894;
+                           END;
+
+                ImplicitType=Date }
+
+    { 136 ;2   ;Field     ;
+                CaptionML=[DEU=Startzeit;
+                           ENU=Startzeit];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000895;
+                Visible=Ctr99000895Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Starting Time", Fld99000895);
+                               FillVariables;
+                             END ELSE
+                               "Starting Time" := Fld99000895;
+                           END;
+
+                ImplicitType=Time }
+
+    { 137 ;2   ;Field     ;
+                CaptionML=[DEU=Enddatum;
+                           ENU=Enddatum];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000896;
+                Visible=Ctr99000896Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Ending Date", Fld99000896);
+                               FillVariables;
+                             END ELSE
+                               "Ending Date" := Fld99000896;
+                           END;
+
+                ImplicitType=Date }
+
+    { 138 ;2   ;Field     ;
+                CaptionML=[DEU=Endzeit;
+                           ENU=Endzeit];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000897;
+                Visible=Ctr99000897Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Ending Time", Fld99000897);
+                               FillVariables;
+                             END ELSE
+                               "Ending Time" := Fld99000897;
+                           END;
+
+                ImplicitType=Time }
+
+    { 139 ;2   ;Field     ;
+                CaptionML=[DEU=Fert.-StÅcklistennr.;
+                           ENU=Fert.-StÅcklistennr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000898;
+                TableRelation="Production BOM Header";
+                Visible=Ctr99000898Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Production BOM No.", Fld99000898);
+                               FillVariables;
+                             END ELSE
+                               "Production BOM No." := Fld99000898;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 140 ;2   ;Field     ;
+                CaptionML=[DEU=Indirekte Kosten %;
+                           ENU=Indirekte Kosten %];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld99000899;
+                Visible=Ctr99000899Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Indirect Cost %", Fld99000899);
+                               FillVariables;
+                             END ELSE
+                               "Indirect Cost %" := Fld99000899;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 141 ;2   ;Field     ;
+                CaptionML=[DEU=Gemeinkostensatz;
+                           ENU=Gemeinkostensatz];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld99000900;
+                Visible=Ctr99000900Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Overhead Rate", Fld99000900);
+                               FillVariables;
+                             END ELSE
+                               "Overhead Rate" := Fld99000900;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 142 ;2   ;Field     ;
+                CaptionML=[DEU=Einstandspreis;
+                           ENU=Einstandspreis];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld99000901;
+                Visible=Ctr99000901Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Unit Cost", Fld99000901);
+                               FillVariables;
+                             END ELSE
+                               "Unit Cost" := Fld99000901;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 143 ;2   ;Field     ;
+                CaptionML=[DEU=Einstandsbetrag;
+                           ENU=Einstandsbetrag];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld99000902;
+                Visible=Ctr99000902Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Cost Amount", Fld99000902);
+                               FillVariables;
+                             END ELSE
+                               "Cost Amount" := Fld99000902;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 144 ;2   ;Field     ;
+                CaptionML=[DEU=Beschaffungsmethode;
+                           ENU=Beschaffungsmethode];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000903;
+                Visible=Ctr99000903Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Replenishment System", Fld99000903);
+                               FillVariables;
+                             END ELSE
+                               "Replenishment System" := Fld99000903;
+                           END;
+
+                ImplicitType=Option }
+
+    { 145 ;2   ;Field     ;
+                CaptionML=[DEU=Ref.-Nr.;
+                           ENU=Ref.-Nr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000904;
+                Visible=Ctr99000904Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Ref. Order No.", Fld99000904);
+                               FillVariables;
+                             END ELSE
+                               "Ref. Order No." := Fld99000904;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 146 ;2   ;Field     ;
+                CaptionML=[DEU=Ref. Auftragsart;
+                           ENU=Ref. Auftragsart];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000905;
+                Visible=Ctr99000905Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Ref. Order Type", Fld99000905);
+                               FillVariables;
+                             END ELSE
+                               "Ref. Order Type" := Fld99000905;
+                           END;
+
+                ImplicitType=Option }
+
+    { 147 ;2   ;Field     ;
+                CaptionML=[DEU=Ref.-Status;
+                           ENU=Ref.-Status];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000906;
+                Visible=Ctr99000906Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Ref. Order Status", Fld99000906);
+                               FillVariables;
+                             END ELSE
+                               "Ref. Order Status" := Fld99000906;
+                           END;
+
+                ImplicitType=Option }
+
+    { 148 ;2   ;Field     ;
+                CaptionML=[DEU=Ref. Zeilennr.;
+                           ENU=Ref. Zeilennr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000907;
+                Visible=Ctr99000907Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Ref. Line No.", Fld99000907);
+                               FillVariables;
+                             END ELSE
+                               "Ref. Line No." := Fld99000907;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 149 ;2   ;Field     ;
+                CaptionML=[DEU=Nummernserie;
+                           ENU=Nummernserie];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000908;
+                TableRelation="No. Series";
+                Visible=Ctr99000908Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("No. Series", Fld99000908);
+                               FillVariables;
+                             END ELSE
+                               "No. Series" := Fld99000908;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 150 ;2   ;Field     ;
+                CaptionML=[DEU=Fertig gestellte Menge (Basis);
+                           ENU=Fertig gestellte Menge (Basis)];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld99000911;
+                Visible=Ctr99000911Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Finished Qty. (Base)", Fld99000911);
+                               FillVariables;
+                             END ELSE
+                               "Finished Qty. (Base)" := Fld99000911;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 151 ;2   ;Field     ;
+                CaptionML=[DEU=Restmenge (Basis);
+                           ENU=Restmenge (Basis)];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld99000912;
+                Visible=Ctr99000912Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Remaining Qty. (Base)", Fld99000912);
+                               FillVariables;
+                             END ELSE
+                               "Remaining Qty. (Base)" := Fld99000912;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 152 ;2   ;Field     ;
+                CaptionML=[DEU=AngeknÅpfte Planungszeile;
+                           ENU=AngeknÅpfte Planungszeile];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000913;
+                Visible=Ctr99000913Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Related to Planning Line", Fld99000913);
+                               FillVariables;
+                             END ELSE
+                               "Related to Planning Line" := Fld99000913;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 153 ;2   ;Field     ;
+                CaptionML=[DEU=Planungsebene;
+                           ENU=Planungsebene];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000914;
+                Visible=Ctr99000914Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Planning Level", Fld99000914);
+                               FillVariables;
+                             END ELSE
+                               "Planning Level" := Fld99000914;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 154 ;2   ;Field     ;
+                CaptionML=[DEU=Planungszeilenherkunft;
+                           ENU=Planungszeilenherkunft];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000915;
+                Visible=Ctr99000915Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Planning Line Origin", Fld99000915);
+                               FillVariables;
+                             END ELSE
+                               "Planning Line Origin" := Fld99000915;
+                           END;
+
+                ImplicitType=Option }
+
+    { 155 ;2   ;Field     ;
+                CaptionML=[DEU=Ereignismeldung;
+                           ENU=Ereignismeldung];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000916;
+                Visible=Ctr99000916Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Action Message", Fld99000916);
+                               FillVariables;
+                             END ELSE
+                               "Action Message" := Fld99000916;
+                           END;
+
+                ImplicitType=Option }
+
+    { 156 ;2   ;Field     ;
+                CaptionML=[DEU=Ereignismeldung akzeptieren;
+                           ENU=Ereignismeldung akzeptieren];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000917;
+                Visible=Ctr99000917Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Accept Action Message", Fld99000917);
+                               FillVariables;
+                             END ELSE
+                               "Accept Action Message" := Fld99000917;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 157 ;2   ;Field     ;
+                CaptionML=[DEU=Nettomenge (Basis);
+                           ENU=Nettomenge (Basis)];
+                ApplicationArea=#All;
+                DecimalPlaces=2:5;
+                SourceExpr=Fld99000918;
+                Visible=Ctr99000918Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Net Quantity (Base)", Fld99000918);
+                               FillVariables;
+                             END ELSE
+                               "Net Quantity (Base)" := Fld99000918;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 158 ;2   ;Field     ;
+                CaptionML=[DEU=Startdatum/-zeit;
+                           ENU=Startdatum/-zeit];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000919;
+                Visible=Ctr99000919Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Starting Date-Time", Fld99000919);
+                               FillVariables;
+                             END ELSE
+                               "Starting Date-Time" := Fld99000919;
+                           END;
+
+                ImplicitType=DateTime }
+
+    { 159 ;2   ;Field     ;
+                CaptionML=[DEU=Enddatum/-zeit;
+                           ENU=Enddatum/-zeit];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000920;
+                Visible=Ctr99000920Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Ending Date-Time", Fld99000920);
+                               FillVariables;
+                             END ELSE
+                               "Ending Date-Time" := Fld99000920;
+                           END;
+
+                ImplicitType=DateTime }
+
+    { 160 ;2   ;Field     ;
+                CaptionML=[DEU=Lieferterminzusagen-ID;
+                           ENU=Lieferterminzusagen-ID];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000921;
+                Visible=Ctr99000921Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Order Promising ID", Fld99000921);
+                               FillVariables;
+                             END ELSE
+                               "Order Promising ID" := Fld99000921;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 161 ;2   ;Field     ;
+                CaptionML=[DEU=Lieferterminzusage Zeilennr.;
+                           ENU=Lieferterminzusage Zeilennr.];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000922;
+                Visible=Ctr99000922Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Order Promising Line No.", Fld99000922);
+                               FillVariables;
+                             END ELSE
+                               "Order Promising Line No." := Fld99000922;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 162 ;2   ;Field     ;
+                CaptionML=[DEU=Lieferterminzusagenzeilen-ID;
+                           ENU=Lieferterminzusagenzeilen-ID];
+                ApplicationArea=#All;
+                SourceExpr=Fld99000923;
+                Visible=Ctr99000923Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Order Promising Line ID", Fld99000923);
+                               FillVariables;
+                             END ELSE
+                               "Order Promising Line ID" := Fld99000923;
+                           END;
+
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      TmpAction@1000 : TEMPORARY Record 11102048;
+      gCompanyName@1001 : Text;
+      gValidate@1002 : Boolean;
+      Fld1@1003 : Code[10];
+      Fld2@1004 : Code[10];
+      Fld3@1005 : Integer;
+      Fld4@1006 : ' ,G/L Account,Item,,Fixed Asset';
+      Fld5@1007 : Code[20];
+      Fld6@1008 : Text[100];
+      Fld7@1009 : Text[50];
+      Fld8@1010 : Decimal;
+      Fld9@1011 : Code[20];
+      Fld10@1012 : Decimal;
+      Fld12@1013 : Date;
+      Fld13@1014 : Code[50];
+      Fld14@1015 : Boolean;
+      Fld15@1016 : Code[20];
+      Fld16@1017 : Code[20];
+      Fld17@1018 : Code[10];
+      Fld18@1019 : ',Fixed,Variable';
+      Fld19@1020 : Date;
+      Fld20@1021 : DateFormula;
+      Fld21@1022 : Date;
+      Fld22@1023 : Text[30];
+      Fld23@1024 : Code[20];
+      Fld24@1025 : Integer;
+      Fld25@1026 : Code[20];
+      Fld26@1027 : Code[10];
+      Fld28@1028 : Code[10];
+      Fld29@1029 : Code[10];
+      Fld30@1030 : Decimal;
+      Fld480@1031 : Integer;
+      Fld5401@1032 : Code[20];
+      Fld5402@1033 : Code[10];
+      Fld5403@1034 : Code[20];
+      Fld5404@1035 : Decimal;
+      Fld5407@1036 : Code[10];
+      Fld5408@1037 : Decimal;
+      Fld5520@1038 : Integer;
+      Fld5521@1039 : '0,1,2,3,4,5,6,7,8,9';
+      Fld5522@1040 : Code[20];
+      Fld5525@1041 : Integer;
+      Fld5526@1042 : Integer;
+      Fld5527@1043 : '0,1,2,3,4,5,6,7,8,9,10';
+      Fld5530@1044 : Date;
+      Fld5532@1045 : Decimal;
+      Fld5533@1046 : Decimal;
+      Fld5538@1047 : Decimal;
+      Fld5539@1048 : Decimal;
+      Fld5540@1049 : Boolean;
+      Fld5541@1050 : Decimal;
+      Fld5542@1051 : Code[10];
+      Fld5552@1052 : Code[20];
+      Fld5553@1053 : Code[20];
+      Fld5554@1054 : Code[10];
+      Fld5560@1055 : Integer;
+      Fld5563@1056 : Decimal;
+      Fld5590@1057 : Code[50];
+      Fld5701@1058 : Code[20];
+      Fld5702@1059 : Boolean;
+      Fld5703@1060 : Code[10];
+      Fld5706@1061 : Code[10];
+      Fld5707@1062 : Date;
+      Fld7002@1063 : Decimal;
+      Fld7110@1064 : Code[50];
+      Fld50000@1065 : Code[30];
+      Fld50001@1066 : Code[20];
+      Fld50002@1067 : Code[10];
+      Fld50003@1068 : Code[20];
+      Fld50004@1069 : Code[10];
+      Fld50005@1070 : Boolean;
+      Fld50006@1071 : Code[10];
+      Fld50030@1072 : Code[50];
+      Fld5026200@1073 : Code[20];
+      Fld5026201@1074 : Code[10];
+      Fld5026202@1075 : Code[10];
+      Fld5026203@1076 : Code[10];
+      Fld5026204@1077 : Code[20];
+      Fld5026208@1078 : Integer;
+      Fld5026333@1079 : Boolean;
+      Fld5048751@1080 : Code[20];
+      Fld5048752@1081 : Integer;
+      Fld5048753@1082 : Decimal;
+      Fld5048754@1083 : Decimal;
+      Fld5048755@1084 : Boolean;
+      Fld5048756@1085 : Code[10];
+      Fld5048758@1086 : Code[50];
+      Fld5048760@1087 : Boolean;
+      Fld5048779@1088 : Date;
+      Fld5048780@1089 : Date;
+      Fld5048781@1090 : Code[10];
+      Fld5048782@1091 : Date;
+      Fld5488133@1092 : Code[20];
+      Fld5488134@1093 : Code[20];
+      Fld5488135@1094 : Boolean;
+      Fld5488136@1095 : DateTime;
+      Fld5488137@1096 : Code[50];
+      Fld5488138@1097 : Text[250];
+      Fld5488139@1098 : Decimal;
+      Fld99000750@1099 : Code[20];
+      Fld99000751@1100 : Code[10];
+      Fld99000752@1101 : Code[20];
+      Fld99000754@1102 : Integer;
+      Fld99000755@1103 : Boolean;
+      Fld99000756@1104 : 'Unlimited,None';
+      Fld99000757@1105 : Integer;
+      Fld99000882@1106 : Code[20];
+      Fld99000883@1107 : Code[20];
+      Fld99000884@1108 : Integer;
+      Fld99000885@1109 : Code[20];
+      Fld99000886@1110 : Code[20];
+      Fld99000887@1111 : 'Serial,Parallel';
+      Fld99000888@1112 : Decimal;
+      Fld99000889@1113 : Decimal;
+      Fld99000890@1114 : Decimal;
+      Fld99000891@1115 : Date;
+      Fld99000892@1116 : Decimal;
+      Fld99000894@1117 : Date;
+      Fld99000895@1118 : Time;
+      Fld99000896@1119 : Date;
+      Fld99000897@1120 : Time;
+      Fld99000898@1121 : Code[20];
+      Fld99000899@1122 : Decimal;
+      Fld99000900@1123 : Decimal;
+      Fld99000901@1124 : Decimal;
+      Fld99000902@1125 : Decimal;
+      Fld99000903@1126 : 'Purchase,Prod. Order,Transfer,Assembly, ';
+      Fld99000904@1127 : Code[20];
+      Fld99000905@1128 : ' ,Purchase,Prod. Order,Transfer,Assembly';
+      Fld99000906@1129 : ',Planned,Firm Planned,Released';
+      Fld99000907@1130 : Integer;
+      Fld99000908@1131 : Code[20];
+      Fld99000911@1132 : Decimal;
+      Fld99000912@1133 : Decimal;
+      Fld99000913@1134 : Integer;
+      Fld99000914@1135 : Integer;
+      Fld99000915@1136 : ' ,Action Message,Planning,Order Planning';
+      Fld99000916@1137 : ' ,New,Change Qty.,Reschedule,Resched. & Chg. Qty.,Cancel';
+      Fld99000917@1138 : Boolean;
+      Fld99000918@1139 : Decimal;
+      Fld99000919@1140 : DateTime;
+      Fld99000920@1141 : DateTime;
+      Fld99000921@1142 : Code[20];
+      Fld99000922@1143 : Integer;
+      Fld99000923@1144 : Integer;
+      Ctr1Visible@1145 : Boolean INDATASET;
+      Ctr2Visible@1146 : Boolean INDATASET;
+      Ctr3Visible@1147 : Boolean INDATASET;
+      Ctr4Visible@1148 : Boolean INDATASET;
+      Ctr5Visible@1149 : Boolean INDATASET;
+      Ctr6Visible@1150 : Boolean INDATASET;
+      Ctr7Visible@1151 : Boolean INDATASET;
+      Ctr8Visible@1152 : Boolean INDATASET;
+      Ctr9Visible@1153 : Boolean INDATASET;
+      Ctr10Visible@1154 : Boolean INDATASET;
+      Ctr12Visible@1155 : Boolean INDATASET;
+      Ctr13Visible@1156 : Boolean INDATASET;
+      Ctr14Visible@1157 : Boolean INDATASET;
+      Ctr15Visible@1158 : Boolean INDATASET;
+      Ctr16Visible@1159 : Boolean INDATASET;
+      Ctr17Visible@1160 : Boolean INDATASET;
+      Ctr18Visible@1161 : Boolean INDATASET;
+      Ctr19Visible@1162 : Boolean INDATASET;
+      Ctr20Visible@1163 : Boolean INDATASET;
+      Ctr21Visible@1164 : Boolean INDATASET;
+      Ctr22Visible@1165 : Boolean INDATASET;
+      Ctr23Visible@1166 : Boolean INDATASET;
+      Ctr24Visible@1167 : Boolean INDATASET;
+      Ctr25Visible@1168 : Boolean INDATASET;
+      Ctr26Visible@1169 : Boolean INDATASET;
+      Ctr28Visible@1170 : Boolean INDATASET;
+      Ctr29Visible@1171 : Boolean INDATASET;
+      Ctr30Visible@1172 : Boolean INDATASET;
+      Ctr480Visible@1173 : Boolean INDATASET;
+      Ctr5401Visible@1174 : Boolean INDATASET;
+      Ctr5402Visible@1175 : Boolean INDATASET;
+      Ctr5403Visible@1176 : Boolean INDATASET;
+      Ctr5404Visible@1177 : Boolean INDATASET;
+      Ctr5407Visible@1178 : Boolean INDATASET;
+      Ctr5408Visible@1179 : Boolean INDATASET;
+      Ctr5520Visible@1180 : Boolean INDATASET;
+      Ctr5521Visible@1181 : Boolean INDATASET;
+      Ctr5522Visible@1182 : Boolean INDATASET;
+      Ctr5525Visible@1183 : Boolean INDATASET;
+      Ctr5526Visible@1184 : Boolean INDATASET;
+      Ctr5527Visible@1185 : Boolean INDATASET;
+      Ctr5530Visible@1186 : Boolean INDATASET;
+      Ctr5532Visible@1187 : Boolean INDATASET;
+      Ctr5533Visible@1188 : Boolean INDATASET;
+      Ctr5538Visible@1189 : Boolean INDATASET;
+      Ctr5539Visible@1190 : Boolean INDATASET;
+      Ctr5540Visible@1191 : Boolean INDATASET;
+      Ctr5541Visible@1192 : Boolean INDATASET;
+      Ctr5542Visible@1193 : Boolean INDATASET;
+      Ctr5552Visible@1194 : Boolean INDATASET;
+      Ctr5553Visible@1195 : Boolean INDATASET;
+      Ctr5554Visible@1196 : Boolean INDATASET;
+      Ctr5560Visible@1197 : Boolean INDATASET;
+      Ctr5563Visible@1198 : Boolean INDATASET;
+      Ctr5590Visible@1199 : Boolean INDATASET;
+      Ctr5701Visible@1200 : Boolean INDATASET;
+      Ctr5702Visible@1201 : Boolean INDATASET;
+      Ctr5703Visible@1202 : Boolean INDATASET;
+      Ctr5706Visible@1203 : Boolean INDATASET;
+      Ctr5707Visible@1204 : Boolean INDATASET;
+      Ctr7002Visible@1205 : Boolean INDATASET;
+      Ctr7110Visible@1206 : Boolean INDATASET;
+      Ctr50000Visible@1207 : Boolean INDATASET;
+      Ctr50001Visible@1208 : Boolean INDATASET;
+      Ctr50002Visible@1209 : Boolean INDATASET;
+      Ctr50003Visible@1210 : Boolean INDATASET;
+      Ctr50004Visible@1211 : Boolean INDATASET;
+      Ctr50005Visible@1212 : Boolean INDATASET;
+      Ctr50006Visible@1213 : Boolean INDATASET;
+      Ctr50030Visible@1214 : Boolean INDATASET;
+      Ctr5026200Visible@1215 : Boolean INDATASET;
+      Ctr5026201Visible@1216 : Boolean INDATASET;
+      Ctr5026202Visible@1217 : Boolean INDATASET;
+      Ctr5026203Visible@1218 : Boolean INDATASET;
+      Ctr5026204Visible@1219 : Boolean INDATASET;
+      Ctr5026208Visible@1220 : Boolean INDATASET;
+      Ctr5026333Visible@1221 : Boolean INDATASET;
+      Ctr5048751Visible@1222 : Boolean INDATASET;
+      Ctr5048752Visible@1223 : Boolean INDATASET;
+      Ctr5048753Visible@1224 : Boolean INDATASET;
+      Ctr5048754Visible@1225 : Boolean INDATASET;
+      Ctr5048755Visible@1226 : Boolean INDATASET;
+      Ctr5048756Visible@1227 : Boolean INDATASET;
+      Ctr5048758Visible@1228 : Boolean INDATASET;
+      Ctr5048760Visible@1229 : Boolean INDATASET;
+      Ctr5048779Visible@1230 : Boolean INDATASET;
+      Ctr5048780Visible@1231 : Boolean INDATASET;
+      Ctr5048781Visible@1232 : Boolean INDATASET;
+      Ctr5048782Visible@1233 : Boolean INDATASET;
+      Ctr5488133Visible@1234 : Boolean INDATASET;
+      Ctr5488134Visible@1235 : Boolean INDATASET;
+      Ctr5488135Visible@1236 : Boolean INDATASET;
+      Ctr5488136Visible@1237 : Boolean INDATASET;
+      Ctr5488137Visible@1238 : Boolean INDATASET;
+      Ctr5488138Visible@1239 : Boolean INDATASET;
+      Ctr5488139Visible@1240 : Boolean INDATASET;
+      Ctr99000750Visible@1241 : Boolean INDATASET;
+      Ctr99000751Visible@1242 : Boolean INDATASET;
+      Ctr99000752Visible@1243 : Boolean INDATASET;
+      Ctr99000754Visible@1244 : Boolean INDATASET;
+      Ctr99000755Visible@1245 : Boolean INDATASET;
+      Ctr99000756Visible@1246 : Boolean INDATASET;
+      Ctr99000757Visible@1247 : Boolean INDATASET;
+      Ctr99000882Visible@1248 : Boolean INDATASET;
+      Ctr99000883Visible@1249 : Boolean INDATASET;
+      Ctr99000884Visible@1250 : Boolean INDATASET;
+      Ctr99000885Visible@1251 : Boolean INDATASET;
+      Ctr99000886Visible@1252 : Boolean INDATASET;
+      Ctr99000887Visible@1253 : Boolean INDATASET;
+      Ctr99000888Visible@1254 : Boolean INDATASET;
+      Ctr99000889Visible@1255 : Boolean INDATASET;
+      Ctr99000890Visible@1256 : Boolean INDATASET;
+      Ctr99000891Visible@1257 : Boolean INDATASET;
+      Ctr99000892Visible@1258 : Boolean INDATASET;
+      Ctr99000894Visible@1259 : Boolean INDATASET;
+      Ctr99000895Visible@1260 : Boolean INDATASET;
+      Ctr99000896Visible@1261 : Boolean INDATASET;
+      Ctr99000897Visible@1262 : Boolean INDATASET;
+      Ctr99000898Visible@1263 : Boolean INDATASET;
+      Ctr99000899Visible@1264 : Boolean INDATASET;
+      Ctr99000900Visible@1265 : Boolean INDATASET;
+      Ctr99000901Visible@1266 : Boolean INDATASET;
+      Ctr99000902Visible@1267 : Boolean INDATASET;
+      Ctr99000903Visible@1268 : Boolean INDATASET;
+      Ctr99000904Visible@1269 : Boolean INDATASET;
+      Ctr99000905Visible@1270 : Boolean INDATASET;
+      Ctr99000906Visible@1271 : Boolean INDATASET;
+      Ctr99000907Visible@1272 : Boolean INDATASET;
+      Ctr99000908Visible@1273 : Boolean INDATASET;
+      Ctr99000911Visible@1274 : Boolean INDATASET;
+      Ctr99000912Visible@1275 : Boolean INDATASET;
+      Ctr99000913Visible@1276 : Boolean INDATASET;
+      Ctr99000914Visible@1277 : Boolean INDATASET;
+      Ctr99000915Visible@1278 : Boolean INDATASET;
+      Ctr99000916Visible@1279 : Boolean INDATASET;
+      Ctr99000917Visible@1280 : Boolean INDATASET;
+      Ctr99000918Visible@1281 : Boolean INDATASET;
+      Ctr99000919Visible@1282 : Boolean INDATASET;
+      Ctr99000920Visible@1283 : Boolean INDATASET;
+      Ctr99000921Visible@1284 : Boolean INDATASET;
+      Ctr99000922Visible@1285 : Boolean INDATASET;
+      Ctr99000923Visible@1286 : Boolean INDATASET;
+
+    LOCAL PROCEDURE FillVariables@1();
+    BEGIN
+      Fld1 := "Worksheet Template Name";
+      Fld2 := "Journal Batch Name";
+      Fld3 := "Line No.";
+      Fld4 := Type;
+      Fld5 := "No.";
+      Fld6 := Description;
+      Fld7 := "Description 2";
+      Fld8 := Quantity;
+      Fld9 := "Vendor No.";
+      Fld10 := "Direct Unit Cost";
+      Fld12 := "Due Date";
+      Fld13 := "Requester ID";
+      Fld14 := Confirmed;
+      Fld15 := "Shortcut Dimension 1 Code";
+      Fld16 := "Shortcut Dimension 2 Code";
+      Fld17 := "Location Code";
+      Fld18 := "Recurring Method";
+      Fld19 := "Expiration Date";
+      Fld20 := "Recurring Frequency";
+      Fld21 := "Order Date";
+      Fld22 := "Vendor Item No.";
+      Fld23 := "Sales Order No.";
+      Fld24 := "Sales Order Line No.";
+      Fld25 := "Sell-to Customer No.";
+      Fld26 := "Ship-to Code";
+      Fld28 := "Order Address Code";
+      Fld29 := "Currency Code";
+      Fld30 := "Currency Factor";
+      Fld480 := "Dimension Set ID";
+      Fld5401 := "Prod. Order No.";
+      Fld5402 := "Variant Code";
+      Fld5403 := "Bin Code";
+      Fld5404 := "Qty. per Unit of Measure";
+      Fld5407 := "Unit of Measure Code";
+      Fld5408 := "Quantity (Base)";
+      Fld5520 := "Demand Type";
+      Fld5521 := "Demand Subtype";
+      Fld5522 := "Demand Order No.";
+      Fld5525 := "Demand Line No.";
+      Fld5526 := "Demand Ref. No.";
+      Fld5527 := Status;
+      Fld5530 := "Demand Date";
+      Fld5532 := "Demand Quantity";
+      Fld5533 := "Demand Quantity (Base)";
+      Fld5538 := "Needed Quantity";
+      Fld5539 := "Needed Quantity (Base)";
+      Fld5540 := Reserve;
+      Fld5541 := "Qty. per UOM (Demand)";
+      Fld5542 := "Unit Of Measure Code (Demand)";
+      Fld5552 := "Supply From";
+      Fld5553 := "Original Item No.";
+      Fld5554 := "Original Variant Code";
+      Fld5560 := Level;
+      Fld5563 := "Demand Qty. Available";
+      Fld5590 := "User ID";
+      Fld5701 := "Item Category Code";
+      Fld5702 := Nonstock;
+      Fld5703 := "Purchasing Code";
+      Fld5706 := "Transfer-from Code";
+      Fld5707 := "Transfer Shipment Date";
+      Fld7002 := "Line Discount %";
+      Fld7110 := "Custom Sorting Order";
+      Fld50000 := "Customer Reference";
+      Fld50001 := "Ship-to Vendor No.";
+      Fld50002 := "Ship-to Vendor Address";
+      Fld50003 := "Ship-to Customer No.";
+      Fld50004 := "Ship-to Customer Address";
+      Fld50005 := "Ship-to Job Address";
+      Fld50006 := "To-Do No.";
+      Fld50030 := "Causer of Demand";
+      Fld5026200 := "Job No.";
+      Fld5026201 := "Phase Code";
+      Fld5026202 := "Task Code";
+      Fld5026203 := "Step Code";
+      Fld5026204 := "Work Package Code";
+      Fld5026208 := "Budget Line No.";
+      Fld5026333 := "Manual Job Direct Unit Cost";
+      Fld5048751 := "Blanket Order No.";
+      Fld5048752 := "Blanket Order Line No.";
+      Fld5048753 := "Direct Unit Cost (Price Unit)";
+      Fld5048754 := "Price Unit";
+      Fld5048755 := "Subcontracted Item";
+      Fld5048756 := "Standard Task Code";
+      Fld5048758 := "Assigned User ID";
+      Fld5048760 := "Generate Quote Request";
+      Fld5048779 := "Order Date (Calc. Req.)";
+      Fld5048780 := "To Date (Calc. Req.)";
+      Fld5048781 := "Use Forecast (Calc. Req.)";
+      Fld5048782 := "Excl. Forec. Bef. (Calc. Req.)";
+      Fld5488133 := "BANF No. with Filter";
+      Fld5488134 := "Pseudo Item No.";
+      Fld5488135 := BANF;
+      Fld5488136 := "Last Modify on";
+      Fld5488137 := "Last Modify from";
+      Fld5488138 := "BANF URL";
+      Fld5488139 := "Line Amount";
+      Fld99000750 := "Routing No.";
+      Fld99000751 := "Operation No.";
+      Fld99000752 := "Work Center No.";
+      Fld99000754 := "Prod. Order Line No.";
+      Fld99000755 := "MPS Order";
+      Fld99000756 := "Planning Flexibility";
+      Fld99000757 := "Routing Reference No.";
+      Fld99000882 := "Gen. Prod. Posting Group";
+      Fld99000883 := "Gen. Business Posting Group";
+      Fld99000884 := "Low-Level Code";
+      Fld99000885 := "Production BOM Version Code";
+      Fld99000886 := "Routing Version Code";
+      Fld99000887 := "Routing Type";
+      Fld99000888 := "Original Quantity";
+      Fld99000889 := "Finished Quantity";
+      Fld99000890 := "Remaining Quantity";
+      Fld99000891 := "Original Due Date";
+      Fld99000892 := "Scrap %";
+      Fld99000894 := "Starting Date";
+      Fld99000895 := "Starting Time";
+      Fld99000896 := "Ending Date";
+      Fld99000897 := "Ending Time";
+      Fld99000898 := "Production BOM No.";
+      Fld99000899 := "Indirect Cost %";
+      Fld99000900 := "Overhead Rate";
+      Fld99000901 := "Unit Cost";
+      Fld99000902 := "Cost Amount";
+      Fld99000903 := "Replenishment System";
+      Fld99000904 := "Ref. Order No.";
+      Fld99000905 := "Ref. Order Type";
+      Fld99000906 := "Ref. Order Status";
+      Fld99000907 := "Ref. Line No.";
+      Fld99000908 := "No. Series";
+      Fld99000911 := "Finished Qty. (Base)";
+      Fld99000912 := "Remaining Qty. (Base)";
+      Fld99000913 := "Related to Planning Line";
+      Fld99000914 := "Planning Level";
+      Fld99000915 := "Planning Line Origin";
+      Fld99000916 := "Action Message";
+      Fld99000917 := "Accept Action Message";
+      Fld99000918 := "Net Quantity (Base)";
+      Fld99000919 := "Starting Date-Time";
+      Fld99000920 := "Ending Date-Time";
+      Fld99000921 := "Order Promising ID";
+      Fld99000922 := "Order Promising Line No.";
+      Fld99000923 := "Order Promising Line ID";
+    END;
+
+    LOCAL PROCEDURE ShowColumns@2(AllVisible@1000 : Boolean);
+    VAR
+      Fld@1001 : Record 2000000041;
+    BEGIN
+      Fld.SETRANGE(TableNo, 246);
+      Fld.SETFILTER(Class, '<>%1', Fld.Class::FlowFilter);
+      IF Fld.FINDSET THEN
+        REPEAT
+          ShowColumn(Fld."No.", AllVisible);
+        UNTIL Fld.NEXT = 0;
+
+      Ctr1Visible := TRUE;
+      Ctr2Visible := TRUE;
+      Ctr3Visible := TRUE;
+    END;
+
+    LOCAL PROCEDURE ShowColumn@3(ColumnNo@1000 : Integer;Visible@1001 : Boolean);
+    BEGIN
+      CASE ColumnNo OF
+        1: Ctr1Visible := Visible;
+        2: Ctr2Visible := Visible;
+        3: Ctr3Visible := Visible;
+        4: Ctr4Visible := Visible;
+        5: Ctr5Visible := Visible;
+        6: Ctr6Visible := Visible;
+        7: Ctr7Visible := Visible;
+        8: Ctr8Visible := Visible;
+        9: Ctr9Visible := Visible;
+        10: Ctr10Visible := Visible;
+        12: Ctr12Visible := Visible;
+        13: Ctr13Visible := Visible;
+        14: Ctr14Visible := Visible;
+        15: Ctr15Visible := Visible;
+        16: Ctr16Visible := Visible;
+        17: Ctr17Visible := Visible;
+        18: Ctr18Visible := Visible;
+        19: Ctr19Visible := Visible;
+        20: Ctr20Visible := Visible;
+        21: Ctr21Visible := Visible;
+        22: Ctr22Visible := Visible;
+        23: Ctr23Visible := Visible;
+        24: Ctr24Visible := Visible;
+        25: Ctr25Visible := Visible;
+        26: Ctr26Visible := Visible;
+        28: Ctr28Visible := Visible;
+        29: Ctr29Visible := Visible;
+        30: Ctr30Visible := Visible;
+        480: Ctr480Visible := Visible;
+        5401: Ctr5401Visible := Visible;
+        5402: Ctr5402Visible := Visible;
+        5403: Ctr5403Visible := Visible;
+        5404: Ctr5404Visible := Visible;
+        5407: Ctr5407Visible := Visible;
+        5408: Ctr5408Visible := Visible;
+        5520: Ctr5520Visible := Visible;
+        5521: Ctr5521Visible := Visible;
+        5522: Ctr5522Visible := Visible;
+        5525: Ctr5525Visible := Visible;
+        5526: Ctr5526Visible := Visible;
+        5527: Ctr5527Visible := Visible;
+        5530: Ctr5530Visible := Visible;
+        5532: Ctr5532Visible := Visible;
+        5533: Ctr5533Visible := Visible;
+        5538: Ctr5538Visible := Visible;
+        5539: Ctr5539Visible := Visible;
+        5540: Ctr5540Visible := Visible;
+        5541: Ctr5541Visible := Visible;
+        5542: Ctr5542Visible := Visible;
+        5552: Ctr5552Visible := Visible;
+        5553: Ctr5553Visible := Visible;
+        5554: Ctr5554Visible := Visible;
+        5560: Ctr5560Visible := Visible;
+        5563: Ctr5563Visible := Visible;
+        5590: Ctr5590Visible := Visible;
+        5701: Ctr5701Visible := Visible;
+        5702: Ctr5702Visible := Visible;
+        5703: Ctr5703Visible := Visible;
+        5706: Ctr5706Visible := Visible;
+        5707: Ctr5707Visible := Visible;
+        7002: Ctr7002Visible := Visible;
+        7110: Ctr7110Visible := Visible;
+        50000: Ctr50000Visible := Visible;
+        50001: Ctr50001Visible := Visible;
+        50002: Ctr50002Visible := Visible;
+        50003: Ctr50003Visible := Visible;
+        50004: Ctr50004Visible := Visible;
+        50005: Ctr50005Visible := Visible;
+        50006: Ctr50006Visible := Visible;
+        50030: Ctr50030Visible := Visible;
+        5026200: Ctr5026200Visible := Visible;
+        5026201: Ctr5026201Visible := Visible;
+        5026202: Ctr5026202Visible := Visible;
+        5026203: Ctr5026203Visible := Visible;
+        5026204: Ctr5026204Visible := Visible;
+        5026208: Ctr5026208Visible := Visible;
+        5026333: Ctr5026333Visible := Visible;
+        5048751: Ctr5048751Visible := Visible;
+        5048752: Ctr5048752Visible := Visible;
+        5048753: Ctr5048753Visible := Visible;
+        5048754: Ctr5048754Visible := Visible;
+        5048755: Ctr5048755Visible := Visible;
+        5048756: Ctr5048756Visible := Visible;
+        5048758: Ctr5048758Visible := Visible;
+        5048760: Ctr5048760Visible := Visible;
+        5048779: Ctr5048779Visible := Visible;
+        5048780: Ctr5048780Visible := Visible;
+        5048781: Ctr5048781Visible := Visible;
+        5048782: Ctr5048782Visible := Visible;
+        5488133: Ctr5488133Visible := Visible;
+        5488134: Ctr5488134Visible := Visible;
+        5488135: Ctr5488135Visible := Visible;
+        5488136: Ctr5488136Visible := Visible;
+        5488137: Ctr5488137Visible := Visible;
+        5488138: Ctr5488138Visible := Visible;
+        5488139: Ctr5488139Visible := Visible;
+        99000750: Ctr99000750Visible := Visible;
+        99000751: Ctr99000751Visible := Visible;
+        99000752: Ctr99000752Visible := Visible;
+        99000754: Ctr99000754Visible := Visible;
+        99000755: Ctr99000755Visible := Visible;
+        99000756: Ctr99000756Visible := Visible;
+        99000757: Ctr99000757Visible := Visible;
+        99000882: Ctr99000882Visible := Visible;
+        99000883: Ctr99000883Visible := Visible;
+        99000884: Ctr99000884Visible := Visible;
+        99000885: Ctr99000885Visible := Visible;
+        99000886: Ctr99000886Visible := Visible;
+        99000887: Ctr99000887Visible := Visible;
+        99000888: Ctr99000888Visible := Visible;
+        99000889: Ctr99000889Visible := Visible;
+        99000890: Ctr99000890Visible := Visible;
+        99000891: Ctr99000891Visible := Visible;
+        99000892: Ctr99000892Visible := Visible;
+        99000894: Ctr99000894Visible := Visible;
+        99000895: Ctr99000895Visible := Visible;
+        99000896: Ctr99000896Visible := Visible;
+        99000897: Ctr99000897Visible := Visible;
+        99000898: Ctr99000898Visible := Visible;
+        99000899: Ctr99000899Visible := Visible;
+        99000900: Ctr99000900Visible := Visible;
+        99000901: Ctr99000901Visible := Visible;
+        99000902: Ctr99000902Visible := Visible;
+        99000903: Ctr99000903Visible := Visible;
+        99000904: Ctr99000904Visible := Visible;
+        99000905: Ctr99000905Visible := Visible;
+        99000906: Ctr99000906Visible := Visible;
+        99000907: Ctr99000907Visible := Visible;
+        99000908: Ctr99000908Visible := Visible;
+        99000911: Ctr99000911Visible := Visible;
+        99000912: Ctr99000912Visible := Visible;
+        99000913: Ctr99000913Visible := Visible;
+        99000914: Ctr99000914Visible := Visible;
+        99000915: Ctr99000915Visible := Visible;
+        99000916: Ctr99000916Visible := Visible;
+        99000917: Ctr99000917Visible := Visible;
+        99000918: Ctr99000918Visible := Visible;
+        99000919: Ctr99000919Visible := Visible;
+        99000920: Ctr99000920Visible := Visible;
+        99000921: Ctr99000921Visible := Visible;
+        99000922: Ctr99000922Visible := Visible;
+        99000923: Ctr99000923Visible := Visible;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetColumns@4(VAR TableMgt@1000 : Codeunit 11102053);
+    BEGIN
+      TableMgt.AddFieldToBuffer(1, Ctr1Visible);
+      TableMgt.AddFieldToBuffer(2, Ctr2Visible);
+      TableMgt.AddFieldToBuffer(3, Ctr3Visible);
+      TableMgt.AddFieldToBuffer(4, Ctr4Visible);
+      TableMgt.AddFieldToBuffer(5, Ctr5Visible);
+      TableMgt.AddFieldToBuffer(6, Ctr6Visible);
+      TableMgt.AddFieldToBuffer(7, Ctr7Visible);
+      TableMgt.AddFieldToBuffer(8, Ctr8Visible);
+      TableMgt.AddFieldToBuffer(9, Ctr9Visible);
+      TableMgt.AddFieldToBuffer(10, Ctr10Visible);
+      TableMgt.AddFieldToBuffer(12, Ctr12Visible);
+      TableMgt.AddFieldToBuffer(13, Ctr13Visible);
+      TableMgt.AddFieldToBuffer(14, Ctr14Visible);
+      TableMgt.AddFieldToBuffer(15, Ctr15Visible);
+      TableMgt.AddFieldToBuffer(16, Ctr16Visible);
+      TableMgt.AddFieldToBuffer(17, Ctr17Visible);
+      TableMgt.AddFieldToBuffer(18, Ctr18Visible);
+      TableMgt.AddFieldToBuffer(19, Ctr19Visible);
+      TableMgt.AddFieldToBuffer(20, Ctr20Visible);
+      TableMgt.AddFieldToBuffer(21, Ctr21Visible);
+      TableMgt.AddFieldToBuffer(22, Ctr22Visible);
+      TableMgt.AddFieldToBuffer(23, Ctr23Visible);
+      TableMgt.AddFieldToBuffer(24, Ctr24Visible);
+      TableMgt.AddFieldToBuffer(25, Ctr25Visible);
+      TableMgt.AddFieldToBuffer(26, Ctr26Visible);
+      TableMgt.AddFieldToBuffer(28, Ctr28Visible);
+      TableMgt.AddFieldToBuffer(29, Ctr29Visible);
+      TableMgt.AddFieldToBuffer(30, Ctr30Visible);
+      TableMgt.AddFieldToBuffer(480, Ctr480Visible);
+      TableMgt.AddFieldToBuffer(5401, Ctr5401Visible);
+      TableMgt.AddFieldToBuffer(5402, Ctr5402Visible);
+      TableMgt.AddFieldToBuffer(5403, Ctr5403Visible);
+      TableMgt.AddFieldToBuffer(5404, Ctr5404Visible);
+      TableMgt.AddFieldToBuffer(5407, Ctr5407Visible);
+      TableMgt.AddFieldToBuffer(5408, Ctr5408Visible);
+      TableMgt.AddFieldToBuffer(5520, Ctr5520Visible);
+      TableMgt.AddFieldToBuffer(5521, Ctr5521Visible);
+      TableMgt.AddFieldToBuffer(5522, Ctr5522Visible);
+      TableMgt.AddFieldToBuffer(5525, Ctr5525Visible);
+      TableMgt.AddFieldToBuffer(5526, Ctr5526Visible);
+      TableMgt.AddFieldToBuffer(5527, Ctr5527Visible);
+      TableMgt.AddFieldToBuffer(5530, Ctr5530Visible);
+      TableMgt.AddFieldToBuffer(5532, Ctr5532Visible);
+      TableMgt.AddFieldToBuffer(5533, Ctr5533Visible);
+      TableMgt.AddFieldToBuffer(5538, Ctr5538Visible);
+      TableMgt.AddFieldToBuffer(5539, Ctr5539Visible);
+      TableMgt.AddFieldToBuffer(5540, Ctr5540Visible);
+      TableMgt.AddFieldToBuffer(5541, Ctr5541Visible);
+      TableMgt.AddFieldToBuffer(5542, Ctr5542Visible);
+      TableMgt.AddFieldToBuffer(5552, Ctr5552Visible);
+      TableMgt.AddFieldToBuffer(5553, Ctr5553Visible);
+      TableMgt.AddFieldToBuffer(5554, Ctr5554Visible);
+      TableMgt.AddFieldToBuffer(5560, Ctr5560Visible);
+      TableMgt.AddFieldToBuffer(5563, Ctr5563Visible);
+      TableMgt.AddFieldToBuffer(5590, Ctr5590Visible);
+      TableMgt.AddFieldToBuffer(5701, Ctr5701Visible);
+      TableMgt.AddFieldToBuffer(5702, Ctr5702Visible);
+      TableMgt.AddFieldToBuffer(5703, Ctr5703Visible);
+      TableMgt.AddFieldToBuffer(5706, Ctr5706Visible);
+      TableMgt.AddFieldToBuffer(5707, Ctr5707Visible);
+      TableMgt.AddFieldToBuffer(7002, Ctr7002Visible);
+      TableMgt.AddFieldToBuffer(7110, Ctr7110Visible);
+      TableMgt.AddFieldToBuffer(50000, Ctr50000Visible);
+      TableMgt.AddFieldToBuffer(50001, Ctr50001Visible);
+      TableMgt.AddFieldToBuffer(50002, Ctr50002Visible);
+      TableMgt.AddFieldToBuffer(50003, Ctr50003Visible);
+      TableMgt.AddFieldToBuffer(50004, Ctr50004Visible);
+      TableMgt.AddFieldToBuffer(50005, Ctr50005Visible);
+      TableMgt.AddFieldToBuffer(50006, Ctr50006Visible);
+      TableMgt.AddFieldToBuffer(50030, Ctr50030Visible);
+      TableMgt.AddFieldToBuffer(5026200, Ctr5026200Visible);
+      TableMgt.AddFieldToBuffer(5026201, Ctr5026201Visible);
+      TableMgt.AddFieldToBuffer(5026202, Ctr5026202Visible);
+      TableMgt.AddFieldToBuffer(5026203, Ctr5026203Visible);
+      TableMgt.AddFieldToBuffer(5026204, Ctr5026204Visible);
+      TableMgt.AddFieldToBuffer(5026208, Ctr5026208Visible);
+      TableMgt.AddFieldToBuffer(5026333, Ctr5026333Visible);
+      TableMgt.AddFieldToBuffer(5048751, Ctr5048751Visible);
+      TableMgt.AddFieldToBuffer(5048752, Ctr5048752Visible);
+      TableMgt.AddFieldToBuffer(5048753, Ctr5048753Visible);
+      TableMgt.AddFieldToBuffer(5048754, Ctr5048754Visible);
+      TableMgt.AddFieldToBuffer(5048755, Ctr5048755Visible);
+      TableMgt.AddFieldToBuffer(5048756, Ctr5048756Visible);
+      TableMgt.AddFieldToBuffer(5048758, Ctr5048758Visible);
+      TableMgt.AddFieldToBuffer(5048760, Ctr5048760Visible);
+      TableMgt.AddFieldToBuffer(5048779, Ctr5048779Visible);
+      TableMgt.AddFieldToBuffer(5048780, Ctr5048780Visible);
+      TableMgt.AddFieldToBuffer(5048781, Ctr5048781Visible);
+      TableMgt.AddFieldToBuffer(5048782, Ctr5048782Visible);
+      TableMgt.AddFieldToBuffer(5488133, Ctr5488133Visible);
+      TableMgt.AddFieldToBuffer(5488134, Ctr5488134Visible);
+      TableMgt.AddFieldToBuffer(5488135, Ctr5488135Visible);
+      TableMgt.AddFieldToBuffer(5488136, Ctr5488136Visible);
+      TableMgt.AddFieldToBuffer(5488137, Ctr5488137Visible);
+      TableMgt.AddFieldToBuffer(5488138, Ctr5488138Visible);
+      TableMgt.AddFieldToBuffer(5488139, Ctr5488139Visible);
+      TableMgt.AddFieldToBuffer(99000750, Ctr99000750Visible);
+      TableMgt.AddFieldToBuffer(99000751, Ctr99000751Visible);
+      TableMgt.AddFieldToBuffer(99000752, Ctr99000752Visible);
+      TableMgt.AddFieldToBuffer(99000754, Ctr99000754Visible);
+      TableMgt.AddFieldToBuffer(99000755, Ctr99000755Visible);
+      TableMgt.AddFieldToBuffer(99000756, Ctr99000756Visible);
+      TableMgt.AddFieldToBuffer(99000757, Ctr99000757Visible);
+      TableMgt.AddFieldToBuffer(99000882, Ctr99000882Visible);
+      TableMgt.AddFieldToBuffer(99000883, Ctr99000883Visible);
+      TableMgt.AddFieldToBuffer(99000884, Ctr99000884Visible);
+      TableMgt.AddFieldToBuffer(99000885, Ctr99000885Visible);
+      TableMgt.AddFieldToBuffer(99000886, Ctr99000886Visible);
+      TableMgt.AddFieldToBuffer(99000887, Ctr99000887Visible);
+      TableMgt.AddFieldToBuffer(99000888, Ctr99000888Visible);
+      TableMgt.AddFieldToBuffer(99000889, Ctr99000889Visible);
+      TableMgt.AddFieldToBuffer(99000890, Ctr99000890Visible);
+      TableMgt.AddFieldToBuffer(99000891, Ctr99000891Visible);
+      TableMgt.AddFieldToBuffer(99000892, Ctr99000892Visible);
+      TableMgt.AddFieldToBuffer(99000894, Ctr99000894Visible);
+      TableMgt.AddFieldToBuffer(99000895, Ctr99000895Visible);
+      TableMgt.AddFieldToBuffer(99000896, Ctr99000896Visible);
+      TableMgt.AddFieldToBuffer(99000897, Ctr99000897Visible);
+      TableMgt.AddFieldToBuffer(99000898, Ctr99000898Visible);
+      TableMgt.AddFieldToBuffer(99000899, Ctr99000899Visible);
+      TableMgt.AddFieldToBuffer(99000900, Ctr99000900Visible);
+      TableMgt.AddFieldToBuffer(99000901, Ctr99000901Visible);
+      TableMgt.AddFieldToBuffer(99000902, Ctr99000902Visible);
+      TableMgt.AddFieldToBuffer(99000903, Ctr99000903Visible);
+      TableMgt.AddFieldToBuffer(99000904, Ctr99000904Visible);
+      TableMgt.AddFieldToBuffer(99000905, Ctr99000905Visible);
+      TableMgt.AddFieldToBuffer(99000906, Ctr99000906Visible);
+      TableMgt.AddFieldToBuffer(99000907, Ctr99000907Visible);
+      TableMgt.AddFieldToBuffer(99000908, Ctr99000908Visible);
+      TableMgt.AddFieldToBuffer(99000911, Ctr99000911Visible);
+      TableMgt.AddFieldToBuffer(99000912, Ctr99000912Visible);
+      TableMgt.AddFieldToBuffer(99000913, Ctr99000913Visible);
+      TableMgt.AddFieldToBuffer(99000914, Ctr99000914Visible);
+      TableMgt.AddFieldToBuffer(99000915, Ctr99000915Visible);
+      TableMgt.AddFieldToBuffer(99000916, Ctr99000916Visible);
+      TableMgt.AddFieldToBuffer(99000917, Ctr99000917Visible);
+      TableMgt.AddFieldToBuffer(99000918, Ctr99000918Visible);
+      TableMgt.AddFieldToBuffer(99000919, Ctr99000919Visible);
+      TableMgt.AddFieldToBuffer(99000920, Ctr99000920Visible);
+      TableMgt.AddFieldToBuffer(99000921, Ctr99000921Visible);
+      TableMgt.AddFieldToBuffer(99000922, Ctr99000922Visible);
+      TableMgt.AddFieldToBuffer(99000923, Ctr99000923Visible);
+    END;
+
+    LOCAL PROCEDURE SelectColumns@5();
+    VAR
+      Fld@1000 : Record 2000000041;
+      TmpSelectedField@1001 : TEMPORARY Record 2000000041;
+      TableMgt@1002 : Codeunit 11102053;
+      RecRef@1003 : RecordRef;
+    BEGIN
+      RecRef.GETTABLE(Rec);
+      TableMgt.SetRecRef(RecRef);
+      SetColumns(TableMgt);
+      TableMgt.SelectFields(TmpSelectedField, TRUE);
+
+      Fld.SETRANGE(TableNo, 246);
+      Fld.SETRANGE(Class, Fld.Class::Normal);
+      Fld.SETFILTER(Type, '<>%1', Fld.Type::BLOB);
+      IF Fld.FINDSET THEN
+        REPEAT
+          ShowColumn(Fld."No.", TmpSelectedField.GET(0, Fld."No."));
+        UNTIL Fld.NEXT = 0;
+    END;
+
+    PROCEDURE SetAction@6(VAR Actions@1000 : Record 11102048);
+    BEGIN
+      TmpAction := Actions;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

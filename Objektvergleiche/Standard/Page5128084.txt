@@ -1,0 +1,115 @@
+OBJECT Page 5128084 aWF - Dec. Option Set Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.09.19;
+    Time=12:00:00;
+    Version List=WKFL5.17;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Entscheidungsoptionen;
+               ENU=Decision Option Set];
+    SourceTable=Table5128047;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=VAR
+                       TextFieldTranslation@1118100000 : Record 5128407;
+                     BEGIN
+                       LanguageDescription := GetValueDescription();
+                     END;
+
+    OnNewRecord=BEGIN
+                  CLEAR(LanguageDescription);
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1118100000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1118100001;2;Field  ;
+                SourceExpr="Line No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1118100003;2;Field  ;
+                ToolTipML=[DEU=Gibt den Wert der Entscheidungsoption an.;
+                           ENU=Specifies the Decision Option value.];
+                SourceExpr=Value;
+                OnValidate=BEGIN
+                             ValueOnAfterValidate;
+                           END;
+
+                ImplicitType=Text30 }
+
+    { 1118100005;2;Field  ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ToolTipML=[DEU=Gibt die Beschreibung der Entscheidungsoptionswerte an.;
+                           ENU=Specifies the Decision Option Value description.];
+                SourceExpr=LanguageDescription;
+                OnValidate=BEGIN
+                             // SC1900322.S
+                             VALIDATE(Description, LanguageDescription);
+                             // SC1900322.E
+                           END;
+
+                OnDrillDown=VAR
+                              aWFTextTranslationMgt@5128000 : Codeunit 5128048;
+                              aWFTextFieldTranslation@5128003 : Record 5128407;
+                              OldLanguageDescription@5128002 : Text[250];
+                            BEGIN
+                              // SC1900322.S
+                              aWFTextTranslationMgt.DrillDownTextFieldTranslationDescription(aWFTextFieldTranslation,
+                                                                                             DATABASE::"aWF - Decision Option Value",
+                                                                                             FIELDNO(Description),
+                                                                                             0,
+                                                                                             "Option Set Code",
+                                                                                             "Line No.",
+                                                                                             TRUE, FALSE);
+                              OldLanguageDescription := LanguageDescription;
+                              LanguageDescription := GetValueDescription();
+                              IF LanguageDescription <> OldLanguageDescription THEN
+                                CurrPage.UPDATE;
+                              // SC1900322.E
+                            END;
+
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+    VAR
+      LanguageDescription@1118100000 : Text[250];
+
+    LOCAL PROCEDURE ValueOnAfterValidate@19056024();
+    BEGIN
+      CurrPage.SAVERECORD;
+    END;
+
+    BEGIN
+    {
+      ####
+      ## Minor Release 17
+      ####
+
+      No. Proj.To-do   Dev Date   Typ Description
+      ====================================================================
+      005 SC1900322    SHe 080419 MOD - change field trigger
+                                        + LanguageDescription - OnValidate
+                                        + LanguageDescription - OnDrillDown
+                                      - change global parameter
+                                        + LanguageDescription (length 100 to 250)
+                                      - delete function
+                                        + LanguageDescriptionOnAfterVali
+    }
+    END.
+  }
+}
+

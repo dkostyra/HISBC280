@@ -1,0 +1,114 @@
+OBJECT Page 5026102 Job Forecast List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.02.19;
+    Time=12:00:00;
+    Version List=PSA13.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Projekt Prognose šbersicht;
+               ENU=Job Forecast List];
+    ApplicationArea=#KVSPSAFC;
+    SourceTable=Table5026100;
+    PageType=List;
+    UsageCategory=Tasks;
+    CardPageID=Job Forecast Card;
+    ActionList=ACTIONS
+    {
+      { 5025851 ;    ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5025850 ;1   ;Action    ;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      ApplicationArea=#KVSPSAFC;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Print;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 fCHeaderLoc@5025850 : Record 5026100;
+                               BEGIN
+                                 fCHeaderLoc.SETRANGE("No.","No.");
+                                 REPORT.RUNMODAL(5025872,TRUE,FALSE,fCHeaderLoc);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025861;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025852;1;Group     ;
+                GroupType=Repeater }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 5025859;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Forecast Status";
+                ImplicitType=Option }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 5025860;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Job Description";
+                ImplicitType=Text100 }
+
+    { 5025855;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr=Fixed;
+                ImplicitType=Boolean }
+
+    { 5025856;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Created By";
+                ImplicitType=Code50 }
+
+    { 5025857;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Creating Date";
+                ImplicitType=Date }
+
+    { 5025858;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Creating Time";
+                ImplicitType=Time }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Job Forecast List
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2010-08-05  mr   3293         created
+      001 2017-06-13  stw  QA           Ids Corrected
+      002 2018-08-16  stw  2016         Add Tooltips
+    }
+    END.
+  }
+}
+

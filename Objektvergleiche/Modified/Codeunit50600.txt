@@ -1,0 +1,321 @@
+OBJECT Codeunit 50600 ForeCast Budgetline Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_KVS_NoUpdateDetailLine@50000 : TextConst 'DEU=Es gibt zugehîrige Forecast-Detailzeilen, die bei énderung des Feldes %1 nicht automatisch aktualisiert werden. Bitte kÅmmern Sie sich manuell darum.;ENU=There exists related forecast detail lines, which will not be updated manually on change of field %1. Please check manually.';
+      C_KVS_NoActivePSPMsg@50002 : TextConst 'DEU=FÅr Projekt %1 gibt es keinen aktiven PSP-Strukturplan.;ENU=There is no active PSP for job %1.';
+      C_KVS_NoPSPLineFoundMsg@50003 : TextConst 'DEU=FÅr Arbeitspaket %1, HauptaktivitÑt %2, UnteraktivitÑt %3, TeilaktivitÑt %4 wurde im aktiven Projektstrukturplan keine Zeile gefunden.;ENU=For Work Package %1, Phase Code %2, Task Code %3, Step Code %4 no active pspline could be found.';
+      C_KVS_ForecastsExistErr@50001 : TextConst 'DEU=FÅr Budgetzeile %1 bestehen Forecasts, die Zeile darf nicht mehr gelîscht werden.;ENU=Budget Line %1 is linked with forecasts, this line must not be deleted.';
+
+    [EventSubscriber(Table,5026100,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE DeleteJobForecastDetailLinesAfterDeleteJobForecastHeader@50001(VAR Rec@50000 : Record 5026100;RunTrigger@50001 : Boolean);
+    VAR
+      JobForecastDetailLineLoc@50002 : Record 50600;
+    BEGIN
+      IF Rec.ISTEMPORARY OR
+         NOT RunTrigger
+      THEN BEGIN
+        EXIT;
+      END;
+
+      JobForecastDetailLineLoc.RESET;
+      JobForecastDetailLineLoc.SETRANGE("Job Forecast No.",Rec."No.");
+      JobForecastDetailLineLoc.DELETEALL(TRUE);
+    END;
+
+    [EventSubscriber(Table,5026101,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE DeleteJobForecastDetailLinesAfterDeleteJobForecastLine@50004(VAR Rec@50000 : Record 5026101;RunTrigger@50001 : Boolean);
+    VAR
+      JobForecastDetailLineLoc@50002 : Record 50600;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      JobForecastDetailLineLoc.RESET;
+      JobForecastDetailLineLoc.SETRANGE("Job Forecast No.",Rec."Job Forecast No.");
+      JobForecastDetailLineLoc.SETRANGE("Job Forecast Line No.",Rec."Line No.");
+      JobForecastDetailLineLoc.DELETEALL(TRUE);
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeDeleteEvent)]
+    LOCAL PROCEDURE CheckExistingJobForecastDetailLinesBeforeDeleteBudgetLine@50008(VAR Rec@50000 : Record 5026261;RunTrigger@50001 : Boolean);
+    VAR
+      JobForecastDetailLineLoc@50002 : Record 50600;
+    BEGIN
+      IF RunTrigger THEN BEGIN
+        JobForecastDetailLineLoc.RESET;
+        JobForecastDetailLineLoc.SETRANGE("Job No.",Rec."Job No.");
+        JobForecastDetailLineLoc.SETRANGE("Job Budget Name",Rec."Job Budget Name");
+        JobForecastDetailLineLoc.SETRANGE("PSP Version No.",Rec."Version No.");
+        JobForecastDetailLineLoc.SETRANGE("PSP Line No.",Rec."PSP Line No.");
+        JobForecastDetailLineLoc.SETRANGE("Budget Line No.",Rec."Line No.");
+        IF NOT JobForecastDetailLineLoc.ISEMPTY THEN BEGIN
+          ERROR(C_KVS_ForecastsExistErr,Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026101,OnBeforeValidateEvent,"H Forecast")]
+    LOCAL PROCEDURE CheckLevelOfCalculationBeforeValidateHForecastInJobForecastLine@50000(VAR Rec@50000 : Record 5026101;VAR xRec@50001 : Record 5026101;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CheckLevelOfCalculationInJobForecastLine(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,5026101,OnBeforeValidateEvent,"MC Forecast")]
+    LOCAL PROCEDURE CheckLevelOfCalculationBeforeValidateMCForecastInJobForecastLine@50002(VAR Rec@50000 : Record 5026101;VAR xRec@50001 : Record 5026101;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CheckLevelOfCalculationInJobForecastLine(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,5026101,OnBeforeValidateEvent,"Sales Profit Forecast")]
+    LOCAL PROCEDURE CheckLevelOfCalculationBeforeValidateSalesProfitForecastInJobForecastLine@50003(VAR Rec@50000 : Record 5026101;VAR xRec@50001 : Record 5026101;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CheckLevelOfCalculationInJobForecastLine(Rec,CurrFieldNo);
+    END;
+
+    LOCAL PROCEDURE CheckLevelOfCalculationInJobForecastLine@50006(VAR JobForecastLineVar@50001 : Record 5026101;CurrFieldNoPar@50000 : Integer);
+    VAR
+      JobForecastDetailLineLoc@50003 : Record 50600;
+      FieldLoc@50002 : Record 2000000041;
+    BEGIN
+      IF CurrFieldNoPar = 0 THEN BEGIN
+        EXIT;
+      END;
+
+      JobForecastDetailLineLoc.RESET;
+      JobForecastDetailLineLoc.SETRANGE("Job Forecast No.",JobForecastLineVar."Job Forecast No.");
+      JobForecastDetailLineLoc.SETRANGE("Job Forecast Line No.",JobForecastLineVar."Line No.");
+      IF JobForecastDetailLineLoc.ISEMPTY THEN BEGIN
+        EXIT;
+      END;
+
+      FieldLoc.GET(DATABASE::"Job Forecast Line",CurrFieldNoPar);
+
+      MESSAGE(C_KVS_NoUpdateDetailLine,FieldLoc."Field Caption");
+    END;
+
+    [EventSubscriber(Codeunit,5026100,OnAfterReleasedForecast)]
+    LOCAL PROCEDURE UpdatePSPLinesOnRelease@50010(VAR JobForecastHeaderVar@50000 : Record 5026100);
+    VAR
+      JobForecastLineLoc@50001 : Record 5026101;
+    BEGIN
+      IF NOT ExistsActiveJobPSP(JobForecastHeaderVar."Job No.") THEN BEGIN
+        MESSAGE(C_KVS_NoActivePSPMsg,JobForecastHeaderVar."Job No.");
+        EXIT;
+      END;
+
+      JobForecastLineLoc.RESET;
+      JobForecastLineLoc.SETRANGE("Job Forecast No.",JobForecastHeaderVar."No.");
+      JobForecastLineLoc.SETRANGE(Type,JobForecastLineLoc.Type::"Work Package");
+      IF NOT JobForecastLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        EXIT;
+      END;
+
+      REPEAT
+        UpdatePSPLineFromReleasedForecastLine(JobForecastLineLoc);
+      UNTIL JobForecastLineLoc.NEXT = 0;
+    END;
+
+    [EventSubscriber(Codeunit,5026100,OnAfterReOpenedForecast)]
+    LOCAL PROCEDURE UpdateLastVersionPSPLinesOnReopen@50005(VAR JobForecastHeaderVar@50000 : Record 5026100);
+    VAR
+      LastReleasedVersionJobForecastHeaderLoc@50002 : Record 5026100;
+      JobForecastLineLoc@50001 : Record 5026101;
+      PSAJobPSPLineLoc@50003 : Record 5026264;
+    BEGIN
+      IF NOT ExistsActiveJobPSP(JobForecastHeaderVar."Job No.") THEN BEGIN
+        MESSAGE(C_KVS_NoActivePSPMsg,JobForecastHeaderVar."Job No.");
+        EXIT;
+      END;
+
+      LastReleasedVersionJobForecastHeaderLoc.RESET;
+      LastReleasedVersionJobForecastHeaderLoc.SETCURRENTKEY("Job No.","Forecast Status","Release Date");
+      LastReleasedVersionJobForecastHeaderLoc.SETRANGE("Job No.",JobForecastHeaderVar."Job No.");
+      LastReleasedVersionJobForecastHeaderLoc.SETRANGE("Forecast Status",LastReleasedVersionJobForecastHeaderLoc."Forecast Status"::Released);
+      IF LastReleasedVersionJobForecastHeaderLoc.FINDLAST THEN BEGIN
+        JobForecastLineLoc.RESET;
+        JobForecastLineLoc.SETRANGE("Job Forecast No.",LastReleasedVersionJobForecastHeaderLoc."No.");
+        JobForecastLineLoc.SETRANGE(Type,JobForecastLineLoc.Type::"Work Package");
+        IF NOT JobForecastLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+          EXIT;
+        END;
+
+        REPEAT
+          UpdatePSPLineFromReleasedForecastLine(JobForecastLineLoc);
+        UNTIL JobForecastLineLoc.NEXT = 0;
+      END ELSE BEGIN
+        PSAJobPSPLineLoc.RESET;
+        PSAJobPSPLineLoc.SETRANGE("Job No.",JobForecastHeaderVar."Job No.");
+        PSAJobPSPLineLoc.SETRANGE(Active,TRUE);
+        IF PSAJobPSPLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            PSAJobPSPLineLoc."Quantity FC" := 0;
+            PSAJobPSPLineLoc."Total Cost (LCY) FC" := 0;
+            PSAJobPSPLineLoc."Total Price (LCY) FC" := 0;
+            PSAJobPSPLineLoc."Job Progress %" := 0;
+            PSAJobPSPLineLoc."FC Overhead Level 1 (LCY)" := 0;
+            PSAJobPSPLineLoc."FC Overhead Level 2 (LCY)" := 0;
+            PSAJobPSPLineLoc."FC Administration Oh. (LCY)" := 0;
+            PSAJobPSPLineLoc."FC Sales Overhead (LCY)" := 0;
+            PSAJobPSPLineLoc."FC Risk Overhead (LCY)" := 0;
+            PSAJobPSPLineLoc."FC Interest Overhead (LCY)" := 0;
+            PSAJobPSPLineLoc."FC Total Cost with Oh. (LCY)" := 0;
+            PSAJobPSPLineLoc.MODIFY(FALSE);
+          UNTIL PSAJobPSPLineLoc.NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdatePSPLineFromReleasedForecastLine@50011(JobForecastLinePar@50000 : Record 5026101);
+    VAR
+      PSAJobPSPLineLoc@50001 : Record 5026264;
+    BEGIN
+      IF NOT FindPSPLineForForeCastLine(JobForecastLinePar,PSAJobPSPLineLoc) THEN BEGIN
+        MESSAGE(C_KVS_NoPSPLineFoundMsg,JobForecastLinePar."Work Package Code",JobForecastLinePar."Phase Code",JobForecastLinePar."Task Code",JobForecastLinePar."Step Code");
+        EXIT;
+      END;
+
+      PSAJobPSPLineLoc."Quantity FC" := JobForecastLinePar."H EAC";
+      PSAJobPSPLineLoc."Total Cost (LCY) FC" := JobForecastLinePar."Total EAC";
+      PSAJobPSPLineLoc."Total Price (LCY) FC" := JobForecastLinePar."Sales Profit EAC";
+      IF PSAJobPSPLineLoc."Total Cost (LCY) FC" = 0 THEN BEGIN
+        PSAJobPSPLineLoc."Job Progress %" := 0;
+      END ELSE BEGIN
+        PSAJobPSPLineLoc."Job Progress %" := ROUND(PSAJobPSPLineLoc."Usage Total Cost (LCY)" / PSAJobPSPLineLoc."Total Cost (LCY) FC" * 100,0.01);
+      END;
+      PSAJobPSPLineLoc."FC Overhead Level 1 (LCY)" := JobForecastLinePar."FC Overhead Level 1 (LCY)";
+      PSAJobPSPLineLoc."FC Overhead Level 2 (LCY)" := JobForecastLinePar."FC Overhead Level 2 (LCY)";
+      PSAJobPSPLineLoc."FC Administration Oh. (LCY)" := JobForecastLinePar."FC Administration Oh. (LCY)";
+      PSAJobPSPLineLoc."FC Sales Overhead (LCY)" := JobForecastLinePar."FC Sales Overhead (LCY)";
+      PSAJobPSPLineLoc."FC Risk Overhead (LCY)" := JobForecastLinePar."FC Risk Overhead (LCY)";
+      PSAJobPSPLineLoc."FC Interest Overhead (LCY)" := JobForecastLinePar."FC Interest Overhead (LCY)";
+      PSAJobPSPLineLoc."FC Total Cost with Oh. (LCY)" := JobForecastLinePar."FC Total Cost with Oh. (LCY)";
+
+      PSAJobPSPLineLoc.MODIFY(FALSE);
+    END;
+
+    LOCAL PROCEDURE ExistsActiveJobPSP@50012(JobNoPar@50000 : Code[20]) : Boolean;
+    VAR
+      PSAJobPSPHeaderLoc@50001 : Record 5026266;
+    BEGIN
+      IF JobNoPar = '' THEN BEGIN
+        EXIT(FALSE);
+      END;
+      PSAJobPSPHeaderLoc.RESET;
+      PSAJobPSPHeaderLoc.SETRANGE("Job No.",JobNoPar);
+      PSAJobPSPHeaderLoc.SETRANGE(Active,TRUE);
+      EXIT(NOT PSAJobPSPHeaderLoc.ISEMPTY);
+    END;
+
+    LOCAL PROCEDURE FindPSPLineForForeCastLine@50013(JobForecastLinePar@50000 : Record 5026101;VAR PSAJobPSPLineVar@50001 : Record 5026264) : Boolean;
+    BEGIN
+      PSAJobPSPLineVar.RESET;
+      PSAJobPSPLineVar.SETAUTOCALCFIELDS(PSAJobPSPLineVar."Usage Total Cost (LCY)");
+      PSAJobPSPLineVar.SETRANGE("Job No.",JobForecastLinePar."Job No.");
+      PSAJobPSPLineVar.SETRANGE(Active,TRUE);
+      PSAJobPSPLineVar.SETRANGE(Type,PSAJobPSPLineVar.Type::"Work Package");
+      PSAJobPSPLineVar.SETRANGE("No.",JobForecastLinePar."Work Package Code");
+      PSAJobPSPLineVar.SETRANGE("Phase Code",JobForecastLinePar."Phase Code");
+      PSAJobPSPLineVar.SETRANGE("Task Code",JobForecastLinePar."Task Code");
+      PSAJobPSPLineVar.SETRANGE("Step Code",JobForecastLinePar."Step Code");
+      EXIT(PSAJobPSPLineVar.FINDFIRST);
+    END;
+
+    [EventSubscriber(Codeunit,5026100,OnBeforeInsertJobForecastLineFromPSPLine)]
+    LOCAL PROCEDURE FillDimensionsBeforeInsertJobForecastLineFromPSPLine@50009(VAR JobForecastLineVar@50000 : Record 5026101;VAR PSAJobPSPLineVar@50001 : Record 5026264);
+    BEGIN
+      JobForecastLineVar."Shortcut Dimension 1 Code" := PSAJobPSPLineVar."Shortcut Dimension 1 Code";
+      JobForecastLineVar."Shortcut Dimension 2 Code" := PSAJobPSPLineVar."Shortcut Dimension 2 Code";
+    END;
+
+    [EventSubscriber(Table,5026100,OnAfterValidateEvent,"Job No.")]
+    LOCAL PROCEDURE FillJobInfosInForecastHeaderOnValidateJobNo@50007(VAR Rec@50000 : Record 5026100;VAR xRec@50001 : Record 5026100;CurrFieldNo@50002 : Integer);
+    VAR
+      JobLoc@50003 : Record 167;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF "Job No." = '' THEN BEGIN
+          "Job Responsibility Center" := '';
+          "Job Person Responsible" := '';
+          "Job Person Responsible Subst." := '';
+        END ELSE BEGIN
+          JobLoc.GET("Job No.");
+          "Job Responsibility Center" := JobLoc."Responsibility Center";
+          "Job Person Responsible" := JobLoc."Person Responsible";
+          "Job Person Responsible Subst." := JobLoc."Person Responsible Substitute";
+        END;
+        CALCFIELDS("Job Responsible Name","Job Responsible Subst. Name");
+      END;
+    END;
+
+    [EventSubscriber(Table,50600,OnBeforeValidateEvent,"Sales Profit Forecast")]
+    LOCAL PROCEDURE CheckNegValueOnBeforeValidateSalesProfitForecast@50014(VAR Rec@50000 : Record 50600;VAR xRec@50001 : Record 50600;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+      IF Rec."Sales Profit Forecast" < 0 THEN BEGIN
+        CheckNegativeValue;
+      END;
+    END;
+
+    [EventSubscriber(Table,50600,OnBeforeValidateEvent,"MC Forecast")]
+    LOCAL PROCEDURE CheckNegValueOnBeforeValidateMCForecast@50015(VAR Rec@50000 : Record 50600;VAR xRec@50001 : Record 50600;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+      IF Rec."MC Forecast" < 0 THEN BEGIN
+        CheckNegativeValue;
+      END;
+    END;
+
+    [EventSubscriber(Table,50600,OnBeforeValidateEvent,"H Forecast")]
+    LOCAL PROCEDURE CheckNegValueOnBeforeValidateHForecast@50016(VAR Rec@50000 : Record 50600;VAR xRec@50001 : Record 50600;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+      IF Rec."H Forecast" < 0 THEN BEGIN
+        CheckNegativeValue;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckNegativeValue@50017();
+    VAR
+      JobSetupLoc@50000 : Record 315;
+    BEGIN
+      JobSetupLoc.GET;
+      JobSetupLoc.TESTFIELD("Allow Neg. Values in Forecast",TRUE);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     50           Created: Forecast Budget Ebene
+                              154          New Subscriber FillJobInfosInForecastHeaderOnValidateJobNo
+                                           Prevent Budget line deletion if forecast lines exist
+                              653          Check negative forecast fiedls
+    }
+    END.
+  }
+}
+

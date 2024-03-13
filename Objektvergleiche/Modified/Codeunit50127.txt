@@ -1,0 +1,66 @@
+OBJECT Codeunit 50127 Ext. Production BOM Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,99000772,OnAfterValidateEvent,"Quantity per")]
+    LOCAL PROCEDURE CalcCostAmountAndTotalAfterValidateQuantityPer@50001(VAR Rec@50000 : Record 99000772;VAR xRec@50001 : Record 99000772;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CalcCostAmountAndTotalWeight(Rec);
+    END;
+
+    [EventSubscriber(Table,99000772,OnAfterValidateEvent,"Unit Cost")]
+    LOCAL PROCEDURE CalcCostAmountAndTotalAfterValidateUnitCost@50002(VAR Rec@50000 : Record 99000772;VAR xRec@50001 : Record 99000772;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CalcCostAmountAndTotalWeight(Rec);
+    END;
+
+    [EventSubscriber(Table,99000772,OnAfterValidateEvent,"Net Weight")]
+    LOCAL PROCEDURE CalcCostAmountAndTotalAfterValidateNetWeight@50003(VAR Rec@50000 : Record 99000772;VAR xRec@50001 : Record 99000772;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CalcCostAmountAndTotalWeight(Rec);
+    END;
+
+    [EventSubscriber(Table,99000772,OnAfterValidateEvent,"Gross Weight")]
+    LOCAL PROCEDURE CalcCostAmountAndTotalAfterValidateGrossWeight@50004(VAR Rec@50000 : Record 99000772;VAR xRec@50001 : Record 99000772;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CalcCostAmountAndTotalWeight(Rec);
+    END;
+
+    LOCAL PROCEDURE CalcCostAmountAndTotalWeight@50000(VAR ProductionBOMLineVar@50000 : Record 99000772);
+    BEGIN
+      ProductionBOMLineVar."Cost Amount" := ProductionBOMLineVar."Unit Cost" * ProductionBOMLineVar."Quantity per";
+      ProductionBOMLineVar."Total Weight" := ProductionBOMLineVar."Net Weight" * ProductionBOMLineVar."Quantity per";
+      ProductionBOMLineVar."Total Gross Weight" := ProductionBOMLineVar."Gross Weight" * ProductionBOMLineVar."Quantity per";
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     917          Insert fields
+                                            50000 "Unit Cost" (Decimal)
+                                            50001 "Cost Amount" (Decimal)
+                                            50002 "Net Weight" (Decimal)
+                                            50003 "Total Weight" (Decimal)
+                              KVS917       New Fields "Gross Weight", "Total Gross Weight"
+    }
+    END.
+  }
+}
+

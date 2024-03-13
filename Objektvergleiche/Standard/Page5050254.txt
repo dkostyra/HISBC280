@@ -1,0 +1,392 @@
+OBJECT Page 5050254 CRK Voucher Type Chart
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.21;
+    Time=12:00:00;
+    Version List=CRK14.13.03.03,PSA13.00.10;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5050257=rimd;
+    CaptionML=[DEU=Reisekosten Belegartenplan;
+               ENU=TravelExpense Vouchertype Chart];
+    ApplicationArea=#All;
+    SourceTable=Table5050251;
+    PageType=List;
+    UsageCategory=Administration;
+    CardPageID=CRK Voucher Type Card;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Belegart;
+                                ENU=New,Process,Report,Voucher Type];
+    OnOpenPage=VAR
+                 Group@1113400000 : Record 5050258;
+               BEGIN
+                 //ChangeLog ID CRK6.12.139.01
+                 RESET;
+                 SETRANGE("Ignore Description",FALSE);
+                 TEEmployee.SETRANGE("User ID",USERID);
+                 IF TEEmployee.FINDFIRST THEN BEGIN
+                   FILTERGROUP(2);
+                   IF TEEmployee."Voucher Type Priority" <> 0 THEN BEGIN
+                      SETFILTER(Priority,'<=%1',TEEmployee."Voucher Type Priority");
+                   END ELSE BEGIN
+                     IF TEEmployee."Expenses Group" <> '' THEN BEGIN
+                       Group.GET(TEEmployee."Expenses Group");
+                       SETFILTER(Priority,'<=%1',Group."Vouch Type Priority");
+                     END;
+                   END;
+                   FILTERGROUP(0);
+                 END;
+                 SETRANGE(Blocked,FALSE);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       NoOnFormat; //ChangeLog ID CRK6.12.139.01
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 13      ;1   ;ActionGroup;
+                      CaptionML=[DEU=B&elegart;
+                                 ENU=Vouch-T&ype];
+                      ToolTipML=[DEU=Vouch-Type;
+                                 ENU=Vouch-Type] }
+      { 14      ;2   ;Action    ;
+                      CaptionML=[DEU=&Karte;
+                                 ENU=&Card];
+                      ToolTipML=[DEU=Card;
+                                 ENU=Card];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 5050254;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Visible=FALSE;
+                      Image=Card;
+                      PromotedCategory=Category4 }
+      { 15      ;2   ;Action    ;
+                      CaptionML=[DEU=&S„tze;
+                                 ENU=&Rates];
+                      ToolTipML=[DEU=Rates;
+                                 ENU=Rates];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=JobLines;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 TERate@1000 : Record 5050252;
+                               BEGIN
+                                 TERate."AttachAbroad/Display"("No.");
+                                 TERate.SETFILTER("Voucher Type","No.");
+                                 PAGE.RUN(5050262,TERate);
+                               END;
+                                }
+      { 20      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=E&ntries];
+                      ToolTipML=[DEU=Entries;
+                                 ENU=Entries];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 5050265;
+                      RunPageLink=TE-Voucher Type=FIELD(No.);
+                      Image=Entries;
+                      PromotedCategory=Category4 }
+      { 1113400001;2 ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Comments;
+                                 ENU=Comments];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 5050311;
+                      RunPageLink=Table ID=CONST(5050251),
+                                  Account No.=FIELD(No.),
+                                  Part Account No.=CONST(0),
+                                  Part Account Line No.=CONST(0);
+                      Image=Comment;
+                      PromotedCategory=Category4 }
+      { 1113400000;2 ;ActionGroup;
+                      CaptionML=[DEU=&Dimensionen;
+                                 ENU=&Dimensions];
+                      ToolTipML=[DEU=Dimensions;
+                                 ENU=Dimensions];
+                      Image=Dimensions }
+      { 1113400002;3 ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Zuordnung fr &aktuellen Datensatz;
+                                 ENU=Assignment for actual Records];
+                      ToolTipML=[DEU=Assignment for actual Records;
+                                 ENU=Assignment for actual Records];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(5050251),
+                                  No.=FIELD(No.);
+                      Image=ChangeDimensions;
+                      PromotedCategory=Category4 }
+      { 1113400003;3 ;Action    ;
+                      CaptionML=[DEU=Zuordnung fr &markierte Datens„tze;
+                                 ENU=Assignment for &marked Records];
+                      ToolTipML=[DEU=Assignment for marked Records;
+                                 ENU=Assignment for marked Records];
+                      ApplicationArea=#ALL;
+                      Image=ChangeDimensions;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 TEVoucher@1113400001 : Record 5050251;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(TEVoucher);
+                                 DefaultDimMultiple.SetMultiRecord(TEVoucher,1);
+                                 DefaultDimMultiple.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ToolTipML=[@@@="Please enter a unique number ";
+                           DEU=In diesem Feld muá eine eindeutige Nummer vergeben werden;
+                           ENU="Please enter a unique number "];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                Style=Strong;
+                StyleExpr="No.Emphasize";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[@@@=Here you can enter the name of the travel document type. The maximum field length is 50 printable characters.;
+                           DEU="Hier k”nnen Sie die Bezeichnung fr die Reisekostenbelegart eingeben. Die maximale Feldl„nge ist 50 druckbare Zeichen. ";
+                           ENU=Here you can enter the name of the travel document type. The maximum field length is 50 printable characters.];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                Style=Strong;
+                StyleExpr="No.Emphasize";
+                ImplicitType=Text50 }
+
+    { 1113400005;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Blocked;
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025850;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                Description=PSA New;
+                SourceExpr="Work Package Code";
+                ImplicitType=Code20 }
+
+    { 5025851;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                Description=PSA New;
+                SourceExpr="Not Chargeable In Job";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[@@@=Indicates whether records already exist for the document type. If the check mark is displayed, there are valid sets either a country or a group of charges.;
+                           DEU="Hier wird angezeigt, ob fr die Belegart schon S„tze vorhanden sind. Falls das H„kchen angezeigt wird, gibt es entweder fr ein Land oder fr eine Spesengruppe gltige S„tze. ";
+                           ENU=Indicates whether records already exist for the document type. If the check mark is displayed, there are valid sets either a country or a group of charges.];
+                ApplicationArea=#All;
+                SourceExpr="Lines Existing";
+                ImplicitType=Boolean }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[@@@=Please enter the species;
+                           DEU=Hier k”nnen Sie die Art eintragen;
+                           ENU=Please enter the species];
+                ApplicationArea=#All;
+                SourceExpr=Type;
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[@@@=Here you can specify which category is associated with such travel expenses.;
+                           DEU=Hier k”nnen Sie angeben welcher Kategorie diese Reisekostenart zugeordnet wird.;
+                           ENU=Here you can specify which category is associated with such travel expenses.];
+                ApplicationArea=#All;
+                SourceExpr=Category;
+                ImplicitType=Option }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[@@@=Here you can enter a legal package type. The input causes that the statutory flat-rate type is assigned to read the package types of this document type. At the moment the following package types are supported: catering package overnight package, car mileage allowances, flat kilometer rate motorcycle, flat kilometer rate moped thing reference breakfast thing reference lunch, cause related dinner, cut breakfast Hotel, car passenger surcharge, passenger surcharge motorcycle, flat kilometer rate bike, km company cars, flat distance rate apartment work level 1, distance allowance work level 2, overnight package double financial management;
+                           DEU=Hier k”nnen Sie eine gesetzliche Pauschaleart eingeben. Die Eingabe bewirkt, dass beim Einlesen der Pauschalarten dieser Belegart die gesetzliche Pauschalart zugeordnet wird. Zur Zeit werden folgende Pauschalarten untersttzt: Verpflegungspauschale, šbernachtungspauschale, Kilometerpauschale PKW, Kilometerpauschale Motorrad, Kilometerpauschale Moped, Sachbezug Frhstck, Sachbezug Mittagessen, Sachbezug Abendessen, Krzung Frhstck Hotel, Mitfahrerzuschlag PKW, Mitfahrerzuschlag Motorrad, Kilometerpauschale Fahrrad, Kilometer Dienstwagen, Entfernungspauschale Wohnung Arbeit Stufe 1, Entfernungspauschale Arbeit Stufe 2, šbernachtungspauschale doppelte Haushaltsfhrung;
+                           ENU=Here you can enter a legal package type. The input causes that the statutory flat-rate type is assigned to read the package types of this document type. At the moment the following package types are supported: catering package overnight package, car mileage allowances, flat kilometer rate motorcycle, flat kilometer rate moped thing reference breakfast thing reference lunch, cause related dinner, cut breakfast Hotel, car passenger surcharge, passenger surcharge motorcycle, flat kilometer rate bike, km company cars, flat distance rate apartment work level 1, distance allowance work level 2, overnight package double financial management];
+                ApplicationArea=#All;
+                SourceExpr="Legal Voucher Type";
+                ImplicitType=Option }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[@@@=This field shows the amount of all tempered amounts (paid amount) for the period defined in the date filter field.;
+                           DEU=In diesem Feld wird der Betrag aller vergteten Betr„ge (ausgezahlter Betrag) fr die im Feld Datumsfilter festgelegte Periode angezeigt.;
+                           ENU=This field shows the amount of all tempered amounts (paid amount) for the period defined in the date filter field.];
+                ApplicationArea=#All;
+                SourceExpr="Total Payment (ACY)";
+                ImplicitType=Decimal }
+
+    { 1113400004;2;Field  ;
+                ToolTipML=[@@@=This field displays the amount that will be paid for the period filtered. This field is calculated on the baisis of the Voucher type, Cost Account and Project.;
+                           DEU=<In diesem Feld wird der Betrag aller vergteten Betr„ge (ausgezahlter Betrag) fr die im Feld Datumsfilter festgelegte Periode angezeigt. Sie k”nnen das Feld Vergteter Betrag filtern, so dass es nur auf der Grundlage eines bestimmten Datums bzw. bestimmten Reisekostenarten, Kostenstellen oder Kostentr„gern berechnet wird.;
+                           ENU=This field displays the amount that will be paid for the period filtered. This field is calculated on the baisis of the Voucher type, Cost Account and Project.];
+                ApplicationArea=#All;
+                SourceExpr="Maximum Amount";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[@@@=This field shows the amount of all tempered amounts (paid amount) for the period defined in the date filter field. You can filter the modified amount field so that it is calculated only based on a particular date or certain types of travel expenses, cost centers or cost objects.;
+                           DEU=" In diesem Feld wird der Betrag aller vergteten Betr„ge (ausgezahlter Betrag) fr die im Feld Datumsfilter festgelegte Periode angezeigt. Sie k”nnen das Feld Vergteter Betrag filtern, so dass es nur auf der Grundlage eines bestimmten Datums bzw. bestimmten Reisekostenarten, Kostenstellen oder Kostentr„gern berechnet wird.";
+                           ENU=This field shows the amount of all tempered amounts (paid amount) for the period defined in the date filter field. You can filter the modified amount field so that it is calculated only based on a particular date or certain types of travel expenses, cost centers or cost objects.];
+                ApplicationArea=#All;
+                SourceExpr="Total Charged (ACY)";
+                ImplicitType=Decimal }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[@@@=Here you can enter a search term. You can use this field to search, whose account number do not present for a particular account.;
+                           DEU=Hier k”nnen Sie einen Suchbegriff eingeben. Dieses Feld k”nnen Sie dazu benutzen, nach einem bestimmten Konto zu suchen, dessen Kontonummer Sie nicht pr„sent haben.;
+                           ENU=Here you can enter a search term. You can use this field to search, whose account number do not present for a particular account.];
+                ApplicationArea=#All;
+                SourceExpr="Search Word";
+                ImplicitType=Code50 }
+
+    { 1140000;2;Field     ;
+                ToolTipML=[@@@=Here, you can set a posting of travel cost element is associated with the g/l account. Select an account by clicking the AssistButton in the field (or press F6) and one of the displayed options select;
+                           DEU=Hier k”nnen Sie festlegen, welchem Sachkonto eine Verbuchung der Reisekostenart zugeordnet wird. W„hlen Sie ein Konto indem Sie den AssistButton im Feld anklicken (oder F6 drcken) und eine der angezeigten Optionen ausw„hlen;
+                           ENU=Here, you can set a posting of travel cost element is associated with the g/l account. Select an account by clicking the AssistButton in the field (or press F6) and one of the displayed options select];
+                ApplicationArea=#All;
+                SourceExpr="G/L Account";
+                ImplicitType=Code20 }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[@@@=The Posting Type defines wether the system will calcuale VAT when posting the travel expenses (option Purchase). Business Posting Group, Product Posting Group, VAT Business Posting Group and VAT Product Posting Group can also be set to Default values;
+                           DEU=Die Buchungsart steuert, ob das System beim Verbuchen der RK-Belegart Vorsteuer (Option Einkauf) berechnen soll. Zus„tzlich k”nnen die Gesch„ftsbuchungsgruppe, MwSt. Gesch„ftsbuchungsgruppe, Produktbuchungsgruppe und MwSt. Produktbuchungsgruppe vorbelegt werden;
+                           ENU=The Posting Type defines wether the system will calcuale VAT when posting the travel expenses (option Purchase). Business Posting Group, Product Posting Group, VAT Business Posting Group and VAT Product Posting Group can also be set to Default values];
+                ApplicationArea=#All;
+                SourceExpr="Post Type";
+                ImplicitType=Option }
+
+    { 1140002;2;Field     ;
+                ToolTipML=[@@@=This field shows the business posting group code used when booking the item from the booking sheet line. The code is when you insert a g/l account in the Kontonr. transferred automatically from the business posting group of the thing account card box;
+                           DEU=In diesem Feld wird der Gesch„ftsbuchungsgruppencode angezeigt, der bei der Buchung des Postens aus der Buchungsblattzeile verwendet wird. Der Code wird beim Einfgen eines Sachkontos in das Feld Kontonr. automatisch aus dem Feld Gesch„ftsbuchungsgruppe der Sachkontokarte bernommen;
+                           ENU=This field shows the business posting group code used when booking the item from the booking sheet line. The code is when you insert a g/l account in the Kontonr. transferred automatically from the business posting group of the thing account card box];
+                ApplicationArea=#All;
+                SourceExpr="Business Posting Group";
+                ImplicitType=Code20 }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[@@@=This field displays the VAT Business Posting Group that is used when Posting entries via the Journals;
+                           DEU=Dieses Feld zeigt den MWSt Gesch„ftsbuchungsgruppencode, der verwendet wird, wenn Sie den Posten der Buchungsblattzeile buchen;
+                           ENU=This field displays the VAT Business Posting Group that is used when Posting entries via the Journals];
+                ApplicationArea=#All;
+                SourceExpr="VAT Business Posting Group";
+                ImplicitType=Code20 }
+
+    { 1140004;2;Field     ;
+                ToolTipML=[@@@=This field displays the VAT Product Posting Group that is used when Posting entries via the Journals;
+                           DEU=In diesem Feld wird der Produktbuchungsgruppencode angezeigt, der bei der Buchung des Postens aus der Buchungsblattzeile verwendet wird. Der Code wird beim Einfgen eines Sachkontos in das Feld Kontonr. automatisch aus dem Feld Produktbuchungsgruppe der Sachkontokarte bernommen;
+                           ENU=This field displays the VAT Product Posting Group that is used when Posting entries via the Journals];
+                ApplicationArea=#All;
+                SourceExpr="Product Posting Group";
+                ImplicitType=Code20 }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[@@@=This field displays the VAT Product Posting Group that is used when Posting entries via the Journals;
+                           DEU=Dieses Feld zeigt den MWSt Produktbuchungsgruppencode, der verwendet wird, wenn Sie den Posten der Buchungsblattzeile buchen;
+                           ENU=This field displays the VAT Product Posting Group that is used when Posting entries via the Journals];
+                ApplicationArea=#All;
+                SourceExpr="VAT Product Posting Group";
+                ImplicitType=Code20 }
+
+    { 1113400013;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Tax Regular";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400012;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Tax Regular Reverse";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400010;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Tax Flat";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400011;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Tax Flat Reverse";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400009;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Payment";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400007;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Payment Reverse";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400008;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Certificate";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400006;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Certificate Reverse";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+    VAR
+      TEEmployee@1113400000 : Record 5050250;
+      "No.Emphasize"@19074284 : Boolean INDATASET;
+      DefaultDimMultiple@1113400001 : Page 542;
+
+    LOCAL PROCEDURE NoOnFormat@19031395();
+    BEGIN
+      IF Type = Type::Headline THEN
+        "No.Emphasize" := TRUE
+      ELSE
+        "No.Emphasize" := FALSE;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      CRK Voucher Type Chart
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-05-31  stw  2237         Add Work PAckage Code, Not Chargeable in Project
+    }
+    END.
+  }
+}
+

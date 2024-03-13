@@ -1,0 +1,107 @@
+OBJECT Page 50801 Outline Agreements
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.06.23;
+    Time=16:21:05;
+    Version List=KVS14.34;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Rahmenvertr„ge;
+               ENU=Outline Agreements];
+    SourceTable=Table50801;
+    PageType=List;
+    CardPageID=Outline Agreement Card;
+    OnOpenPage=BEGIN
+                 SetWorkPackageFilter;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                GroupType=Repeater }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="AZ No.";
+                ImplicitType=Code35 }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="BM No.";
+                ImplicitType=Code35 }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="Agreement Partner Type";
+                ImplicitType=Option }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Customer No.";
+                ImplicitType=Code20 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Customer Name";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Budget Volume";
+                ImplicitType=Decimal }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Max. Bonus %";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Total Stock (LCY)";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Accruals (LCY)";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Invoiced (LCY)";
+                ImplicitType=Decimal }
+
+    { 50016;2  ;Field     ;
+                SourceExpr="Ending Date";
+                ImplicitType=Date }
+
+    { 50013;0  ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 50008;1  ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 50002;1  ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     39           created
+    }
+    END.
+  }
+}
+

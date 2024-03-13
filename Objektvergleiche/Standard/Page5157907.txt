@@ -1,0 +1,820 @@
+OBJECT Page 5157907 OPP Payment Proposal Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.11.20;
+    Time=12:00:00;
+    Version List=OPP365.17.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsvorschlagszeilen;
+               ENU=Payment Proposal Lines];
+    InsertAllowed=No;
+    DeleteAllowed=Yes;
+    SourceTable=Table5157897;
+    SourceTableView=SORTING(Journal Template Name,Journal Batch Name,Journal Line No.,Line No.);
+    PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Konto,Funktionen;
+                                ENU=New,Process,Report,Account,Functions];
+    OnOpenPage=BEGIN
+                 PmtExpSetup.GET;
+                 IF NOT PaymentProposal.GET("Journal Template Name","Journal Batch Name") THEN
+                   PaymentProposal.INIT;
+                 IF PaymentProposal.Status <> PaymentProposal.Status::Open THEN
+                   CurrPage.EDITABLE(FALSE);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       ShowAttention := "Original Amount" <> "Original Remaining Amount";
+                       IF Color = PmtExpSetup."Color Local Application" THEN
+                         StyleExpr := 'Favorable'
+                       ELSE IF Color = PmtExpSetup."Color Applied Entry" THEN
+                         StyleExpr := 'Unfavorable'
+                       ELSE
+                         StyleExpr := 'None';
+                       CASE "Account Type" OF
+                         "Account Type"::"G/L Account":
+                           BEGIN
+                             GLAcc.GET("Account No.");
+                             AccountName := GLAcc.Name;
+                           END;
+                         "Account Type"::Customer:
+                           BEGIN
+                             Cust.GET("Account No.");
+                             AccountName := Cust.Name;
+                           END;
+                         "Account Type"::Vendor:
+                           BEGIN
+                             Vend.GET("Account No.");
+                             AccountName := Vend.Name;
+                           END;
+                         "Account Type"::Employee:
+                           BEGIN
+                             Employee.GET("Account No.");
+                             IF STRLEN(Employee."First Name" + ' ' + Employee."Last Name") <= MAXSTRLEN(AccountName) THEN
+                               AccountName := Employee."First Name" + ' ' + Employee."Last Name"
+                             ELSE
+                               AccountName := COPYSTR(Employee."First Name",1,1) + '. ' + Employee."Last Name";
+                           END;
+                       END;
+
+                       CALCFIELDS("Payment Amount Sum","Pmt. Amount (LCY) Sum");
+                     END;
+
+    OnModifyRecord=VAR
+                     PmtHead@5157803 : Record 5157896;
+                   BEGIN
+                     IF PmtHead.GET("Journal Template Name","Journal Batch Name","Journal Line No.") THEN
+                       PmtHead.CreatePurpose;
+                     CurrPage.UPDATE(FALSE);
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 5157840 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157839 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Ausgleich;
+                                 ENU=Application] }
+      { 5157838 ;1   ;Action    ;
+                      Name=SetDeleteApplication;
+                      ShortCutKey=Shift+F11;
+                      CaptionML=[DEU=Ausgleich Åbernehmen/lîschen;
+                                 ENU=Set/Delete Application];
+                      ToolTipML=[DEU=öber diesen MenÅpunkt erfolgt der Ausgleich des aktuellen Postens. Ist der Ausgleich eines Postens fÑlschlicherweise erfolgt, so kann der Ausgleich durch erneutes Aufrufen dieser Funktion wieder zurÅckgenommen werden.;
+                                 ENU=With this menu item, you can apply the current entry. If the entry has been applied by mistake, the application can be reversed by selecting this function again.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=SelectLineToApply;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 SetApplication;
+                               END;
+                                }
+      { 5157859 ;1   ;Action    ;
+                      Name=DeletePayment;
+                      ShortCutKey=F4;
+                      CaptionML=[DEU=Zahlung lîschen;
+                                 ENU=Delete Payment];
+                      ToolTipML=[DEU=öber diesen MenÅpunkt kann der aktuelle Posten aus dem Zahlungsvorschlag gelîscht werden. Ein evtl. gesetzter Ausgleich wird hierbei gelîscht. Ebenso werden die Verwendungszwecke nach dem Lîschen neu aufgebaut.;
+                                 ENU=With this menu item, the current entry can be deleted from the payment proposal. A possibly set application is deleted here. Likewise, the reason rows are rebuilt after deletion.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=RemoveLine;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 PmtLine@5157802 : Record 5157897;
+                                 Text001@5157803 : TextConst 'DEU=Markierte Zeilen lîschen?;ENU=Delete selected lines?';
+                                 PmtHead@5157805 : Record 5157896;
+                                 CheckLine@5157807 : Record 5157897;
+                               BEGIN
+                                 IF NOT CONFIRM(Text001,FALSE) THEN
+                                   EXIT;
+
+                                 PmtLine.COPY(Rec);
+                                 CurrPage.SETSELECTIONFILTER(PmtLine);
+
+                                 IF "Allow Application" THEN BEGIN
+                                   PaymentProposal.GET("Journal Template Name","Journal Batch Name");
+                                   IF PaymentProposal."Summarize Per Pmt. Head" THEN BEGIN
+                                     CheckLine.RESET;
+                                     CheckLine.SETRANGE("Journal Template Name","Journal Template Name");
+                                     CheckLine.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                     CheckLine.SETRANGE("Journal Line No.","Journal Line No.");
+                                     CheckLine.SETRANGE("Allow Application",FALSE);
+                                     CheckLine.SETFILTER("Posting Payment Discount",'<>0');
+                                     IF CheckLine.FINDSET THEN BEGIN
+                                       REPEAT
+                                         IF PaymentProposal."Posting Date" < "Orig. Posting Date" THEN
+                                           ERROR(Text002,"Applies-to Doc. Type","Applies-to Doc. No.",
+                                             PaymentProposal.FIELDCAPTION("Summarize Per Pmt. Head"));
+                                       UNTIL CheckLine.NEXT = 0;
+                                     END;
+                                     CheckLine.RESET;
+                                     CheckLine.SETRANGE("Journal Template Name","Journal Template Name");
+                                     CheckLine.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                     CheckLine.SETRANGE("Journal Line No.","Journal Line No.");
+                                     CheckLine.SETRANGE("Allow Application",FALSE);
+                                     CheckLine.SETFILTER("Payment Discount %",'<>0');
+                                     IF CheckLine.FINDSET THEN BEGIN
+                                       REPEAT
+                                         IF PaymentProposal."Posting Date" < "Orig. Posting Date" THEN
+                                           ERROR(Text002,"Applies-to Doc. Type","Applies-to Doc. No.",
+                                             PaymentProposal.FIELDCAPTION("Summarize Per Pmt. Head"));
+                                       UNTIL CheckLine.NEXT = 0;
+                                     END;
+
+                                   END;
+                                   IF ("Payment Discount Possible" <> 0) AND ("Allow Application" <> FALSE) THEN BEGIN
+                                     CheckLine.RESET;
+                                     IF PaymentProposal."Summarize Per Pmt. Head" THEN BEGIN
+                                       CheckLine.SETRANGE("Journal Template Name","Journal Template Name");
+                                       CheckLine.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                       CheckLine.SETRANGE("Journal Line No.","Journal Line No.");
+                                       CheckLine.SETRANGE("Allow Application",FALSE);
+                                       CheckLine.SETFILTER("Orig. Posting Date",'>%1',PaymentProposal."Posting Date");
+                                       IF CheckLine.FINDFIRST THEN
+                                         ERROR(Text002,"Applies-to Doc. Type","Applies-to Doc. No.",
+                                           PaymentProposal.FIELDCAPTION("Summarize Per Pmt. Head"));
+                                     END;
+                                   END;
+                                 END;
+
+                                 IF PmtLine.FINDSET(FALSE,FALSE) THEN
+                                   REPEAT
+                                     GET(PmtLine."Journal Template Name",PmtLine."Journal Batch Name",PmtLine."Journal Line No.",PmtLine."Line No.");
+                                     DeleteLine;
+                                     IF PmtHead.GET(PmtLine."Journal Template Name",PmtLine."Journal Batch Name",PmtLine."Journal Line No.") THEN BEGIN
+                                       PmtHead.CheckPaymentType;
+                                       PmtHead.CreatePurpose;
+                                       PmtHead.CALCFIELDS("Position Counter");
+                                       IF PmtHead."Position Counter" = 0 THEN
+                                         PmtHead.DELETE(TRUE);
+                                     END;
+                                   UNTIL PmtLine.NEXT(1) = 0;
+
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157837 ;1   ;Action    ;
+                      Name=LedgerEntryComment;
+                      ShortCutKey=Ctrl+F11;
+                      CaptionML=[DEU=Postenbemerkungen;
+                                 ENU=Ledger Entry Comment];
+                      ToolTipML=[DEU=Zeigen Sie die Postenkarte an. Hier kînnen Sie Postenbemerkungen anzeigen oder hinzufÅgen. Weiterhin kînnen Sie dort die Buchungsbeschreibung des Postens sowie die externe Belegnummer Ñndern.;
+                                 ENU=View the entry page. Here you can view or add entry comments. You can also change the posting description of the entry and the external document number in that card.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Note;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 LedgerComments;
+                               END;
+                                }
+      { 5157835 ;1   ;Action    ;
+                      Name=Navigate;
+                      CaptionML=[DEU=Navigate;
+                                 ENU=Navigate];
+                      ToolTipML=[DEU=Sucht alle Posten und Belege, die fÅr die Belegnummer und das Buchungsdatum auf dem ausgewÑhlten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 RunNavigate;
+                               END;
+                                }
+      { 5157836 ;1   ;Action    ;
+                      Name=ShowDimensions;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen kînnen, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 5157803 ;1   ;Action    ;
+                      Name=PaymentProposalCard;
+                      CaptionML=[DEU=Zahlungsvorschlagskarte;
+                                 ENU=Payment Proposals Card];
+                      ToolTipML=[DEU=Zeigen oder bearbeiten Sie den aktuellen Zahlungsvorschlag im Kartenmodus.;
+                                 ENU=View or Edit the current payment proposal in card mode.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=GetLines;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 PmtHead@5157802 : Record 5157896;
+                               BEGIN
+                                 PmtHead.GET("Journal Template Name","Journal Batch Name","Journal Line No.");
+                                 PmtHead.SETRECFILTER;
+                                 PAGE.RUNMODAL(PAGE::"OPP Pmt. Proposal Card",PmtHead);
+                               END;
+                                }
+      { 5157833 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Konto;
+                                 ENU=Account];
+                      ActionContainerType=ActionItems }
+      { 5157831 ;2   ;Action    ;
+                      Name=Card;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen Åber den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder Ñndert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 GenJnlLIne@5157802 : Record 81;
+                               BEGIN
+                                 CLEAR(GenJnlLIne);
+                                 PmtProposalHead.SETRANGE("Gen. Journal Template","Journal Template Name");
+                                 PmtProposalHead.SETRANGE("Gen. Journal Batch","Journal Batch Name");
+                                 PmtProposalHead.SETRANGE("Gen. Journal Line","Journal Line No.");
+                                 IF NOT PmtProposalHead.FINDFIRST THEN
+                                   ERROR(NoHeadErr);
+                                 IF PmtProposalHead."Account No." = '' THEN
+                                   ERROR(NoAccError);
+                                 GenJnlLIne."Account Type" := "Account Type";
+                                 GenJnlLIne."Account No." := "Account No.";
+                                 CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Show Card",GenJnlLIne);
+                               END;
+                                }
+      { 5157829 ;2   ;Action    ;
+                      Name=LedgerEntries;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Ledger Entries];
+                      ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die fÅr den ausgewÑhlten Datensatz gebucht wurden.;
+                                 ENU=View the history of transactions that have been posted for the selected record.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=GLRegisters;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 GenJnlLIne@5157802 : Record 81;
+                               BEGIN
+                                 CLEAR(GenJnlLIne);
+                                 PmtProposalHead.SETRANGE("Gen. Journal Template","Journal Template Name");
+                                 PmtProposalHead.SETRANGE("Gen. Journal Batch","Journal Batch Name");
+                                 PmtProposalHead.SETRANGE("Gen. Journal Line","Journal Line No.");
+                                 IF NOT PmtProposalHead.FINDFIRST THEN
+                                   ERROR(NoHeadErr);
+                                 IF PmtProposalHead."Account No." = '' THEN
+                                   ERROR(NoAccError);
+                                 GenJnlLIne."Account Type" := "Account Type";
+                                 GenJnlLIne."Account No." := "Account No.";
+                                 CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Show Entries",GenJnlLIne);
+                               END;
+                                }
+      { 5157842 ;2   ;Action    ;
+                      Name=BankAccounts;
+                      CaptionML=[DEU=Bankkonten;
+                                 ENU=Bank Accounts];
+                      ToolTipML=[DEU=Zeigt Bankkonten des Debitors an oder richtet sie ein. Sie kînnen fÅr jeden Debitor eine beliebige Anzahl von Bankkonten einrichten.;
+                                 ENU=View or set up the customer's bank accounts. You can set up any number of bank accounts for each customer.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=BankAccount;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 PmtHead@5157803 : Record 5157896;
+                               BEGIN
+                                 PmtHead.GET("Journal Template Name","Journal Batch Name","Journal Line No.");
+                                 OPPPmtExpTools.OpenBankAccFromProposal(PmtHead);
+                               END;
+                                }
+      { 5157827 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Funktion;
+                                 ENU=Function] }
+      { 5157811 ;2   ;Action    ;
+                      Name=CompleteCustomerProposal;
+                      CaptionML=[DEU=Debitorenvorschlag ergÑnzen;
+                                 ENU=Complete Customer Proposal];
+                      ToolTipML=[DEU=ErgÑnzen Sie den markierten Zahlungsvorschlag um weitere Debitorenposten. Es kînnen dabei verschiedene Optionen nachtrÑglich geÑndert werden. Nicht geÑndert werden kînnen das Gegenkonto, das Buchungsdatum sowie die Optionen Verbandszahlung und Zahlung mit Deb./Kred. Verrechnung. Die hinzukommenden Posten werden dabei ans Ende gehÑngt.;
+                                 ENU=Add further customer entries to the selected payment proposal. Various options can be changed subsequently. You cannot change the offsetting account, the posting date, or the options Association payment and Payment with customer/vendor settling.The additional payment proposal are appended at the end.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=SuggestCustomerPayments;
+                      PromotedCategory=Category5;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 PaymentProposal.GET("Journal Template Name","Journal Batch Name");
+                                 PaymentProposal.TESTFIELD(Status,PaymentProposal.Status::Open);
+                                 CustPaymentProposal.SetPmtHeader(PaymentProposal,FALSE);
+                                 CustPaymentProposal.RUNMODAL;
+                                 CLEAR(CustPaymentProposal);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5157809 ;2   ;Action    ;
+                      Name=CompleteVendorProposal;
+                      CaptionML=[DEU=Kreditorenvorschlag ergÑnzen;
+                                 ENU=Complete Vendor Proposal];
+                      ToolTipML=[DEU=ErgÑnzen Sie den markierten Zahlungsvorschlag um weitere Kreditorenposten. Es kînnen dabei verschiedene Optionen nachtrÑglich geÑndert werden. Nicht geÑndert werden kînnen das Gegenkonto, das Buchungsdatum sowie die Optionen Verbandszahlung und Zahlung mit Deb./Kred. Verrechnung. Die hinzukommenden Posten werden dabei ans Ende gehÑngt.;
+                                 ENU=Add further vendor entries to the selected payment proposal. Various options can be changed subsequently. You cannot change the offsetting account, the posting date, or the options Association payment and Payment with customer/vendor settling. The additional payment proposal are appended at the end.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=SuggestVendorPayments;
+                      PromotedCategory=Category5;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 PaymentProposal.GET("Journal Template Name","Journal Batch Name");
+                                 PaymentProposal.TESTFIELD(Status,PaymentProposal.Status::Open);
+                                 VendPaymentProposal.SetPmtHeader(PaymentProposal,FALSE);
+                                 VendPaymentProposal.RUNMODAL;
+                                 CLEAR(VendPaymentProposal);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5157807 ;2   ;Action    ;
+                      Name=DeleteAllNotPayableEntries;
+                      ShortCutKey=Ctrl+L;
+                      CaptionML=[DEU=Alle nicht zu bezahlenden Posten lîschen;
+                                 ENU=Delete all not payable entries];
+                      ToolTipML=[DEU=Lîschen Sie alle Posten des Zahlungsvorschlags, die nicht bezahlt werden sollen (keine Ausgleichs-ID gesetzt) oder nicht bezahlt werden kînnen (Fehlertext im Zahlungsvorschlagskopf vorhanden). Bei der Erstellung der Buchungen werden alle nicht zu bezahlenden Posten des Zahlungsvorschlags vom System automatisch gelîscht.;
+                                 ENU=Delete all items in the payment proposal that are not to be paid (no clearing ID set). or cannot be paid (error text exists in the payment proposal header). When the postings are created, the system automatically deletes all items in the payment proposal that are not to be paid.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Delete;
+                      PromotedCategory=Category5;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 PaymentProposal.GET("Journal Template Name","Journal Batch Name");
+                                 PaymentProposal.DeleteNotPaid;
+                               END;
+                                }
+      { 5157858 ;2   ;Action    ;
+                      Name=ShowPostedDocument;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Gebuchten Beleg anzeigen;
+                                 ENU=Show Posted Document];
+                      ToolTipML=[DEU=Zeigen Sie Details der gebuchten Zahlung, Rechnung oder Gutschrift an.;
+                                 ENU=Show details for the posted payment, invoice, or credit memo.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Document;
+                      PromotedCategory=Category5;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 CustLedgerEntry@5157803 : Record 21;
+                                 VendorLedgerEntry@5157802 : Record 25;
+                               BEGIN
+                                 CASE "Account Type" OF
+                                   "Account Type"::Customer:
+                                     IF CustLedgerEntry.GET("ID Applied-Entry") THEN
+                                       CustLedgerEntry.ShowDoc;
+                                   "Account Type"::Vendor:
+                                     IF VendorLedgerEntry.GET("ID Applied-Entry") THEN
+                                       VendorLedgerEntry.ShowDoc;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157845;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157844;1;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Document Date }
+
+    { 5157843;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die Kontoart des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the account type of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Account Type";
+                Editable=FALSE;
+                StyleExpr=StyleExpr;
+                ImplicitType=Option }
+
+    { 5157813;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die Kontonummer des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the account number of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Account No.";
+                Editable=FALSE;
+                StyleExpr=StyleExpr;
+                ImplicitType=Code20 }
+
+    { 5157841;2;Field     ;
+                CaptionML=[DEU=Kontoname;
+                           ENU=Accountname];
+                ToolTipML=[DEU=Dieses Feld beinhaltet die Kontonamen des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the accountname of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr=AccountName;
+                Editable=FALSE;
+                StyleExpr=StyleExpr;
+                ImplicitType=Text }
+
+    { 5157828;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird mit dem Feld VerbandsschlÅssel aus dem Konto gefÅllt. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field is filled with the value of the Association Sort Code field of the account. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Association Sort Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5157820;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Wert des entsprechenden Feldes des auszugleichenden Beleges des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the value of the corresponding field of the document to be applied of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Sell-to/Buy-from No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5157846;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die Belegart des auszugleichenden Beleges des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the document type of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Applies-to Doc. Type";
+                Editable=FALSE;
+                StyleExpr=StyleExpr;
+                ImplicitType=Option }
+
+    { 5157847;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den auszugleichenden Beleg des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the document to be applied of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Applies-to Doc. No.";
+                Editable=FALSE;
+                StyleExpr=StyleExpr;
+                ImplicitType=Code20 }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die externe Belegnummer des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the external document number of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="External Document No.";
+                Editable=FALSE;
+                StyleExpr=StyleExpr;
+                ImplicitType=Code35 }
+
+    { 5157848;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet das Buchungsdatum des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the posting date of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Orig. Posting Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=StyleExpr;
+                ImplicitType=Date }
+
+    { 5157802;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet das Belegdatum des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the document date of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Document Date";
+                Editable=FALSE;
+                StyleExpr=StyleExpr;
+                ImplicitType=Date }
+
+    { 5157806;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet das FÑlligkeitsdatum des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden. Zahlungsvorschlag im Status Offen ist. Eine énderung in diesem Feld wird an den ursprÅnglichen Debitoren,- Kreditorenposten Åbertragen.;
+                           ENU=This field contains the due date of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed. If you change the value of this value, it will be copied to the original customer/vendor entry.];
+                ApplicationArea=#All;
+                SourceExpr="Due Date";
+                StyleExpr=StyleExpr;
+                ImplicitType=Date }
+
+    { 5157814;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Wert des entsprechenden Feldes des auszugleichenden Beleges des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the value of the corresponding field of the document to be applied of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Wert des entsprechenden Feldes des auszugleichenden Beleges des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the value of the corresponding field of the document to be applied of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet das Skontodatum des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the payment discount date of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Discount Date";
+                StyleExpr=StyleExpr;
+                ImplicitType=Date }
+
+    { 5157849;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Ursprungsbetrag des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the original amount of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Original Amount";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=ShowAttention;
+                ImplicitType=Decimal }
+
+    { 5157818;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die urspr. WÑhrung des auszugleichenden Beleges des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the original curreny of the document to be applied of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Orig. Currency Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Attention;
+                StyleExpr=ShowAttention;
+                ImplicitType=Code10 }
+
+    { 5157850;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den noch offenen Betrag des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the open amount of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Original Remaining Amount";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=ShowAttention;
+                ImplicitType=Decimal }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet die Beschreibung des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the description of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Description";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 5157851;2;Field     ;
+                ToolTipML=[DEU=In dieses Feld kînnen Sie einen Zahlungstext fÅr diesen Zahlungsposten eingeben. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag mit einem Vorschlagstext gefÅllt, kann aber bei der Bearbeitung durch den Benutzer geÑndert werden.;
+                           ENU=This field contains the payment text for this payment entry. It is filled by the Pmt. Proposal batch job by using a proposal text. However, the value of this field can be changed by the user during processing.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Text";
+                StyleExpr=StyleExpr;
+                OnValidate=BEGIN
+                             "Man. Payment Text" := TRUE;
+                             MODIFY();
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 5157824;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Wert des Feldes Skonto gewÑhrt (MW) des auszugleichenden Beleges des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the value of the Pmt. Disc. Given (LCY) field of the document to be applied of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Disc. Given (LCY)";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=StyleExpr;
+                ImplicitType=Decimal }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den mîglichen Restkontobetrag des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the possible remaining payment discount amount of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Discount Possible";
+                Editable=FALSE;
+                StyleExpr=StyleExpr;
+                ImplicitType=Decimal }
+
+    { 5157822;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Restbetrag des auszugleichenden Beleges des Zahlungsvorschlagspostens in der WÑhrung der Zahlung. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
+                           ENU=This field contains the remaining amount of the document to be applied of the payment proposal entry in the currency of the payment. It is filled by the Pmt. Proposal batch job and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Appln. Remaining Amount";
+                Editable=FALSE;
+                StyleExpr=StyleExpr;
+                ImplicitType=Decimal }
+
+    { 5157852;2;Field     ;
+                Name=PmtDiscAmt;
+                CaptionML=[DEU=Skonto;
+                           ENU=Pmt. Discount];
+                ToolTipML=[DEU=In dieses Feld kînnen Sie den zu buchenden Skontobetrag eingeben. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag mit dem mîglichen Restskontobetrag des Zahlungsvorschlagpostens gefÅllt, kann aber bei der Bearbeitung durch den Benutzer geÑndert werden. Bei énderung des Feldes werden die Felder Skonto % und Zahlungsbetrag automatisch neu berechnet.;
+                           ENU=This field contains the payment discount amount which is to be posted. It is filled by the Pmt. Proposal batch job with the possible remaining payment discount amount of the payment proposal entry. However, the value of this field can be changed by the user during processing. If you change this value, the Pmt. Discount % and Pmt. Amount fields will be automatically re-calculated.];
+                ApplicationArea=#All;
+                SourceExpr="Posting Payment Discount";
+                StyleExpr=StyleExpr;
+                ImplicitType=Decimal }
+
+    { 5157854;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Skonto % Wert des auszugleichenden Beleges des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann geÑndert werden. Wenn Sie den Wert Ñndern, wird der urspr. Posten unter Abzug des entsprechenden Skontobetrages geschlossen.;
+                           ENU=This field contains the payment discount percentage value of the document to be applied of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed. If you change this value, the original entry will be closed by deducting the corresponding payment discount amount.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Discount %";
+                StyleExpr=StyleExpr;
+                ImplicitType=Decimal }
+
+    { 5157853;2;Field     ;
+                Name=PmtAmt;
+                CaptionML=[DEU=Zahlung;
+                           ENU=Payment];
+                ToolTipML=[DEU=In dieses Feld kînnen Sie den Zahlungsbetrag eingeben. Das Feld wird durch die Stapelverarbeitung Zahlungsvorschlag mit dem zum Ausgleich des Postens erforderlichen Zahlungsbetrag gefÅllt. Bei énderung von Skontoprozent oder Skontobetrag wird der Zahlungsbetrag so angepasst, dass der Posten ausgeglichen wird. Durch direkte énderung des Zahlungsbetrages sind auch Teilzahlungen mîglich.;
+                           ENU=This field contains the payment amount. It is filled by the Pmt. Proposal batch job and cannot be changed by using the payment amount which is required for the application of the entry. If you change the payment discount percentage or the payment discount amount, the payment amount will be updated so that the entry can be applied. By changing the payment amount directly, it is possible to perform partial payments.];
+                ApplicationArea=#All;
+                SourceExpr="Posting Applied Amount";
+                StyleExpr=StyleExpr;
+                ImplicitType=Decimal }
+
+    { 5157834;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird Ihnen der aktuelle Zahlungsbetrag in MandantenwÑhrung angezeigt.;
+                           ENU=This field shows the current payment amount in local currency.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Amount (LCY)";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=StyleExpr;
+                ImplicitType=Decimal }
+
+    { 5157830;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld beinhaltet den Wert des Feldes Abwarten des auszugleichenden Beleges des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann geÑndert werden. Wenn Sie dieses Feld hier Ñndern, wird die énderung in den ursprÅnglichen Posten Åbernommen.;
+                           ENU=This field contains the value of the "On Hold" field of the document to be applied of the payment proposal entry. It is filled by the Pmt. Proposal batch job and can be changed. If you change the value of this value, it will be copied to the original entry.];
+                ApplicationArea=#All;
+                SourceExpr="On Hold";
+                Visible=FALSE;
+                ImplicitType=Code3 }
+
+    { 5157832;2;Field     ;
+                Name=OpenAmt;
+                CaptionML=[DEU=Offen;
+                           ENU=Open];
+                ToolTipML=[DEU=Gibt den Restbetrag an, der nach dem Ausgleich dieser Zahlungszeile noch auf dem Posten bestehen bleibt.;
+                           ENU=Specifies the remaining amount that will remain on the entry after clearing this line of payment.];
+                ApplicationArea=#All;
+                SourceExpr=CalculatedRemAmount;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 5157826;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld zeigt an, ob zum ursprÅnglichen Posten Bemerkungen erfasst wurden. Dieses Feld ist ein berechnetes Feld und kann nicht geÑndert werden.;
+                           ENU=This field indicates whether remarks have been entered for the original entry. This field is a calculated field and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Entry Comment";
+                OnValidate=BEGIN
+                             EntryCommentOnPush;
+                             CurrPage.UPDATE(FALSE);
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 5157823;1;Group      }
+
+    { 5157825;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5157819;3;Group     ;
+                CaptionML=[DEU=Zahlungsbetrag Gesamtsumme;
+                           ENU=Payment Amount] }
+
+    { 5157821;4;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtbetrag der Zahlungen an.;
+                           ENU=Specifies the total amount of the payments.];
+                ApplicationArea=#All;
+                SourceExpr=FORMAT("Payment Amount Sum",0,'<Sign><Integer Thousand><Decimals,3>');
+                Editable=FALSE }
+
+    { 5157817;3;Group     ;
+                CaptionML=[DEU=Zahlungsbetrag Gesamtsumme (MW);
+                           ENU=Payment Amount (LCY)] }
+
+    { 5157815;4;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtbetrag der Zahlungen (MW) an.;
+                           ENU=Specifies the total amt. (LCY) of the payments.];
+                ApplicationArea=#All;
+                SourceExpr=FORMAT("Pmt. Amount (LCY) Sum",0,'<Sign><Integer Thousand><Decimals,3>');
+                Editable=FALSE }
+
+    { 5157857;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157856;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157855;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PaymentProposal@5157804 : Record 5157895;
+      PmtExpSetup@5157803 : Record 5157892;
+      ShowAttention@5157808 : Boolean INDATASET;
+      AccountName@5157807 : Text;
+      GLAcc@5157806 : Record 15;
+      Cust@5157805 : Record 18;
+      Vend@5157802 : Record 23;
+      CustPaymentProposal@5157812 : Report 5157895;
+      VendPaymentProposal@5157811 : Report 5157892;
+      Text002@5157813 : TextConst 'DEU=Sie dÅrfen den Posten %1 %2 nicht ausgleichen, wenn %3 "Ja" ist und eine Zahlungszeile des Zahlungsvorschlagskopfes Skonto enthÑlt.;ENU=You can''t select entry %1 %2 if %3 is "Yes" and a payment line of the payment head includes discount.';
+      Text003@5157809 : TextConst 'DEU=Der Ausgleich kann nicht gesetzt werden, wenn die Zahlung gesperrt ist.;ENU=The application can not be set if the payment is blocked.';
+      NoHeadErr@5157817 : TextConst 'DEU=Es ist kein Zahlungsvorschlagskopf vorhanden.;ENU=There is no Payment Head available.';
+      NoAccError@5157814 : TextConst 'DEU=Es ist kein Konto angegeben.;ENU=There''s no Account in this Payment Head.';
+      PmtProposalHead@5157815 : Record 5157896;
+      StyleExpr@5157816 : Text;
+      OPPPmtExpTools@5157810 : Codeunit 5157892;
+      Employee@5157818 : Record 5200;
+
+    LOCAL PROCEDURE SetApplication@5157804();
+    VAR
+      PmtLine@5157802 : Record 5157897;
+      PmtHead@5157803 : Record 5157896;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(PmtLine);
+      IF PmtLine.FINDSET THEN
+        REPEAT
+          GET(PmtLine."Journal Template Name",PmtLine."Journal Batch Name",PmtLine."Journal Line No.",PmtLine."Line No.");
+          PmtHead.GET(PmtLine."Journal Template Name",PmtLine."Journal Batch Name",PmtLine."Journal Line No.");
+          IF "Allow Application" AND (PmtHead."Payment Type Code" = OPPPmtExpTools.GetBlocked) THEN
+            ERROR(Text003);
+          ApplicationSet;
+          PmtHead.CheckPaymentType;
+          PmtHead.CreatePurpose;
+        UNTIL PmtLine.NEXT = 0;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE RunNavigate@5157802();
+    BEGIN
+      Navi;
+    END;
+
+    LOCAL PROCEDURE LedgerComments@5157803();
+    VAR
+      OPPVLTools@5157802 : Codeunit 5157862;
+    BEGIN
+      OPPVLTools.PmtLineLedgerComment(Rec);
+    END;
+
+    LOCAL PROCEDURE EntryCommentOnPush@5157805();
+    BEGIN
+      LedgerComments;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

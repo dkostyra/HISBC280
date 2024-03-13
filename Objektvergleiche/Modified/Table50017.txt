@@ -1,0 +1,218 @@
+OBJECT Table 50017 Excel Mapping Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.12.23;
+    Time=11:01:29;
+    Version List=HIS14.00,KVS14.39;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               EXMap@60000 : Record 50018;
+             BEGIN
+               EXMap.SETRANGE("Report No.","Nr.");
+               EXMap.DELETEALL;
+             END;
+
+    LookupPageID=Page50022;
+    DrillDownPageID=Page50022;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Nr.                 ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Main Table No.      ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+                                                   OnValidate=BEGIN
+                                                                VALIDATE("Key Index",1);
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Main Table No.] }
+    { 4   ;   ;Main Table Description;Text100     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Object.Name WHERE (ID=FIELD(Main Table No.)));
+                                                   CaptionML=[DEU=Beschreibung Haupttabelle;
+                                                              ENU=Main Table Description];
+                                                   Editable=No }
+    { 5   ;   ;Main Field No.      ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Main Table No.));
+                                                   CaptionML=[DEU=Bezugsfeld 1;
+                                                              ENU=Main Field No.] }
+    { 6   ;   ;Main Field Name     ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Main Table No.),
+                                                                                             No.=FIELD(Main Field No.)));
+                                                   CaptionML=[DEU=Bezugsfeld 1 Name;
+                                                              ENU=Main Field Name];
+                                                   Editable=No }
+    { 7   ;   ;Key Index           ;Integer       ;TableRelation=Key.No. WHERE (TableNo=FIELD(Main Table No.));
+                                                   OnValidate=VAR
+                                                                rKey@50000 : Record 2000000063;
+                                                              BEGIN
+                                                                IF rKey.GET("Main Table No.","Key Index") THEN
+                                                                  Key := rKey.Key;
+                                                              END;
+
+                                                   CaptionML=[DEU=Key Index;
+                                                              ENU=Key Index] }
+    { 8   ;   ;Key                 ;Text250       ;CaptionML=[DEU=Key;
+                                                              ENU=Key];
+                                                   Editable=No }
+    { 10  ;   ;View Formula        ;Text250       ;CaptionML=[DEU=Ansichtsformel;
+                                                              ENU=View Formula] }
+    { 11  ;   ;Date Filter         ;Text30        ;OnValidate=BEGIN
+                                                                //AppMgt.MakeDateFilter("Date Filter");
+                                                              END;
+
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 12  ;   ;Date Filter Field No.;Integer      ;TableRelation=Field.No. WHERE (TableNo=FIELD(Main Table No.),
+                                                                                  Type=CONST(Date));
+                                                   CaptionML=[DEU=Datumsfilter Bezugsfeld Nr.;
+                                                              ENU=Main Filter Field No.] }
+    { 13  ;   ;Date Filter Field Name;Text100     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Main Table No.),
+                                                                                             No.=FIELD(Date Filter Field No.)));
+                                                   CaptionML=[DEU=Datumsfilter Bezugsfeld Name;
+                                                              ENU=Main Filter Field Name];
+                                                   Editable=No }
+    { 20  ;   ;Main Field 2 No.    ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Main Table No.));
+                                                   CaptionML=[DEU=Bezugsfeld 2;
+                                                              ENU=Main Field 2 No.] }
+    { 21  ;   ;Main Field 2 Name   ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Main Table No.),
+                                                                                             No.=FIELD(Main Field 2 No.)));
+                                                   CaptionML=[DEU=Bezugsfeld 2 Name;
+                                                              ENU=Main Field 2 Name];
+                                                   Editable=No }
+    { 22  ;   ;Main Field 3 No.    ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Main Table No.));
+                                                   CaptionML=[DEU=Bezugsfeld 3;
+                                                              ENU=Main Field 3 No.] }
+    { 23  ;   ;Main Field 3 Name   ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Main Table No.),
+                                                                                             No.=FIELD(Main Field 3 No.)));
+                                                   CaptionML=[DEU=Bezugsfeld 3 Name;
+                                                              ENU=Main Field 3 Name];
+                                                   Editable=No }
+    { 24  ;   ;Main Field 4 No.    ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Main Table No.));
+                                                   CaptionML=[DEU=Bezugsfeld 4;
+                                                              ENU=Main Field 4 No.] }
+    { 25  ;   ;Main Field 4 Name   ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Main Table No.),
+                                                                                             No.=FIELD(Main Field 4 No.)));
+                                                   CaptionML=[DEU=Bezugsfeld 4 Name;
+                                                              ENU=Main Field 4 Name];
+                                                   Editable=No }
+    { 26  ;   ;Main Field 5 No.    ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Main Table No.));
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Bezugsfeld 5;
+                                                              ENU=Main Field 5 No.] }
+    { 27  ;   ;Main Field 5 Name   ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Main Table No.),
+                                                                                             No.=FIELD(Main Field 5 No.)));
+                                                   CaptionML=[DEU=Bezugsfeld 5 Name;
+                                                              ENU=Main Field 5 Name];
+                                                   Editable=No }
+    { 28  ;   ;Main Field 6 No.    ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Main Table No.));
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Bezugsfeld 6;
+                                                              ENU=Main Field 6 No.] }
+    { 29  ;   ;Main Field 6 Name   ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Main Table No.),
+                                                                                             No.=FIELD(Main Field 6 No.)));
+                                                   CaptionML=[DEU=Bezugsfeld 6 Name;
+                                                              ENU=Main Field 6 Name];
+                                                   Editable=No }
+    { 30  ;   ;Parameter Field No. ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Main Table No.));
+                                                   CaptionML=[DEU=Eingabeparameter Feldnr.;
+                                                              ENU=Parameter Field No.] }
+    { 31  ;   ;Parameter Field Name;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Main Table No.),
+                                                                                             No.=FIELD(Parameter Field No.)));
+                                                   CaptionML=[DEU=Eingabeparameter Feldname;
+                                                              ENU=Parameter Field Name];
+                                                   Editable=No }
+    { 32  ;   ;Parameter Field Value;Text100      ;CaptionML=[DEU=Eingabeparameter Vorgabewert;
+                                                              ENU=Parameter Field Value] }
+    { 33  ;   ;Main Field 7 No.    ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Main Table No.));
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Bezugsfeld 7;
+                                                              ENU=Main Field 7 No.] }
+    { 34  ;   ;Main Field 7 Name   ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Main Table No.),
+                                                                                             No.=FIELD(Main Field 7 No.)));
+                                                   CaptionML=[DEU=Bezugsfeld 7 Name;
+                                                              ENU=Main Field 7 Name];
+                                                   Editable=No }
+    { 35  ;   ;Period Filter       ;Option        ;CaptionML=[DEU=Periodenfilter;
+                                                              ENU=Period Filter];
+                                                   OptionCaptionML=[DEU=" ,Tag,Woche,Monat,Quartal,Jahr";
+                                                                    ENU=" ,Day,Week,Month,Quarter,Year"];
+                                                   OptionString=[ ,Day,Week,Month,Quarter,Year] }
+    { 40  ;   ;New Tab per Record  ;Boolean       ;CaptionML=[DEU=Neues Tabellenblatt pro Datensatz;
+                                                              ENU=New Tab per Record] }
+    { 41  ;   ;New Tab Main Field Ref.;Integer    ;CaptionML=[DEU=Tabellenblatt Bezugsfeld;
+                                                              ENU=New Tab Main Field Ref.] }
+    { 43  ;   ;Detail Table No.    ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+                                                   CaptionML=[DEU=Detailtabellennr.;
+                                                              ENU=Detail Table No.] }
+    { 45  ;   ;Company             ;Text50        ;TableRelation=Company.Name;
+                                                   DataClassification=ToBeClassified }
+    { 50  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=DEU=Offen,Freigegeben;
+                                                   OptionString=Open,Released }
+    { 60  ;   ;Import Only         ;Boolean       ;CaptionML=[DEU=Nur Import;
+                                                              ENU=Import Only] }
+    { 61  ;   ;Run Insert Trigger  ;Boolean       ;CaptionML=[DEU=Insert Trigger ausfÅhren;
+                                                              ENU=Run Insert Trigger] }
+    { 62  ;   ;Delayed Insert      ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Verzîgerter Insert;
+                                                              ENU=Delayed Insert] }
+    { 65  ;   ;No Header Info      ;Boolean       ;CaptionML=[DEU=Export ohne Kopfinformation;
+                                                              ENU=No Header Info] }
+    { 70  ;   ;Pre-Processing Codeunit;Integer    ;TableRelation=Object.ID WHERE (Type=CONST(Codeunit));
+                                                   CaptionML=[DEU=Pre-Processing Codeunit;
+                                                              ENU=Pre-Processing Codeunit] }
+    { 71  ;   ;Post-Processing Codeunit;Integer   ;TableRelation=Object.ID;
+                                                   CaptionML=[DEU=Post-Processing Codeunit;
+                                                              ENU=Post-Processing Codeunit] }
+    { 80  ;   ;First Data Row      ;Integer       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Erste Datenzeile;
+                                                              ENU=First Data Row] }
+    { 81  ;   ;Import Reference Column No.;Integer;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Import Referenz Spaltennr.;
+                                                              ENU=Import Reference Column No.] }
+    { 82  ;   ;Import Sheet Name   ;Text30        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Import Tabellenblatt;
+                                                              ENU=Import Sheet Name] }
+    { 100 ;   ;Page ID             ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Page));
+                                                   CaptionML=[DEU=Aufruf aus Page ID;
+                                                              ENU=Call from Page ID] }
+  }
+  KEYS
+  {
+    {    ;Nr.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS105  2020-07-01  DAKO                 New Object.
+    }
+    END.
+  }
+}
+

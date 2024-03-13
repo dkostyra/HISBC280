@@ -1,0 +1,232 @@
+OBJECT Report 5000208 Transfer G/L Entr. to ProjAcc.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.09.18;
+    Time=12:00:00;
+    Version List=CO11.03.00.24232;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 17=r;
+    CaptionML=[DEU=Sachposten in KostentrÑgerkonten Åbernehmen;
+               ENU=Transfer G/L Entries to Project Accounts];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  IF SystCreatedEntry = FALSE THEN
+                    Window.OPEN(
+                      Text1105000000 +
+                      Text1105000001 )
+                  ELSE
+                    Window.OPEN(
+                      Text1105000000 +
+                      Text1105000001 +
+                      Text1105000002);
+
+                  SourceCodeSetup.GET;
+                END;
+
+  }
+  DATASET
+  {
+    { 1105100000;;DataItem;G/L Account       ;
+               DataItemTable=Table15;
+               OnAfterGetRecord=BEGIN
+                                  IF NOT ("Account Type" IN ["Account Type"::Posting,"Account Type"::"Begin-Total"]) THEN
+                                    CurrReport.SKIP;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                IF Pointer2 = 0 THEN
+                                  MESSAGE(Text1105000003)
+                                ELSE BEGIN
+                                  IF SystCreatedEntry THEN BEGIN
+                                    Pointer := 0;
+                                    ProjAccJnlLine.RESET;
+                                    ProjAccJnlLine.SETRANGE("Journal Template Name",ProjAccJnlTemplate2.Name);
+                                    ProjAccJnlLine.SETRANGE("Journal Batch Name",'');
+                                    ProjAccJnlLine.SETRANGE("Source Code",SourceCodeSetup."Transfer G/L to Proj. Account");
+                                    NoOfData := ProjAccJnlLine.COUNT;
+                                    IF ProjAccJnlLine.FIND('-') THEN
+                                      REPEAT
+                                        Pointer := Pointer + 1;
+                                        Window.UPDATE(4,Pointer);
+                                        Window.UPDATE(5,ROUND(Pointer / NoOfData * 10000,1));
+                                        PostProjAccJnlLine.RUN(ProjAccJnlLine);
+                                      UNTIL ProjAccJnlLine.NEXT = 0;
+                                    ProjAccJnlLine.DELETEALL;
+                                    CLEAR(PostProjAccJnlLine);
+                                    MESSAGE(Text1105000004)
+                                  END ELSE
+                                    MESSAGE(Text1105000005);
+                                END;
+                                Window.CLOSE;
+                              END;
+
+               ReqFilterFields=No.,Project Account No. }
+
+    { 1105100001;1;DataItem;G/L Entry        ;
+               DataItemTable=Table17;
+               DataItemTableView=SORTING(G/L Account No.,Business Unit Code,Global Dimension 1 Code,Global Dimension 2 Code,Close Income Statement Dim. ID,Posting Date);
+               OnPreDataItem=BEGIN
+                               NoOfData := COUNT;
+                               LockTab := TRUE;
+                               Pointer := 0;
+                               ProjAccSetup.GET;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF ("Global Dimension 2 Code" = '') AND
+                                    (("G/L Account"."Project Account No." = '') OR
+                                     NOT ProjAccSetup."Suggest Entries w/t GlobDim2")
+                                  THEN
+                                    CurrReport.SKIP;
+
+                                  IF (NORMALDATE("Posting Date") <> "Posting Date") THEN
+                                    CurrReport.SKIP;
+
+                                  Pointer := Pointer + 1;
+                                  IF Pointer MOD 100=0 THEN BEGIN
+                                    Window.UPDATE(1,Pointer);
+                                    Window.UPDATE(2,ROUND(Pointer / NoOfData * 10000,1));
+                                  END;
+
+                                  ProjAccLedgEntry.RESET;
+                                  ProjAccLedgEntry.SETCURRENTKEY("Entry No. General Ledger Entry");
+                                  ProjAccLedgEntry.SETRANGE("Entry No. General Ledger Entry","Entry No.");
+                                  ProjAccLedgEntry.SETRANGE(Correction,FALSE);
+                                  IF NOT ProjAccLedgEntry.FIND('-') THEN BEGIN
+                                    IF LockTab THEN BEGIN
+                                      ProjAccJnlLine.LOCKTABLE;
+                                      LockTab := FALSE;
+                                    END;
+                                    ProjAccJnlLine.RESET;
+                                    ProjAccJnlLine.SETCURRENTKEY("Entry No. General Ledger Entry");
+                                    ProjAccJnlLine.SETRANGE("Entry No. General Ledger Entry","Entry No.");
+                                    IF NOT ProjAccJnlLine.FIND('-') THEN BEGIN
+                                      Pointer2 := Pointer2 + 1;
+                                      IF Pointer2 MOD 100=0 THEN
+                                      Window.UPDATE(3,Pointer2);
+                                      InsertProjJournalLine;
+                                    END;
+                                  END;
+                                END;
+
+               ReqFilterFields=Posting Date;
+               DataItemLink=G/L Account No.=FIELD(No.) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   "G/L Account".SETFILTER("G/L Account"."Project Account No.", '<>%1', '');
+                 END;
+
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text1105000000@1105000000 : TextConst 'DEU=Sachposten prÅfen       #1###### @2@@@@@@@@@@@@@ \;ENU=Check G/L Entries       #1###### @2@@@@@@@@@@@@@ \';
+      Text1105000001@1105000001 : TextConst 'DEU=Sachposten Åbernehmen   #3###### \;ENU=Transfer G/L Entries    #3###### \';
+      Text1105000002@1105000002 : TextConst 'DEU=Zeilen buchen           #4###### @5@@@@@@@@@@@@@;ENU=Post Lines              #4###### @5@@@@@@@@@@@@@';
+      Text1105000003@1105000003 : TextConst 'DEU=Es sind keine Sachposten zu öbernahme vorhanden.;ENU=There are no G/L entries to transfer.';
+      Text1105000004@1105000004 : TextConst 'DEU=Die Sachposten sind Åbernommen und gebucht worden.;ENU=The G/L entries were transfered and posted.';
+      Text1105000005@1105000005 : TextConst 'DEU=Die Sachposten sind Åbernommen worden.;ENU=The G/L entries were transfered.';
+      Text1105000006@1105000006 : TextConst 'DEU=%1 Buch.-Blatt;ENU=%1 Journal';
+      SourceCodeSetup@1002 : Record 242;
+      ProjAccLedgEntry@1004 : Record 5000203;
+      ProjAccJnlTemplate2@1005 : Record 5000200;
+      ProjAccJnlName2@1006 : Record 5000201;
+      ProjAccJnlLine@1008 : Record 5000202;
+      ProjAccJnlLine2@1009 : Record 5000202;
+      ProjAccSetup@5000400 : Record 5000221;
+      PostProjAccJnlLine@1011 : Codeunit 5000201;
+      DimManagement@1010 : Codeunit 408;
+      AutomaticCAPosting@1000 : Codeunit 5000099;
+      Window@1013 : Dialog;
+      NoOfData@1024 : Integer;
+      Pointer@1023 : Integer;
+      Pointer2@1022 : Integer;
+      SystCreatedEntry@1021 : Boolean;
+      LastData@1012 : Integer;
+      LockTab@1105000007 : Boolean;
+
+    PROCEDURE ActJournal@2(ProjAccJnlLine3@1000 : Record 5000202);
+    BEGIN
+      ProjAccJnlLine2 := ProjAccJnlLine3;
+      ProjAccJnlTemplate2.GET(ProjAccJnlLine3."Journal Template Name");
+      ProjAccJnlName2.GET(ProjAccJnlLine3."Journal Template Name",ProjAccJnlLine3."Journal Batch Name");
+      SystCreatedEntry := FALSE;
+      IF ProjAccJnlLine3.FIND('-')THEN
+        LastData := ProjAccJnlLine3."Line No."
+      ELSE
+        LastData := 0;
+    END;
+
+    PROCEDURE WithoutJournal@4();
+    BEGIN
+      ProjAccJnlTemplate2.SETRANGE(Type,0);
+      IF NOT ProjAccJnlTemplate2.FIND('-') THEN BEGIN
+        ProjAccJnlTemplate2.INIT;
+        ProjAccJnlTemplate2.Type := 0;
+        ProjAccJnlTemplate2.Name := FORMAT(ProjAccJnlTemplate2.Type,MAXSTRLEN(ProjAccJnlTemplate2.Name));
+        ProjAccJnlTemplate2.Description := STRSUBSTNO(Text1105000006,ProjAccJnlTemplate2.Type);
+        ProjAccJnlTemplate2.VALIDATE(Type);
+        ProjAccJnlTemplate2.INSERT;
+        COMMIT;
+      END;
+      SystCreatedEntry := TRUE;
+    END;
+
+    PROCEDURE InsertProjJournalLine@1();
+    BEGIN
+      WITH ProjAccJnlLine DO BEGIN
+        INIT;
+        "Line No." := LastData + 10000;
+        "Journal Template Name" := ProjAccJnlTemplate2.Name;
+        IF NOT SystCreatedEntry THEN BEGIN
+          "Journal Batch Name" := ProjAccJnlLine2."Journal Batch Name";
+          "Reason Code" := ProjAccJnlName2."Reason Code";
+        END;
+        "Entry No. General Ledger Entry" := "G/L Entry"."Entry No.";
+        "Posting Date" := "G/L Entry"."Posting Date";
+        "Posting Type" := "Posting Type"::Cost;
+        "Shortcut Dimension 2 Code" := "G/L Entry"."Global Dimension 2 Code";
+        "Project Account No." := "G/L Account"."Project Account No.";
+        "Shortcut Dimension 1 Code" := "G/L Entry"."Global Dimension 1 Code";
+        "Source Code" := SourceCodeSetup."Transfer G/L to Proj. Account";
+        "Document No." := "G/L Entry"."Document No.";
+        "Gen. Bus. Posting Group" := "G/L Entry"."Gen. Bus. Posting Group";
+        "Gen. Prod. Posting Group" := "G/L Entry"."Gen. Prod. Posting Group";
+        "Business Unit Code" := "G/L Entry"."Business Unit Code";
+        Description := "G/L Entry".Description;
+        "User ID" := USERID;
+        "Document Date" := TODAY;
+        "Operational Amount Var" := "G/L Entry".Amount;
+        "Tax Amount Var" := "G/L Entry".Amount;
+        "Operational Amount" := "G/L Entry".Amount;
+        "Tax Amount" := "G/L Entry".Amount;
+        "Dimension Set ID" := "G/L Entry"."Dimension Set ID";
+        AutomaticCAPosting.CreateDimProjAcc(ProjAccJnlLine,SourceCodeSetup."Transfer G/L to Proj. Account");
+        INSERT;
+        LastData := "Line No.";
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

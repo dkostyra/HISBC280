@@ -1,0 +1,211 @@
+OBJECT Page 5056754 MatchJobEmplCGPPList/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.02.14;
+    Time=16:49:27;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Matching Stellenbeschreibung/Personal <> Kompetenzen/Ziele/Potenziale/Eigenschaften öbersicht;
+               ENU=Matching Job Description/Employee <> Competences/Goals/Potentials/Properties List];
+    MultipleNewLines=No;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5056327;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056754');
+
+                 GrSetupTM.GET('1');
+
+                 VarRecCreate;
+               END;
+
+    OnClosePage=BEGIN
+                  Rec.RESET;
+                  Rec.FILTERGROUP(2);
+                  Rec.SETRANGE(Rec."Code 3",GcUserID);
+                  FILTERGROUP(0);
+                  DELETEALL;
+                END;
+
+    OnQueryClosePage=VAR
+                       LbFlag@1113500000 : Boolean;
+                       LiI@1113500001 : Integer;
+                     BEGIN
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000005;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      ActionContainerType=ActionItems }
+      { 1000000004;1 ;ActionGroup;
+                      Name=<Action9>;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=F&unctions] }
+      { 1000000003;2 ;Action    ;
+                      Name=<Action1000000001>;
+                      CaptionML=[DEU=Analyse;
+                                 ENU=Analysis];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ViewPage;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfMatchJobEmplCard);
+                                 GfMatchJobEmplCard.Def(Rec."Code 2");
+                                 GfMatchJobEmplCard.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000002;0;Container;
+                ContainerType=ContentArea }
+
+    { 1113500018;1;Group  ;
+                GroupType=Repeater }
+
+    { 1000000000;2;Field  ;
+                CaptionML=[DEU=Personal Nr.;
+                           ENU=Employee No.];
+                SourceExpr="Code 2";
+                ImplicitType=Code20 }
+
+    { 1000000014;2;Field  ;
+                Name=Name;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr="Longtext 1";
+                ImplicitType=Text80 }
+
+    { 1000000013;2;Field  ;
+                Name=ExceedingMustHave;
+                CaptionML=[DEU=öberschreitung Must-Have;
+                           ENU=Exceeding Must Have];
+                BlankZero=Yes;
+                SourceExpr="Decimal 1";
+                ImplicitType=Decimal }
+
+    { 1000000012;2;Field  ;
+                Name=ExceedingNiceToHave;
+                CaptionML=[DEU=öberschreitung Nice-To-Have;
+                           ENU=Exceeding Nice To Have];
+                BlankZero=Yes;
+                SourceExpr="Decimal 2";
+                ImplicitType=Decimal }
+
+    { 1000000011;2;Field  ;
+                Name=FulfillingMustHave;
+                CaptionML=[DEU=ErfÅllung Must-Have;
+                           ENU=Fulfilling Must Have];
+                BlankZero=Yes;
+                SourceExpr="Decimal 3";
+                ImplicitType=Decimal }
+
+    { 1000000010;2;Field  ;
+                Name=FulfillingNiceToHave;
+                CaptionML=[DEU=ErfÅllung Nice-To-Have;
+                           ENU=Fulfilling Nice To Have];
+                BlankZero=Yes;
+                SourceExpr="Decimal 4";
+                ImplicitType=Decimal }
+
+    { 1000000009;2;Field  ;
+                Name=GoingBelowMustHave;
+                CaptionML=[DEU=Unterschreitung Must-Have;
+                           ENU=Going Below Must Have];
+                BlankZero=Yes;
+                SourceExpr="Decimal 5";
+                ImplicitType=Decimal }
+
+    { 1000000008;2;Field  ;
+                Name=GoingBelowNiceToHave;
+                CaptionML=[DEU=Unterschreitung Nice-To-Have;
+                           ENU=Going Below Nice To Have];
+                BlankZero=Yes;
+                SourceExpr="Decimal 6";
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      GfMatchJobEmplCard@1000000013 : Page 5056790;
+      GuApplServices@1000000009 : Codeunit 5056255;
+      GrSetupTM@1000000008 : Record 5056275;
+      GrEmplAss@1000000011 : Record 5056272;
+      GcUserID@1000000010 : Code[50];
+      GcmEmplNo@1000000007 : ARRAY [1000] OF Code[20];
+      GnmExceedingMustHave@1000000005 : ARRAY [1000] OF Decimal;
+      GnmExceedingNiceToHave@1000000004 : ARRAY [1000] OF Decimal;
+      GnmFulfillingMustHave@1000000003 : ARRAY [1000] OF Decimal;
+      GnmFulfillingNiceToHave@1000000002 : ARRAY [1000] OF Decimal;
+      GnmGoingBelowMustHave@1000000001 : ARRAY [1000] OF Decimal;
+      GnmGoingBelowNiceToHave@1000000000 : ARRAY [1000] OF Decimal;
+
+    PROCEDURE Def@1000000000(PcmEmplNo@1000000007 : ARRAY [1000] OF Code[20];PnmExceedingMustHave@1000000005 : ARRAY [1000] OF Decimal;PnmExceedingNiceToHave@1000000004 : ARRAY [1000] OF Decimal;PnmFulfillingMustHave@1000000003 : ARRAY [1000] OF Decimal;PnmFulfillingNiceToHave@1000000002 : ARRAY [1000] OF Decimal;PnmGoingBelowMustHave@1000000001 : ARRAY [1000] OF Decimal;PnmGoingBelowNiceToHave@1000000000 : ARRAY [1000] OF Decimal);
+    VAR
+      LiI@1000000008 : Integer;
+    BEGIN
+      FOR LiI := 1 TO 1000 DO BEGIN
+        GcmEmplNo[LiI] := PcmEmplNo[LiI];
+        GnmExceedingMustHave[LiI] := PnmExceedingMustHave[LiI];
+        GnmExceedingNiceToHave[LiI] := PnmExceedingNiceToHave[LiI];
+        GnmFulfillingMustHave[LiI] := PnmFulfillingMustHave[LiI];
+        GnmFulfillingNiceToHave[LiI] := PnmFulfillingNiceToHave[LiI];
+        GnmGoingBelowMustHave[LiI] := PnmGoingBelowMustHave[LiI];
+        GnmGoingBelowNiceToHave[LiI] := PnmGoingBelowNiceToHave[LiI];
+      END;
+    END;
+
+    PROCEDURE VarRecCreate@6();
+    VAR
+      LiI@1113500000 : Integer;
+    BEGIN
+      GcUserID := UPPERCASE(USERID);
+      IF GcUserID = '' THEN
+        GcUserID := '4711';
+
+      Rec.RESET;
+      Rec.FILTERGROUP(2);
+      Rec.SETCURRENTKEY(Rec."Decimal 1",Rec."Decimal 2",Rec."Decimal 3",Rec."Decimal 4",Rec."Decimal 5",Rec."Decimal 6");
+      Rec.ASCENDING(FALSE);
+      Rec.SETRANGE(Rec."Code 3",GcUserID);
+      FILTERGROUP(0);
+      DELETEALL;
+
+      FOR LiI := 1 TO 1000 DO BEGIN
+        IF GcmEmplNo[LiI] <> '' THEN BEGIN
+          IF GrEmplAss.GET(GcmEmplNo[LiI]) THEN BEGIN
+            GrEmplAss.CALCFIELDS(GrEmplAss.Name);
+            Rec.INIT;
+            Rec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(LiI);
+            Rec.INSERT;
+            Rec."Code 3" := GcUserID;
+            Rec."Code 2" := GcmEmplNo[LiI];
+            Rec."Longtext 1" := GrEmplAss.Name;
+            Rec."Decimal 1" := GnmExceedingMustHave[LiI];
+            Rec."Decimal 2" := GnmExceedingNiceToHave[LiI];
+            Rec."Decimal 3" := GnmFulfillingMustHave[LiI];
+            Rec."Decimal 4" := GnmFulfillingNiceToHave[LiI];
+            Rec."Decimal 5" := GnmGoingBelowMustHave[LiI];
+            Rec."Decimal 6" := GnmGoingBelowNiceToHave[LiI];
+            Rec.MODIFY;
+          END;
+        END;
+      END;
+      Rec.FIND('-');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

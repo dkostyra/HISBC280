@@ -1,0 +1,247 @@
+OBJECT Report 5000036 Transfer G/L Entr. to CostAcc.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.11.22;
+    Time=13:19:43;
+    Version List=CO11.03.00.24232,KVS14.09;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sachposten in Kostenarten Åbernehmen;
+               ENU=Transfer G/L Entries to Cost Accounts];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  IF SystCreatedEntry = FALSE THEN
+                    Window.OPEN(
+                      Text1105000000 +
+                      Text1105000001 )
+                  ELSE
+                    Window.OPEN(
+                      Text1105000000 +
+                      Text1105000001 +
+                      Text1105000002);
+
+                  SourceCodeSetup.GET;
+                END;
+
+  }
+  DATASET
+  {
+    { 1105100000;;DataItem;G/L Account       ;
+               DataItemTable=Table15;
+               OnAfterGetRecord=BEGIN
+                                  IF NOT ("Account Type" IN ["Account Type"::Posting,"Account Type"::"Begin-Total"]) THEN
+                                    CurrReport.SKIP;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                IF Pointer2 = 0 THEN BEGIN
+                                  IF NOT MessagesNotAllowed THEN BEGIN
+                                    MESSAGE(Text1105000003);
+                                  END;
+                                END ELSE BEGIN
+                                  IF SystCreatedEntry THEN BEGIN
+                                    Pointer := 0;
+                                    CostAccJnlLine.RESET;
+                                    CostAccJnlLine.SETRANGE("Journal Template Name",CostAccJnlTemplate2.Name);
+                                    CostAccJnlLine.SETRANGE("Journal Batch Name",'');
+                                    CostAccJnlLine.SETRANGE("Source Code",SourceCodeSetup."Transfer G/L to Cost Account");
+                                    NoOfData := CostAccJnlLine.COUNT;
+                                    IF CostAccJnlLine.FIND('-') THEN
+                                      REPEAT
+                                        Pointer := Pointer + 1;
+                                        Window.UPDATE(4,Pointer);
+                                        Window.UPDATE(5,ROUND(Pointer / NoOfData * 10000,1));
+                                        PostCostAccJnlLine.RUN(CostAccJnlLine);
+                                      UNTIL CostAccJnlLine.NEXT = 0;
+                                    CostAccJnlLine.DELETEALL;
+                                    CLEAR(PostCostAccJnlLine);
+                                    IF NOT MessagesNotAllowed THEN
+                                      MESSAGE(Text1105000004);
+                                  END ELSE
+                                    IF NOT MessagesNotAllowed THEN
+                                      MESSAGE(Text1105000005);
+                                END;
+                                Window.CLOSE;
+                              END;
+
+               ReqFilterFields=No.,Cost Account No. }
+
+    { 1105100001;1;DataItem;G/L Entry        ;
+               DataItemTable=Table17;
+               DataItemTableView=SORTING(G/L Account No.,Business Unit Code,Global Dimension 1 Code,Global Dimension 2 Code,Close Income Statement Dim. ID,Posting Date);
+               OnPreDataItem=BEGIN
+                               NoOfData := COUNT;
+                               LockTab := TRUE;
+                               Pointer := 0;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  CostAccSetup.GET;
+                                  IF NOT CostAccSetup."Only Cost Accounting" AND ("Global Dimension 2 Code" <> '') THEN
+                                    CurrReport.SKIP;
+
+                                  IF (NORMALDATE("Posting Date") <> "Posting Date") THEN
+                                    CurrReport.SKIP;
+
+                                  Pointer := Pointer + 1;
+                                  IF Pointer MOD 100=0 THEN BEGIN
+                                    Window.UPDATE(1,Pointer);
+                                    Window.UPDATE(2,ROUND(Pointer / NoOfData * 10000,1));
+                                  END;
+
+                                  CostAccLedgEntry.RESET;
+                                  CostAccLedgEntry.SETCURRENTKEY("Entry No. General Ledger Entry");
+                                  CostAccLedgEntry.SETRANGE("Entry No. General Ledger Entry","Entry No.");
+                                  CostAccLedgEntry.SETRANGE(Correction,FALSE);
+                                  IF NOT CostAccLedgEntry.FIND('-') THEN BEGIN
+                                    IF LockTab THEN BEGIN
+                                      CostAccJnlLine.LOCKTABLE;
+                                      LockTab := FALSE;
+                                    END;
+                                    CostAccJnlLine.RESET;
+                                    CostAccJnlLine.SETCURRENTKEY("Entry No. General Ledger Entry");
+                                    CostAccJnlLine.SETRANGE("Entry No. General Ledger Entry","Entry No.");
+                                    IF NOT CostAccJnlLine.FIND('-') THEN BEGIN
+                                      Pointer2 := Pointer2 + 1;
+                                      IF Pointer2 MOD 100=0 THEN
+                                      Window.UPDATE(3,Pointer2);
+                                      InsertCostAccJnlLine;
+                                    END;
+                                  END;
+                                END;
+
+               ReqFilterFields=Posting Date;
+               DataItemLink=G/L Account No.=FIELD(No.) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      SaveValues=Yes;
+      OnOpenPage=BEGIN
+                   "G/L Account".SETFILTER("G/L Account"."Cost Account No.", '<>%1', '');
+                 END;
+
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text1105000000@1105000000 : TextConst 'DEU=Sachposten prÅfen       #1###### @2@@@@@@@@@@@@@ \;ENU=Check G/L Entries       #1###### @2@@@@@@@@@@@@@ \';
+      Text1105000001@1105000001 : TextConst 'DEU=Sachposten Åbernehmen   #3###### \;ENU=Transfer G/L Entries    #3###### \';
+      Text1105000002@1105000002 : TextConst 'DEU=Zeilen buchen           #4###### @5@@@@@@@@@@@@@;ENU=Post Lines              #4###### @5@@@@@@@@@@@@@';
+      Text1105000003@1105000003 : TextConst 'DEU=Es sind keine Sachposten zu öbernahme vorhanden.;ENU=There are no G/L entries to transfer.';
+      Text1105000004@1105000004 : TextConst 'DEU=Die Sachposten sind Åbernommen und gebucht worden.;ENU=The G/L entries were transfered and posted.';
+      Text1105000005@1105000005 : TextConst 'DEU=Die Sachposten sind Åbernommen worden.;ENU=The G/L entries were transfered.';
+      Text1105000006@1105000006 : TextConst 'DEU=%1 Buch.-Blatt;ENU=%1 Journal';
+      SourceCodeSetup@1007 : Record 242;
+      CostAccLedgEntry@1008 : Record 5000028;
+      CostAccJnlTemplate2@1009 : Record 5000025;
+      CostAccJnlName2@1010 : Record 5000026;
+      CostAccJnlLine2@1011 : Record 5000027;
+      CostAccJnlLine@1012 : Record 5000027;
+      CostAccSetup@1001 : Record 5000099;
+      CostAcc@1105100000 : Record 5000002;
+      SplitAmount@1015 : Codeunit 5000036;
+      PostCostAccJnlLine@1016 : Codeunit 5000032;
+      DimManagement@1024 : Codeunit 408;
+      AutomaticCAPosting@1000 : Codeunit 5000099;
+      Window@1017 : Dialog;
+      NoOfData@1018 : Integer;
+      Pointer@1019 : Integer;
+      Pointer2@1020 : Integer;
+      SystCreatedEntry@1021 : Boolean;
+      LastData@1022 : Integer;
+      LockTab@1105000007 : Boolean;
+      MessagesNotAllowed@1105100001 : Boolean;
+
+    PROCEDURE ActJournal@2(CostAccJnlLine3@1000 : Record 5000027);
+    BEGIN
+      CostAccJnlLine2 := CostAccJnlLine3;
+      CostAccJnlTemplate2.GET(CostAccJnlLine3."Journal Template Name");
+      CostAccJnlName2.GET(CostAccJnlLine3."Journal Template Name",CostAccJnlLine3."Journal Batch Name");
+      SystCreatedEntry := FALSE;
+      IF CostAccJnlLine3.FINDLAST THEN
+        LastData := CostAccJnlLine3."Line No."
+      ELSE
+        LastData := 0;
+    END;
+
+    PROCEDURE WithoutJournal@4();
+    BEGIN
+      CostAccJnlTemplate2.SETRANGE(Type,0);
+      IF NOT CostAccJnlTemplate2.FIND('-') THEN BEGIN
+        CostAccJnlTemplate2.INIT;
+        CostAccJnlTemplate2.Type := 0;
+        CostAccJnlTemplate2.Name := FORMAT(CostAccJnlTemplate2.Type,MAXSTRLEN(CostAccJnlTemplate2.Name));
+        CostAccJnlTemplate2.Description := STRSUBSTNO(Text1105000006,CostAccJnlTemplate2.Type);
+        CostAccJnlTemplate2.VALIDATE(Type);
+        CostAccJnlTemplate2.INSERT;
+        COMMIT;
+      END;
+      SystCreatedEntry := TRUE;
+    END;
+
+    PROCEDURE InsertCostAccJnlLine@1();
+    BEGIN
+      WITH CostAccJnlLine DO BEGIN
+        INIT;
+        "Line No." := LastData + 10000;
+        "Journal Template Name" := CostAccJnlTemplate2.Name;
+        IF NOT SystCreatedEntry THEN BEGIN
+          "Journal Batch Name" := CostAccJnlLine2."Journal Batch Name";
+          "Reason Code" := CostAccJnlName2."Reason Code";
+        END;
+        "Entry No. General Ledger Entry" := "G/L Entry"."Entry No.";
+        "Posting Date" := "G/L Entry"."Posting Date";
+        "Posting Type" := 0;
+        "Shortcut Dimension 1 Code" := "G/L Entry"."Global Dimension 1 Code";
+        "Cost Account No." := "G/L Account"."Cost Account No.";
+        "Shortcut Dimension 2 Code" := "G/L Entry"."Global Dimension 2 Code";
+        "Source Code" := SourceCodeSetup."Transfer G/L to Cost Account";
+        "Document No." := "G/L Entry"."Document No.";
+        "Gen. Bus. Posting Group" := "G/L Entry"."Gen. Bus. Posting Group";
+        "Gen. Prod. Posting Group" := "G/L Entry"."Gen. Prod. Posting Group";
+        "Business Unit Code" := "G/L Entry"."Business Unit Code";
+        Description := "G/L Entry".Description;
+        "User ID" := USERID;
+        "Document Date" := TODAY;
+        "System-Created Entry" := SystCreatedEntry;
+        "Operational Amount" := "G/L Entry".Amount;
+        "Tax Amount" := "G/L Entry".Amount;
+        "Dimension Set ID" := "G/L Entry"."Dimension Set ID";
+        CostAcc.GET("G/L Account"."Cost Account No.");
+        IF (CostAcc."Alloc. Global Dimension 1 Code" <> '') THEN
+          VALIDATE("Shortcut Dimension 1 Code",CostAcc."Alloc. Global Dimension 1 Code");
+        AutomaticCAPosting.CreateDimCostAcc(CostAccJnlLine,SourceCodeSetup."Transfer G/L to Cost Account");
+        INSERT;
+        LastData := "Line No.";
+        SplitAmount.RUN(CostAccJnlLine);
+      END;
+    END;
+
+    PROCEDURE SetMessagesNotAllowed@1105100000();
+    BEGIN
+      MessagesNotAllowed := TRUE;
+    END;
+
+    BEGIN
+    {
+      HIS.DAKO  22-10-11  SaveValues = yes
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

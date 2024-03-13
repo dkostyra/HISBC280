@@ -1,0 +1,315 @@
+OBJECT Page 5056749 CockpitMessageInBoxList/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.11.14;
+    Time=21:08:40;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Cockpit Nachrichten Eingang öbersicht;
+               ENU=Cockpit Message In-Box List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5056412;
+    PageType=List;
+    OnOpenPage=VAR
+                 LbRecipientDeletedShown@1113500000 : Boolean;
+               BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056749');
+
+                 GrSetupTM.GET('1');
+
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLineTM.RESET;
+                   GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                   IF NOT GrUserLineTM.FIND('-') THEN BEGIN
+                     ERROR(TgError997);
+                   END;
+                 END;
+
+                 GrEmployee.RESET;
+                 GrEmployee.SETRANGE(GrEmployee."Employee User ID",GrUserLineTM."User No.");
+                 IF NOT GrEmployee.FIND('-') THEN BEGIN
+                   ERROR(TgError998);
+                 END;
+
+                 LbRecipientDeletedShown := FALSE;
+                 GrCockMessage.RESET;
+                 GrCockMessage.SETRANGE(GrCockMessage.RecipientEmployeeNo,GrEmployee."No.");
+                 GrCockMessage.SETRANGE(GrCockMessage.RecipientDeletedShown,TRUE);
+                 IF GrCockMessage.FIND('-') THEN BEGIN
+                   LbRecipientDeletedShown := TRUE;
+                 END;
+
+                 Rec.FILTERGROUP(4);
+                 Rec.SETRANGE(Rec.RecipientEmployeeNo,GrEmployee."No.");
+                 IF NOT LbRecipientDeletedShown THEN BEGIN
+                   Rec.SETRANGE(Rec.RecipientDeleted,FALSE);
+                 END;
+                 Rec.FILTERGROUP(0);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1113500009;2;Field  ;
+                Name=RecipientProcessingType;
+                CaptionML=[DEU=Art;
+                           ENU=Type];
+                SourceExpr=RecipientProcessingType;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 1113500000;2;Field  ;
+                Name=SenderEmployeeNo;
+                CaptionML=[DEU=Von Personal Nr.;
+                           ENU=From Employee No];
+                SourceExpr=SenderEmployeeNo;
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1113500024;2;Field  ;
+                Name=SenderEmployeeName;
+                CaptionML=[DEU=Personal Name Sender;
+                           ENU=Employee Name Sender];
+                SourceExpr=SenderEmployeeName;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1113500033;2;Field  ;
+                Name=SenderCreatedDate;
+                CaptionML=[DEU=Erstellung Datum Sender;
+                           ENU=Created Date Sender];
+                SourceExpr=SenderCreatedDate;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 1113500028;2;Field  ;
+                Name=SenderCreatedTime;
+                CaptionML=[DEU=Erstellung Uhrzeit Sender;
+                           ENU=Created Time Sender];
+                SourceExpr=SenderCreatedTime;
+                Editable=FALSE;
+                ImplicitType=Time }
+
+    { 1113500007;2;Field  ;
+                Name=SenderMessage;
+                CaptionML=[DEU=Nachricht Sender;
+                           ENU=Message Sender];
+                SourceExpr=SenderMessage;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 1113500008;2;Field  ;
+                Name=SenderPriority;
+                CaptionML=[DEU=PrioritÑt Sender;
+                           ENU=Priority Sender];
+                SourceExpr=SenderPriority;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 1113500027;2;Field  ;
+                Name=SenderToFinishToDate;
+                CaptionML=[DEU=Zu erledigen bis Datum Sender;
+                           ENU=To Finish To Date Sender];
+                SourceExpr=SenderToFinishToDate;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 1113500025;2;Field  ;
+                Name=SenderToFinishToTime;
+                CaptionML=[DEU=Zu erledigen bis Uhrzeit Sender;
+                           ENU=To Finish To Time Sender];
+                SourceExpr=SenderToFinishToTime;
+                Editable=FALSE;
+                ImplicitType=Time }
+
+    { 1113500014;2;Field  ;
+                Name=RecipientRead;
+                CaptionML=[DEU=Gelesen EmpfÑnger;
+                           ENU=Read Recipient];
+                SourceExpr=RecipientRead;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             Rec.RecipientReadDate := TODAY;
+                             Rec.RecipientReadTime := TIME;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1113500017;2;Field  ;
+                Name=RecipientInProcessing;
+                CaptionML=[DEU=In Bearbeitung;
+                           ENU=In Processing];
+                SourceExpr=RecipientInProcessing;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             Rec.RecipientInProcessingDate := TODAY;
+                             Rec.RecipientInProcessingTime := TIME;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1113500020;2;Field  ;
+                Name=RecipientComment;
+                CaptionML=[DEU=Kommentar EmpfÑnger;
+                           ENU=Comment Recipient];
+                SourceExpr=RecipientComment;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             Rec.RecipientCommentDate := TODAY;
+                             Rec.RecipientCommentTime := TIME;
+                           END;
+
+                ImplicitType=Text250 }
+
+    { 1113500023;2;Field  ;
+                Name=RecipientFinished;
+                CaptionML=[DEU=Erledigt EmpfÑnger;
+                           ENU=Finished Recipient];
+                SourceExpr=RecipientFinished;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             Rec.RecipientFinishedDate := TODAY;
+                             Rec.RecipientFinishedTime := TIME;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1113500026;2;Field  ;
+                Name=RecipientDeleted;
+                CaptionML=[DEU=Gelîscht EmpfÑnger;
+                           ENU=Deleted Recipient];
+                SourceExpr=RecipientDeleted;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             IF Rec.RecipientDeleted THEN BEGIN
+                               Rec.RecipientProcessingType := Rec.RecipientProcessingType::Deleted;
+                             END ELSE BEGIN
+                               Rec.RecipientProcessingType := Rec.RecipientProcessingType::"In-Box";
+                             END;
+                             Rec.RecipientDeletedDate := TODAY;
+                             Rec.RecipientDeletedTime := TIME;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1113500029;2;Field  ;
+                Name=RecipientDeletedShown;
+                CaptionML=[DEU=Gelîscht eingeblendet EmpfÑnger;
+                           ENU=Deleted Shown Recipient];
+                SourceExpr=RecipientDeletedShown;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             GrCockMessage.RESET;
+                             GrCockMessage.SETRANGE(GrCockMessage.RecipientEmployeeNo,GrEmployee."No.");
+                             GrCockMessage.SETRANGE(GrCockMessage.RecipientDeleted,TRUE);
+                             IF GrCockMessage.FIND('-') THEN BEGIN
+                               GrCockMessage.RESET;
+                               GrCockMessage.SETRANGE(GrCockMessage.RecipientEmployeeNo,GrEmployee."No.");
+                               IF GrCockMessage.FIND('-') THEN BEGIN
+                                 REPEAT
+                                   IF (GrCockMessage.SenderEmployeeNo <> Rec.SenderEmployeeNo) OR
+                                      (GrCockMessage.RecipientEmployeeNo <> Rec.RecipientEmployeeNo) OR
+                                      (GrCockMessage.LineNo <> LineNo) THEN BEGIN
+                                     IF Rec.RecipientDeletedShown THEN BEGIN
+                                       GrCockMessage.RecipientDeletedShown := TRUE;
+                                     END ELSE BEGIN
+                                       GrCockMessage.RecipientDeletedShown := FALSE;
+                                     END;
+                                     GrCockMessage.MODIFY;
+                                   END;
+                                 UNTIL GrCockMessage.NEXT = 0;
+                               END;
+                               MESSAGE(TgText001);
+                             END;
+
+                             Rec.FILTERGROUP(4);
+                             Rec.SETRANGE(Rec.RecipientEmployeeNo,GrEmployee."No.");
+                             IF NOT Rec.RecipientDeletedShown THEN BEGIN
+                               Rec.SETRANGE(Rec.RecipientDeleted,FALSE);
+                             END;
+                             Rec.FILTERGROUP(0);
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1113500002;2;Field  ;
+                Name=RecipientAutoCreateMessage;
+                CaptionML=[DEU=automatische Nachricht generieren;
+                           ENU=Auto Create Message];
+                SourceExpr=RecipientAutoCreateMessage;
+                ImplicitType=Boolean }
+
+    { 1113500003;2;Field  ;
+                Name=ProcessingEmployeeNo;
+                CaptionML=[DEU=Verarbeitung Personal Nr.;
+                           ENU=Processing Employee No];
+                SourceExpr=ProcessingEmployeeNo;
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1113500001;2;Field  ;
+                Name=ProcessingEmployeeName;
+                CaptionML=[DEU=Verarbeitung Personal Name;
+                           ENU=Processing Employee Name];
+                SourceExpr=ProcessingEmployeeName;
+                ImplicitType=Text50 }
+
+  }
+  CODE
+  {
+    VAR
+      GuApplServices@1113500003 : Codeunit 5056255;
+      GrEmployee@1113500002 : Record 5056260;
+      GrSetupTM@1113500001 : Record 5056275;
+      GrUserLineTM@1113500000 : Record 5056261;
+      TgText001@1113500010 : TextConst 'DEU=Bitte die Page verlassen und neu aufrufen, damit die énderung des Gelîscht-Filters wirksam wird;ENU=Please restart this page, to activate the Deleted-Filter';
+      TgError995@1113500008 : TextConst 'DEU=Es muss ein gÅltiger EmpfÑnger erfasst werden;ENU=Recipient invalid';
+      TgError996@1113500007 : TextConst 'DEU=Es muss ein gÅltige Zeilennummer erfasst werden;ENU=Line-No. invalid';
+      TgError997@1113500006 : TextConst 'DEU=Bearbeitung nur mîglich, wenn dieser Benutzer in TempVision angelegt wurde!;ENU=Processing only possible, if this user has been created in TempVision';
+      TgError998@1113500005 : TextConst 'DEU=Bearbeitung nur mîglich, wenn dieser Benutzer in TempVision einem Personal-Stammsatz zugewiesen wurde!;ENU=Processing only possible, if this user has been assigned to an employee-record within TempVision';
+      GrCockMessage@1113500009 : Record 5056412;
+
+    BEGIN
+    END.
+  }
+}
+

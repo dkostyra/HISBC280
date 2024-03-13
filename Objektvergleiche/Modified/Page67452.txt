@@ -1,0 +1,627 @@
+OBJECT Page 67452 Posted Sales Adv. Credit Memo
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=AZ10.00.20,PSA14.00.10,KVSECM14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Geb. Verkaufsanzahlungsgutschrift;
+               ENU=Posted Sales Advance Credit Memo];
+    InsertAllowed=No;
+    SourceTable=Table114;
+    SourceTableView=SORTING(Advance,Advance Document Type,No.)
+                    WHERE(Advance=CONST(Yes),
+                          Advance Document Type=CONST(AdvCredit Memo));
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Gutschrift,Kreditkarte;
+                                ENU=New,Process,Report,Cr. Memo,Credit Card];
+    OnOpenPage=VAR
+                 _ECMLoc_@50000 : Boolean;
+                 ECMManagementLoc@50001 : Codeunit 50052;
+               BEGIN
+                 // START ECM001.stw
+                 FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Cr.Memo Header",2);
+                 QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Cr.Memo Header",1);
+                 // STOP ECM001.stw
+               END;
+
+    OnNextRecord=BEGIN
+                   // START ECM001.stw
+                   NEXT(Steps);
+                   IF FilePlanActive THEN BEGIN
+                     CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,TRUE,CurrPage.OBJECTID);
+                     CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+                   END;
+                   IF QueryActive THEN BEGIN
+                     CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,CurrPage.OBJECTID);
+                     CurrPage.QueryPart.PAGE.QueryAction();
+                   END;
+                   EXIT(Steps);
+                   // STOP ECM001.stw
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       // START ECM001.stw
+                       IF FilePlanActive THEN
+                         CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,FALSE,CurrPage.OBJECTID);
+                       IF QueryActive THEN
+                         CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE), 0,CurrPage.OBJECTID);
+                       // STOP ECM001.stw
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 47      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Gutschrift;
+                                 ENU=&Cr. Memo];
+                      Image=CreditMemo }
+      { 8       ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ApplicationArea=#KVSAZBase;
+                      RunObject=Page 398;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 49      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ApplicationArea=#KVSAZBase;
+                      RunObject=Page 67;
+                      RunPageLink=Document Type=CONST(Posted Credit Memo),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 77      ;2   ;Action    ;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ApplicationArea=#KVSAZBase;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 // START PSA003.stw
+                                 ShowDimensions;
+                                 // STOP PSA003.stw
+                               END;
+                                }
+      { 1140004 ;2   ;Separator  }
+      { 5025860 ;2   ;Action    ;
+                      Name=PostedSalesDocBeginningText;
+                      CaptionML=[DEU=V&ortext;
+                                 ENU=&Beginning Text];
+                      ApplicationArea=#KVSAZBase;
+                      RunObject=Page 5048854;
+                      RunPageLink=Document Type=CONST(Credit Memo),
+                                  Document No.=FIELD(No.),
+                                  Document Line No.=CONST(0),
+                                  Position=CONST(Previous Text);
+                      Image=BeginningText }
+      { 5025859 ;2   ;Action    ;
+                      Name=PostedSalesDocEndingText;
+                      CaptionML=[DEU=N&achtext;
+                                 ENU=&Ending Text];
+                      ApplicationArea=#KVSAZBase;
+                      RunObject=Page 5048854;
+                      RunPageLink=Document Type=CONST(Credit Memo),
+                                  Document No.=FIELD(No.),
+                                  Document Line No.=CONST(0),
+                                  Position=CONST(After Text);
+                      Image=EndingText }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 90      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1119300001;2 ;Action    ;
+                      CaptionML=[DEU=Real. Rechng. zur Gutschr. erstellen;
+                                 ENU=Create Real. Invoice to Cred.Memo];
+                      ApplicationArea=#KVSAZBase;
+                      Image=CreateDocument;
+                      OnAction=VAR
+                                 PostCI@1119300000 : Codeunit 67421;
+                                 AdvRealInvNo@1119300001 : Code[20];
+                                 C_AZ001@1119300002 : TextConst 'DEU=Die Real.AZ-Rechnungen %1 bis %2 wurden gebucht.;ENU=The real. Adv. Invoices %1 to %2 have been posted.';
+                                 C_AZ002@1119300003 : TextConst 'DEU=Die Real. Rechnung wurde nicht gebucht.;ENU=The Real. Invoice was not posted.';
+                               BEGIN
+                                 // start az02.mz
+                                 CLEAR(PostCI);
+                                 PostCI.DefOutputMessage(TRUE);
+                                 IF PostCI.CheckClosedAmtWithRemAmt(Rec) THEN BEGIN
+                                   PostCI.InsertRealInvoice(Rec,AdvRealInvNo);
+                                   IF AdvRealInvNo <> '' THEN
+                                     MESSAGE(C_AZ001,AdvRealInvNo)
+                                   ELSE
+                                     MESSAGE(C_AZ002);
+                                 END;
+                                 PostCI.DefOutputMessage(FALSE);
+                                 // stop az02.mz
+                               END;
+                                }
+      { 5025862 ;1   ;Action    ;
+                      Name=SendCustom;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Senden;
+                                 ENU=Send];
+                      ApplicationArea=#KVSAZBase;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SendToMultiple;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 SalesCrMemoHeader@1000 : Record 114;
+                               BEGIN
+                                 SalesCrMemoHeader := Rec;
+                                 CurrPage.SETSELECTIONFILTER(SalesCrMemoHeader);
+                                 SalesCrMemoHeader.SendRecords;
+                               END;
+                                }
+      { 50      ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      ApplicationArea=#KVSAZBase;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SalesCrMemoHeader := Rec;
+                                 CurrPage.SETSELECTIONFILTER(SalesCrMemoHeader);
+                                 SalesCrMemoHeader.PrintRecords(TRUE);
+                               END;
+                                }
+      { 5025861 ;1   ;Action    ;
+                      CaptionML=[DEU=&E-Mail;
+                                 ENU=&Email];
+                      ApplicationArea=#KVSAZBase;
+                      Image=Email;
+                      OnAction=VAR
+                                 SalesCrMemoHeader@1000 : Record 114;
+                               BEGIN
+                                 SalesCrMemoHeader := Rec;
+                                 CurrPage.SETSELECTIONFILTER(SalesCrMemoHeader);
+                                 SalesCrMemoHeader.EmailRecords(TRUE);
+                               END;
+                                }
+      { 51      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      ApplicationArea=#KVSAZBase;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Sell-to Customer No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 53  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Sell-to Customer Name";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Sell-to Customer Name 2";
+                Importance=Additional;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Sell-to Customer Name 3";
+                Importance=Additional;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 55  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Sell-to Address";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 57  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Sell-to Address 2";
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Sell-to Post Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 59  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Sell-to City";
+                Editable=FALSE;
+                ImplicitType=Text30 }
+
+    { 61  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Sell-to Contact";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 12  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Posting Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 29  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Document Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025850;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Job No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025851;2;Field     ;
+                DrillDown=No;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Job Description";
+                ImplicitType=Text100 }
+
+    { 65  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pre-Assigned No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 84  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="External Document No.";
+                Editable=FALSE;
+                ImplicitType=Code35 }
+
+    { 10  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Salesperson Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 80  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Responsibility Center";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 105 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Adv. Source Type";
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 107 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Adv. Source No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 18  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="No. Printed";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 46  ;1   ;Part      ;
+                Name=SalesCrMemoLines;
+                ApplicationArea=#KVSAZBase;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page67453 }
+
+    { 1905885101;1;Group  ;
+                CaptionML=[DEU=Fakturierung;
+                           ENU=Invoicing] }
+
+    { 20  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Bill-to Customer No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025858;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                Description=PSA006.stw;
+                SourceExpr="Bill-to Code";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 22  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Bill-to Name";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Bill-to Name 2";
+                Importance=Additional;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 5025855;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Bill-to Name 3";
+                Importance=Additional;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 24  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Bill-to Address";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 26  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Bill-to Address 2";
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 70  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Bill-to Post Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 28  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Bill-to City";
+                Editable=FALSE;
+                ImplicitType=Text30 }
+
+    { 30  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Bill-to Contact";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 7   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 66  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 14  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Applies-to Doc. Type";
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 16  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Applies-to Doc. No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 1906801201;1;Group  ;
+                CaptionML=[DEU=Lieferung;
+                           ENU=Shipping] }
+
+    { 32  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Code";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 34  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Name";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 5025856;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Name 2";
+                Importance=Additional;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 5025857;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Name 3";
+                Importance=Additional;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 36  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Address";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 38  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Address 2";
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 72  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Post Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 40  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to City";
+                Editable=FALSE;
+                ImplicitType=Text30 }
+
+    { 42  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Contact";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 1907468901;1;Group  ;
+                CaptionML=[DEU=Auáenhandel;
+                           ENU=Foreign Trade] }
+
+    { 75  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Currency Code";
+                OnAssistEdit=BEGIN
+                               ChangeExchangeRate.SetParameter("Currency Code","Currency Factor","Posting Date");
+                               ChangeExchangeRate.EDITABLE(FALSE);
+                               IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN BEGIN
+                                 "Currency Factor" := ChangeExchangeRate.GetParameter;
+                                 MODIFY;
+                               END;
+                               CLEAR(ChangeExchangeRate);
+                             END;
+
+                ImplicitType=Code10 }
+
+    { 44  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="EU 3-Party Trade";
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 50001;1  ;Part      ;
+                Name=QueryPart;
+                CaptionML=[DEU=DMS-Dokumente;
+                           ENU=DMS-Documents];
+                Description=ECM;
+                PagePartID=Page5408926;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#KVSAZBase;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#KVSAZBase;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 50000;1  ;Part      ;
+                Name=FilePlan;
+                CaptionML=[DEU=Aktenplan;
+                           ENU=File Plan];
+                Description=ECM;
+                PagePartID=Page5408929;
+                Visible=FALSE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      SalesCrMemoHeader@1000 : Record 114;
+      ChangeExchangeRate@1001 : Page 511;
+      _ECM_@50000 : Integer;
+      FilePlanActive@50002 : Boolean INDATASET;
+      QueryActive@50001 : Boolean INDATASET;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION advance (AZ)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      mz   Monika Ziegelin
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  17.04.03    mr                Designed
+      01  08.06.08    mz                under Button funcition Menuitem 'Create Real.Inv. to Cred.Memo' inserted
+      02  14.01.09    mz                Button 'Credit Memo' 'List' changed Propertie Action from Lookupform to RunObject
+      03  28.04.09    mz   1062         Button 'Credit Memo' 'List' delete Propertie Action  RunObject and Code in On Push
+      004 2016-05-23  mr                Send + e-mail
+      005 2016-08-11  mr                not necessary shipment fields deleted
+      ...
+      100 2017-11-07  mz                Correct PageAction Beginning Text + Ending Text (TAbleRelation Invoice -> Credit Memo)
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      kpk
+      mbr  Marcel Braun
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  2007-11-05  kpk  3072         "Cr. Memo" Menu Button -> New Meu Item "Header" & "Footer" Text
+                                        "Line" Menu Button - > New Menu Item "Headline" & "Extended Line"
+                                        New "Document Header" Command button "Header" & "Footer" Text
+      02  2010-11-18  MR                adaption to KFW (Text Tables changed)
+      003 2012-07-10  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      004 2014-11-26  stw  610          Show Job No. & Description
+      005 2015-08-19  stw  868          Add NAme 2 + 3
+      006 2016-02-16  stw  1097         Show Bill-to Code
+      007 2016-03-07  dde  1132         ECM Bridge
+      008 2017-08-01  mbr  1668         Renamed actions <Page Posted Sales Document Text> to
+                                        "PostedSalesDocBeginningText" and "PostedSalesDocEndingText"
+      009 2018-09-13  dm   2067         ECM Removed
+      010 2019-07-29  stw  BF           Wrong Filter for FooterText
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     1594         Implemented ECM Back Again
+    }
+    END.
+  }
+}
+

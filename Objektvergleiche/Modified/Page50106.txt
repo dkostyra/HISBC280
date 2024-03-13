@@ -1,0 +1,422 @@
+OBJECT Page 50106 HKN Job Role Center
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rollen Center;
+               ENU=Role Center];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1119300035;1 ;Action    ;
+                      Name=<Report Job - Differing Quantity;
+                      CaptionML=[DEU=Projekt - Abweichende Mengen;
+                                 ENU=Job - Differing Quantities];
+                      RunObject=Report 5025898;
+                      Image=Report }
+      { 1119300036;1 ;Action    ;
+                      Name=<Action1119300036>;
+                      CaptionML=[DEU=Nicht abgerechnete Projektleistungen;
+                                 ENU=Job effort to invoice];
+                      RunObject=Report 5025982;
+                      Image=Report }
+      { 5025856 ;1   ;Action    ;
+                      CaptionML=[DEU=Projekt-Angebotsbestandsliste;
+                                 ENU=Job Quotes per Customer];
+                      RunObject=Report 5025892;
+                      Image=Report }
+      { 5025857 ;1   ;Action    ;
+                      CaptionML=[DEU=Projekt-Auftragsbestandsliste;
+                                 ENU=Job Orders per Customer];
+                      RunObject=Report 5025893;
+                      Image=Report }
+      { 5025858 ;1   ;Action    ;
+                      CaptionML=[DEU=Projekt-Fakturiert nach Perioden;
+                                 ENU=Job Invoiced per Period];
+                      RunObject=Report 5025894;
+                      Image=Report }
+      { 5025859 ;1   ;Action    ;
+                      CaptionML=[DEU=Projekt-Debitor OP Status Liste;
+                                 ENU=Job-Customer OE status list];
+                      RunObject=Report 5025896;
+                      Image=Report }
+      { 1900000011;0 ;ActionContainer;
+                      ActionContainerType=HomeItems }
+      { 12      ;1   ;Action    ;
+                      CaptionML=[DEU=Projekte;
+                                 ENU=Jobs];
+                      RunObject=Page 89;
+                      Image=Job }
+      { 54      ;1   ;Action    ;
+                      CaptionML=[DEU=Angebot und Geplante;
+                                 ENU=Planned and Quoted];
+                      RunObject=Page 89;
+                      RunPageView=WHERE(Status=FILTER(Quote|Planning)) }
+      { 53      ;1   ;Action    ;
+                      CaptionML=[DEU=Auftrag;
+                                 ENU=On Order];
+                      RunObject=Page 89;
+                      RunPageView=WHERE(Status=FILTER(Open));
+                      Image=Document }
+      { 35      ;1   ;Action    ;
+                      CaptionML=[DEU=Abgeschlossen;
+                                 ENU=Completed];
+                      RunObject=Page 89;
+                      RunPageView=WHERE(Status=FILTER(Completed)) }
+      { 50000   ;1   ;Action    ;
+                      CaptionML=[DEU=Verloren;
+                                 ENU=Lost];
+                      Description=KVS New;
+                      RunObject=Page 89;
+                      RunPageView=WHERE(Status=FILTER(Lost)) }
+      { 1119300026;1 ;Action    ;
+                      CaptionML=[DEU=Hauptprojekte;
+                                 ENU=Main Jobs];
+                      RunObject=Page 5025858 }
+      { 1119300001;1 ;Action    ;
+                      CaptionML=[DEU=Projektlieferscheine;
+                                 ENU=Job Shipments];
+                      RunObject=Page 5026014;
+                      Image=Shipment }
+      { 1119300025;1 ;Action    ;
+                      CaptionML=[DEU=Projektbeistellungen;
+                                 ENU=Job Vendor Shipments];
+                      RunObject=Page 5026093;
+                      Image=Shipment }
+      { 42      ;1   ;Action    ;
+                      CaptionML=[DEU=Ressourcen;
+                                 ENU=Resources];
+                      RunObject=Page 77;
+                      Image=Resource }
+      { 43      ;1   ;Action    ;
+                      CaptionML=[DEU=Ressourcengruppen;
+                                 ENU=Resource Groups];
+                      RunObject=Page 72 }
+      { 44      ;1   ;Action    ;
+                      CaptionML=[DEU=Artikel;
+                                 ENU=Items];
+                      RunObject=Page 31;
+                      Image=Item }
+      { 45      ;1   ;Action    ;
+                      CaptionML=[DEU=Debitoren;
+                                 ENU=Customers];
+                      RunObject=Page 22;
+                      Image=Customer }
+      { 1900000012;0 ;ActionContainer;
+                      ActionContainerType=ActivityButtons }
+      { 5025881 ;1   ;ActionGroup;
+                      Name=<Action5025881>;
+                      CaptionML=[DEU=Projektarchiv;
+                                 ENU=Job Archive];
+                      Image=FiledPosted }
+      { 5025882 ;2   ;Action    ;
+                      Name=<Action5025882>;
+                      CaptionML=[DEU=Geb. Projektlieferscheine;
+                                 ENU=Job Shipments];
+                      RunObject=Page 5026015;
+                      Image=PostedShipment }
+      { 5025883 ;2   ;Action    ;
+                      Name=<Action5025883>;
+                      CaptionML=[DEU=Geb. Projektbeistellungen;
+                                 ENU=Post. Job Vendor Shipments];
+                      RunObject=Page 5026094;
+                      Image=PostedShipment }
+      { 5025884 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. ZDE-Karten;
+                                 ENU=Post. ZDE-Cards];
+                      RunObject=Page 5026299;
+                      Image=PostedTimeSheet }
+      { 1119300030;2 ;Action    ;
+                      CaptionML=[DEU=Projektjournale;
+                                 ENU=Job Registers];
+                      RunObject=Page 278;
+                      Image=JobRegisters }
+      { 5025850 ;1   ;ActionGroup;
+                      Name=<Action5025850>;
+                      CaptionML=[DEU=Reisekosten;
+                                 ENU=Travel Expenses];
+                      Image=Travel }
+      { 5025851 ;2   ;Action    ;
+                      CaptionML=[DEU=Reisekosten erfassen;
+                                 ENU=Travel Recording];
+                      RunObject=Page 5050291;
+                      Image=NewDocument }
+      { 5025852 ;2   ;Action    ;
+                      Name=<Action5025852>;
+                      CaptionML=[DEU=Geb. Reisekosten;
+                                 ENU=Posted Travel Accounts];
+                      RunObject=Page 5050266;
+                      Image=Documents }
+      { 1119300003;1 ;ActionGroup;
+                      CaptionML=[DEU=Verkauf;
+                                 ENU=Sales];
+                      Image=Sales }
+      { 1119300008;2 ;Action    ;
+                      CaptionML=[DEU=Verkaufsangebote;
+                                 ENU=Sales Quotes];
+                      RunObject=Page 9300;
+                      Image=Quote }
+      { 1119300007;2 ;Action    ;
+                      CaptionML=[DEU=Verkaufsauftr„ge;
+                                 ENU=Sales Orders];
+                      RunObject=Page 9305;
+                      Image=Document }
+      { 1119300005;2 ;Action    ;
+                      CaptionML=[DEU=Verkaufsrechnungen;
+                                 ENU=Sales Invoices];
+                      RunObject=Page 9301;
+                      Image=Invoice }
+      { 1119300006;2 ;Action    ;
+                      CaptionML=[DEU=Verkaufsgutschriften;
+                                 ENU=Sales Credit Memos];
+                      RunObject=Page 9302 }
+      { 5025866 ;2   ;Separator ;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History] }
+      { 1119300010;2 ;Action    ;
+                      CaptionML=[DEU=Arch. Verkaufsangebote;
+                                 ENU=Arch. Sales Quotes];
+                      RunObject=Page 5161;
+                      RunPageView=WHERE(Document Type=CONST(Quote)) }
+      { 1119300011;2 ;Action    ;
+                      CaptionML=[DEU=Arch. Verkaufsauftr„ge;
+                                 ENU=Arch. Sales Orders];
+                      RunObject=Page 5161;
+                      RunPageView=WHERE(Document Type=CONST(Order)) }
+      { 1119300013;2 ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsrechnungen;
+                                 ENU=Posted Sales Invoices];
+                      RunObject=Page 143;
+                      Image=PostedOrder }
+      { 1119300014;2 ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsgutschriften;
+                                 ENU=Posted Sales Credit Memos];
+                      RunObject=Page 144;
+                      Image=PostedOrder }
+      { 5025853 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufslieferungen;
+                                 ENU=Posted Sales Shipments];
+                      RunObject=Page 142;
+                      Image=PostedShipment }
+      { 5025865 ;2   ;Separator ;
+                      CaptionML=[DEU=Anzahlungen;
+                                 ENU=Advance Payment];
+                      IsHeader=Yes }
+      { 5025867 ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsanzahlungsrechnungen;
+                                 ENU=Sales Advance Invoice];
+                      RunObject=Page 67462 }
+      { 5025868 ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsanzahlungsgutschriften;
+                                 ENU=Advance Sales Credit Memos];
+                      RunObject=Page 67463 }
+      { 5025869 ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsanzahlungschlussgutschriften;
+                                 ENU=Adv. Sales Closing Credit Memos];
+                      RunObject=Page 67464 }
+      { 5025871 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsanzahlungsrechnungen;
+                                 ENU=Posted Advance Sales Invoices];
+                      RunObject=Page 67468 }
+      { 5025872 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsanzahlungsgutschriften;
+                                 ENU=Posted Adv. Sales Credit Memos];
+                      RunObject=Page 67469 }
+      { 1119300004;1 ;ActionGroup;
+                      CaptionML=[DEU=Einkauf;
+                                 ENU=Purchase];
+                      Image=Purchasing }
+      { 1119300018;2 ;Action    ;
+                      CaptionML=[DEU=Einkaufsanfragen;
+                                 ENU=Purchase Quotes];
+                      RunObject=Page 9306 }
+      { 1119300015;2 ;Action    ;
+                      CaptionML=[DEU=Einkaufsbestellungen;
+                                 ENU=Purchase Orders];
+                      RunObject=Page 9307 }
+      { 1119300016;2 ;Action    ;
+                      CaptionML=[DEU=Einkaufsrechnungen;
+                                 ENU=Purchase Invoices];
+                      RunObject=Page 9308 }
+      { 1119300017;2 ;Action    ;
+                      CaptionML=[DEU=Einkaufsgutschriften;
+                                 ENU=Purchase Credit Memos];
+                      RunObject=Page 9309 }
+      { 5025873 ;2   ;Separator  }
+      { 1119300021;2 ;Action    ;
+                      CaptionML=[DEU=Arch. Einkaufsanfragen;
+                                 ENU=Arch. Purchase Quotes];
+                      RunObject=Page 5166;
+                      RunPageView=WHERE(Document Type=CONST(Quote)) }
+      { 1119300020;2 ;Action    ;
+                      CaptionML=[DEU=Arch. Einkaufsbestellungen;
+                                 ENU=Arch. Purchase Orders];
+                      RunObject=Page 5166;
+                      RunPageView=WHERE(Document Type=CONST(Order)) }
+      { 1119300023;2 ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufsrechnungen;
+                                 ENU=Post. Purchase Invoices];
+                      RunObject=Page 146 }
+      { 1119300024;2 ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufsgutschriften;
+                                 ENU=Post. Purchase Credit Memos];
+                      RunObject=Page 147 }
+      { 5025854 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufslieferungen;
+                                 ENU=Post. Purchase Receipts];
+                      RunObject=Page 145 }
+      { 5025874 ;2   ;Separator  }
+      { 5025876 ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsanzahlungsrechnungen;
+                                 ENU=Advance Purchase Invoices];
+                      RunObject=Page 67465 }
+      { 5025878 ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsanzahlungsgutschriften;
+                                 ENU=Advance Purchase Credit Memos];
+                      RunObject=Page 67466 }
+      { 5025870 ;2   ;Action    ;
+                      Name=<Action5025870>;
+                      CaptionML=[DEU=Einkaufsanzahlungsschlussgutschriften;
+                                 ENU=Adv. Purchase Closing Credit Memos];
+                      RunObject=Page 67467 }
+      { 5025879 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufsanzahlungsrechnungen;
+                                 ENU=Posted Adv. Purchase Invoices];
+                      RunObject=Page 67471 }
+      { 5025880 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufsanzahlungsgutschriften;
+                                 ENU=Post. AdvPurchase Credit Memos];
+                      RunObject=Page 67472 }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 14      ;1   ;Action    ;
+                      CaptionML=[DEU=Projekt Buch.-Blatt;
+                                 ENU=Job Journal];
+                      RunObject=Page 201;
+                      Image=JobJournal }
+      { 5025890 ;1   ;Action    ;
+                      CaptionML=[DEU=ZDE Karte;
+                                 ENU=ZDE Card];
+                      Description=PSA019.stw;
+                      RunObject=Page 5026223;
+                      Image=Timesheet }
+      { 1119300034;1 ;Action    ;
+                      CaptionML=[DEU=ZDE Zeiterfassung;
+                                 ENU=ZDE Time Recording];
+                      RunObject=Page 5026211;
+                      Image=Timesheet }
+      { 50001   ;1   ;Action    ;
+                      CaptionML=[DEU=Soft-Terminal Full-Client (Urlaub...);
+                                 ENU=Soft-Terminal Full-Client (Vacation...)];
+                      RunObject=Page 5056709;
+                      Image=History }
+      { 15      ;1   ;Action    ;
+                      CaptionML=[DEU=Fibu Buch.-Blatt Projekt;
+                                 ENU=Job G/L Journal];
+                      RunObject=Page 1020;
+                      Image=GLJournal }
+      { 24      ;1   ;Action    ;
+                      CaptionML=[DEU=Navigate;
+                                 ENU=Navigate];
+                      RunObject=Page 344;
+                      Image=Navigate }
+      { 5025885 ;1   ;Action    ;
+                      CaptionML=[DEU=Budgetaufgabensuche;
+                                 ENU=Budget ToDo Search];
+                      RunObject=Page 5025891;
+                      Image=Find }
+      { 5025886 ;1   ;Action    ;
+                      CaptionML=[DEU=Projektkontenschemen;
+                                 ENU=Job Accounts];
+                      RunObject=Page 5025864;
+                      Image=Accounts }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000008;0;Container;
+                ContainerType=RoleCenterArea }
+
+    { 1900724808;1;Group   }
+
+    { 5025927;2;Part      ;
+                Name=MyPlanning;
+                AccessByPermission=TableData 5026301=R;
+                Description=KVS New;
+                PagePartID=Page5026309;
+                PartType=Page }
+
+    { 5025864;2;Part      ;
+                PagePartID=Page50107;
+                PartType=Page }
+
+    { 1900724708;1;Group   }
+
+    { 5025887;2;Part      ;
+                PagePartID=Page5026017;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 5025875;2;Part      ;
+                PagePartID=Page5026099;
+                PartType=Page }
+
+    { 5025863;2;Part      ;
+                PagePartID=Page9154;
+                PartType=Page }
+
+    { 5025877;2;Part      ;
+                PagePartID=Page5026110;
+                PartType=Page }
+
+    { 5025861;2;Part      ;
+                PagePartID=Page9150;
+                PartType=Page }
+
+    { 5025862;2;Part      ;
+                PagePartID=Page5026245;
+                PartType=Page }
+
+    { 50003;2  ;Part      ;
+                PagePartID=Page5128095;
+                PartType=Page }
+
+    { 5025860;2;Part      ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+    { 5025889;2;Part      ;
+                PagePartID=Page5026062;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 5025888;2;Part      ;
+                PagePartID=Page5026063;
+                Visible=FALSE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     154          Created
+                              237          added <aWF - To-do Activities>
+    }
+    END.
+  }
+}
+

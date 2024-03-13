@@ -1,0 +1,551 @@
+OBJECT Report 5026239 Create PurchaseDoc from PSP
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.02.24;
+    Time=10:22:23;
+    Modified=Yes;
+    Version List=PSA14.00.20,KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 337=rim;
+    CaptionML=[DEU=Einkaufsbeleg aus PSP erstellen;
+               ENU=Create PurchaseDoc from PSP];
+    ProcessingOnly=Yes;
+    OnPostReport=BEGIN
+                   IF NoVendorCounter > 0 THEN
+                     MESSAGE(C_PSA_LinesWithoutVendorMsg,NoVendorCounter);
+
+                   IF FirstDocNo = '' THEN
+                     EXIT;
+
+                   // START PSA049.stw
+                   COMMIT; // Moved commit before qst. (else Purchase headers could be locked "4ever")
+                   // STOP PSA049.stw
+                   IF CONFIRM(C_PSA_ProcessDocumentQst,TRUE,FORMAT(PurchHeader."Document Type"),FirstDocNo,LastDocNo) THEN BEGIN
+                     PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type");
+                     PurchHeader.SETRANGE("No.",FirstDocNo,LastDocNo);
+
+                     IF FirstDocNo = LastDocNo THEN BEGIN //only 1 Document
+                       IF PurchHeader."Document Type" = PurchHeader."Document Type"::Quote THEN BEGIN
+                         QuoteForm.SETTABLEVIEW(PurchHeader);
+                         QuoteForm.RUNMODAL;
+                       END ELSE BEGIN
+                         OrderForm.SETTABLEVIEW(PurchHeader);
+                         OrderForm.RUNMODAL;
+                       END;
+                     END ELSE BEGIN
+                       PurchaseList.SETTABLEVIEW(PurchHeader);
+                       PurchaseList.SETRECORD(PurchHeader);
+                       PurchaseList.RUNMODAL;
+                     END;
+                   END;
+                 END;
+
+  }
+  DATASET
+  {
+    { 5025852; ;DataItem;<PSA Job PSP-Header2>;
+               DataItemTable=Table5026266;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.);
+               OnAfterGetRecord=BEGIN
+                                  Job.GET(JobCode);
+                                  ResEntry.LOCKTABLE;
+                                  DocCounter := 0;
+                                  FirstDocNo := '';
+                                  LastDocNo := '';
+                                END;
+                                 }
+
+    { 5025850;1;DataItem;PSA Job Budget Line ;
+               DataItemTable=Table5026261;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.,Transfer to Purchase,Purchase By Vendor,Ship-to Job Address,Ship-to Vendor No.,Ship-to Vendor Address,Ship-to Customer No.,Ship-to Customer Address)
+                                 ORDER(Ascending)
+                                 WHERE(Transfer to Purchase=CONST(Yes));
+               OnPreDataItem=BEGIN
+                               // HIS: New Key!
+                               Window.OPEN(C_PSA_ProgrWindowTxt);
+
+                               NoVendorCounter := 0;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  PurchLineLoc@5025851 : Record 39;
+                                  TransferExtendedText@5025850 : Codeunit 378;
+                                BEGIN
+                                  IF "Purchase By Vendor" = '' THEN BEGIN
+                                    NoVendorCounter := NoVendorCounter + 1;
+                                    CurrReport.SKIP;
+                                  END;
+
+                                  // HIS135.DAKO++
+                                  //IF TempVendor."No." <> "Purchase By Vendor" THEN BEGIN
+                                  IF (TempVendor."No." <> "Purchase By Vendor") OR
+                                     ("Ship-to Job Address" <> OldShipToJobAddr) OR  // HIS146.dako
+                                     ("Ship-to Customer No." <> OldShipToCustNo) OR
+                                     ("Ship-to Customer Address" <> OldShipToCustCode) OR
+                                     ("Ship-to Vendor No." <> OldShipToVendNo) OR
+                                     ("Ship-to Vendor Address" <> OldShipToVendCode)
+                                  THEN BEGIN
+                                  // HIS135.DAKO--
+                                    Window.UPDATE(1,"Purchase By Vendor");
+                                    PurchHeader.INIT;
+                                    PurchHeader."Document Type" := DocType;
+                                    PurchHeader."No." := '';
+                                    PurchHeader.INSERT(TRUE);
+                                    //start psa052.mr
+                                    IF PurchHeader."Posting Date" = 0D THEN
+                                      PurchHeader."Posting Date" := WORKDATE;
+                                    //stop psa052.mr
+
+                                    DocCounter := DocCounter + 1;
+                                    IF FirstDocNo = '' THEN
+                                      FirstDocNo := PurchHeader."No.";
+                                    LastDocNo := PurchHeader."No.";
+
+                                    PurchHeader.VALIDATE("Buy-from Vendor No.","Purchase By Vendor");
+                                    PurchHeader.VALIDATE("Job No.",Job."No.");
+                                    // HIS146.dako++
+                                    UseJobAdress := "Ship-to Job Address";
+                                    // HIS146.dako--
+                                    //IF UseJobAdress THEN BEGIN  // HIS135.DAKO.del
+                                    // HIS135.DAKO++
+                                    IF (UseJobAdress) AND
+                                       ("Ship-to Customer No." = '') AND
+                                       ("Ship-to Customer Address" = '') AND
+                                       ("Ship-to Vendor No." = '') AND
+                                       ("Ship-to Vendor Address" = '')
+                                    THEN BEGIN
+                                    // HIS135.DAKO--
+                                      PurchHeader."Ship-to Name" := Job."Ship-to Name";
+                                      PurchHeader."Ship-to Name 2" := Job."Ship-to Name 2";
+                                      // START PSA041.stw
+                                      PurchHeader."Ship-to Name 3" := Job."Ship-to Name 3";
+                                      // STOP PSA041.stw
+                                      PurchHeader."Ship-to Address" := Job."Ship-to Address";
+                                      PurchHeader."Ship-to Address 2" := Job."Ship-to Address 2";
+                                      PurchHeader."Ship-to City" := Job."Ship-to City";
+                                      PurchHeader."Ship-to Contact" := Job."Ship-to Contact";
+                                      PurchHeader."Ship-to Post Code" := Job."Ship-to Post Code";
+                                      PurchHeader."Ship-to County" := Job."Ship-to County";
+                                      PurchHeader."Ship-to Country/Region Code" := Job."Ship-to Country/Region Code";
+                                      // HIS135.DAKO++
+                                      PurchHeader."Ship-to Customer No." := Job."Sell-to Customer No.";
+                                      PurchHeader."Ship-to Customer Address Code" := Job."Ship-to Code";
+                                      // HIS135.DAKO--
+
+                                    //END;  // HIS135.DAKO.del
+                                    // HIS135.DAKO++
+                                    END ELSE BEGIN
+                                      GetShipmentAddressFromPossibleOtherSources("PSA Job Budget Line");
+                                    END;
+                                    // HIS135.DAKO--
+                                    PurchHeader.MODIFY;
+
+                                    NextLineNo := 10000;
+
+                                    // HIS135.DAKO++
+                                    IF NOT TempVendor.GET("Purchase By Vendor") THEN BEGIN
+                                    // HIS135.DAKO--
+                                      TempVendor.INIT;
+                                      TempVendor."No." := "Purchase By Vendor";
+                                      TempVendor.INSERT;
+                                    // HIS135.DAKO++
+                                    END;
+                                    OldShipToJobAddr := "Ship-to Job Address";  // HIS146.dako
+                                    OldShipToCustNo := "Ship-to Customer No.";
+                                    OldShipToCustCode := "Ship-to Customer Address";
+                                    OldShipToVendNo := "Ship-to Vendor No.";
+                                    OldShipToVendCode := "Ship-to Vendor Address";
+                                    // HIS135.DAKO--
+                                  END;
+
+                                  PurchLine.INIT;
+                                  PurchLine."Document Type" := DocType;
+                                  PurchLine."Document No." := PurchHeader."No.";
+                                  PurchLine."Line No." := NextLineNo;
+                                  NextLineNo := NextLineNo + 10000;
+                                  PurchLine."Buy-from Vendor No." := "Purchase By Vendor";
+                                  PurchLine."Pay-to Vendor No." := PurchHeader."Pay-to Vendor No.";
+                                  PurchLine."Currency Code" := PurchHeader."Currency Code";
+                                  // START PSA051.stw
+                                  // PurchLine.INSERT;
+                                  PurchLine.INSERT(TRUE);
+                                  // STOP PSA051.stw
+                                  CASE Type OF
+                                    Type::Resource:
+                                      PurchLine.VALIDATE(Type,PurchLine.Type::Resource);
+                                    Type::Item:
+                                      BEGIN
+                                        PurchLine.VALIDATE(Type,PurchLine.Type::Item);
+                                        Item.GET("No.");
+                                      END;
+                                    Type::"Account (G/L)":
+                                      PurchLine.VALIDATE(Type,PurchLine.Type::"G/L Account");
+                                    ELSE
+                                      ERROR(C_PSA_WrongTypeErr,FIELDCAPTION(Type),FORMAT(Type));
+                                  END;
+
+                                  PurchLine.VALIDATE("No.","No.");
+                                  // START KVS001.stw
+                                  PurchLine."Price Origin" := PurchLine."Price Origin"::Manual;
+                                  // STOP KVS001.stw
+                                  PurchLine."Variant Code" := "Variant Code";
+
+                                  IF (Type = Type::Item) AND
+                                     TransferExtendedText.PurchCheckIfAnyExtText(PurchLine,TRUE)
+                                  THEN BEGIN
+                                    TransferExtendedText.InsertPurchExtText(PurchLine);
+                                    // START PSA044.stw
+                                    PurchLineLoc.RESET;
+                                    // STOP PSA044.stw
+                                    PurchLineLoc.SETRANGE("Document Type",PurchLine."Document Type");
+                                    PurchLineLoc.SETRANGE("Document No.",PurchLine."Document No.");
+                                    IF PurchLineLoc.FINDLAST THEN
+                                      NextLineNo := PurchLineLoc."Line No." + 10000;
+                                  END;
+
+                                  IF "Location Code" <> PurchLine."Location Code" THEN
+                                    PurchLine.VALIDATE("Location Code","Location Code");
+                                  // Start psa39.mr
+                                  PurchLineLoc."Bin Code" := "Bin Code";
+                                  // Stop psa39.mr
+                                  PurchLine.VALIDATE("Expected Receipt Date","Starting Date");
+                                  PurchLine.VALIDATE("Unit of Measure Code","Unit of Measure Code");
+                                  PurchLine.VALIDATE(Quantity,"Order Qty.");
+                                  IF "Manual Direct Unit Cost" THEN BEGIN
+                                    IF PurchHeader."Currency Code" = '' THEN
+                                      PurchLine.VALIDATE("Direct Unit Cost","Direct Unit Cost (LCY)")
+                                    ELSE BEGIN
+                                      PurchHeader.TESTFIELD("Currency Factor");
+                                      PurchLine.VALIDATE("Direct Unit Cost",
+                                        CurrExchRate.ExchangeAmtLCYToFCY(
+                                          TODAY,PurchHeader."Currency Code",
+                                          "Direct Unit Cost (LCY)",PurchHeader."Currency Factor"));
+                                    END;
+                                    // START PSA046.stw
+                                    // START KVS001.stw
+                                  //  IF (Type <> Type::Item) OR
+                                  //     (Item."Costing Method" <> Item."Costing Method"::Standard)
+                                  //  THEN BEGIN
+                                  //    PurchLine.VALIDATE("Unit Cost (LCY)","Unit Cost (LCY)");
+                                  //  END;
+                                    // STOP KVS001.stw
+                                    // STOP PSA046.stw
+                                    PurchLine.VALIDATE("Unit Price (LCY)","Unit Price (LCY)");
+                                    PurchLine."Work Type Code" := "Work Type Code";
+                                    //start psa053.mr
+                                    PurchLine."Price Origin" := PurchLine."Price Origin"::Manual;
+                                    //stop psa053.mr
+                                  END ELSE
+                                    PurchLine.VALIDATE("Work Type Code","Work Type Code"); //including JobSalesPrices
+
+                                  // START KVS001.stw
+                                  TransferAdditionalFields(PurchHeader,PurchLine,"PSA Job Budget Line");
+                                  // STOP KVS001.stw
+
+                                  PurchLine.Description := Description;
+                                  PurchLine."Description 2" := "Description 2";
+                                  IF NOT "Purchase without Job No." THEN BEGIN
+                                    PurchLine."Job No." := "Job No.";
+                                    PurchLine."Phase Code" := "Phase Code";
+                                    PurchLine."Task Code" := "Task Code";
+                                    PurchLine."Step Code" := "Step Code";
+                                    PurchLine."Budget Line No." := "Line No.";
+                                    PurchLine."To-Do No." := "To-Do No.";
+                                    PurchLine."Work Package Code" := "Work Package Code";
+                                    PurchLine.FindJobAccount;
+                                    //start psa047.mr
+                                    //start psa048.mr
+                                    PurchSubs.CalcJobInvQty(PurchLine);
+                                    //stop psa048.mr
+                                    PurchLine."Job Unit Price" := "Unit Price (ICY)";
+                                    PurchLine."Job Unit Price (LCY)" := "Unit Price (LCY)";
+                                    PurchLine."Job Line Discount %" := "Line Discount %";
+                                    PurchLine."Job Total Price" := "Unit Price (ICY)" * PurchLine."Job Invoicing Qty.";
+                                    PurchLine."Job Total Price (LCY)" := "Unit Price (LCY)" * PurchLine."Job Invoicing Qty.";
+
+                                    PurchLine."Job Line Discount Amount" := PurchLine."Job Total Price" * PurchLine."Job Line Discount %" / 100;
+                                    PurchLine."Job Line Amount" := PurchLine."Job Total Price" - PurchLine."Job Line Discount Amount";
+                                    PurchLine."Job Line Disc. Amount (LCY)" := PurchLine."Job Total Price (LCY)" * PurchLine."Job Line Discount %" / 100;
+                                    PurchLine."Job Line Amount (LCY)" := PurchLine."Job Total Price (LCY)" - PurchLine."Job Line Disc. Amount (LCY)";
+
+                                    PurchLine."Job Inv. Currency Factor" := "Invoice Currency Factor";
+                                    PurchLine."Job Inv. Currency Code" := Job."Invoice Currency Code";
+                                    //stop psa047.mr
+                                  END ELSE
+                                    PurchLine."Job No." := '';
+
+                                  PurchLine.CreateDim(
+                                  //start psa054.mr
+                                    //DimMgt.TypeToTableID3(Type),PurchLine."No.",
+                                    DimMgt.TypeToTableID3(PurchLine.Type),PurchLine."No.",
+                                  //stop psa054.mr
+                                    DATABASE::Job,PurchLine."Job No.",
+                                    DATABASE::"Responsibility Center",PurchLine."Responsibility Center",
+                                    DATABASE::"Work Center",PurchLine."Work Center No.",
+                                    DATABASE::"Advance Planning Entry",FORMAT(PurchLine."Entry No. Planning Entry"));
+
+                                  // START PSA046.stw
+                                  OnAfterCopyPSAJobBudgetLineToPurchLine(PurchLine,"PSA Job Budget Line");
+                                  // STOP PSA946.stw
+
+                                  PurchLine.MODIFY;  //position changed, because DimSetIDNo has been updated
+                                END;
+
+               OnPostDataItem=BEGIN
+                                Window.CLOSE;
+                              END;
+
+               CalcFields=Quantity (Base);
+               DataItemLinkReference=<PSA Job PSP-Header2>;
+               DataItemLink=Job No.=FIELD(Job No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Version No.=FIELD(Version No.) }
+
+    { 5025851;2;DataItem;PSP Job Text Line   ;
+               DataItemTable=Table5026260;
+               DataItemTableView=SORTING(Table Name,Job No.,Job Budget Name,Version No.,Table Line,Budget Line No.,Position,Line No.)
+                                 WHERE(Table Name=CONST(PSA Job Budgetline));
+               OnPreDataItem=VAR
+                               PurchaseLineTextLoc@5025851 : Record 5048855;
+                               i@5025850 : Integer;
+                             BEGIN
+                               // START psa40.stw
+                               IF "PSA Job Budget Line"."Transfer Budget Txt into Purch" THEN BEGIN
+                                 // Wenn texte aus dem Budget Åbernommen werden sollen, dann mÅssen evtl. vorhandene Texte gelîscht werden.
+                                 // Falls aber aus der Budgetzeile nur Vortexte kommen, dann kann ein Nachtext ja erhalten bleiben.
+                                 FOR i := 0 TO 1 DO BEGIN
+                                   SETRANGE(Position,i);
+                                   IF NOT ISEMPTY THEN BEGIN
+                                     PurchaseLineTextLoc.RESET;
+                                     PurchaseLineTextLoc.SETRANGE("Document Type",PurchLine."Document Type");
+                                     PurchaseLineTextLoc.SETRANGE("Document No.",PurchLine."Document No.");
+                                     PurchaseLineTextLoc.SETRANGE("Document Line No.",PurchLine."Line No.");
+                                     PurchaseLineTextLoc.SETRANGE(Position,i);
+                                     IF NOT PurchaseLineTextLoc.ISEMPTY THEN BEGIN
+                                       PurchaseLineTextLoc.DELETEALL(TRUE);
+                                     END;
+                                   END;
+                                 END;
+                                 SETRANGE(Position);
+                               END;
+                               // STOP psa40.stw
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF NOT "PSA Job Budget Line"."Transfer Budget Txt into Purch" THEN
+                                    CurrReport.SKIP;
+
+                                  PurchaseLineText.INIT;
+                                  PurchaseLineText."Document Type" := PurchLine."Document Type";
+                                  PurchaseLineText."Document No." := PurchLine."Document No.";
+                                  PurchaseLineText."Document Line No." := PurchLine."Line No.";
+                                  PurchaseLineText.Position := Position;
+                                  PurchaseLineText."Line No." := "Line No.";
+                                  PurchaseLineText.Text := Text;
+                                  PurchaseLineText."Quote Print" := "Purchase Quote print";
+                                  PurchaseLineText."Order Print" := "Purchase Order print";
+                                  PurchaseLineText."Posted Invoice Print" := "Purchase Invoice print";
+                                  PurchaseLineText."Posted Credit Memo Print" := "Purchase Credit memo print";
+                                  PurchaseLineText."Blanket Order Print" := "Purchase Blanket order print";
+                                  PurchaseLineText."Return Order Print" := "Purchase Return order print";
+                                  PurchaseLineText."Posted Receipt Print" := "Purchase Receive print";
+                                  PurchaseLineText."Posted Return Shipment" := "Posted Purch Return Shipment";
+                                  // START PSA043.stw
+                                  PurchaseLineText."Formatted Text" := "Formatted Text";
+                                  // STOP PSA043.stw
+                                  PurchaseLineText.Separator := "PSP Job Text Line".Separator;
+                                  PurchaseLineText.INSERT;
+                                END;
+
+               CalcFields=Formatted Text;
+               DataItemLink=Job No.=FIELD(Job No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Version No.=FIELD(Version No.),
+                            Table Line=FIELD(PSP Line No.),
+                            Budget Line No.=FIELD(Line No.) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      CurrExchRate@5025872 : Record 330;
+      Job@5025871 : Record 167;
+      PurchHeader@5025870 : Record 38;
+      PurchLine@5025869 : Record 39;
+      Item@5025873 : Record 27;
+      ResEntry@5025868 : Record 337;
+      PurchaseLineText@5025874 : Record 5048855;
+      TempVendor@5025854 : TEMPORARY Record 23;
+      QuoteForm@5025866 : Page 49;
+      OrderForm@5025865 : Page 50;
+      PurchaseList@5025875 : Page 53;
+      DimMgt@5025855 : Codeunit 408;
+      PurchSubs@5025852 : Codeunit 5025971;
+      Window@5025853 : Dialog;
+      FirstDocNo@5025859 : Code[20];
+      LastDocNo@5025858 : Code[20];
+      JobCode@5025857 : Code[20];
+      DocType@5025864 : '0,1';
+      NextLineNo@5025863 : Integer;
+      C_PSA_ProcessDocumentQst@5025861 : TextConst 'DEU=%1 %2 bis %3 wurde erstellt, wollen Sie die Belege bearbeiten?;ENU=%1 %2 to %3 have been created, do you want to modify the Documents?';
+      C_PSA_WrongTypeErr@5025862 : TextConst 'DEU=%1 %2 kann nicht in Einkauf Åbernommen werden.;ENU=It is not possible to transfer %1 %2 into purchase.';
+      DocCounter@5025856 : Integer;
+      NoVendorCounter@5025850 : Integer;
+      UseJobAdress@5025867 : Boolean;
+      C_PSA_ProgrWindowTxt@5025860 : TextConst 'DEU=Errichte Beleg fÅr Kreditor #1########;ENU=Create document for Vendor #1########';
+      C_PSA_LinesWithoutVendorMsg@5025851 : TextConst 'DEU=%1 Budgetzeilen sind ohne Kreditor und konnten deshalb nicht Åbernommen werden.;ENU=%1 budget Lines has no vendor, transfer was not possible.';
+      _HIS_@50005 : Boolean;
+      OldShipToCustNo@50004 : Code[20];
+      OldShipToCustCode@50003 : Code[10];
+      OldShipToVendNo@50002 : Code[20];
+      OldShipToVendCode@50001 : Code[10];
+      OldShipToJobAddr@50000 : Boolean;
+
+    PROCEDURE DefVendor@5025850(DefJobNo@5025850 : Code[20];DefDocType@5025851 : '0,1';DefJobAdress@5025852 : Boolean);
+    BEGIN
+      JobCode := DefJobNo;
+      DocType := DefDocType;
+      UseJobAdress := DefJobAdress;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPSAJobBudgetLineToPurchLine@5025851(VAR PurchaseLineVar@5025850 : Record 39;VAR PSAJobBudgetLineVar@5025851 : Record 5026261);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50002();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetShipmentAddressFromPossibleOtherSources@50003(VAR PSAJobBudgetLineVar@50000 : Record 5026261);
+    VAR
+      _HIS_@50005 : Boolean;
+      rCustomer@50004 : Record 18;
+      rShipToAddress@50003 : Record 222;
+      rVendor@50002 : Record 23;
+      rVendorOrderAddress@50001 : Record 224;
+    BEGIN
+      // HIS135.DAKO++
+      IF PSAJobBudgetLineVar."Ship-to Customer No." <> '' THEN BEGIN
+        IF PSAJobBudgetLineVar."Ship-to Customer Address" <> '' THEN BEGIN
+          rShipToAddress.GET(PSAJobBudgetLineVar."Ship-to Customer No.",PSAJobBudgetLineVar."Ship-to Customer Address");
+          PurchHeader."Ship-to Customer No." := PSAJobBudgetLineVar."Ship-to Customer No.";
+          PurchHeader.VALIDATE("Ship-to Customer Address Code",PSAJobBudgetLineVar."Ship-to Customer Address");
+        END ELSE BEGIN
+          PurchHeader.VALIDATE("Ship-to Customer No.",PSAJobBudgetLineVar."Ship-to Customer No.");
+        END;
+      END;
+      IF PSAJobBudgetLineVar."Ship-to Vendor No." <> '' THEN BEGIN
+        IF PSAJobBudgetLineVar."Ship-to Vendor Address" <> '' THEN BEGIN
+          PurchHeader."Ship-to Vendor No." := PSAJobBudgetLineVar."Ship-to Vendor No.";
+          PurchHeader.VALIDATE("Ship-to Vendor Address Code",PSAJobBudgetLineVar."Ship-to Vendor Address");
+        END ELSE BEGIN
+          PurchHeader.VALIDATE("Ship-to Vendor No.",PSAJobBudgetLineVar."Ship-to Vendor No.");
+        END;
+      END;
+      // HIS135.DAKO--
+    END;
+
+    LOCAL PROCEDURE TransferAdditionalFields@50009(VAR PurchaseHeader@50000 : Record 38;VAR PurchaseLine@50001 : Record 39;VAR PSAJobBudgetLineVar@50002 : Record 5026261);
+    BEGIN
+      // Maybe use OnAfterCopyPSAJobBudgetLineToPurchLine?
+      // HIS146.DAKO++
+      PurchLine."Customer Reference" := PSAJobBudgetLineVar."Customer Reference";
+      IF PurchHeader."Customer Reference" = '' THEN BEGIN
+        PurchHeader."Customer Reference" := PSAJobBudgetLineVar."Customer Reference";
+        PurchHeader.MODIFY;
+      END;
+      // HIS146.DAKO--
+      // HIS171.DAKO++
+      PurchLine."Vendor Item No." := PSAJobBudgetLineVar."Vendor Item No.";
+      PurchLine.VALIDATE("Requested Receipt Date",PSAJobBudgetLineVar."Starting Date");
+      // HIS171.DAKO--
+      // HIS217.DAKO++
+      IF PSAJobBudgetLineVar."Expected Rcpt. Date" <> 0D THEN
+        PurchLine.VALIDATE("Expected Receipt Date",PSAJobBudgetLineVar."Expected Rcpt. Date");
+      // HIS217.DAKO--
+      // HIS259.DAKO++
+      PurchLine."Causer of Demand" := PSAJobBudgetLineVar."Causer of Demand";
+      // HIS259.DAKO--
+      // HIS.DAKO++
+      IF PSAJobBudgetLineVar."Shipment Method Code" <> '' THEN BEGIN
+        PurchHeader.VALIDATE("Shipment Method Code",PSAJobBudgetLineVar."Shipment Method Code");
+        PurchHeader.MODIFY;
+      END;
+      // HIS.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      ...             mr                old Descriptions deleted
+      39  2012-09-03  mr                Transfer "Bin Code"
+      40  2013-08-30  stw               Delete existing ExtText (from Item) if ExtText will be transfered by BudgetLine
+      041 2016-02-17  stw  1097         Missing Name 3 Handling
+      042 2016-05-23  mr   1171         PurchLine.Invoicing Type is FlowField now
+      043 2017-01-23  stw  1413         Transfer Formatted Text
+      044 2017-06-07  stw  QA           Prevent Errors
+      045 2017-09-07  dm   1694         OMA Tool suggestions applied
+      046 2018-02-16  stw  1851         New Publisher
+      047 2018-03-09  mr   1907         JobInvQty + JobSalesAmount Restructured
+      048 2018-03-27  mr                use PurchSubs
+      049 2018-08-17  stw  2016         Apply Guidelines, Renamed TextConstants, moved Commit
+      050 2018-09-25  stw  2079         Delete Parameters in CreateDim (Using Events now)
+      051 2019-01-11  stw  2128         Add code for missing Document process ID
+      052 2019-03-07  mr                Problems by Price-calculation if PostingDate is missing in Header
+      053 2019-11-26  mr   2411         Set "Price Origin" := "Price Origin"::Manual
+      054 2020-02-13  mr   2552         DimPrio Error
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-17  stw     54           Do Not Transfer Unit Cost
+                              61           Set Price Origin Manual...
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS135  2020-10-16  DAKO    HIS135       New Key in BudgetLine including Ship-to Fields
+      002 HIS146  2020-10-28  DAKO    HIS146       Document Split with Ship-to Job Address
+                                                   Transfer Customer Reference
+      003 HSI171  2021-01-12  DAKO    HIS171       Transfer Vendor Item No.
+      004 HIS217  2021-03-02  DAKO    200043639    Transfer Expected Recpt. Date
+      005 HIS259  2021-05-17  DAKO    200044608    Transfer "Causer of Demand"
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

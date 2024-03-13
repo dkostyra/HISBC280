@@ -1,0 +1,105 @@
+OBJECT Table 5005356 Posted Phys. Invt. Rec. Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVDACH14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    ObsoleteState=Pending;
+    ObsoleteReason=Merged to W1;
+    CaptionML=[DEU=Geb. Inventurerfassungskopf;
+               ENU=Posted Phys. Invt. Rec. Header];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Order No.           ;Code20        ;TableRelation="Phys. Inventory Order Header";
+                                                   CaptionML=[DEU=Auftragsnr.;
+                                                              ENU=Order No.] }
+    { 2   ;   ;Recording No.       ;Integer       ;CaptionML=[DEU=Erfassungsnr.;
+                                                              ENU=Recording No.];
+                                                   Editable=No }
+    { 10  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 11  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Beendet;
+                                                                    ENU=Open,Finished];
+                                                   OptionString=Open,Finished;
+                                                   Editable=No }
+    { 30  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Phys. Inventory Comment Line" WHERE (Document Type=CONST(Posted Recording),
+                                                                                                           Order No.=FIELD(Order No.),
+                                                                                                           Recording No.=FIELD(Recording No.)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 31  ;   ;Person Responsible  ;Code20        ;TableRelation=Employee;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Verantwortlich;
+                                                              ENU=Person Responsible] }
+    { 40  ;   ;Recording without order permit;Boolean;
+                                                   CaptionML=[DEU=Erfassung ohne Auftrag erlaubt;
+                                                              ENU=Recording without order permit] }
+    { 100 ;   ;Date Recorded       ;Date          ;CaptionML=[DEU=Erfassungsdatum;
+                                                              ENU=Date Recorded] }
+    { 101 ;   ;Time Recorded       ;Time          ;CaptionML=[DEU=Erfassungszeit;
+                                                              ENU=Time Recorded] }
+    { 102 ;   ;Person Recorded     ;Code20        ;TableRelation=Employee;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Erfasst von;
+                                                              ENU=Person Recorded] }
+    { 110 ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 111 ;   ;Bin Code            ;Code20        ;TableRelation=Bin.Code WHERE (Location Code=FIELD(Location Code));
+                                                   CaptionML=[DEU=Lagerplatzcode;
+                                                              ENU=Bin Code] }
+    { 50002;  ;Responsible Resource No.;Code20    ;TableRelation=Resource.No.;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Verantwortlich Ressourcennr.;
+                                                              ENU=Responsible Resource No.];
+                                                   Editable=No }
+    { 50003;  ;Responsible Resource Name;Text100  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Name WHERE (No.=FIELD(Responsible Resource No.)));
+                                                   CaptionML=[DEU=Verantwortlich Name;
+                                                              ENU=Responsible Name];
+                                                   Editable=No }
+    { 50004;  ;Recording Resource No.;Code20      ;TableRelation=Resource.No.;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Erfasst von Ressourcennr.;
+                                                              ENU=Recording Resource No.];
+                                                   Editable=No }
+    { 50005;  ;Recording Resource Name;Text100    ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Name WHERE (No.=FIELD(Recording Resource No.)));
+                                                   CaptionML=[DEU=Erfasst von Ressourcenname;
+                                                              ENU=Recording Resource Name];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Order No.,Recording No.                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS098  2020-08-19  DAKO    100056876    New Fields "Responsible Resource No.", "Responsible Resource Name", Recording Resource No.", "Recorded Resource Name"
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,206 @@
+OBJECT Page 5050354 CRK Part Account FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.06.22;
+    Time=12:00:00;
+    Version List=CRK10.13.04.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=RK-Erf. Teilabrechnung;
+               ENU=TE-Entry Partaccount];
+    SourceTable=Table5050255;
+    PageType=CardPart;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 SetFieldVisibilities();
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       Vorschuss := PartAccountHooks.GetPaymentInAdvance(Rec);
+                       Reiseverlauf := PartAccountHooks.HasTravelSplitting(Rec);
+                       //TEDayTable.SETRANGE(TEDayTable."Account No","Account No.");
+                       //TEDayTable.SETRANGE(TEDayTable."Part Account No","Part Account No.");
+                       //IF TEDayTable.FINDSET THEN
+                       //  REPEAT
+                       //    IF TEDayTable.Accomodation OR TEDayTable.Breakfast OR TEDayTable.Dinner OR TEDayTable.Lunch OR (TEDayTable."Cost Hotel" <> 0) OR (TEDayTable."Cost Breakfast" <> 0) THEN
+                       //      Reiseverlauf := TRUE;
+                       //  UNTIL TEDayTable.NEXT = 0;
+                       EntertainmentDocExists := PartAccountHooks.EntertainmentDocExists(Rec);
+                       IF NOT VoucherTypeStaffCar.GET(Rec."Staff Car") THEN
+                         VoucherTypeStaffCar.Description := Rec."Staff Car";
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1113400000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1113400004;1;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Account State";
+                ImplicitType=Option }
+
+    { 1113400006;1;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=ShortcutDimension1CodeVisible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400007;1;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=ShortcutDimension2CodeVisible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400008;1;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Job No./Customer";
+                ImplicitType=Code20 }
+
+    { 1113400009;1;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Job Task Code";
+                ImplicitType=Code20 }
+
+    { 1113400018;1;Field  ;
+                CaptionML=[DEU=Dienstwagen;
+                           ENU=Staff Car];
+                ApplicationArea=#All;
+                SourceExpr=VoucherTypeStaffCar.Description;
+                Visible=NOT StaffCarUnvisible }
+
+    { 1113400017;1;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Drive Type";
+                Visible=NOT StaffCarUnvisible;
+                ImplicitType=Option }
+
+    { 1113400016;1;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Tachometer Departure";
+                Visible=NOT StaffCarUnvisible;
+                ImplicitType=Decimal }
+
+    { 1113400015;1;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Tachometer Arrival";
+                Visible=NOT StaffCarUnvisible;
+                ImplicitType=Decimal }
+
+    { 1113400012;1;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Kilometers;
+                ImplicitType=Decimal }
+
+    { 1113400002;1;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Payment in advance requested";
+                ImplicitType=Boolean }
+
+    { 1113400001;1;Field  ;
+                CaptionML=[DEU=Vorschuss;
+                           ENU=Payment in Advance];
+                ApplicationArea=#All;
+                SourceExpr=Vorschuss;
+                ImplicitType=Decimal }
+
+    { 1113400003;1;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Total Payed (LCY)";
+                ImplicitType=Decimal }
+
+    { 1113400014;1;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Comment;
+                Visible=NOT CommentsUnvisible;
+                OnDrillDown=BEGIN
+                              Rec.ShowComments();
+                              CurrPage.UPDATE(FALSE);
+                            END;
+
+                ImplicitType=Boolean }
+
+    { 1113400005;1;Field  ;
+                CaptionML=[DEU=Reiseverlauf;
+                           ENU=Travel Route];
+                ApplicationArea=#All;
+                SourceExpr=Reiseverlauf;
+                Visible=NOT TravelCourseUnvisible;
+                ImplicitType=Boolean }
+
+    { 1113400013;1;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=NoOfDocuments;
+                Visible=NOT DocumentUnvisible;
+                OnLookup=BEGIN
+                           CurrPage.UPDATE(TRUE);
+                           Rec.DrillDownNoOfDocuments();
+                           CurrPage.UPDATE(FALSE);
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1113400011;1;Field  ;
+                CaptionML=[DEU=Bewirtungsbeleg / Kundengeschenke;
+                           ENU=Entertainement / Cursomer Gifts];
+                ApplicationArea=#All;
+                SourceExpr=EntertainmentDocExists;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113400010;1;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=HasSplitting;
+                Visible=NOT SplittingUnvisible;
+                OnDrillDown=BEGIN
+                              Rec.ShowJobSplitting();
+                            END;
+
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      VoucherTypeStaffCar@1113400013 : Record 5050251;
+      PartAccountHooks@1113400002 : Codeunit 5050273;
+      Reiseverlauf@1113400000 : Boolean;
+      Vorschuss@1113400001 : Decimal;
+      EntertainmentDocExists@1113400003 : Boolean;
+      TravelCourseUnvisible@1113400004 : Boolean;
+      SplittingUnvisible@1113400005 : Boolean;
+      CommentsUnvisible@1113400006 : Boolean;
+      DocumentUnvisible@1113400008 : Boolean;
+      StaffCarUnvisible@1113400012 : Boolean;
+      ShortcutDimension1CodeVisible@1113400011 : Boolean;
+      ShortcutDimension1CodeEditable@1113400010 : Boolean;
+      ShortcutDimension2CodeVisible@1113400009 : Boolean;
+      ShortcutDimension2CodeEditable@1113400007 : Boolean;
+
+    PROCEDURE SetFieldVisibilities@1113400010();
+    VAR
+      lSetup@1113400000 : Record 5050253;
+      lPageManagement@1113400001 : Codeunit 5050264;
+    BEGIN
+      lSetup.GET;
+      TravelCourseUnvisible := lSetup."Travel Course Unvisible";
+      SplittingUnvisible := lSetup."Splitting Unvisible";
+      CommentsUnvisible := lSetup."Comments Unvisible";
+      DocumentUnvisible := lSetup."Scan Document Unvisible";
+      StaffCarUnvisible := lSetup."Staff Car Unvisible";
+
+      lPageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account",FIELDNO("Shortcut Dimension 1 Code"),ShortcutDimension1CodeVisible,ShortcutDimension1CodeEditable);
+      lPageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account",FIELDNO("Shortcut Dimension 2 Code"),ShortcutDimension2CodeVisible,ShortcutDimension2CodeEditable);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

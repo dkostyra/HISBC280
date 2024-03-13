@@ -1,0 +1,119 @@
+OBJECT Codeunit 50503 Single Instance Mgt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.04.23;
+    Time=16:00:50;
+    Version List=KVS14.29;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      AllowUserJobStatusBudgetChange@50000 : Boolean;
+      AllowUserJobStatusBudgetChangeOn@50001 : DateTime;
+      SkipJobChecksForAdditionCalculation@50002 : Boolean;
+      SkipJobChecksForAdditionCalculationDateTime@50003 : DateTime;
+      SkipDCRecreationPurchLines@50004 : Boolean;
+      JobNoSeries@50005 : Code[20];
+      CheckAdvOnRecreateSalesLines@50006 : Boolean;
+
+    PROCEDURE SetAllowUserJobStatusBudgetChange@50000();
+    BEGIN
+      AllowUserJobStatusBudgetChange := TRUE;
+      AllowUserJobStatusBudgetChangeOn := CURRENTDATETIME;
+    END;
+
+    PROCEDURE ResetAllowUserJobStatusBudgetChange@50001();
+    BEGIN
+      AllowUserJobStatusBudgetChange := FALSE;
+      AllowUserJobStatusBudgetChangeOn := 0DT;
+    END;
+
+    PROCEDURE GetAllowUserJobStatusBudgetChange@50002() : Boolean;
+    BEGIN
+      IF AllowUserJobStatusBudgetChangeOn <> 0DT THEN BEGIN
+        IF (CURRENTDATETIME - AllowUserJobStatusBudgetChangeOn) < 2000 THEN BEGIN
+          EXIT(AllowUserJobStatusBudgetChange);
+        END;
+      END;
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE SetSkipJobChecksForAdditionCalculation@50003(SkipJobChecksForAdditionCalculationPar@50000 : Boolean);
+    BEGIN
+      SkipJobChecksForAdditionCalculation := SkipJobChecksForAdditionCalculationPar;
+      IF SkipJobChecksForAdditionCalculationPar THEN BEGIN
+        SkipJobChecksForAdditionCalculationDateTime := CURRENTDATETIME;
+      END ELSE BEGIN
+        SkipJobChecksForAdditionCalculationDateTime := 0DT;
+      END;
+    END;
+
+    PROCEDURE GetSkipJobChecksForAdditionCalculation@50004() : Boolean;
+    BEGIN
+      IF SkipJobChecksForAdditionCalculationDateTime = 0DT THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF CURRENTDATETIME - SkipJobChecksForAdditionCalculationDateTime < 2000 THEN BEGIN // Active for 2 Seconds, if an error stops batch, the user might enter invalid data
+        EXIT(SkipJobChecksForAdditionCalculation);
+      END;
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE SetSkipDCRecreationPurchLines@50005(SetFlagPar@50000 : Boolean);
+    BEGIN
+      SkipDCRecreationPurchLines := SetFlagPar;
+    END;
+
+    PROCEDURE GetSkipDCRecreationPurchLines@50006() : Boolean;
+    BEGIN
+      EXIT(SkipDCRecreationPurchLines);
+    END;
+
+    PROCEDURE SetJobNoSeries@50007(JobNoSeriesToSet@50000 : Code[20]);
+    BEGIN
+      JobNoSeries := JobNoSeriesToSet;
+    END;
+
+    PROCEDURE GetJobNoSeries@50008() : Code[20];
+    BEGIN
+      EXIT(JobNoSeries);
+    END;
+
+    PROCEDURE SetCheckAdvOnRecreateSalesLines@50009(CheckAdvOnRecreateSalesLineToSet@50000 : Boolean);
+    BEGIN
+      // Start kvs001.sk
+      CheckAdvOnRecreateSalesLines := CheckAdvOnRecreateSalesLineToSet;
+      // Stop kvs001.sk
+    END;
+
+    PROCEDURE GetCheckAdvOnRecreateSalesLines@50010() : Boolean;
+    BEGIN
+      // Start kvs001.sk
+      EXIT(CheckAdvOnRecreateSalesLines);
+      // Stop kvs001.sk
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     93           created
+                              1306         Add SetSkipJobChecksForAdditionCalculation, GetSkipJobChecksForAdditionCalculation
+                              1523         Add SetSkipDCRecreationPurchLines, GetSkipDCRecreationPurchLines
+      001 2023-04-27  sk      HOER46-76    new functions: SetCheckAdvOnRecreateSalesLines, GetCheckAdvOnRecreateSalesLines
+    }
+    END.
+  }
+}
+

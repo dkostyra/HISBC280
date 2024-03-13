@@ -1,0 +1,114 @@
+OBJECT Table 50201 SAP G/L Data Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               "Created on/at" := CURRENTDATETIME;
+             END;
+
+    OnDelete=VAR
+               SAPIncGLDataErrorLogLoc@50000 : Record 50207;
+             BEGIN
+               SAPIncGLDataErrorLogLoc.SETRANGE("G/L Data Transaction No.","Transaction No.");
+               SAPIncGLDataErrorLogLoc.SETRANGE("G/L Data Line No.","Line No.");
+               IF NOT SAPIncGLDataErrorLogLoc.ISEMPTY THEN BEGIN
+                 SAPIncGLDataErrorLogLoc.DELETEALL(FALSE);
+               END;
+             END;
+
+    CaptionML=[DEU=SAP Fibudaten Puffer;
+               ENU=SAP G/L Data Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Transaction No.     ;Code10        ;CaptionML=[DEU=Vorgangsnr.;
+                                                              ENU=Transaction No.];
+                                                   Editable=No }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   Editable=No }
+    { 10  ;   ;Accounting Unit     ;Code10        ;CaptionML=[DEU=Buchungskreis;
+                                                              ENU=Accounting Unit];
+                                                   Editable=No }
+    { 11  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date];
+                                                   Editable=No }
+    { 12  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date];
+                                                   Editable=No }
+    { 13  ;   ;G/L Account         ;Code20        ;TableRelation="G/L Account";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Sachkonto;
+                                                              ENU=G/L Account];
+                                                   Editable=No }
+    { 14  ;   ;Fiscal Year         ;Text30        ;CaptionML=[DEU=Gesch„ftsjahr;
+                                                              ENU=Fiscal Year];
+                                                   Editable=No }
+    { 15  ;   ;Fiscal Period       ;Text30        ;CaptionML=[DEU=Gesch„ftsperiode;
+                                                              ENU=Fiscal Period];
+                                                   Editable=No }
+    { 16  ;   ;Accounting Period   ;Date          ;CaptionML=[DEU=Abrechnungsperiode;
+                                                              ENU=Accounting Period];
+                                                   Editable=No }
+    { 17  ;   ;Cost Center         ;Code20        ;CaptionML=[DEU=Kostenstelle;
+                                                              ENU=Cost Center];
+                                                   Editable=No }
+    { 18  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=W„hrungscode;
+                                                              ENU=Currency Code];
+                                                   Editable=No }
+    { 19  ;   ;Amount (LCY)        ;Decimal       ;CaptionML=[DEU=Betrag (MW);
+                                                              ENU=Amount (LCY)];
+                                                   Editable=No }
+    { 20  ;   ;Amount Base (LCY)   ;Decimal       ;CaptionML=[DEU=Betrag Basis (MW);
+                                                              ENU=Amount Base (LCY)];
+                                                   Editable=No }
+    { 21  ;   ;Posting Description ;Text50        ;CaptionML=[DEU=Buchungsbeschreibung;
+                                                              ENU=Posting Description];
+                                                   Editable=No }
+    { 22  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Importiert,Fehler,šbergeben in Buch.-Blatt,Fehler beim šbergeben in Buch.Blatt,Verbucht,Fehler beim buchen,Ignoriert;
+                                                                    ENU=Imported,Error,Transferred in General Journal,Error in Transfer,Posted,Posting Error,Ignored];
+                                                   OptionString=Imported,Error,Transferred in General Journal,Error in Transfer,Posted,Posting Error,Ignored;
+                                                   Editable=No }
+    { 23  ;   ;Qty. Errors         ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("SAP Inc. G/L Data Error Log" WHERE (G/L Data Transaction No.=FIELD(Transaction No.),
+                                                                                                          G/L Data Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Anzahl Fehler;
+                                                              ENU=Qty. Errors];
+                                                   Editable=No }
+    { 24  ;   ;Created on/at       ;DateTime      ;CaptionML=[DEU=Erstellt am/um;
+                                                              ENU=Created on/at];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Transaction No.,Line No.                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-10  stw      0134         Created
+    }
+    END.
+  }
+}
+

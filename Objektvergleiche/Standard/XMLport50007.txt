@@ -1,0 +1,273 @@
+OBJECT XMLport 50007 Excel Mapping Definition ImEx
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.06.21;
+    Time=12:00:00;
+    Version List=HIS105,KVS035;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Excel Mapping Definition ImEx;
+               ENU=Excel Mapping Definition ImEx];
+  }
+  ELEMENTS
+  {
+    { [{3077716B-4A29-4737-B631-D93D3F213AE2}];  ;Root                ;Element ;Text     }
+
+    { [{A7E02BB5-6CBD-45E8-B34B-81FDF74D1B9E}];1 ;ExMapHeader         ;Element ;Table   ;
+                                                  SourceTable=Table50017 }
+
+    { [{6CA65943-0F97-4C3F-9FEC-95F10ACD5C31}];2 ;No                  ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping Header::Nr. }
+
+    { [{F7C1EFE2-C5D0-44AA-8838-FF353181DF50}];2 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Excel Mapping Header::Description }
+
+    { [{872FA773-2FAF-4C33-8DAD-766DEF807E06}];2 ;MainTableNo         ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping Header::Main Table No. }
+
+    { [{30A61A94-9DCE-4C3C-A9EA-BE823095FBD2}];2 ;MainFieldNo         ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping Header::Main Field No. }
+
+    { [{AC3480D3-4AA4-42C1-ABDC-DFCCABE338D9}];2 ;KeyIndex            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping Header::Key Index }
+
+    { [{0A6174B8-959F-42E7-B5D5-780F94560A23}];2 ;Key                 ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Excel Mapping Header::Key }
+
+    { [{EDBE611B-6E9C-4231-8858-985B935F1BCA}];2 ;ViewFormula         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Excel Mapping Header::View Formula }
+
+    { [{DCD812C1-6EF1-48A2-B7C4-DA0A18EA95C9}];2 ;DateFilter          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Excel Mapping Header::Date Filter }
+
+    { [{35697157-3D28-462E-B5ED-D7EE4E1E1CB5}];2 ;DateFilterFieldNo   ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping Header::Date Filter Field No. }
+
+    { [{81A8ED51-3CC2-4614-9D77-22918D6ACEF5}];2 ;MainField2No        ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping Header::Main Field 2 No. }
+
+    { [{35E89D1F-B900-4E0B-8694-FD7494C4F46D}];2 ;MainField3No        ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping Header::Main Field 3 No. }
+
+    { [{BEECADD3-09C3-4CAB-9734-2D38FB7149BB}];2 ;MainField4No        ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping Header::Main Field 4 No. }
+
+    { [{2066CA6B-9C88-4761-9D15-9CDE95C008E2}];2 ;ParameterFieldNo    ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping Header::Parameter Field No. }
+
+    { [{76D23AC9-908A-4823-84C5-A08E1271BF3E}];2 ;ParameterFieldValue ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Excel Mapping Header::Parameter Field Value }
+
+    { [{4CA6D1B7-3CE1-4C4D-B4D3-CF8357AEB796}];2 ;PeriodFilter        ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Excel Mapping Header::Period Filter }
+
+    { [{8EA4B2F0-8B1C-4C0E-A4F2-AA925D4C4509}];2 ;NewTabPerrecord     ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Excel Mapping Header::New Tab per Record }
+
+    { [{98E61957-6642-463A-9298-C8B128A2296D}];2 ;NewTabMainFieldRef  ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping Header::New Tab Main Field Ref. }
+
+    { [{A224475E-B989-40B4-991A-7C77225FF868}];2 ;DetailTableNo       ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping Header::Detail Table No. }
+
+    { [{07498DDE-53FA-45CB-87D3-526F71D87006}];2 ;Status              ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Excel Mapping Header::Status }
+
+    { [{1C981146-6D82-4689-94B5-1B90EAC6380F}];2 ;PageID              ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping Header::Page ID }
+
+    { [{ED26FA58-8608-4949-80A0-C0EFCF403444}];2 ;ImportOnly          ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Excel Mapping Header::Import Only }
+
+    { [{330A222A-F38C-4B24-A3FC-B314266C1D72}];2 ;RunInsertTrigger    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Excel Mapping Header::Run Insert Trigger }
+
+    { [{EB3ADD6F-486C-4F23-AA0B-8CF9D749C8A4}];2 ;PreProcessingCU     ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping Header::Pre-Processing Codeunit }
+
+    { [{58B22EC0-6EF9-496C-ABCE-D7F566A49D29}];2 ;PostProcessingCU    ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping Header::Post-Processing Codeunit }
+
+    { [{82A2B5D1-07AE-4608-AB3F-2E88BAAA823C}];2 ;ExMapLine           ;Element ;Table   ;
+                                                  SourceTable=Table50018;
+                                                  LinkFields=Field1=FIELD(Field1);
+                                                  LinkTable=Excel Mapping Header }
+
+    { [{B1E9F5C0-E016-4110-8E12-782F09337281}];3 ;ReportNo            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping::Report No. }
+
+    { [{EBA71B8A-B707-4F26-9B48-B9B3A607B9D5}];3 ;Position            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping::Position }
+
+    { [{5914EAA8-5AA5-418B-BD15-059146FAFB60}];3 ;Headline            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Excel Mapping::Headline }
+
+    { [{A8EB3A52-B5FD-4E81-8F7B-B60E3B6272FA}];3 ;FieldType           ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Excel Mapping::Field Type }
+
+    { [{BB23C7E8-D1F5-4591-807A-CCCAD51DF9A2}];3 ;Formula             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Excel Mapping::Formula }
+
+    { [{45CD02F3-DA19-44F0-A419-4F095C339FAF}];3 ;Bold                ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Excel Mapping::Bold }
+
+    { [{EB7BEF41-9624-4AEF-819F-F515416366B0}];3 ;Itallci             ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Excel Mapping::Itallic }
+
+    { [{24AAF411-08B0-488C-9CF4-93C703983B27}];3 ;Underline           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Excel Mapping::Underline }
+
+    { [{D811ECB5-C35C-405E-8C44-502D7B9A56E3}];3 ;ChangeSign          ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Excel Mapping::Change Sign }
+
+    { [{ED434C25-F37F-4CAE-A5D2-03D1538FFE0F}];3 ;AddTotals           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Excel Mapping::Add Totals }
+
+    { [{E2BA79EB-10E2-4FC7-9317-9A80369DB70D}];3 ;HideColumn          ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Excel Mapping::Hide Column }
+
+    { [{987C3153-B244-45A0-BACC-3770FFB88928}];3 ;SourceTableNo       ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping::Source Table No. }
+
+    { [{ED634CF9-A613-440E-88F0-6985B82ADBCB}];3 ;SourceFieldNo       ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  FieldValidate=No;
+                                                  SourceField=Excel Mapping::Source Field No. }
+
+    { [{32B357A5-460E-42B0-903A-62D46CD66775}];3 ;DestTableNo         ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping::Destination Table No. }
+
+    { [{42A2675B-3BA6-4B66-8125-6977831996A6}];3 ;SestFieldNo         ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping::Destination Field No. }
+
+    { [{A5C50FF1-982F-4326-81AB-B4DAE5F0F009}];3 ;Validation          ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Excel Mapping::Validation }
+
+    { [{C717168A-61BD-48AB-96F0-991470D64EE3}];3 ;DetailTotal         ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Excel Mapping::Detail Total }
+
+    { [{BB0FABC4-B030-40C5-BAA9-690508AB8878}];3 ;LineViewFormula     ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Excel Mapping::View Formula }
+
+    { [{7E0B0D1E-E308-4FF6-B22F-84A0D36F40A6}];3 ;TelToPos            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping::Related to Position }
+
+    { [{B15AFF03-F8CA-4BBA-80F5-2AC32DC0CFD7}];3 ;RelToField          ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping::Related to Field No. }
+
+    { [{8235870E-8D17-4F97-988A-D22F1620A0E6}];3 ;RelToField2         ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping::Related to Field No. 2 }
+
+    { [{88C04E12-391B-422D-87D0-64B6FDC1470B}];3 ;RelToField3         ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping::Related to Field No. 3 }
+
+    { [{7AE72BE6-BCCC-4FDF-8196-56669116181E}];3 ;RelToField4         ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping::Related to Field No. 4 }
+
+    { [{C3CE17E9-82D4-42EA-96DF-120C9E9230A7}];3 ;RelToField5         ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping::Related to Field No. 5 }
+
+    { [{97DA19A8-F56B-4D50-BD40-997E44A545A7}];3 ;ImportOrder         ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Excel Mapping::Import Order }
+
+    { [{D3697008-08B2-4117-A4EA-F22D12D9AD9A}];3 ;ImportDeletion      ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Excel Mapping::Import Deletion }
+
+    { [{736C12BB-0BDB-432F-8E95-6EB672244040}];3 ;ImportNoSeries      ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Excel Mapping::Import No. Series Code }
+
+    { [{B6C9C0FD-B8E8-4C04-8645-A10D7C6BF4BE}];3 ;Count               ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Excel Mapping::Count }
+
+    { [{C6D255A4-3A45-451D-8342-7BB19F6ABA3F}];3 ;FindFirstRec        ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Excel Mapping::Find first Record }
+
+    { [{00E14B5F-599E-4E66-9DAC-41F6D924EE06}];3 ;FindLastRec         ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Excel Mapping::Find last Record }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS105  2020-08-10  DAKO                 New Object
+      002 HIS105  2020-08-17  DAKO                 No Validation Source Field No.
+      002         2020-12-16  DAKO                 New Fields added
+    }
+    END.
+  }
+}
+

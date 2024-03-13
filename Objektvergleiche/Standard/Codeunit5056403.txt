@@ -1,0 +1,781 @@
+OBJECT Codeunit 5056403 ToolServices/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.02.18;
+    Time=02:50:08;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GuApplServices@1000000006 : Codeunit 5056255;
+      GwWindowMain@1000000005 : Dialog;
+      GrSetupTM@1000000011 : Record 5056275;
+      GrEmployee@1000000004 : Record 5056260;
+      GrProperty@1000000003 : Record 5056400;
+      GrEmplControl@1000000002 : Record 5056317;
+      GrEmplControl1@1000000001 : Record 5056317;
+      GrEmplControlAdditive@1000000000 : Record 5056276;
+      TgText001@1000000007 : TextConst 'DEU=Erledigt;ENU=Done';
+      GrDimCode@1000000008 : Record 5056270;
+      GrDimValue@1000000009 : Record 5056315;
+      GrOrgForm@1000000010 : Record 5056316;
+
+    PROCEDURE "Tool EmplCalcAttachmentUpdate"@1000000011();
+    VAR
+      LbFlag@1113500000 : Boolean;
+      LiLineNo@1000000000 : Integer;
+      LiLineNoAdd@1000000001 : Integer;
+    BEGIN
+      //Tool EmplCalcAttachmentUpdate
+
+      GrEmployee.RESET;
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+
+          GrEmplControl.RESET;
+          GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmployee."No.");
+          GrEmplControl.SETRANGE(GrEmplControl.ProcessingType,GrEmplControl.ProcessingType::"Employee Property");
+          IF GrEmplControl.FIND('-') THEN BEGIN
+            REPEAT
+              GrEmplControl.AttachmentExisting := 0;
+              GrEmplControl.MODIFY;
+            UNTIL GrEmplControl.NEXT = 0;
+          END;
+          GrEmplControlAdditive.RESET;
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.ProcessingType,GrEmplControlAdditive.ProcessingType::"Employee Property");
+          IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+            REPEAT
+              GrEmplControlAdditive.AttachmentExisting := 0;
+              GrEmplControlAdditive.MODIFY;
+            UNTIL GrEmplControlAdditive.NEXT = 0;
+          END;
+
+          GrEmplControl.RESET;
+          GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmployee."No.");
+          GrEmplControl.SETRANGE(GrEmplControl.ProcessingType,GrEmplControl.ProcessingType::"Employee Property");
+          GrEmplControl.SETRANGE(GrEmplControl.PropertyType,GrEmplControl.PropertyType::Attachment);
+          IF GrEmplControl.FIND('-') THEN BEGIN
+            REPEAT
+              IF (GrEmplControl.PropertyNo <> '') AND (GrEmplControl.PropertyLineNo > 0 ) AND
+                 (GrEmplControl.AttachmentRefPropertyNo <> '') AND (GrEmplControl.AttachmentRefPropertyLineNo > 0) AND
+                 (GrEmplControl.AttachmentRefEmplCtrlLineNo = 0) AND (GrEmplControl.AttachmentRefEmplCtrlAddLineNo = 0) THEN BEGIN
+
+                LiLineNo := 0;
+                LiLineNoAdd := 0;
+                GrEmplControlAdditive.RESET;
+                GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+                GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.ProcessingType,
+                  GrEmplControlAdditive.ProcessingType::"Employee Property");
+                GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GrEmplControl.AttachmentRefPropertyNo);
+                GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GrEmplControl.AttachmentRefPropertyLineNo);
+                IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                  LiLineNoAdd := GrEmplControlAdditive."Line No.";
+                  GrProperty.RESET;
+                  GrProperty.SETRANGE(GrProperty."No.",GrEmplControl.PropertyNo);
+                  GrProperty.SETRANGE(GrProperty."Line No.",GrEmplControl.PropertyLineNo);
+                  GrProperty.SETRANGE(GrProperty.AttachmentReferenceEmplNo,GrEmployee."No.");
+                  GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyNo,GrEmplControlAdditive.PropertyNo);
+                  GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyLineNo,GrEmplControlAdditive.PropertyLineNo);
+                  IF GrProperty.FIND('-') THEN BEGIN
+                    GrProperty.AttachmentRefEmplCtrlAddLineNo := LiLineNoAdd;
+                    GrProperty.MODIFY;
+                  END;
+                END;
+                IF LiLineNoAdd = 0 THEN BEGIN
+                  GrEmplControl1.RESET;
+                  GrEmplControl1.SETRANGE(GrEmplControl1."Employee No.",GrEmployee."No.");
+                  GrEmplControl1.SETRANGE(GrEmplControl1.ProcessingType,GrEmplControl1.ProcessingType::"Employee Property");
+                  GrEmplControl1.SETRANGE(GrEmplControl1.PropertyNo,GrEmplControl.AttachmentRefPropertyNo);
+                  GrEmplControl1.SETRANGE(GrEmplControl1.PropertyLineNo,GrEmplControl.AttachmentRefPropertyLineNo);
+                  IF GrEmplControl1.FIND('-') THEN BEGIN
+                    LiLineNo := GrEmplControl1."Line No.";
+                    GrProperty.RESET;
+                    GrProperty.SETRANGE(GrProperty."No.",GrEmplControl.PropertyNo);
+                    GrProperty.SETRANGE(GrProperty."Line No.",GrEmplControl.PropertyLineNo);
+                    GrProperty.SETRANGE(GrProperty.AttachmentReferenceEmplNo,GrEmployee."No.");
+                    GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyNo,GrEmplControl1.PropertyNo);
+                    GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyLineNo,GrEmplControl1.PropertyLineNo);
+                    IF GrProperty.FIND('-') THEN BEGIN
+                      GrProperty.AttachmentRefEmplCtrlLineNo := LiLineNo;
+                      GrProperty.MODIFY;
+                    END;
+                  END;
+                END;
+                IF LiLineNo > 0 THEN BEGIN
+                  GrEmplControl.AttachmentRefEmplCtrlLineNo := LiLineNo;
+                END ELSE BEGIN
+                  IF LiLineNoAdd > 0 THEN BEGIN
+                    GrEmplControl.AttachmentRefEmplCtrlAddLineNo := LiLineNoAdd;
+                  END;
+                END;
+                GrEmplControl.MODIFY;
+
+              END;
+            UNTIL GrEmplControl.NEXT = 0;
+          END;
+
+          GuApplServices.EmplCalcAttachmentExisting(GrEmployee."No.");
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+      MESSAGE(TgText001);
+    END;
+
+    PROCEDURE "Tool SetStatusHistory"@1000000007();
+    VAR
+      LiNo@1000000000 : Integer;
+    BEGIN
+      //Tool SetStatusHistory
+
+      GrEmployee.RESET;
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          GrEmplControl.RESET;
+          GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmployee."No.");
+          GrEmplControl.SETRANGE(GrEmplControl.ProcessingType,GrEmplControl.ProcessingType::"Employee Property");
+          GrEmplControl.SETRANGE(GrEmplControl.PropertyType,GrEmplControl.PropertyType::"Status History");
+          IF NOT GrEmplControl.FIND('-') THEN BEGIN
+            GrEmplControl.RESET;
+            GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmployee."No.");
+            IF GrEmplControl.FIND('+') THEN BEGIN
+              LiNo := GrEmplControl."Line No.";
+              GrEmplControl.INIT;
+              GrEmplControl."Employee No." := GrEmployee."No.";
+              GrEmplControl."Line No." := LiNo + 1;
+              GrEmplControl.INSERT;
+            END ELSE BEGIN
+              GrEmplControl.INIT;
+              GrEmplControl."Employee No." := GrEmployee."No.";
+              GrEmplControl."Line No." := 1;
+              GrEmplControl.INSERT;
+            END;
+            GrEmplControl.PropertyNo := 'SH000001';
+            GrEmplControl.PropertyLineNo := 1;
+            GrEmplControl.ProcessingType := GrEmplControl.ProcessingType::"Employee Property";
+            GrEmplControl.DimensionFromDate := GrEmployee."Employment Date";
+            GrEmplControl.DimensionToDate := GrEmployee."Leaving Date";
+            GrEmplControl.PropertyType := GrEmplControl.PropertyType::"Status History";
+            GrEmplControl.MODIFY;
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+      MESSAGE(TgText001);
+    END;
+
+    PROCEDURE "Tool CreateDimension"@1000000009();
+    VAR
+      LcOrgForm@1000000000 : Code[30];
+    BEGIN
+      //Tool CreateDimension
+
+      GrOrgForm.RESET;
+      IF GrOrgForm.FIND('-') THEN BEGIN
+        REPEAT
+          CASE GrOrgForm."Org-Form Type" OF
+            GrOrgForm."Org-Form Type"::Department:
+              BEGIN
+                LcOrgForm := FORMAT(GrOrgForm."Org-Form Type");
+                GrDimCode.RESET;
+                GrDimCode.SETRANGE(GrDimCode."No.",LcOrgForm);
+                IF NOT GrDimCode.FIND('-') THEN BEGIN
+                  GrDimCode.INIT;
+                  GrDimCode."No." := LcOrgForm;
+                  GrDimCode.Description := LcOrgForm;
+                  GrDimCode.Description2 := LcOrgForm;
+                  GrDimCode.DimensionRefOrgFormTV := 1;
+                  GrDimCode.DimensionRefEmployeeTableOpt := 2;
+                  GrDimCode.INSERT;
+                END;
+                GrDimValue.RESET;
+                GrDimValue.SETRANGE(GrDimValue.DimensionCode,LcOrgForm);
+                GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrOrgForm."Org-Form Code");
+                IF NOT GrDimValue.FIND('-') THEN BEGIN
+                  GrDimValue.INIT;
+                  GrDimValue.DimensionCode := LcOrgForm;
+                  GrDimValue.DimensionValue := GrOrgForm."Org-Form Code";
+                  GrDimValue.DimensionDescription := GrOrgForm.Description;
+                  GrDimValue.DimensionDescription2 := PADSTR(GrOrgForm.Description,30);
+                  GrDimValue.INSERT;
+                END;
+              END;
+            GrOrgForm."Org-Form Type"::Division:
+              BEGIN
+                LcOrgForm := FORMAT(GrOrgForm."Org-Form Type");
+                GrDimCode.RESET;
+                GrDimCode.SETRANGE(GrDimCode."No.",LcOrgForm);
+                IF NOT GrDimCode.FIND('-') THEN BEGIN
+                  GrDimCode.INIT;
+                  GrDimCode."No." := LcOrgForm;
+                  GrDimCode.Description := LcOrgForm;
+                  GrDimCode.Description2 := LcOrgForm;
+                  GrDimCode.DimensionRefOrgFormTV := 2;
+                  GrDimCode.INSERT;
+                END;
+                GrDimValue.RESET;
+                GrDimValue.SETRANGE(GrDimValue.DimensionCode,LcOrgForm);
+                GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrOrgForm."Org-Form Code");
+                IF NOT GrDimValue.FIND('-') THEN BEGIN
+                  GrDimValue.INIT;
+                  GrDimValue.DimensionCode := LcOrgForm;
+                  GrDimValue.DimensionValue := GrOrgForm."Org-Form Code";
+                  GrDimValue.DimensionDescription := GrOrgForm.Description;
+                  GrDimValue.DimensionDescription2 := PADSTR(GrOrgForm.Description,30);
+                  GrDimValue.INSERT;
+                END;
+              END;
+            GrOrgForm."Org-Form Type"::Activity:
+              BEGIN
+                LcOrgForm := FORMAT(GrOrgForm."Org-Form Type");
+                GrDimCode.RESET;
+                GrDimCode.SETRANGE(GrDimCode."No.",LcOrgForm);
+                IF NOT GrDimCode.FIND('-') THEN BEGIN
+                  GrDimCode.INIT;
+                  GrDimCode."No." := LcOrgForm;
+                  GrDimCode.Description := LcOrgForm;
+                  GrDimCode.Description2 := LcOrgForm;
+                  GrDimCode.DimensionRefOrgFormTV := 3;
+                  GrDimCode.INSERT;
+                END;
+                GrDimValue.RESET;
+                GrDimValue.SETRANGE(GrDimValue.DimensionCode,LcOrgForm);
+                GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrOrgForm."Org-Form Code");
+                IF NOT GrDimValue.FIND('-') THEN BEGIN
+                  GrDimValue.INIT;
+                  GrDimValue.DimensionCode := LcOrgForm;
+                  GrDimValue.DimensionValue := GrOrgForm."Org-Form Code";
+                  GrDimValue.DimensionDescription := GrOrgForm.Description;
+                  GrDimValue.DimensionDescription2 := PADSTR(GrOrgForm.Description,30);
+                  GrDimValue.INSERT;
+                END;
+              END;
+            GrOrgForm."Org-Form Type"::Company:
+              BEGIN
+                LcOrgForm := FORMAT(GrOrgForm."Org-Form Type");
+                GrDimCode.RESET;
+                GrDimCode.SETRANGE(GrDimCode."No.",LcOrgForm);
+                IF NOT GrDimCode.FIND('-') THEN BEGIN
+                  GrDimCode.INIT;
+                  GrDimCode."No." := LcOrgForm;
+                  GrDimCode.Description := LcOrgForm;
+                  GrDimCode.Description2 := LcOrgForm;
+                  GrDimCode.DimensionRefOrgFormTV := 4;
+                  GrDimCode.INSERT;
+                END;
+                GrDimValue.RESET;
+                GrDimValue.SETRANGE(GrDimValue.DimensionCode,LcOrgForm);
+                GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrOrgForm."Org-Form Code");
+                IF NOT GrDimValue.FIND('-') THEN BEGIN
+                  GrDimValue.INIT;
+                  GrDimValue.DimensionCode := LcOrgForm;
+                  GrDimValue.DimensionValue := GrOrgForm."Org-Form Code";
+                  GrDimValue.DimensionDescription := GrOrgForm.Description;
+                  GrDimValue.DimensionDescription2 := PADSTR(GrOrgForm.Description,30);
+                  GrDimValue.INSERT;
+                END;
+              END;
+            GrOrgForm."Org-Form Type"::"Pay Group":
+              BEGIN
+                LcOrgForm := FORMAT(GrOrgForm."Org-Form Type");
+                GrDimCode.RESET;
+                GrDimCode.SETRANGE(GrDimCode."No.",LcOrgForm);
+                IF NOT GrDimCode.FIND('-') THEN BEGIN
+                  GrDimCode.INIT;
+                  GrDimCode."No." := LcOrgForm;
+                  GrDimCode.Description := LcOrgForm;
+                  GrDimCode.Description2 := LcOrgForm;
+                  GrDimCode.DimensionRefOrgFormTV := 5;
+                  GrDimCode.INSERT;
+                END;
+                GrDimValue.RESET;
+                GrDimValue.SETRANGE(GrDimValue.DimensionCode,LcOrgForm);
+                GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrOrgForm."Org-Form Code");
+                IF NOT GrDimValue.FIND('-') THEN BEGIN
+                  GrDimValue.INIT;
+                  GrDimValue.DimensionCode := LcOrgForm;
+                  GrDimValue.DimensionValue := GrOrgForm."Org-Form Code";
+                  GrDimValue.DimensionDescription := GrOrgForm.Description;
+                  GrDimValue.DimensionDescription2 := PADSTR(GrOrgForm.Description,30);
+                  GrDimValue.INSERT;
+                END;
+              END;
+            GrOrgForm."Org-Form Type"::"Group 1":
+              BEGIN
+                LcOrgForm := FORMAT(GrOrgForm."Org-Form Type");
+                GrDimCode.RESET;
+                GrDimCode.SETRANGE(GrDimCode."No.",LcOrgForm);
+                IF NOT GrDimCode.FIND('-') THEN BEGIN
+                  GrDimCode.INIT;
+                  GrDimCode."No." := LcOrgForm;
+                  GrDimCode.Description := LcOrgForm;
+                  GrDimCode.Description2 := LcOrgForm;
+                  GrDimCode.DimensionRefOrgFormTV := 6;
+                  GrDimCode.INSERT;
+                END;
+                GrDimValue.RESET;
+                GrDimValue.SETRANGE(GrDimValue.DimensionCode,LcOrgForm);
+                GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrOrgForm."Org-Form Code");
+                IF NOT GrDimValue.FIND('-') THEN BEGIN
+                  GrDimValue.INIT;
+                  GrDimValue.DimensionCode := LcOrgForm;
+                  GrDimValue.DimensionValue := GrOrgForm."Org-Form Code";
+                  GrDimValue.DimensionDescription := GrOrgForm.Description;
+                  GrDimValue.DimensionDescription2 := PADSTR(GrOrgForm.Description,30);
+                  GrDimValue.INSERT;
+                END;
+              END;
+            GrOrgForm."Org-Form Type"::"Group 2":
+              BEGIN
+                LcOrgForm := FORMAT(GrOrgForm."Org-Form Type");
+                GrDimCode.RESET;
+                GrDimCode.SETRANGE(GrDimCode."No.",LcOrgForm);
+                IF NOT GrDimCode.FIND('-') THEN BEGIN
+                  GrDimCode.INIT;
+                  GrDimCode."No." := LcOrgForm;
+                  GrDimCode.Description := LcOrgForm;
+                  GrDimCode.Description2 := LcOrgForm;
+                  GrDimCode.DimensionRefOrgFormTV := 7;
+                  GrDimCode.INSERT;
+                END;
+                GrDimValue.RESET;
+                GrDimValue.SETRANGE(GrDimValue.DimensionCode,LcOrgForm);
+                GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrOrgForm."Org-Form Code");
+                IF NOT GrDimValue.FIND('-') THEN BEGIN
+                  GrDimValue.INIT;
+                  GrDimValue.DimensionCode := LcOrgForm;
+                  GrDimValue.DimensionValue := GrOrgForm."Org-Form Code";
+                  GrDimValue.DimensionDescription := GrOrgForm.Description;
+                  GrDimValue.DimensionDescription2 := PADSTR(GrOrgForm.Description,30);
+                  GrDimValue.INSERT;
+                END;
+              END;
+            GrOrgForm."Org-Form Type"::"Group 3":
+              BEGIN
+                LcOrgForm := FORMAT(GrOrgForm."Org-Form Type");
+                GrDimCode.RESET;
+                GrDimCode.SETRANGE(GrDimCode."No.",LcOrgForm);
+                IF NOT GrDimCode.FIND('-') THEN BEGIN
+                  GrDimCode.INIT;
+                  GrDimCode."No." := LcOrgForm;
+                  GrDimCode.Description := LcOrgForm;
+                  GrDimCode.Description2 := LcOrgForm;
+                  GrDimCode.DimensionRefOrgFormTV := 8;
+                  GrDimCode.INSERT;
+                END;
+                GrDimValue.RESET;
+                GrDimValue.SETRANGE(GrDimValue.DimensionCode,LcOrgForm);
+                GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrOrgForm."Org-Form Code");
+                IF NOT GrDimValue.FIND('-') THEN BEGIN
+                  GrDimValue.INIT;
+                  GrDimValue.DimensionCode := LcOrgForm;
+                  GrDimValue.DimensionValue := GrOrgForm."Org-Form Code";
+                  GrDimValue.DimensionDescription := GrOrgForm.Description;
+                  GrDimValue.DimensionDescription2 := PADSTR(GrOrgForm.Description,30);
+                  GrDimValue.INSERT;
+                END;
+              END;
+            END;
+        UNTIL GrOrgForm.NEXT = 0;
+      END;
+      MESSAGE(TgText001);
+    END;
+
+    PROCEDURE "Tool CreateEmployeeDimension"@1000000008();
+    VAR
+      LcNo@1000000000 : Integer;
+    BEGIN
+      //Tool CreateEmployeeDimension
+
+      GrEmployee.RESET;
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          IF GrEmployee."Department No." <> '' THEN BEGIN
+            GrDimCode.RESET;
+            GrDimCode.SETRANGE(GrDimCode.DimensionRefOrgFormTV,1);
+            IF GrDimCode.FIND ('-') THEN BEGIN
+              GrDimValue.RESET;
+              GrDimValue.SETRANGE(GrDimValue.DimensionCode,GrDimCode."No.");
+              GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrEmployee."Department No.");
+              IF GrDimValue.FIND('-') THEN BEGIN
+                GrEmplControl.RESET;
+                GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmployee."No.");
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionCode,GrDimValue.DimensionCode);
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionValue,GrDimValue.DimensionValue);
+                IF GrEmplControl.FIND('-') THEN BEGIN
+                  //do nothing
+                END ELSE BEGIN
+                  GrEmplControl1.RESET;
+                  GrEmplControl1.SETRANGE(GrEmplControl1."Employee No.",GrEmployee."No.");
+                  IF NOT GrEmplControl1.FIND('+') THEN BEGIN
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := 1;
+                    GrEmplControl1.INSERT;
+                  END ELSE BEGIN
+                    LcNo := GrEmplControl1."Line No.";
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := LcNo + 1;
+                    GrEmplControl1.INSERT;
+                  END;
+                  GrEmplControl1.ProcessingType := GrEmplControl1.ProcessingType::"Employee Dimension";
+                  GrEmplControl1.DimensionCode := GrDimValue.DimensionCode;
+                  GrEmplControl1.DimensionValue := GrDimValue.DimensionValue;
+                  GrEmplControl1.DimensionRefEmployeeTableOpt := GrDimCode.DimensionRefEmployeeTableOpt;
+                  GrEmplControl1.DimensionFromDate := GrEmployee."Employment Date";
+                  GrEmplControl1.DimensionToDate := GrEmployee."Leaving Date";
+                  GrEmplControl1.MODIFY;
+                END;
+              END;
+            END;
+          END;
+          IF GrEmployee."Division No." <> '' THEN BEGIN
+            GrDimCode.RESET;
+            GrDimCode.SETRANGE(GrDimCode.DimensionRefOrgFormTV,2);
+            IF GrDimCode.FIND ('-') THEN BEGIN
+              GrDimValue.RESET;
+              GrDimValue.SETRANGE(GrDimValue.DimensionCode,GrDimCode."No.");
+              GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrEmployee."Division No.");
+              IF GrDimValue.FIND('-') THEN BEGIN
+                GrEmplControl.RESET;
+                GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmployee."No.");
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionCode,GrDimValue.DimensionCode);
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionValue,GrDimValue.DimensionValue);
+                IF GrEmplControl.FIND('-') THEN BEGIN
+                  //do nothing
+                END ELSE BEGIN
+                  GrEmplControl1.RESET;
+                  GrEmplControl1.SETRANGE(GrEmplControl1."Employee No.",GrEmployee."No.");
+                  IF NOT GrEmplControl1.FIND('+') THEN BEGIN
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := 1;
+                    GrEmplControl1.INSERT;
+                  END ELSE BEGIN
+                    LcNo := GrEmplControl1."Line No.";
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := LcNo + 1;
+                    GrEmplControl1.INSERT;
+                  END;
+                  GrEmplControl1.ProcessingType := GrEmplControl1.ProcessingType::"Employee Dimension";
+                  GrEmplControl1.DimensionCode := GrDimValue.DimensionCode;
+                  GrEmplControl1.DimensionValue := GrDimValue.DimensionValue;
+                  GrEmplControl1.DimensionRefEmployeeTableOpt := GrDimCode.DimensionRefEmployeeTableOpt;
+                  GrEmplControl1.DimensionFromDate := GrEmployee."Employment Date";
+                  GrEmplControl1.DimensionToDate := GrEmployee."Leaving Date";
+                  GrEmplControl1.MODIFY;
+                END;
+              END;
+            END;
+          END;
+          IF GrEmployee."Activity No." <> '' THEN BEGIN
+            GrDimCode.RESET;
+            GrDimCode.SETRANGE(GrDimCode.DimensionRefOrgFormTV,3);
+            IF GrDimCode.FIND ('-') THEN BEGIN
+              GrDimValue.RESET;
+              GrDimValue.SETRANGE(GrDimValue.DimensionCode,GrDimCode."No.");
+              GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrEmployee."Activity No.");
+              IF GrDimValue.FIND('-') THEN BEGIN
+                GrEmplControl.RESET;
+                GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmployee."No.");
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionCode,GrDimValue.DimensionCode);
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionValue,GrDimValue.DimensionValue);
+                IF GrEmplControl.FIND('-') THEN BEGIN
+                  //do nothing
+                END ELSE BEGIN
+                  GrEmplControl1.RESET;
+                  GrEmplControl1.SETRANGE(GrEmplControl1."Employee No.",GrEmployee."No.");
+                  IF NOT GrEmplControl1.FIND('+') THEN BEGIN
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := 1;
+                    GrEmplControl1.INSERT;
+                  END ELSE BEGIN
+                    LcNo := GrEmplControl1."Line No.";
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := LcNo + 1;
+                    GrEmplControl1.INSERT;
+                  END;
+                  GrEmplControl1.ProcessingType := GrEmplControl1.ProcessingType::"Employee Dimension";
+                  GrEmplControl1.DimensionCode := GrDimValue.DimensionCode;
+                  GrEmplControl1.DimensionValue := GrDimValue.DimensionValue;
+                  GrEmplControl1.DimensionRefEmployeeTableOpt := GrDimCode.DimensionRefEmployeeTableOpt;
+                  GrEmplControl1.DimensionFromDate := GrEmployee."Employment Date";
+                  GrEmplControl1.DimensionToDate := GrEmployee."Leaving Date";
+                  GrEmplControl1.MODIFY;
+                END;
+              END;
+            END;
+          END;
+          IF GrEmployee."Company No." <> '' THEN BEGIN
+            GrDimCode.RESET;
+            GrDimCode.SETRANGE(GrDimCode.DimensionRefOrgFormTV,4);
+            IF GrDimCode.FIND ('-') THEN BEGIN
+              GrDimValue.RESET;
+              GrDimValue.SETRANGE(GrDimValue.DimensionCode,GrDimCode."No.");
+              GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrEmployee."Company No.");
+              IF GrDimValue.FIND('-') THEN BEGIN
+                GrEmplControl.RESET;
+                GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmployee."No.");
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionCode,GrDimValue.DimensionCode);
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionValue,GrDimValue.DimensionValue);
+                IF GrEmplControl.FIND('-') THEN BEGIN
+                  //do nothing
+                END ELSE BEGIN
+                  GrEmplControl1.RESET;
+                  GrEmplControl1.SETRANGE(GrEmplControl1."Employee No.",GrEmployee."No.");
+                  IF NOT GrEmplControl1.FIND('+') THEN BEGIN
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := 1;
+                    GrEmplControl1.INSERT;
+                  END ELSE BEGIN
+                    LcNo := GrEmplControl1."Line No.";
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := LcNo + 1;
+                    GrEmplControl1.INSERT;
+                  END;
+                  GrEmplControl1.ProcessingType := GrEmplControl1.ProcessingType::"Employee Dimension";
+                  GrEmplControl1.DimensionCode := GrDimValue.DimensionCode;
+                  GrEmplControl1.DimensionValue := GrDimValue.DimensionValue;
+                  GrEmplControl1.DimensionRefEmployeeTableOpt := GrDimCode.DimensionRefEmployeeTableOpt;
+                  GrEmplControl1.DimensionFromDate := GrEmployee."Employment Date";
+                  GrEmplControl1.DimensionToDate := GrEmployee."Leaving Date";
+                  GrEmplControl1.MODIFY;
+                END;
+              END;
+            END;
+          END;
+          IF GrEmployee."Pay Group No." <> '' THEN BEGIN
+            GrDimCode.RESET;
+            GrDimCode.SETRANGE(GrDimCode.DimensionRefOrgFormTV,5);
+            IF GrDimCode.FIND ('-') THEN BEGIN
+              GrDimValue.RESET;
+              GrDimValue.SETRANGE(GrDimValue.DimensionCode,GrDimCode."No.");
+              GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrEmployee."Pay Group No.");
+              IF GrDimValue.FIND('-') THEN BEGIN
+                GrEmplControl.RESET;
+                GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmployee."No.");
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionCode,GrDimValue.DimensionCode);
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionValue,GrDimValue.DimensionValue);
+                IF GrEmplControl.FIND('-') THEN BEGIN
+                  //do nothing
+                END ELSE BEGIN
+                  GrEmplControl1.RESET;
+                  GrEmplControl1.SETRANGE(GrEmplControl1."Employee No.",GrEmployee."No.");
+                  IF NOT GrEmplControl1.FIND('+') THEN BEGIN
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := 1;
+                    GrEmplControl1.INSERT;
+                  END ELSE BEGIN
+                    LcNo := GrEmplControl1."Line No.";
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := LcNo + 1;
+                    GrEmplControl1.INSERT;
+                  END;
+                  GrEmplControl1.ProcessingType := GrEmplControl1.ProcessingType::"Employee Dimension";
+                  GrEmplControl1.DimensionCode := GrDimValue.DimensionCode;
+                  GrEmplControl1.DimensionValue := GrDimValue.DimensionValue;
+                  GrEmplControl1.DimensionRefEmployeeTableOpt := GrDimCode.DimensionRefEmployeeTableOpt;
+                  GrEmplControl1.DimensionFromDate := GrEmployee."Employment Date";
+                  GrEmplControl1.DimensionToDate := GrEmployee."Leaving Date";
+                  GrEmplControl1.MODIFY;
+                END;
+              END;
+            END;
+          END;
+          IF GrEmployee."Group No. 1" <> '' THEN BEGIN
+            GrDimCode.RESET;
+            GrDimCode.SETRANGE(GrDimCode.DimensionRefOrgFormTV,6);
+            IF GrDimCode.FIND ('-') THEN BEGIN
+              GrDimValue.RESET;
+              GrDimValue.SETRANGE(GrDimValue.DimensionCode,GrDimCode."No.");
+              GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrEmployee."Group No. 1");
+              IF GrDimValue.FIND('-') THEN BEGIN
+                GrEmplControl.RESET;
+                GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmployee."No.");
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionCode,GrDimValue.DimensionCode);
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionValue,GrDimValue.DimensionValue);
+                IF GrEmplControl.FIND('-') THEN BEGIN
+                  //do nothing
+                END ELSE BEGIN
+                  GrEmplControl1.RESET;
+                  GrEmplControl1.SETRANGE(GrEmplControl1."Employee No.",GrEmployee."No.");
+                  IF NOT GrEmplControl1.FIND('+') THEN BEGIN
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := 1;
+                    GrEmplControl1.INSERT;
+                  END ELSE BEGIN
+                    LcNo := GrEmplControl1."Line No.";
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := LcNo + 1;
+                    GrEmplControl1.INSERT;
+                  END;
+                  GrEmplControl1.ProcessingType := GrEmplControl1.ProcessingType::"Employee Dimension";
+                  GrEmplControl1.DimensionCode := GrDimValue.DimensionCode;
+                  GrEmplControl1.DimensionValue := GrDimValue.DimensionValue;
+                  GrEmplControl1.DimensionRefEmployeeTableOpt := GrDimCode.DimensionRefEmployeeTableOpt;
+                  GrEmplControl1.DimensionFromDate := GrEmployee."Employment Date";
+                  GrEmplControl1.DimensionToDate := GrEmployee."Leaving Date";
+                  GrEmplControl1.MODIFY;
+                END;
+              END;
+            END;
+          END;
+          IF GrEmployee."Group No. 2" <> '' THEN BEGIN
+            GrDimCode.RESET;
+            GrDimCode.SETRANGE(GrDimCode.DimensionRefOrgFormTV,7);
+            IF GrDimCode.FIND ('-') THEN BEGIN
+              GrDimValue.RESET;
+              GrDimValue.SETRANGE(GrDimValue.DimensionCode,GrDimCode."No.");
+              GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrEmployee."Group No. 2");
+              IF GrDimValue.FIND('-') THEN BEGIN
+                GrEmplControl.RESET;
+                GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmployee."No.");
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionCode,GrDimValue.DimensionCode);
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionValue,GrDimValue.DimensionValue);
+                IF GrEmplControl.FIND('-') THEN BEGIN
+                  //do nothing
+                END ELSE BEGIN
+                  GrEmplControl1.RESET;
+                  GrEmplControl1.SETRANGE(GrEmplControl1."Employee No.",GrEmployee."No.");
+                  IF NOT GrEmplControl1.FIND('+') THEN BEGIN
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := 1;
+                    GrEmplControl1.INSERT;
+                  END ELSE BEGIN
+                    LcNo := GrEmplControl1."Line No.";
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := LcNo + 1;
+                    GrEmplControl1.INSERT;
+                  END;
+                  GrEmplControl1.ProcessingType := GrEmplControl1.ProcessingType::"Employee Dimension";
+                  GrEmplControl1.DimensionCode := GrDimValue.DimensionCode;
+                  GrEmplControl1.DimensionValue := GrDimValue.DimensionValue;
+                  GrEmplControl1.DimensionRefEmployeeTableOpt := GrDimCode.DimensionRefEmployeeTableOpt;
+                  GrEmplControl1.DimensionFromDate := GrEmployee."Employment Date";
+                  GrEmplControl1.DimensionToDate := GrEmployee."Leaving Date";
+                  GrEmplControl1.MODIFY;
+                END;
+              END;
+            END;
+          END;
+          IF GrEmployee."Group No. 3" <> '' THEN BEGIN
+            GrDimCode.RESET;
+            GrDimCode.SETRANGE(GrDimCode.DimensionRefOrgFormTV,8);
+            IF GrDimCode.FIND ('-') THEN BEGIN
+              GrDimValue.RESET;
+              GrDimValue.SETRANGE(GrDimValue.DimensionCode,GrDimCode."No.");
+              GrDimValue.SETRANGE(GrDimValue.DimensionValue,GrEmployee."Group No. 3");
+              IF GrDimValue.FIND('-') THEN BEGIN
+                GrEmplControl.RESET;
+                GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmployee."No.");
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionCode,GrDimValue.DimensionCode);
+                GrEmplControl.SETRANGE(GrEmplControl.DimensionValue,GrDimValue.DimensionValue);
+                IF GrEmplControl.FIND('-') THEN BEGIN
+                  //do nothing
+                END ELSE BEGIN
+                  GrEmplControl1.RESET;
+                  GrEmplControl1.SETRANGE(GrEmplControl1."Employee No.",GrEmployee."No.");
+                  IF NOT GrEmplControl1.FIND('+') THEN BEGIN
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := 1;
+                    GrEmplControl1.INSERT;
+                  END ELSE BEGIN
+                    LcNo := GrEmplControl1."Line No.";
+                    GrEmplControl1.INIT;
+                    GrEmplControl1."Employee No." := GrEmployee."No.";
+                    GrEmplControl1."Line No." := LcNo + 1;
+                    GrEmplControl1.INSERT;
+                  END;
+                  GrEmplControl1.ProcessingType := GrEmplControl1.ProcessingType::"Employee Dimension";
+                  GrEmplControl1.DimensionCode := GrDimValue.DimensionCode;
+                  GrEmplControl1.DimensionValue := GrDimValue.DimensionValue;
+                  GrEmplControl1.DimensionRefEmployeeTableOpt := GrDimCode.DimensionRefEmployeeTableOpt;
+                  GrEmplControl1.DimensionFromDate := GrEmployee."Employment Date";
+                  GrEmplControl1.DimensionToDate := GrEmployee."Leaving Date";
+                  GrEmplControl1.MODIFY;
+                END;
+              END;
+            END;
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+      MESSAGE(TgText001);
+    END;
+
+    PROCEDURE "Tool CallSyncEmplFieldLineWorkflow"@1000000006();
+    BEGIN
+      //Tool CallSyncEmplFieldLineWorkflow
+
+      GrSetupTM.GET('1');
+
+      IF GrSetupTM.SyncEmplFieldLineWorkflow > 0 THEN BEGIN
+        GrEmployee.RESET;
+        IF GrEmployee.FIND('-') THEN BEGIN
+          REPEAT
+            GrEmplControlAdditive.RESET;
+            GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+            IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+              REPEAT
+                IF (GrEmplControlAdditive.ProcessingType = GrEmplControlAdditive.ProcessingType::"Employee Relation Matrix") AND
+                   (GrEmplControlAdditive.EmployeeNoRelated <> '') THEN BEGIN
+                  IF (GrEmplControlAdditive.EmployeeStructureType = GrEmplControlAdditive.EmployeeStructureType::"Subordinate of") OR
+                     (GrEmplControlAdditive.EmployeeStructureType = GrEmplControlAdditive.EmployeeStructureType::"Stand-In of") THEN BEGIN
+                    IF GrEmplControlAdditive.SyncEmplFieldLineWorkflow = 0 THEN BEGIN
+                      GrEmplControlAdditive.SyncEmplFieldLineWorkflow := GrSetupTM.SyncEmplFieldLineWorkflow;
+                      GrEmplControlAdditive.MODIFY;
+                    END;
+                  END;
+                END;
+              UNTIL GrEmplControlAdditive.NEXT = 0;
+            END;
+            GuApplServices.EmployeeFieldLineSync(GrEmployee."No.");
+          UNTIL GrEmployee.NEXT = 0;
+        END;
+      END;
+      MESSAGE(TgText001);
+    END;
+
+    PROCEDURE "Tool F"@1000000005();
+    BEGIN
+    END;
+
+    PROCEDURE "Tool G"@1000000004();
+    BEGIN
+    END;
+
+    PROCEDURE "Tool H"@1000000002();
+    BEGIN
+    END;
+
+    PROCEDURE "Tool I"@1000000001();
+    BEGIN
+    END;
+
+    PROCEDURE "Tool J"@1000000010();
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

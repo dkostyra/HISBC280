@@ -1,0 +1,49 @@
+OBJECT Table 50037 Barcode flag
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVSECM14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Barcodevormerkung;
+               ENU=Barcode flag];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Barcode             ;Code20        ;CaptionML=[DEU=Barcode;
+                                                              ENU=Barcode] }
+    { 2   ;   ;SessionID           ;Integer       ;CaptionML=[DEU=SessionID;
+                                                              ENU=SessionID] }
+    { 10  ;   ;TableID             ;Integer       ;CaptionML=[DEU=TableID;
+                                                              ENU=TableID] }
+    { 11  ;   ;Position            ;Text250       ;CaptionML=[DEU=Position;
+                                                              ENU=Position] }
+    { 20  ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Erstellungsdatum;
+                                                              ENU=Creation Date] }
+  }
+  KEYS
+  {
+    {    ;Barcode,SessionID                       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-26  stw                  Created for ECM Bridge
+    }
+    END.
+  }
+}
+

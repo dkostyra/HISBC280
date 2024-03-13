@@ -1,0 +1,82 @@
+OBJECT Page 14123559 ES Company Group Line FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mandantengruppenzeilen;
+               ENU=Company Group Lines];
+    ApplicationArea=#All;
+    SourceTable=Table14123531;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520016;1 ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Offen;
+                                 ENU=Open];
+                      ApplicationArea=#ALL;
+                      Image=View;
+                      OnAction=BEGIN
+                                 OpenForm;
+                               END;
+                                }
+      { 1240520017;1 ;Action    ;
+                      CaptionML=[DEU=&Mandant Verwendung;
+                                 ENU=&Company Where-Used];
+                      ApplicationArea=#ALL;
+                      Image=Where-Used;
+                      OnAction=BEGIN
+                                 CompanyWhereUsed;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Company Group ID";
+                Visible=FALSE;
+                ImplicitType=Code30 }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Company Name";
+                ImplicitType=Text30 }
+
+    { 1240520001;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Company Exists";
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+
+    PROCEDURE OpenForm@1240520008();
+    VAR
+      ESCompanyGroupLine@1240520008 : Record 14123531;
+    BEGIN
+      ESCompanyGroupLine := Rec;
+      ESCompanyGroupLine.COPYFILTERS(Rec);
+      PAGE.RUN(0,ESCompanyGroupLine);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,749 @@
+OBJECT Page 5050279 CRK Account Check-Up
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.09.22;
+    Time=12:00:00;
+    Version List=CRK10.13.03.07,PSA13.00.10;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=RK-Abrechnungskontrolle;
+               ENU=TE-Account Check-Up];
+    InsertAllowed=No;
+    SourceTable=Table5050256;
+    DataCaptionFields=Account No.;
+    PageType=List;
+    AutoSplitKey=No;
+    RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Berichte,Dokumente,Belegzeile,Funktion;
+                                ENU=New,Process,Report,Documents,Part Account Line,Function];
+    OnOpenPage=BEGIN
+                 //Returncode Warranty
+                 //1 no filter
+                 //2 Employee
+                 // 3 Calculate warranty employee
+                 // 4 calculate warranty group
+
+                 IF NOT Proof THEN BEGIN
+                   FILTERGROUP(2);
+                   CASE TEEmployee.AuthorizationAccAndEntry(Employee2,"Account Group Filter") OF
+                      2: SETRANGE("Employee No.",Employee2);
+                      3: SETRANGE("Employee Authorization",TRUE);
+                      4: SETRANGE("Group Authorization",TRUE);
+                   END;
+                   FILTERGROUP(0);
+                   SETFILTER("Account Group Filter","Account Group Filter");
+                   CALCFIELDS("Group Authorization");
+                   CALCFIELDS("Employee Authorization");
+                 END ELSE BEGIN
+                   FILTERGROUP(2);
+                   SETRANGE("Account No.", TravelNo);
+                   FILTERGROUP(0);
+                 END;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       TEAccount.GET("Account No.");
+                       IF TETravel.GET("Account No.","Part Account No.") THEN BEGIN
+                         Accountstext := STRSUBSTNO(Text000,
+                                            TEAccount.Name,TEAccount.Description,
+                                            TEAccount."Period Start Date",TEAccount."Period Final Date");
+                         Traveltext := STRSUBSTNO(Text001,
+                                      TETravel.Type,TETravel."Travel No.",TETravel."Travel-Purpose",
+                                      TETravel."Departure Date",FORMAT(TETravel."Departure Time",5),
+                                      TETravel."Arrival Date",FORMAT(TETravel."Arrival Time",5));
+                       END;
+
+                       PartAccountLineHooks.GetPayTypesAndMCertificate(Rec,"M-Certificate",PayTypeTaxRegular,PayTypeTaxRegularReverse,PayTypeTaxFlat,PayTypeTaxFlatReverse,PayTypeCertificate,PayTypeCertificateReverse);
+                       ShowShortcutDimCode(Shortcutdimcode);
+                       CALCFIELDS(HasEntertainmentEntry);
+                       EntertainmentDocExists := HasEntertainmentEntry;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           CALCFIELDS(NoOfDocuments);
+                           OneDocumentAvailable := NoOfDocuments = 1;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 33      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Teilabrechnung;
+                                 ENU=&Part-Account] }
+      { 69      ;2   ;Action    ;
+                      CaptionML=[DEU=&Aufteilung;
+                                 ENU=&Allocation];
+                      ApplicationArea=#All;
+                      Image=Allocations;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 ShowJobSplitting;
+                               END;
+                                }
+      { 1113400021;2 ;Action    ;
+                      Name=CustomerGifts;
+                      CaptionML=[DEU=Bewirtungsbeleg/ Kundengeschenke;
+                                 ENU=Entertainment / Gifts];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=DepositSlip;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 PartAccountLineHooks.StartEntertainmentEntry(Rec);
+                               END;
+                                }
+      { 1113400006;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 1113400008;2 ;Action    ;
+                      CaptionML=[DEU=&Dimensionen neukalkulieren;
+                                 ENU=&Recalculate Dimensions];
+                      ApplicationArea=#All;
+                      Image=Dimensions;
+                      PromotedCategory=Category6;
+                      OnAction=VAR
+                                 RKZeile@1000000000 : Record 5050256;
+                               BEGIN
+                                 RKZeile.RESET;
+                                 RKZeile.SETRANGE(RKZeile."Account No.","Account No.");
+                                 IF RKZeile.FIND('-') THEN
+                                    REPEAT
+                                      RKZeile.VALIDATE("Shortcut Dimension 1 Code");
+                                      RKZeile.VALIDATE("Shortcut Dimension 2 Code");
+                                    UNTIL RKZeile.NEXT = 1;
+                               END;
+                                }
+      { 1113400022;1 ;ActionGroup;
+                      CaptionML=[DEU=Dokumente;
+                                 ENU=Documents] }
+      { 1113400019;2 ;Action    ;
+                      AccessByPermission=TableData 5050369=R;
+                      CaptionML=[DEU=Dokumente verwalten;
+                                 ENU=Manage Documents];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ElectronicDoc;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 Rec.DrillDownNoOfDocuments();
+                               END;
+                                }
+      { 1113400027;2 ;Action    ;
+                      Name=Dokument anzeigen;
+                      ShortCutKey=Shift+Ctrl+S;
+                      CaptionML=[DEU=Dokument anzeigen;
+                                 ENU=Show Document];
+                      ToolTipML=[DEU=Ist zur Zeile ein Dokument vorhanden, kann dieses Åber diesen MenÅpunkt direkt angezeigt werden. Ist mehr als ein Dokument vorhanden, Dokument bitte Åber den MenÅpunkt "Dokumente verwalten" anzeigen.;
+                                 ENU=If only one document exists for this line, you can show this document directly with this menuitem. If there are more than one document, please show document with menuitem "Manage documents".];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=OneDocumentAvailable;
+                      PromotedIsBig=Yes;
+                      Image=ViewJob;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 DocScanHook.ShowDocumentPartAccLine(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Part Account No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Line No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Voucher No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 10  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Voucher Type";
+                Editable=TRUE;
+                ImplicitType=Code20 }
+
+    { 12  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 1113400028;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="External Document-No.";
+                Visible=FALSE;
+                ImplicitType=Code35 }
+
+    { 52  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Country Code";
+                ImplicitType=Code10 }
+
+    { 14  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 16  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Time From";
+                Visible=FALSE;
+                ImplicitType=Time }
+
+    { 18  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Time Until";
+                Visible=FALSE;
+                ImplicitType=Time }
+
+    { 22  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr=Quantity;
+                ImplicitType=Decimal }
+
+    { 25  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr=Amount;
+                ImplicitType=Decimal }
+
+    { 20  ;2   ;Field     ;
+                AssistEdit=Yes;
+                ApplicationArea=#ALL;
+                SourceExpr="Currency Code";
+                OnAssistEdit=BEGIN
+                               ChangeExchangeRate.SetParameter("Currency Code","Currency Factor",Date);
+                               IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN BEGIN
+                                 VALIDATE("Currency Factor",ChangeExchangeRate.GetParameter);
+                                 CurrPage.UPDATE;
+                               END;
+                               CLEAR(ChangeExchangeRate);
+                             END;
+
+                ImplicitType=Code10 }
+
+    { 1113400016;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Currency Factor";
+                ImplicitType=Decimal }
+
+    { 9   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Total Amount (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 28  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="G/L Account";
+                ImplicitType=Code20 }
+
+    { 34  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Post Type";
+                Visible=false;
+                ImplicitType=Option }
+
+    { 36  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Business Posting Group";
+                ImplicitType=Code20 }
+
+    { 38  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="VAT Business Posting Group";
+                ImplicitType=Code20 }
+
+    { 40  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Product Posting Group";
+                ImplicitType=Code20 }
+
+    { 42  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="VAT Product Posting Group";
+                ImplicitType=Code20 }
+
+    { 44  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="VAT %";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1113400004;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Post G/L Account";
+                ImplicitType=Option }
+
+    { 46  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Shortcut Dimension 1 Code";
+                ImplicitType=Code20 }
+
+    { 48  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Shortcut Dimension 2 Code";
+                ImplicitType=Code20 }
+
+    { 1113400017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Company;
+                ImplicitType=Text30 }
+
+    { 1113400012;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Shortcutdimcode[3];
+                CaptionClass='1,2,3';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(3,Shortcutdimcode[3]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(3,Shortcutdimcode[3]);
+                         END;
+                          }
+
+    { 1113400011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Shortcutdimcode[4];
+                CaptionClass='1,2,4';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(4,Shortcutdimcode[4]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(4,Shortcutdimcode[4]);
+                         END;
+                          }
+
+    { 1113400010;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Shortcutdimcode[5];
+                CaptionClass='1,2,5';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(5,Shortcutdimcode[5]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(5,Shortcutdimcode[5]);
+                         END;
+                          }
+
+    { 1113400009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Shortcutdimcode[6];
+                CaptionClass='1,2,6';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(6,Shortcutdimcode[6]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(6,Shortcutdimcode[6]);
+                         END;
+                          }
+
+    { 1113400007;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Shortcutdimcode[7];
+                CaptionClass='1,2,7';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(7,Shortcutdimcode[7]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(7,Shortcutdimcode[7]);
+                         END;
+                          }
+
+    { 1113400005;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Shortcutdimcode[8];
+                CaptionClass='1,2,8';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(8,Shortcutdimcode[8]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(8,Shortcutdimcode[8]);
+                         END;
+                          }
+
+    { 1113400002;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Offset-Account-Type";
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 1113400000;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Offset-Account";
+                ImplicitType=Code20 }
+
+    { 50  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Job No./Customer";
+                ImplicitType=Code20 }
+
+    { 1113400018;2;Field  ;
+                ApplicationArea=#ALL;
+                Description=PSA Visible Enabled FALSE;
+                SourceExpr="Job Task Code";
+                Visible=FALSE;
+                Enabled=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025850;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                Description=PSA New;
+                SourceExpr="Work Package Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025851;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                Description=PSA New;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code30 }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                Description=PSA New;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                Description=PSA New;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 54  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Resource No.";
+                Visible=false;
+                ImplicitType=Code20 }
+
+    { 56  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Account State";
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 58  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Paid By";
+                ImplicitType=Option }
+
+    { 62  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Amount (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1113400001;2;Field  ;
+                Name=<Voucher Amount>;
+                CaptionML=[DEU=Belegsumme;
+                           ENU=Total Document Amount];
+                ApplicationArea=#ALL;
+                SourceExpr="Voucher Amount";
+                Visible=false;
+                ImplicitType=Decimal }
+
+    { 1113400003;2;Field  ;
+                Name=<Reason Code>;
+                CaptionML=[DEU=Ursachencode;
+                           ENU=Fault Code];
+                ApplicationArea=#ALL;
+                SourceExpr="Reason Code";
+                Visible=false;
+                ImplicitType=Code10 }
+
+    { 64  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Paid Amount (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 66  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Tax Free Amount (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 27  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Liable To Tax";
+                ImplicitType=Boolean }
+
+    { 1113400013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Total Liable Tax (LCY)";
+                ImplicitType=Decimal }
+
+    { 1113400015;2;Field  ;
+                CaptionML=[DEU=M-Bescheinigung;
+                           ENU=M-Certificate];
+                ApplicationArea=#ALL;
+                SourceExpr="M-Certificate";
+                Editable=false }
+
+    { 74  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Total Paid Amount (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 76  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Total Taxfree Amount (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 78  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Total Charged Job Amount (LCY)";
+                Editable=TRUE;
+                ImplicitType=Decimal }
+
+    { 82  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr=Duration;
+                Visible=false;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1113400035;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Pay Type";
+                Visible=false;
+                ImplicitType=Code20 }
+
+    { 1113400034;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Pay Type Reverse";
+                Visible=false;
+                ImplicitType=Code20 }
+
+    { 1113400032;2;Field  ;
+                CaptionML=[DEU=Lohnart Steuer Pauschal;
+                           ENU=Pay Type Tax Flat];
+                ApplicationArea=#ALL;
+                SourceExpr=PayTypeTaxFlat;
+                Visible=false;
+                Editable=false;
+                ImplicitType=Code20 }
+
+    { 1113400033;2;Field  ;
+                CaptionML=[DEU=Lohnart Steuer Pauschal Storno;
+                           ENU=Pay Type Tax Flat Reverse];
+                ApplicationArea=#ALL;
+                SourceExpr=PayTypeTaxFlatReverse;
+                Visible=false;
+                Editable=false;
+                ImplicitType=Code20 }
+
+    { 1113400031;2;Field  ;
+                CaptionML=[DEU=Lohnart Steuer Normal;
+                           ENU=Pay Type Tax Regular];
+                ApplicationArea=#ALL;
+                SourceExpr=PayTypeTaxRegular;
+                Visible=false;
+                Editable=false;
+                ImplicitType=Code20 }
+
+    { 1113400030;2;Field  ;
+                CaptionML=[DEU=Lohnart Steuer Normal Storno;
+                           ENU=Pay Type Tax Regular Reverse];
+                ApplicationArea=#ALL;
+                SourceExpr=PayTypeTaxRegularReverse;
+                Visible=false;
+                Editable=false;
+                ImplicitType=Code20 }
+
+    { 1113400029;2;Field  ;
+                CaptionML=[DEU=Lohnart Bescheinigung;
+                           ENU=Pay Type Certificate];
+                ApplicationArea=#ALL;
+                SourceExpr=PayTypeCertificate;
+                Visible=false;
+                Editable=false;
+                ImplicitType=Code20 }
+
+    { 1113400014;2;Field  ;
+                CaptionML=[DEU=Lohnart Bescheinigung Storno;
+                           ENU=Pay Type Certificate Reverse];
+                ApplicationArea=#ALL;
+                SourceExpr=PayTypeCertificateReverse;
+                Visible=false;
+                Editable=false;
+                ImplicitType=Code20 }
+
+    { 84  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Last Date Modified";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 86  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Modified By";
+                Editable=FALSE;
+                ImplicitType=Code50 }
+
+    { 88  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="VAT Amount";
+                ImplicitType=Decimal }
+
+    { 90  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="VAT Amount (LCY)";
+                ImplicitType=Decimal }
+
+    { 92  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Total Amount";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1113400023;2;Field  ;
+                CaptionML=[DEU=Dokument vorhanden;
+                           ENU=Document uploaded];
+                ApplicationArea=#ALL;
+                SourceExpr=NoOfDocuments;
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 1113400020;2;Field  ;
+                CaptionML=[DEU=Bewirtungsbeleg / Kundengeschenke;
+                           ENU=Entertainement / Cursomer Gifts];
+                ApplicationArea=#ALL;
+                SourceExpr=EntertainmentDocExists;
+                ImplicitType=Boolean }
+
+    { 1113400024;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=HasSplitting;
+                ImplicitType=Boolean }
+
+    { 8   ;1   ;Group      }
+
+    { 100 ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr=Accountstext;
+                Editable=FALSE;
+                ImplicitType=Text120 }
+
+    { 101 ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr=Traveltext;
+                Editable=FALSE;
+                ImplicitType=Text120 }
+
+    { 1113400026;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1113400025;1;Part   ;
+                ApplicationArea=#All;
+                SubPageLink=Account No.=FIELD(Account No.),
+                            Part Account No.=FIELD(Part Account No.),
+                            Line No.=FIELD(Line No.);
+                PagePartID=Page5050358;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      Text000@1004 : TextConst 'DEU=%1, %2, von %3 bis %4;ENU=%1, %2, from %3 until %4';
+      Text001@1005 : TextConst 'DEU=%1 %2 %3 von %4 %5 bis %6 %7;ENU=%1 %2 %3 from %4 %5 until %6 %7';
+      TESetup@1113400011 : Record 5050253;
+      TEEmployee@1113400002 : Record 5050250;
+      TEAccount@1002 : Record 5050254;
+      TETravel@1003 : Record 5050255;
+      TEVouchtype@1113400008 : Record 5050251;
+      TELine@1113400015 : Record 5050256;
+      TELineTemp@1113400014 : TEMPORARY Record 5050256;
+      TEPartAccount@1113400017 : Record 5050255;
+      PartAccountLineHooks@1113400019 : Codeunit 5050275;
+      DocScanHook@1113400020 : Codeunit 5050269;
+      ChangeExchangeRate@1113400006 : Page 511;
+      Employee2@1113400003 : Code[20];
+      TravelNo@1113400005 : Code[20];
+      Accountstext@1113400001 : Text[120];
+      Traveltext@1113400000 : Text[120];
+      Proof@1113400004 : Boolean;
+      Shortcutdimcode@1113400007 : ARRAY [8] OF Code[20];
+      PayTypeTaxRegular@1113400024 : Code[20];
+      PayTypeTaxRegularReverse@1113400023 : Code[20];
+      PayTypeTaxFlat@1113400022 : Code[20];
+      PayTypeTaxFlatReverse@1113400021 : Code[20];
+      PayTypeCertificate@1113400010 : Code[20];
+      PayTypeCertificateReverse@1113400009 : Code[20];
+      "M-Certificate"@1113400012 : Boolean;
+      Employee@1113400016 : Code[20];
+      EntertainmentDocExists@1113400018 : Boolean;
+      OneDocumentAvailable@1113400013 : Boolean;
+
+    PROCEDURE ShowJobSplitting@1113400003();
+    BEGIN
+      ShowSplitting(Rec);
+    END;
+
+    PROCEDURE SetProof@1113400006(pTravelNo@1113400000 : Code[20]);
+    BEGIN
+      Proof := TRUE;
+      TravelNo := pTravelNo;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      CRK Account CheckUp
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-05-31  stw  2237         Add Work Package, Phase/Task/Step Code
+    }
+    END.
+  }
+}
+

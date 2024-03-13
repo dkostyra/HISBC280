@@ -1,0 +1,1169 @@
+OBJECT Page 5025850 Job-Time Journal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.08.20;
+    Time=12:00:00;
+    Version List=PSA14.00.30;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektzeit Buch.-Blatt;
+               ENU=Job Time Journal];
+    ApplicationArea=#KVSPSABasic;
+    SaveValues=Yes;
+    SourceTable=Table5025850;
+    DelayedInsert=Yes;
+    DataCaptionFields=Journal Batch Name;
+    PageType=Worksheet;
+    UsageCategory=Tasks;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             BalanceVisible := TRUE;
+
+             // Start psa58.dos
+             EditableFields;
+             // stop psa58.dos
+           END;
+
+    OnOpenPage=BEGIN
+                 OpenedFromBatch := ("Journal Batch Name" <> '') AND ("Journal Template Name" = '');
+                 IF OpenedFromBatch THEN BEGIN
+                   CurrentJnlBatchName := "Journal Batch Name";
+                   TIMEJournalBatchManagement.OpenJnl(CurrentJnlBatchName,Rec);
+                   // START PSA072.stw
+                   TIMEJournalBatchManagement.CheckJournalUser(Rec,CurrentJnlBatchName);
+                   // STOP PSA072.stw
+                   EXIT;
+                 END;
+
+                 TIMEJournalBatchManagement.TemplateSelection(PAGE::"Job-Time Journal",FALSE,Rec,JnlSelected);
+                 IF NOT JnlSelected THEN
+                   ERROR('');
+
+                 // START PSA072.stw
+                 TIMEJournalBatchManagement.CheckJournalUser(Rec,CurrentJnlBatchName);
+                 // STOP PSA072.stw
+
+                 TIMEJournalBatchManagement.OpenJnl(CurrentJnlBatchName,Rec);
+
+                 // START PSA069.stw
+                 NoTimeFieldsEditable := NOT IsTVTimeNecessary;
+                 // STOP PSA069.stw
+                 //start psa080.tst
+                 IF EVASetup.GET THEN
+                   CASE EVASetup."Progress Method" OF
+                     EVASetup."Progress Method"::"0/100":
+                       BEGIN
+                         EditableProgress := FALSE;
+                         Show25erProgress := FALSE;
+                       END;
+                     EVASetup."Progress Method"::"20/80":
+                       BEGIN
+                         EditableProgress := FALSE;
+                         Show25erProgress := FALSE;
+                       END;
+                     EVASetup."Progress Method"::"50/50":
+                       BEGIN
+                         EditableProgress := FALSE;
+                         Show25erProgress := FALSE;
+                       END;
+                     EVASetup."Progress Method"::"25er":
+                       BEGIN
+                         EditableProgress := FALSE;
+                         Show25erProgress := TRUE;
+                       END;
+                     EVASetup."Progress Method"::manual:
+                       BEGIN
+                         EditableProgress := TRUE;
+                         Show25erProgress := FALSE;
+                       END;
+                   END
+                 ELSE BEGIN
+                   EditableProgress := TRUE;
+                   Show25erProgress := FALSE;
+                 END;
+                 //Stop psa080.tst
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       TIMEJournalBatchManagement.GetNames(Rec,JobDescription,AccName,JobResponsiblePerson);
+
+                       // START PSA082.stw
+                       GetText(CustomerTextData,InternalTextData);
+                       // STOP PSA082.stw
+                     END;
+
+    OnNewRecord=BEGIN
+                  SetUpNewLine(xRec);
+                  // START PSA069.stw
+                  UpdateBalance(FALSE);
+                  // STOP PSA069.stw
+                  // Start psa57.dos
+                  EditableFields;
+                  // stop psa57.dos
+                  // START PSA073.stw
+                  TIMEJournalBatchManagement.GetNames(Rec,JobDescription,AccName,JobResponsiblePerson);
+                  // STOP PSA003.stw
+
+                  // START PSA082.stw
+                  CLEAR(CustomerTextData);
+                  CLEAR(InternalTextData);
+                  // STOP PSA082.stw
+                END;
+
+    OnInsertRecord=BEGIN
+                     // START PSA082.stw
+                     TESTFIELD("Line No.");
+                     ValidateText(CustomerTextData,TRUE);
+                     ValidateText(InternalTextData,FALSE);
+                     // STOP PSA082.stw
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           // START PSA069.stw
+                           UpdateBalance(FALSE);
+                           // STOP PSA069.stw
+                           // START PSA069.stw
+                           TimeMandatory := IsTVTimeNecessary;
+                           // STOP PSA069.stw
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5025912 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025874 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Pro&jekt;
+                                 ENU=&Job];
+                      Image=Job }
+      { 5025878 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Projektkarte;
+                                 ENU=Job Card];
+                      ToolTipML=[DEU=ôffnet das in der aktuellen Zeile angegebene Projekt.;
+                                 ENU=Opens the job of the current line.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 88;
+                      RunPageLink=No.=FIELD(Job No.);
+                      Image=EditLines }
+      { 5025879 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Ledger E&ntries];
+                      ToolTipML=[DEU=ôffnet die Projektposten zu diesem Projekt.;
+                                 ENU=Opens the job ledger entries of the current job.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 92;
+                      RunPageView=SORTING(Job No.,Posting Date);
+                      RunPageLink=Job No.=FIELD(Job No.);
+                      Image=JobLedger }
+      { 5025870 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Ressourcen;
+                                 ENU=&Resourcen];
+                      Image=Resource }
+      { 5025872 ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcenkarte;
+                                 ENU=Resource Card];
+                      ToolTipML=[DEU=ôffnet die Ressourcenkarte dieser Ressource.;
+                                 ENU=Opens the resource card of the current resource.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 76;
+                      RunPageLink=No.=FIELD(Resource No.);
+                      Image=EditLines }
+      { 5025873 ;2   ;Action    ;
+                      CaptionML=[DEU=Zeit&posten;
+                                 ENU=&Time Ledger Entries];
+                      ToolTipML=[DEU=ôffnet die Zeitposten dieser Ressource.;
+                                 ENU=Opens the time ledger entries of the current resource.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5025854;
+                      RunPageView=SORTING(Resource No.,Posting Date);
+                      RunPageLink=Resource No.=FIELD(Resource No.);
+                      Image=JobLedger }
+      { 5025856 ;2   ;Action    ;
+                      CaptionML=[DEU=Budgetaufgaben (offene);
+                                 ENU=Budget To-Do (open)];
+                      ToolTipML=[DEU=ôffnet die noch offenen Budgetaufgaben fÅr diese Ressource.;
+                                 ENU=Opens the open budget to-dos of the current resource.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026287;
+                      RunPageView=SORTING(Type,No.,Active,Requisition,Starting Date);
+                      RunPageLink=Type=CONST(Resource),
+                                  No.=FIELD(Resource No.),
+                                  Active=CONST(Yes),
+                                  Status=FILTER(Not Started|In Progress);
+                      Promoted=Yes;
+                      Image=ReservationLedger;
+                      PromotedCategory=Process }
+      { 5025893 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 5025894 ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen kînnen, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 // START PSA058.stw
+                                 ShowDimensions;
+                                 // STOP PSA058.stw
+                               END;
+                                }
+      { 5025895 ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Dient zum Anzeigen oder Erstellen von Arbeitszeitbemerkungen.;
+                                 ENU=View or create comments.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=New;
+                      OnAction=BEGIN
+                                 ShowLineComments;
+                               END;
+                                }
+      { 5025913 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025880 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 5025881 ;2   ;Action    ;
+                      CaptionML=[DEU=&Arbeitspaket holen;
+                                 ENU=Get &Work Package];
+                      ToolTipML=[DEU=Zuweisung einer Leistung zu einem Arbeitspaket oder Projektaufgabe (abhÑngig von der Projekteinrichtung) aus dem aktiven Projektstrukturplan.;
+                                 ENU=Assignment to a work package or job to-do (depending on job setting) of the active Project structure plan.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=TransferToLines;
+                      OnAction=BEGIN
+                                 //start psa39.mr
+                                 GetWP;
+                                 //stop psa39.mr
+                               END;
+                                }
+      { 5025875 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&osting] }
+      { 5025888 ;2   ;Action    ;
+                      ShortCutKey=F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&ost];
+                      ToolTipML=[DEU=Bucht die erfassten Zeiten als Projektzeitposten oder direkt als Projektposten (abhÑngig von der Projektmoduleinrichtung).;
+                                 ENU=Posts the registered times as job time ledger or directly as job ledger (depending on the job modul setting).];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostOrder;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CODEUNIT.RUN(CODEUNIT::"Job-Time Jnl.-Post",Rec);
+                                 CurrentJnlBatchName := GETRANGEMAX("Journal Batch Name");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025911;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025892;1;Field     ;
+                Lookup=Yes;
+                CaptionML=[DEU=Buch.-Blattname;
+                           ENU=Journal Batch];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=CurrentJnlBatchName;
+                OnValidate=BEGIN
+                             TIMEJournalBatchManagement.CheckName(CurrentJnlBatchName,Rec);
+                             // START PSA069.stw
+                             CurrPage.SAVERECORD;
+                             TIMEJournalBatchManagement.SetName(CurrentJnlBatchName,Rec);
+                             CurrPage.UPDATE(FALSE);
+                             // STOP PSA069.stw
+                           END;
+
+                OnLookup=BEGIN
+                           CurrPage.SAVERECORD;
+                           TIMEJournalBatchManagement.LookupName(CurrentJnlBatchName,Rec);
+                           CurrPage.UPDATE(FALSE);
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 5025860;1;Group     ;
+                GroupType=Repeater }
+
+    { 5025864;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Ressource an fÅr welche die Zeiterfassungszeile errichtet wurde. Wird automatisch aus dem BuchBlatt ermittelt und kann nicht geÑndert werden.;
+                           ENU=Specifies the number of the resource for which the Time Journal Line has been created. Is defined by the Journal and can't be changed.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Resource No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025862;2;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum zur Leistung an, sollte in der Regel das Leistungsdatum sein.;
+                           ENU=Specifies the posting date of the activity, should be the date of this activity.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Posting Date";
+                OnValidate=BEGIN
+                             // START PSA069.stw
+                             UpdateBalance(FALSE);
+                             // STOP PSA069.stw
+                           END;
+
+                ShowMandatory=TRUE;
+                ImplicitType=Date }
+
+    { 5025863;2;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer der Leistung an, dies ist optional.;
+                           ENU=Specifies the document number of the activity, it is optional.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Document No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025902;2;Field     ;
+                ToolTipML=[DEU=Gibt die Servicebelegnummer an fÅr welchen die Leistung erbracht wurde, wird nur fÅr Leistungen auf Servicebelege benîtigt.;
+                           ENU=Specifies the service document no of the activity. Only necessary for service order activities.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Service Document No.";
+                Visible=FALSE;
+                OnLookup=VAR
+                           ServiceItemLine@5025851 : Record 5901;
+                           ServiceItemLineForm@5025850 : Page 5903;
+                         BEGIN
+                           ServiceItemLine.SETRANGE("Document Type",ServiceItemLine."Document Type"::Order);
+                           IF "Job No." <> '' THEN
+                             ServiceItemLine.SETRANGE("Job No.","Job No.");
+                           IF ("Service Document No." <> '') AND ("Service Line No." <> 0) THEN
+                             IF ServiceItemLine.GET(1,"Service Document No.","Service Line No.") THEN;
+
+                           CLEAR(ServiceItemLineForm);
+                           ServiceItemLineForm.SETTABLEVIEW(ServiceItemLine);
+                           ServiceItemLineForm.SETRECORD(ServiceItemLine);
+                           ServiceItemLineForm.LOOKUPMODE(TRUE);
+                           IF ServiceItemLineForm.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             ServiceItemLineForm.GETRECORD(ServiceItemLine);
+                             "Service Document No." := ServiceItemLine."Document No.";
+                             "Service Line No." := ServiceItemLine."Line No.";
+                             IF "Job No." <> ServiceItemLine."Job No." THEN BEGIN
+                               VALIDATE("Job No.",ServiceItemLine."Job No.");
+                               COMMIT;
+                               IF ServiceItemLine."Work Package Code" <> '' THEN BEGIN
+                                 VALIDATE("Work Package Code",ServiceItemLine."Work Package Code");
+                                 "Phase Code" := ServiceItemLine."Phase Code";
+                                 "Task Code" := ServiceItemLine."Task Code";
+                                 "Step Code" := ServiceItemLine."Step Code";
+                                 "Work Type Code" := ServiceItemLine."Work Type Code";
+                                 CreateDim(
+                                   DATABASE::Job,"Job No.",
+                                   DATABASE::Resource,"Resource No.",
+                                   DATABASE::"Work Package","Work Package Code",
+                                   DATABASE::"Resource Group","Resource Group No.");
+
+                               END ELSE BEGIN
+                                 GetAct.GetActForJobTimeJournalLine(Rec);
+                                 CreateDim(
+                                   DATABASE::Job,"Job No.",
+                                   DATABASE::Resource,"Resource No.",
+                                   DATABASE::"Work Package","Work Package Code",
+                                   DATABASE::"Resource Group","Resource Group No.");
+                                 CurrPage.UPDATE;
+                               END;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 5025903;2;Field     ;
+                ToolTipML=[DEU=Gibt die Servicebelegzeile an fÅr welchen die Leistung erbracht wurde, wird nur fÅr Leistungen auf Servicebelege benîtigt.;
+                           ENU=Specifies the service line of the activity. Only necessary for service order activities.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Service Line No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 5025861;2;Field     ;
+                Name=JobNoFilterActivated;
+                ToolTipML=[DEU=Gibt die Nummer des Projektes an fÅr welches die Leistung erbracht wurde.;
+                           ENU=Specifies the number of the job of the activity.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job No.";
+                Visible=TeamFilterActivated;
+                LookupPageID=Job List - Choice;
+                OnValidate=BEGIN
+                             // START PSA075.stw
+                             JobNoOnValidate;
+                             // STOP PSA075.stw
+                           END;
+
+                OnLookup=BEGIN
+                           // START PSA069.stw
+                           PSATimeMgt.JobNoOnLookup("Resource No.","Job No.");
+                           IF xRec."Job No." <> "Job No." THEN BEGIN
+                             VALIDATE("Job No.","Job No.");
+                           END;
+                           // START PSA074.stw
+                           CurrPage.SAVERECORD;
+                           COMMIT;
+                           // STOP PSA074.stw
+                           GetActivity;
+                           // STOP PSA069.stw
+
+                           // START PSA073.stw
+                           TIMEJournalBatchManagement.GetNames(Rec,JobDescription,AccName,JobResponsiblePerson);
+                           // STOP PSA003.stw
+
+                           // START PSA091.stw
+                           CurrPage.SAVERECORD;
+                           // STOP PSA091.stw
+                         END;
+
+                ShowMandatory=TRUE;
+                ImplicitType=Code20 }
+
+    { 5025914;2;Field     ;
+                Name=JobNoFilterDeActivated;
+                ToolTipML=[DEU=Gibt die Nummer des Projektes an fÅr welches die Leistung erbracht wurde.;
+                           ENU=Specifies the number of the job of the activity.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job No.";
+                Visible=TeamFilterDeActivated;
+                LookupPageID=Job List - Choice;
+                OnValidate=BEGIN
+                             // START PSA075.stw
+                             JobNoOnValidate;
+                             // STOP PSA075.stw
+                           END;
+
+                ShowMandatory=TRUE;
+                ImplicitType=Code20 }
+
+    { 5025851;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Projektaufgabe an fÅr welche die Leistung erbracht wurde. Die Auswahl ist vom Feld Projektnummer abhÑngig, ist dort kein Projekt eingetragen, wird aus der Aufgabennummer die zugehîrige Projektnummer ermittelt.;
+                           ENU=Specifies the number of the job task of the activity. The selection depends on the job no., if job no. is blank the job no. will be defined by to-do no. selection.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="To-Do No.";
+                OnValidate=BEGIN
+                             // start psa071.mr
+                             UpdateBalance(FALSE);
+                             // stop psa071.mr
+
+                             // START PSA073.stw
+                             TIMEJournalBatchManagement.GetNames(Rec,JobDescription,AccName,JobResponsiblePerson);
+                             // STOP PSA003.stw
+                           END;
+
+                OnLookup=BEGIN
+                           GetWP;
+                           // start psa071.mr
+                           UpdateBalance(FALSE);
+                           // stop psa071.mr
+                         END;
+
+                ImplicitType=Code10 }
+
+    { 5025877;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Arbeitspaketes an fÅr welches die Leistung erbracht wurde. Das Arbeitspaket wird entweder direkt ausgewÑhlt oder Åber die Aufgabenauswahl ermittelt.;
+                           ENU=Specifies the number of the work package of the activity. The work package is selected directly or is defined by to-do selection.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Package Code";
+                Editable=WebTimeEditable;
+                OnLookup=BEGIN
+                           GetWP;
+                           // start psa071.mr
+                           UpdateBalance(FALSE);
+                           // stop psa071.mr
+                         END;
+
+                ShowMandatory=TRUE;
+                ImplicitType=Code20 }
+
+    { 5025857;2;Field     ;
+                ToolTipML=[DEU=Gibt den Arbeitstyp des Arbeitspaketes an und kann nicht geÑndert werden. Mit dem Arbeitstyp werden Abrechnungseinheiten sowie Preise definiert.;
+                           ENU=Specifies the work type of the work package and can't be changed. The work type defines invoicing units and prices.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Type Code";
+                Visible=FALSE;
+                Editable=WebTimeEditable;
+                ImplicitType=Code10 }
+
+    { 5025883;2;Field     ;
+                ToolTipML=[DEU=Gibt den HauptaktivitÑtscode des Arbeitspaketes an. Mit den Feldern Haupt- Unter- und TeilaktivitÑt werden ProjektstrukturplÑne strukturiert und mehrfach vorkommende Arbeitspaketcode innerhalb eines PSP eindeutig zugeordnet.;
+                           ENU=Specifies the Phase Code of the work package. With Phase, Task and Step Code project structure plans are structured and work package line identified clearly.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                Editable=WebTimeEditable;
+                ImplicitType=Code10 }
+
+    { 5025884;2;Field     ;
+                ToolTipML=[DEU=Gibt den UnteraktivitÑtscode des Arbeitspaketes an. Mit den Feldern Haupt- Unter- und TeilaktivitÑt werden ProjektstrukturplÑne strukturiert und mehrfach vorkommende Arbeitspaketcode innerhalb eines PSP eindeutig zugeordnet.;
+                           ENU=Specifies the Task Code of the work package. With Phase, Task and Step Code project structure plans are structured and work package line identified clearly.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                Editable=WebTimeEditable;
+                ImplicitType=Code10 }
+
+    { 5025885;2;Field     ;
+                OptionCaptionML=[DEU=Gibt den TeilaktivitÑtscode des Arbeitspaketes an. Mit den Feldern Haupt- Unter- und TeilaktivitÑt werden ProjektstrukturplÑne strukturiert und mehrfach vorkommende Arbeitspaketcode innerhalb eines PSP eindeutig zugeordnet.;
+                                 ENU=Specifies the Step Code of the work package. With Phase, Task and Step Code project structure plans are structured and work package line identified clearly.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                Editable=WebTimeEditable;
+                ImplicitType=Code10 }
+
+    { 5025866;2;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der TÑtigkeit an. Wird automatisch aus der Aufgabenbeschreibung vorbelegt. Kann spÑter im Leistungsnachweis angedruckt werden.;
+                           ENU=Specifies a description of the task. Is predefined by the to-do description. Can be printed in the activity information.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 5025910;2;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der TÑtigkeit an. Wird automatisch aus der Aufgabenbeschreibung vorbelegt. Kann spÑter im Leistungsnachweis angedruckt werden.;
+                           ENU=Specifies a description of the task. Is predefined by the to-do description. Can be printed in the activity information.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Description 2";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 5025886;2;Field     ;
+                CaptionML=[DEU=Kundenbemerkung;
+                           ENU=Customer Comment];
+                ToolTipML=[DEU=Gibt zusÑtzliche Bemerkungen der TÑtigkeit an. Kann spÑter im Leistungsnachweis angedruckt werden.;
+                           ENU=Specifies additional comments of the task. Can be printed in the activity information.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=CustomerTextData;
+                OnValidate=BEGIN
+                             // START PSA082.stw
+                             IF "Line No." <> 0 THEN BEGIN
+                               ValidateText(CustomerTextData,TRUE);
+                             END;
+                             // STOP PSA082.stw
+                           END;
+
+                ImplicitType=BigText }
+
+    { 5025882;2;Field     ;
+                CaptionML=[DEU=Interne Bemerkung;
+                           ENU=Internal Comment];
+                ToolTipML=[DEU=Gibt zusÑtzliche interne Bemerkungen der TÑtigkeit an. Kann spÑter NICHT im Leistungsnachweis angedruckt werden.;
+                           ENU=Specifies additional internal comments of the task. Can NOT be printed in the activity information.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=InternalTextData;
+                OnValidate=BEGIN
+                             // START PSA082.stw
+                             IF "Line No." <> 0 THEN BEGIN
+                               ValidateText(InternalTextData,FALSE);
+                             END;
+                             // STOP PSA082.stw
+                           END;
+
+                ImplicitType=BigText }
+
+    { 5025908;2;Field     ;
+                ToolTipML=[DEU=Zeigt an, ob es zur Erfassungszeile weitere Bemerkungen (interne oder externe) gibt.;
+                           ENU=Specifies if additional comments (internal or external) are extisting for the time journal line.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job Time Comment";
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              // START PSA069.stw
+                              IF "Line No." <> 0 THEN BEGIN
+                                ShowLineComments;
+                                // START PSA070.stw
+                                // CurrPage.UPDATE;
+                                CALCFIELDS("Job Time Comment");
+                                // STOP PSA070.stw
+                              END;
+                              // STOP PSA069.stw
+                            END;
+
+                ImplicitType=Boolean }
+
+    { 5025868;2;Field     ;
+                ToolTipML=[DEU=Gibt die Startuhrzeit der Leistung an. Mit Start- und Enduhrzeit und Pause wird die Leistungsmenge in Stunden ermittelt. AbhÑngig von der Moduleinrichtung kann diese Angabe Pflicht sein.;
+                           ENU=Specifies the start time of the activity. Start and end time and Break calculates the working hours.Depending on modul setting this field can be mandatory.];
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Start Time";
+                OnValidate=BEGIN
+                             // START PSA069.stw
+                             UpdateBalance(TRUE);
+                             // STOP PSA069.stw
+                           END;
+
+                ShowMandatory=TimeMandatory;
+                ImplicitType=Time }
+
+    { 5025871;2;Field     ;
+                ToolTipML=[DEU=Gibt die Enduhrzeit der Leistung an. Mit Start- und Enduhrzeit sowie Pause wird die Leistungsmenge in Stunden ermittelt. AbhÑngig von der Moduleinrichtung kann diese Angabe Pflicht sein.;
+                           ENU=Specifies the end time of the activity. Start and end time and Break calculates the working hours.Depending on modul setting this field can be mandatory.];
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="End Time";
+                OnValidate=BEGIN
+                             // START PSA069.stw
+                             UpdateBalance(TRUE);
+                             // STOP PSA069.stw
+                           END;
+
+                ShowMandatory=TimeMandatory;
+                ImplicitType=Time }
+
+    { 5025909;2;Field     ;
+                ToolTipML=[DEU=Gibt die eventuelle Pause in Minuten zwischen der Start- und Endzeit an. Mit Start- und Enduhrzeit und Pause wird die Leistungsmenge in Stunden ermittelt.;
+                           ENU=Specifies the break in minutes between start time and end time. Start and end time and Break calculates the working hours.];
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Break Minutes";
+                Visible=FALSE;
+                Editable=NoTimeFieldsEditable;
+                ImplicitType=Integer }
+
+    { 5025876;2;Field     ;
+                ToolTipML=[DEU=Gibt die eventuelle Pause in Stunden zwischen der Start- und Endzeit an. Mit Start- und Enduhrzeit und Pause wird die Leistungsmenge in Stunden ermittelt.;
+                           ENU=Specifies the break in hours between start time and end time. Start and end time and Break calculates the working hours.];
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Break";
+                Editable=NoTimeFieldsEditable;
+                OnValidate=BEGIN
+                             // START PSA069.stw
+                             UpdateBalance(TRUE);
+                             // STOP PSA069.stw
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 5025850;2;Field     ;
+                ToolTipML=[DEU=Zeigt die Leistungsmenge in Minuten an. Kann manuell eingetragen oder Åber die Felder von Uhr, bis Uhr und Pause kalkuliert werden.;
+                           ENU=Specifies the activity quantity in minutes. Can be recorded manually or by calculation with the fields start time, end time and break.];
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Quantity in Minutes";
+                Visible=FALSE;
+                Editable=NoTimeFieldsEditable;
+                ShowMandatory=TRUE;
+                ImplicitType=Decimal }
+
+    { 5025867;2;Field     ;
+                ToolTipML=[DEU=Zeigt die Leistungsmenge in Stunden an. Kann manuell eingetragen oder Åber die Felder von Uhr, bis Uhr und Pause kalkuliert werden.;
+                           ENU=Specifies the activity quantity in hours. Can be recorded manually or by calculation with the fields start time, end time and break.];
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=Quantity;
+                Editable=NoTimeFieldsEditable;
+                OnValidate=BEGIN
+                             // START PSA069.stw
+                             UpdateBalance(TRUE);
+                             // STOP PSA069.stw
+                           END;
+
+                ShowMandatory=TRUE;
+                ImplicitType=Decimal }
+
+    { 5025852;2;Field     ;
+                ToolTipML=[DEU=Gibt die Menge an welche zur Fertigstellung dieser Aufgabe noch benîtigt wird. Nur relevant wenn auf Projektaufgaben gebucht wird, nicht auf Arbeitspaketebene.;
+                           ENU=Specifies the necessary quantity to finish the to-do. Not relevant for postings on work package level.];
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Qty. to Complete";
+                Editable=EditableProgress;
+                ImplicitType=Decimal }
+
+    { 5025901;2;Field     ;
+                ToolTipML=[DEU=Gibt den Arbeitsfortschritt in Prozent an welcher mit dieser Arbeitszeitmeldung erreicht ist. Wird zum Aufgabencontrolling verwendet und daher nur bei Zeitmeldung auf Aufgabenebene relevant. Je nach Einrichtung kann dieses Feld eine Pflichteingabe sein.;
+                           ENU=Specifies the work in progress in percent for a job to-to. Used for to-do controlling, only relevant for postings on to-do level. Depending on the setting this field can be mandatory.];
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="To-Do Progress";
+                Editable=EditableProgress;
+                ImplicitType=Integer }
+
+    { 5025990;2;Field     ;
+                ToolTipML=[DEU=Gibt den Arbeitsfortschritt in 25%-Schritten an welcher mit dieser Arbeitszeitmeldung erreicht ist. Wird zum Aufgabencontrolling verwendet und daher nur bei Zeitmeldung auf Aufgabenebene relevant. Je nach Einrichtung kann dieses Feld eine Pflichteingabe sein.;
+                           ENU=Specifies the work in progress in 25%-steps for a job to-to. Used for to-do controlling, only relevant for postings on to-do level. Depending on the setting this field can be mandatory.];
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="25er Progress";
+                Visible=Show25erProgress;
+                ImplicitType=Option }
+
+    { 5025904;2;Field     ;
+                ToolTipML=[DEU=Zeigt die Abrechnungsart des Arbeitspaketes an. Kann nicht geÑndert werden.;
+                           ENU=Shows the invoicing type of the work package. Can't be changed.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Invoicing Type";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 5025900;2;Field     ;
+                ToolTipML=[DEU="Gibt an, ob dieser Aufwand an den Kunden fakturiert werden kann. Relevant nur bei Buchung auf Aufgabenebene wenn die Abrechnungsart ""nach Aufwand"" ist. In der Aufgabe wird das Fakturierbarkennzeichen vorbelegt, kann bei der Zeitbuchung aber individuell geÑndert werden. Im Gegensatz zu Abrechnungsmenge = 0 werden nicht fakturierbare Leistungen nicht im Leistungsnachweis aufgefÅhrt.";
+                           ENU="Specifies if that effort can be invoiced to the customer. Only relevant for postings on to-do level if the invoicing type is ""on cost"". In the to-do that field is predefined but can be changed individual. On the contrary to invoicing quantity = 0, non chargeable time recordings are not listed in efficency statements."];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Chargeable;
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025905;2;Field     ;
+                ToolTipML=[DEU="Gibt an, mit welcher Menge dieser Aufwand an den Kunden fakturiert werden kann. Wird mit der Aufwandsmenge vorbelegt wenn fakturierbar = ja ist. Relevant nur bei Abrechnungsart ""nach Aufwand"" ist. Bei Buchung auf Aufgabenebene wird in der Aufgabe der Fakturafaktor definiert mit welchem aus der Aufwandsmenge die Abrechnungsmenge ermittelt wird, kann bei der Zeitbuchung aber individuell geÑndert werden. Leistungen mit Abrechnungsmenge = 0 werden im Leistungsnachweis aufgefÅhrt, im Gegensatz zu Leistungen die als nicht fakturierbar gekennzeichnet wurden, diese werden dort nicht aufgefÅhrt.";
+                           ENU="Specifies the quantity which can be invoiced to the customer. Is predefined by the working quantity. Only relevant if the invoicing type is ""on cost"". On to-do posting level, the factor for calculating the invoicing quantity out of working quantity can be defined in the to-do, but can be changed individual. Time recordings with invoicing quantity = 0 are listed in efficency statements on the contrary to not chargeable."];
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Invoicing Quantity";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025906;2;Field     ;
+                ToolTipML=[DEU=Bei Buchungen auf Aufgabenebene wird hier angezeigt wie hoch der Abrechnungsfaktor der Aufgabe ist. Aus der Menge wird damit die Abrechnungsmenge ermittelt.;
+                           ENU=Shows the invoicing factor of the to-do on to-do posting level. With this factor the invoicing quantity is calculated based on work quantity.];
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="To-Do Invoicing %";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025907;2;Field     ;
+                ToolTipML=[DEU=Bei Buchungen auf Aufgabenebene wird hier angezeigt ob die Aufgabe zur Faktura an den Kunden eingerichtet ist. Belegt das Feld fakturierbar in Zeiterfassungen vor.;
+                           ENU=Shows if the to-do is defined to be invoiced to the customer. This setting perdefines the field chargeble in time recordings.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="To-Do Chargeable";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025887;2;Field     ;
+                ToolTipML=[DEU=Gibt den zu stornierenden Zeitposten an. Bei Auswahl aus den bereits gebuchten Zeitposten wird diese Zeiterfassung als Stornobuchung zu diesem Posten vorbereitet. Storniert werden kînnen nur Posten, die noch nicht vom Projektleiter ins Projekt abgerufen wurden. Wurde der Posten bereits ins Projekt abgerufen bedarf es Projektleiterrechte um diese Stornierung durchzubuchen, auch dies geht nur solange der zugehîrige Projektposten noch nicht an den Kunden fakturiert wurde.;
+                           ENU=Specifies a time ledger entry to be canceld. After selecting a time ledger the time recording is prepared automatically for reverse posting. This can only be posted if that time ledger hasn't be transfered into job ledger, in other case job manager access is neccary, but only if the job ledger hasn't been invoiced to the customer.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Correction of Entry No.";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 5025890;1;Group     ;
+                GroupType=Group }
+
+    { 5025854;2;Group     ;
+                CaptionML=[DEU=Aufgabenbeschreibung;
+                           ENU=Description To-Do];
+                GroupType=Group }
+
+    { 5025891;3;Field     ;
+                CaptionML=[DEU=Projekt Beschreibung;
+                           ENU=Job Description];
+                ToolTipML=[DEU=Zeigt die Beschreibung aus dem angegebenen Projekt an.;
+                           ENU=Shows the description of the job.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=JobDescription;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 5025898;3;Field     ;
+                CaptionML=[DEU=Projektleiter;
+                           ENU=Job Responsible];
+                ToolTipML=[DEU=Zeigt den Namen des zustÑndigen Projektleiters an.;
+                           ENU=Shows the name of the responsible job manager.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=JobResponsiblePerson;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 5025859;3;Field     ;
+                CaptionML=[DEU=Aufgabenbeschreibung;
+                           ENU=To-Do Description];
+                ToolTipML=[DEU=Zeigt die Aufgabenbeschreibung an wenn auf Aufgabenebene gebucht wird.;
+                           ENU=Shows the job to-do description if the posting level is on to-do.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=ToDoDescription;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 5025858;3;Field     ;
+                CaptionML=[DEU=Soll Aufgabe;
+                           ENU=Budget ToDo];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=JobToDoBudget;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025853;3;Field     ;
+                CaptionML=[DEU=Gebucht Aufgabe;
+                           ENU=Posted ToDo];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=JobToDoPosted;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025855;2;Group     ;
+                CaptionML=[DEU=Persînliche Salden;
+                           ENU=Personal Balances];
+                GroupType=Group }
+
+    { 5025869;3;Field     ;
+                CaptionML=[DEU=SaldoTag;
+                           ENU=Balance Day];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=BalanceDay;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025865;3;Field     ;
+                Name=SumJobTimeJournal;
+                CaptionML=[DEU=Gesamt in Buchblatt;
+                           ENU=Total in Journal];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Balance+Quantity-xRec.Quantity;
+                Visible=BalanceVisible;
+                Editable=FALSE }
+
+    { 5025896;3;Field     ;
+                CaptionML=[DEU=Gebucht Tag;
+                           ENU=Posted Actual Day];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=ActualBalanceDay;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              // start PSA084.josc
+                              TESTFIELD("Posting Date");
+                              DrillDownQty("Posting Date","Posting Date");
+                              // stop PSA084.josc
+                            END;
+
+                ImplicitType=Decimal }
+
+    { 5025889;3;Field     ;
+                CaptionML=[DEU=Gebucht Woche;
+                           ENU=Posted Actual Week];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=ActualBalanceWeek;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              // START PSA089.stw
+                              TESTFIELD("Posting Date");
+                              DrillDownQty(CALCDATE('<-CW>',"Posting Date"),CALCDATE('<CW>',"Posting Date"));
+                              // STOP PSA089.stw
+                            END;
+
+                ImplicitType=Decimal }
+
+    { 5025897;3;Field     ;
+                CaptionML=[DEU=Gebucht Monat;
+                           ENU=Posted Actual Month];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=ActualBalanceMonth;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              // start PSA084.josc + psa086.mr
+                              TESTFIELD("Posting Date");
+                              DrillDownQty(CALCDATE('<-CM>',"Posting Date"),CALCDATE('<CM>',"Posting Date"));
+                              // stop PSA084.josc + psa086.mr
+                            END;
+
+                ImplicitType=Decimal }
+
+    { 5025899;3;Field     ;
+                CaptionML=[DEU=Letzte Buchung am;
+                           ENU=Last Posting Date];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=LastPostingDate;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+  }
+  CODE
+  {
+    VAR
+      JobSetup@5025852 : Record 315;
+      TIMEJournalBatchManagement@5025856 : Codeunit 5025850;
+      GetAct@5025873 : Codeunit 5026220;
+      PSATimeMgt@5025860 : Codeunit 5025870;
+      JobDescription@5025858 : Text[50];
+      ToDoDescription@5025859 : Text[50];
+      JobResponsiblePerson@5025871 : Text[50];
+      AccName@5025862 : Text[50];
+      CurrentJnlBatchName@5025863 : Code[20];
+      Balance@5025867 : Decimal;
+      ShowBalance@5025868 : Boolean;
+      BalanceDay@5025869 : Decimal;
+      ActualBalanceDay@5025866 : Decimal;
+      ActualBalanceWeek@5025857 : Decimal;
+      ActualBalanceMonth@5025870 : Decimal;
+      JobToDoBudget@5025853 : Decimal;
+      JobToDoPosted@5025851 : Decimal;
+      LastPostingDate@5025872 : Date;
+      JnlSelected@5025874 : Boolean;
+      OpenedFromBatch@5025854 : Boolean;
+      NoTimeFieldsEditable@5025864 : Boolean INDATASET;
+      BalanceVisible@5025855 : Boolean INDATASET;
+      WebTimeEditable@5025865 : Boolean INDATASET;
+      TimeMandatory@5025861 : Boolean;
+      TeamFilterActivated@5025850 : Boolean INDATASET;
+      TeamFilterDeActivated@5025876 : Boolean INDATASET;
+      HasGotJobSetup@5025875 : Boolean;
+      EVASetup@5025900 : Record 5026036;
+      EditableProgress@5025901 : Boolean;
+      Show25erProgress@5025902 : Boolean;
+      CustomerTextData@5025878 : BigText;
+      InternalTextData@5025877 : BigText;
+
+    LOCAL PROCEDURE JobNoOnValidate@5025853();
+    BEGIN
+      // START PSA075.stw
+      CurrPage.SAVERECORD;
+      COMMIT;
+      GetActivity;
+      CurrPage.SAVERECORD;
+
+      UpdateBalance(FALSE);
+
+      TIMEJournalBatchManagement.GetNames(Rec,JobDescription,AccName,JobResponsiblePerson);
+      // STOP PSA075.stw
+    END;
+
+    LOCAL PROCEDURE UpdateBalance@5025852(WithXRec@5025851 : Boolean);
+    VAR
+      JobBudgetLineLoc@5025850 : Record 5026261;
+      PSPLineLoc@5025852 : Record 5026264;
+    BEGIN
+      TIMEJournalBatchManagement.CalcBalance(Rec,xRec,Balance,ShowBalance,BalanceDay,ActualBalanceDay,
+        ActualBalanceWeek,
+        ActualBalanceMonth,LastPostingDate);
+      BalanceVisible := ShowBalance;
+      // START PSA065.stw
+      JobToDoBudget := 0;
+      JobToDoPosted := 0;
+      ToDoDescription := '';
+
+      IF "Budget Line No." <> 0 THEN BEGIN
+        JobBudgetLineLoc.SETRANGE("Job No.","Job No.");
+        JobBudgetLineLoc.SETRANGE("Work Package Code","Work Package Code");
+        JobBudgetLineLoc.SETRANGE("Phase Code","Phase Code");
+        JobBudgetLineLoc.SETRANGE("Task Code","Task Code");
+        JobBudgetLineLoc.SETRANGE("Step Code","Step Code");
+        JobBudgetLineLoc.SETRANGE("Line No.","Budget Line No.");
+        JobBudgetLineLoc.SETRANGE(Active,TRUE);
+        IF JobBudgetLineLoc.FINDFIRST THEN BEGIN
+          JobBudgetLineLoc.CALCFIELDS("Quantity (Base)","Job Time Qty. (Base)");
+          JobToDoBudget := JobBudgetLineLoc."Quantity (Base)";
+          JobToDoPosted := JobBudgetLineLoc."Job Time Qty. (Base)";
+          ToDoDescription := JobBudgetLineLoc.Description;
+        END;
+      //start psa092.mr
+      END ELSE BEGIN
+        PSPLineLoc.SETRANGE("Job No.","Job No.");
+        PSPLineLoc.SETRANGE(Type,PSPLineLoc.Type::"Work Package");
+        PSPLineLoc.SETRANGE("No.","Work Package Code");
+        PSPLineLoc.SETRANGE("Phase Code", "Phase Code");
+        PSPLineLoc.SETRANGE("Task Code","Task Code");
+        PSPLineLoc.SETRANGE("Step Code","Step Code");
+        PSPLineLoc.SETRANGE(Active,TRUE);
+        IF PSPLineLoc.FINDFIRST THEN BEGIN
+          PSPLineLoc.CALCFIELDS("Usage Quantity (Base)","Time Commitment");
+          JobToDoBudget := PSPLineLoc.Quantity;
+          JobToDoPosted := PSPLineLoc."Usage Quantity (Base)" + PSPLineLoc."Time Commitment";
+          ToDoDescription := PSPLineLoc.Description;
+        END;
+      //stop psa092.mr
+      END;
+      // STOP PSA065.stw
+
+      // START PSA069.stw
+      IF WithXRec THEN BEGIN
+        IF "Line No." = 0 THEN BEGIN
+          BalanceDay := BalanceDay + Quantity;
+        END ELSE BEGIN
+          BalanceDay := BalanceDay + Quantity - xRec.Quantity;
+        END;
+      END;
+      // STOP PSA069.stw
+    END;
+
+    LOCAL PROCEDURE EditableFields@5025850();
+    BEGIN
+      // START PSA076.stw
+      GetJobSetup;
+      TeamFilterActivated := JobSetup."Job-Team Filter On Time-Post.";
+      TeamFilterDeActivated := NOT TeamFilterActivated;
+      // STOP PSA076.stw
+      // Start psa57.dos + PSA069.stw
+      IF GUIALLOWED THEN BEGIN
+        EXIT;
+      END;
+
+      WebTimeEditable := TRUE;
+      // stop psa57.dos + PSA069.stw
+    END;
+
+    LOCAL PROCEDURE GetWP@5025851();
+    BEGIN
+      // STOP PSA066.stw
+      GetActivity;
+      CurrPage.UPDATE(TRUE);
+      // STOP PSA066.stw
+    END;
+
+    LOCAL PROCEDURE GetJobSetup@5025856();
+    BEGIN
+      // START PSA075.stw
+      IF HasGotJobSetup THEN BEGIN
+        EXIT;
+      END;
+      JobSetup.GET;
+      HasGotJobSetup := TRUE;
+      // STOP PSA075.stw
+    END;
+
+    LOCAL PROCEDURE DrillDownQty@5025859(StartingDatePar@5025850 : Date;EndingDatePar@5025851 : Date);
+    VAR
+      JobTimeLedgerEntryLoc@5025852 : Record 5025854;
+    BEGIN
+      // START PSA084.josc
+      JobTimeLedgerEntryLoc.SETCURRENTKEY("Resource No.","Posting Date");
+      JobTimeLedgerEntryLoc.SETRANGE("Resource No.","Resource No.");
+      JobTimeLedgerEntryLoc.SETRANGE("Posting Date",StartingDatePar,EndingDatePar);
+      PAGE.RUNMODAL(0,JobTimeLedgerEntryLoc,JobTimeLedgerEntryLoc."Quantity (Base)");
+      // STOP PSA084.josc
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      bbl
+      dg
+      dos
+      ds
+      gh
+      mr   Michael Romano
+      ms
+      rd
+      nu   Nino Ullmann
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      josc Johannes Scheffold
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  2002-05-02  ds                created
+      02              mr                JobNo OnAfterValidate: Get Activity
+      03  2003-08-14  mr                Get Activity only if Job is defined in "Use Activity for posting"
+      04  2003-08-19  gh                New Fields "Completion No.", "Construction BOM No." '(visible=no)
+      05  2003-08-21  mr                "Work Type Code"
+      06  2004-02-02  mr                CurrForm.SAVERECORD in Field "Correction"
+      07  2004-02-04  mr                "Job No." on AfterValidate: deactivate 03
+      08  2004-02-10  mr                CurrForm.SAVERECORD in Field "Correction"
+      09  2004-02-17  mr                CurrForm.SAVERECORD in Field "Int. JobOrderNo.
+      10  2004-03-15  mr                New Field "Operation No."
+      11  2005-05-18  dg                New Field "Job To-Do No."
+      12  2004-05-24  mr                New Field "Job To-Do Progress"
+      13  2004-10-06  mr                New Fields "Service Document No.", "Service Line No."
+      14  2004-12-03  nu                Insert "To-do Structuring 1 Code", "To-do Structuring 2 Code" (Visible=Nein)
+      15  2005-01-04  mr                Fields Correction,"Correction of Entry No." Visible=NO
+      16  2005-01-24  mr                Posted JobToDoQty, no more from JobLedgerEntry but from JobTimeLedgerEntry
+      17  2005-01-25  mr   ST6-0061     JobToDo OnLookup changed
+                                        "To-do Structuring 1 Code", "To-do Structuring 2 Code" deleted
+      29  2005-01-25  mr   ST2-0004     New Fields Chargeable, Decuction Qty
+      30  2005-02-10  mr                "Job No.": OnAfterValidate, Validate JobToDoNo in every case
+      31  2005-02-24  mr                New Function JobNoLookup
+      32  2005-02-25  mr                New Fields in JobToDo
+                                        Field Deleted: "Work Type Code"
+      33  2005-06-10  mr                New Field "Job Time Comment"
+                                        New Function "ShowLineComments"
+      34  2005-06-17  mr                BugFix: Function GetAct: MODIFY + Validate(Quantity)
+                                        WorkPaketCode+activityCodes+JobToDo -> editable=NO
+                                        CallFunction GetAct in OnLookup JobToDo + WorkPaketCode
+      35  2005-06-01  bbl  ST7-0039     Insert Field "Break Minutes"
+                                        Break Visible=NO
+      36  2005-09-09  mr   ST7-0087     New MenuItem "Job To-Do"
+      37  2005-09-27  mr   ST7-0056     "Phase Code","Task Code","Step Code" from ServiceItemLine
+      38  2006-06-28  ms   1031         New field placed: "Budgetline No." (see also code in OnBeforeinput)
+      39  2007-08-30  mr   3041         No Transfer on Dim from PSP
+                                        New function GetWP
+      40  2007-11-08  kpk  3075         Resource Filter
+          2008-01-11  ms                Code in OnOpenFormform changed: find the JournalBatch to open by field "Res.-No", not by field Name
+                                        Code in OnLookup of Control "Journal Batch Name" changed
+      41  2008-03-06  RD                Desing ready for NAV 2009
+      42  2008-04-29  mr   3114         New field "Description 2"
+      43  2008-05-26  mr                Redesign for NAV2009
+                                        AccName enlarged to 50
+      44  2008-10-08  rd   3144         removed unused variables.
+      45  2009-01-13  mr                Construction BOM Fields + IntJobOrder Fields deleted
+      46  2009-04-20  mr                Construction deleted in GetWP
+      47  2009-04-22  stw  3185         Quantity/Breaks are not Editable if TV Integration is Active.
+      48  2009-06-16  mr                Menu Item JobCard: Use Job Card PSA
+      49  2009-08-28  mr   3225         GetDim in field <Service Document No.>
+      50  2010-03-25  mr                JobNoLookUp in "Job No." deleted
+                                        BugFix: Validate JobNo if chaneged in GetWP
+      51  2010-04-19  mr                Engl. Caption for TimeLedgerEntries changed
+      52  2010-05-11  mr   3304         Comment
+      53  2010-07-01  mr   3308         Use TemplateName to find correct BatchName
+      54  2010-12-14  mr   3338         new field "Quantity in Minutes"
+      55  2011-04-29  mr   3352         new: ToDoDescription
+                                        existing ToDo Info: Flexible for JobToDo and for BudgetLine
+                                        new fields "To-Do No." (Budgetlines), "Qty. to Complete"
+                                        MenuItem Post engl. Caption changed
+      56  2012-01-30  dos               Change Name "Balance" to real name; Webserivce error:
+                                        Fields "Balance" and "Balance" are both transformed to "Balance".
+      57  2012-03-14  dos               Call GetAct.RUN only if GUIALLOWED / new function 'EditableFields'
+      058 2012-07-10  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      059 2012-08-07  stw  63           Reintegration of OnAfterGetCurrRecord
+      60  2012-12-05  mr                Field ToDoNo editable = YES
+      61  2013-08-14  mr                Avoid Insert of Comments if LineNo = 0
+      62  2013-10-18  mr                "Job To-Do No." deleted
+      63  2013-10-18  mr   80           InvoicingField of JobToDo deactivated, use BudgetLine
+      64  2014-01-30  mr                Page CaptionML changed
+      65  2014-02-26  stw  397          Delete Job To-Dos
+      066 2014-03-25  stw  357          Job List - Choice LookupID in Job No.
+      067 2014-10-22  mr   598          ShowMandatory
+      068 2015-01-27  mr   688          Error if there is no UserSetup
+      069 2015-03-03  stw  685          extend TV Integration
+      070 2015-07-15  stw  QA           No Update in "OnDrilldown"!
+      071 2015-07-16  mr                UpdateBalance after Changing WP or ToDo
+      072 2015-07-17  stw  QA           Check UserSetup Also if Opened from Batch
+      073 2015-08-20  stw  QA           Update Job Name/Responsible Person after "Job No." and To-Do Nos.
+      074 2015-08-28  stw  Bf           Page Handling (Save, Commit, ..)
+      075 2015-10-20  stw  101          Combine Codeunits Get Activity
+      076 2016-01-20  stw               2 Job No Fields: Programmed Lookup without Search-help
+      077 2016-06-06  mr   1231         Field "Correction" deleted (will be set automatically by field "Correction of Entry No.")
+      078 2016-07-19  mr                Menus TestReport + PostPrint deleted
+      079 2016-10-07  mr   1321         Auto GetActivity only if Clienttype = Desktop
+      080 2017-04-10  tst  1392         EVA-Module
+      081 2017-04-12  mr   1392         EditableProgress in "Qty. to Complete"
+      082 2017-07-17  stw  1378         CustomerText, InternalText, GetText/ValidateText-Calls
+      083 2017-09-11  dm   1694         OMA Tool suggestions applied
+      084 2017-09-11  josc 1698         new Function DrillDownQty
+      085 2017-12-15  mr                079 not necessary any more
+      086 2018-06-14  mr                BugFix 084: DrillDown CalcFormula changed to CM
+      087 2018-07-12  mr   2016         ToolTips
+      088 2018-08-16  stw  2016         Delete Name = <Action>, Add Tooltips
+      089 2019-07-10  stw  UX           Add PostedWeek-Info
+      090 2019-07-12  stw  2266         Use Standard Job Card
+      091 2019-11-15  stw  2385         Save Record after JobNoLookupWithFilter
+      092 2020-05-22  mr   2710         PSP-Line Info if this is the posting level
+    }
+    END.
+  }
+}
+

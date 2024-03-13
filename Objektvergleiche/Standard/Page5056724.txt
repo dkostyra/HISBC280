@@ -1,0 +1,68 @@
+OBJECT Page 5056724 WorkflowList/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.02.14;
+    Time=14:09:37;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Workflow šbersicht;
+               ENU=Workflow List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5056406;
+    PageType=List;
+    CardPageID=WorkflowCard/TM;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056724');
+
+                 GrSetupTM.GET('1');
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1113500000;;Container;
+                ContainerType=ContentArea }
+
+    { 1113500076;1;Group  ;
+                GroupType=Repeater }
+
+    { 1000000000;2;Field  ;
+                Name=Workflow No.;
+                CaptionML=[DEU=Nr.;
+                           ENU=Workflow No.];
+                SourceExpr=WorkflowNo;
+                ImplicitType=Code20 }
+
+    { 1000000001;2;Field  ;
+                Name=Description;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Description;
+                ImplicitType=Text250 }
+
+    { 1000000002;2;Field  ;
+                Name=Description2;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description2];
+                SourceExpr=Description2;
+                ImplicitType=Text30 }
+
+  }
+  CODE
+  {
+    VAR
+      GuApplServices@1113500001 : Codeunit 5056255;
+      GrSetupTM@1113500003 : Record 5056275;
+      TgError001@1113500005 : TextConst 'DEU=Kein Datensatz im Zugriff;ENU=Invalid Record';
+
+    BEGIN
+    END.
+  }
+}
+

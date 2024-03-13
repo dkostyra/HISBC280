@@ -1,0 +1,205 @@
+OBJECT Report 50039 Job Evaluation 2 Excel
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektbewertung nach Excel;
+               ENU=Job Evaluation To Excel];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  GetEvalBook;
+                  Row := 1;
+                  NextColumn := 1;
+                  SetHeadlines;
+                END;
+
+    OnPostReport=BEGIN
+                   ExcelBuf.CreateBookAndOpenExcel('','Projektauswertung','',COMPANYNAME,USERID);
+                 END;
+
+  }
+  DATASET
+  {
+    { 60000;   ;DataItem;Job Evaluation Template Header;
+               DataItemTable=Table5025986;
+               DataItemTableView=SORTING(Job No.,Evaluation Book Code,Posting Period)
+                                 ORDER(Ascending);
+               OnAfterGetRecord=BEGIN
+                                  Row += 1;
+                                  NextColumn := 1;
+                                  "Job Evaluation Template Header".CALCFIELDS("Job Description");
+                                  EnterCell(Row,NextColumn,FORMAT("Job Evaluation Template Header"."Job No."),FALSE,FALSE,FALSE,1);
+                                  EnterCell(Row,NextColumn,FORMAT("Job Evaluation Template Header"."Job Description"),FALSE,FALSE,FALSE,1);
+                                  EnterCell(Row,NextColumn,FORMAT("Job Evaluation Template Header"."Evaluation Book Code"),FALSE,FALSE,FALSE,1);
+
+                                  CalcJobEvalFields("Job Evaluation Template Header");
+                                END;
+
+               ReqFilterFields=Evaluation Book Code,Job No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      ColumnValuesDisplayed@60005 : ARRAY [10,10] OF Decimal;
+      ColumnTextDisplayed@60004 : ARRAY [10,10] OF Text;
+      EvalTemplateCode@60003 : Code[20];
+      i@60002 : Integer;
+      j@60001 : Integer;
+      EvalTemplate@60000 : Record 5025985;
+      ExcelBuf@60007 : TEMPORARY Record 370;
+      Row@60006 : Integer;
+      NextColumn@60008 : Integer;
+      C_KVS_ValuePercTxt@60010 : TextConst 'DEU=%1%;ENU=%1%';
+
+    LOCAL PROCEDURE GetEvalBook@60000();
+    BEGIN
+      EvalTemplate.SETRANGE("Show in Job Evaluation",TRUE);
+      IF EvalTemplate.FINDFIRST THEN
+        EvalTemplateCode := EvalTemplate."Evaluation Book Code";
+    END;
+
+    LOCAL PROCEDURE SetHeadlines@60001();
+    VAR
+      k@60000 : Integer;
+      JobEvalTemplLine@60001 : Record 5025987;
+    BEGIN
+      EvalTemplate.SETRANGE("Evaluation Book Code",EvalTemplateCode);
+      EvalTemplate.SETRANGE("Show in Job Evaluation",TRUE);
+      EnterCell(Row,NextColumn,"Job Evaluation Template Header".FIELDCAPTION("Job No."),TRUE,FALSE,FALSE,1);
+      EnterCell(Row,NextColumn,"Job Evaluation Template Header".FIELDCAPTION("Job Description"),TRUE,FALSE,FALSE,1);
+      EnterCell(Row,NextColumn,"Job Evaluation Template Header".FIELDCAPTION("Evaluation Book Code"),TRUE,FALSE,FALSE,1);
+
+      IF EvalTemplate.FINDSET THEN BEGIN
+        i := 1;
+        j := 1;
+        JobEvalTemplLine.FINDFIRST;
+        REPEAT
+          FOR k := 1 TO 4 DO BEGIN
+            IF k = 1 THEN
+              ColumnTextDisplayed[i,j] := JobEvalTemplLine.FIELDCAPTION("Input Amount") + ' ' + EvalTemplate.Description;
+            IF k = 2 THEN
+              ColumnTextDisplayed[i,j] := JobEvalTemplLine.FIELDCAPTION("Evaluation Amount") + ' ' + EvalTemplate.Description;
+            IF k = 3 THEN
+              ColumnTextDisplayed[i,j] := JobEvalTemplLine.FIELDCAPTION("Amount to Post") + ' ' + EvalTemplate.Description;
+            IF k = 4 THEN
+              ColumnTextDisplayed[i,j] := JobEvalTemplLine.FIELDCAPTION("Amount Posted Previous") + ' ' + EvalTemplate.Description;
+            EnterCell(Row,NextColumn,ColumnTextDisplayed[i,j],TRUE,FALSE,FALSE,1);
+
+            IF i = 10 THEN BEGIN
+              i := 1;
+              j += 1;
+            END ELSE
+              i += 1;
+
+          END;
+        UNTIL EvalTemplate.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcJobEvalFields@60002(pJobEvalHeader@60000 : Record 5025986);
+    VAR
+      k@60002 : Integer;
+      JobEvalTemplLine@60001 : Record 5025987;
+    BEGIN
+      EvalTemplate.RESET;
+      EvalTemplate.SETRANGE("Evaluation Book Code",EvalTemplateCode);
+      EvalTemplate.SETRANGE("Show in Job Evaluation",TRUE);
+
+      IF EvalTemplate.FINDSET THEN BEGIN
+        i := 1;
+        j := 1;
+
+        REPEAT
+          JobEvalTemplLine.SETRANGE("Job No.",pJobEvalHeader."Job No.");
+          JobEvalTemplLine.SETRANGE("Evaluation Book Code",EvalTemplateCode);
+          JobEvalTemplLine.SETRANGE("Row No.",EvalTemplate."Row No.");
+          FOR k := 1 TO 4 DO BEGIN
+            IF k = 1 THEN
+              IF JobEvalTemplLine.FINDFIRST THEN
+                ColumnValuesDisplayed[i,j] := JobEvalTemplLine."Input Amount"
+              ELSE
+                ColumnValuesDisplayed[i,j] := 0;
+            IF k = 2 THEN
+              IF JobEvalTemplLine.FINDFIRST THEN
+                ColumnValuesDisplayed[i,j] := JobEvalTemplLine."Evaluation Amount"
+              ELSE
+                ColumnValuesDisplayed[i,j] := 0;
+            IF k = 3 THEN
+              IF JobEvalTemplLine.FINDFIRST THEN
+                ColumnValuesDisplayed[i,j] := JobEvalTemplLine."Amount to Post"
+              ELSE
+                ColumnValuesDisplayed[i,j] := 0;
+            IF k = 4 THEN
+              IF JobEvalTemplLine.FINDFIRST THEN
+                ColumnValuesDisplayed[i,j] := JobEvalTemplLine."Amount Posted Previous"
+              ELSE
+                ColumnValuesDisplayed[i,j] := 0;
+            EnterCell(Row,NextColumn,FORMAT(ColumnValuesDisplayed[i,j]),FALSE,FALSE,FALSE,0);
+            IF i = 10 THEN BEGIN
+              i := 1;
+              j += 1;
+            END ELSE
+              i += 1;
+          END;
+        UNTIL EvalTemplate.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE EnterCell@3(RowNo@1000 : Integer;VAR ColumnNo@1001 : Integer;CellValue@1002 : Text[250];Bold@1003 : Boolean;Itallic@60000 : Boolean;UnderLine@1004 : Boolean;CellType@60001 : 'Number,Text,Date,Time');
+    BEGIN
+      ExcelBuf.INIT;
+      ExcelBuf.VALIDATE("Row No.",RowNo);
+      ExcelBuf.VALIDATE("Column No.",ColumnNo);
+      ExcelBuf."Cell Value as Text" := CellValue;
+      ExcelBuf.Formula := '';
+      ExcelBuf.Bold := Bold;
+      ExcelBuf.Underline := UnderLine;
+      ExcelBuf.Italic := Itallic;
+      IF CellType = CellType::Number THEN
+        ExcelBuf.NumberFormat := '#,##0.00';
+      ExcelBuf."Cell Type" := CellType;
+      ExcelBuf.INSERT;
+      ColumnNo += 1;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS086  2020-XX-XX  DAKO    HIS086       New Object
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2020-06-15  stw     1223         HIS 001 Created
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

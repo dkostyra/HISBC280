@@ -1,0 +1,326 @@
+OBJECT Codeunit 5048901 Com. Lib
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.05.18;
+    Time=01:00:00;
+    Version List=KFW10.00.50,ZPE11.00.10;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ComJnlPostLine@1140000 : Codeunit 5048903;
+
+    PROCEDURE ShowEntriesForRegister@1140000(comRegPar@1140000 : Record 5048887);
+    VAR
+      comEntryLoc@1140001 : Record 5048883;
+    BEGIN
+      // Show the Entries for a Commission Register
+      //
+
+      comEntryLoc.SETRANGE("Entry No.", comRegPar."From Entry No.", comRegPar."To Entry No.");
+      PAGE.RUN(PAGE::"Commission Entries", comEntryLoc);
+    END;
+
+    PROCEDURE FindCommissionRate@1140001(calculationForPar@1140000 : 'Salesperson,2. Salesperson';salesPersonCodePar@1140001 : Code[20];customerCodePar@1140002 : Code[20];custComGrpCodePar@1140003 : Code[10];prodComGrpCodePar@1140004 : Code[10];lineTypePar@1140005 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';lineNoPar@1140006 : Code[20];commDatePar@1140007 : Date;VAR toComRateTempVar@1140008 : TEMPORARY Record 5048882) counterRetValue : Integer;
+    VAR
+      fromComRateLoc@1140009 : Record 5048882;
+      sPComTypeLoc@1140010 : Integer;
+      debComTypeLoc@1140011 : Integer;
+      prodComTypeLoc@1140012 : Integer;
+    BEGIN
+      // Find all Commission Rates that match the Base of the Parameters of the Function
+      // The founded Commission Rates will to give back by the temporary Parameter ToComRateTempVar
+      // The Return Value of the function is the Count of founded Commission Rates
+      //
+
+      // Start kfw01.MS:
+      // Bugfixing. following locals has been changed:
+      // - Paramter "customerCodePar" length changed from 10 to 20
+      // - Paramter "lineNoPar" length changed from 10 to 20
+
+
+      toComRateTempVar.RESET;
+      toComRateTempVar.DELETEALL;
+      counterRetValue:= 0;
+
+      WITH fromComRateLoc DO BEGIN
+        SETRANGE("Starting Date", 0D, commDatePar);
+        SETFILTER("Ending Date",'%1|>=%2', 0D, commDatePar);
+        SETRANGE(Blocked, FALSE);
+
+        FOR sPComTypeLoc := "Salesperson Comm.-Type"::"All Salespersons" TO "Salesperson Comm.-Type"::"2. Salesperson" DO BEGIN
+          IF ( (sPComTypeLoc = "Salesperson Comm.-Type"::"All Salespersons") ) OR
+             ( (sPComTypeLoc = "Salesperson Comm.-Type"::Salesperson) AND
+                 (calculationForPar = calculationForPar::Salesperson) AND
+               (salesPersonCodePar <> '') ) OR
+             ( (sPComTypeLoc = "Salesperson Comm.-Type"::"2. Salesperson") AND
+                 (calculationForPar = calculationForPar::"2. Salesperson") AND
+               (salesPersonCodePar <> '') )
+          THEN BEGIN
+            SETRANGE("Salesperson Comm.-Type", sPComTypeLoc);
+            CASE sPComTypeLoc OF
+              "Salesperson Comm.-Type"::"All Salespersons":
+                BEGIN
+                  SETRANGE("Salesperson Code", '');
+                END;
+              "Salesperson Comm.-Type"::Salesperson .. "Salesperson Comm.-Type"::"2. Salesperson":
+                BEGIN
+                  SETRANGE("Salesperson Code", salesPersonCodePar);
+                END;
+            END;
+
+            FOR debComTypeLoc := "Customer Comm.-Type"::"All Customers" TO "Customer Comm.-Type"::Customer DO BEGIN
+              IF ( (debComTypeLoc = "Customer Comm.-Type"::"All Customers") ) OR
+                 ( (debComTypeLoc = "Customer Comm.-Type"::"Group (Customer Comm.)") AND
+                   (custComGrpCodePar <> '') ) OR
+                 ( (debComTypeLoc = "Customer Comm.-Type"::Customer) AND
+                   (customerCodePar <> '') )
+              THEN BEGIN
+                SETRANGE("Customer Comm.-Type", debComTypeLoc);
+                CASE debComTypeLoc OF
+                  "Customer Comm.-Type"::"All Customers":
+                    BEGIN
+                      SETRANGE("Customer Code", '');
+                    END;
+                  "Customer Comm.-Type"::"Group (Customer Comm.)":
+                    BEGIN
+                      SETRANGE("Customer Code", custComGrpCodePar);
+                    END;
+                  "Customer Comm.-Type"::Customer:
+                    BEGIN
+                      SETRANGE("Customer Code", customerCodePar);
+                    END;
+                END;
+
+                FOR prodComTypeLoc := "Product Comm.-Type"::"All Products" TO "Product Comm.-Type"::"Charge (Item)" DO BEGIN
+                  IF ( (prodComTypeLoc = "Product Comm.-Type"::"All Products") ) OR
+                     ( (prodComTypeLoc = "Product Comm.-Type"::"Group (Product Comm.)") AND
+                       (prodComGrpCodePar <> '') ) OR
+                     ( (prodComTypeLoc = "Product Comm.-Type"::"G/L Account") AND
+                       (lineTypePar = lineTypePar::"G/L Account") AND (lineNoPar <> '') ) OR
+                     ( (prodComTypeLoc = "Product Comm.-Type"::Item) AND
+                       (lineTypePar = lineTypePar::Item) AND (lineNoPar <> '') ) OR
+                     ( (prodComTypeLoc = "Product Comm.-Type"::Resource) AND
+                       (lineTypePar = lineTypePar::Resource) AND (lineNoPar <> '') ) OR
+                     ( (prodComTypeLoc = "Product Comm.-Type"::"Fixed Asset") AND
+                       (lineTypePar = lineTypePar::"Fixed Asset") AND (lineNoPar <> '') ) OR
+                     ( (prodComTypeLoc = "Product Comm.-Type"::"Charge (Item)") AND
+                       (lineTypePar = lineTypePar::"Charge (Item)") AND (lineNoPar <> '') )
+                  THEN BEGIN
+                    SETRANGE("Product Comm.-Type", prodComTypeLoc);
+                    CASE prodComTypeLoc OF
+                      "Product Comm.-Type"::"All Products":
+                        BEGIN
+                          SETRANGE("Product Code", '');
+                        END;
+                      "Product Comm.-Type"::"Group (Product Comm.)":
+                        BEGIN
+                          SETRANGE("Product Code", prodComGrpCodePar);
+                        END;
+                      "Product Comm.-Type"::"G/L Account" .. "Product Comm.-Type"::"Charge (Item)":
+                        BEGIN
+                          SETRANGE("Product Code", lineNoPar);
+                        END;
+                    END;
+
+                    IF FINDSET THEN BEGIN
+                      REPEAT
+                        toComRateTempVar := fromComRateLoc;
+                        toComRateTempVar.INSERT;
+                        counterRetValue := counterRetValue + 1;
+                      UNTIL NEXT = 0;
+                    END;
+
+                  END;
+                END;     // FOR ProdComTypeLoc := ... DO BEGIN
+
+              END;
+            END;         // FOR DebComTypeLoc  := ... DO BEGIN
+
+          END;
+        END;             // FOR SPComTypeLoc   := ... DO BEGIN
+
+      END;            // WITH fromComRateLoc DO BEGIN
+    END;
+
+    PROCEDURE CancelComEntries@1140002(VAR comEntryVar@1140001 : Record 5048883);
+    VAR
+      comJnlLineLoc@1140000 : Record 5048885;
+      C_KFW000Loc@1140002 : TextConst 'DEU=M”chten Sie die markierten Posten stornieren?;ENU=Do you want to cancel the marked entries?';
+      C_KFW001Loc@1140003 : TextConst 'DEU=Die markierten Posten wurden storniert.;ENU=The marked entries were canceled.';
+    BEGIN
+      IF NOT CONFIRM(C_KFW000Loc, FALSE) THEN BEGIN
+        EXIT;
+      END;
+
+      IF comEntryVar.FINDSET THEN BEGIN
+        REPEAT
+          CreateNewJnlLineToEntryCancel(
+            comJnlLineLoc, comEntryVar,
+            '', '', 0);
+          ComJnlPostLine.RunWithCheck(comJnlLineLoc);
+        UNTIL comEntryVar.NEXT = 0;
+      END;
+
+      MESSAGE(C_KFW001Loc);
+    END;
+
+    PROCEDURE CreateNewJnlLineToEntryCancel@1140003(VAR comJnlLineVar@1140000 : Record 5048885;comEntryPar@1140001 : Record 5048883;jnlTemplNamePar@1140002 : Code[10];jnlBatchNamePar@1140003 : Code[10];jnlLineNoPar@1140004 : Integer);
+    BEGIN
+      // This function will to transfer all Fields from a comEntryPar to a new comJnlLineVar to cancel this Entry
+
+      WITH comJnlLineVar DO BEGIN
+        INIT;
+        "Journal Template Name" := jnlTemplNamePar;
+        "Journal Batch Name" := jnlBatchNamePar;
+        "Line No." := jnlLineNoPar;
+
+        "Salesperson Code":= comEntryPar."Salesperson Code";
+        "Posting Date" := comEntryPar."Posting Date";
+        "Document Type" := comEntryPar."Document Type";
+        "Document No." := comEntryPar."Document No.";
+        "Document Line No." := comEntryPar."Document Line No.";
+        "Document Date" := comEntryPar."Document Date";
+        "Posting Description" := comEntryPar."Posting Description";
+        "Currency Code" := comEntryPar."Currency Code";
+        "Currency Factor"  := comEntryPar."Currency Factor";
+        "Commission %" := comEntryPar."Commission %";
+        "Commission Base Amount (LCY)" := - comEntryPar."Commission Base Amount (LCY)";
+        "Commission Amount (LCY)" := - comEntryPar."Commission Amount (LCY)";
+        Type := comEntryPar.Type;
+        "No." := comEntryPar."No.";
+        "Customer No." := comEntryPar."Customer No.";
+        "Customer Commission Group" := comEntryPar."Customer Commission Group";
+        "Product Commission Group" := comEntryPar."Product Commission Group";
+        "Shortcut Dimension 1 Code" := comEntryPar."Shortcut Dimension 1 Code";
+        "Shortcut Dimension 2 Code" := comEntryPar."Shortcut Dimension 2 Code";
+        "Reason Code" := comEntryPar."Reason Code";
+        "Source Code" := comEntryPar."Source Code";
+        "Gen. Bus. Posting Group" := comEntryPar."Gen. Bus. Posting Group";
+        "Gen. Prod. Posting Group" := comEntryPar."Gen. Prod. Posting Group";
+        Correction :=TRUE;
+        "Correction Entry No." := comEntryPar."Entry No.";
+        "Commission Base" := comEntryPar."Commission Base";
+        "Doc.-Line Amt. Inc. VAT (LCY)" := comEntryPar."Doc.-Line Amt. Inc. VAT (LCY)";
+        "Doc.-Line Amt. (LCY)" := comEntryPar."Doc.-Line Amt. (LCY)";
+        "Doc.-Line Cost (LCY)" := comEntryPar."Doc.-Line Cost (LCY)";
+        "Doc.-Line Adj. Cost (LCY)" := comEntryPar."Doc.-Line Adj. Cost (LCY)";
+        "Doc.-Line Profit (LCY)" := comEntryPar."Doc.-Line Profit (LCY)";
+        "Doc.-Line Adj. Profit (LCY)" := comEntryPar."Doc.-Line Adj. Profit (LCY)";
+        "Calculation For" := comEntryPar."Calculation For";
+      END;
+    END;
+
+    PROCEDURE CreateNewJnlLineToInvLine@1140005(VAR comJnlLineVar@1140002 : Record 5048885;jnlTemplNamePar@1140006 : Code[10];jnlBatchNamePar@1140005 : Code[10];jnlLineNoPar@1140004 : Integer;salesInvHeaderPar@1140001 : Record 112;salesInvLinePar@1140000 : Record 113);
+    VAR
+      costCalcMgtLoc@1140003 : Codeunit 5836;
+    BEGIN
+      WITH comJnlLineVar DO BEGIN
+        INIT;
+        "Journal Template Name" := jnlTemplNamePar;
+        "Journal Batch Name" := jnlBatchNamePar;
+        "Line No." := jnlLineNoPar;
+
+        "Document Type" := "Document Type"::"Invoice (Sales)";
+        "Document No." := salesInvLinePar."Document No.";
+        "Document Line No." := salesInvLinePar."Line No.";
+        "Document Date" := salesInvHeaderPar."Document Date";
+
+        "Currency Code" := salesInvHeaderPar."Currency Code";
+        "Currency Factor" := salesInvHeaderPar."Currency Factor";
+        IF "Currency Factor" = 0 THEN
+          "Currency Factor" := 1;
+
+        Type := salesInvLinePar.Type;
+        "No." := salesInvLinePar."No.";
+        "Customer No." := salesInvHeaderPar."Cust. No. for Commission";
+
+        "Customer Commission Group" := salesInvHeaderPar."Customer Comm. Grp. Code";
+        "Product Commission Group" := salesInvLinePar."Product Comm. Grp. Code";
+
+        "Shortcut Dimension 2 Code" := salesInvLinePar."Shortcut Dimension 2 Code";
+        "Shortcut Dimension 1 Code" := salesInvLinePar."Shortcut Dimension 1 Code";
+        "Gen. Bus. Posting Group" := salesInvLinePar."Gen. Bus. Posting Group";
+        "Gen. Prod. Posting Group" := salesInvLinePar."Gen. Prod. Posting Group";
+
+        "Doc.-Line Amt. Inc. VAT (LCY)" := ROUND(salesInvLinePar."Amount Including VAT" / "Currency Factor");
+        "Doc.-Line Amt. (LCY)" :=  ROUND(salesInvLinePar.Amount  / "Currency Factor");
+        "Doc.-Line Cost (LCY)" :=  salesInvLinePar.Quantity * salesInvLinePar."Unit Cost (LCY)";
+        "Doc.-Line Adj. Cost (LCY)" := costCalcMgtLoc.CalcSalesInvLineCostLCY(salesInvLinePar);
+        "Doc.-Line Profit (LCY)" := "Doc.-Line Amt. (LCY)" - "Doc.-Line Cost (LCY)";
+        "Doc.-Line Adj. Profit (LCY)" := "Doc.-Line Amt. (LCY)" - "Doc.-Line Adj. Cost (LCY)";
+      END;
+    END;
+
+    PROCEDURE CreateNewJnlLineToCrMemoLine@1140004(VAR comJnlLineVar@1140000 : Record 5048885;jnlTemplNamePar@1140006 : Code[10];jnlBatchNamePar@1140005 : Code[10];jnlLineNoPar@1140004 : Integer;salesCrMemoHeaderPar@1140002 : Record 114;salesCrMemoLinePar@1140001 : Record 115);
+    VAR
+      costCalcMgtLoc@1140003 : Codeunit 5836;
+    BEGIN
+      WITH comJnlLineVar DO BEGIN
+        INIT;
+        "Journal Template Name" := jnlTemplNamePar;
+        "Journal Batch Name" := jnlBatchNamePar;
+        "Line No." := jnlLineNoPar;
+
+        "Document Type" := "Document Type"::"Credit Memo (Sales)";
+        "Document No." := salesCrMemoLinePar."Document No.";
+        "Document Line No." := salesCrMemoLinePar."Line No.";
+        "Document Date" := salesCrMemoHeaderPar."Document Date";
+
+        "Currency Code" := salesCrMemoHeaderPar."Currency Code";
+        "Currency Factor" := salesCrMemoHeaderPar."Currency Factor";
+        IF "Currency Factor" = 0 THEN BEGIN
+          "Currency Factor" := 1;
+        END;
+
+        Type := salesCrMemoLinePar.Type;
+        "No." := salesCrMemoLinePar."No.";
+        "Customer No." := salesCrMemoHeaderPar."Cust. No. for Commission";
+
+        "Customer Commission Group" := salesCrMemoHeaderPar."Customer Comm. Grp. Code";
+        "Product Commission Group" := salesCrMemoLinePar."Product Comm. Grp. Code";
+
+        "Shortcut Dimension 2 Code" := salesCrMemoLinePar."Shortcut Dimension 2 Code";
+        "Shortcut Dimension 1 Code" := salesCrMemoLinePar."Shortcut Dimension 1 Code";
+        "Gen. Bus. Posting Group" := salesCrMemoLinePar."Gen. Bus. Posting Group";
+        "Gen. Prod. Posting Group" := salesCrMemoLinePar."Gen. Prod. Posting Group";
+
+        "Doc.-Line Amt. Inc. VAT (LCY)" := - ROUND(salesCrMemoLinePar."Amount Including VAT" / "Currency Factor");
+        "Doc.-Line Amt. (LCY)" :=  - ROUND(salesCrMemoLinePar.Amount  / "Currency Factor");
+        "Doc.-Line Cost (LCY)" :=  - salesCrMemoLinePar.Quantity * salesCrMemoLinePar."Unit Cost (LCY)";
+        "Doc.-Line Adj. Cost (LCY)" := - costCalcMgtLoc.CalcSalesCrMemoLineCostLCY(salesCrMemoLinePar);
+        "Doc.-Line Profit (LCY)" := "Doc.-Line Amt. (LCY)" - "Doc.-Line Cost (LCY)";
+        "Doc.-Line Adj. Profit (LCY)" := "Doc.-Line Amt. (LCY)" - "Doc.-Line Adj. Cost (LCY)";
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Modul : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MS  Matthias Schubert
+      DM  David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      00  2007-08-27  MS   43-04        Created
+      01  2009-07-06  MS   43-04.KuQS01 Bugfixing in Function FindCommissionRate:
+                                        - Length of 2 Parameters enlarged from 10 to 20
+      002 2017-09-22  DM   1707         OMA Tool suggestions applied
+      003 2018-05-15  tme  0369         Var salesPersonCodePar enlarged to 20
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,230 @@
+OBJECT Codeunit 5408911 ECMBridge Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=ECM2.1.06,KVSECM14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            CreateMongoIndizes;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Window@1000000000 : Dialog;
+
+    PROCEDURE CopyDocuments@1000000001(FromTenant@1000000000 : Text[250];ToTenant@1000000001 : Text[250];FieldmappingNoQuery@1000000002 : Integer);
+    VAR
+      SetupLoc@1000000009 : Record 5408911;
+      ECMBridgeLoc@1000000003 : Codeunit 5408907;
+      QueryLoc@1000000004 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query" RUNONCLIENT;
+      ConnectLoc@1000000005 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Connect" RUNONCLIENT;
+      ArchivingLoc@1000000010 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.IndexArchiving" RUNONCLIENT;
+      PbLoc@1000000019 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder" RUNONCLIENT;
+      ParameterLoc@1000000006 : Text;
+      HitlistCountLoc@1000000007 : Integer;
+      iLoc@1000000011 : Integer;
+      FileNameLoc@1000000008 : Text[250];
+      FileNamesLoc@1000000012 : ARRAY [1000] OF Text[250];
+      FileCountLoc@1000000013 : Integer;
+      DirectoryLoc@1000000014 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Directory" RUNONCLIENT;
+      PathLoc@1000000015 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Path" RUNONCLIENT;
+      TempPathLoc@1000000016 : Text[250];
+      FileLoc@1000000017 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.File" RUNONCLIENT;
+      TempDocsLoc@1000000018 : TEMPORARY Record 7;
+      CurrentLoc@1000000020 : Integer;
+    BEGIN
+      {
+      Window.OPEN('#1###################################\' + '@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
+      Window.UPDATE(1,'Lade ausgew„hlte Dokument Ids');
+      SetupLoc.GET;
+      ConnectLoc := ConnectLoc.Connect;
+      ConnectLoc.ServerUrl := SetupLoc.URL;
+      ConnectLoc.Client := FromTenant;
+      ConnectLoc.LogOn;
+
+      ParameterLoc := ECMBridgeLoc.PerformMapping(1,'ECMBridge Setup',SetupLoc.GETPOSITION(),FieldmappingNoQuery);
+      QueryLoc := QueryLoc.Query;
+      QueryLoc.SetFieldValues(ParameterLoc);
+      HitlistCountLoc := QueryLoc.Search();
+      IF HitlistCountLoc > 0 THEN
+        iLoc := 0;
+        REPEAT
+          iLoc += 1;
+          TempDocsLoc.INIT;
+          TempDocsLoc.Code := FORMAT(iLoc);
+          TempDocsLoc.Description := COPYSTR(QueryLoc.GetValue('$Id'),2);
+          TempDocsLoc.INSERT;
+        UNTIL QueryLoc.Next() = FALSE;
+
+      Window.UPDATE(1,'Kopiere ausgew„hlte Dokumente');
+      IF TempDocsLoc.FINDSET THEN BEGIN
+        CurrentLoc := 0;
+        TempPathLoc := PathLoc.Combine(PathLoc.GetTempPath(),'ECMBridgeCopyDoc');
+        DirectoryLoc.CreateDirectory(TempPathLoc);
+        REPEAT
+          CurrentLoc += 1;
+          Window.UPDATE(2,ROUND(CurrentLoc / (HitlistCountLoc - 1) * 10000,1));
+          PbLoc := PbLoc.ParameterBuilder;
+          PbLoc.AddField('$Id',TempDocsLoc.Description,TRUE,TRUE,0,TRUE,'String');
+          ParameterLoc := PbLoc.GetParameterString();
+          QueryLoc := QueryLoc.Query;
+          QueryLoc.SetFieldValues(ParameterLoc);
+          iLoc := QueryLoc.Search();
+          IF iLoc > 0 THEN BEGIN
+             FileCountLoc := QueryLoc.FileCount;
+             FOR iLoc := 1 TO FileCountLoc DO
+               BEGIN
+                 FileNamesLoc[iLoc] :=PathLoc.Combine(TempPathLoc,FORMAT(iLoc) + '_' + QueryLoc.FileName(iLoc-1));
+                 QueryLoc.SaveFile(iLoc,FileNamesLoc[iLoc]);
+               END;
+
+             ConnectLoc.Client := ToTenant;
+             ConnectLoc.LogOn;
+             ArchivingLoc :=ArchivingLoc.IndexArchiving;
+             ArchivingLoc.SetCategory(QueryLoc.Category);
+             ParameterLoc := QueryLoc.GetIndexValues();
+             PbLoc.ParseParameterString(ParameterLoc);
+             PbLoc.AddProperty('Revision','False');
+             PbLoc.AddProperty('MultipleArchiving',1);
+             ArchivingLoc.SetFieldValues(PbLoc.GetParameterString);
+             FOR iLoc := 1 TO FileCountLoc DO
+                 ArchivingLoc.AddFile(FileNamesLoc[iLoc]);
+             ArchivingLoc.Save();
+             FOR iLoc := 1 TO FileCountLoc DO
+                FileLoc.Delete(FileNamesLoc[iLoc]);
+          END;
+          ConnectLoc.Client := FromTenant;
+          ConnectLoc.LogOn;
+        UNTIL TempDocsLoc.NEXT() <= 0;
+      END;
+      Window.CLOSE;
+      }
+    END;
+
+    LOCAL PROCEDURE CreateMongoIndizes@1000000000();
+    VAR
+      EcmSetup@1000000002 : Record 5408911;
+      FMHeader@1000000001 : Record 5408912;
+      FMLine@1000000000 : Record 5408913;
+      Command@1000000003 : Text;
+      TenantId@1000000004 : Text[100];
+      CommandFile@1000000005 : File;
+      CommandStream@1000000006 : OutStream;
+      CommandsGenerated@1000000007 : ARRAY [100] OF Text;
+      Fields@1000000008 : Text;
+      Name@1000000009 : Text;
+      i@1000000010 : Integer;
+      j@1000000011 : Integer;
+      CmdExists@1000000012 : Boolean;
+      Path@1000000013 : Text;
+      FileMgt@1000000014 : Codeunit 419;
+    BEGIN
+      Path := FileMgt.SaveFileDialog('Ausgabedatei ausw„hlen','*.txt','');
+      IF Path = '' THEN
+        EXIT;
+      CommandFile.CREATE(Path);
+      CommandFile.CREATEOUTSTREAM(CommandStream);
+      EcmSetup.GET;
+      Command := 'db = db.getSiblingDB("' + EcmSetup."Company Name" + '");';
+      CommandStream.WRITETEXT(Command);
+      CommandStream.WRITETEXT;
+      FMHeader.INIT;
+      FMHeader.SETFILTER("Action Type",'%1|%2',FMHeader."Action Type"::Category,FMHeader."Action Type"::Query);
+      FMHeader.SETRANGE("Schema Type", FMHeader."Schema Type"::ECMBridge);
+      IF FMHeader.FINDSET THEN BEGIN
+        REPEAT
+          CLEAR(Fields);
+          CLEAR(Name);
+          Name := 'USR';
+          CLEAR(FMLine);
+          FMLine.INIT;
+          FMLine.SETRANGE("Entry No.", FMHeader."Entry No.");
+          IF FMLine.FINDFIRST THEN BEGIN
+            REPEAT
+              IF (FMLine."NAV Field No." <> 0) OR (FMLine."Alternative Value" <> '') THEN BEGIN
+                IF Fields <> '' THEN
+                  Fields += ',';
+                FMLine.CALCFIELDS("Schema Field Name");
+                Fields += '"Indizes.' + FMLine."Schema Field Name" + '":1';
+                Name += '_' + FMLine."Schema Field Name";
+              END;
+            UNTIL FMLine.NEXT = 0;
+            Fields += ',"Options.Category":1,"Current":1,"Deleted":1';
+          END;
+          IF STRLEN(Name) > 30 THEN
+            Name := COPYSTR(Name, 1, 120);
+          IF Name <> 'USR' THEN BEGIN
+            Command := 'db.Documents.Document.createIndex({' + Fields + '}, {name:"' + Name + '"});';
+            CmdExists := FALSE;
+            FOR j := 1 TO i DO BEGIN
+              IF CommandsGenerated[j] = Command THEN
+                CmdExists := TRUE;
+            END;
+            IF NOT CmdExists THEN BEGIN
+              CommandStream.WRITETEXT(Command);
+              CommandStream.WRITETEXT;
+              i += 1;
+              CommandsGenerated[i] := Command;
+            END;
+          END;
+        UNTIL FMHeader.NEXT = 0;
+      END;
+      CommandFile.CLOSE;
+      MESSAGE('Die Befehlsdatei zur Anlage der Indizes wurde unter %1 angelegt',  Path);
+    END;
+
+    [EventSubscriber(Codeunit,5408910,ECMOnBeforeSaveAsPDF,"",Skip)]
+    LOCAL PROCEDURE ECMOnECMBeforeSaveAsPDF@100000001(VAR FilePathVar@50001 : Text;VAR ReportSelectionsVar@50005 : Record 77;RecordPar@50006 : Variant;ActionTypePar@50007 : 'Print,Mail,SendToDisk,SendToZip';VAR IsHandled@50008 : Boolean);
+    VAR
+      ReportSelectionsLoc@50000 : Record 77;
+      DocPrintLoc@100000004 : Codeunit 229;
+      RecRefLoc@50002 : RecordRef;
+      FieldRefLoc@50003 : FieldRef;
+      ReportIDLoc@50004 : Integer;
+    BEGIN
+      // Start KVS001.mfe
+      // IF NOT DocPrintLoc.KFWReportSaveAsPDF(ReportSelectionsLoc."Report ID",FilePathVar,RecordPar) THEN BEGIN
+      //  FilePathVar := '';
+      // END;
+      IF IsHandled THEN
+        EXIT;
+      // Start KVS002.kha
+      //IsHandled := FALSE;
+      //IF NOT DocPrintLoc.KFWReportSaveAsPDF(ReportSelectionsVar."Report ID",FilePathVar,RecordPar) THEN BEGIN
+      //  FilePathVar := '';
+      //END ELSE BEGIN
+      IF DocPrintLoc.KFWReportSaveAsPDF(ReportSelectionsVar."Report ID",FilePathVar,RecordPar) THEN
+          IsHandled := TRUE;
+      //END;
+      // Stop KVS002.kha
+      // Stop KVS001.mfe
+    END;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge
+      ------------------------------------------------------------------------------
+      Codeunit contains helpful "Tools" for ECMBridge
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/kh    Klaus Haslach
+
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2015-11-26  HAG/sr              Create codeunit
+      002       2022-09-05  kha                 Handle Pattern in ECMOnECMBeforeSaveAsPDF
+    }
+    END.
+  }
+}
+

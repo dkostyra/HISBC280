@@ -1,0 +1,64 @@
+OBJECT Page 50002 FA Posting Type Dimensions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Anlagenbuchungsart Dimensionen;
+               ENU=FA Posting Type Dimensions];
+    SourceTable=Table50001;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1119300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1119300001;2;Field  ;
+                SourceExpr="Dimension Code";
+                ImplicitType=Code20 }
+
+    { 1119300003;2;Field  ;
+                SourceExpr="Dimension Value Code";
+                ImplicitType=Code20 }
+
+    { 1119300005;2;Field  ;
+                SourceExpr=Name;
+                ImplicitType=Text30 }
+
+    { 1119300007;2;Field  ;
+                SourceExpr="FA Posting Type";
+                ImplicitType=Option }
+
+    { 1119300009;2;Field  ;
+                SourceExpr="FA Reclassification Entry";
+                ImplicitType=Boolean }
+
+    { 1119300011;2;Field  ;
+                SourceExpr="FA Disposal";
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-30  stw     272          Created
+    }
+    END.
+  }
+}
+

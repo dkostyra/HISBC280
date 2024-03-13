@@ -1,0 +1,348 @@
+OBJECT Page 5056826 TempVisionCue/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.01.20;
+    Time=21:55:03;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=TempVision Stapel;
+               ENU=TempVision Cue];
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetup.GET('1');
+
+                 GcEmplNo := '';
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."Employee User ID",UPPERCASE(USERID));
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     GcEmplNo := GrEmployee."No.";
+                   END;
+                 END;
+
+                 RefreshApplications;
+                 RefreshEmployee;
+                 RefreshOpenEntries;
+               END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           RefreshApplications;
+                           RefreshEmployee;
+                           RefreshOpenEntries;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1000000000;;Container;
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Group  ;
+                CaptionML=[DEU=Antr„ge (als Vertreter/Vorgesetzter);
+                           ENU=Applications (as Stand-In/Superior)];
+                GroupType=CueGroup }
+
+    { 1000000002;2;Field  ;
+                CaptionML=[DEU=Offen;
+                           ENU=Open];
+                ApplicationArea=#All;
+                SourceExpr=GiOpenAppl;
+                OnDrillDown=VAR
+                              LoClock@1000000000 : 'Kom,Geh,Die,Pau,Kost,Auftrag,P.Info,P.Akte,Antr.stellen,Antr.genehmigen,Pass.„ndern,ZV,Korr,Abw,BDE-Auftrag,BDE-A.Beginn,BDE-A.Ende,BDE-Arb.Vorrat,BDE-Menge,BDE-Beendet,BDE-Sammel-Beg.,BDE-Sammel-Ende';
+                            BEGIN
+                              IF GcEmplNo <> '' THEN BEGIN
+                                CLEAR(GfADApplApproveList);
+                                GfADApplApproveList.Def(GcEmplNo);
+                                GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                GfADApplApproveList.RUNMODAL;
+                              END ELSE BEGIN
+                                LoClock := LoClock::"Antr.genehmigen";
+                                CLEAR(GfSoftTermCloc);
+                                GfSoftTermCloc.Parameter(GcEmplNo,LoClock);
+                                GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                GfSoftTermCloc.RUNMODAL;
+                              END;
+                            END;
+                             }
+
+    { 1000000003;2;Field  ;
+                CaptionML=[DEU=Genehmigt;
+                           ENU=Approved];
+                ApplicationArea=#All;
+                SourceExpr=GiApprAppl }
+
+    { 1000000004;2;Field  ;
+                CaptionML=[DEU=Abgelehnt;
+                           ENU=Rejected];
+                ApplicationArea=#All;
+                SourceExpr=GiRejectAppl }
+
+    { 1000000012;1;Group  ;
+                CaptionML=[DEU=Antr„ge (als Antragssteller);
+                           ENU=Applications (as Employee)];
+                GroupType=CueGroup }
+
+    { 1000000011;2;Field  ;
+                CaptionML=[DEU=Offen;
+                           ENU=Open];
+                ApplicationArea=#All;
+                SourceExpr=GiOpenApplEmpl;
+                OnDrillDown=VAR
+                              LoClock@1000000000 : 'Kom,Geh,Die,Pau,Kost,Auftrag,P.Info,P.Akte,Antr.stellen,Antr.genehmigen,Pass.„ndern,ZV,Korr,Abw,BDE-Auftrag,BDE-A.Beginn,BDE-A.Ende,BDE-Arb.Vorrat,BDE-Menge,BDE-Beendet,BDE-Sammel-Beg.,BDE-Sammel-Ende';
+                            BEGIN
+                              IF GcEmplNo <> '' THEN BEGIN
+                                CLEAR(GfADApplMakeList);
+                                GfADApplMakeList.Def(GcEmplNo);
+                                GfADApplMakeList.RUNMODAL;
+                              END ELSE BEGIN
+                                LoClock := LoClock::"Antr.stellen";
+                                CLEAR(GfSoftTermCloc);
+                                GfSoftTermCloc.Parameter(GcEmplNo,LoClock);
+                                GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                GfSoftTermCloc.RUNMODAL;
+                              END;
+                            END;
+                             }
+
+    { 1000000010;2;Field  ;
+                CaptionML=[DEU=Genehmigt;
+                           ENU=Approved];
+                ApplicationArea=#All;
+                SourceExpr=GiApprApplEmpl }
+
+    { 1000000013;2;Field  ;
+                CaptionML=[DEU=Abgelehnt;
+                           ENU=Rejected];
+                ApplicationArea=#All;
+                SourceExpr=GiRejectApplEmpl }
+
+    { 1000000009;2;Field  ;
+                CaptionML=[DEU=Storniert;
+                           ENU=Canceled];
+                ApplicationArea=#All;
+                SourceExpr=GiCanceledApplEmpl }
+
+    { 1000000005;1;Group  ;
+                CaptionML=[DEU=Kennzahlen;
+                           ENU=Key Data];
+                GroupType=CueGroup }
+
+    { 1000000006;2;Field  ;
+                CaptionML=[DEU=Personal Anzahl Mandant;
+                           ENU=Active Employees Company];
+                ApplicationArea=#All;
+                SourceExpr=GiNumCompanyEmpl }
+
+    { 1000000008;2;Field  ;
+                CaptionML=[DEU=Personal Anzahl Gesamt;
+                           ENU=Active Employees Total];
+                ApplicationArea=#All;
+                SourceExpr=GiNumTotalEmpl }
+
+    { 1000000007;2;Field  ;
+                CaptionML=[DEU=Offene Posten;
+                           ENU=Open Entries];
+                ApplicationArea=#All;
+                SourceExpr=GiOpenEntries }
+
+  }
+  CODE
+  {
+    VAR
+      GfADApplMakeList@1000000030 : Page 5056700;
+      GfADApplApproveList@1000000029 : Page 5056702;
+      GfSoftTermCloc@1000000028 : Page 5056710;
+      GfOpenEntries@1000000027 : Page 5056381;
+      GuStdServices@1000000017 : Codeunit 5056250;
+      GrCompany@1000000016 : Record 2000000006;
+      GrSetup@1000000008 : Record 5056250;
+      GrEmployee@1000000005 : Record 5056260;
+      GvEmployee@1000000015 : TEMPORARY Record 5056260;
+      GrEmplFieldLine@1000000009 : Record 5056262;
+      GrATAppl@1000000006 : Record 5056321;
+      GrTimePlan@1000000007 : Record 5056320;
+      GoPermissionType@1000000026 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000025 : Boolean;
+      GcEmplNo@1000000011 : Code[20];
+      GiOpenAppl@1000000000 : Integer;
+      GiApprAppl@1000000001 : Integer;
+      GiRejectAppl@1000000002 : Integer;
+      GiOpenApplEmpl@1000000020 : Integer;
+      GiApprApplEmpl@1000000019 : Integer;
+      GiRejectApplEmpl@1000000018 : Integer;
+      GiCanceledApplEmpl@1000000021 : Integer;
+      GiOpenEntries@1000000004 : Integer;
+      GiNumCompanyEmpl@1000000013 : Integer;
+      GiNumTotalEmpl@1000000014 : Integer;
+      GdFrDate@1000000023 : Date;
+      GdToDate@1000000024 : Date;
+      TgConstWORKFLOWLINE@1000000003 : TextConst 'DEU=WORKFLOWLINE;ENU=WORKFLOWLINE';
+
+    LOCAL PROCEDURE RefreshApplications@1000000000();
+    BEGIN
+      IF GcEmplNo <> '' THEN BEGIN
+        GrEmplFieldLine.RESET;
+        GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",TgConstWORKFLOWLINE);
+        GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",GcEmplNo);
+        GrEmplFieldLine.SETFILTER(GrEmplFieldLine."W/From Date",'>=%1',GrSetup."GE/Begin of Current Period");
+        GrEmplFieldLine.SETRANGE(GrEmplFieldLine."W/Status Appl. Management",GrEmplFieldLine."W/Status Appl. Management"::Open);
+        GiOpenAppl := GrEmplFieldLine.COUNT;
+
+        GrEmplFieldLine.SETRANGE(GrEmplFieldLine."W/Status Appl. Management",GrEmplFieldLine."W/Status Appl. Management"::Approved);
+        GiApprAppl := GrEmplFieldLine.COUNT;
+
+        GrEmplFieldLine.SETRANGE(GrEmplFieldLine."W/Status Appl. Management",GrEmplFieldLine."W/Status Appl. Management"::Rejected);
+        GiRejectAppl := GrEmplFieldLine.COUNT;
+
+        GrATAppl.RESET;
+        GrATAppl.SETRANGE(GrATAppl."Employee No.",GcEmplNo);
+        GrATAppl.SETFILTER(GrATAppl."From Date",'>=%1',GrSetup."GE/Begin of Current Period");
+        GrATAppl.SETRANGE(GrATAppl."Status Appl. Management",GrATAppl."Status Appl. Management"::Open);
+        GiOpenApplEmpl := GrATAppl.COUNT;
+
+        GrATAppl.SETRANGE(GrATAppl."Status Appl. Management",GrATAppl."Status Appl. Management"::Approved);
+        GiApprApplEmpl := GrATAppl.COUNT;
+
+        GrATAppl.SETRANGE(GrATAppl."Status Appl. Management",GrATAppl."Status Appl. Management"::Rejected);
+        GiRejectApplEmpl := GrATAppl.COUNT;
+
+        GrATAppl.SETRANGE(GrATAppl."Status Appl. Management",GrATAppl."Status Appl. Management"::Cancelled);
+        GiCanceledApplEmpl := GrATAppl.COUNT;
+      END;
+    END;
+
+    LOCAL PROCEDURE RefreshEmployee@1000000001();
+    VAR
+      LbNot@1000000000 : Boolean;
+    BEGIN
+      GiNumCompanyEmpl := 0;
+      GrEmployee.RESET;
+      GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+      GrEmployee.SETRANGE(GrEmployee."Time Processing Inactive",FALSE);
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          LbNot := FALSE;
+          IF (GrEmployee."Employment Date" <> 0D) AND
+             (GrEmployee."Employment Date" > GrSetup."GE/End of Current Period") THEN BEGIN
+            LbNot := TRUE;
+          END;
+          IF (GrEmployee."Leaving Date" <> 0D) AND
+             (GrEmployee."Leaving Date" < GrSetup."GE/Begin of Current Period") THEN BEGIN
+            LbNot := TRUE;
+          END;
+          IF NOT LbNot THEN BEGIN
+            GiNumCompanyEmpl := GiNumCompanyEmpl + 1;
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+
+      GiNumTotalEmpl := 0;
+      GrCompany.RESET;
+      IF GrCompany.FIND('-') THEN BEGIN
+        REPEAT
+          IF GrEmployee.CHANGECOMPANY(GrCompany.Name) THEN BEGIN
+            GrEmployee.RESET;
+            GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+            GrEmployee.SETRANGE(GrEmployee."Time Processing Inactive",FALSE);
+            IF GrEmployee.FIND('-') THEN BEGIN
+              REPEAT
+                LbNot := FALSE;
+                IF (GrEmployee."Employment Date" <> 0D) AND
+                   (GrEmployee."Employment Date" > GrSetup."GE/End of Current Period") THEN BEGIN
+                  LbNot := TRUE;
+                END;
+                IF (GrEmployee."Leaving Date" <> 0D) AND
+                   (GrEmployee."Leaving Date" < GrSetup."GE/Begin of Current Period") THEN BEGIN
+                  LbNot := TRUE;
+                END;
+                IF NOT LbNot THEN BEGIN
+                  IF NOT GvEmployee.GET(GrEmployee."No.") THEN BEGIN
+                    GvEmployee.INIT;
+                    GvEmployee."No." := GrEmployee."No.";
+                    GvEmployee.INSERT;
+                    GvEmployee."ID No." := GrEmployee."ID No.";
+                    GvEmployee.Name := GrEmployee.Name;
+                    GvEmployee.MODIFY;
+                    GiNumTotalEmpl := GiNumTotalEmpl + 1;
+                  END ELSE BEGIN
+                    GvEmployee.RESET;
+                    GvEmployee.SETRANGE(GvEmployee."No.",GrEmployee."No.");
+                    GvEmployee.SETRANGE(GvEmployee."ID No.",GrEmployee."ID No.");
+                    GvEmployee.SETRANGE(GvEmployee.Name,GrEmployee.Name);
+                    IF NOT GvEmployee.FIND('-') THEN BEGIN
+                      GiNumTotalEmpl := GiNumTotalEmpl + 1;
+                    END;
+                  END;
+                END;
+              UNTIL GrEmployee.NEXT = 0;
+            END;
+          END;
+        UNTIL GrCompany.NEXT = 0;
+      END;
+      GrEmployee.CHANGECOMPANY(COMPANYNAME);
+    END;
+
+    LOCAL PROCEDURE RefreshOpenEntries@1000000002();
+    VAR
+      LdFrDate@1000000000 : Date;
+      LdToDate@1000000001 : Date;
+      LbLoop@1000000002 : Boolean;
+    BEGIN
+      GiOpenEntries := 0;
+
+      IF GrSetup."GE/Number Days Open Entries" > 0 THEN BEGIN
+        GdFrDate := TODAY - GrSetup."GE/Number Days Open Entries";
+        IF GdFrDate < GrSetup."GE/Begin of Current Period" THEN BEGIN
+          GdFrDate := GrSetup."GE/Begin of Current Period";
+        END;
+        GdToDate := TODAY - 1;
+
+        GrEmployee.RESET;
+        IF GrEmployee.FIND('-') THEN BEGIN
+          REPEAT
+            LdFrDate := GdFrDate;
+            LdToDate := GdToDate;
+            LbLoop := FALSE;
+            IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+               (GrEmployee."All Modules Inactive" = TRUE) OR (GrEmployee."Time Processing Inactive" = TRUE) OR
+               ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdToDate)) OR
+               ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdFrDate)) THEN BEGIN
+              LbLoop := TRUE;
+            END;
+            IF NOT LbLoop THEN BEGIN
+              IF (GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > LdFrDate) THEN BEGIN
+                LdFrDate := GrEmployee."Employment Date";
+              END;
+              IF (GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < LdToDate) THEN BEGIN
+                LdToDate := GrEmployee."Leaving Date";
+              END;
+
+              GrTimePlan.RESET;
+              GrTimePlan.SETRANGE(GrTimePlan."Employee No.",GrEmployee."No.");
+              GrTimePlan.SETRANGE(GrTimePlan."Current Date",LdFrDate,LdToDate);
+              GrTimePlan.SETRANGE(GrTimePlan."TP/Clocking Status",GrTimePlan."TP/Clocking Status"::Unfinished,GrTimePlan."TP/Clocking Status"::Deviating);
+              GrTimePlan.SETFILTER(GrTimePlan."TP/Cause of Deviation",'<>%1','');
+
+              GiOpenEntries := GiOpenEntries + GrTimePlan.COUNT;
+            END;
+          UNTIL GrEmployee.NEXT = 0;
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

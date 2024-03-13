@@ -1,0 +1,441 @@
+OBJECT Page 5026081 Job Template Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA10.00.50,HIS14.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektvorlagenkarte;
+               ENU=Job Template Card];
+    SourceTable=Table5025876;
+    ActionList=ACTIONS
+    {
+      { 5025870 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025869 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Projektvorlage;
+                                 ENU=&Job Template];
+                      Image=Template }
+      { 5025868 ;2   ;Action    ;
+                      CaptionML=[DEU=Bewertungsbcher;
+                                 ENU=Evaluation Books];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026082;
+                      RunPageLink=Template Code=FIELD(Code);
+                      Image=WIP }
+      { 5025867 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(5025876),
+                                  No.=FIELD(Code);
+                      Image=Dimensions }
+      { 5025866 ;2   ;Separator  }
+      { 5025865 ;2   ;Action    ;
+                      CaptionML=[DEU=V&ortext;
+                                 ENU=&Beginning Text];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=BeginningText;
+                      OnAction=BEGIN
+                                 //start psa14.rd
+                                 ShowJobTemplateTexts(0,0);
+                                 //stop psa14.rd
+                               END;
+                                }
+      { 5025864 ;2   ;Action    ;
+                      CaptionML=[DEU=N&achtext;
+                                 ENU=&Ending Text];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=EndingText;
+                      OnAction=BEGIN
+                                 //start psa14.rd
+                                 ShowJobTemplateTexts(1,0);
+                                 //stop psa14.rd
+                               END;
+                                }
+      { 5025857 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025856 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 5025855 ;2   ;Action    ;
+                      CaptionML=[DEU=P&ositionsnummerierung durchfhren;
+                                 ENU=Carry Out Po&sition Numbering];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=Indent;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PSAJobPSPLineTmplateLoc@5025850 : Record 5025878;
+                               BEGIN
+                                 PSAJobPSPLineTmplateLoc.EvaluatePSPTempLine(Rec,TRUE);
+                               END;
+                                }
+      { 5025851 ;2   ;Action    ;
+                      CaptionML=[DEU=&Zeilen umnummerieren;
+                                 ENU=&Renumber Lines];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=Replan;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // START psa16.stw
+                                 RenumberJobTemplateLines;
+                                 // STOP psa16.stw
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025892;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025891;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5025890;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Code;
+                ImplicitType=Code20 }
+
+    { 5025889;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Description;
+                ImplicitType=Text30 }
+
+    { 5025888;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Description 2";
+                ImplicitType=Text30 }
+
+    { 5025887;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Language Code";
+                ImplicitType=Code10 }
+
+    { 5025886;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No. Series";
+                ShowMandatory=TRUE;
+                ImplicitType=Code20 }
+
+    { 5025885;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Sales Job Account Entry From";
+                ImplicitType=Option }
+
+    { 5025884;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Base Date Sales Job Acc. Entry";
+                ImplicitType=Option }
+
+    { 5025883;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Date Formula Sales Job Acc. E.";
+                ImplicitType=DateFormula }
+
+    { 5025881;2;Field     ;
+                ToolTipML=[DEU=Wichtig fr Integration Projektaufgaben aus der Vorlage in das Budget;
+                           ENU=Important for Integrations from Job To-Dos from Template to Budget];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Active Start-PSP";
+                ImplicitType=Boolean }
+
+    { 5025880;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job Type";
+                ImplicitType=Code10 }
+
+    { 5025879;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Responsibility Center";
+                ImplicitType=Code10 }
+
+    { 5025859;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Test Job-Team On Time-Posting";
+                ImplicitType=Boolean }
+
+    { 5025878;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Posting Level for Time Posting";
+                ImplicitType=Option }
+
+    { 5025877;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Posting Level for Purchase";
+                ImplicitType=Option }
+
+    { 5025875;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Posting Level for Job Doc.";
+                ImplicitType=Option }
+
+    { 5025874;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Posting Level for Gen Journal";
+                ImplicitType=Option }
+
+    { 5025873;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Posting Level for Job Journal";
+                ImplicitType=Option }
+
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Administration Job";
+                ImplicitType=Boolean }
+
+    { 5025872;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Dimension Integration";
+                ImplicitType=Code20 }
+
+    { 5025871;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Dimension Integration Prefix";
+                ImplicitType=Code5 }
+
+    { 5025860;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Use Res. Prices of PSP";
+                ImplicitType=Boolean }
+
+    { 5025858;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Calc. with Deduction-Resource";
+                ImplicitType=Boolean }
+
+    { 5025861;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Planning Direction";
+                ImplicitType=Option }
+
+    { 50002;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Adv./Paym. Planning Level";
+                ImplicitType=Option }
+
+    { 5025862;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No Transfer To TempVision";
+                ImplicitType=Boolean }
+
+    { 5025863;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Prevent Time Budget Overrun";
+                ImplicitType=Boolean }
+
+    { 5025876;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Default Use EVA";
+                ImplicitType=Boolean }
+
+    { 50015;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Caption 1";
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             CurrPage.UPDATE(TRUE);
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 50014;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Value 1";
+                ImplicitType=Text50 }
+
+    { 50013;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Caption 2";
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             CurrPage.UPDATE(TRUE);
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 50012;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Value 2";
+                ImplicitType=Text50 }
+
+    { 50011;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Caption 3";
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             CurrPage.UPDATE(TRUE);
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 50010;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Value 3";
+                ImplicitType=Text50 }
+
+    { 50009;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Caption 4";
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             CurrPage.UPDATE(TRUE);
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 50008;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Value 4";
+                ImplicitType=Text50 }
+
+    { 50007;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Caption 5";
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             CurrPage.UPDATE(TRUE);
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 50006;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Value 5";
+                ImplicitType=Text50 }
+
+    { 50005;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Caption 6";
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             CurrPage.UPDATE(TRUE);
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 50004;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Value 6";
+                ImplicitType=Text50 }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Outline Agreement No.";
+                ImplicitType=Code20 }
+
+    { 5025854;1;Part      ;
+                Name=PSAJobPSPLineTemplateSub;
+                ApplicationArea=#KVSPSABasic;
+                SubPageLink=Template No.=FIELD(Code);
+                PagePartID=Page5026083 }
+
+    { 5025853;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5025852;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5025850;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project PSA
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      nu   Nino Ullmann
+      mr   Michael Romano
+      ms
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2004-11-30  nu   ST7-0001     created
+      01  2005-01-17  mr                new Field Status
+      02  2005-02-10  mr                MenuItem Job Evaluation Book, CaptionML + Link
+      03  2005-06-14  bbl  ST7-0001     Insert Menu Item "Position Numbering"
+      04  2006-02-14  ms   ST7-0149     Field placed "Calc. with Deduction-Resource"
+      05  2006-10-26  mr   1093         52 Use Activity for posting --> new Captions
+                                        New Fields
+                                          53 Posting Level for Purchase
+                                          54 Posting Level for Sales
+                                          55 Posting Level for Gen Journal
+                                          56 Posting Level for Job Journal
+      06  2007-06-04  mr   3009         "Job Posting Grp." deleted
+      07  2007-09-12  ms   3044         New fields added:
+                                         71 "Sales Job Account Entry From"
+                                         72 "Base Date Sales Job Acc. Entry"
+                                         73 "Date Formula Sales Job Acc. E."
+      08  2007-09-20  ms   3047         New field added:
+                                         80 "Show in Res. Capacity Plan"
+      09  2007-11-02  kpk  3067         New Menu Item 'Job To-Do Template" added to the Menu Button "Job Template"
+      10  2008-06-04  mr   3120         new field "Active Start-PSP"
+      11  2008-07-09  mr                New MenuItem for Lines
+      12  2009-02-11  awi  3180         Insert new Menueitem in Button Template "Job Budget Line"
+      13  2009-06-16  mr   3210         New field "Posting Level for Job Doc."
+      14  2009-09-30  rd   3245         new Menu Items added Headline, Extended Text.
+      15  2012-01-11  mr                Caption changed DEU=N&achtext;ENU=&After Text + Image
+                                          DEU=V&ortext;ENU=Previ&ous Text + Image
+      16  2011-11-29  stw  19           new function Renumber Lines
+      17  2012-05-11  mr   39           new field "Language Code"
+      18  2012-09-19  mr                RecordLinks + Notes inserted (visible=NO)
+      19  2014-05-15  stw  464          Delete "Show in Res. Capacity Plan"
+      020 2014-06-05  stw  469          Show New Field "Job Team Filter Time Posting"
+      021 2015-03-26  mr   715          Field "Posting Level for Sales" deleted
+      022 2015-04-15  mr   712          new field "Use Res. Prices of PSP"
+      023 2015-04-30  stw  619          Field "Planning Direction"
+      024 2015-07-03  stw  811          Field "No Transfer To TempVision"
+      025 2015-07-15   mr  796          New Field "Prevent Time Budget Overrun"
+      026 2017-09-21  stw  1680         Show No. Series as Mandatory
+      027 2018-01-03  stw  1813         InitValue "Use EVA" False
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-26  stw     38           IndividualFields
+                              39           New Field "Outline Agreement No."
+                              1420         New field "Administration Job"
+
+      HIS.DAKO New Field "Responsibility Center", Adv./Paym. Planning Level
+    }
+    END.
+  }
+}
+

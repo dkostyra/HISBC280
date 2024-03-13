@@ -1,0 +1,199 @@
+OBJECT Table 11102131 OM - Entity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.09.21;
+    Time=12:29:40;
+    Modified=Yes;
+    Version List=OMA15.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    DataClassification=CustomerContent;
+    CaptionML=[DEU=Entity;
+               ENU=Entity;
+               ESP=Entity;
+               FRA=Entity;
+               NLD=Entiteit;
+               DEA=Entity];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Group Id            ;Integer       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Group Id;
+                                                              ENU=Group Id;
+                                                              ESP=Group Id;
+                                                              FRA=Group Id;
+                                                              NLD=Groups-id;
+                                                              DEA=Group Id] }
+    { 2   ;   ;Name                ;Text193       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name;
+                                                              ESP=Name;
+                                                              FRA=Name;
+                                                              NLD=Naam;
+                                                              DEA=Name];
+                                                   Description=KVS: Extended }
+    { 4   ;   ;Parameters          ;Text250       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Parameters;
+                                                              ENU=Parameters;
+                                                              ESP=Parameters;
+                                                              FRA=Parameters;
+                                                              NLD=Parameters;
+                                                              DEA=Parameters] }
+    { 5   ;   ;Type                ;Option        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Type;
+                                                              ENU=Type;
+                                                              ESP=Type;
+                                                              FRA=Type;
+                                                              NLD=Soort;
+                                                              DEA=Type];
+                                                   OptionCaptionML=[DEU=System,Object Line,Variable,Other,Field,Find,Trigger,Run;
+                                                                    ENU=System,Object Line,Variable,Other,Field,Find,Trigger,Run;
+                                                                    ESP=System,Object Line,Variable,Other,Field,Find,Trigger,Run;
+                                                                    FRA=System,Object Line,Variable,Other,Field,Find,Trigger,Run;
+                                                                    NLD=Systeem,Objectregel,Variabele,Overig,Veld,Find,Trigger,Uitvoeren;
+                                                                    DEA=System,Object Line,Variable,Other,Field,Find,Trigger,Run];
+                                                   OptionString=System,Object Line,Variable,Other,Field,Find,Trigger,Run }
+    { 6   ;   ;Entry No.           ;Integer       ;TableRelation=IF (Type=CONST(Object Line)) "OM - Where Used Object Line"
+                                                                 ELSE IF (Type=CONST(Variable)) "OM - Variable";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Entry No.;
+                                                              ENU=Entry No.;
+                                                              ESP=Entry No.;
+                                                              FRA=Entry No.;
+                                                              NLD=Objectvolgnr.;
+                                                              DEA=Entry No.] }
+    { 7   ;   ;By Reference        ;Text100       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=By Reference;
+                                                              ENU=By Reference;
+                                                              ESP=By Reference;
+                                                              FRA=By Reference;
+                                                              NLD=Als referentie;
+                                                              DEA=By Reference] }
+    { 8   ;   ;Value Type          ;Integer       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Value Type;
+                                                              ENU=Value Type;
+                                                              ESP=Value Type;
+                                                              FRA=Value Type;
+                                                              NLD=Waardesoort;
+                                                              DEA=Value Type] }
+    { 9   ;   ;Members Group Id    ;Integer       ;TableRelation="OM - Entity";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Members Group Id;
+                                                              ENU=Members Group Id;
+                                                              ESP=Members Group Id;
+                                                              FRA=Members Group Id;
+                                                              NLD=Leden groeps-id;
+                                                              DEA=Members Group Id] }
+    { 10  ;   ;Is Temporary        ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Is Temporary;
+                                                              ENU=Is Temporary;
+                                                              ESP=Is Temporary;
+                                                              FRA=Is Temporary;
+                                                              NLD=Is tijdelijk;
+                                                              DEA=Is Temporary] }
+    { 11  ;   ;Variable Entry No.  ;Integer       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Variable Entry No.;
+                                                              ENU=Variable Entry No.;
+                                                              ESP=Variable Entry No.;
+                                                              FRA=Variable Entry No.;
+                                                              NLD=Variabele volgnr.;
+                                                              DEA=Variable Entry No.] }
+    { 12  ;   ;Entity Type         ;Option        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Entity Type;
+                                                              ENU=Entity Type;
+                                                              ESP=Entity Type;
+                                                              FRA=Entity Type;
+                                                              NLD=Entiteitsoort;
+                                                              DEA=Entity Type];
+                                                   OptionCaptionML=[DEU=" ,Field,Function,Variable,System";
+                                                                    ENU=" ,Field,Function,Variable,System";
+                                                                    ESP=" ,Field,Function,Variable,System";
+                                                                    FRA=" ,Field,Function,Variable,System";
+                                                                    NLD=" ,Veld,Functie,Variabele,Systeem";
+                                                                    DEA=" ,Field,Function,Variable,System"];
+                                                   OptionString=[ ,Field,Function,Variable,System] }
+    { 13  ;   ;Object Type         ;Option        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Object Type;
+                                                              ENU=Object Type;
+                                                              ESP=Object Type;
+                                                              FRA=Object Type;
+                                                              NLD=Objectsoort;
+                                                              DEA=Object Type];
+                                                   OptionCaptionML=[DEU=,Table,,Report,,Codeunit,XMLport,,Page,Query;
+                                                                    ENU=,Table,,Report,,Codeunit,XMLport,,Page,Query;
+                                                                    ESP=,Table,,Report,,Codeunit,XMLport,,Page,Query;
+                                                                    FRA=,Table,,Report,,Codeunit,XMLport,,Page,Query;
+                                                                    NLD=,Table,,Report,,Codeunit,XMLport,,Page,Query;
+                                                                    DEA=,Table,,Report,,Codeunit,XMLport,,Page,Query];
+                                                   OptionString=,Table,,Report,,Codeunit,XMLport,,Page,Query }
+    { 14  ;   ;Object No.          ;Integer       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Object No.;
+                                                              ENU=Object No.;
+                                                              ESP=Object No.;
+                                                              FRA=Object No.;
+                                                              NLD=Objectnr.;
+                                                              DEA=Object No.] }
+    { 15  ;   ;Used                ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Used;
+                                                              ENU=Used;
+                                                              ESP=Used;
+                                                              FRA=Used;
+                                                              NLD=Gebruikt;
+                                                              DEA=Used] }
+    { 16  ;   ;Overloading         ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Overloading;
+                                                              ENU=Overloading;
+                                                              ESP=Overloading;
+                                                              FRA=Overloading;
+                                                              NLD=Overloading;
+                                                              DEA=Overloading] }
+    { 17  ;   ;Properties          ;Text30        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Properties;
+                                                              ENU=Properties;
+                                                              ESP=Properties;
+                                                              FRA=Properties;
+                                                              NLD=Eigenschappen;
+                                                              DEA=Properties] }
+  }
+  KEYS
+  {
+    {    ;Group Id,Name,Parameters                ;Clustered=Yes }
+    {    ;Members Group Id                         }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      PropertyNo@1000 : ' ,ObsoleteStatus,FieldClass,Is Rec';
+
+    PROCEDURE SetIsRec@1();
+    BEGIN
+      InitializeProperties;
+
+      Properties[PropertyNo::"Is Rec"] := 'R';
+    END;
+
+    LOCAL PROCEDURE InitializeProperties@22();
+    BEGIN
+      IF STRLEN(Properties) < 3 THEN
+        Properties := PADSTR('', 10);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-09-23  stw     1593         Incr. FieldLength Name 190 -> 193
+    }
+    END.
+  }
+}
+

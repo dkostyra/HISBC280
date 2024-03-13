@@ -1,0 +1,61 @@
+OBJECT Codeunit 50021 Guarantee - Full Capture
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=6085590;
+    Permissions=TableData 6085700=rimd;
+    OnRun=VAR
+            DocumentComment@1000000005 : Record 6085594;
+            DocumentCategory@50004 : Record 6085575;
+            Vendor@50003 : Record 23;
+            SourceNo@50002 : Code[20];
+            Template@50001 : Record 6085579;
+            TemplSearchText@50000 : Text[200];
+            Customer@50005 : Record 18;
+          BEGIN
+            DeleteComments(DocumentComment.Area::Capture);
+
+            SourceNo := GetSourceID;
+
+            Template.GET("Template No.");
+            TemplSearchText := Template."Search Text";
+            IF "Source Record Table ID" = DATABASE::Vendor THEN BEGIN
+              IF NOT Vendor.GET(SourceNo) THEN BEGIN
+                ERROR(VendorNotFountErr,SourceNo,TemplSearchText,"Template No.");
+              END;
+            END ELSE BEGIN
+               IF NOT Customer.GET(SourceNo) THEN BEGIN
+                ERROR(CustomerNotFountErr,SourceNo,TemplSearchText,"Template No.");
+              END;
+            END;
+
+            GuaranteeMgt.AutoMatch(Rec);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GuaranteeMgt@1000000007 : Codeunit 50018;
+      VendorNotFountErr@6085573 : TextConst 'DEU=Kreditor %1 existiert nicht! Bitte entfernen Sie den Identifikationstext %2 aus der Vorlage %3.;ENU=Vendor %1 doesn''t exist. Please, remove search text %2 from template %3.';
+      CustomerNotFountErr@50000 : TextConst 'DEU=Debitor %1 existiert nicht! Bitte entfernen Sie den Identifikationstext %2 aus der Vorlage %3.;ENU=Vendor %1 doesn''t exist. Please, remove search text %2 from template %3.';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2022-02-01  TEN   1622        Guarantee Statements: Object created
+    }
+    END.
+  }
+}
+

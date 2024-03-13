@@ -1,0 +1,1993 @@
+OBJECT Page 5056715 CompGoalPotAssTempCard/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.19;
+    Time=17:23:41;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kompetenz/Ziel/Potenzial Bewertungsvorlagen Karte;
+               ENU=Competence/Goal/Potential Assessment-Templates Card];
+    SourceTable=Table5056403;
+    PageType=Card;
+    OnOpenPage=VAR
+                 LiCount@1000000000 : Integer;
+               BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+
+                 Rec.FILTERGROUP(4);
+                 IF (GcStructureNo1 <> '') AND (GoCompGoalPotType > 0) THEN BEGIN
+                   Rec.SETRANGE(Rec.StructureNo1,GcStructureNo1);
+                   Rec.SETRANGE(Rec.StructureNo2,GcStructureNo2);
+                   Rec.SETRANGE(Rec.StructureNo3,GcStructureNo3);
+                   Rec.SETRANGE(Rec.StructureNo4,GcStructureNo4);
+                   Rec.SETRANGE(Rec.StructureNo5,GcStructureNo5);
+                   Rec.SETRANGE(Rec.StructureNo6,GcStructureNo6);
+                   Rec.SETRANGE(Rec.StructureNo7,GcStructureNo7);
+                   Rec.SETRANGE(Rec.StructureNo8,GcStructureNo8);
+                   Rec.SETRANGE(Rec.CompGoalPotType,GoCompGoalPotType);
+                 END;
+                 Rec.FILTERGROUP(0);
+
+                 GbStructureLevelNo_1 := TRUE;
+                 GbStructureLevelDescr_1 := TRUE;
+                 GbStructureLevelDescr2_1 := TRUE;
+                 GbStructureLevelNo_2 := TRUE;
+                 GbStructureLevelDescr_2 := TRUE;
+                 GbStructureLevelDescr2_2 := TRUE;
+                 GbStructureLevelNo_3 := TRUE;
+                 GbStructureLevelDescr_3 := TRUE;
+                 GbStructureLevelDescr2_3 := TRUE;
+                 GbStructureLevelNo_4 := TRUE;
+                 GbStructureLevelDescr_4 := TRUE;
+                 GbStructureLevelDescr2_4 := TRUE;
+                 GbStructureLevelNo_5 := TRUE;
+                 GbStructureLevelDescr_5 := TRUE;
+                 GbStructureLevelDescr2_5 := TRUE;
+                 GbStructureLevelNo_6 := TRUE;
+                 GbStructureLevelDescr_6 := TRUE;
+                 GbStructureLevelDescr2_6 := TRUE;
+                 GbStructureLevelNo_7 := TRUE;
+                 GbStructureLevelDescr_7 := TRUE;
+                 GbStructureLevelDescr2_7 := TRUE;
+                 GbStructureLevelNo_8 := TRUE;
+                 GbStructureLevelDescr_8 := TRUE;
+                 GbStructureLevelDescr2_8 := TRUE;
+
+                 CASE GrSetupTM.CompGoalPotNumStructureLevels OF
+                   1:
+                     BEGIN
+                       GbStructureLevelNo_2 := FALSE;
+                       GbStructureLevelDescr_2 := FALSE;
+                       GbStructureLevelDescr2_2 := FALSE;
+                       GbStructureLevelNo_3 := FALSE;
+                       GbStructureLevelDescr_3 := FALSE;
+                       GbStructureLevelDescr2_3 := FALSE;
+                       GbStructureLevelNo_4 := FALSE;
+                       GbStructureLevelDescr_4 := FALSE;
+                       GbStructureLevelDescr2_4 := FALSE;
+                       GbStructureLevelNo_5 := FALSE;
+                       GbStructureLevelDescr_5 := FALSE;
+                       GbStructureLevelDescr2_5 := FALSE;
+                       GbStructureLevelNo_6 := FALSE;
+                       GbStructureLevelDescr_6 := FALSE;
+                       GbStructureLevelDescr2_6 := FALSE;
+                       GbStructureLevelNo_7 := FALSE;
+                       GbStructureLevelDescr_7 := FALSE;
+                       GbStructureLevelDescr2_7 := FALSE;
+                       GbStructureLevelNo_8 := FALSE;
+                       GbStructureLevelDescr_8 := FALSE;
+                       GbStructureLevelDescr2_8 := FALSE;
+                     END;
+                   2:
+                     BEGIN
+                       GbStructureLevelNo_3 := FALSE;
+                       GbStructureLevelDescr_3 := FALSE;
+                       GbStructureLevelDescr2_3 := FALSE;
+                       GbStructureLevelNo_4 := FALSE;
+                       GbStructureLevelDescr_4 := FALSE;
+                       GbStructureLevelDescr2_4 := FALSE;
+                       GbStructureLevelNo_5 := FALSE;
+                       GbStructureLevelDescr_5 := FALSE;
+                       GbStructureLevelDescr2_5 := FALSE;
+                       GbStructureLevelNo_6 := FALSE;
+                       GbStructureLevelDescr_6 := FALSE;
+                       GbStructureLevelDescr2_6 := FALSE;
+                       GbStructureLevelNo_7 := FALSE;
+                       GbStructureLevelDescr_7 := FALSE;
+                       GbStructureLevelDescr2_7 := FALSE;
+                       GbStructureLevelNo_8 := FALSE;
+                       GbStructureLevelDescr_8 := FALSE;
+                       GbStructureLevelDescr2_8 := FALSE;
+                     END;
+                   3:
+                     BEGIN
+                       GbStructureLevelNo_4 := FALSE;
+                       GbStructureLevelDescr_4 := FALSE;
+                       GbStructureLevelDescr2_4 := FALSE;
+                       GbStructureLevelNo_5 := FALSE;
+                       GbStructureLevelDescr_5 := FALSE;
+                       GbStructureLevelDescr2_5 := FALSE;
+                       GbStructureLevelNo_6 := FALSE;
+                       GbStructureLevelDescr_6 := FALSE;
+                       GbStructureLevelDescr2_6 := FALSE;
+                       GbStructureLevelNo_7 := FALSE;
+                       GbStructureLevelDescr_7 := FALSE;
+                       GbStructureLevelDescr2_7 := FALSE;
+                       GbStructureLevelNo_8 := FALSE;
+                       GbStructureLevelDescr_8 := FALSE;
+                       GbStructureLevelDescr2_8 := FALSE;
+                     END;
+                   4:
+                     BEGIN
+                       GbStructureLevelNo_5 := FALSE;
+                       GbStructureLevelDescr_5 := FALSE;
+                       GbStructureLevelDescr2_5 := FALSE;
+                       GbStructureLevelNo_6 := FALSE;
+                       GbStructureLevelDescr_6 := FALSE;
+                       GbStructureLevelDescr2_6 := FALSE;
+                       GbStructureLevelNo_7 := FALSE;
+                       GbStructureLevelDescr_7 := FALSE;
+                       GbStructureLevelDescr2_7 := FALSE;
+                       GbStructureLevelNo_8 := FALSE;
+                       GbStructureLevelDescr_8 := FALSE;
+                       GbStructureLevelDescr2_8 := FALSE;
+                     END;
+                   5:
+                     BEGIN
+                       GbStructureLevelNo_6 := FALSE;
+                       GbStructureLevelDescr_6 := FALSE;
+                       GbStructureLevelDescr2_6 := FALSE;
+                       GbStructureLevelNo_7 := FALSE;
+                       GbStructureLevelDescr_7 := FALSE;
+                       GbStructureLevelDescr2_7 := FALSE;
+                       GbStructureLevelNo_8 := FALSE;
+                       GbStructureLevelDescr_8 := FALSE;
+                       GbStructureLevelDescr2_8 := FALSE;
+                     END;
+                   6:
+                     BEGIN
+                       GbStructureLevelNo_7 := FALSE;
+                       GbStructureLevelDescr_7 := FALSE;
+                       GbStructureLevelDescr2_7 := FALSE;
+                       GbStructureLevelNo_8 := FALSE;
+                       GbStructureLevelDescr_8 := FALSE;
+                       GbStructureLevelDescr2_8 := FALSE;
+                     END;
+                   7:
+                     BEGIN
+                       GbStructureLevelNo_8 := FALSE;
+                       GbStructureLevelDescr_8 := FALSE;
+                       GbStructureLevelDescr2_8 := FALSE;
+                     END;
+                 END;
+
+                 IF GrSetupTM.CompGoalPotTempDescrInactive THEN BEGIN
+                   GbStructureLevelDescr_1 := FALSE;
+                   GbStructureLevelDescr_2 := FALSE;
+                   GbStructureLevelDescr_3 := FALSE;
+                   GbStructureLevelDescr_4 := FALSE;
+                   GbStructureLevelDescr_5 := FALSE;
+                   GbStructureLevelDescr_6 := FALSE;
+                   GbStructureLevelDescr_7 := FALSE;
+                   GbStructureLevelDescr_8 := FALSE;
+                 END;
+
+                 IF GrSetupTM.CompGoalPotTempDescr2Inactive THEN BEGIN
+                   GbStructureLevelDescr2_1 := FALSE;
+                   GbStructureLevelDescr2_2 := FALSE;
+                   GbStructureLevelDescr2_3 := FALSE;
+                   GbStructureLevelDescr2_4 := FALSE;
+                   GbStructureLevelDescr2_5 := FALSE;
+                   GbStructureLevelDescr2_6 := FALSE;
+                   GbStructureLevelDescr2_7 := FALSE;
+                   GbStructureLevelDescr2_8 := FALSE;
+                 END;
+
+                 GbAssessmentScale1 := TRUE;
+                 GbAssessmentScale2 := TRUE;
+                 GbAssessmentScale3 := TRUE;
+                 GbAssessmentScale4 := TRUE;
+                 GbAssessmentScale5 := TRUE;
+                 GbAssessmentScale6 := TRUE;
+                 GbAssessmentScale7 := TRUE;
+                 GbAssessmentScale8 := TRUE;
+                 GbAssessmentScale9 := TRUE;
+                 GbAssessmentScale10 := TRUE;
+
+                 GbAssessmentLevelNo := TRUE;
+                 GbAssessmentLevelLineNo := TRUE;
+                 GbAssessmentLevelDescr := TRUE;
+
+                 GrProperty.RESET;
+                 GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+                 GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Perform Ass CGP (Alter)");
+                 LiCount := GrProperty.COUNT;
+                 IF LiCount = 0 THEN BEGIN
+                   GrProperty.RESET;
+                   GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+                   GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+                   LiCount := GrProperty.COUNT;
+                   IF LiCount = 0 THEN BEGIN
+                     GrProperty.RESET;
+                     GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+                     GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+                     LiCount := GrProperty.COUNT;
+                   END;
+                 END;
+                 IF LiCount > 0 THEN BEGIN
+                   CASE LiCount OF
+                     1:
+                       BEGIN
+                         GbAssessmentScale2 := FALSE;
+                         GbAssessmentScale3 := FALSE;
+                         GbAssessmentScale4 := FALSE;
+                         GbAssessmentScale5 := FALSE;
+                         GbAssessmentScale6 := FALSE;
+                         GbAssessmentScale7 := FALSE;
+                         GbAssessmentScale8 := FALSE;
+                         GbAssessmentScale9 := FALSE;
+                         GbAssessmentScale10 := FALSE;
+                       END;
+                     2:
+                       BEGIN
+                         GbAssessmentScale3 := FALSE;
+                         GbAssessmentScale4 := FALSE;
+                         GbAssessmentScale5 := FALSE;
+                         GbAssessmentScale6 := FALSE;
+                         GbAssessmentScale7 := FALSE;
+                         GbAssessmentScale8 := FALSE;
+                         GbAssessmentScale9 := FALSE;
+                         GbAssessmentScale10 := FALSE;
+                       END;
+                     3:
+                       BEGIN
+                         GbAssessmentScale4 := FALSE;
+                         GbAssessmentScale5 := FALSE;
+                         GbAssessmentScale6 := FALSE;
+                         GbAssessmentScale7 := FALSE;
+                         GbAssessmentScale8 := FALSE;
+                         GbAssessmentScale9 := FALSE;
+                         GbAssessmentScale10 := FALSE;
+                       END;
+                     4:
+                       BEGIN
+                         GbAssessmentScale5 := FALSE;
+                         GbAssessmentScale6 := FALSE;
+                         GbAssessmentScale7 := FALSE;
+                         GbAssessmentScale8 := FALSE;
+                         GbAssessmentScale9 := FALSE;
+                         GbAssessmentScale10 := FALSE;
+                       END;
+                     5:
+                       BEGIN
+                         GbAssessmentScale6 := FALSE;
+                         GbAssessmentScale7 := FALSE;
+                         GbAssessmentScale8 := FALSE;
+                         GbAssessmentScale9 := FALSE;
+                         GbAssessmentScale10 := FALSE;
+                       END;
+                     6:
+                       BEGIN
+                         GbAssessmentScale7 := FALSE;
+                         GbAssessmentScale8 := FALSE;
+                         GbAssessmentScale9 := FALSE;
+                         GbAssessmentScale10 := FALSE;
+                       END;
+                     7:
+                       BEGIN
+                         GbAssessmentScale8 := FALSE;
+                         GbAssessmentScale9 := FALSE;
+                         GbAssessmentScale10 := FALSE;
+                       END;
+                     8:
+                       BEGIN
+                         GbAssessmentScale9 := FALSE;
+                         GbAssessmentScale10 := FALSE;
+                       END;
+                     9:
+                       BEGIN
+                         GbAssessmentScale10 := FALSE;
+                       END;
+                   END;
+                 END;
+
+                 IF GrSetupTM.InputAssessScaleGroupTemp = GrSetupTM.InputAssessScaleGroupTemp::"only Assessment Level" THEN BEGIN
+                   GbAssessmentScale1 := FALSE;
+                   GbAssessmentScale2 := FALSE;
+                   GbAssessmentScale3 := FALSE;
+                   GbAssessmentScale4 := FALSE;
+                   GbAssessmentScale5 := FALSE;
+                   GbAssessmentScale6 := FALSE;
+                   GbAssessmentScale7 := FALSE;
+                   GbAssessmentScale8 := FALSE;
+                   GbAssessmentScale9 := FALSE;
+                   GbAssessmentScale10 := FALSE;
+                 END;
+
+                 IF GrSetupTM.InputAssessScaleGroupTemp = GrSetupTM.InputAssessScaleGroupTemp::"only Assessment Scale" THEN BEGIN
+                   GbAssessmentLevelNo := FALSE;
+                   GbAssessmentLevelLineNo := FALSE;
+                 END;
+
+                 IF GrSetupTM.AssessmentLevelDescrInactive THEN BEGIN
+                   GbAssessmentLevelDescr := FALSE;
+                 END;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500007;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      ActionContainerType=ActionItems }
+      { 1113500006;1 ;ActionGroup;
+                      Name=<Action9>;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=F&unctions] }
+      { 1000000024;2 ;Action    ;
+                      Name=<Action21>;
+                      CaptionML=[DEU=Duplizieren;
+                                 ENU=Duplicate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LiLineNumber@1000000000 : Integer;
+                               BEGIN
+                                 IF (Rec.StructureNo1 <> '') AND (Rec.LineNo > 0) THEN BEGIN
+                                   GrCGPAssTemp.INIT;
+                                   GrCGPAssTemp.StructureNo1 := Rec.StructureNo1;
+                                   GrCGPAssTemp.StructureNo2 := Rec.StructureNo2;
+                                   GrCGPAssTemp.StructureNo3 := Rec.StructureNo3;
+                                   GrCGPAssTemp.StructureNo4 := Rec.StructureNo4;
+                                   GrCGPAssTemp.StructureNo5 := Rec.StructureNo5;
+                                   GrCGPAssTemp.StructureNo6 := Rec.StructureNo6;
+                                   GrCGPAssTemp.StructureNo7 := Rec.StructureNo7;
+                                   GrCGPAssTemp.StructureNo8 := Rec.StructureNo8;
+                                   GrCGPAssTemp.CompGoalPotType := Rec.CompGoalPotType;
+                                   GrCGPAssTemp.INSERT(TRUE);
+                                   GrCGPAssTemp.AssessmentLevelNo := Rec.AssessmentLevelNo;
+                                   GrCGPAssTemp.AssessmentLevelLineNo := Rec.AssessmentLevelLineNo;
+                                   GrCGPAssTemp.AssessmentDefinition := Rec.AssessmentDefinition;
+                                   GrCGPAssTemp.MODIFY(TRUE);
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1113500000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 1000000062;2;Field  ;
+                Name=StructureNo1;
+                CaptionML=[DEU=Struktur Nr. 1;
+                           ENU=Structure No1];
+                ApplicationArea=#All;
+                SourceExpr=StructureNo1;
+                Visible=GbStructureLevelNo_1;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.Structure1Description);
+                             Rec.CALCFIELDS(Rec.Structure1Description2);
+                           END;
+
+                OnLookup=BEGIN
+                           GrCGPStructTree.RESET;
+                           IF Rec.StructureNo1 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo1,Rec.StructureNo1);
+                           END;
+                           IF Rec.StructureNo2 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo2,Rec.StructureNo2);
+                           END;
+                           IF Rec.StructureNo3 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo3,Rec.StructureNo3);
+                           END;
+                           IF Rec.StructureNo4 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo4,Rec.StructureNo4);
+                           END;
+                           IF Rec.StructureNo5 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo5,Rec.StructureNo5);
+                           END;
+                           IF Rec.StructureNo6 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo6,Rec.StructureNo6);
+                           END;
+                           IF Rec.StructureNo7 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo7,Rec.StructureNo7);
+                           END;
+                           IF Rec.StructureNo8 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo8,Rec.StructureNo8);
+                           END;
+                           GrCGPStructTree.SETRANGE(GrCGPStructTree.CompGoalPotType,Rec.CompGoalPotType);
+                           CLEAR(GfCGPStructTreeList);
+                           GfCGPStructTreeList.SETTABLEVIEW(GrCGPStructTree);
+                           GfCGPStructTreeList.LOOKUPMODE(TRUE);
+                           IF GfCGPStructTreeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfCGPStructTreeList.GETRECORD(GrCGPStructTree);
+                             Rec.StructureNo1 := GrCGPStructTree.StructureNo1;
+                             Rec.StructureNo2 := GrCGPStructTree.StructureNo2;
+                             Rec.StructureNo3 := GrCGPStructTree.StructureNo3;
+                             Rec.StructureNo4 := GrCGPStructTree.StructureNo4;
+                             Rec.StructureNo5 := GrCGPStructTree.StructureNo5;
+                             Rec.StructureNo6 := GrCGPStructTree.StructureNo6;
+                             Rec.StructureNo7 := GrCGPStructTree.StructureNo7;
+                             Rec.StructureNo8 := GrCGPStructTree.StructureNo8;
+                             Rec.CompGoalPotType := GrCGPStructTree.CompGoalPotType;
+                             Rec.CALCFIELDS(Rec.Structure1Description);
+                             Rec.CALCFIELDS(Rec.Structure1Description2);
+                             Rec.CALCFIELDS(Rec.Structure2Description);
+                             Rec.CALCFIELDS(Rec.Structure2Description2);
+                             Rec.CALCFIELDS(Rec.Structure3Description);
+                             Rec.CALCFIELDS(Rec.Structure3Description2);
+                             Rec.CALCFIELDS(Rec.Structure4Description);
+                             Rec.CALCFIELDS(Rec.Structure4Description2);
+                             Rec.CALCFIELDS(Rec.Structure5Description);
+                             Rec.CALCFIELDS(Rec.Structure5Description2);
+                             Rec.CALCFIELDS(Rec.Structure6Description);
+                             Rec.CALCFIELDS(Rec.Structure6Description2);
+                             Rec.CALCFIELDS(Rec.Structure7Description);
+                             Rec.CALCFIELDS(Rec.Structure7Description2);
+                             Rec.CALCFIELDS(Rec.Structure8Description);
+                             Rec.CALCFIELDS(Rec.Structure8Description2);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000061;2;Field  ;
+                Name=Structure1Description;
+                CaptionML=[DEU=S1 Beschr.;
+                           ENU=S1 Descr];
+                ApplicationArea=#All;
+                SourceExpr=Structure1Description;
+                Visible=GbStructureLevelDescr_1;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000060;2;Field  ;
+                Name=Structure1Description2;
+                CaptionML=[DEU=S1 Beschr.2;
+                           ENU=S1 Descr2];
+                ApplicationArea=#All;
+                SourceExpr=Structure1Description2;
+                Visible=GbStructureLevelDescr2_1;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text30 }
+
+    { 1000000059;2;Field  ;
+                Name=StructureNo2;
+                CaptionML=[DEU=Struktur Nr. 2;
+                           ENU=Structure No2];
+                ApplicationArea=#All;
+                SourceExpr=StructureNo2;
+                Visible=GbStructureLevelNo_2;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.Structure2Description);
+                             Rec.CALCFIELDS(Rec.Structure2Description2);
+                           END;
+
+                OnLookup=BEGIN
+                           GrCGPStructTree.RESET;
+                           IF Rec.StructureNo1 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo1,Rec.StructureNo1);
+                           END;
+                           IF Rec.StructureNo2 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo2,Rec.StructureNo2);
+                           END;
+                           IF Rec.StructureNo3 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo3,Rec.StructureNo3);
+                           END;
+                           IF Rec.StructureNo4 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo4,Rec.StructureNo4);
+                           END;
+                           IF Rec.StructureNo5 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo5,Rec.StructureNo5);
+                           END;
+                           IF Rec.StructureNo6 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo6,Rec.StructureNo6);
+                           END;
+                           IF Rec.StructureNo7 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo7,Rec.StructureNo7);
+                           END;
+                           IF Rec.StructureNo8 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo8,Rec.StructureNo8);
+                           END;
+                           GrCGPStructTree.SETRANGE(GrCGPStructTree.CompGoalPotType,Rec.CompGoalPotType);
+                           CLEAR(GfCGPStructTreeList);
+                           GfCGPStructTreeList.SETTABLEVIEW(GrCGPStructTree);
+                           GfCGPStructTreeList.LOOKUPMODE(TRUE);
+                           IF GfCGPStructTreeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfCGPStructTreeList.GETRECORD(GrCGPStructTree);
+                             Rec.StructureNo1 := GrCGPStructTree.StructureNo1;
+                             Rec.StructureNo2 := GrCGPStructTree.StructureNo2;
+                             Rec.StructureNo3 := GrCGPStructTree.StructureNo3;
+                             Rec.StructureNo4 := GrCGPStructTree.StructureNo4;
+                             Rec.StructureNo5 := GrCGPStructTree.StructureNo5;
+                             Rec.StructureNo6 := GrCGPStructTree.StructureNo6;
+                             Rec.StructureNo7 := GrCGPStructTree.StructureNo7;
+                             Rec.StructureNo8 := GrCGPStructTree.StructureNo8;
+                             Rec.CompGoalPotType := GrCGPStructTree.CompGoalPotType;
+                             Rec.CALCFIELDS(Rec.Structure1Description);
+                             Rec.CALCFIELDS(Rec.Structure1Description2);
+                             Rec.CALCFIELDS(Rec.Structure2Description);
+                             Rec.CALCFIELDS(Rec.Structure2Description2);
+                             Rec.CALCFIELDS(Rec.Structure3Description);
+                             Rec.CALCFIELDS(Rec.Structure3Description2);
+                             Rec.CALCFIELDS(Rec.Structure4Description);
+                             Rec.CALCFIELDS(Rec.Structure4Description2);
+                             Rec.CALCFIELDS(Rec.Structure5Description);
+                             Rec.CALCFIELDS(Rec.Structure5Description2);
+                             Rec.CALCFIELDS(Rec.Structure6Description);
+                             Rec.CALCFIELDS(Rec.Structure6Description2);
+                             Rec.CALCFIELDS(Rec.Structure7Description);
+                             Rec.CALCFIELDS(Rec.Structure7Description2);
+                             Rec.CALCFIELDS(Rec.Structure8Description);
+                             Rec.CALCFIELDS(Rec.Structure8Description2);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000058;2;Field  ;
+                Name=Structure2Description;
+                CaptionML=[DEU=S2 Beschr.;
+                           ENU=S2 Descr];
+                ApplicationArea=#All;
+                SourceExpr=Structure2Description;
+                Visible=GbStructureLevelDescr_2;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000057;2;Field  ;
+                Name=Structure2Description2;
+                CaptionML=[DEU=S2 Beschr.2;
+                           ENU=S2 Descr2];
+                ApplicationArea=#All;
+                SourceExpr=Structure2Description2;
+                Visible=GbStructureLevelDescr2_2;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text30 }
+
+    { 1000000056;2;Field  ;
+                Name=StructureNo3;
+                CaptionML=[DEU=Struktur Nr. 3;
+                           ENU=Structure No3];
+                ApplicationArea=#All;
+                SourceExpr=StructureNo3;
+                Visible=GbStructureLevelNo_3;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.Structure3Description);
+                             Rec.CALCFIELDS(Rec.Structure3Description2);
+                           END;
+
+                OnLookup=BEGIN
+                           GrCGPStructTree.RESET;
+                           IF Rec.StructureNo1 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo1,Rec.StructureNo1);
+                           END;
+                           IF Rec.StructureNo2 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo2,Rec.StructureNo2);
+                           END;
+                           IF Rec.StructureNo3 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo3,Rec.StructureNo3);
+                           END;
+                           IF Rec.StructureNo4 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo4,Rec.StructureNo4);
+                           END;
+                           IF Rec.StructureNo5 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo5,Rec.StructureNo5);
+                           END;
+                           IF Rec.StructureNo6 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo6,Rec.StructureNo6);
+                           END;
+                           IF Rec.StructureNo7 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo7,Rec.StructureNo7);
+                           END;
+                           IF Rec.StructureNo8 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo8,Rec.StructureNo8);
+                           END;
+                           GrCGPStructTree.SETRANGE(GrCGPStructTree.CompGoalPotType,Rec.CompGoalPotType);
+                           CLEAR(GfCGPStructTreeList);
+                           GfCGPStructTreeList.SETTABLEVIEW(GrCGPStructTree);
+                           GfCGPStructTreeList.LOOKUPMODE(TRUE);
+                           IF GfCGPStructTreeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfCGPStructTreeList.GETRECORD(GrCGPStructTree);
+                             Rec.StructureNo1 := GrCGPStructTree.StructureNo1;
+                             Rec.StructureNo2 := GrCGPStructTree.StructureNo2;
+                             Rec.StructureNo3 := GrCGPStructTree.StructureNo3;
+                             Rec.StructureNo4 := GrCGPStructTree.StructureNo4;
+                             Rec.StructureNo5 := GrCGPStructTree.StructureNo5;
+                             Rec.StructureNo6 := GrCGPStructTree.StructureNo6;
+                             Rec.StructureNo7 := GrCGPStructTree.StructureNo7;
+                             Rec.StructureNo8 := GrCGPStructTree.StructureNo8;
+                             Rec.CompGoalPotType := GrCGPStructTree.CompGoalPotType;
+                             Rec.CALCFIELDS(Rec.Structure1Description);
+                             Rec.CALCFIELDS(Rec.Structure1Description2);
+                             Rec.CALCFIELDS(Rec.Structure2Description);
+                             Rec.CALCFIELDS(Rec.Structure2Description2);
+                             Rec.CALCFIELDS(Rec.Structure3Description);
+                             Rec.CALCFIELDS(Rec.Structure3Description2);
+                             Rec.CALCFIELDS(Rec.Structure4Description);
+                             Rec.CALCFIELDS(Rec.Structure4Description2);
+                             Rec.CALCFIELDS(Rec.Structure5Description);
+                             Rec.CALCFIELDS(Rec.Structure5Description2);
+                             Rec.CALCFIELDS(Rec.Structure6Description);
+                             Rec.CALCFIELDS(Rec.Structure6Description2);
+                             Rec.CALCFIELDS(Rec.Structure7Description);
+                             Rec.CALCFIELDS(Rec.Structure7Description2);
+                             Rec.CALCFIELDS(Rec.Structure8Description);
+                             Rec.CALCFIELDS(Rec.Structure8Description2);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000055;2;Field  ;
+                Name=Structure3Description;
+                CaptionML=[DEU=S3 Beschr.;
+                           ENU=S3 Descr];
+                ApplicationArea=#All;
+                SourceExpr=Structure3Description;
+                Visible=GbStructureLevelDescr_3;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000054;2;Field  ;
+                Name=Structure3Description2;
+                CaptionML=[DEU=S3 Beschr.2;
+                           ENU=S3 Descr2];
+                ApplicationArea=#All;
+                SourceExpr=Structure3Description2;
+                Visible=GbStructureLevelDescr2_3;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text30 }
+
+    { 1000000053;2;Field  ;
+                Name=StructureNo4;
+                CaptionML=[DEU=Struktur Nr. 4;
+                           ENU=Structure No4];
+                ApplicationArea=#All;
+                SourceExpr=StructureNo4;
+                Visible=GbStructureLevelNo_4;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.Structure4Description);
+                             Rec.CALCFIELDS(Rec.Structure4Description2);
+                           END;
+
+                OnLookup=BEGIN
+                           GrCGPStructTree.RESET;
+                           IF Rec.StructureNo1 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo1,Rec.StructureNo1);
+                           END;
+                           IF Rec.StructureNo2 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo2,Rec.StructureNo2);
+                           END;
+                           IF Rec.StructureNo3 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo3,Rec.StructureNo3);
+                           END;
+                           IF Rec.StructureNo4 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo4,Rec.StructureNo4);
+                           END;
+                           IF Rec.StructureNo5 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo5,Rec.StructureNo5);
+                           END;
+                           IF Rec.StructureNo6 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo6,Rec.StructureNo6);
+                           END;
+                           IF Rec.StructureNo7 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo7,Rec.StructureNo7);
+                           END;
+                           IF Rec.StructureNo8 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo8,Rec.StructureNo8);
+                           END;
+                           GrCGPStructTree.SETRANGE(GrCGPStructTree.CompGoalPotType,Rec.CompGoalPotType);
+                           CLEAR(GfCGPStructTreeList);
+                           GfCGPStructTreeList.SETTABLEVIEW(GrCGPStructTree);
+                           GfCGPStructTreeList.LOOKUPMODE(TRUE);
+                           IF GfCGPStructTreeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfCGPStructTreeList.GETRECORD(GrCGPStructTree);
+                             Rec.StructureNo1 := GrCGPStructTree.StructureNo1;
+                             Rec.StructureNo2 := GrCGPStructTree.StructureNo2;
+                             Rec.StructureNo3 := GrCGPStructTree.StructureNo3;
+                             Rec.StructureNo4 := GrCGPStructTree.StructureNo4;
+                             Rec.StructureNo5 := GrCGPStructTree.StructureNo5;
+                             Rec.StructureNo6 := GrCGPStructTree.StructureNo6;
+                             Rec.StructureNo7 := GrCGPStructTree.StructureNo7;
+                             Rec.StructureNo8 := GrCGPStructTree.StructureNo8;
+                             Rec.CompGoalPotType := GrCGPStructTree.CompGoalPotType;
+                             Rec.CALCFIELDS(Rec.Structure1Description);
+                             Rec.CALCFIELDS(Rec.Structure1Description2);
+                             Rec.CALCFIELDS(Rec.Structure2Description);
+                             Rec.CALCFIELDS(Rec.Structure2Description2);
+                             Rec.CALCFIELDS(Rec.Structure3Description);
+                             Rec.CALCFIELDS(Rec.Structure3Description2);
+                             Rec.CALCFIELDS(Rec.Structure4Description);
+                             Rec.CALCFIELDS(Rec.Structure4Description2);
+                             Rec.CALCFIELDS(Rec.Structure5Description);
+                             Rec.CALCFIELDS(Rec.Structure5Description2);
+                             Rec.CALCFIELDS(Rec.Structure6Description);
+                             Rec.CALCFIELDS(Rec.Structure6Description2);
+                             Rec.CALCFIELDS(Rec.Structure7Description);
+                             Rec.CALCFIELDS(Rec.Structure7Description2);
+                             Rec.CALCFIELDS(Rec.Structure8Description);
+                             Rec.CALCFIELDS(Rec.Structure8Description2);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000052;2;Field  ;
+                Name=Structure4Description;
+                CaptionML=[DEU=S4 Beschr.;
+                           ENU=S4 Descr];
+                ApplicationArea=#All;
+                SourceExpr=Structure4Description;
+                Visible=GbStructureLevelDescr_4;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000051;2;Field  ;
+                Name=Structure4Description2;
+                CaptionML=[DEU=S4 Beschr.2;
+                           ENU=S4 Descr2];
+                ApplicationArea=#All;
+                SourceExpr=Structure4Description2;
+                Visible=GbStructureLevelDescr2_4;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text30 }
+
+    { 1000000050;2;Field  ;
+                Name=StructureNo5;
+                CaptionML=[DEU=Struktur Nr. 5;
+                           ENU=Structure No5];
+                ApplicationArea=#All;
+                SourceExpr=StructureNo5;
+                Visible=GbStructureLevelNo_5;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.Structure5Description);
+                             Rec.CALCFIELDS(Rec.Structure5Description2);
+                           END;
+
+                OnLookup=BEGIN
+                           GrCGPStructTree.RESET;
+                           IF Rec.StructureNo1 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo1,Rec.StructureNo1);
+                           END;
+                           IF Rec.StructureNo2 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo2,Rec.StructureNo2);
+                           END;
+                           IF Rec.StructureNo3 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo3,Rec.StructureNo3);
+                           END;
+                           IF Rec.StructureNo4 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo4,Rec.StructureNo4);
+                           END;
+                           IF Rec.StructureNo5 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo5,Rec.StructureNo5);
+                           END;
+                           IF Rec.StructureNo6 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo6,Rec.StructureNo6);
+                           END;
+                           IF Rec.StructureNo7 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo7,Rec.StructureNo7);
+                           END;
+                           IF Rec.StructureNo8 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo8,Rec.StructureNo8);
+                           END;
+                           GrCGPStructTree.SETRANGE(GrCGPStructTree.CompGoalPotType,Rec.CompGoalPotType);
+                           CLEAR(GfCGPStructTreeList);
+                           GfCGPStructTreeList.SETTABLEVIEW(GrCGPStructTree);
+                           GfCGPStructTreeList.LOOKUPMODE(TRUE);
+                           IF GfCGPStructTreeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfCGPStructTreeList.GETRECORD(GrCGPStructTree);
+                             Rec.StructureNo1 := GrCGPStructTree.StructureNo1;
+                             Rec.StructureNo2 := GrCGPStructTree.StructureNo2;
+                             Rec.StructureNo3 := GrCGPStructTree.StructureNo3;
+                             Rec.StructureNo4 := GrCGPStructTree.StructureNo4;
+                             Rec.StructureNo5 := GrCGPStructTree.StructureNo5;
+                             Rec.StructureNo6 := GrCGPStructTree.StructureNo6;
+                             Rec.StructureNo7 := GrCGPStructTree.StructureNo7;
+                             Rec.StructureNo8 := GrCGPStructTree.StructureNo8;
+                             Rec.CompGoalPotType := GrCGPStructTree.CompGoalPotType;
+                             Rec.CALCFIELDS(Rec.Structure1Description);
+                             Rec.CALCFIELDS(Rec.Structure1Description2);
+                             Rec.CALCFIELDS(Rec.Structure2Description);
+                             Rec.CALCFIELDS(Rec.Structure2Description2);
+                             Rec.CALCFIELDS(Rec.Structure3Description);
+                             Rec.CALCFIELDS(Rec.Structure3Description2);
+                             Rec.CALCFIELDS(Rec.Structure4Description);
+                             Rec.CALCFIELDS(Rec.Structure4Description2);
+                             Rec.CALCFIELDS(Rec.Structure5Description);
+                             Rec.CALCFIELDS(Rec.Structure5Description2);
+                             Rec.CALCFIELDS(Rec.Structure6Description);
+                             Rec.CALCFIELDS(Rec.Structure6Description2);
+                             Rec.CALCFIELDS(Rec.Structure7Description);
+                             Rec.CALCFIELDS(Rec.Structure7Description2);
+                             Rec.CALCFIELDS(Rec.Structure8Description);
+                             Rec.CALCFIELDS(Rec.Structure8Description2);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000049;2;Field  ;
+                Name=Structure5Description;
+                CaptionML=[DEU=S5 Beschr.;
+                           ENU=S5 Descr];
+                ApplicationArea=#All;
+                SourceExpr=Structure5Description;
+                Visible=GbStructureLevelDescr_5;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000048;2;Field  ;
+                Name=Structure5Description2;
+                CaptionML=[DEU=S5 Beschr.2;
+                           ENU=S5 Descr2];
+                ApplicationArea=#All;
+                SourceExpr=Structure5Description2;
+                Visible=GbStructureLevelDescr2_5;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text30 }
+
+    { 1000000047;2;Field  ;
+                Name=StructureNo6;
+                CaptionML=[DEU=Struktur Nr. 6;
+                           ENU=Structure No6];
+                ApplicationArea=#All;
+                SourceExpr=StructureNo6;
+                Visible=GbStructureLevelNo_6;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.Structure6Description);
+                             Rec.CALCFIELDS(Rec.Structure6Description2);
+                           END;
+
+                OnLookup=BEGIN
+                           GrCGPStructTree.RESET;
+                           IF Rec.StructureNo1 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo1,Rec.StructureNo1);
+                           END;
+                           IF Rec.StructureNo2 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo2,Rec.StructureNo2);
+                           END;
+                           IF Rec.StructureNo3 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo3,Rec.StructureNo3);
+                           END;
+                           IF Rec.StructureNo4 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo4,Rec.StructureNo4);
+                           END;
+                           IF Rec.StructureNo5 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo5,Rec.StructureNo5);
+                           END;
+                           IF Rec.StructureNo6 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo6,Rec.StructureNo6);
+                           END;
+                           IF Rec.StructureNo7 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo7,Rec.StructureNo7);
+                           END;
+                           IF Rec.StructureNo8 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo8,Rec.StructureNo8);
+                           END;
+                           GrCGPStructTree.SETRANGE(GrCGPStructTree.CompGoalPotType,Rec.CompGoalPotType);
+                           CLEAR(GfCGPStructTreeList);
+                           GfCGPStructTreeList.SETTABLEVIEW(GrCGPStructTree);
+                           GfCGPStructTreeList.LOOKUPMODE(TRUE);
+                           IF GfCGPStructTreeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfCGPStructTreeList.GETRECORD(GrCGPStructTree);
+                             Rec.StructureNo1 := GrCGPStructTree.StructureNo1;
+                             Rec.StructureNo2 := GrCGPStructTree.StructureNo2;
+                             Rec.StructureNo3 := GrCGPStructTree.StructureNo3;
+                             Rec.StructureNo4 := GrCGPStructTree.StructureNo4;
+                             Rec.StructureNo5 := GrCGPStructTree.StructureNo5;
+                             Rec.StructureNo6 := GrCGPStructTree.StructureNo6;
+                             Rec.StructureNo7 := GrCGPStructTree.StructureNo7;
+                             Rec.StructureNo8 := GrCGPStructTree.StructureNo8;
+                             Rec.CompGoalPotType := GrCGPStructTree.CompGoalPotType;
+                             Rec.CALCFIELDS(Rec.Structure1Description);
+                             Rec.CALCFIELDS(Rec.Structure1Description2);
+                             Rec.CALCFIELDS(Rec.Structure2Description);
+                             Rec.CALCFIELDS(Rec.Structure2Description2);
+                             Rec.CALCFIELDS(Rec.Structure3Description);
+                             Rec.CALCFIELDS(Rec.Structure3Description2);
+                             Rec.CALCFIELDS(Rec.Structure4Description);
+                             Rec.CALCFIELDS(Rec.Structure4Description2);
+                             Rec.CALCFIELDS(Rec.Structure5Description);
+                             Rec.CALCFIELDS(Rec.Structure5Description2);
+                             Rec.CALCFIELDS(Rec.Structure6Description);
+                             Rec.CALCFIELDS(Rec.Structure6Description2);
+                             Rec.CALCFIELDS(Rec.Structure7Description);
+                             Rec.CALCFIELDS(Rec.Structure7Description2);
+                             Rec.CALCFIELDS(Rec.Structure8Description);
+                             Rec.CALCFIELDS(Rec.Structure8Description2);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000046;2;Field  ;
+                Name=Structure6Description;
+                CaptionML=[DEU=S6 Beschr.;
+                           ENU=S6 Descr];
+                ApplicationArea=#All;
+                SourceExpr=Structure6Description;
+                Visible=GbStructureLevelDescr_6;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000045;2;Field  ;
+                Name=Structure6Description2;
+                CaptionML=[DEU=S6 Beschr.2;
+                           ENU=S6 Descr2];
+                ApplicationArea=#All;
+                SourceExpr=Structure6Description2;
+                Visible=GbStructureLevelDescr2_6;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text30 }
+
+    { 1000000044;2;Field  ;
+                Name=StructureNo7;
+                CaptionML=[DEU=Struktur Nr. 7;
+                           ENU=Structure No7];
+                ApplicationArea=#All;
+                SourceExpr=StructureNo7;
+                Visible=GbStructureLevelNo_7;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.Structure7Description);
+                             Rec.CALCFIELDS(Rec.Structure7Description2);
+                           END;
+
+                OnLookup=BEGIN
+                           GrCGPStructTree.RESET;
+                           IF Rec.StructureNo1 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo1,Rec.StructureNo1);
+                           END;
+                           IF Rec.StructureNo2 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo2,Rec.StructureNo2);
+                           END;
+                           IF Rec.StructureNo3 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo3,Rec.StructureNo3);
+                           END;
+                           IF Rec.StructureNo4 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo4,Rec.StructureNo4);
+                           END;
+                           IF Rec.StructureNo5 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo5,Rec.StructureNo5);
+                           END;
+                           IF Rec.StructureNo6 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo6,Rec.StructureNo6);
+                           END;
+                           IF Rec.StructureNo7 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo7,Rec.StructureNo7);
+                           END;
+                           IF Rec.StructureNo8 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo8,Rec.StructureNo8);
+                           END;
+                           GrCGPStructTree.SETRANGE(GrCGPStructTree.CompGoalPotType,Rec.CompGoalPotType);
+                           CLEAR(GfCGPStructTreeList);
+                           GfCGPStructTreeList.SETTABLEVIEW(GrCGPStructTree);
+                           GfCGPStructTreeList.LOOKUPMODE(TRUE);
+                           IF GfCGPStructTreeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfCGPStructTreeList.GETRECORD(GrCGPStructTree);
+                             Rec.StructureNo1 := GrCGPStructTree.StructureNo1;
+                             Rec.StructureNo2 := GrCGPStructTree.StructureNo2;
+                             Rec.StructureNo3 := GrCGPStructTree.StructureNo3;
+                             Rec.StructureNo4 := GrCGPStructTree.StructureNo4;
+                             Rec.StructureNo5 := GrCGPStructTree.StructureNo5;
+                             Rec.StructureNo6 := GrCGPStructTree.StructureNo6;
+                             Rec.StructureNo7 := GrCGPStructTree.StructureNo7;
+                             Rec.StructureNo8 := GrCGPStructTree.StructureNo8;
+                             Rec.CompGoalPotType := GrCGPStructTree.CompGoalPotType;
+                             Rec.CALCFIELDS(Rec.Structure1Description);
+                             Rec.CALCFIELDS(Rec.Structure1Description2);
+                             Rec.CALCFIELDS(Rec.Structure2Description);
+                             Rec.CALCFIELDS(Rec.Structure2Description2);
+                             Rec.CALCFIELDS(Rec.Structure3Description);
+                             Rec.CALCFIELDS(Rec.Structure3Description2);
+                             Rec.CALCFIELDS(Rec.Structure4Description);
+                             Rec.CALCFIELDS(Rec.Structure4Description2);
+                             Rec.CALCFIELDS(Rec.Structure5Description);
+                             Rec.CALCFIELDS(Rec.Structure5Description2);
+                             Rec.CALCFIELDS(Rec.Structure6Description);
+                             Rec.CALCFIELDS(Rec.Structure6Description2);
+                             Rec.CALCFIELDS(Rec.Structure7Description);
+                             Rec.CALCFIELDS(Rec.Structure7Description2);
+                             Rec.CALCFIELDS(Rec.Structure8Description);
+                             Rec.CALCFIELDS(Rec.Structure8Description2);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000043;2;Field  ;
+                Name=Structure7Description;
+                CaptionML=[DEU=S7 Beschr.;
+                           ENU=S7 Descr];
+                ApplicationArea=#All;
+                SourceExpr=Structure7Description;
+                Visible=GbStructureLevelDescr_7;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000029;2;Field  ;
+                Name=Structure7Description2;
+                CaptionML=[DEU=S7 Beschr.2;
+                           ENU=S7 Descr2];
+                ApplicationArea=#All;
+                SourceExpr=Structure7Description2;
+                Visible=GbStructureLevelDescr2_7;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text30 }
+
+    { 1000000028;2;Field  ;
+                Name=StructureNo8;
+                CaptionML=[DEU=Struktur Nr. 8;
+                           ENU=Structure No8];
+                ApplicationArea=#All;
+                SourceExpr=StructureNo8;
+                Visible=GbStructureLevelNo_8;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.Structure8Description);
+                             Rec.CALCFIELDS(Rec.Structure8Description2);
+                           END;
+
+                OnLookup=BEGIN
+                           GrCGPStructTree.RESET;
+                           IF Rec.StructureNo1 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo1,Rec.StructureNo1);
+                           END;
+                           IF Rec.StructureNo2 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo2,Rec.StructureNo2);
+                           END;
+                           IF Rec.StructureNo3 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo3,Rec.StructureNo3);
+                           END;
+                           IF Rec.StructureNo4 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo4,Rec.StructureNo4);
+                           END;
+                           IF Rec.StructureNo5 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo5,Rec.StructureNo5);
+                           END;
+                           IF Rec.StructureNo6 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo6,Rec.StructureNo6);
+                           END;
+                           IF Rec.StructureNo7 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo7,Rec.StructureNo7);
+                           END;
+                           IF Rec.StructureNo8 <> '' THEN BEGIN
+                             GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo8,Rec.StructureNo8);
+                           END;
+                           GrCGPStructTree.SETRANGE(GrCGPStructTree.CompGoalPotType,Rec.CompGoalPotType);
+                           CLEAR(GfCGPStructTreeList);
+                           GfCGPStructTreeList.SETTABLEVIEW(GrCGPStructTree);
+                           GfCGPStructTreeList.LOOKUPMODE(TRUE);
+                           IF GfCGPStructTreeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfCGPStructTreeList.GETRECORD(GrCGPStructTree);
+                             Rec.StructureNo1 := GrCGPStructTree.StructureNo1;
+                             Rec.StructureNo2 := GrCGPStructTree.StructureNo2;
+                             Rec.StructureNo3 := GrCGPStructTree.StructureNo3;
+                             Rec.StructureNo4 := GrCGPStructTree.StructureNo4;
+                             Rec.StructureNo5 := GrCGPStructTree.StructureNo5;
+                             Rec.StructureNo6 := GrCGPStructTree.StructureNo6;
+                             Rec.StructureNo7 := GrCGPStructTree.StructureNo7;
+                             Rec.StructureNo8 := GrCGPStructTree.StructureNo8;
+                               Rec.CompGoalPotType := GrCGPStructTree.CompGoalPotType;
+                             Rec.CALCFIELDS(Rec.Structure1Description);
+                             Rec.CALCFIELDS(Rec.Structure1Description2);
+                             Rec.CALCFIELDS(Rec.Structure2Description);
+                             Rec.CALCFIELDS(Rec.Structure2Description2);
+                             Rec.CALCFIELDS(Rec.Structure3Description);
+                             Rec.CALCFIELDS(Rec.Structure3Description2);
+                             Rec.CALCFIELDS(Rec.Structure4Description);
+                             Rec.CALCFIELDS(Rec.Structure4Description2);
+                             Rec.CALCFIELDS(Rec.Structure5Description);
+                             Rec.CALCFIELDS(Rec.Structure5Description2);
+                             Rec.CALCFIELDS(Rec.Structure6Description);
+                             Rec.CALCFIELDS(Rec.Structure6Description2);
+                             Rec.CALCFIELDS(Rec.Structure7Description);
+                             Rec.CALCFIELDS(Rec.Structure7Description2);
+                             Rec.CALCFIELDS(Rec.Structure8Description);
+                             Rec.CALCFIELDS(Rec.Structure8Description2);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000027;2;Field  ;
+                Name=Structure8Description;
+                CaptionML=[DEU=S8 Beschr.;
+                           ENU=S8 Descr];
+                ApplicationArea=#All;
+                SourceExpr=Structure8Description;
+                Visible=GbStructureLevelDescr_8;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000026;2;Field  ;
+                Name=Structure8Description2;
+                CaptionML=[DEU=S8 Beschr.2;
+                           ENU=S8 Descr2];
+                ApplicationArea=#All;
+                SourceExpr=Structure8Description2;
+                Visible=GbStructureLevelDescr2_8;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text30 }
+
+    { 1113500012;2;Field  ;
+                Name=CompGoalPotType;
+                CaptionML=[DEU=Kompetenz/Ziel/Potenzial Art;
+                           ENU=Comp Goal Pot Type];
+                ApplicationArea=#All;
+                SourceExpr=CompGoalPotType;
+                ImplicitType=Option }
+
+    { 1113500004;2;Field  ;
+                Name=LineNo;
+                CaptionML=[DEU=Zeile Nr.;
+                           ENU=LineNo];
+                ApplicationArea=#All;
+                SourceExpr=LineNo;
+                ImplicitType=Integer }
+
+    { 1000000042;2;Field  ;
+                Name=AssessmentScale1;
+                CaptionML=[DEU=1 Bewertungsskala;
+                           ENU=1 Assessment Scale];
+                ApplicationArea=#All;
+                SourceExpr=AssessmentScale1;
+                Visible=GbAssessmentScale1;
+                OnValidate=BEGIN
+                             IF Rec.AssessmentScale1 THEN BEGIN
+                               FillAssessmentLevel(1);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNo := '';
+                               Rec.AssessmentLevelLineNo := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000041;2;Field  ;
+                Name=AssessmentScale2;
+                CaptionML=[DEU=2 Bewertungsskala;
+                           ENU=2 Assessment Scale];
+                ApplicationArea=#All;
+                SourceExpr=AssessmentScale2;
+                Visible=GbAssessmentScale2;
+                OnValidate=BEGIN
+                             IF Rec.AssessmentScale2 THEN BEGIN
+                               FillAssessmentLevel(2);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNo := '';
+                               Rec.AssessmentLevelLineNo := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000040;2;Field  ;
+                Name=AssessmentScale3;
+                CaptionML=[DEU=3 Bewertungsskala;
+                           ENU=3 Assessment Scale];
+                ApplicationArea=#All;
+                SourceExpr=AssessmentScale3;
+                Visible=GbAssessmentScale3;
+                OnValidate=BEGIN
+                             IF Rec.AssessmentScale3 THEN BEGIN
+                               FillAssessmentLevel(3);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNo := '';
+                               Rec.AssessmentLevelLineNo := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000039;2;Field  ;
+                Name=AssessmentScale4;
+                CaptionML=[DEU=4 Bewertungsskala;
+                           ENU=4 Assessment Scale];
+                ApplicationArea=#All;
+                SourceExpr=AssessmentScale4;
+                Visible=GbAssessmentScale4;
+                OnValidate=BEGIN
+                             IF Rec.AssessmentScale4 THEN BEGIN
+                               FillAssessmentLevel(4);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNo := '';
+                               Rec.AssessmentLevelLineNo := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000038;2;Field  ;
+                Name=AssessmentScale5;
+                CaptionML=[DEU=5 Bewertungsskala;
+                           ENU=5 Assessment Scale];
+                ApplicationArea=#All;
+                SourceExpr=AssessmentScale5;
+                Visible=GbAssessmentScale5;
+                OnValidate=BEGIN
+                             IF Rec.AssessmentScale5 THEN BEGIN
+                               FillAssessmentLevel(5);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNo := '';
+                               Rec.AssessmentLevelLineNo := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000037;2;Field  ;
+                Name=AssessmentScale6;
+                CaptionML=[DEU=6 Bewertungsskala;
+                           ENU=6 Assessment Scale];
+                ApplicationArea=#All;
+                SourceExpr=AssessmentScale6;
+                Visible=GbAssessmentScale6;
+                OnValidate=BEGIN
+                             IF Rec.AssessmentScale6 THEN BEGIN
+                               FillAssessmentLevel(6);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNo := '';
+                               Rec.AssessmentLevelLineNo := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000036;2;Field  ;
+                Name=AssessmentScale7;
+                CaptionML=[DEU=7 Bewertungsskala;
+                           ENU=7 Assessment Scale];
+                ApplicationArea=#All;
+                SourceExpr=AssessmentScale7;
+                Visible=GbAssessmentScale7;
+                OnValidate=BEGIN
+                             IF Rec.AssessmentScale7 THEN BEGIN
+                               FillAssessmentLevel(7);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNo := '';
+                               Rec.AssessmentLevelLineNo := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000035;2;Field  ;
+                Name=AssessmentScale8;
+                CaptionML=[DEU=8 Bewertungsskala;
+                           ENU=8 Assessment Scale];
+                ApplicationArea=#All;
+                SourceExpr=AssessmentScale8;
+                Visible=GbAssessmentScale8;
+                OnValidate=BEGIN
+                             IF Rec.AssessmentScale8 THEN BEGIN
+                               FillAssessmentLevel(8);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNo := '';
+                               Rec.AssessmentLevelLineNo := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000034;2;Field  ;
+                Name=AssessmentScale9;
+                CaptionML=[DEU=9 Bewertungsskala;
+                           ENU=9 AssessmentScale];
+                ApplicationArea=#All;
+                SourceExpr=AssessmentScale9;
+                Visible=GbAssessmentScale9;
+                OnValidate=BEGIN
+                             IF Rec.AssessmentScale9 THEN BEGIN
+                               FillAssessmentLevel(9);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNo := '';
+                               Rec.AssessmentLevelLineNo := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000033;2;Field  ;
+                Name=AssessmentScale10;
+                CaptionML=[DEU=10 Bewertungsskala;
+                           ENU=10 AssessmentScale];
+                ApplicationArea=#All;
+                SourceExpr=AssessmentScale10;
+                Visible=GbAssessmentScale10;
+                OnValidate=BEGIN
+                             IF Rec.AssessmentScale10 THEN BEGIN
+                               FillAssessmentLevel(10);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNo := '';
+                               Rec.AssessmentLevelLineNo := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000032;2;Field  ;
+                Name=AssessmentLevelNo;
+                CaptionML=[DEU=Bewertungsgrad Nr.;
+                           ENU=Assessment Level No];
+                ApplicationArea=#All;
+                SourceExpr=AssessmentLevelNo;
+                Visible=GbAssessmentLevelNo;
+                OnValidate=BEGIN
+                             IF Rec.AssessmentLevelNo = '' THEN BEGIN
+                               Rec.AssessmentLevelLineNo := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+                             END;
+
+                             FillAssessmentScale;
+                           END;
+
+                OnLookup=VAR
+                           LbFlag@1000000000 : Boolean;
+                           LtParameter@1000000003 : Text[30];
+                         BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"Assessment Level";
+                           CLEAR(GfPropertyList);
+                           LtParameter := 'AssessmentLevelNo1';
+                           IF GrSetupTM.PerformAssessLookupCompGoalPot THEN BEGIN
+                             CASE Rec.CompGoalPotType OF
+                               Rec.CompGoalPotType::Competence:
+                                 BEGIN
+                                   LtParameter := 'AssessmentLevelNo1Comp';
+                                 END;
+                               Rec.CompGoalPotType::Goal:
+                                 BEGIN
+                                   LtParameter := 'AssessmentLevelNo1Goal';
+                                 END;
+                               Rec.CompGoalPotType::Potential:
+                                 BEGIN
+                                   LtParameter := 'AssessmentLevelNo1Pot';
+                                 END;
+                             END;
+                           END;
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,LtParameter,'',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.AssessmentLevelNo := GrProperty."No.";
+                             Rec.AssessmentLevelLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+                             FillAssessmentScale;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000031;2;Field  ;
+                Name=AssessmentLevelLineNo;
+                CaptionML=[DEU=Bewertungsgrad Zeile Nr.;
+                           ENU=Assessment Level LineNo];
+                ApplicationArea=#All;
+                SourceExpr=AssessmentLevelLineNo;
+                Visible=GbAssessmentLevelLineNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+                             FillAssessmentScale;
+                           END;
+
+                OnLookup=VAR
+                           LbFlag@1000000000 : Boolean;
+                           LtParameter@1000000003 : Text[30];
+                         BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"Assessment Level";
+                           CLEAR(GfPropertyList);
+                           LtParameter := 'AssessmentLevelNo1';
+                           IF GrSetupTM.PerformAssessLookupCompGoalPot THEN BEGIN
+                             CASE Rec.CompGoalPotType OF
+                               Rec.CompGoalPotType::Competence:
+                                 BEGIN
+                                   LtParameter := 'AssessmentLevelNo1Comp';
+                                 END;
+                               Rec.CompGoalPotType::Goal:
+                                 BEGIN
+                                   LtParameter := 'AssessmentLevelNo1Goal';
+                                 END;
+                               Rec.CompGoalPotType::Potential:
+                                 BEGIN
+                                   LtParameter := 'AssessmentLevelNo1Pot';
+                                 END;
+                             END;
+                           END;
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,LtParameter,Rec.AssessmentLevelNo,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.AssessmentLevelNo := GrProperty."No.";
+                             Rec.AssessmentLevelLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+                             FillAssessmentScale;
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000030;2;Field  ;
+                Name=AssessmentLevelDescr;
+                CaptionML=[DEU=Bewertungsgrad Beschreibung;
+                           ENU=Assessment Level Descr];
+                ApplicationArea=#All;
+                SourceExpr=AssessmentLevelDescr;
+                Visible=GbAssessmentLevelDescr;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000000;2;Field  ;
+                Name=AssessmentFactor;
+                CaptionML=[DEU=Faktor;
+                           ENU=Factor];
+                ApplicationArea=#All;
+                SourceExpr=AssessmentFactor;
+                ImplicitType=Decimal }
+
+    { 1000000025;2;Field  ;
+                Name=AssessmentDefinition;
+                CaptionML=[DEU=Definition;
+                           ENU=Definition];
+                ApplicationArea=#All;
+                SourceExpr=AssessmentDefinition;
+                ImplicitType=Text250 }
+
+    { 1113500008;1;Group  ;
+                Name=Parameter;
+                CaptionML=[DEU=Parameter;
+                           ENU=Parameter];
+                GroupType=Group }
+
+    { 1113500003;2;Field  ;
+                Name=RecordDateModify;
+                CaptionML=[DEU=Datensatz Datum letzte Žnderung;
+                           ENU=Record Date Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordDateModify;
+                ImplicitType=Date }
+
+    { 1113500002;2;Field  ;
+                Name=RecordTimeModify;
+                CaptionML=[DEU=Datensatz Uhrzeit letzte Žnderung;
+                           ENU=Record Time Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordTimeModify;
+                ImplicitType=Time }
+
+    { 1113500001;2;Field  ;
+                Name=RecordUserNoModify;
+                CaptionML=[DEU=Datensatz Benutzernr. letzte Žnderung;
+                           ENU=Record UserNo Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordUserNoModify;
+                ImplicitType=Code50 }
+
+  }
+  CODE
+  {
+    VAR
+      TgText001@1113500014 : TextConst 'DEU=Keine Datens„tze innerhalb der Funktion <Diagnose> gefunden;ENU=No records found in function <Diagnostics>';
+      TgText002@1113500001 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+      GfCGPStructTreeList@1113500016 : Page 5056511;
+      GfPropertyList@1000000011 : Page 5056361;
+      GuStdServices@1000000000 : Codeunit 5056250;
+      GuApplServices@1113500000 : Codeunit 5056255;
+      GrSetupTM@1113500004 : Record 5056275;
+      GrUserLineTM@1113500009 : Record 5056261;
+      GrCGPStructElem@1113500012 : Record 5056271;
+      GrCGPStructTree@1113500011 : Record 5056402;
+      GrCGPAssTemp@1113500010 : Record 5056403;
+      GrCGPGroupLine@1113500002 : Record 5056274;
+      GrProperty@1000000010 : Record 5056400;
+      GoPermissionType@1000000002 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000001 : Boolean;
+      GcStructureNo1@1000000053 : Code[20];
+      GcStructureNo2@1000000052 : Code[20];
+      GcStructureNo3@1000000051 : Code[20];
+      GcStructureNo4@1000000050 : Code[20];
+      GcStructureNo5@1000000049 : Code[20];
+      GcStructureNo6@1000000048 : Code[20];
+      GcStructureNo7@1000000047 : Code[20];
+      GcStructureNo8@1000000046 : Code[20];
+      GoCompGoalPotType@1000000045 : ' ,Competence,Goal,Potential';
+      GbStructureLevelNo_1@1000000044 : Boolean INDATASET;
+      GbStructureLevelDescr_1@1000000043 : Boolean INDATASET;
+      GbStructureLevelDescr2_1@1000000042 : Boolean INDATASET;
+      GbStructureLevelNo_2@1000000041 : Boolean INDATASET;
+      GbStructureLevelDescr_2@1000000040 : Boolean INDATASET;
+      GbStructureLevelDescr2_2@1000000039 : Boolean INDATASET;
+      GbStructureLevelNo_3@1000000038 : Boolean INDATASET;
+      GbStructureLevelDescr_3@1000000037 : Boolean INDATASET;
+      GbStructureLevelDescr2_3@1000000036 : Boolean INDATASET;
+      GbStructureLevelNo_4@1000000035 : Boolean INDATASET;
+      GbStructureLevelDescr_4@1000000034 : Boolean INDATASET;
+      GbStructureLevelDescr2_4@1000000033 : Boolean INDATASET;
+      GbStructureLevelNo_5@1000000032 : Boolean INDATASET;
+      GbStructureLevelDescr_5@1000000031 : Boolean INDATASET;
+      GbStructureLevelDescr2_5@1000000030 : Boolean INDATASET;
+      GbStructureLevelNo_6@1000000029 : Boolean INDATASET;
+      GbStructureLevelDescr_6@1000000028 : Boolean INDATASET;
+      GbStructureLevelDescr2_6@1000000027 : Boolean INDATASET;
+      GbStructureLevelNo_7@1000000026 : Boolean INDATASET;
+      GbStructureLevelDescr_7@1000000025 : Boolean INDATASET;
+      GbStructureLevelDescr2_7@1000000009 : Boolean INDATASET;
+      GbStructureLevelNo_8@1000000008 : Boolean INDATASET;
+      GbStructureLevelDescr_8@1000000007 : Boolean INDATASET;
+      GbStructureLevelDescr2_8@1000000006 : Boolean INDATASET;
+      GbAssessmentScale1@1000000024 : Boolean INDATASET;
+      GbAssessmentScale2@1000000023 : Boolean INDATASET;
+      GbAssessmentScale3@1000000022 : Boolean INDATASET;
+      GbAssessmentScale4@1000000021 : Boolean INDATASET;
+      GbAssessmentScale5@1000000020 : Boolean INDATASET;
+      GbAssessmentScale6@1000000019 : Boolean INDATASET;
+      GbAssessmentScale7@1000000018 : Boolean INDATASET;
+      GbAssessmentScale8@1000000017 : Boolean INDATASET;
+      GbAssessmentScale9@1000000016 : Boolean INDATASET;
+      GbAssessmentScale10@1000000015 : Boolean INDATASET;
+      GbAssessmentLevelNo@1000000014 : Boolean INDATASET;
+      GbAssessmentLevelLineNo@1000000013 : Boolean INDATASET;
+      GbAssessmentLevelDescr@1000000012 : Boolean INDATASET;
+      GoRelatedInformation1@1000000054 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,All,Job Matrix';
+      TgError999@1000000003 : TextConst 'DEU=Bearbeitung des Datensatzes fr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE Def@1113500001(PcStructureNo1@1113500001 : Code[20];PcStructureNo2@1113500009 : Code[20];PcStructureNo3@1113500008 : Code[20];PcStructureNo4@1113500007 : Code[20];PcStructureNo5@1113500006 : Code[20];PcStructureNo6@1113500005 : Code[20];PcStructureNo7@1113500004 : Code[20];PcStructureNo8@1113500000 : Code[20];PoCompGoalPotType@1113500003 : ' ,Competence,Goal,Potential');
+    BEGIN
+      GcStructureNo1 := PcStructureNo1;
+      GcStructureNo2 := PcStructureNo2;
+      GcStructureNo3 := PcStructureNo3;
+      GcStructureNo4 := PcStructureNo4;
+      GcStructureNo5 := PcStructureNo5;
+      GcStructureNo6 := PcStructureNo6;
+      GcStructureNo7 := PcStructureNo7;
+      GcStructureNo8 := PcStructureNo8;
+      GoCompGoalPotType := PoCompGoalPotType;
+    END;
+
+    PROCEDURE FillAssessmentLevel@1000000000(PiI@1000000000 : Integer);
+    VAR
+      LiI@1000000001 : Integer;
+      LiCount@1000000003 : Integer;
+      LbExit@1000000002 : Boolean;
+    BEGIN
+      LiI := 0;
+      LbExit := FALSE;
+      GrProperty.RESET;
+      GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+      GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+      IF GrSetupTM.PerformAssessLookupCompGoalPot THEN BEGIN
+        CASE Rec.CompGoalPotType OF
+          Rec.CompGoalPotType::Competence:
+            BEGIN
+              GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,
+                GrProperty.AssessmentLevelSource::"Perform Ass Competence (Lookup)");
+            END;
+          Rec.CompGoalPotType::Goal:
+            BEGIN
+              GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,
+                GrProperty.AssessmentLevelSource::"Perform Ass Goal (Lookup)");
+            END;
+          Rec.CompGoalPotType::Potential:
+            BEGIN
+              GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,
+                GrProperty.AssessmentLevelSource::"Perform Ass Potential (Lookup)");
+            END;
+        END;
+      END;
+      LiCount := GrProperty.COUNT;
+      IF LiCount > 0 THEN BEGIN
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+        IF GrSetupTM.PerformAssessLookupCompGoalPot THEN BEGIN
+          CASE Rec.CompGoalPotType OF
+            Rec.CompGoalPotType::Competence:
+              BEGIN
+                GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,
+                  GrProperty.AssessmentLevelSource::"Perform Ass Competence (Lookup)");
+              END;
+            Rec.CompGoalPotType::Goal:
+              BEGIN
+                GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,
+                  GrProperty.AssessmentLevelSource::"Perform Ass Goal (Lookup)");
+              END;
+            Rec.CompGoalPotType::Potential:
+              BEGIN
+                GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,
+                  GrProperty.AssessmentLevelSource::"Perform Ass Potential (Lookup)");
+              END;
+          END;
+        END;
+        IF GrProperty.FIND('-') THEN BEGIN
+          REPEAT
+            LiI := LiI + 1;
+            IF LiI = PiI THEN BEGIN
+              Rec.AssessmentLevelNo := GrProperty."No.";
+              Rec.AssessmentLevelLineNo := GrProperty."Line No.";
+              Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+              Rec.AssessmentFactor := GrProperty.AssessmentFactor;
+              LbExit := TRUE;
+            END;
+          UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+        END;
+      END ELSE BEGIN
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+        LiCount := GrProperty.COUNT;
+        IF LiCount > 0 THEN BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+          IF GrProperty.FIND('-') THEN BEGIN
+            REPEAT
+              LiI := LiI + 1;
+              IF LiI = PiI THEN BEGIN
+                Rec.AssessmentLevelNo := GrProperty."No.";
+                Rec.AssessmentLevelLineNo := GrProperty."Line No.";
+                Rec.CALCFIELDS(Rec.AssessmentLevelDescr);
+                Rec.AssessmentFactor := GrProperty.AssessmentFactor;
+                LbExit := TRUE;
+              END;
+            UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillAssessmentScale@1000000001();
+    VAR
+      LiI@1000000001 : Integer;
+      LiCount@1000000003 : Integer;
+      LiPos@1000000004 : Integer;
+      LbExit@1000000002 : Boolean;
+    BEGIN
+      IF (Rec.AssessmentLevelNo <> '') AND (Rec.AssessmentLevelLineNo > 0) THEN BEGIN
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty."No.",Rec.AssessmentLevelNo);
+        GrProperty.SETRANGE(GrProperty."Line No.",Rec.AssessmentLevelLineNo);
+        IF GrProperty.FIND('-') THEN BEGIN
+          Rec.AssessmentFactor := GrProperty.AssessmentFactor;
+        END;
+        LiI := 0;
+        LiPos := 0;
+        LbExit := FALSE;
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Job Description Evaluation Target");
+        LiCount := GrProperty.COUNT;
+        IF LiCount > 0 THEN BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Job Description Evaluation Target");
+          IF GrProperty.FIND('-') THEN BEGIN
+            REPEAT
+              LiI := LiI + 1;
+              IF (GrProperty."No." = Rec.AssessmentLevelNo) AND (GrProperty."Line No." = Rec.AssessmentLevelLineNo) THEN BEGIN
+                LiPos := LiI;
+                LbExit := TRUE;
+              END;
+            UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+          END;
+        END ELSE BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+          LiCount := GrProperty.COUNT;
+          IF LiCount > 0 THEN BEGIN
+            GrProperty.RESET;
+            GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+            GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+            IF GrProperty.FIND('-') THEN BEGIN
+              REPEAT
+                LiI := LiI + 1;
+                IF (GrProperty."No." = Rec.AssessmentLevelNo) AND (GrProperty."Line No." = Rec.AssessmentLevelLineNo) THEN BEGIN
+                  LiPos := LiI;
+                  LbExit := TRUE;
+                END;
+              UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+            END;
+          END;
+        END;
+        IF LiPos > 0 THEN BEGIN
+          CASE LiPos OF
+            1:
+              BEGIN
+                Rec.AssessmentScale1 := TRUE;
+                Rec.AssessmentScale2 := FALSE;
+                Rec.AssessmentScale3 := FALSE;
+                Rec.AssessmentScale4 := FALSE;
+                Rec.AssessmentScale5 := FALSE;
+                Rec.AssessmentScale6 := FALSE;
+                Rec.AssessmentScale7 := FALSE;
+                Rec.AssessmentScale8 := FALSE;
+                Rec.AssessmentScale9 := FALSE;
+                Rec.AssessmentScale10 := FALSE;
+              END;
+            2:
+              BEGIN
+                Rec.AssessmentScale1 := FALSE;
+                Rec.AssessmentScale2 := TRUE;
+                Rec.AssessmentScale3 := FALSE;
+                Rec.AssessmentScale4 := FALSE;
+                Rec.AssessmentScale5 := FALSE;
+                Rec.AssessmentScale6 := FALSE;
+                Rec.AssessmentScale7 := FALSE;
+                Rec.AssessmentScale8 := FALSE;
+                Rec.AssessmentScale9 := FALSE;
+                Rec.AssessmentScale10 := FALSE;
+              END;
+            3:
+              BEGIN
+                Rec.AssessmentScale1 := FALSE;
+                Rec.AssessmentScale2 := FALSE;
+                Rec.AssessmentScale3 := TRUE;
+                Rec.AssessmentScale4 := FALSE;
+                Rec.AssessmentScale5 := FALSE;
+                Rec.AssessmentScale6 := FALSE;
+                Rec.AssessmentScale7 := FALSE;
+                Rec.AssessmentScale8 := FALSE;
+                Rec.AssessmentScale9 := FALSE;
+                Rec.AssessmentScale10 := FALSE;
+              END;
+            4:
+              BEGIN
+                Rec.AssessmentScale1 := FALSE;
+                Rec.AssessmentScale2 := FALSE;
+                Rec.AssessmentScale3 := FALSE;
+                Rec.AssessmentScale4 := TRUE;
+                Rec.AssessmentScale5 := FALSE;
+                Rec.AssessmentScale6 := FALSE;
+                Rec.AssessmentScale7 := FALSE;
+                Rec.AssessmentScale8 := FALSE;
+                Rec.AssessmentScale9 := FALSE;
+                Rec.AssessmentScale10 := FALSE;
+              END;
+            5:
+              BEGIN
+                Rec.AssessmentScale1 := FALSE;
+                Rec.AssessmentScale2 := FALSE;
+                Rec.AssessmentScale3 := FALSE;
+                Rec.AssessmentScale4 := FALSE;
+                Rec.AssessmentScale5 := TRUE;
+                Rec.AssessmentScale6 := FALSE;
+                Rec.AssessmentScale7 := FALSE;
+                Rec.AssessmentScale8 := FALSE;
+                Rec.AssessmentScale9 := FALSE;
+                Rec.AssessmentScale10 := FALSE;
+              END;
+            6:
+              BEGIN
+                Rec.AssessmentScale1 := FALSE;
+                Rec.AssessmentScale2 := FALSE;
+                Rec.AssessmentScale3 := FALSE;
+                Rec.AssessmentScale4 := FALSE;
+                Rec.AssessmentScale5 := FALSE;
+                Rec.AssessmentScale6 := TRUE;
+                Rec.AssessmentScale7 := FALSE;
+                Rec.AssessmentScale8 := FALSE;
+                Rec.AssessmentScale9 := FALSE;
+                Rec.AssessmentScale10 := FALSE;
+              END;
+            7:
+              BEGIN
+                Rec.AssessmentScale1 := FALSE;
+                Rec.AssessmentScale2 := FALSE;
+                Rec.AssessmentScale3 := FALSE;
+                Rec.AssessmentScale4 := FALSE;
+                Rec.AssessmentScale5 := FALSE;
+                Rec.AssessmentScale6 := FALSE;
+                Rec.AssessmentScale7 := TRUE;
+                Rec.AssessmentScale8 := FALSE;
+                Rec.AssessmentScale9 := FALSE;
+                Rec.AssessmentScale10 := FALSE;
+              END;
+            8:
+              BEGIN
+                Rec.AssessmentScale1 := FALSE;
+                Rec.AssessmentScale2 := FALSE;
+                Rec.AssessmentScale3 := FALSE;
+                Rec.AssessmentScale4 := FALSE;
+                Rec.AssessmentScale5 := FALSE;
+                Rec.AssessmentScale6 := FALSE;
+                Rec.AssessmentScale7 := FALSE;
+                Rec.AssessmentScale8 := TRUE;
+                Rec.AssessmentScale9 := FALSE;
+                Rec.AssessmentScale10 := FALSE;
+              END;
+            9:
+              BEGIN
+                Rec.AssessmentScale1 := FALSE;
+                Rec.AssessmentScale2 := FALSE;
+                Rec.AssessmentScale3 := FALSE;
+                Rec.AssessmentScale4 := FALSE;
+                Rec.AssessmentScale5 := FALSE;
+                Rec.AssessmentScale6 := FALSE;
+                Rec.AssessmentScale7 := FALSE;
+                Rec.AssessmentScale8 := FALSE;
+                Rec.AssessmentScale9 := TRUE;
+                Rec.AssessmentScale10 := FALSE;
+              END;
+            10:
+              BEGIN
+                Rec.AssessmentScale1 := FALSE;
+                Rec.AssessmentScale2 := FALSE;
+                Rec.AssessmentScale3 := FALSE;
+                Rec.AssessmentScale4 := FALSE;
+                Rec.AssessmentScale5 := FALSE;
+                Rec.AssessmentScale6 := FALSE;
+                Rec.AssessmentScale7 := FALSE;
+                Rec.AssessmentScale8 := FALSE;
+                Rec.AssessmentScale9 := FALSE;
+                Rec.AssessmentScale10 := TRUE;
+              END;
+          END;
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

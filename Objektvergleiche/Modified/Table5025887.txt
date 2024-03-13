@@ -1,0 +1,71 @@
+OBJECT Table 5025887 Inv. Suggestion Message
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA7.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Abrech. Vorschlag Meldung;
+               ENU=Inv. Suggestion Message];
+    LookupPageID=Page5025872;
+    DrillDownPageID=Page5025872;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Worksheet Template Name;Code10     ;TableRelation="Inv. Sug. Jnl. Template";
+                                                   CaptionML=[DEU=Vorschlag Vorlagenname;
+                                                              ENU=Worksheet Template Name];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 2   ;   ;Journal Batch Name  ;Code10        ;CaptionML=[DEU=Buch.-Blattname;
+                                                              ENU=Journal Batch Name];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 3   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   Editable=No }
+    { 10  ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Inv. Suggestion Message"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Worksheet Template Name,Journal Batch Name,Job No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------
+      KUMAvision PSA 6.00
+      ---------------------------------------
+      Nr. Update Date     SS     Description
+      ---------------------------------------
+      00         02.12.09 mr     3249 created
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-11  stw     195          New Field 90000 "Job No. Filter" Code20
+    }
+    END.
+  }
+}
+

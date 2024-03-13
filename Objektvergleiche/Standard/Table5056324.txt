@@ -1,0 +1,157 @@
+OBJECT Table 5056324 Time Entry/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.06.15;
+    Time=02:04:14;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeitposten;
+               ENU=Time Entry];
+    Description=GrTimeEntry;
+    LookupPageID=Page5056371;
+    DrillDownPageID=Page5056371;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Employee No.        ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Personalnr.;
+                                                              ENU=Employee No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Current Date        ;Date          ;CaptionML=[DEU=Tagesdatum;
+                                                              ENU=Current Date];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Department No.      ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=Kostenstellennr.;
+                                                              ENU=Department No.] }
+    { 4   ;   ;Order No.           ;Code20        ;CaptionML=[DEU=Auftragsnr.;
+                                                              ENU=Order No.] }
+    { 5   ;   ;Task No.            ;Code20        ;CaptionML=[DEU=Arbeitsgangnr.;
+                                                              ENU=Task No.] }
+    { 6   ;   ;Time Account No.    ;Code10        ;TableRelation="Time Account/T".No.;
+                                                   CaptionML=[DEU=Zeitkontennr.;
+                                                              ENU=Time Account No.];
+                                                   NotBlank=Yes }
+    { 7   ;   ;Time Account Descr. ;Text10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Account/T"."Description 2" WHERE (No.=FIELD(Time Account No.)));
+                                                   CaptionML=[DEU=Zeitkontenbeschr.;
+                                                              ENU=Time Account Descr.];
+                                                   Editable=No }
+    { 8   ;   ;Time Account Symbol ;Text3         ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Account/T".Symbol WHERE (No.=FIELD(Time Account No.)));
+                                                   CaptionML=[DEU=Zeitkontensymbol;
+                                                              ENU=Time Account Symbol];
+                                                   Editable=No }
+    { 9   ;   ;Name                ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Employee No.)));
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Editable=No }
+    { 10  ;   ;Time Account Value  ;Decimal       ;CaptionML=[DEU=Zeitkontenwert;
+                                                              ENU=Time Account Value] }
+    { 11  ;   ;Dimension 1         ;Code20        ;CaptionML=[DEU=Dimension 1;
+                                                              ENU=Dimension 1] }
+    { 12  ;   ;Dimension 2         ;Code20        ;CaptionML=[DEU=Dimension 2;
+                                                              ENU=Dimension 2] }
+    { 13  ;   ;Dimension 3         ;Code20        ;CaptionML=[DEU=Dimension 3;
+                                                              ENU=Dimension 3] }
+    { 14  ;   ;Dimension 4         ;Code20        ;CaptionML=[DEU=Dimension 4;
+                                                              ENU=Dimension 4] }
+    { 20  ;   ;TA Class (General)  ;Option        ;CaptionML=[DEU=ZK-Klasse (Allgemein);
+                                                              ENU=TA Class (General)];
+                                                   OptionCaptionML=[DEU=" ,Sollzeit,Istzeit,Anwesend,Gesamtzeit,Mehrarbeit,Fehlzeit,Zuschlag,Fehltag,Feiertag,Sondertag,Ferientag,Infotag,Saldo Periode,Saldo Gesamt,Vortrag,Pause,Dienstgang,Kernzeit,Bandbreite,Intern";
+                                                                    ENU=" ,Target Time,Actual Time,Presence Time,Total Time,Overtime,Absent Time,Supplement,Absent Day,Public Holiday,Special Day,Holiday,Info Day,Balance Period,Balance Total,Value Car. Fwd.,Break,Errand,Core Time,Bandwidth,Internal"];
+                                                   OptionString=[ ,Target Time,Actual Time,Presence Time,Total Time,Overtime,Absent Time,Supplement,Absent Day,Public Holiday,Special Day,Holiday,Info Day,Balance Period,Balance Total,Value Car. Fwd.,Break,Errand,Core Time,Bandwidth,Internal] }
+    { 21  ;   ;TA Class (Statistics);Option       ;CaptionML=[DEU=ZK-Klasse (Statistik);
+                                                              ENU=TA Class (Statistics)];
+                                                   OptionCaptionML=[DEU=" ,Sollzeiten,Gesamtzeiten,Anwesenheiten,gen.Mehrarbeiten,ungen.Mehrarbeiten,gen.Fehlzeiten,ungen.Fehlzeiten,Arztbesuche,Urlaubstage,Kranktage,VortrÑge,Salden Periode,Salden Gesamt,DienstgÑnge,PausenÅberschreitungen,Kernzeitabweichungen";
+                                                                    ENU=" ,Target Times,Total Times,Presence Times,app.Overtime,unapp.Overtime,app.Absences,unapp.Absences,Medical Appointm.,Vacation Days,Sick Leave,Values Car. Fwd.,Balances Period,Balances Total,Errands,Break Exceedings,Core Time Deviations"];
+                                                   OptionString=[ ,Target Times,Total Times,Presence Times,app.Overtime,unapp.Overtime,app.Absences,unapp.Absences,Medical Appointm.,Vacation Days,Sick Leave,Values Car. Fwd.,Balances Period,Balances Total,Errands,Break Exceedings,Core Time Deviations] }
+    { 22  ;   ;TA Class (Absent Days);Option      ;CaptionML=[DEU=ZK-Klasse (Fehltage);
+                                                              ENU=TA Class (Absent Days)];
+                                                   OptionCaptionML=[DEU=" ,Urlaub,Krank,Feiertag,Freizeit,Fortbildung,Dienstreise,Rufbereitschaft,Ohne LFZ,Antrag";
+                                                                    ENU=" ,Vacation,Sick,Pub. Holiday,Leisure Time,Training,Business Trip,On-Call Duty,w/o continued Pay,Application"];
+                                                   OptionString=[ ,Vacation,Sick,Pub. Holiday,Leisure Time,Training,Business Trip,On-Call Duty,w/o continued Pay,Application] }
+    { 23  ;   ;TA Class (Time Processing);Option  ;CaptionML=[DEU=ZK-Klasse (Zeitverarbeitung);
+                                                              ENU=TA Class (Time Processing)];
+                                                   OptionCaptionML=[DEU=" ,Sollzeit,Anwesend,Pause,Vortrag,Saldo,Fehlzeit,Mehrarbeit,Zuschlag,Sonstige,Intern";
+                                                                    ENU=" ,Target Time,Presence,Break,Value Car. Fwd.,Balance,Absent Time,Overtime,Supplement,Others,Internal"];
+                                                   OptionString=[ ,Target Time,Presence,Break,Value Car. Fwd.,Balance,Absent Time,Overtime,Supplement,Others,Internal] }
+    { 24  ;   ;TA Class (Individual);Option       ;CaptionML=[DEU=ZK-Klasse (Individual);
+                                                              ENU=TA Class (Individual)];
+                                                   OptionCaptionML=[DEU=" ,Zeitkonto 1,Zeitkonto 2,Zeitkonto 3,Zeitkonto 4,Zeitkonto 5,Zeitkonto 6,Zeitkonto 7,Zeitkonto 8,Zeitkonto 9,Zeitkonto 10";
+                                                                    ENU=" ,Time Account 1,Time Account 2,Time Account 3,Time Account 4,Time Account 5,Time Account 6,Time Account 7,Time Account 8,Time Account 9,Time Account 10"];
+                                                   OptionString=[ ,Time Account 1,Time Account 2,Time Account 3,Time Account 4,Time Account 5,Time Account 6,Time Account 7,Time Account 8,Time Account 9,Time Account 10] }
+    { 25  ;   ;TA Class (Employee Info);Option    ;CaptionML=[DEU=ZK-Klasse (Personal Info);
+                                                              ENU=TA Class (Employee Info)];
+                                                   OptionCaptionML=[DEU=" ,Sollzeit,Anwesend,Mehrarbeit,Fehlzeit,Vortrag,Saldo,Fehltag";
+                                                                    ENU=" ,Target Time,Presence,Overtime,Absent Time,Value Car. Fwd.,Balance,Missing Day"];
+                                                   OptionString=[ ,Target Time,Presence,Overtime,Absent Time,Value Car. Fwd.,Balance,Missing Day] }
+    { 26  ;   ;TA Class (Vacation Reduction);Option;
+                                                   CaptionML=[DEU=ZK-Klasse (Urlaubsreduzierung);
+                                                              ENU=TA Class (Vacation Reduction)];
+                                                   OptionCaptionML=[DEU=" ,Reduzierung Tarifurlaub,Reduzierung Sonderurlaub 1,Reduzierung Sonderurlaub 2,Reduzierung Sonderurlaub 3,Reduzierung Urlaub in Stunden,Anpassung Urlaub in Stunden,Anpassung Urlaub in Tagen";
+                                                                    ENU=" ,Reduction Agreed Vacation,Reduction Special Vacation 1,Reduction Special Vacation 2,Reduction Special Vacation 3,Reduction Vacation in Hours,Adaptation Vacation in Hours,Adaptation Vacation in Days"];
+                                                   OptionString=[ ,Reduction Agreed Vacation,Reduction Special Vacation 1,Reduction Special Vacation 2,Reduction Special Vacation 3,Reduction Vacation in Hours,Adaptation Vacation in Hours,Adaptation Vacation in Days] }
+    { 30  ;   ;TA Formatting       ;Option        ;CaptionML=[DEU=ZK-Formatierung;
+                                                              ENU=TA Formatting];
+                                                   OptionCaptionML=[DEU=Stunden,Minuten,Stunden/Minuten,Tage,WÑhrung,StÅck;
+                                                                    ENU=Hours,Minutes,Hours/Minutes,Days,Currency,Unit];
+                                                   OptionString=Hours,Minutes,Hours/Minutes,Days,Currency,Unit }
+    { 31  ;   ;Generating Function ;Option        ;CaptionML=[DEU=Generierende Funktion;
+                                                              ENU=Generating Function];
+                                                   OptionCaptionML=[DEU=" ,Zeitplanung,Kalendarium,ZV-Standard,ZV-CASE,ZV-Vortrag,ZV-Manuell,Periodenbewertung,Periodenende,Individual-Applikation,Terminalservices,Integriert BDE";
+                                                                    ENU=" ,Time Planning,Calendar,TP Standard,TP CASE,TP Value Car. Fwd.,TP Manual,Period Evaluation,Period End,Individual Application,Terminal Services,Online-FDC-Integration,Integrated FDC"];
+                                                   OptionString=[ ,Time Planning,Calendar,TP Standard,TP CASE,TP Value Car. Fwd.,TP Manual,Period Evaluation,Period End,Individual Application,Terminal Services,Integrated FDC] }
+    { 32  ;   ;Record protected    ;Boolean       ;CaptionML=[DEU=Satz geschÅtzt;
+                                                              ENU=Record protected] }
+  }
+  KEYS
+  {
+    {    ;Employee No.,Current Date,Department No.,Order No.,Task No.,Dimension 1,Dimension 2,Dimension 3,Dimension 4,Time Account No.;
+                                                   Clustered=Yes }
+    {    ;Employee No.,TA Class (Statistics),Current Date;
+                                                   SumIndexFields=Time Account Value }
+    {    ;Employee No.,TA Class (Absent Days),Current Date;
+                                                   SumIndexFields=Time Account Value }
+    {    ;Employee No.,TA Class (Individual),Current Date;
+                                                   SumIndexFields=Time Account Value }
+    {    ;Employee No.,TA Class (Vacation Reduction),Current Date;
+                                                   SumIndexFields=Time Account Value }
+    {    ;Employee No.,TA Class (Employee Info),Current Date;
+                                                   SumIndexFields=Time Account Value }
+    {    ;Employee No.,Time Account No.,Current Date;
+                                                   SumIndexFields=Time Account Value }
+    {    ;Order No.,Task No.,Dimension 1,Dimension 2,Dimension 3,Dimension 4,Employee No.,Current Date;
+                                                   SumIndexFields=Time Account Value }
+    {    ;Order No.,Task No.,Dimension 1,Dimension 2,Dimension 3,Dimension 4,Current Date,Employee No.;
+                                                   SumIndexFields=Time Account Value }
+    {    ;Task No.,Order No.,Dimension 1,Dimension 2,Dimension 3,Dimension 4,Employee No.,Current Date;
+                                                   SumIndexFields=Time Account Value }
+    {    ;Task No.,Order No.,Dimension 1,Dimension 2,Dimension 3,Dimension 4,Current Date,Employee No.;
+                                                   SumIndexFields=Time Account Value }
+    {    ;Employee No.,Department No.,Current Date;SumIndexFields=Time Account Value }
+    {    ;Department No.,Employee No.,Current Date;SumIndexFields=Time Account Value }
+    {    ;Department No.,Time Account No.         ;SumIndexFields=Time Account Value }
+    {    ;Employee No.,Department No.,Time Account No.;
+                                                   SumIndexFields=Time Account Value }
+    {    ;Current Date                            ;SumIndexFields=Time Account Value }
+    {    ;Employee No.,Current Date,Department No.,Dimension 3,Time Account No.;
+                                                   SumIndexFields=Time Account Value }
+    {    ;Employee No.,Current Date,Department No.,Time Account No.;
+                                                   SumIndexFields=Time Account Value }
+    {    ;Order No.,Current Date,Time Account No. ;SumIndexFields=Time Account Value }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

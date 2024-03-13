@@ -1,0 +1,170 @@
+OBJECT Table 5408913 Fieldmapping Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.07.18;
+    Time=12:00:00;
+    Version List=ECM2.1.05;
+  }
+  PROPERTIES
+  {
+    OnModify=BEGIN
+               LogChanges;
+             END;
+
+    OnDelete=BEGIN
+               LogChanges;
+             END;
+
+    OnRename=BEGIN
+               LogChanges;
+             END;
+
+    CaptionML=[DEU=Feldzuordnung Zeile;
+               ENU=Fieldmapping Line];
+  }
+  FIELDS
+  {
+    { 10  ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 15  ;   ;Schema Type         ;Option        ;TableRelation="ECMBridge Schema";
+                                                   OptionCaptionML=[DEU=ECMBridge Schema,SAPERION DDC;
+                                                                    ENU=ECMBridge Schema,SAPERION DDC];
+                                                   OptionString=ECMBridge,SAPERION }
+    { 20  ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 30  ;   ;Table ID            ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+                                                   CaptionML=[DEU=Tabellen ID;
+                                                              ENU=Table ID] }
+    { 40  ;   ;Schema              ;Text250       ;TableRelation="ECMBridge Schema";
+                                                   CaptionML=[DEU=Schema;
+                                                              ENU=Schema] }
+    { 50  ;   ;Schema Field No.    ;Integer       ;TableRelation="ECMBridge Schema Field".No. WHERE (Schema Name=FIELD(Schema));
+                                                   CaptionML=[DEU=Schema Feld Nr.;
+                                                              ENU=Schema Field No.] }
+    { 60  ;   ;Schema Field Name   ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("ECMBridge Schema Field".Name WHERE (Schema Name=FIELD(Schema),
+                                                                                                           No.=FIELD(Schema Field No.)));
+                                                   CaptionML=[DEU=Schema Feld Name;
+                                                              ENU=Schema Field Name];
+                                                   Editable=No }
+    { 70  ;   ;NAV Field No.       ;Integer       ;OnValidate=BEGIN
+                                                                FldMapHead.GET("Entry No.");
+                                                                IF FldMapHead."Action Object" IN [FldMapHead."Action Object"::Index,FldMapHead."Action Object"::Report,
+                                                                   FldMapHead."Action Object"::Scan,FldMapHead."Action Object"::File,FldMapHead."Action Object"::Image,
+                                                                   FldMapHead."Action Object"::Tray,FldMapHead."Action Object"::"Print Document"]
+                                                                  THEN
+                                                                  TESTFIELD("Alternative Value",'');
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              Fields.SETRANGE(TableNo,"Table ID");
+                                                              IF PAGE.RUNMODAL(PAGE::Field,Fields) = ACTION::LookupOK THEN
+                                                                "NAV Field No." := Fields."No.";
+                                                            END;
+
+                                                   CaptionML=[DEU=NAV Feld Nr.;
+                                                              ENU=NAV Field No.] }
+    { 80  ;   ;NAV Field Caption   ;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table ID),
+                                                                                                   No.=FIELD(NAV Field No.)));
+                                                   CaptionML=[DEU=NAV Feldbezeichnung;
+                                                              ENU=NAV Field Caption];
+                                                   Editable=No }
+    { 90  ;   ;Alternative Value   ;Text50        ;TableRelation="Fieldmapping Function" WHERE (Schema Type=FIELD(Schema Type));
+                                                   OnValidate=BEGIN
+                                                                FldMapHead.GET("Entry No.");
+                                                                IF FldMapHead."Action Object" IN [FldMapHead."Action Object"::Index,FldMapHead."Action Object"::Report,
+                                                                  FldMapHead."Action Object"::Scan,FldMapHead."Action Object"::File,FldMapHead."Action Object"::Image,
+                                                                  FldMapHead."Action Object"::Tray,FldMapHead."Action Object"::"Print Document"]
+                                                                  THEN
+                                                                  TESTFIELD("NAV Field No.",0);
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Alternativwert;
+                                                              ENU=Alternative Value] }
+    { 91  ;   ;Editfield           ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Editierbar;
+                                                              ENU=Editable] }
+    { 92  ;   ;Displayfield        ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Anzeigen;
+                                                              ENU=Show] }
+    { 93  ;   ;Changed by          ;Text50        ;CaptionML=[DEU=GeÑndert von;
+                                                              ENU=Changed by] }
+    { 94  ;   ;Changed at          ;Date          ;CaptionML=[DEU=GeÑndert am;
+                                                              ENU=Changed at] }
+    { 95  ;   ;Changed on          ;Time          ;CaptionML=[DEU=GeÑndert um;
+                                                              ENU=Changed um] }
+    { 96  ;   ;IsKeyField          ;Boolean       ;CaptionML=[DEU=SchlÅsselfeld;
+                                                              ENU=Key Field] }
+    { 97  ;   ;SortDirection       ;Option        ;InitValue=None;
+                                                   CaptionML=[DEU=Sortier Richtung;
+                                                              ENU=SortDirection];
+                                                   OptionCaptionML=[DEU=keine,aufsteigend,absteigend;
+                                                                    ENU=none,ascending,descending];
+                                                   OptionString=None,Ascending,Descending }
+    { 98  ;   ;SortOrder           ;Integer       ;InitValue=0;
+                                                   CaptionML=[DEU=Sortierreihenfolge;
+                                                              ENU=Sort order] }
+    { 100 ;   ;Condition           ;Option        ;OptionCaptionML=[DEU="=,<=,>=,><";
+                                                                    ENU="=,<=,>=,><"];
+                                                   OptionString==,<=,>=,>< }
+    { 110 ;   ;IsFilterField       ;Boolean       ;InitValue=No;
+                                                   CaptionML=[DEU=Filterfeld;
+                                                              ENU=Filter Field] }
+  }
+  KEYS
+  {
+    {    ;Entry No.,Line No.                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      FldMapHead@1000000000 : Record 5408912;
+      Fields@1000000001 : Record 2000000041;
+
+    PROCEDURE LogChanges@1000000000();
+    BEGIN
+      "Changed by" := COPYSTR(USERID,1,50);
+      "Changed at" := TODAY;
+      "Changed on" := TIME;
+      MODIFY;
+    END;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge
+      ------------------------------------------------------------------------------
+      Table for ECMBridge
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create table ...
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      kha Klaus Haslach
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2018-06-28  kha               New Flag IsFilter
+      002 2018-07-06  kha               changed Fieldlength from 30 to 50: - 93 "Changed by"
+    }
+    END.
+  }
+}
+

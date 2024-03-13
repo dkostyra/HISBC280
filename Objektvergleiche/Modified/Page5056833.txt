@@ -1,0 +1,2791 @@
+OBJECT Page 5056833 EmployeeControlLicenceList/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.03.21;
+    Time=23:57:43;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=FÅhrerschein-Check öbersicht;
+               ENU=Employee Licence-Check List];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    SourceTable=Table5056276;
+    SourceTableView=SORTING(Employee No.,Line No.)
+                    ORDER(Ascending);
+    PageType=List;
+    UsageCategory=Tasks;
+    OnOpenPage=VAR
+                 LiLineNumber@1113500000 : Integer;
+                 LbFlag@1113500001 : Boolean;
+                 LbExit@1113500002 : Boolean;
+                 LiI@1113500006 : Integer;
+                 LoProcessingType@1113500005 : ' ,Employee Competence/Goal/Potential/Property,Employee Dimension,Employee Relation Matrix,Employee Property';
+                 LoDimensionRefEmployeeTableOpt@1113500004 : ' ,Company,Department,Organization Unit 1,Organization Unit 2,Organization Unit 3,Organization Unit 4,Organization Unit 5,Organization Unit 6,Organization Unit 7,Organization Unit 8,Organization Unit 9,Organization Unit 10';
+                 LoPropertyType@1113500003 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info';
+               BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+
+                 LbExit := FALSE;
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLineTM.RESET;
+                   GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                   IF GrUserLineTM.FIND('-') THEN BEGIN
+                     IF GrUserLineTM.PageLicenceCheck = GrUserLineTM.PageLicenceCheck::blocked THEN BEGIN
+                       LbExit := TRUE;
+                     END;
+                     IF GrUserLineTM.EmplSpecialSkillProject = GrUserLineTM.EmplSpecialSkillProject::blocked THEN BEGIN
+                       LbExit := TRUE;
+                     END;
+                   END;
+                 END;
+                 IF LbExit THEN BEGIN
+                   ERROR(TgError997);
+                 END;
+
+                 IF (GrSetupTM.SpecSkillLicencePropertyNo = '') OR (GrSetupTM.SpecSkillLicencePropertyLineNo = 0) OR
+                    (GrSetupTM.SpecSkillLicenceType1 = 0) OR (GrSetupTM.SpecSkillLicenceFromDate = 0D) OR
+                    (GrSetupTM.SpecSkillLicenceCheckIntMonth = 0) OR (GrSetupTM.SpecSkillLicenceRemInfoDaysBef = 0) THEN BEGIN
+                   ERROR(TgError012);
+                 END;
+
+                 GoRelatedInformation := GoRelatedInformation::"Special Skill/Project";
+                 GbDropZone := TRUE;
+                 GtDeviating := '||||||||||';
+
+                 RecSetFilter;
+                 Rec.SETRANGE(Rec.SpecSkillLicenceConfirmed,FALSE);
+
+                 IF GrSetupTM.DropZoneInactive THEN BEGIN
+                   GbDropZone := FALSE;
+                 END;
+
+                 GrEmplControlAdditive.RESET;
+                 GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.ProcessingType,GrEmplControlAdditive.ProcessingType::"Employee Property");
+                 GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                 GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceType1,1,7);
+                 IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                   REPEAT
+                     GrEmplControlAdditive.AttachmentExisting := 0;
+                     GrEmplControlAdditive.MODIFY;
+                     IF (GrEmplControlAdditive.PropertyType <> GrEmplControlAdditive.PropertyType::Attachment) AND
+                        (GrEmplControlAdditive.PropertyType <> GrEmplControlAdditive.PropertyType::Template) THEN BEGIN
+                       IF (GrEmplControlAdditive.PropertyNo <> '') AND (GrEmplControlAdditive.PropertyLineNo > 0 ) THEN BEGIN
+                         GrEmplControl.RESET;
+                         GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmplControlAdditive."Employee No.");
+                         GrEmplControl.SETRANGE(GrEmplControl.ProcessingType,GrEmplControl.ProcessingType::"Employee Property");
+                         GrEmplControl.SETRANGE(GrEmplControl.PropertyType,GrEmplControl.PropertyType::Attachment);
+                         GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyNo,GrEmplControlAdditive.PropertyNo);
+                         GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyLineNo,GrEmplControlAdditive.PropertyLineNo);
+                         GrEmplControlAdditive.AttachmentExisting := GrEmplControl.COUNT;
+                         GrEmplControlAdditive.MODIFY;
+                       END;
+                     END;
+                   UNTIL GrEmplControlAdditive.NEXT = 0;
+                 END;
+               END;
+
+    OnClosePage=VAR
+                  LiI@1113500003 : Integer;
+                  LoProcessingType@1113500002 : ' ,Employee Competence/Goal/Potential/Property,Employee Dimension,Employee Relation Matrix,Employee Property';
+                  LoDimensionRefEmployeeTableOpt@1113500001 : ' ,Company,Department,Organization Unit 1,Organization Unit 2,Organization Unit 3,Organization Unit 4,Organization Unit 5,Organization Unit 6,Organization Unit 7,Organization Unit 8,Organization Unit 9,Organization Unit 10';
+                  LoPropertyType@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info';
+                  LoSupervisorType@1113500004 : ' ,functional,disciplinary';
+                BEGIN
+                  IF Rec."Employee No." <> '' THEN BEGIN
+                    GuApplServices.EmplCalcAttachmentExisting(Rec."Employee No.");
+                  END;
+                END;
+
+    OnInsertRecord=VAR
+                     LoRelatedInformation@1113500001 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                     LbExit@1113500002 : Boolean;
+                   BEGIN
+                     LbExit := FALSE;
+                     IF UPPERCASE(USERID) <> '' THEN BEGIN
+                       GrUserLineTM.RESET;
+                       GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                       IF GrUserLineTM.FIND('-') THEN BEGIN
+                         IF GrUserLineTM.EmplSpecialSkillProject <> GrUserLineTM.EmplSpecialSkillProject::"read/write" THEN BEGIN
+                           LbExit := TRUE;
+                         END;
+                       END;
+                     END;
+                     IF LbExit THEN BEGIN
+                       ERROR(TgError997);
+                     END;
+
+                     IF Rec.PropertyNo <> '' THEN BEGIN
+                       IF Rec.PropertyLineNo = 0 THEN BEGIN
+                         Rec.PropertyLineNo := 1;
+                       END;
+                       Rec.ProcessingType := Rec.ProcessingType::"Employee Property";
+                       Rec.PropertyType := GoRelatedInformation;
+                     END;
+
+                     IF Rec.DateOfEntry = 0D THEN BEGIN
+                       Rec.DateOfEntry := TODAY;
+                     END;
+                   END;
+
+    OnModifyRecord=VAR
+                     LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                     LbFlag@1000000000 : Boolean;
+                     LbExit@1113500001 : Boolean;
+                   BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+
+                     LbExit := FALSE;
+                     IF UPPERCASE(USERID) <> '' THEN BEGIN
+                       GrUserLineTM.RESET;
+                       GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                       IF GrUserLineTM.FIND('-') THEN BEGIN
+                         IF GrUserLineTM.EmplSpecialSkillProject <> GrUserLineTM.EmplSpecialSkillProject::"read/write" THEN BEGIN
+                           LbExit := TRUE;
+                         END;
+                       END;
+                     END;
+                     IF LbExit THEN BEGIN
+                       ERROR(TgError997);
+                     END;
+
+                     IF Rec.PropertyNo <> '' THEN BEGIN
+                       IF Rec.PropertyLineNo = 0 THEN BEGIN
+                         Rec.PropertyLineNo := 1;
+                         GrProperty1.RESET;
+                         GrProperty1.SETRANGE(GrProperty1."No.",Rec.PropertyNo);
+                         GrProperty1.SETRANGE(GrProperty1."Line No.",Rec.PropertyLineNo);
+                         IF NOT GrProperty1.FIND('-') THEN BEGIN
+                           MESSAGE(TgText060);
+                         END;
+                       END;
+                     END;
+
+                     IF Rec.DateOfEntry = 0D THEN BEGIN
+                       Rec.DateOfEntry := TODAY;
+                     END;
+                   END;
+
+    OnDeleteRecord=VAR
+                     LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                     LbExit@1113500001 : Boolean;
+                   BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+
+                     LbExit := FALSE;
+                     IF UPPERCASE(USERID) <> '' THEN BEGIN
+                       GrUserLineTM.RESET;
+                       GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                       IF GrUserLineTM.FIND('-') THEN BEGIN
+                         IF GrUserLineTM.EmplSpecialSkillProject <> GrUserLineTM.EmplSpecialSkillProject::"read/write" THEN BEGIN
+                           LbExit := TRUE;
+                         END;
+                       END;
+                     END;
+                     IF LbExit THEN BEGIN
+                       ERROR(TgError997);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500165;  ;ActionContainer;
+                      Name=<Action1113500001>;
+                      CaptionML=DEU=<Action1113500001>;
+                      ActionContainerType=ActionItems }
+      { 1113500018;1 ;ActionGroup;
+                      Name=<Action1113500018>;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=F&unctions] }
+      { 1000000013;2 ;Action    ;
+                      Name=<Action1113500163>;
+                      CaptionML=[DEU=Personal Vorbelegung;
+                                 ENU=Employee Initialize];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=ReopenPeriod;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                               BEGIN
+                                 GfEmployeeList2TM.RUN;
+                               END;
+                                }
+      { 1000000006;2 ;Action    ;
+                      Name=<Action1113500164>;
+                      CaptionML=[DEU=Generierung VorgÑnge;
+                                 ENU=Generate processes];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Track;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LiLineNumber@1000000001 : Integer;
+                                 LbFlag@1000000002 : Boolean;
+                                 LbFlag1@1000000000 : Boolean;
+                                 LdDate@1000000003 : Date;
+                               BEGIN
+                                 IF NOT CONFIRM(TgText057,FALSE) THEN BEGIN
+                                   EXIT;
+                                 END;
+
+                                 IF GcEmplNo = '' THEN BEGIN
+                                   GrEmployee.RESET;
+                                   GrEmployee.SETRANGE(GrEmployee."Licence-Check",FALSE);
+                                   IF GrEmployee.FIND('-') THEN BEGIN
+                                     REPEAT
+                                       GrEmplControlAdditive.RESET;
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+                                         GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GrSetupTM.SpecSkillLicencePropertyNo);
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GrSetupTM.SpecSkillLicencePropertyLineNo);
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceType1,1,7);
+                                       IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                         REPEAT
+                                           GrEmplControlAdditive.DELETE;
+                                           GrProperty.RESET;
+                                           GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::Attachment);
+                                           GrProperty.SETRANGE(GrProperty.AttachmentReferenceEmplNo,GrEmplControlAdditive."Employee No.");
+                                           GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyType,GrEmplControlAdditive.PropertyType);
+                                           GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyNo,GrEmplControlAdditive.PropertyNo);
+                                           GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyLineNo,GrEmplControlAdditive.PropertyLineNo);
+                                           IF GrProperty.FIND('-') THEN BEGIN
+                                             REPEAT
+                                               GrProperty.DELETE;
+                                             UNTIL GrProperty.NEXT = 0;
+                                           END;
+                                           GrEmplControl.RESET;
+                                           GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmplControlAdditive."Employee No.");
+                                           GrEmplControl.SETRANGE(GrEmplControl.PropertyType,GrEmplControl.PropertyType::Attachment);
+                                           GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyType,GrEmplControlAdditive.PropertyType);
+                                           GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyNo,GrEmplControlAdditive.PropertyNo);
+                                           GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyLineNo,GrEmplControlAdditive.PropertyLineNo);
+                                           IF GrEmplControl.FIND('-') THEN BEGIN
+                                             REPEAT
+                                               GrEmplControl.DELETE;
+                                             UNTIL GrEmplControl.NEXT = 0;
+                                           END;
+                                         UNTIL GrEmplControlAdditive.NEXT = 0;
+                                       END;
+                                     UNTIL GrEmployee.NEXT = 0;
+                                   END;
+                                   GrEmployee.RESET;
+                                   GrEmployee.SETRANGE(GrEmployee."Licence-Check",TRUE);
+                                   IF GrEmployee.FIND('-') THEN BEGIN
+                                     REPEAT
+                                       LdDate := 0D;
+                                       LbFlag := FALSE;
+                                       GrEmplControlAdditive.RESET;
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+                                         GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GrSetupTM.SpecSkillLicencePropertyNo);
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GrSetupTM.SpecSkillLicencePropertyLineNo);
+                                       IF NOT GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                         LdDate := GrSetupTM.SpecSkillLicenceFromDate;
+                                         LbFlag := TRUE;
+                                       END;
+                                       GrEmplControlAdditive.RESET;
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+                                         GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GrSetupTM.SpecSkillLicencePropertyNo);
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GrSetupTM.SpecSkillLicencePropertyLineNo);
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceConfirmed,FALSE);
+                                       IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                         LbFlag := FALSE;
+                                       END ELSE BEGIN
+                                         GrEmplControlAdditive.RESET;
+                                         GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+                                         GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+                                           GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                                         GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GrSetupTM.SpecSkillLicencePropertyNo);
+                                         GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GrSetupTM.SpecSkillLicencePropertyLineNo);
+                                         GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceConfirmed,TRUE);
+                                         IF GrEmplControlAdditive.FINDLAST THEN BEGIN
+                                           LdDate := GuStdServices.TvGoMonth(
+                                             GrEmplControlAdditive.DimensionFromDate,GrSetupTM.SpecSkillLicenceCheckIntMonth,FALSE,FALSE);
+                                           LbFlag := TRUE;
+                                         END;
+                                       END;
+                                       IF LbFlag THEN BEGIN
+                                         GrEmplControlAdditive.RESET;
+                                         GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+                                         GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.DimensionFromDate,LdDate);
+                                         GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+                                           GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                                         GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GrSetupTM.SpecSkillLicencePropertyNo);
+                                         GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GrSetupTM.SpecSkillLicencePropertyLineNo);
+                                         GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceConfirmed,FALSE);
+                                         IF NOT GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                           LiLineNumber := 1;
+                                           GrEmplControlAdditive.RESET;
+                                           GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+                                           IF GrEmplControlAdditive.FINDLAST THEN BEGIN
+                                             LiLineNumber := GrEmplControlAdditive."Line No." + 1;
+                                           END;
+                                           GrEmplControlAdditive.RESET;
+                                           GrEmplControlAdditive.INIT;
+                                           GrEmplControlAdditive."Employee No." := GrEmployee."No.";
+                                           GrEmplControlAdditive."Line No." := LiLineNumber;
+                                           GrEmplControlAdditive.INSERT;
+                                           GrEmplControlAdditive.DimensionFromDate := LdDate;
+                                           GrEmplControlAdditive.ProcessingType := GrEmplControlAdditive.ProcessingType::"Employee Property";
+                                           GrEmplControlAdditive.PropertyType := GrEmplControlAdditive.PropertyType::"Special Skill/Project";
+                                           GrEmplControlAdditive.PropertyNo := GrSetupTM.SpecSkillLicencePropertyNo;
+                                           GrEmplControlAdditive.PropertyLineNo := GrSetupTM.SpecSkillLicencePropertyLineNo;
+                                           GrEmplControlAdditive.SpecSkillLicenceType1 := GrSetupTM.SpecSkillLicenceType1;
+                                           GrEmplControlAdditive.SpecSkillLicenceClass1 := GrSetupTM.SpecSkillLicenceClass1;
+                                           GrEmplControlAdditive.SpecSkillLicenceType2 := GrSetupTM.SpecSkillLicenceType2;
+                                           GrEmplControlAdditive.SpecSkillLicenceClass2 := GrSetupTM.SpecSkillLicenceClass2;
+                                           GrEmplControlAdditive.SpecSkillLicenceType3 := GrSetupTM.SpecSkillLicenceType3;
+                                           GrEmplControlAdditive.SpecSkillLicenceClass3 := GrSetupTM.SpecSkillLicenceClass3;
+                                           GrEmplControlAdditive.SpecSkillLicenceType4 := GrSetupTM.SpecSkillLicenceType4;
+                                           GrEmplControlAdditive.SpecSkillLicenceClass4 := GrSetupTM.SpecSkillLicenceClass4;
+                                           GrEmplControlAdditive.SpecSkillLicenceNationIssue := GrSetupTM.SpecSkillLicenceNationIssue;
+                                           GrEmplControlAdditive.SpecSkillLicenceOfficeIssue := GrSetupTM.SpecSkillLicenceOfficeIssue;
+                                           GrEmplControlAdditive.SpecSkillLicenceCheckIntMonth := GrSetupTM.SpecSkillLicenceCheckIntMonth;
+                                           GrEmplControlAdditive.SpecSkillLicenceReminderInfo1 := GrSetupTM.SpecSkillLicenceReminderInfo1;
+                                           GrEmplControlAdditive.SpecSkillLicenceReminderInfo2 := GrSetupTM.SpecSkillLicenceReminderInfo2;
+                                           GrEmplControlAdditive.SpecSkillLicenceReminderInfo3 := GrSetupTM.SpecSkillLicenceReminderInfo3;
+                                           GrEmplControlAdditive.SpecSkillLicenceReminderInfo4 := GrSetupTM.SpecSkillLicenceReminderInfo4;
+                                           GrEmplControlAdditive.SpecSkillLicenceRemInfoDaysBef := GrSetupTM.SpecSkillLicenceRemInfoDaysBef;
+                                           GrEmplControlAdditive.SpecSkillLicenceEscEMail1 := GrSetupTM.SpecSkillLicenceEscEMail1;
+                                           GrEmplControlAdditive.SpecSkillLicenceEscEMail2 := GrSetupTM.SpecSkillLicenceEscEMail2;
+                                           GrEmplControlAdditive.SpecSkillLicenceEscNumDays := GrSetupTM.SpecSkillLicenceEscNumDays;
+                                           LbFlag1 := FALSE;
+                                           GrEmplControlAdditive1.RESET;
+                                           GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1."Employee No.",GrEmployee."No.");
+                                           GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1.PropertyType,GrEmplControlAdditive1.PropertyType::"Special Skill/Project");
+                                           GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1.SpecSkillLicenceType1,1,7);
+                                           IF GrEmplControlAdditive1.FIND('-') THEN BEGIN
+                                             REPEAT
+                                               IF GrEmplControlAdditive1.AttachmentExisting > 0 THEN BEGIN
+                                                 LbFlag1 := TRUE;
+                                               END;
+                                             UNTIL GrEmplControlAdditive1.NEXT = 0;
+                                           END;
+                                           IF LbFlag1 THEN BEGIN
+                                             GrEmplControlAdditive.SpecSkillLicenceAttachExist := TRUE;
+                                             GrEmplControlAdditive1.RESET;
+                                             GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1."Employee No.",GrEmployee."No.");
+                                             GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1.PropertyType,GrEmplControlAdditive1.PropertyType::"Special Skill/Project");
+                                             GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1.SpecSkillLicenceType1,1,7);
+                                             IF GrEmplControlAdditive1.FIND('-') THEN BEGIN
+                                               REPEAT
+                                                 GrEmplControlAdditive1.SpecSkillLicenceAttachExist := TRUE;
+                                                 GrEmplControlAdditive1.MODIFY;
+                                               UNTIL GrEmplControlAdditive1.NEXT = 0;
+                                             END;
+                                           END;
+                                           GrEmplControlAdditive.MODIFY(TRUE);
+                                         END;
+                                       END;
+                                     UNTIL GrEmployee.NEXT = 0;
+                                   END;
+                                 END;
+                                 UpdateDeviating;
+                               END;
+                                }
+      { 1000000010;2 ;Action    ;
+                      Name=<Action1113500166>;
+                      CaptionML=[DEU=Personal Karte;
+                                 ENU=Employee Card];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=ExportSalesPerson;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                               BEGIN
+                                 IF (Rec."Employee No." <> '') AND (Rec."Line No." > 0) THEN BEGIN
+                                   IF GrEmployee.GET(Rec."Employee No.") THEN BEGIN
+                                     GfEmployeeCardLicence.Def(Rec."Employee No.",FALSE);
+                                     GfEmployeeCardLicence.RUN;
+                                   END;
+                                 END ELSE BEGIN
+                                   MESSAGE(TgError106);
+                                 END;
+                               END;
+                                }
+      { 1113500725;2 ;Action    ;
+                      Name=<Action1113500167>;
+                      CaptionML=[DEU=Eigenschaft Karte;
+                                 ENU=Property Card];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                               BEGIN
+                                 IF (Rec."Employee No." <> '') AND (Rec."Line No." > 0) THEN BEGIN
+                                   IF GrEmployee.GET(Rec."Employee No.") THEN BEGIN
+                                     CLEAR(GfEmplControlLicenceCard);
+                                     GfEmplControlLicenceCard.CAPTION := FORMAT(GrEmployee."No.") + ' ' + GrEmployee.Name + ' ' + TgText006;
+                                     GfEmplControlLicenceCard.Def(Rec."Employee No.",Rec."Line No.",GoRelatedInformation,FALSE);
+                                     GfEmplControlLicenceCard.RUN;
+                                   END;
+                                 END ELSE BEGIN
+                                   MESSAGE(TgError106);
+                                 END;
+                               END;
+                                }
+      { 1000000048;2 ;Action    ;
+                      Name=<Action1113500172>;
+                      CaptionML=[DEU=AnhÑnge;
+                                 ENU=Attachments];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                               BEGIN
+                                 IF (Rec."Employee No." <> '') AND (Rec."Line No." > 0) AND (Rec.PropertyType <> 0) THEN BEGIN
+                                   GrEmplControlAdditive.RESET;
+                                   GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+                                   GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                                   GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceType1,1,7);
+                                   IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                     REPEAT
+                                       IF GrEmplControlAdditive.AttachmentExisting > 0 THEN BEGIN
+                                         GoRelatedInformation1 := GoRelatedInformation1::Attachment;
+                                         GoRelatedInformation2 := GoRelatedInformation;
+                                         CLEAR(GfPropertyList);
+                                         GfPropertyList.Def(GrEmplControlAdditive."Employee No.",0,
+                                           GoRelatedInformation1,GoRelatedInformation2,'','',FALSE);
+                                         GfPropertyList.LOOKUPMODE(TRUE);
+                                         GfPropertyList.RUNMODAL;
+                                         EXIT;
+                                       END;
+                                     UNTIL GrEmplControlAdditive.NEXT = 0;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1000000009;2 ;Action    ;
+                      Name=<Action38>;
+                      CaptionML=[DEU=FÅhrerschein-Buchungen;
+                                 ENU=Licence-Clockings];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Bins;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF GrSetupTM.GoingUnderground <> 'THE JAM' THEN BEGIN
+                                   ERROR(TgError996);
+                                 END;
+
+                                 IF CONFIRM(TgText047,FALSE) THEN BEGIN
+                                   GuLicenceServices.CallRun;
+                                 END;
+                               END;
+                                }
+      { 1000000070;2 ;Action    ;
+                      Name=<Action1113500168>;
+                      CaptionML=[DEU=Abweichend;
+                                 ENU=Deviating];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=ClearFilter;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RecSetFilter;
+                                 Rec.SETRANGE(Rec.SpecSkillLicenceConfirmed,FALSE);
+                                 Rec.SETRANGE(Rec.SpecSkillLicenceDeviating,TRUE);
+                               END;
+                                }
+      { 1000000015;2 ;Action    ;
+                      Name=<Action1113500190>;
+                      CaptionML=[DEU=Offen;
+                                 ENU=Open];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=EditFilter;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RecSetFilter;
+                                 Rec.SETRANGE(Rec.SpecSkillLicenceConfirmed,FALSE);
+                               END;
+                                }
+      { 1000000026;2 ;Action    ;
+                      Name=<Action1113500169>;
+                      CaptionML=[DEU=Alle;
+                                 ENU=All];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=FilterLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RecSetFilter;
+                               END;
+                                }
+      { 1113500065;1 ;ActionGroup;
+                      Name=<Action41>;
+                      CaptionML=[DEU=Sonstiges;
+                                 ENU=Others] }
+      { 1000000014;2 ;Action    ;
+                      Name=<Action1113500170>;
+                      CaptionML=[DEU=Lîschen geschlossene VorgÑnge;
+                                 ENU=Delete finished processes];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 LiLineNumber@1000000001 : Integer;
+                                 LbFlag@1000000002 : Boolean;
+                                 LdDate@1000000003 : Date;
+                               BEGIN
+                                 IF GrSetupTM.GoingUnderground <> 'THE JAM' THEN BEGIN
+                                   ERROR(TgError996);
+                                 END;
+
+                                 IF NOT CONFIRM(TgText058,FALSE) THEN BEGIN
+                                   EXIT;
+                                 END;
+
+                                 IF GcEmplNo = '' THEN BEGIN
+                                   GrEmployee.RESET;
+                                   GrEmployee.SETRANGE(GrEmployee."Licence-Check",FALSE);
+                                   IF GrEmployee.FIND('-') THEN BEGIN
+                                     REPEAT
+                                       GrEmplControlAdditive.RESET;
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+                                         GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceType1,1,7);
+                                       IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                         REPEAT
+                                           GrEmplControlAdditive.DELETE;
+                                           GrProperty.RESET;
+                                           GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::Attachment);
+                                           GrProperty.SETRANGE(GrProperty.AttachmentReferenceEmplNo,GrEmplControlAdditive."Employee No.");
+                                           GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyType,GrEmplControlAdditive.PropertyType);
+                                           GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyNo,GrEmplControlAdditive.PropertyNo);
+                                           GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyLineNo,GrEmplControlAdditive.PropertyLineNo);
+                                           IF GrProperty.FIND('-') THEN BEGIN
+                                             REPEAT
+                                               GrProperty.DELETE;
+                                             UNTIL GrProperty.NEXT = 0;
+                                           END;
+                                           GrEmplControl.RESET;
+                                           GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmplControlAdditive."Employee No.");
+                                           GrEmplControl.SETRANGE(GrEmplControl.PropertyType,GrEmplControl.PropertyType::Attachment);
+                                           GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyType,GrEmplControlAdditive.PropertyType);
+                                           GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyNo,GrEmplControlAdditive.PropertyNo);
+                                           GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyLineNo,GrEmplControlAdditive.PropertyLineNo);
+                                           IF GrEmplControl.FIND('-') THEN BEGIN
+                                             REPEAT
+                                               GrEmplControl.DELETE;
+                                             UNTIL GrEmplControl.NEXT = 0;
+                                           END;
+                                         UNTIL GrEmplControlAdditive.NEXT = 0;
+                                       END;
+                                     UNTIL GrEmployee.NEXT = 0;
+                                   END;
+                                   GrEmployee.RESET;
+                                   GrEmployee.SETRANGE(GrEmployee."Licence-Check",TRUE);
+                                   IF GrEmployee.FIND('-') THEN BEGIN
+                                     REPEAT
+                                       GrEmplControlAdditive.RESET;
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+                                         GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceType1,1,7);
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceConfirmed,TRUE);
+                                       IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                         REPEAT
+                                           GrEmplControlAdditive.DELETE;
+                                           GrProperty.RESET;
+                                           GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::Attachment);
+                                           GrProperty.SETRANGE(GrProperty.AttachmentReferenceEmplNo,GrEmplControlAdditive."Employee No.");
+                                           GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyType,GrEmplControlAdditive.PropertyType);
+                                           GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyNo,GrEmplControlAdditive.PropertyNo);
+                                           GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyLineNo,GrEmplControlAdditive.PropertyLineNo);
+                                           IF GrProperty.FIND('-') THEN BEGIN
+                                             REPEAT
+                                               GrProperty.DELETE;
+                                             UNTIL GrProperty.NEXT = 0;
+                                           END;
+                                           GrEmplControl.RESET;
+                                           GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmplControlAdditive."Employee No.");
+                                           GrEmplControl.SETRANGE(GrEmplControl.PropertyType,GrEmplControl.PropertyType::Attachment);
+                                           GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyType,GrEmplControlAdditive.PropertyType);
+                                           GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyNo,GrEmplControlAdditive.PropertyNo);
+                                           GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyLineNo,GrEmplControlAdditive.PropertyLineNo);
+                                           IF GrEmplControl.FIND('-') THEN BEGIN
+                                             REPEAT
+                                               GrEmplControl.DELETE;
+                                             UNTIL GrEmplControl.NEXT = 0;
+                                           END;
+                                         UNTIL GrEmplControlAdditive.NEXT = 0;
+                                       END;
+                                     UNTIL GrEmployee.NEXT = 0;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1000000004;2 ;Action    ;
+                      Name=<Action1113500171>;
+                      CaptionML=[DEU=Lîschen alle VorgÑnge;
+                                 ENU=Delete all processes];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Cancel;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 LiLineNumber@1000000001 : Integer;
+                                 LbFlag@1000000002 : Boolean;
+                                 LdDate@1000000003 : Date;
+                               BEGIN
+                                 IF GrSetupTM.GoingUnderground <> 'THE JAM' THEN BEGIN
+                                   ERROR(TgError996);
+                                 END;
+
+                                 IF NOT CONFIRM(TgText059,FALSE) THEN BEGIN
+                                   EXIT;
+                                 END;
+
+                                 IF GcEmplNo = '' THEN BEGIN
+                                   GrEmployee.RESET;
+                                   IF GrEmployee.FIND('-') THEN BEGIN
+                                     REPEAT
+                                       GrEmplControlAdditive.RESET;
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+                                         GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceType1,1,7);
+                                       IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                         REPEAT
+                                           GrEmplControlAdditive.DELETE;
+                                           GrProperty.RESET;
+                                           GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::Attachment);
+                                           GrProperty.SETRANGE(GrProperty.AttachmentReferenceEmplNo,GrEmplControlAdditive."Employee No.");
+                                           GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyType,GrEmplControlAdditive.PropertyType);
+                                           GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyNo,GrEmplControlAdditive.PropertyNo);
+                                           GrProperty.SETRANGE(GrProperty.AttachmentRefPropertyLineNo,GrEmplControlAdditive.PropertyLineNo);
+                                           IF GrProperty.FIND('-') THEN BEGIN
+                                             REPEAT
+                                               GrProperty.DELETE;
+                                             UNTIL GrProperty.NEXT = 0;
+                                           END;
+                                           GrEmplControl.RESET;
+                                           GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GrEmplControlAdditive."Employee No.");
+                                           GrEmplControl.SETRANGE(GrEmplControl.PropertyType,GrEmplControl.PropertyType::Attachment);
+                                           GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyType,GrEmplControlAdditive.PropertyType);
+                                           GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyNo,GrEmplControlAdditive.PropertyNo);
+                                           GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyLineNo,GrEmplControlAdditive.PropertyLineNo);
+                                           IF GrEmplControl.FIND('-') THEN BEGIN
+                                             REPEAT
+                                               GrEmplControl.DELETE;
+                                             UNTIL GrEmplControl.NEXT = 0;
+                                           END;
+                                         UNTIL GrEmplControlAdditive.NEXT = 0;
+                                       END;
+                                     UNTIL GrEmployee.NEXT = 0;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1113500064;2 ;Action    ;
+                      Name=<Action46>;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Import;
+                                 ENU=Import];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 LoSource@1000000002 : 'EmplControl,EmplControlAdditive,SpecialProp,Application,Property';
+                                 LoRecPointer@1000000001 : 'EmplControl,EmplControlAdditive';
+                                 LbFlag@1000000000 : Boolean;
+                               BEGIN
+                                 LoSource := LoSource::SpecialProp;
+                                 LoRecPointer := LoRecPointer::EmplControlAdditive;
+                                 GuApplServices.FillBlobImport(LoSource,LoRecPointer,GrEmplControl,Rec,GrEmplAppl,GrProperty,GoRelatedInformation);
+
+                                 GrEmplControlAdditive.RESET;
+                                 GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+                                 GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.ProcessingType,GrEmplControlAdditive.ProcessingType::"Employee Property");
+                                 GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                                 GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceType1,1,7);
+                                 IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     GrEmplControlAdditive.AttachmentExisting := 0;
+                                     GrEmplControlAdditive.MODIFY;
+                                     IF (GrEmplControlAdditive.PropertyType <> GrEmplControlAdditive.PropertyType::Attachment) AND
+                                        (GrEmplControlAdditive.PropertyType <> GrEmplControlAdditive.PropertyType::Template) THEN BEGIN
+                                       IF (GrEmplControlAdditive.PropertyNo <> '') AND (GrEmplControlAdditive.PropertyLineNo > 0 ) THEN BEGIN
+                                         GrEmplControl.RESET;
+                                         GrEmplControl.SETRANGE(GrEmplControl."Employee No.",Rec."Employee No.");
+                                         GrEmplControl.SETRANGE(GrEmplControl.ProcessingType,GrEmplControl.ProcessingType::"Employee Property");
+                                         GrEmplControl.SETRANGE(GrEmplControl.PropertyType,GrEmplControl.PropertyType::Attachment);
+                                         GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyNo,GrEmplControlAdditive.PropertyNo);
+                                         GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyLineNo,GrEmplControlAdditive.PropertyLineNo);
+                                         GrEmplControlAdditive.AttachmentExisting := GrEmplControl.COUNT;
+                                         GrEmplControlAdditive.MODIFY;
+                                       END;
+                                     END;
+                                   UNTIL GrEmplControlAdditive.NEXT = 0;
+                                 END;
+
+                                 LbFlag := FALSE;
+                                 GrEmplControlAdditive.RESET;
+                                 GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+                                 GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                                 GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceType1,1,7);
+                                 IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF GrEmplControlAdditive.AttachmentExisting > 0 THEN BEGIN
+                                       LbFlag := TRUE;
+                                     END;
+                                   UNTIL (GrEmplControlAdditive.NEXT = 0) OR LbFlag;
+                                 END;
+                                 GrEmplControlAdditive.RESET;
+                                 GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+                                 GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                                 GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceType1,1,7);
+                                 IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF LbFlag THEN BEGIN
+                                       GrEmplControlAdditive.SpecSkillLicenceAttachExist := TRUE;
+                                     END ELSE BEGIN
+                                       GrEmplControlAdditive.SpecSkillLicenceAttachExist := FALSE;
+                                     END;
+                                     GrEmplControlAdditive.MODIFY;
+                                   UNTIL GrEmplControlAdditive.NEXT = 0;
+                                 END;
+
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1113500063;2 ;Action    ;
+                      Name=<Action47>;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Export;
+                                 ENU=Export];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Export;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 LtTempFileName@1113500001 : Text[260];
+                               BEGIN
+                                 CLEAR(GrBLOBRef);
+                                 IF GrProperty.GET(Rec.PropertyNo,Rec.PropertyLineNo) THEN BEGIN
+                                   GrProperty.CALCFIELDS(GrProperty.AttachmentTemplateBLOB);
+                                   IF (GrProperty.AttachmentTemplateFilename <> '') AND (GrProperty.AttachmentTemplateBLOB.HASVALUE) THEN BEGIN
+                                     LtTempFileName := GrProperty.AttachmentTemplateFilename;
+                                     GrBLOBRef.Blob := GrProperty.AttachmentTemplateBLOB;
+                                     LtTempFileName := Gu3TAutoMgt.BLOBExport(GrBLOBRef,LtTempFileName,TRUE);
+                                   END ELSE BEGIN
+                                     ERROR(TgError051);
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1113500638;;Container;
+                ContainerType=ContentArea }
+
+    { 1113500637;1;Group  ;
+                GroupType=Repeater }
+
+    { 1113500035;2;Field  ;
+                Name=Employee No.;
+                CaptionML=[DEU=Personalnr.;
+                           ENU=Employee No.];
+                ApplicationArea=#All;
+                SourceExpr="Employee No.";
+                Editable=false;
+                ImplicitType=Code20 }
+
+    { 1113500024;2;Field  ;
+                Name=Name;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                Editable=false;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1000000005;2;Field  ;
+                Name=AttachmentExisting;
+                CaptionML=[DEU=Anhang;
+                           ENU=Attachment Existing];
+                ApplicationArea=#All;
+                SourceExpr=AttachmentExisting;
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                OnAssistEdit=VAR
+                               LbFlag@1000000000 : Boolean;
+                             BEGIN
+                               IF Rec.AttachmentExisting = 0 THEN BEGIN
+                                 EXIT;
+                               END;
+                               IF (Rec."Employee No." = '') OR (Rec."Line No." = 0) OR (Rec.PropertyType = 0) THEN BEGIN
+                                 EXIT;
+                               END;
+
+                               GoRelatedInformation1 := GoRelatedInformation1::Attachment;
+                               GoRelatedInformation2 := GoRelatedInformation;
+                               CLEAR(GfPropertyList);
+                               GfPropertyList.Def(Rec."Employee No.",0,GoRelatedInformation1,GoRelatedInformation2,'','',FALSE);
+                               GfPropertyList.Def3(TRUE);
+                               GfPropertyList.LOOKUPMODE(TRUE);
+                               GfPropertyList.RUNMODAL;
+
+                               GrEmplControlAdditive.RESET;
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.ProcessingType,GrEmplControlAdditive.ProcessingType::"Employee Property");
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceType1,1,7);
+                               IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                 REPEAT
+                                   GrEmplControlAdditive.AttachmentExisting := 0;
+                                   GrEmplControlAdditive.MODIFY;
+                                   IF (GrEmplControlAdditive.PropertyType <> GrEmplControlAdditive.PropertyType::Attachment) AND
+                                      (GrEmplControlAdditive.PropertyType <> GrEmplControlAdditive.PropertyType::Template) THEN BEGIN
+                                     IF (GrEmplControlAdditive.PropertyNo <> '') AND (GrEmplControlAdditive.PropertyLineNo > 0 ) THEN BEGIN
+                                       GrEmplControl.RESET;
+                                       GrEmplControl.SETRANGE(GrEmplControl."Employee No.",Rec."Employee No.");
+                                       GrEmplControl.SETRANGE(GrEmplControl.ProcessingType,GrEmplControl.ProcessingType::"Employee Property");
+                                       GrEmplControl.SETRANGE(GrEmplControl.PropertyType,GrEmplControl.PropertyType::Attachment);
+                                       GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyNo,GrEmplControlAdditive.PropertyNo);
+                                       GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyLineNo,GrEmplControlAdditive.PropertyLineNo);
+                                       GrEmplControlAdditive.AttachmentExisting := GrEmplControl.COUNT;
+                                       GrEmplControlAdditive.MODIFY;
+                                     END;
+                                   END;
+                                 UNTIL GrEmplControlAdditive.NEXT = 0;
+                               END;
+
+                               LbFlag := FALSE;
+                               GrEmplControlAdditive.RESET;
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceType1,1,7);
+                               IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                 REPEAT
+                                   IF GrEmplControlAdditive.AttachmentExisting > 0 THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 UNTIL (GrEmplControlAdditive.NEXT = 0) OR LbFlag;
+                               END;
+                               GrEmplControlAdditive.RESET;
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceType1,1,7);
+                               IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                 REPEAT
+                                   IF LbFlag THEN BEGIN
+                                     GrEmplControlAdditive.SpecSkillLicenceAttachExist := TRUE;
+                                   END ELSE BEGIN
+                                     GrEmplControlAdditive.SpecSkillLicenceAttachExist := FALSE;
+                                   END;
+                                   GrEmplControlAdditive.MODIFY;
+                                 UNTIL GrEmplControlAdditive.NEXT = 0;
+                               END;
+                             END;
+
+                ImplicitType=Integer }
+
+    { 1000000049;2;Field  ;
+                Name=SpecSkillLicenceAttachExist;
+                CaptionML=[DEU=vorhanden;
+                           ENU=Spec Skill Licence Attachment existing];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceAttachExist;
+                ImplicitType=Boolean }
+
+    { 1000000007;2;Field  ;
+                Name=DimensionFromDate1;
+                CaptionML=[DEU=Check-Datum;
+                           ENU=Check-Date];
+                ApplicationArea=#All;
+                SourceExpr=DimensionFromDate;
+                OnValidate=BEGIN
+                             UpdateDeviating;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000012;2;Field  ;
+                Name=SpecSkillLicenceConfirmed;
+                CaptionML=[DEU=BestÑtigt;
+                           ENU=Spec Skill Licence Confirmed];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceConfirmed;
+                OnValidate=BEGIN
+                             IF (xRec.SpecSkillLicenceConfirmed = TRUE) OR (Rec.SpecSkillLicenceConfirmed = TRUE) THEN BEGIN
+                               IF CONFIRM(TgText067,TRUE) THEN BEGIN
+                                 IF Rec.SpecSkillLicenceConfirmed THEN BEGIN
+                                   Rec.SpecSkillLicenceDateConfirmed := TODAY;
+                                   Rec.SpecSkillLicenceTimeConfirmed := TIME;
+                                   Rec.SpecSkillLicenceTolerance := '';
+                                   Rec.SpecSkillLicenceExceeding := '';
+                                   Rec.SpecSkillLicenceDeviating := FALSE;
+                                   OpenNextPeriod;
+                                 END ELSE BEGIN
+                                   IF GrSetupTM.GoingUnderground <> 'THE JAM' THEN BEGIN
+                                     ERROR(TgError011);
+                                   END;
+                                 END;
+                                 UpdateDeviating;
+                               END ELSE BEGIN
+                                 Rec.SpecSkillLicenceConfirmed := FALSE;
+                                 CurrPage.UPDATE;
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000011;2;Field  ;
+                Name=SpecSkillLicenceDateConfirmed;
+                CaptionML=[DEU=Datum BestÑtigung;
+                           ENU=Spec Skill Licence Date Confirmed];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceDateConfirmed;
+                ImplicitType=Date }
+
+    { 1000000075;2;Field  ;
+                Name=SpecSkillLicenceTimeConfirmed;
+                CaptionML=[DEU=Zeit BestÑtigung;
+                           ENU=Spec Skill Licence Time Confirmed];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceTimeConfirmed;
+                ImplicitType=Time }
+
+    { 1000000076;2;Field  ;
+                Name=SpecSkillLicenceTermConfirmed;
+                CaptionML=[DEU=Terminal BestÑtigung;
+                           ENU=Spec Skill Licence Term Confirmed];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceTermConfirmed;
+                ImplicitType=Code10 }
+
+    { 1000000016;2;Field  ;
+                Name=SpecSkillLicenceTolerance;
+                CaptionML=[DEU=Karenz;
+                           ENU=Spec Skill Licence Tolerance];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceTolerance;
+                Style=Favorable;
+                StyleExpr=TRUE;
+                ImplicitType=Text10 }
+
+    { 1000000017;2;Field  ;
+                Name=SpecSkillLicenceExceeding;
+                CaptionML=[DEU=öberschreitung;
+                           ENU=Spec Skill Licence Exceeding];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceExceeding;
+                Style=Unfavorable;
+                StyleExpr=TRUE;
+                ImplicitType=Text10 }
+
+    { 1000000040;2;Field  ;
+                Name=SpecSkillLicenceChipNo;
+                CaptionML=[DEU=Chip-Nummer;
+                           ENU=Spec Skill Licence Chip No];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceChipNo;
+                OnValidate=VAR
+                             LiChipNo@1000000000 : Integer;
+                           BEGIN
+                             IF Rec.SpecSkillLicenceChipNo <> '' THEN BEGIN
+                               GrEmplControlAdditive.RESET;
+                               GrEmplControlAdditive.SETFILTER(GrEmplControlAdditive."Employee No.",'<>%1',Rec."Employee No.");
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+                                 GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GrSetupTM.SpecSkillLicencePropertyNo);
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GrSetupTM.SpecSkillLicencePropertyLineNo);
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceChipNo,Rec.SpecSkillLicenceChipNo);
+                               IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                 IF (xRec.SpecSkillLicenceChipNo <> '') THEN BEGIN
+                                   Rec.SpecSkillLicenceChipNo := xRec.SpecSkillLicenceChipNo;
+                                   MESSAGE(TgText056);
+                                 END ELSE BEGIN
+                                   Rec.SpecSkillLicenceChipNo := '';
+                                   MESSAGE(TgText056);
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 1000000039;2;Field  ;
+                Name=SpecSkillLicenceType1;
+                CaptionML=[DEU=Art 1;
+                           ENU=Spec Skill Type 1];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceType1;
+                ImplicitType=Option }
+
+    { 1000000045;2;Field  ;
+                Name=SpecSkillLicenceClass1;
+                CaptionML=[DEU=Klasse 1;
+                           ENU=Spec Skill Licence Class 1];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceClass1;
+                ImplicitType=Option }
+
+    { 1000000044;2;Field  ;
+                Name=SpecSkillLicenceType2;
+                CaptionML=[DEU=Art 2;
+                           ENU=Spec Skill Type 2];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceType2;
+                ImplicitType=Option }
+
+    { 1000000046;2;Field  ;
+                Name=SpecSkillLicenceClass2;
+                CaptionML=[DEU=Klasse 2;
+                           ENU=Spec Skill Licence Class 2];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceClass2;
+                ImplicitType=Option }
+
+    { 1000000043;2;Field  ;
+                Name=SpecSkillLicenceType3;
+                CaptionML=[DEU=Art 3;
+                           ENU=Spec Skill Type 3];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceType3;
+                ImplicitType=Option }
+
+    { 1000000047;2;Field  ;
+                Name=SpecSkillLicenceClass3;
+                CaptionML=[DEU=Klasse 3;
+                           ENU=Spec Skill Licence Class 3];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceClass3;
+                ImplicitType=Option }
+
+    { 1000000042;2;Field  ;
+                Name=SpecSkillLicenceType4;
+                CaptionML=[DEU=Art 4;
+                           ENU=Spec Skill Type 4];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceType4;
+                ImplicitType=Option }
+
+    { 1000000038;2;Field  ;
+                Name=SpecSkillLicenceClass4;
+                CaptionML=[DEU=Klasse 4;
+                           ENU=Spec Skill Licence Class 4];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceClass4;
+                ImplicitType=Option }
+
+    { 1000000037;2;Field  ;
+                Name=SpecSkillLicenceNo;
+                CaptionML=[DEU=Nummer;
+                           ENU=Spec Skill Licence No];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceNo;
+                ImplicitType=Text30 }
+
+    { 1000000036;2;Field  ;
+                Name=SpecSkillLicenceNationIssue;
+                CaptionML=[DEU=Ausstellungsland;
+                           ENU=Spec Skill Licence Nation Issue];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceNationIssue;
+                ImplicitType=Code10 }
+
+    { 1000000035;2;Field  ;
+                Name=SpecSkillLicenceOfficeIssue;
+                CaptionML=[DEU=Ausstellungsbehîrde;
+                           ENU=Spec Skill Licence Office Issue];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceOfficeIssue;
+                ImplicitType=Text30 }
+
+    { 1000000034;2;Field  ;
+                Name=SpecSkillLicenceDateIssue;
+                CaptionML=[DEU=Ausstellungsdatum;
+                           ENU=Spec Skill Licence Date Issue];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceDateIssue;
+                ImplicitType=Date }
+
+    { 1000000033;2;Field  ;
+                Name=SpecSkillLicenceDateBegin;
+                CaptionML=[DEU=Erteilungsdatum;
+                           ENU=Spec Skill Licence Date Begin];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceDateBegin;
+                ImplicitType=Date }
+
+    { 1000000032;2;Field  ;
+                Name=SpecSkillLicenceDateEnd;
+                CaptionML=[DEU=Ablaufdatum;
+                           ENU=Spec Skill Licence Date End];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceDateEnd;
+                ImplicitType=Date }
+
+    { 1000000031;2;Field  ;
+                Name=SpecSkillLicenceCheckIntMonth;
+                CaptionML=[DEU=PrÅfintervall Monate;
+                           ENU=Spec Skill Licence Check Int Month];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceCheckIntMonth;
+                ImplicitType=Integer }
+
+    { 1000000030;2;Field  ;
+                Name=SpecSkillLicenceReminderInfo1;
+                CaptionML=[DEU=Erinnerungsinfo 1;
+                           ENU=Spec Skill Licence Reminder Info 1];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceReminderInfo1;
+                ImplicitType=Option }
+
+    { 1000000071;2;Field  ;
+                Name=SpecSkillLicenceRemInfo1Date;
+                CaptionML=[DEU=Datum Versendung;
+                           ENU=Spec Skill Licence Rem Info1 Date];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceRemInfo1Date;
+                ImplicitType=Date }
+
+    { 1000000029;2;Field  ;
+                Name=SpecSkillLicenceReminderInfo2;
+                CaptionML=[DEU=Erinnerungsinfo 2;
+                           ENU=Spec Skill Licence Reminder Info 2];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceReminderInfo2;
+                ImplicitType=Option }
+
+    { 1000000072;2;Field  ;
+                Name=SpecSkillLicenceRemInfo2Date;
+                CaptionML=[DEU=Datum Versendung;
+                           ENU=Spec Skill Licence Rem Info2 Date];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceRemInfo2Date;
+                ImplicitType=Date }
+
+    { 1000000028;2;Field  ;
+                Name=SpecSkillLicenceReminderInfo3;
+                CaptionML=[DEU=Erinnerungsinfo 3;
+                           ENU=Spec Skill Licence Reminder Info 3];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceReminderInfo3;
+                ImplicitType=Option }
+
+    { 1000000073;2;Field  ;
+                Name=SpecSkillLicenceRemInfo3Date;
+                CaptionML=[DEU=Datum Versendung;
+                           ENU=Spec Skill Licence Rem Info3 Date];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceRemInfo3Date;
+                ImplicitType=Date }
+
+    { 1000000027;2;Field  ;
+                Name=SpecSkillLicenceReminderInfo4;
+                CaptionML=[DEU=Erinnerungsinfo 4;
+                           ENU=Spec Skill Licence Rem Info4 Date];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceReminderInfo4;
+                ImplicitType=Option }
+
+    { 1000000074;2;Field  ;
+                Name=SpecSkillLicenceRemInfo4Date;
+                CaptionML=[DEU=Datum Versendung;
+                           ENU=Spec Skill Licence Rem Info4 Date];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceRemInfo4Date;
+                ImplicitType=Date }
+
+    { 1000000024;2;Field  ;
+                Name=SpecSkillLicenceRemInfoDaysBef;
+                CaptionML=[DEU=Erinnerungsinfo ab Tage vorher;
+                           ENU=Spec Skill Licence Rem Info Days Bef];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceRemInfoDaysBef;
+                OnValidate=BEGIN
+                             UpdateDeviating;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000068;2;Field  ;
+                Name=SpecSkillLicenceDeviating;
+                CaptionML=[DEU=Abweichung;
+                           ENU=Spec Skill Licence Deviating];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceDeviating;
+                ImplicitType=Boolean }
+
+    { 1000000064;2;Field  ;
+                Name=SpecSkillLicenceEscEMail1;
+                CaptionML=[DEU=Eskalation E-Mail 1;
+                           ENU=Spec Skill Licence Esc EMail1];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceEscEMail1;
+                ImplicitType=Text80 }
+
+    { 1000000065;2;Field  ;
+                Name=SpecSkillLicenceEscEMail1Date;
+                CaptionML=[DEU=Datum Versendung;
+                           ENU=Spec Skill Licence Esc EMail1 Date];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceEscEMail1Date;
+                ImplicitType=Date }
+
+    { 1000000066;2;Field  ;
+                Name=SpecSkillLicenceEscEMail2;
+                CaptionML=[DEU=Eskalation E-Mail 2;
+                           ENU=Spec Skill Licence Esc EMail2];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceEscEMail2;
+                ImplicitType=Text80 }
+
+    { 1000000067;2;Field  ;
+                Name=SpecSkillLicenceEscEMail2Date;
+                CaptionML=[DEU=Datum Versendung;
+                           ENU=Spec Skill Licence Esc EMail2 Date];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceEscEMail2Date;
+                ImplicitType=Date }
+
+    { 1000000069;2;Field  ;
+                Name=SpecSkillLicenceEscNumDays;
+                CaptionML=[DEU=Eskalation Anzahl Tage;
+                           ENU=SpecSkillLicenceEscalatNumDays];
+                ApplicationArea=#All;
+                SourceExpr=SpecSkillLicenceEscNumDays;
+                ImplicitType=Integer }
+
+    { 1000000022;2;Field  ;
+                Name=PropertyNo;
+                CaptionML=[DEU=Eigens.Nr.;
+                           ENU=Property No];
+                ApplicationArea=#All;
+                SourceExpr=PropertyNo;
+                OnValidate=BEGIN
+                             PropertyNoValidate;
+                           END;
+
+                OnLookup=BEGIN
+                           PropertyNoLookup;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000021;2;Field  ;
+                Name=PropertyLineNo;
+                CaptionML=[DEU=Zeile Nr. (Eig);
+                           ENU=Property LineNo];
+                ApplicationArea=#All;
+                SourceExpr=PropertyLineNo;
+                OnValidate=BEGIN
+                             PropertyLineNoValidate;
+                           END;
+
+                OnLookup=BEGIN
+                           PropertyLineNoLookup;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000020;2;Field  ;
+                Name=PropertyDescription;
+                CaptionML=[DEU=Beschreibung (Eig);
+                           ENU=Property Description];
+                ApplicationArea=#All;
+                SourceExpr=PropertyDescription;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000002;2;Field  ;
+                Name=DimensionCode1;
+                CaptionML=[DEU=Dim.Code;
+                           ENU=Dimension Code];
+                ApplicationArea=#All;
+                SourceExpr=DimensionCode;
+                OnValidate=BEGIN
+                             IF Rec.DimensionCode <> xRec.DimensionCode THEN BEGIN
+                               Rec.DimensionValue := '';
+                               Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrDimCode.RESET;
+                           CLEAR(GfDimCodeList);
+                           GfDimCodeList.SETTABLEVIEW(GrDimCode);
+                           GfDimCodeList.LOOKUPMODE(TRUE);
+                           IF GfDimCodeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimCodeList.GETRECORD(GrDimCode);
+                             Rec.DimensionCode := GrDimCode."No.";
+                             Rec.DimensionValue := '';
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000001;2;Field  ;
+                Name=DimensionValue1;
+                CaptionML=[DEU=Dim.Wert;
+                           ENU=Dimension Value];
+                ApplicationArea=#All;
+                SourceExpr=DimensionValue;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+
+                OnLookup=BEGIN
+                           GrDimValue.RESET;
+                           IF Rec.DimensionCode <> '' THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionCode,Rec.DimensionCode);
+                           END;
+                           IF NOT GrSetupTM.LookupInclDimensionBlocked THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionBlocked,FALSE);
+                           END;
+                           CLEAR(GfDimValueList);
+                           GfDimValueList.SETTABLEVIEW(GrDimValue);
+                           GfDimValueList.LOOKUPMODE(TRUE);
+                           IF GfDimValueList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimValueList.GETRECORD(GrDimValue);
+                             Rec.DimensionCode := GrDimValue.DimensionCode;
+                             Rec.DimensionValue := GrDimValue.DimensionValue;
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000000;2;Field  ;
+                Name=DimensionValueDescription1;
+                CaptionML=[DEU=Beschreibung (Dim);
+                           ENU=Dimension Value Description];
+                ApplicationArea=#All;
+                SourceExpr=DimensionValueDescription;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000018;2;Field  ;
+                Name=DimensionCodeAccess1;
+                CaptionML=[DEU=Dimension Code Zugriff 1;
+                           ENU=Dimension Code Access 1];
+                ApplicationArea=#All;
+                SourceExpr=DimensionCodeAccess1;
+                ImplicitType=Code20 }
+
+    { 1000000019;2;Field  ;
+                Name=DimensionValueAccess1;
+                CaptionML=[DEU=Dimension Wert Zugriff 1;
+                           ENU=Dimension Value Access 1];
+                ApplicationArea=#All;
+                SourceExpr=DimensionValueAccess1;
+                ImplicitType=Code20 }
+
+    { 1000000025;2;Field  ;
+                Name=DimensionCodeAccess2;
+                CaptionML=[DEU=Dimension Code Zugriff 2;
+                           ENU=Dimension Code Access 2];
+                ApplicationArea=#All;
+                SourceExpr=DimensionCodeAccess2;
+                ImplicitType=Code20 }
+
+    { 1000000050;2;Field  ;
+                Name=DimensionValueAccess2;
+                CaptionML=[DEU=Dimension Wert Zugriff 2;
+                           ENU=Dimension Value Access 2];
+                ApplicationArea=#All;
+                SourceExpr=DimensionValueAccess2;
+                ImplicitType=Code20 }
+
+    { 1000000051;2;Field  ;
+                Name=DimensionCodeAccess3;
+                CaptionML=[DEU=Dimension Code Zugriff 3;
+                           ENU=Dimension Code Access 3];
+                ApplicationArea=#All;
+                SourceExpr=DimensionCodeAccess3;
+                ImplicitType=Code20 }
+
+    { 1000000052;2;Field  ;
+                Name=DimensionValueAccess3;
+                CaptionML=[DEU=Dimension Wert Zugriff 3;
+                           ENU=Dimension Value Access 3];
+                ApplicationArea=#All;
+                SourceExpr=DimensionValueAccess3;
+                ImplicitType=Code20 }
+
+    { 1000000053;2;Field  ;
+                Name=DimensionCodeAccess4;
+                CaptionML=[DEU=Dimension Code Zugriff 4;
+                           ENU=Dimension Code Access 4];
+                ApplicationArea=#All;
+                SourceExpr=DimensionCodeAccess4;
+                ImplicitType=Code20 }
+
+    { 1000000054;2;Field  ;
+                Name=DimensionValueAccess4;
+                CaptionML=[DEU=Dimension Wert Zugriff 4;
+                           ENU=Dimension Value Access 4];
+                ApplicationArea=#All;
+                SourceExpr=DimensionValueAccess4;
+                ImplicitType=Code20 }
+
+    { 1000000055;2;Field  ;
+                Name=Department No.;
+                CaptionML=[DEU=Kostenstellennr.;
+                           ENU=Department No.];
+                ApplicationArea=#All;
+                SourceExpr="Department No.";
+                ImplicitType=Code10 }
+
+    { 1000000056;2;Field  ;
+                Name=Division No.;
+                CaptionML=[DEU=Abteilungsnr.;
+                           ENU=Division No.];
+                ApplicationArea=#All;
+                SourceExpr="Division No.";
+                ImplicitType=Code10 }
+
+    { 1000000057;2;Field  ;
+                Name=Activity No.;
+                CaptionML=[DEU=TÑtigkeitsnr.;
+                           ENU=Activity No.];
+                ApplicationArea=#All;
+                SourceExpr="Activity No.";
+                ImplicitType=Code10 }
+
+    { 1000000058;2;Field  ;
+                Name=Company No.;
+                CaptionML=[DEU=Firmennr.;
+                           ENU=Company No.];
+                ApplicationArea=#All;
+                SourceExpr="Company No.";
+                ImplicitType=Code10 }
+
+    { 1000000059;2;Field  ;
+                Name=Pay Group No.;
+                CaptionML=[DEU=Abrechnungskreisnr.;
+                           ENU=Pay Group No.];
+                ApplicationArea=#All;
+                SourceExpr="Pay Group No.";
+                ImplicitType=Code10 }
+
+    { 1000000060;2;Field  ;
+                Name=Group No. 1;
+                CaptionML=[DEU=Gruppennr. 1;
+                           ENU=Group No. 1];
+                ApplicationArea=#All;
+                SourceExpr="Group No. 1";
+                ImplicitType=Code10 }
+
+    { 1000000061;2;Field  ;
+                Name=Group No. 2;
+                CaptionML=[DEU=Gruppennr. 2;
+                           ENU=Group No. 2];
+                ApplicationArea=#All;
+                SourceExpr="Group No. 2";
+                ImplicitType=Code10 }
+
+    { 1000000062;2;Field  ;
+                Name=Group No. 3;
+                CaptionML=[DEU=Gruppennr. 3;
+                           ENU=Group No. 3];
+                ApplicationArea=#All;
+                SourceExpr="Group No. 3";
+                ImplicitType=Code10 }
+
+    { 1000000063;2;Field  ;
+                Name=Time Object No.;
+                CaptionML=[DEU=Zeitobjektnr.;
+                           ENU=Time Object No.];
+                ApplicationArea=#All;
+                SourceExpr="Time Object No.";
+                ImplicitType=Code10 }
+
+    { 1000000041;2;Field  ;
+                Name=Comment;
+                CaptionML=[DEU=Kommentar;
+                           ENU=Comment];
+                ApplicationArea=#All;
+                SourceExpr=Comment;
+                ImplicitType=Text250 }
+
+    { 1000000023;2;Field  ;
+                Name=DateOfEntry;
+                CaptionML=[DEU=Erfassungsdatum;
+                           ENU=Date Of Entry];
+                ApplicationArea=#All;
+                SourceExpr=DateOfEntry;
+                ImplicitType=Date }
+
+    { 1113500019;1;Field  ;
+                Name=AddIn;
+                ApplicationArea=#All;
+                SourceExpr=GtDropZone;
+                Visible=GbDropZone;
+                ControlAddIn=[Tempras.TM.JS.DropZone;PublicKeyToken=7e1de4a5a1b13fa5];
+                OnControlAddIn=VAR
+                                 LoSource@1000000003 : 'EmplControl,EmplControlAdditive,SpecialProp,Application,Property';
+                                 LoRecPointer@1000000002 : 'EmplControl,EmplControlAdditive';
+                               BEGIN
+                               END;
+
+                ImplicitType=Text1024 }
+
+  }
+  CODE
+  {
+    VAR
+      GfSetupTM@1000000015 : Page 5056301;
+      GfUserTM@1000000070 : Page 5056302;
+      GfEmployeeList1TM@1000000023 : Page 5056800;
+      GfEmployeeList2TM@1000000019 : Page 5056835;
+      GfEmployeeCardLicence@1113500143 : Page 5056837;
+      GfDimCodeList@1113500120 : Page 5056394;
+      GfDimValueList@1113500119 : Page 5056250;
+      GfProperty@1000000003 : Page 5056507;
+      GfPropertyList@1000000004 : Page 5056361;
+      GfPropertySelect@1000000021 : Page 5056309;
+      GfEmplControlLicenceCard@1000000000 : Page 5056834;
+      GfEmplGroupList@1000000010 : Page 5056768;
+      Gu3TAutoMgt@1113500069 : Codeunit 419;
+      GuStdServices@1113500115 : Codeunit 5056250;
+      GuApplServices@1113500139 : Codeunit 5056255;
+      GuLicenceServices@1000000069 : Codeunit 5056402;
+      GrBLOBRef@1113500072 : Record 99008535;
+      GrUserLine@1000000066 : Record 5056251;
+      GrEmployee@1113500118 : Record 5056260;
+      GrEmployee1@1113500061 : Record 5056260;
+      GrOrgGrLine@1000000068 : Record 5056279;
+      GrSetupTM@1113500132 : Record 5056275;
+      GrUserLineTM@1113500006 : Record 5056261;
+      GrDimGroupLine@1000000020 : Record 5056408;
+      GrDimCode@1113500010 : Record 5056270;
+      GrDimValue@1113500011 : Record 5056315;
+      GrProperty@1113500114 : Record 5056400;
+      GrProperty1@1113500077 : Record 5056400;
+      GrEmplControl@1113500028 : Record 5056317;
+      GrEmplControlAdditive@1113500070 : Record 5056276;
+      GrEmplControlAdditive1@1113500009 : Record 5056276;
+      GrEmplAppl@1000000011 : Record 5056404;
+      GrEmplGroup@1000000002 : Record 5056331;
+      GrEmplGroupLine@1000000001 : Record 5056277;
+      GoPermissionType@1000000072 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000071 : Boolean;
+      GoRelatedInformation@1113500023 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      GoRelatedInformation1@1000000012 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      GoRelatedInformation2@1000000013 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      TgText001@1113500066 : TextConst 'DEU=Stelle;ENU=Job';
+      TgText002@1113500065 : TextConst 'DEU=Position;ENU=Position';
+      TgText003@1113500060 : TextConst 'DEU=Funktion;ENU=Function';
+      TgText004@1113500058 : TextConst 'DEU=Titel;ENU=Title';
+      TgText005@1113500057 : TextConst 'DEU=Beruf;ENU=Profession';
+      TgText006@1113500056 : TextConst 'DEU=Besondere Kenntnis/Projekt;ENU=Special Skill/Project';
+      TgText007@1113500055 : TextConst 'DEU=Ausstattung/Sachbezug;ENU=Equipment/Payment in Kind';
+      TgText008@1113500054 : TextConst 'DEU=Individuelle Perspektive;ENU=Individual Perspective';
+      TgText009@1113500053 : TextConst 'DEU=Ausbildung;ENU=Education';
+      TgText010@1113500052 : TextConst 'DEU=Qualifikation;ENU=Qualification';
+      TgText011@1113500051 : TextConst 'DEU=Zertifikat;ENU=Certificate';
+      TgText012@1113500050 : TextConst 'DEU=TÑtigkeit;ENU=Activity';
+      TgText013@1113500049 : TextConst 'DEU=Anhang;ENU=Attachment';
+      TgText014@1113500048 : TextConst 'DEU=Vorlage;ENU=Template';
+      TgText015@1113500047 : TextConst 'DEU=Aufgabe;ENU=Task';
+      TgText016@1113500046 : TextConst 'DEU=Sprache;ENU=Language';
+      TgText017@1113500045 : TextConst 'DEU=Berufserfahrung;ENU=Professional Experience';
+      TgText018@1113500044 : TextConst 'DEU=Arbeitsplan;ENU=Working Program';
+      TgText019@1113500043 : TextConst 'DEU=Favoriten;ENU=Favourites';
+      TgText020@1113500042 : TextConst 'DEU=Mitgliedschaft;ENU=Membership';
+      TgText021@1113500031 : TextConst 'DEU=Auszeichnung;ENU=Award';
+      TgText022@1113500029 : TextConst 'DEU=Budget/VergÅtung;ENU=Budget/Compensation';
+      TgText023@1113500020 : TextConst 'DEU=Grund;ENU=Reason';
+      TgText024@1113500019 : TextConst 'DEU=GesprÑch;ENU=Interview';
+      TgText025@1113500068 : TextConst 'DEU=Allgemeine Info;ENU=General Info';
+      TgText026@1113500018 : TextConst 'DEU=Dimension;ENU=Dimension';
+      TgText027@1113500017 : TextConst 'DEU=Personal Beziehungsmatrix;ENU=Employee Relation Matrix';
+      TgText030@1113500014 : TextConst 'DEU=Kompetenz-Gruppe;ENU=Competence-Group';
+      TgText031@1113500013 : TextConst 'DEU=Ziel-Gruppe;ENU=Goal-Group';
+      TgText032@1113500007 : TextConst 'DEU=Potenzial-Gruppe;ENU=Potential-Group';
+      TgText047@1000000067 : TextConst 'DEU=Wollen Sie die öbernahme der FÅhrerschein-Buchungen starten?;ENU=Do you want to start the licence-clocking transfer?';
+      TgText048@1113500041 : TextConst 'DEU=Persînliche Signatur erfolgreich vergeben;ENU=Personal Signature assigned successfully';
+      TgText049@1000000017 : TextConst 'DEU=Kompetenz-Gruppe wurde automatisch angelegt;ENU=Competence-Group has been created automatically';
+      TgText050@1000000016 : TextConst 'DEU=Zertifikat wurde automatisch zugeordnet;ENU=Certificate has been assigned automatically';
+      TgText051@1113500117 : TextConst 'DEU=Mîchten Sie wirklich lîschen?;ENU=Delete record?';
+      TgText052@1113500149 : TextConst 'DEU=Mîchten Sie fÅr diesen Mitarbeiter neue Favoriten-Zeilen erzeugen?;ENU=Do you want to create new Favourite-Lines for this employee?';
+      TgText054@1000000060 : TextConst 'DEU=Soll das Dokument dem Mitarbeiter angehangen werden?;ENU=Should this document be attached to the Employee?';
+      TgText055@1000000061 : TextConst 'DEU=TEMP;ENU=TEMP';
+      TgText056@1000000064 : TextConst 'DEU=Identnummer bereits vorhanden, nutzen Sie bitte <Funktion .. nÑchste freie Identnnummer>;ENU=use function <next free ID-No.>';
+      TgText057@1000000014 : TextConst 'DEU=Mîchten Sie die Generierung starten?;ENU=Do you want to start the generating?';
+      TgText058@1000000018 : TextConst 'DEU=Mîchten Sie die abgeschlossenen VorgÑnge lîschen?;ENU=Do you want to delete to finished processes?';
+      TgText059@1000000024 : TextConst 'DEU=Mîchten Sie alle VorgÑnge lîschen?;ENU=Do you want to delete all processes?';
+      TgText060@1113500128 : TextConst 'DEU=Die Zeilennummer wird mit 1 vorbelegt - Ein Datensatz fÅr diese Eigenschaft ist jedoch nicht vorhanden - Bitte als Eigenschaft ergÑnzen;ENU=The line number gets the default value 1 - a record for this property is not existing - please complete the property';
+      TgText061@1113500127 : TextConst 'DEU=Die Eingabe von <Dimension Code> und <Dimension Wert> ist zwingend erforderlich - bitte vervollstÑndigen;ENU=<Dimension Code> and <Dimension Value> are required - please complete';
+      TgText062@1113500126 : TextConst 'DEU=Die Eingabe von <Personal Struktur Art> und <Personal Nr. in Beziehung stehend> ist zwingend erforderlich - bitte vervollstÑndigen;ENU=<Employee Structure Type> and <Employee No Related> are required - please complete';
+      TgText063@1113500125 : TextConst 'DEU=Die Eingabe von <Personal Beziehung Bewertung Art> und <Bewertender Nr. in Beziehung stehend> ist zwingend erforderlich - bitte vervollstÑndigen;ENU=<Employee Relation Assessment Type> and <Assessor No Related> are required - please complete';
+      TgText064@1113500124 : TextConst 'DEU=Die Eingabe von <Kompetenzen, Zielen oder Potenzialen> ist zwingend erforderlich - bitte vervollstÑndigen;ENU=Compentences, Goals or Potentials are required - please complete';
+      TgText065@1113500067 : TextConst 'DEU=Soll der Anhang %1 der Eigenschaft %2 Nummer %3 Zeile %4 Beschreibung %5 zugeordnet werden?;ENU=Do you want to assign the Attachment %1 to Property %2 Number %3 Line-No. %4 Description %5?';
+      TgText066@1113500064 : TextConst 'DEU=Soll der Anhang %1 der Kompetenz/Ziel/Potenzial/Eigenschaft-Gruppe Typ %2 Nummer %3 Beschreibung %4 zugeordnet werden?;ENU=Do you want to assign the Attachment %1 to the Competence/Goal/Potential/Property-Group Type %2 Number %3 Description %4?';
+      TgText067@1000000065 : TextConst 'DEU=Mîchten Sie den Vorgang manuell bestÑtigen?;ENU=Do you want to confirm this process manually?';
+      TgText090@1113500147 : TextConst 'DEU=Diese Funktion ist nur fÅr die Favoriten-Erfassung vorgesehen;ENU=This function is only available for the favourite entries';
+      TgText091@1113500146 : TextConst 'DEU=Diese Funktion ist nur fÅr die Favoriten-Erfassung von Eigenschaften vorgesehen;ENU=This function is only available for favourite entries of properties';
+      TgText092@1113500145 : TextConst 'DEU=Die Eigenschafts-Nr. und/oder die Zeilennr. sind bereits vorhanden, bitte lîschen Sie diese zunÑchst;ENU=The Property-No. and/or the Line-No. are already existing, please delete them first of all';
+      TgText099@1000000005 : TextConst 'DEU=Sie mÅssen einen Datensatz auswÑhlen;ENU=You have to select a record';
+      TgText100@1113500074 : TextConst 'DEU=Die Stelle wurde bereits Mitarbeiter Nr. %1 %2 zugeordnet - ist eine weitere Zuordnung dennoch gewÅnscht?;ENU=The job already has been assigned to Employee No. %1 %2 - do you want to assign it a second time?';
+      TgText101@1113500076 : TextConst 'DEU=Sollen die Daten aus der Stellenbeschreibung auf den Mitarbeiter Åbertragen und die bestehenden Daten (Stellen, Positionen, Funktionen) gelîscht werden?;ENU=Do you want to transfer the data of the job description to the employee? Existing data (jobs, positions, functions) will be deleted.';
+      TgText102@1113500075 : TextConst 'DEU=Sollen die Daten aus der Stellenmatrix auf den Mitarbeiter Åbertragen und die bestehenden Daten gelîscht werden?;ENU=Do you want to transfer the data of the job matrix to the employee?';
+      TgText103@1113500078 : TextConst 'DEU=Beendet;ENU=Done';
+      TgText104@1113500001 : TextConst 'DEU=Mîchten Sie die Synchronisation der Personal Beziehungsmatrix starten?;ENU=Do you want to start the synchronisation of the employee relation matrix?';
+      TgText106@1000000057 : TextConst 'DEU=ST;ENU=JO';
+      TgText107@1000000056 : TextConst 'DEU=PO;ENU=PO';
+      TgText108@1000000055 : TextConst 'DEU=FU;ENU=FU';
+      TgText109@1000000054 : TextConst 'DEU=TI;ENU=TI';
+      TgText110@1000000053 : TextConst 'DEU=BE;ENU=PR';
+      TgText111@1000000052 : TextConst 'DEU=KO;ENU=DE';
+      TgText112@1000000051 : TextConst 'DEU=BK;ENU=SP';
+      TgText113@1000000050 : TextConst 'DEU=AS;ENU=EP';
+      TgText114@1000000049 : TextConst 'DEU=IP;ENU=IP';
+      TgText115@1000000048 : TextConst 'DEU=AU;ENU=ED';
+      TgText116@1000000047 : TextConst 'DEU=QU;ENU=QU';
+      TgText117@1000000046 : TextConst 'DEU=ZE;ENU=CE';
+      TgText118@1000000045 : TextConst 'DEU=TA;ENU=AC';
+      TgText119@1000000044 : TextConst 'DEU=IN;ENU=IN';
+      TgText120@1000000043 : TextConst 'DEU=VE;ENU=CO';
+      TgText121@1000000042 : TextConst 'DEU=SH;ENU=SH';
+      TgText122@1000000041 : TextConst 'DEU=AN;ENU=AT';
+      TgText123@1000000040 : TextConst 'DEU=VO;ENU=TE';
+      TgText124@1000000039 : TextConst 'DEU=BG;ENU=AL';
+      TgText125@1000000038 : TextConst 'DEU=AG;ENU=TA';
+      TgText126@1000000037 : TextConst 'DEU=OR;ENU=LO';
+      TgText127@1000000036 : TextConst 'DEU=SP;ENU=LA';
+      TgText128@1000000035 : TextConst 'DEU=BF;ENU=PE';
+      TgText129@1000000034 : TextConst 'DEU=AP;ENU=WP';
+      TgText130@1000000033 : TextConst 'DEU=FA;ENU=FA';
+      TgText131@1000000032 : TextConst 'DEU=MI;ENU=ME';
+      TgText132@1000000031 : TextConst 'DEU=AZ;ENU=AW';
+      TgText133@1000000030 : TextConst 'DEU=IA;ENU=IT';
+      TgText134@1000000029 : TextConst 'DEU=BV;ENU=BC';
+      TgText135@1000000028 : TextConst 'DEU=GR;ENU=RE';
+      TgText136@1000000027 : TextConst 'DEU=GS;ENU=IV';
+      TgText137@1000000026 : TextConst 'DEU=AI;ENU=GI';
+      TgError001@1113500038 : TextConst 'DEU=Eine persînliche Signatur zu vergeben ist nur bei Zugriff Åber das Soft-Terminal gestattet;ENU=To assign a Personal Signature is only allowed when accessing via Soft-Terminal';
+      TgError002@1113500036 : TextConst 'DEU=Neuanlage nicht gestattet fÅr Zugriff Åber Personalakte;ENU=Insert not allowed for Employee-File Access';
+      TgError003@1113500035 : TextConst 'DEU=éndern nicht gestattet fÅr Zugriff Åber Personalakte;ENU=Modify not allowed for Employee-File Access';
+      TgError004@1113500034 : TextConst 'DEU=Lîschen nicht gestattet fÅr Zugriff Åber Personalakte;ENU=Delete not allowed for Employee-File Access';
+      TgError005@1113500033 : TextConst 'DEU=Lesen Personalstamm nicht erfolgreich;ENU=Reading Employee-Table not successfully';
+      TgError006@1113500032 : TextConst 'DEU=Sie verfÅgen nicht Åber eine Authorisierung zur Vergabe einer persînlichen Signatur;ENU=You are not allowed to assign a personal signature';
+      TgError007@1113500062 : TextConst 'DEU=Eine persînliche Signatur ist nicht erforderlich;ENU=To assign a Personal Signature is not necessary';
+      TgError008@1000000008 : TextConst 'DEU=DropZone/Import nur mîglich fÅr Eigenschaften und Kompetenz/Ziel/Potenzial-Gruppen;ENU=DropZone/Import only possible for Properties and Competence/Goal/Potential-Groups';
+      TgError009@1000000007 : TextConst 'DEU=DropZone/Import fÅr Eigenschaften nur mîglich mit gÅltiger Eigenschaftsnr. und Zeilennr.;ENU=DropZone/Import for Properties only possible with valid Property-No. and Line-No.';
+      TgError010@1000000006 : TextConst 'DEU=DropZone/Import fÅr Kompetenz/Ziel/Potenzial-Gruppen nur mîglich mit gÅltigem Typ und gÅltiger Nummer;ENU=DropZone/Import for Competence/Goal/Potential-Groups only possible with valid Type and Number';
+      TgError011@1000000062 : TextConst 'DEU=Deaktivierung einer BestÑtigung nicht gestattet;ENU=Deactivation of a confirmation not allowed';
+      TgError012@1000000063 : TextConst 'DEU=Default-Werte im Setup nicht vollstÑndig (Eigenschaft, Zeile, Art, Datum, Monat, Intervall);ENU=Default-values in Setup not finished (Property, Line, Type, Date, Month, Intervall)';
+      TgError050@1000000059 : TextConst 'DEU=Vorlage konnte nicht geladen werden!;ENU=Template could not be loaded!';
+      TgError051@1113500039 : TextConst 'DEU=Der Datensatz enthÑlt keine Datei zum exportieren!;ENU=Record contains no exportable file!';
+      TgError105@1113500113 : TextConst 'DEU=Auswahl nicht zulÑssig;ENU=Selection invalid';
+      TgError106@1113500121 : TextConst 'DEU=Kein Datensatz im Zugriff;ENU=Invalid Record';
+      TgError107@1113500142 : TextConst 'DEU=Auswahl nicht zulÑssig;ENU=Selection invalid';
+      TgError996@1000000074 : TextConst 'DEU="Falsches System-Passwort - raus hier ";ENU=Passwort invalid - get out';
+      TgError997@1113500008 : TextConst 'DEU=Bearbeitung der Eigenschaft fÅr diesen Benutzer nicht gestattet!;ENU=Modifying this property not allowed for this user';
+      TgError998@1113500141 : TextConst 'DEU=UngÅltige Datumseingabe;ENU=Date invalid';
+      GcEmplNo@1000000009 : Code[20];
+      GtDropZone@1113500080 : Text[1024];
+      GbDropZone@1113500079 : Boolean INDATASET;
+      GtDynFilter@1000000022 : Text[1024];
+      GtDeviating@1000000025 : Text[10];
+      TgError999@1000000073 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE Def@1113500000(PcEmplNo@1113500000 : Code[20]);
+    BEGIN
+      GcEmplNo := PcEmplNo;
+    END;
+
+    PROCEDURE RecSetFilter@1000000000();
+    BEGIN
+      //RecSetFilter
+
+      UpdateDeviating;
+      Rec.RESET;
+      Rec.FILTERGROUP(4);
+      Rec.SETRANGE(Rec.ProcessingType,Rec.ProcessingType::"Employee Property");
+      Rec.SETRANGE(Rec.PropertyType,Rec.PropertyType::"Special Skill/Project");
+
+      IF UPPERCASE(USERID) <> '' THEN BEGIN
+        GtDynFilter := '';
+        GrUserLine.RESET;
+        GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+        IF GrUserLine.FIND('-') THEN BEGIN
+          GtDynFilter := '';
+          IF (GrUserLine."Org-Value from 1" <> '') AND (GrUserLine."Org-Value to 1" <> '') THEN BEGIN
+            IF GrUserLine."Org-Form NOT 1" THEN BEGIN
+              GtDynFilter := '<' + GrUserLine."Org-Value from 1" + '|' + '>' + GrUserLine."Org-Value to 1";
+            END ELSE BEGIN
+              GtDynFilter := GrUserLine."Org-Value from 1" + '..' + GrUserLine."Org-Value to 1";
+            END;
+          END ELSE BEGIN
+            IF GrUserLine."Org-Group No. 1" <> '' THEN BEGIN
+              GrOrgGrLine.RESET;
+              GrOrgGrLine.SETRANGE(GrOrgGrLine."Organization Group No.",GrUserLine."Org-Group No. 1");
+              IF GrOrgGrLine.FIND('-') THEN BEGIN
+                REPEAT
+                  IF GrOrgGrLine."Organization Value" <> '' THEN BEGIN
+                    IF GrUserLine."Org-Form NOT 1" THEN BEGIN
+                      IF STRLEN(GtDynFilter + '|' + GrOrgGrLine."Organization Value") <= 1024 THEN BEGIN
+                        IF GtDynFilter = '' THEN BEGIN
+                          GtDynFilter := '<>' + GrOrgGrLine."Organization Value";
+                        END ELSE BEGIN
+                          GtDynFilter := GtDynFilter + '&<>' + GrOrgGrLine."Organization Value";
+                        END;
+                      END;
+                    END ELSE BEGIN
+                      IF STRLEN(GtDynFilter + '|' + GrOrgGrLine."Organization Value") <= 1024 THEN BEGIN
+                        IF GtDynFilter = '' THEN BEGIN
+                          GtDynFilter := GrOrgGrLine."Organization Value";
+                        END ELSE BEGIN
+                          GtDynFilter := GtDynFilter + '|' + GrOrgGrLine."Organization Value";
+                        END;
+                      END;
+                    END;
+                  END;
+                UNTIL GrOrgGrLine.NEXT = 0;
+              END;
+            END;
+          END;
+          IF GtDynFilter <> '' THEN BEGIN
+            CASE GrUserLine."Org-Form 1" OF
+              GrUserLine."Org-Form 1"::Department:
+                BEGIN
+                  Rec.SETFILTER(Rec."Department No.",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 1"::Division:
+                BEGIN
+                  Rec.SETFILTER(Rec."Division No.",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 1"::Activity:
+                BEGIN
+                  Rec.SETFILTER(Rec."Activity No.",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 1"::Company:
+                BEGIN
+                  Rec.SETFILTER(Rec."Company No.",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 1"::"Pay Group":
+                BEGIN
+                  Rec.SETFILTER(Rec."Pay Group No.",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 1"::"Group 1":
+                BEGIN
+                  Rec.SETFILTER(Rec."Group No. 1",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 1"::"Group 2":
+                BEGIN
+                  Rec.SETFILTER(Rec."Group No. 2",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 1"::"Group 3":
+                BEGIN
+                  Rec.SETFILTER(Rec."Group No. 3",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 1"::"Time Object":
+                BEGIN
+                  Rec.SETFILTER(Rec."Time Object No.",GtDynFilter);
+                END;
+            END;
+          END;
+          GtDynFilter := '';
+          IF (GrUserLine."Org-Value from 2" <> '') AND (GrUserLine."Org-Value to 2" <> '') THEN BEGIN
+            IF GrUserLine."Org-Form NOT 2" THEN BEGIN
+              GtDynFilter := '<' + GrUserLine."Org-Value from 2" + '|' + '>' + GrUserLine."Org-Value to 2";
+            END ELSE BEGIN
+              GtDynFilter := GrUserLine."Org-Value from 2" + '..' + GrUserLine."Org-Value to 2";
+            END;
+          END ELSE BEGIN
+            IF GrUserLine."Org-Group No. 2" <> '' THEN BEGIN
+              GrOrgGrLine.RESET;
+              GrOrgGrLine.SETRANGE(GrOrgGrLine."Organization Group No.",GrUserLine."Org-Group No. 2");
+              IF GrOrgGrLine.FIND('-') THEN BEGIN
+                REPEAT
+                  IF GrOrgGrLine."Organization Value" <> '' THEN BEGIN
+                    IF GrUserLine."Org-Form NOT 2" THEN BEGIN
+                      IF STRLEN(GtDynFilter + '|' + GrOrgGrLine."Organization Value") <= 1024 THEN BEGIN
+                        IF GtDynFilter = '' THEN BEGIN
+                          GtDynFilter := '<>' + GrOrgGrLine."Organization Value";
+                        END ELSE BEGIN
+                          GtDynFilter := GtDynFilter + '&<>' + GrOrgGrLine."Organization Value";
+                        END;
+                      END;
+                    END ELSE BEGIN
+                      IF STRLEN(GtDynFilter + '|' + GrOrgGrLine."Organization Value") <= 1024 THEN BEGIN
+                        IF GtDynFilter = '' THEN BEGIN
+                          GtDynFilter := GrOrgGrLine."Organization Value";
+                        END ELSE BEGIN
+                          GtDynFilter := GtDynFilter + '|' + GrOrgGrLine."Organization Value";
+                        END;
+                      END;
+                    END;
+                  END;
+                UNTIL GrOrgGrLine.NEXT = 0;
+              END;
+            END;
+          END;
+          IF GtDynFilter <> '' THEN BEGIN
+            CASE GrUserLine."Org-Form 2" OF
+              GrUserLine."Org-Form 2"::Department:
+                BEGIN
+                  Rec.SETFILTER(Rec."Department No.",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 2"::Division:
+                BEGIN
+                  Rec.SETFILTER(Rec."Division No.",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 2"::Activity:
+                BEGIN
+                  Rec.SETFILTER(Rec."Activity No.",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 2"::Company:
+                BEGIN
+                  Rec.SETFILTER(Rec."Company No.",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 2"::"Pay Group":
+                BEGIN
+                  Rec.SETFILTER(Rec."Pay Group No.",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 2"::"Group 1":
+                BEGIN
+                  Rec.SETFILTER(Rec."Group No. 1",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 2"::"Group 2":
+                BEGIN
+                  Rec.SETFILTER(Rec."Group No. 2",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 2"::"Group 3":
+                BEGIN
+                  Rec.SETFILTER(Rec."Group No. 3",GtDynFilter);
+                END;
+              GrUserLine."Org-Form 2"::"Time Object":
+                BEGIN
+                  Rec.SETFILTER(Rec."Time Object No.",GtDynFilter);
+                END;
+            END;
+          END;
+        END;
+        GtDynFilter := '';
+        GrUserLineTM.RESET;
+        GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+        IF GrUserLineTM.FIND('-') THEN BEGIN
+          GtDynFilter := '';
+          IF (GrUserLineTM.DimensionValueFrom1 <> '') AND (GrUserLineTM.DimensionValueTo1 <> '') THEN BEGIN
+            IF GrUserLineTM.DimensionCodeNOT1 THEN BEGIN
+              GtDynFilter := '<' + GrUserLineTM.DimensionValueFrom1 + '|' + '>' + GrUserLineTM.DimensionValueTo1;
+            END ELSE BEGIN
+              GtDynFilter := GrUserLineTM.DimensionValueFrom1 + '..' + GrUserLineTM.DimensionValueTo1;
+            END;
+          END ELSE BEGIN
+            IF GrUserLineTM.DimensionGroupNo1 <> '' THEN BEGIN
+              GrDimGroupLine.RESET;
+              GrDimGroupLine.SETRANGE(GrDimGroupLine."Dimension Group No.",GrUserLineTM.DimensionGroupNo1);
+              IF GrDimGroupLine.FIND('-') THEN BEGIN
+                REPEAT
+                  IF GrDimGroupLine.DimensionValue <> '' THEN BEGIN
+                    IF GrUserLineTM.DimensionCodeNOT1 THEN BEGIN
+                      IF STRLEN(GtDynFilter + '|' + GrDimGroupLine.DimensionValue) <= 1024 THEN BEGIN
+                        IF GtDynFilter = '' THEN BEGIN
+                          GtDynFilter := '<>' + GrDimGroupLine.DimensionValue;
+                        END ELSE BEGIN
+                          GtDynFilter := GtDynFilter + '&<>' + GrDimGroupLine.DimensionValue;
+                        END;
+                      END;
+                    END ELSE BEGIN
+                      IF STRLEN(GtDynFilter + '|' + GrDimGroupLine.DimensionValue) <= 1024 THEN BEGIN
+                        IF GtDynFilter = '' THEN BEGIN
+                          GtDynFilter := GrDimGroupLine.DimensionValue;
+                        END ELSE BEGIN
+                          GtDynFilter := GtDynFilter + '|' + GrDimGroupLine.DimensionValue;
+                        END;
+                      END;
+                    END;
+                  END;
+                UNTIL GrDimGroupLine.NEXT = 0;
+              END;
+            END;
+          END;
+          IF GtDynFilter <> '' THEN BEGIN
+            IF GrUserLineTM.DimensionCode1 <> '' THEN BEGIN
+              IF GrUserLineTM.DimensionCode1 = GrSetupTM.DimensionCodeAccess1 THEN BEGIN
+                Rec.SETFILTER(Rec.DimensionCodeAccess1,GrSetupTM.DimensionCodeAccess1);
+                Rec.SETFILTER(Rec.DimensionValueAccess1,GtDynFilter);
+              END ELSE BEGIN
+                IF GrUserLineTM.DimensionCode1 = GrSetupTM.DimensionCodeAccess2 THEN BEGIN
+                  Rec.SETFILTER(Rec.DimensionCodeAccess2,GrSetupTM.DimensionCodeAccess2);
+                  Rec.SETFILTER(Rec.DimensionValueAccess2,GtDynFilter);
+                END ELSE BEGIN
+                  IF GrUserLineTM.DimensionCode1 = GrSetupTM.DimensionCodeAccess3 THEN BEGIN
+                    Rec.SETFILTER(Rec.DimensionCodeAccess3,GrSetupTM.DimensionCodeAccess3);
+                    Rec.SETFILTER(Rec.DimensionValueAccess3,GtDynFilter);
+                  END ELSE BEGIN
+                    IF GrUserLineTM.DimensionCode1 = GrSetupTM.DimensionCodeAccess4 THEN BEGIN
+                      Rec.SETFILTER(Rec.DimensionCodeAccess4,GrSetupTM.DimensionCodeAccess4);
+                      Rec.SETFILTER(Rec.DimensionValueAccess4,GtDynFilter);
+                    END;
+                  END;
+                END;
+              END;
+            END;
+          END;
+          GtDynFilter := '';
+          IF (GrUserLineTM.DimensionValueFrom2 <> '') AND (GrUserLineTM.DimensionValueTo2 <> '') THEN BEGIN
+            IF GrUserLineTM.DimensionCodeNOT2 THEN BEGIN
+              GtDynFilter := '<' + GrUserLineTM.DimensionValueFrom2 + '|' + '>' + GrUserLineTM.DimensionValueTo2;
+            END ELSE BEGIN
+              GtDynFilter := GrUserLineTM.DimensionValueFrom2 + '..' + GrUserLineTM.DimensionValueTo2;
+            END;
+          END ELSE BEGIN
+            IF GrUserLineTM.DimensionGroupNo2 <> '' THEN BEGIN
+              GrDimGroupLine.RESET;
+              GrDimGroupLine.SETRANGE(GrDimGroupLine."Dimension Group No.",GrUserLineTM.DimensionGroupNo2);
+              IF GrDimGroupLine.FIND('-') THEN BEGIN
+                REPEAT
+                  IF GrDimGroupLine.DimensionValue <> '' THEN BEGIN
+                    IF GrUserLineTM.DimensionCodeNOT2 THEN BEGIN
+                      IF STRLEN(GtDynFilter + '|' + GrDimGroupLine.DimensionValue) <= 1024 THEN BEGIN
+                        IF GtDynFilter = '' THEN BEGIN
+                          GtDynFilter := '<>' + GrDimGroupLine.DimensionValue;
+                        END ELSE BEGIN
+                          GtDynFilter := GtDynFilter + '&<>' + GrDimGroupLine.DimensionValue;
+                        END;
+                      END;
+                    END ELSE BEGIN
+                      IF STRLEN(GtDynFilter + '|' + GrDimGroupLine.DimensionValue) <= 1024 THEN BEGIN
+                        IF GtDynFilter = '' THEN BEGIN
+                          GtDynFilter := GrDimGroupLine.DimensionValue;
+                        END ELSE BEGIN
+                          GtDynFilter := GtDynFilter + '|' + GrDimGroupLine.DimensionValue;
+                        END;
+                      END;
+                    END;
+                  END;
+                UNTIL GrDimGroupLine.NEXT = 0;
+              END;
+            END;
+          END;
+          IF GtDynFilter <> '' THEN BEGIN
+            IF GrUserLineTM.DimensionCode2 <> '' THEN BEGIN
+              IF GrUserLineTM.DimensionCode2 = GrSetupTM.DimensionCodeAccess1 THEN BEGIN
+                Rec.SETFILTER(Rec.DimensionCodeAccess1,GrSetupTM.DimensionCodeAccess1);
+                Rec.SETFILTER(Rec.DimensionValueAccess1,GtDynFilter);
+              END ELSE BEGIN
+                IF GrUserLineTM.DimensionCode2 = GrSetupTM.DimensionCodeAccess2 THEN BEGIN
+                  Rec.SETFILTER(Rec.DimensionCodeAccess2,GrSetupTM.DimensionCodeAccess2);
+                  Rec.SETFILTER(Rec.DimensionValueAccess2,GtDynFilter);
+                END ELSE BEGIN
+                  IF GrUserLineTM.DimensionCode2 = GrSetupTM.DimensionCodeAccess3 THEN BEGIN
+                    Rec.SETFILTER(Rec.DimensionCodeAccess3,GrSetupTM.DimensionCodeAccess3);
+                    Rec.SETFILTER(Rec.DimensionValueAccess3,GtDynFilter);
+                  END ELSE BEGIN
+                    IF GrUserLineTM.DimensionCode2 = GrSetupTM.DimensionCodeAccess4 THEN BEGIN
+                      Rec.SETFILTER(Rec.DimensionCodeAccess4,GrSetupTM.DimensionCodeAccess4);
+                      Rec.SETFILTER(Rec.DimensionValueAccess4,GtDynFilter);
+                    END;
+                  END;
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      IF GcEmplNo <> '' THEN BEGIN
+        Rec.SETRANGE(Rec."Employee No.",GcEmplNo);
+      END;
+      Rec.FILTERGROUP(0);
+    END;
+
+    PROCEDURE PropertyNoValidate@1113500001();
+    VAR
+      LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+    BEGIN
+      //PropertyNoValidate
+
+      IF (Rec.PropertyNo <> '') AND (Rec.PropertyLineNo <> 0) THEN BEGIN
+        PropertyValidateLookup;
+      END;
+      PropertyCalcfields;
+    END;
+
+    PROCEDURE PropertyNoLookup@1113500002();
+    VAR
+      LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+    BEGIN
+      //PropertyNoLookup
+
+      GrProperty.RESET;
+      GrProperty.SETRANGE(GrProperty.PropertyType,GoRelatedInformation);
+      IF (GrSetupTM.FilterLookupPropertyType1 = GoRelatedInformation) OR
+         (GrSetupTM.FilterLookupPropertyType2 = GoRelatedInformation) OR
+         (GrSetupTM.FilterLookupPropertyType3 = GoRelatedInformation) OR
+         (GrSetupTM.FilterLookupPropertyType4 = GoRelatedInformation) THEN BEGIN
+        IF GrSetupTM.FilterLookupDimensionValue > 0 THEN BEGIN
+          GrEmplControlAdditive.RESET;
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.ProcessingType,
+            GrEmplControlAdditive.ProcessingType::"Employee Dimension");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.DimensionRefEmployeeTableOpt,
+            GrSetupTM.FilterLookupDimensionValue);
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.DimensionRefEmployeeTable,TRUE);
+          IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+            GrProperty.SETRANGE(GrProperty.PropertyDimensionValue,GrEmplControlAdditive.DimensionValue);
+          END;
+        END;
+      END;
+      CLEAR(GfProperty);
+      GfProperty.Def(FALSE,GoRelatedInformation,Rec.PropertyNo,'');
+      GfProperty.SETTABLEVIEW(GrProperty);
+      GfProperty.LOOKUPMODE(TRUE);
+      IF GfProperty.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        GfProperty.GETRECORD(GrProperty);
+        Rec.PropertyNo := GrProperty."No.";
+        Rec.PropertyLineNo := GrProperty."Line No.";
+        PropertyValidateLookup;
+        PropertyCalcfields;
+      END;
+    END;
+
+    PROCEDURE PropertyLineNoValidate@1113500003();
+    VAR
+      LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+    BEGIN
+      //PropertyLineNoValidate
+
+      IF (Rec.PropertyNo <> '') AND (Rec.PropertyLineNo <> 0) THEN BEGIN
+        PropertyValidateLookup;
+      END;
+      PropertyCalcfields;
+    END;
+
+    PROCEDURE PropertyLineNoLookup@1113500008();
+    VAR
+      LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+    BEGIN
+      //PropertyLineNoLookup
+
+      GrProperty.RESET;
+      GrProperty.SETRANGE(GrProperty.PropertyType,GoRelatedInformation);
+      IF (GrSetupTM.FilterLookupPropertyType1 = GoRelatedInformation) OR
+         (GrSetupTM.FilterLookupPropertyType2 = GoRelatedInformation) OR
+         (GrSetupTM.FilterLookupPropertyType3 = GoRelatedInformation) OR
+         (GrSetupTM.FilterLookupPropertyType4 = GoRelatedInformation) THEN BEGIN
+        IF GrSetupTM.FilterLookupDimensionValue > 0 THEN BEGIN
+          GrEmplControlAdditive.RESET;
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.ProcessingType,
+            GrEmplControlAdditive.ProcessingType::"Employee Dimension");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.DimensionRefEmployeeTableOpt,
+            GrSetupTM.FilterLookupDimensionValue);
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.DimensionRefEmployeeTable,TRUE);
+          IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+            GrProperty.SETRANGE(GrProperty.PropertyDimensionValue,GrEmplControlAdditive.DimensionValue);
+          END;
+        END;
+      END;
+      IF Rec.PropertyNo <> '' THEN BEGIN
+        GrProperty.SETRANGE(GrProperty."No.",Rec.PropertyNo);
+      END;
+      CLEAR(GfProperty);
+      GfProperty.Def(FALSE,GoRelatedInformation,Rec.PropertyNo,'');
+      GfProperty.SETTABLEVIEW(GrProperty);
+      GfProperty.LOOKUPMODE(TRUE);
+      IF GfProperty.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        GfProperty.GETRECORD(GrProperty);
+        Rec.PropertyNo := GrProperty."No.";
+        Rec.PropertyLineNo := GrProperty."Line No.";
+        PropertyValidateLookup;
+        PropertyCalcfields;
+      END;
+    END;
+
+    PROCEDURE PropertyValidateLookup@1113500010();
+    VAR
+      LoRelatedInformation@1113500002 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      LiLineNumber@1113500000 : Integer;
+    BEGIN
+      //PropertyValidateLookup
+    END;
+
+    PROCEDURE PropertyCalcfields@1113500011();
+    VAR
+      LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+    BEGIN
+      //PropertyCalcfields
+
+      Rec.CALCFIELDS(Rec.PropertyDescription);
+    END;
+
+    PROCEDURE EmployeeFileCheckChange@1113500015() : Boolean;
+    BEGIN
+      IF (Rec.ProcessingType <> xRec.ProcessingType) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.PropertyType <> xRec.PropertyType) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.PropertyNo <> xRec.PropertyNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.PropertyLineNo <> xRec.PropertyLineNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.PropertyDescription <> xRec.PropertyDescription) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.DimensionFromDate <> xRec.DimensionFromDate) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.DimensionToDate <> xRec.DimensionToDate) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.DimensionCode <> xRec.DimensionCode) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.DimensionValue <> xRec.DimensionValue) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.ClassPropertyNo <> xRec.ClassPropertyNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.ClassPropertyLineNo <> xRec.ClassPropertyLineNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.DimensionRefEmployeeTable <> xRec.DimensionRefEmployeeTable) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiType <> xRec.QualiType) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiInstituteNo <> xRec.QualiInstituteNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiInstituteLineNo <> xRec.QualiInstituteLineNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiLocationNo <> xRec.QualiLocationNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiLocationLineNo <> xRec.QualiLocationLineNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiInternalExternal <> xRec.QualiInternalExternal) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiInstructorEmplNoInt <> xRec.QualiInstructorEmplNoInt) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiInstructorEmplNameExt <> xRec.QualiInstructorEmplNameExt) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiFromTime <> xRec.QualiFromTime) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiToTime <> xRec.QualiToTime) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiDurationMinutes <> xRec.QualiDurationMinutes) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiStatus <> xRec.QualiStatus) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiPriority <> xRec.QualiPriority) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiCostsAttendant <> xRec.QualiCostsAttendant) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiAttendantStatus <> xRec.QualiAttendantStatus) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiActivityRequestAttendant <> xRec.QualiActivityRequestAttendant) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiAttendAssessLevelNo <> xRec.QualiAttendAssessLevelNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiAttendAssessLevelLineNo <> xRec.QualiAttendAssessLevelLineNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiSupervAssessLevelNo <> xRec.QualiSupervAssessLevelNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiSupervAssessLevelLineNo <> xRec.QualiSupervAssessLevelLineNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiRequiredCompGroupNo <> xRec.QualiRequiredCompGroupNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiAttainCompGroupNo <> xRec.QualiAttainCompGroupNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiAttainCertificateNo <> xRec.QualiAttainCertificateNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualiAttainCertificateLineNo <> xRec.QualiAttainCertificateLineNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.QualificationFinished <> xRec.QualificationFinished) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceChipNo <> xRec.SpecSkillLicenceChipNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceType1 <> xRec.SpecSkillLicenceType1) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceClass1 <> xRec.SpecSkillLicenceClass1) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceNo <> xRec.SpecSkillLicenceNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceNationIssue <> xRec.SpecSkillLicenceNationIssue) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceOfficeIssue <> xRec.SpecSkillLicenceOfficeIssue) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceDateIssue <> xRec.SpecSkillLicenceDateIssue) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceDateBegin <> xRec.SpecSkillLicenceDateBegin) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceDateEnd <> xRec.SpecSkillLicenceDateEnd) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceCheckIntMonth <> xRec.SpecSkillLicenceCheckIntMonth) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceReminderInfo1 <> xRec.SpecSkillLicenceReminderInfo1) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceReminderInfo2 <> xRec.SpecSkillLicenceReminderInfo2) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceReminderInfo3 <> xRec.SpecSkillLicenceReminderInfo3) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceReminderInfo4 <> xRec.SpecSkillLicenceReminderInfo4) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceRemInfoDaysBef <> xRec.SpecSkillLicenceRemInfoDaysBef) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceConfirmed <> xRec.SpecSkillLicenceConfirmed) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceDateConfirmed <> xRec.SpecSkillLicenceDateConfirmed) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceTimeConfirmed <> xRec.SpecSkillLicenceTimeConfirmed) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SpecSkillLicenceTermConfirmed <> xRec.SpecSkillLicenceTermConfirmed) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.DimensionRefEmployeeTable <> xRec.DimensionRefEmployeeTable) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.WorkingProgSupervisorNo <> xRec.WorkingProgSupervisorNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.WorkingProgStandInNo <> xRec.WorkingProgStandInNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.WorkingProgPropGroupNo <> xRec.WorkingProgPropGroupNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.WorkingProgReqCompGroupNo <> xRec.WorkingProgReqCompGroupNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.WorkingProgAttCompGroupNo <> xRec.WorkingProgAttCompGroupNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.WorkingProgAssessLevelNo <> xRec.WorkingProgAssessLevelNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.WorkingProgAssessLevelLineNo <> xRec.WorkingProgAssessLevelLineNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.WorkingProgPeriodPassed <> xRec.WorkingProgPeriodPassed) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.WorkingProgPeriodPassedDate <> xRec.WorkingProgPeriodPassedDate) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.DimensionRefEmployeeTable <> xRec.DimensionRefEmployeeTable) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewType <> xRec.InterviewType) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewSubject <> xRec.InterviewSubject) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewAttendEmplNo1 <> xRec.InterviewAttendEmplNo1) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewAttendEmplNo2 <> xRec.InterviewAttendEmplNo2) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewAttendEmplNo3 <> xRec.InterviewAttendEmplNo3) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewAttendEmplNo4 <> xRec.InterviewAttendEmplNo4) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewAttendEmplGroupNo <> xRec.InterviewAttendEmplGroupNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewAttendEmplGroupDescr <> xRec.InterviewAttendEmplGroupDescr) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewDateHappened <> xRec.InterviewDateHappened) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewFromTimeHappened <> xRec.InterviewFromTimeHappened) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewToTimeHappened <> xRec.InterviewToTimeHappened) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewDurationMinHappened <> xRec.InterviewDurationMinHappened) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewNextAppointment <> xRec.InterviewNextAppointment) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewLocationNo <> xRec.InterviewLocationNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewLocationLineNo <> xRec.InterviewLocationLineNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewImpressAssLevelNo <> xRec.InterviewImpressAssLevelNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewApplOnSchedule <> xRec.InterviewApplOnSchedule) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewApplDocumentsComplete <> xRec.InterviewApplDocumentsComplete) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewApplCommentPositive <> xRec.InterviewApplCommentPositive) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewApplCommentNegative <> xRec.InterviewApplCommentNegative) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewImpressAssLevelNo <> xRec.InterviewImpressAssLevelNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewImpressAssLevelLineNo <> xRec.InterviewImpressAssLevelLineNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewAppearAssLevelNo <> xRec.InterviewAppearAssLevelNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.InterviewAppearAssLevelLineNo <> xRec.InterviewAppearAssLevelLineNo) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.EmployeeStructureType <> xRec.EmployeeStructureType) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.EmployeeNoRelated <> xRec.EmployeeNoRelated) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.DimensionFromDate <> xRec.DimensionFromDate) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.DimensionToDate <> xRec.DimensionToDate) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.DimensionCode <> xRec.DimensionCode) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.DimensionValue <> xRec.DimensionValue) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SupervisorDirectIndirectType <> xRec.SupervisorDirectIndirectType) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SupervisorType <> xRec.SupervisorType) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.StandInDirectIndirectType <> xRec.StandInDirectIndirectType) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SuccessorDirectIndirectType <> xRec.SuccessorDirectIndirectType) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SuccessorQualificationPercent <> xRec.SuccessorQualificationPercent) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.SuccessorAvailableType <> xRec.SuccessorAvailableType) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.AssessorType <> xRec.AssessorType) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.EmployeeNoRelated <> xRec.EmployeeNoRelated) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.PersonalObjective <> xRec.PersonalObjective) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.Comment <> xRec.Comment) THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF (Rec.DateOfEntry <> xRec.DateOfEntry) THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE OpenNextPeriod@1000000001();
+    VAR
+      LbFlag@1000000002 : Boolean;
+      LdDate@1000000000 : Date;
+      LiLineNumber@1000000001 : Integer;
+    BEGIN
+      //OpenNextPeriod
+
+      IF (Rec."Employee No." <> '') AND (Rec."Line No." > 0) AND (Rec.DimensionFromDate <> 0D) AND
+         (Rec.SpecSkillLicenceCheckIntMonth > 0) THEN BEGIN
+        LdDate := GuStdServices.TvGoMonth(Rec.DimensionFromDate,Rec.SpecSkillLicenceCheckIntMonth,FALSE,FALSE);
+        GrEmplControlAdditive.RESET;
+        GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+        GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.DimensionFromDate,LdDate);
+        GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+          GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+        GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GrSetupTM.SpecSkillLicencePropertyNo);
+        GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GrSetupTM.SpecSkillLicencePropertyLineNo);
+        GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceConfirmed,FALSE);
+        IF NOT GrEmplControlAdditive.FIND('-') THEN BEGIN
+          LiLineNumber := 1;
+          GrEmplControlAdditive.RESET;
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+          IF GrEmplControlAdditive.FINDLAST THEN BEGIN
+            LiLineNumber := GrEmplControlAdditive."Line No." + 1;
+          END;
+          GrEmplControlAdditive.RESET;
+          GrEmplControlAdditive.INIT;
+          GrEmplControlAdditive."Employee No." := Rec."Employee No.";
+          GrEmplControlAdditive."Line No." := LiLineNumber;
+          GrEmplControlAdditive.INSERT;
+          GrEmplControlAdditive.DimensionFromDate := LdDate;
+          GrEmplControlAdditive.ProcessingType := GrEmplControlAdditive.ProcessingType::"Employee Property";
+          GrEmplControlAdditive.PropertyType := GrEmplControlAdditive.PropertyType::"Special Skill/Project";
+          GrEmplControlAdditive.PropertyNo := GrSetupTM.SpecSkillLicencePropertyNo;
+          GrEmplControlAdditive.PropertyLineNo := GrSetupTM.SpecSkillLicencePropertyLineNo;
+          GrEmplControlAdditive.SpecSkillLicenceChipNo := Rec.SpecSkillLicenceChipNo;
+          GrEmplControlAdditive.SpecSkillLicenceType1 := Rec.SpecSkillLicenceType1;
+          GrEmplControlAdditive.SpecSkillLicenceClass1 := Rec.SpecSkillLicenceClass1;
+          GrEmplControlAdditive.SpecSkillLicenceType2 := Rec.SpecSkillLicenceType2;
+          GrEmplControlAdditive.SpecSkillLicenceClass2 := Rec.SpecSkillLicenceClass2;
+          GrEmplControlAdditive.SpecSkillLicenceType3 := Rec.SpecSkillLicenceType3;
+          GrEmplControlAdditive.SpecSkillLicenceClass3 := Rec.SpecSkillLicenceClass3;
+          GrEmplControlAdditive.SpecSkillLicenceType4 := Rec.SpecSkillLicenceType4;
+          GrEmplControlAdditive.SpecSkillLicenceClass4 := Rec.SpecSkillLicenceClass4;
+          GrEmplControlAdditive.SpecSkillLicenceNo := Rec.SpecSkillLicenceNo;
+          GrEmplControlAdditive.SpecSkillLicenceNationIssue := Rec.SpecSkillLicenceNationIssue;
+          GrEmplControlAdditive.SpecSkillLicenceOfficeIssue := Rec.SpecSkillLicenceOfficeIssue;
+          GrEmplControlAdditive.SpecSkillLicenceDateIssue := Rec.SpecSkillLicenceDateIssue;
+          GrEmplControlAdditive.SpecSkillLicenceDateBegin := Rec.SpecSkillLicenceDateBegin;
+          GrEmplControlAdditive.SpecSkillLicenceDateEnd := Rec.SpecSkillLicenceDateEnd;
+          GrEmplControlAdditive.SpecSkillLicenceCheckIntMonth := Rec.SpecSkillLicenceCheckIntMonth;
+          GrEmplControlAdditive.SpecSkillLicenceReminderInfo1 := Rec.SpecSkillLicenceReminderInfo1;
+          GrEmplControlAdditive.SpecSkillLicenceReminderInfo2 := Rec.SpecSkillLicenceReminderInfo2;
+          GrEmplControlAdditive.SpecSkillLicenceReminderInfo3 := Rec.SpecSkillLicenceReminderInfo3;
+          GrEmplControlAdditive.SpecSkillLicenceReminderInfo4 := Rec.SpecSkillLicenceReminderInfo4;
+          GrEmplControlAdditive.SpecSkillLicenceRemInfoDaysBef := Rec.SpecSkillLicenceRemInfoDaysBef;
+          GrEmplControlAdditive.SpecSkillLicenceEscEMail1 := Rec.SpecSkillLicenceEscEMail1;
+          GrEmplControlAdditive.SpecSkillLicenceEscEMail2 := Rec.SpecSkillLicenceEscEMail2;
+          GrEmplControlAdditive.SpecSkillLicenceEscNumDays := Rec.SpecSkillLicenceEscNumDays;
+
+          GrEmplControl.RESET;
+          GrEmplControl.SETRANGE(GrEmplControl."Employee No.",Rec."Employee No.");
+          GrEmplControl.SETRANGE(GrEmplControl.ProcessingType,GrEmplControl.ProcessingType::"Employee Property");
+          GrEmplControl.SETRANGE(GrEmplControl.PropertyType,GrEmplControl.PropertyType::Attachment);
+          GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyNo,Rec.PropertyNo);
+          GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyLineNo,Rec.PropertyLineNo);
+          GrEmplControlAdditive.AttachmentExisting := GrEmplControl.COUNT;
+
+          LbFlag := FALSE;
+          GrEmplControlAdditive1.RESET;
+          GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1."Employee No.",Rec."Employee No.");
+          GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1.PropertyType,GrEmplControlAdditive1.PropertyType::"Special Skill/Project");
+          GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1.SpecSkillLicenceType1,1,7);
+          IF GrEmplControlAdditive1.FIND('-') THEN BEGIN
+            REPEAT
+              IF GrEmplControlAdditive1.AttachmentExisting > 0 THEN BEGIN
+                LbFlag := TRUE;
+              END;
+            UNTIL GrEmplControlAdditive1.NEXT = 0;
+          END;
+          IF LbFlag THEN BEGIN
+            Rec.SpecSkillLicenceAttachExist := TRUE;
+            GrEmplControlAdditive.SpecSkillLicenceAttachExist := TRUE;
+
+            GrEmplControlAdditive1.RESET;
+            GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1."Employee No.",Rec."Employee No.");
+            GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1.PropertyType,GrEmplControlAdditive1.PropertyType::"Special Skill/Project");
+            GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1.SpecSkillLicenceType1,1,7);
+            IF GrEmplControlAdditive1.FIND('-') THEN BEGIN
+              REPEAT
+                IF GrEmplControlAdditive1."Line No." <> Rec."Line No." THEN BEGIN
+                  GrEmplControlAdditive1.SpecSkillLicenceAttachExist := TRUE;
+                  GrEmplControlAdditive1.MODIFY;
+                END;
+              UNTIL GrEmplControlAdditive1.NEXT = 0;
+            END;
+          END;
+          GrEmplControlAdditive.MODIFY(TRUE);
+        END;
+      END;
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE UpdateDeviating@1000000004();
+    VAR
+      LdFromDate@1000000000 : Date;
+    BEGIN
+      //UpdateDeviating
+
+      GrEmployee.RESET;
+      GrEmployee.SETRANGE(GrEmployee."Licence-Check",TRUE);
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          GrEmplControlAdditive.RESET;
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+            GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GrSetupTM.SpecSkillLicencePropertyNo);
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GrSetupTM.SpecSkillLicencePropertyLineNo);
+          IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+            REPEAT
+              IF (GrEmplControlAdditive."Employee No." <> Rec."Employee No.") AND
+                 (GrEmplControlAdditive."Line No." <> Rec."Line No.") THEN BEGIN
+                GrEmplControlAdditive.SpecSkillLicenceTolerance := '';
+                GrEmplControlAdditive.SpecSkillLicenceExceeding := '';
+                GrEmplControlAdditive.SpecSkillLicenceDeviating := FALSE;
+                GrEmplControlAdditive.MODIFY(TRUE);
+              END;
+            UNTIL GrEmplControlAdditive.NEXT = 0;
+          END;
+          GrEmplControlAdditive.RESET;
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+            GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GrSetupTM.SpecSkillLicencePropertyNo);
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GrSetupTM.SpecSkillLicencePropertyLineNo);
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceConfirmed,FALSE);
+          IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+            REPEAT
+              IF (GrEmplControlAdditive."Employee No." <> Rec."Employee No.") AND
+                 (GrEmplControlAdditive."Line No." <> Rec."Line No.") THEN BEGIN
+                IF GrEmplControlAdditive.DimensionFromDate <> 0D THEN BEGIN
+                  IF GrEmplControlAdditive.SpecSkillLicenceRemInfoDaysBef > 0 THEN BEGIN
+                    LdFromDate := GrEmplControlAdditive.DimensionFromDate - GrEmplControlAdditive.SpecSkillLicenceRemInfoDaysBef;
+                  END ELSE BEGIN
+                    LdFromDate := GrEmplControlAdditive.DimensionFromDate - GrSetupTM.SpecSkillLicenceRemInfoDaysBef;
+                  END;
+                  IF (LdFromDate <= TODAY) AND (TODAY <= GrEmplControlAdditive.DimensionFromDate) THEN BEGIN
+                    GrEmplControlAdditive.SpecSkillLicenceTolerance := GtDeviating;
+                    GrEmplControlAdditive.SpecSkillLicenceDeviating := TRUE;
+                  END;
+                  IF TODAY > GrEmplControlAdditive.DimensionFromDate THEN BEGIN
+                    GrEmplControlAdditive.SpecSkillLicenceExceeding := GtDeviating;
+                    GrEmplControlAdditive.SpecSkillLicenceDeviating := TRUE;
+                  END;
+                END;
+                GrEmplControlAdditive.MODIFY(TRUE);
+              END;
+            UNTIL GrEmplControlAdditive.NEXT = 0;
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+      IF (Rec."Employee No." <> '') AND (Rec."Line No." <> 0) THEN BEGIN
+        Rec.SpecSkillLicenceTolerance := '';
+        Rec.SpecSkillLicenceExceeding := '';
+        Rec.SpecSkillLicenceDeviating := FALSE;
+        IF Rec.DimensionFromDate <> 0D THEN BEGIN
+          IF Rec.SpecSkillLicenceRemInfoDaysBef > 0 THEN BEGIN
+            LdFromDate := Rec.DimensionFromDate - Rec.SpecSkillLicenceRemInfoDaysBef;
+          END ELSE BEGIN
+            LdFromDate := Rec.DimensionFromDate - GrSetupTM.SpecSkillLicenceRemInfoDaysBef;
+          END;
+          IF (LdFromDate <= TODAY) AND (TODAY <= Rec.DimensionFromDate) THEN BEGIN
+            Rec.SpecSkillLicenceTolerance := GtDeviating;
+            Rec.SpecSkillLicenceDeviating := TRUE;
+          END;
+          IF TODAY > Rec.DimensionFromDate THEN BEGIN
+            Rec.SpecSkillLicenceExceeding := GtDeviating;
+            Rec.SpecSkillLicenceDeviating := TRUE;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE FileDropped@1000000008(index@1000000000 : Integer;data@1000000001 : Text);
+    VAR
+      LoSource@1000000003 : 'EmplControl,EmplControlAdditive,SpecialProp,Application,Property';
+      LoRecPointer@1000000002 : 'EmplControl,EmplControlAdditive';
+      LbFlag@1000000004 : Boolean;
+    BEGIN
+      GrEmplControlAdditive1.RESET;
+      GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1."Employee No.",Rec."Employee No.");
+      GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1.PropertyType,GrEmplControlAdditive1.PropertyType::"Special Skill/Project");
+      GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1.SpecSkillLicenceType1,1,7);
+      IF GrEmplControlAdditive1.FIND('-') THEN BEGIN
+        REPEAT
+          GrEmplControlAdditive1.SpecSkillLicenceAttachExist := TRUE;
+          GrEmplControlAdditive1.MODIFY;
+        UNTIL GrEmplControlAdditive1.NEXT = 0;
+      END;
+      LoSource := LoSource::SpecialProp;
+      LoRecPointer := LoRecPointer::EmplControlAdditive;
+      //GuApplServices.FillDropZone(data,LoSource,LoRecPointer,GrEmplControl,Rec,GrEmplAppl,GrProperty,GoRelatedInformation);
+      GuApplServices.FillDropZoneJS(data,LoSource,LoRecPointer,GrEmplControl,Rec,GrEmplAppl,GrProperty,GoRelatedInformation);
+
+      GrEmplControlAdditive.RESET;
+      GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+      GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.ProcessingType,GrEmplControlAdditive.ProcessingType::"Employee Property");
+      GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+      GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceType1,1,7);
+      IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+        REPEAT
+          GrEmplControlAdditive.AttachmentExisting := 0;
+          GrEmplControlAdditive.MODIFY;
+          IF (GrEmplControlAdditive.PropertyType <> GrEmplControlAdditive.PropertyType::Attachment) AND
+             (GrEmplControlAdditive.PropertyType <> GrEmplControlAdditive.PropertyType::Template) THEN BEGIN
+            IF (GrEmplControlAdditive.PropertyNo <> '') AND (GrEmplControlAdditive.PropertyLineNo > 0 ) THEN BEGIN
+              GrEmplControl.RESET;
+              GrEmplControl.SETRANGE(GrEmplControl."Employee No.",Rec."Employee No.");
+              GrEmplControl.SETRANGE(GrEmplControl.ProcessingType,GrEmplControl.ProcessingType::"Employee Property");
+              GrEmplControl.SETRANGE(GrEmplControl.PropertyType,GrEmplControl.PropertyType::Attachment);
+              GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyNo,GrEmplControlAdditive.PropertyNo);
+              GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefPropertyLineNo,GrEmplControlAdditive.PropertyLineNo);
+              GrEmplControlAdditive.AttachmentExisting := GrEmplControl.COUNT;
+              GrEmplControlAdditive.MODIFY;
+            END;
+          END;
+        UNTIL GrEmplControlAdditive.NEXT = 0;
+      END;
+
+      LbFlag := FALSE;
+      GrEmplControlAdditive.RESET;
+      GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+      GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+      GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceType1,1,7);
+      IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+        REPEAT
+          IF GrEmplControlAdditive.AttachmentExisting > 0 THEN BEGIN
+            LbFlag := TRUE;
+          END;
+        UNTIL (GrEmplControlAdditive.NEXT = 0) OR LbFlag;
+      END;
+      GrEmplControlAdditive.RESET;
+      GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+      GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+      GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceType1,1,7);
+      IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+        REPEAT
+          IF LbFlag THEN BEGIN
+            GrEmplControlAdditive.SpecSkillLicenceAttachExist := TRUE;
+          END ELSE BEGIN
+            GrEmplControlAdditive.SpecSkillLicenceAttachExist := FALSE;
+          END;
+          GrEmplControlAdditive.MODIFY;
+        UNTIL GrEmplControlAdditive.NEXT = 0;
+      END;
+
+      CurrPage.UPDATE;
+    END;
+
+    EVENT AddIn@-1113500019::OnFileDropped@0(index@1000000001 : Integer;data@1000000000 : Text);
+    BEGIN
+      FileDropped(index, data);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

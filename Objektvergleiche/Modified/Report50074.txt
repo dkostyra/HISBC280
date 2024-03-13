@@ -1,0 +1,2262 @@
+OBJECT Report 50074 X 2 Excel2
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=X2Excel;
+               ENU=X2Excel];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  IF ExMapHeader."Pre-Processing Codeunit" <> 0 THEN
+                    CODEUNIT.RUN(ExMapHeader."Pre-Processing Codeunit");
+                END;
+
+    OnPostReport=VAR
+                   ExMap@60000 : Record 50018;
+                 BEGIN
+                   IF NOT bImport THEN BEGIN
+                     //
+                     ExcelBuf.CloseBook;
+
+                     ExcelBuf.OpenExcel;
+                     ExcelBuf.HideColumn(GetxColID(RecIDCol));
+                     HideColumns;
+                     //ExcelBuf.ProtectColumn('A');
+                     //ExcelBuf.
+                     {
+                     ExcelBuf.UpdateBookStream(;
+
+                     ExMap.SETRANGE("Report No.",ReportNo);
+                     ExMap.SETRANGE("Field Type",ExMap."Field Type"::Input);
+                       IF ExMap.FINDSET THEN REPEAT
+                         ExcelBuf.BorderAround(STRSUBSTNO('%1%2:%3%4',GetxColID(ExMap.Position),RowRangeSTart,GetxColID(ExMap.Position),RowRangeEnd));
+                       UNTIL ExMap.NEXT = 0;
+                     ExcelBuf.GiveUserControl;
+                     //
+                     }
+                   END ELSE BEGIN
+                     IF ExMapHeader."Post-Processing Codeunit" <> 0 THEN
+                       CODEUNIT.RUN(ExMapHeader."Post-Processing Codeunit");
+                   END;
+                 END;
+
+    UseRequestPage=Yes;
+  }
+  DATASET
+  {
+    { 60001;   ;DataItem;Integer             ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number)
+                                 WHERE(Number=CONST(1));
+               OnPreDataItem=VAR
+                               ImportReportNo@60000 : Integer;
+                               SelectedFileName@50000 : Text[250];
+                             BEGIN
+                               RecIDCol := GetRecIDCol;
+                               IF bImport THEN BEGIN
+                                 SelectedFileName := OpenFile('Excel Import','',2,'*.*',0);
+                                 //MyFileName := FileMgt.UploadFileSilent('C:\temp\X2Ex_tmp.xlsx');
+                                 MyFileName := FileMgt.UploadFileSilentToServerPath(SelectedFileName,'');
+                                 GetSheetsNames(MyFileName);
+                                 IF TempNameValueBuffer.FINDSET THEN
+                                   REPEAT
+                                     CLEAR(ExcelBuf);
+                                     ExcelBuf.DELETEALL;
+                                     ExcelBuf.OpenBook(MyFileName,TempNameValueBuffer.Value);
+                                     ExcelBuf.ReadSheet;
+                                     IF NOT ExMapHeader."Import Only" THEN BEGIN
+                                       ExcelBuf.GET(1,2);
+                                       EVALUATE(ImportReportNo,ExcelBuf."Cell Value as Text");
+                                       IF ImportReportNo <> ReportNo THEN
+                                         ERROR(TextErr03,ImportReportNo,ReportNo);
+                                       ImportFields;
+                                     END ELSE
+                                       ImportOnlyFields;
+                                     ExcelBuf.CloseBook;
+                                   UNTIL TempNameValueBuffer.NEXT = 0;
+                                 IF NOT FileMgt.DeleteServerFile(MyFileName) THEN
+                                   MESSAGE('Server File %1 could not be deleted',MyFileName);
+                               END ELSE BEGIN
+                                 Row := 6;
+                                 NextColumn := 1;
+                                 SetHeadlines;
+                                 RowRangeSTart := 1
+                               END;
+                               IF ((STRPOS(ExMapHeader."View Formula",'%1') <> 0) AND (ParameterValue = '')) THEN
+                                 ERROR('Bitte Parameterwert angeben');
+                               IF ((STRPOS(ExMapHeader."View Formula",'%5') <> 0) AND (DateFilterText = '')) THEN
+                                 ERROR('Bitte Datumsfilter angeben');
+                               PeriodFilterText := GetPeriodFilterText;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  RecRef@60000 : RecordRef;
+                                  FieldRef1@60001 : FieldRef;
+                                  FieldRef2@60002 : FieldRef;
+                                  FieldRef3@60003 : FieldRef;
+                                  FieldRef4@60009 : FieldRef;
+                                  FieldRefText1@60004 : Text[50];
+                                  FieldRefText2@60005 : Text[50];
+                                  FieldRefText3@60006 : Text[50];
+                                  FieldRefText4@60010 : Text[50];
+                                  f@60007 : Dialog;
+                                  CurrFieldRefText1@60008 : Text[50];
+                                  CurrFieldRefTextOld@60011 : Text[50];
+                                  MainRow@60012 : Integer;
+                                BEGIN
+                                  IF NOT bImport THEN BEGIN
+                                    GLOBALLANGUAGE(1033);
+                                    RecRef.OPEN(ExMapHeader."Main Table No.");
+                                    RecRef.SETVIEW(STRSUBSTNO(ExMapHeader."View Formula",ParameterValue,'','','','',DateFilterText,PeriodFilterText));
+                                    IF ExMapHeader."Key Index" <> 0 THEN
+                                      RecRef.CURRENTKEYINDEX(ExMapHeader."Key Index");
+                                    GLOBALLANGUAGE(1031);
+                                    IF RecRef.FINDSET THEN BEGIN
+
+                                      GLOBALLANGUAGE(1033);
+                                      IF ExMapHeader."Main Field No." <> 0 THEN BEGIN
+                                        FieldRef1 := RecRef.FIELD(ExMapHeader."Main Field No.");
+                                        FieldRefText1 := FORMAT(FieldRef1.VALUE);
+                                      END;
+                                      IF ExMapHeader."Main Field 2 No." <> 0 THEN BEGIN
+                                        FieldRef2 := RecRef.FIELD(ExMapHeader."Main Field 2 No.");
+                                        FieldRefText2 := FORMAT(FieldRef2.VALUE);
+                                      END;
+                                      IF ExMapHeader."Main Field 3 No." <> 0 THEN BEGIN
+                                        FieldRef3 := RecRef.FIELD(ExMapHeader."Main Field 3 No.");
+                                        FieldRefText3 := FORMAT(FieldRef3.VALUE);
+                                      END;
+                                      IF ExMapHeader."Main Field 4 No." <> 0 THEN BEGIN
+                                        FieldRef4 := RecRef.FIELD(ExMapHeader."Main Field 4 No.");
+                                        FieldRefText4 := FORMAT(FieldRef4.VALUE);
+                                      END;
+                                      GLOBALLANGUAGE(1031);
+                                      IF ExMapHeader."New Tab Main Field Ref." <> 0 THEN BEGIN
+                                        IF ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field No." THEN
+                                          CurrFieldRefTextOld := FieldRefText1;
+                                        IF ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 2 No." THEN
+                                          CurrFieldRefTextOld := FieldRefText2;
+                                        IF ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 3 No." THEN
+                                          CurrFieldRefTextOld := FieldRefText3;
+                                        IF ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 4 No." THEN
+                                          CurrFieldRefTextOld := FieldRefText4;
+                                        CurrFieldRefText1 := CurrFieldRefTextOld;
+                                      END ELSE BEGIN
+                                        CurrFieldRefText1 := FieldRefText1;
+                                        CurrFieldRefTextOld := FieldRefText1;
+                                      END;
+                                      f.OPEN('Daten werden exportiert: Zeile #######1# Spalte #######2#');
+                                      InsertHeader;
+                                      Row := 6;
+                                      REPEAT
+                                        Row += 1;
+                                        MainRow := Row;
+                                        NextColumn := 1;
+                                        GLOBALLANGUAGE(1033);
+                                        IF ExMapHeader."Main Field No." <> 0 THEN BEGIN
+                                          FieldRef1 := RecRef.FIELD(ExMapHeader."Main Field No.");
+                                          FieldRefText1 := FORMAT(FieldRef1.VALUE);
+                                        END;
+                                        IF ExMapHeader."Main Field 2 No." <> 0 THEN BEGIN
+                                          FieldRef2 := RecRef.FIELD(ExMapHeader."Main Field 2 No.");
+                                          FieldRefText2 := FORMAT(FieldRef2.VALUE);
+                                        END;
+                                        IF ExMapHeader."Main Field 3 No." <> 0 THEN BEGIN
+                                          FieldRef3 := RecRef.FIELD(ExMapHeader."Main Field 3 No.");
+                                          FieldRefText3 := FORMAT(FieldRef3.VALUE);
+                                        END;
+                                        IF ExMapHeader."Main Field 4 No." <> 0 THEN BEGIN
+                                          FieldRef4 := RecRef.FIELD(ExMapHeader."Main Field 4 No.");
+                                          FieldRefText4 := FORMAT(FieldRef4.VALUE);
+                                        END;
+                                        GLOBALLANGUAGE(1031);
+
+
+                                        IF ExMapHeader."New Tab Main Field Ref." <> 0 THEN BEGIN
+                                          IF ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field No." THEN
+                                            CurrFieldRefTextOld := FieldRefText1;
+                                          IF ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 2 No." THEN
+                                            CurrFieldRefTextOld := FieldRefText2;
+                                          IF ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 3 No." THEN
+                                            CurrFieldRefTextOld := FieldRefText3;
+                                          IF ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 4 No." THEN
+                                            CurrFieldRefTextOld := FieldRefText4;
+                                        END ELSE BEGIN
+                                          CurrFieldRefTextOld := FieldRefText1;
+                                        END;
+                                        IF CurrFieldRefText1 <> CurrFieldRefTextOld THEN BEGIN
+                                          IF ExMapHeader."New Tab per Record" THEN BEGIN
+                                            AddTotals;
+                                            ExcelBuf.AddNewSheet(CurrFieldRefText1);
+                                            CurrFieldRefText1 := CurrFieldRefTextOld;
+                                            ExcelBuf.DELETEALL;
+                                            Row := 6;
+                                            InsertHeader;
+                                            bHeadline := TRUE;
+                                            EnterCellMapped(Row,NextColumn,FieldRefText1,FieldRefText2,FieldRefText3,FieldRefText4,TRUE,FALSE,FALSE,0);
+                                            bHeadline := FALSE;
+                                            Row +=1;
+                                            MainRow := Row;
+                                          END;
+                                        END;
+                                        EnterCellMapped(Row,NextColumn,FieldRefText1,FieldRefText2,FieldRefText3,FieldRefText4,FALSE,FALSE,FALSE,0);
+                                        WriteKeys(Row,RecRef.RECORDID);
+                                        f.UPDATE(1,Row);
+                                        f.UPDATE(2,NextColumn);
+                                        IF ExMapHeader."Detail Table No." <> 0 THEN BEGIN
+                                          Row +=1;
+                                          IF InsertMappedDetails(NextColumn,Row,FALSE,FieldRefText1,FieldRefText2,FieldRefText3,FieldRefText4,ExMapHeader."Detail Table No.",MainRow) THEN
+                                            Row +=1;
+                                        END;
+                                      UNTIL RecRef.NEXT = 0;
+                                      RowRangeEnd := Row;
+                                      AddTotals;
+                                      IF ExMapHeader."New Tab per Record" THEN
+                                        ExcelBuf.AddNewSheet(CurrFieldRefText1)
+                                      ELSE
+                                        ExcelBuf.AddNewSheet(ExMapHeader.Description);
+                                      f.CLOSE;
+                                    END ELSE
+                                      ERROR(TextErr04,RecRef.GETFILTERS);
+                                  END;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   bShowDateFilter := TRUE;
+                   bShowParameter := FALSE;
+                   //IF ExMapHeader."Date Filter Field No." <> 0 THEN
+                   //  bShowDateFilter := TRUE;
+                   DateFilterValueCaption := txtDateFilter;
+                   IF ExMapHeader."Parameter Field No." <> 0 THEN
+                     bShowParameter := TRUE;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 60000;   ;Container ;
+                  Name=Parameter;
+                  ContainerType=ContentArea }
+
+      { 60003;1  ;Group     ;
+                  Name=Parameters;
+                  CaptionML=[DEU=Parameter;
+                             ENU=Parameters];
+                  Visible=TRUE;
+                  GroupType=Group }
+
+      { 60001;2  ;Field     ;
+                  Name=Parameter Value;
+                  CaptionML=[DEU=Parameter Wert;
+                             ENU=Parameter Value];
+                  SourceExpr=ParameterValue;
+                  CaptionClass='1,5,,'+ParameterValueCaption;
+                  Visible=bShowParameter;
+                  OnLookup=VAR
+                             RecRef@60002 : RecordRef;
+                             VarRecRef@60001 : Variant;
+                             FldRef@60000 : FieldRef;
+                           BEGIN
+                             RecRef.OPEN(ExMapHeader."Main Table No.");
+                             VarRecRef := RecRef;
+
+                             IF PAGE.RUNMODAL(0,VarRecRef) = ACTION::LookupOK THEN BEGIN
+                               GLOBALLANGUAGE(1033);
+                               RecRef := VarRecRef;
+                               FldRef := RecRef.FIELD(ExMapHeader."Parameter Field No.");
+                               ParameterValue := FORMAT(FldRef.VALUE);
+                               GLOBALLANGUAGE(1031);
+                             END;
+                           END;
+                            }
+
+      { 60002;2  ;Field     ;
+                  Name=Date Filter Text;
+                  CaptionML=[DEU=Datumsfilter Text;
+                             ENU=Date Filter Text];
+                  SourceExpr=DateFilterText;
+                  CaptionClass='1,5,,'+DateFilterValueCaption;
+                  Visible=bShowDateFilter }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      ColumnValuesDisplayed@60005 : ARRAY [10,10] OF Decimal;
+      ColumnTextDisplayed@60004 : ARRAY [10,10] OF Text;
+      EvalTemplateCode@60003 : Code[20];
+      i@60002 : Integer;
+      j@60001 : Integer;
+      EvalTemplate@60000 : Record 5025985;
+      ExcelBuf@60007 : TEMPORARY Record 370;
+      Row@60006 : Integer;
+      NextColumn@60008 : Integer;
+      C_KVS_ValuePercTxt@60010 : TextConst 'DEU=%1%;ENU=%1%';
+      tNumFormat@60009 : TextConst 'DEU=#,##0.00;ENU=#,##0.00';
+      NextLineNo@50000 : Integer;
+      bHeadline@60011 : Boolean;
+      MainTableNo@60012 : Integer;
+      MainFieldNo@60013 : Integer;
+      ReportNo@60014 : Integer;
+      ExMapHeader@60015 : Record 50017;
+      RowRangeSTart@60016 : Integer;
+      RowRangeEnd@60017 : Integer;
+      bImport@60018 : Boolean;
+      MyFileName@60020 : Text[250];
+      tIntFormat@60028 : TextConst 'DEU=#0;ENU=#0';
+      Text003@60027 : TextConst 'DEU=Textdateien (*.txt)|*.txt|Alle Dateien (*.*)|*.*;ENU=Text Files (*.txt)|*.txt|All Files (*.*)|*.*';
+      Text004@60026 : TextConst 'DEU=Microsoft Excel-Dateien (*.xl*)|*.xl*|Alle Dateien (*.*)|*.*;ENU=Microsoft Excel Files (*.xl*)|*.xl*|All Files (*.*)|*.*';
+      Text005@60025 : TextConst 'DEU=Word-Dokumente (*.doc)|*.doc|Alle Dateien (*.*)|*.*;ENU=Word Documents (*.doc)|*.doc|All Files (*.*)|*.*';
+      Text006@60024 : TextConst 'DEU=XML-Dateien (*.xml)|*.xml|Alle Dateien (*.*)|*.*;ENU=XML files (*.xml)|*.xml|All Files (*.*)|*.*';
+      Text007@60023 : TextConst 'DEU=HTM-Dateien (*.htm)|*.htm|Alle Dateien (*.*)|*.*;ENU=HTM files (*.htm)|*.htm|All Files (*.*)|*.*';
+      Text008@60022 : TextConst 'DEU=XML-Schemadateien (*.xsd)|*.xsd|Alle Dateien (*.*)|*.*;ENU=XML Schema Files (*.xsd)|*.xsd|All Files (*.*)|*.*';
+      Text009@60021 : TextConst 'DEU=XSL-Transformationsdateien(*.xslt)|*.xslt|Alle Dateien (*.*)|*.*;ENU=XSL Transform Files(*.xslt)|*.xslt|All Files (*.*)|*.*';
+      TextErr01@60029 : TextConst 'DEU=Hauptfeld %1 konnte im Excel Sheet nicht gefunden werden.;ENU=Main Field %1 was not found in Excel Sheet.';
+      ParameterValue@60030 : Text[50];
+      ParameterValueCaption@60031 : Text[100];
+      DateFilterText@60032 : Text[50];
+      DateFilterValueCaption@60033 : Text[100];
+      TextErr02@60034 : TextConst 'DEU=Import Referenz Fehler: Es wurden mehrere Datens„tze in der Ansicht %1 von Tabelle %2 gefunden;ENU=Import Reference Error: There are multiple records found in view %1 of Table %2';
+      PeriodFilterText@60045 : Text[30];
+      bShowParameter@60035 : Boolean INDATASET;
+      bShowDateFilter@60036 : Boolean INDATASET;
+      TextMes01@60037 : TextConst 'DEU=Warnung: Fr das Input Feld von Tabelle %2 mit dem Filter %1 gibt es mehrere Datens„tze. Ein Import wird nicht m”glich sein.;ENU=Warning: There are multiple Records for Input Field of Table %2 in View %1';
+      TempNameValueBuffer@60038 : TEMPORARY Record 823;
+      TextErr03@60039 : TextConst 'DEU=Die zu importierende Datei geh”rt zu Report %1 und kann nicht mit Report %2 importiert werden.;ENU=The File you want to import is assigned to Report %1. It is not possible to import with Report %2';
+      NoOfChangedFields@60040 : Integer;
+      TextErr04@60044 : TextConst 'DEU=Es wurden keine Daten im Filter %1 gefunden.;ENU=No records found in Filter %1';
+      Text010@60041 : TextConst 'DEU=Es wurden %1 ge„nderte Werte importiert.;ENU=%1 imported Values changed.';
+      RecIDCol@60042 : Integer;
+      txtDateFilter@60043 : TextConst 'DEU=Datumsfilter;ENU=Date Filter';
+      FieldClass@50001 : Text[30];
+      FileMgt@50002 : Codeunit 419;
+      NoOfDeletedrecords@50003 : Integer;
+
+    LOCAL PROCEDURE SetHeadlines@60001();
+    VAR
+      k@60000 : Integer;
+      JobEvalTemplLine@60001 : Record 5025987;
+    BEGIN
+      IF NOT bImport THEN BEGIN
+        bHeadline := TRUE;
+        EnterCellMapped(Row,NextColumn,'','','','',TRUE,FALSE,FALSE,1);
+        bHeadline := FALSE;
+      END;
+    END;
+
+    LOCAL PROCEDURE EnterCell@3(RowNo@1000 : Integer;VAR ColumnNo@1001 : Integer;CellValue@1002 : Text[250];Bold@1003 : Boolean;Itallic@60000 : Boolean;UnderLine@1004 : Boolean;CellType@60001 : 'Number,Text,Date,Time';NumberFormat@60002 : Text[30]);
+    BEGIN
+
+      ExcelBuf.INIT;
+      ExcelBuf.VALIDATE("Row No.",RowNo);
+      ExcelBuf.VALIDATE("Column No.",ColumnNo);
+      ExcelBuf."Cell Value as Text" := CellValue;
+      ExcelBuf.Formula := '';
+      ExcelBuf.Bold := Bold;
+      ExcelBuf.Underline := UnderLine;
+      ExcelBuf.Italic := Itallic;
+      IF CellType = CellType::Number THEN
+        ExcelBuf.NumberFormat := NumberFormat;
+      ExcelBuf."Cell Type" := CellType;
+      ExcelBuf.INSERT;
+      ColumnNo +=1;
+    END;
+
+    LOCAL PROCEDURE EnterCellMapped@60008(RowNo@60006 : Integer;VAR ColumnNo@60005 : Integer;pKey1@60004 : Text[250];pKey2@60007 : Text[250];pKey3@60008 : Text[250];pKey4@60009 : Text[250];Bold@60003 : Boolean;Itallic@60002 : Boolean;UnderLine@60001 : Boolean;CellType@60000 : 'Number,Text,Date,Time');
+    BEGIN
+      IF bHeadline THEN
+        InsertMappedField(ColumnNo,Row,TRUE,pKey1,pKey2,pKey3,pKey4)
+      ELSE
+        InsertMappedField(ColumnNo,Row,FALSE,pKey1,pKey2,pKey3,pKey4);
+    END;
+
+    LOCAL PROCEDURE EnterFormula@8(RowNo@1000 : Integer;VAR ColumnNo@1001 : Integer;CellValue@1002 : Text[250];Bold@1005 : Boolean;UnderLine@1006 : Boolean;NumberFormat@1003 : Text[30]);
+    BEGIN
+      ExcelBuf.INIT;
+      ExcelBuf.VALIDATE("Row No.",RowNo);
+      ExcelBuf.VALIDATE("Column No.",ColumnNo);
+      ExcelBuf."Cell Value as Text" := '';
+      ExcelBuf.Formula := CellValue; // is converted to formula later.
+      ExcelBuf.Bold := Bold;
+      ExcelBuf.Underline := UnderLine;
+      ExcelBuf.NumberFormat := NumberFormat;
+      ExcelBuf.INSERT;
+      ColumnNo += 1;
+    END;
+
+    LOCAL PROCEDURE EnterFormulaMapped@60007(RowNo@1000 : Integer;VAR ColumnNo@1001 : Integer;pKey1@1002 : Text[250];pKey2@60000 : Text[250];pKey3@60001 : Text[250];pKey4@60002 : Text[250];Bold@1005 : Boolean;UnderLine@1006 : Boolean;NumberFormat@1003 : Text[30]);
+    BEGIN
+      IF bHeadline THEN
+        InsertMappedField(ColumnNo,Row,TRUE,pKey1,pKey2,pKey3,pKey4)
+      ELSE
+        InsertMappedField(ColumnNo,Row,FALSE,pKey1,pKey2,pKey3,pKey4);
+    END;
+
+    LOCAL PROCEDURE GetxColID@60004(pColumn@60000 : Integer) pXColID : Text[10];
+    VAR
+      x@60005 : Integer;
+      i@60004 : Integer;
+      y@60003 : Integer;
+      c@60002 : Char;
+      t@60001 : Text[30];
+    BEGIN
+      pXColID := '';
+      x := pColumn;
+      WHILE x > 26 DO BEGIN
+        y := x MOD 26;
+        IF y = 0 THEN
+          y := 26;
+        c := 64 + y;
+        i := i + 1;
+        t[i] := c;
+        x := (x - y) DIV 26;
+      END;
+      IF x > 0 THEN BEGIN
+        c := 64 + x;
+        i := i + 1;
+        t[i] := c;
+      END;
+      FOR x := 1 TO i DO
+        pXColID[x] := t[1 + i - x];
+    END;
+
+    LOCAL PROCEDURE InsertMappedField@60006(VAR pColumnNo@60000 : Integer;pRowNo@60001 : Integer;bHeadline@60003 : Boolean;pKey1@60009 : Text[250];pKey2@60010 : Text[250];pKey3@60011 : Text[250];pKey4@60013 : Text[250]) : Boolean;
+    VAR
+      ExMap@60002 : Record 50018;
+      RecRef@60004 : RecordRef;
+      FieldRef@60005 : FieldRef;
+      FieldType@60006 : Text[30];
+      OldPos@60007 : Integer;
+      Dif@60008 : Integer;
+      SwitchLanguage@60012 : Boolean;
+      RefRecRef@60014 : RecordRef;
+      RefFieldRef1@60015 : FieldRef;
+      RefFieldRef2@60016 : FieldRef;
+      RefFieldRef3@60017 : FieldRef;
+      RefFieldRef4@60018 : FieldRef;
+      RefExMap@60019 : Record 50018;
+      TempExMap@60024 : Record 50018;
+      tKey1@60023 : Text[250];
+      tKey2@60022 : Text[250];
+      tKey3@60021 : Text[250];
+      tKey4@60020 : Text[250];
+      tKey5@60028 : Text[250];
+      lDec@60025 : Decimal;
+      lInt@60026 : Integer;
+      lBool@50000 : Boolean;
+      KeyWritten@60027 : Boolean;
+      RelatedToDetail@60029 : Boolean;
+    BEGIN
+      ExMap.RESET;
+      ExMap.SETRANGE("Report No.",ReportNo);
+      IF ExMap.FINDSET THEN BEGIN
+        REPEAT
+            SwitchLanguage := FALSE;
+            IF (ExMap."Source Table No." = ExMapHeader."Main Table No.") AND
+               ((ExMap."Source Field No." = ExMapHeader."Main Field No.") OR
+               (ExMap."Source Field No." = ExMapHeader."Main Field 2 No.") OR
+               (ExMap."Source Field No." = ExMapHeader."Main Field 3 No.") OR
+               (ExMap."Source Field No." = ExMapHeader."Main Field 4 No.")) THEN
+              SwitchLanguage := TRUE;
+
+            IF SwitchLanguage THEN
+              GLOBALLANGUAGE(1033)
+            ELSE
+              GLOBALLANGUAGE(1031);
+            pColumnNo := ExMap.Position;
+
+            IF bHeadline THEN BEGIN
+              EnterCell(pRowNo,pColumnNo,ExMap.Headline,TRUE,FALSE,FALSE,1,'');
+            END ELSE BEGIN
+              IF ExMapHeader."Detail Table No." <> ExMap."Source Table No." THEN BEGIN
+              CASE ExMap."Field Type" OF
+                ExMap."Field Type"::Export:
+                  BEGIN
+                    RelatedToDetail := IsRelatedToDetail(ExMap);
+                    IF NOT RelatedToDetail THEN
+                      IF ExMap."Related to Position" <> 0 THEN BEGIN
+                        TempExMap := ExMap;
+                        tKey1 := pKey1;
+                        tKey2 := pKey2;
+                        tKey3 := pKey3;
+                        tKey4 := pKey4;
+                        GetKeysForRefRec(tKey1,tKey2,tKey3,tKey4,tKey5,TempExMap);
+                        RecRef.OPEN(ExMap."Source Table No.");
+                        RecRef.SETVIEW(STRSUBSTNO(ExMap."View Formula",tKey1,tKey2,tKey3,tKey4,tKey5,DateFilterText,PeriodFilterText));
+                      END ELSE BEGIN
+                        RecRef.OPEN(ExMap."Source Table No.");
+                        RecRef.SETVIEW(STRSUBSTNO(ExMap."View Formula",pKey1,pKey2,pKey3,pKey4,'',DateFilterText,PeriodFilterText));
+                      END;
+                    IF NOT RelatedToDetail THEN
+                      IF NOT RecRef.ISEMPTY THEN BEGIN
+                        IF ExMap."Find last Record" THEN
+                          RecRef.FINDLAST
+                        ELSE
+                          RecRef.FINDFIRST;
+                        IF ExMap.Count THEN
+                          EnterCell(pRowNo,pColumnNo,FORMAT(RecRef.COUNT),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tIntFormat)
+                        ELSE BEGIN
+                          FieldRef := RecRef.FIELD(ExMap."Source Field No.");
+                          FieldType := FORMAT(FieldRef.TYPE);
+                          FieldClass := FORMAT(FieldRef.CLASS);
+                          IF FieldClass = 'FlowField' THEN
+                            FieldRef.CALCFIELD;
+                          IF FieldType = 'Integer' THEN BEGIN
+                            IF ExMap."Source Table No." <> ExMapHeader."Detail Table No." THEN
+                              FieldRef.CALCSUM;
+                            IF ExMap."Change Sign" THEN BEGIN
+                              lInt := FieldRef.VALUE;
+                              lInt := lInt * (-1);
+                              EnterCell(pRowNo,pColumnNo,FORMAT(lInt),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tIntFormat);
+                            END ELSE
+                              EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tIntFormat);
+                          END;
+                          IF FieldType = 'Decimal' THEN BEGIN
+                            IF ExMap."Source Table No." <> ExMapHeader."Detail Table No." THEN
+                              FieldRef.CALCSUM;
+                            IF ExMap."Change Sign" THEN BEGIN
+                              lDec := FieldRef.VALUE;
+                              lDec := lDec * (-1);
+                              EnterCell(pRowNo,pColumnNo,FORMAT(lDec),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tNumFormat)
+                            END ELSE
+                              EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tNumFormat);
+                          END;
+                          IF FieldType IN ['Code','Text','Option'] THEN
+                            EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,1,'');
+                          IF FieldType IN ['Date','DateTime'] THEN
+                            EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,2,'');
+                          IF FieldType = 'Boolean' THEN BEGIN
+                            lBool := FieldRef.VALUE;
+                            IF ExMap."Change Sign" THEN
+                              lBool := NOT lBool;
+                            EnterCell(pRowNo,pColumnNo,FORMAT(lBool),ExMap.Bold,ExMap.Itallic,ExMap.Underline,1,'');
+                          END;
+                        END;
+                      END ELSE
+                        pColumnNo += 1;
+                      RecRef.CLOSE;
+                    END;
+                  ExMap."Field Type"::Input:
+                    BEGIN
+                      IF ExMap."Source Field No." <> 0 THEN BEGIN
+                        IF ExMap."Related to Position" <> 0 THEN BEGIN
+                          TempExMap := ExMap;
+                          tKey1 := pKey1;
+                          tKey2 := pKey2;
+                          tKey3 := pKey3;
+                          tKey4 := pKey4;
+                          GetKeysForRefRec(tKey1,tKey2,tKey3,tKey4,tKey5,TempExMap);
+                          RecRef.OPEN(ExMap."Source Table No.");
+                          RecRef.SETVIEW(STRSUBSTNO(ExMap."View Formula",tKey1,tKey2,tKey3,tKey4,tKey5,DateFilterText,PeriodFilterText));
+                        END ELSE BEGIN
+                          RecRef.OPEN(ExMap."Source Table No.");
+                          RecRef.SETVIEW(STRSUBSTNO(ExMap."View Formula",pKey1,pKey2,pKey3,pKey4,'',DateFilterText,PeriodFilterText));
+                        END;
+                        IF NOT RecRef.ISEMPTY THEN BEGIN
+                          IF ExMap."Find last Record" THEN
+                            RecRef.FINDLAST
+                          ELSE
+                            RecRef.FINDFIRST;
+                          FieldRef := RecRef.FIELD(ExMap."Source Field No.");
+                          FieldType := FORMAT(FieldRef.TYPE);
+                          FieldClass := FORMAT(FieldRef.CLASS);
+                          IF FieldClass = 'FlowField' THEN
+                            FieldRef.CALCFIELD;
+                          IF FieldType = 'Integer' THEN BEGIN
+                            IF ExMap."Source Table No." <> ExMapHeader."Detail Table No." THEN
+                              FieldRef.CALCSUM;
+                            IF ExMap."Change Sign" THEN BEGIN
+                              lInt := FieldRef.VALUE;
+                              lInt := lInt * (-1);
+                              EnterCell(pRowNo,pColumnNo,FORMAT(lInt),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tIntFormat);
+                            END ELSE
+                              EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tIntFormat);
+                          END;
+                          IF FieldType = 'Decimal' THEN BEGIN
+                            IF ExMap."Source Table No." <> ExMapHeader."Detail Table No." THEN
+                              FieldRef.CALCSUM;
+                            IF ExMap."Change Sign" THEN BEGIN
+                              lDec := FieldRef.VALUE;
+                              lDec := lDec * (-1);
+                              EnterCell(pRowNo,pColumnNo,FORMAT(lDec),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tNumFormat)
+                            END ELSE
+                              EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tNumFormat);
+                          END;
+                          IF FieldType IN ['Code','Text','Option'] THEN
+                            EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,1,'');
+                          IF FieldType IN ['Date','DateTime'] THEN
+                            EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,2,'');
+                          IF FieldType = 'Boolean' THEN BEGIN
+                            lBool := FieldRef.VALUE;
+                            IF ExMap."Change Sign" THEN
+                              lBool := NOT lBool;
+                            EnterCell(pRowNo,pColumnNo,FORMAT(lBool),ExMap.Bold,ExMap.Itallic,ExMap.Underline,1,'');
+                          END;
+                        END ELSE
+                          pColumnNo += 1;
+                        RecRef.CLOSE;
+                      END ELSE
+                        EnterCell(pRowNo,pColumnNo,'',ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,'');
+                    END;
+
+                  ExMap."Field Type"::Formula:
+                    BEGIN
+                      EnterFormula(pRowNo,pColumnNo,FORMAT(STRSUBSTNO(ExMap.Formula,pRowNo)),ExMap.Bold,ExMap.Underline,tNumFormat);
+                    END;
+                END; //CASE
+              END;
+            END;
+          UNTIL (ExMap.NEXT = 0);
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE InsertMappedDetails@60002(VAR pColumnNo@60000 : Integer;VAR pRowNo@60001 : Integer;bHeadline@60003 : Boolean;pKey1@60009 : Text[250];pKey2@60010 : Text[250];pKey3@60011 : Text[250];pKey4@60013 : Text[250];pSourceTable@60027 : Integer;MainRowNo@60034 : Integer) : Boolean;
+    VAR
+      ExMap@60002 : Record 50018;
+      RecRef@60004 : RecordRef;
+      FieldRef@60005 : FieldRef;
+      FieldType@60006 : Text[30];
+      OldPos@60007 : Integer;
+      Dif@60008 : Integer;
+      SwitchLanguage@60012 : Boolean;
+      RefRecRef@60014 : RecordRef;
+      RefFieldRef1@60015 : FieldRef;
+      RefFieldRef2@60016 : FieldRef;
+      RefFieldRef3@60017 : FieldRef;
+      RefFieldRef4@60018 : FieldRef;
+      RefExMap@60019 : Record 50018;
+      TempExMap@60024 : Record 50018;
+      tKey1@60023 : Text[250];
+      tKey2@60022 : Text[250];
+      tKey3@60021 : Text[250];
+      tKey4@60020 : Text[250];
+      tKey5@60032 : Text[250];
+      lDec@60025 : Decimal;
+      lInt@60026 : Integer;
+      BeginRowNo@60028 : Integer;
+      WrittenKeyRow@60029 : Integer;
+      bKeysWritten@60030 : Boolean;
+      bFormulaWritten@60031 : Boolean;
+      bDetailsWritten@60033 : Boolean;
+      lBool@50000 : Boolean;
+    BEGIN
+      BeginRowNo := pRowNo;
+      ExMap.  RESET;
+      ExMap.SETRANGE("Report No.",ReportNo);
+      ExMap.SETRANGE("Source Table No.",pSourceTable);
+      ExMap.SETFILTER("Field Type",'<>%1',ExMap."Field Type"::Formula);
+      bDetailsWritten := FALSE;
+      IF ExMap.FINDSET THEN BEGIN
+        REPEAT
+          IF (ExMap."Source Table No." = pSourceTable) THEN BEGIN  //
+            SwitchLanguage := FALSE;
+            IF (ExMap."Source Table No." = ExMapHeader."Main Table No.") AND
+               ((ExMap."Source Field No." = ExMapHeader."Main Field No.") OR
+               (ExMap."Source Field No." = ExMapHeader."Main Field 2 No.") OR
+               (ExMap."Source Field No." = ExMapHeader."Main Field 3 No.") OR
+               (ExMap."Source Field No." = ExMapHeader."Main Field 4 No.")) THEN
+              SwitchLanguage := TRUE;
+
+            IF SwitchLanguage THEN
+              GLOBALLANGUAGE(1033)
+            ELSE
+              GLOBALLANGUAGE(1031);
+            pColumnNo := ExMap.Position;
+
+            IF bHeadline THEN BEGIN
+              EnterCell(pRowNo,pColumnNo,ExMap.Headline,TRUE,FALSE,FALSE,1,'');
+            END ELSE BEGIN
+              CASE ExMap."Field Type" OF
+                ExMap."Field Type"::Export:
+                  BEGIN
+                    IF ExMap."Related to Position" <> 0 THEN BEGIN
+                      TempExMap := ExMap;
+                      tKey1 := pKey1;
+                      tKey2 := pKey2;
+                      tKey3 := pKey3;
+                      tKey4 := pKey4;
+                      GetKeysForRefRec(tKey1,tKey2,tKey3,tKey4,tKey5,TempExMap);
+                      RecRef.OPEN(ExMap."Source Table No.");
+                      RecRef.SETVIEW(STRSUBSTNO(ExMap."View Formula",tKey1,tKey2,tKey3,tKey4,tKey5,DateFilterText,PeriodFilterText));
+                    END ELSE BEGIN
+                      RecRef.OPEN(ExMap."Source Table No.");
+                      RecRef.SETVIEW(STRSUBSTNO(ExMap."View Formula",pKey1,pKey2,pKey3,pKey4,'',DateFilterText,PeriodFilterText));
+                    END;
+                    IF NOT RecRef.ISEMPTY THEN BEGIN
+                      RecRef.FINDSET;
+                      REPEAT
+                        IF (bKeysWritten = FALSE) THEN BEGIN
+                          WriteKeys(pRowNo,RecRef.RECORDID);
+                          WriteFormula(ExMap,pRowNo,MainRowNo,MainRowNo+1,MainRowNo + RecRef.COUNT);
+                          WriteFieldsRelatedToDetail(RecRef,ExMap,pRowNo);
+                          WrittenKeyRow := pRowNo;
+                        END;
+                        FieldRef := RecRef.FIELD(ExMap."Source Field No.");
+                        FieldType := FORMAT(FieldRef.TYPE);
+                        FieldClass := FORMAT(FieldRef.CLASS);
+                        IF FieldClass = 'FlowField' THEN
+                          FieldRef.CALCFIELD;
+
+                        IF FieldType = 'Integer' THEN BEGIN
+                          IF ExMap."Change Sign" THEN BEGIN
+                            lInt := FieldRef.VALUE;
+                            lInt := lInt * (-1);
+                            EnterCell(pRowNo,pColumnNo,FORMAT(lInt),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tIntFormat);
+                          END ELSE
+                            EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tIntFormat);
+                        END;
+                        IF FieldType = 'Decimal' THEN BEGIN
+                          IF ExMap."Change Sign" THEN BEGIN
+                            lDec := FieldRef.VALUE;
+                            lDec := lDec * (-1);
+                            EnterCell(pRowNo,pColumnNo,FORMAT(lDec),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tNumFormat)
+                          END ELSE
+                            EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tNumFormat);
+                        END;
+                        IF FieldType IN ['Code','Text','Option'] THEN
+                          EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,1,'');
+                        IF FieldType IN ['Date','DateTime'] THEN
+                          EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,2,'');
+                        IF FieldType = 'Boolean' THEN BEGIN
+                          lBool := FieldRef.VALUE;
+                          IF ExMap."Change Sign" THEN
+                            lBool := NOT lBool;
+                          EnterCell(pRowNo,pColumnNo,FORMAT(lBool),ExMap.Bold,ExMap.Itallic,ExMap.Underline,1,'');
+                        END;
+                        pRowNo += 1;
+                        pColumnNo -= 1;
+                      UNTIL RecRef.NEXT = 0;
+                      IF ExMap."Add Totals" THEN BEGIN
+                        EnterFormula(MainRowNo,pColumnNo,STRSUBSTNO('SUM(%1%2:%3%4)',GetxColID(pColumnNo),BeginRowNo,GetxColID(pColumnNo),pRowNo-1),TRUE,FALSE,tNumFormat);
+                      END;
+                      bKeysWritten := TRUE;
+                      IF ExMap.NEXT <> 0 THEN BEGIN
+                        pRowNo := BeginRowNo;
+                        ExMap.NEXT(-1);
+                      END;
+                    END ELSE
+                      pColumnNo += 1;
+
+                    RecRef.CLOSE;
+                  END;
+                ExMap."Field Type"::Input:
+                  BEGIN
+                    IF ExMap."Source Field No." <> 0 THEN BEGIN
+                      IF ExMap."Related to Position" <> 0 THEN BEGIN
+                        TempExMap := ExMap;
+                        tKey1 := pKey1;
+                        tKey2 := pKey2;
+                        tKey3 := pKey3;
+                        tKey4 := pKey4;
+                        GetKeysForRefRec(tKey1,tKey2,tKey3,tKey4,tKey5,TempExMap);
+                        RecRef.OPEN(ExMap."Source Table No.");
+                        RecRef.SETVIEW(STRSUBSTNO(ExMap."View Formula",tKey1,tKey2,tKey3,tKey4,tKey5,DateFilterText,PeriodFilterText));
+                      END ELSE BEGIN
+                        RecRef.OPEN(ExMap."Source Table No.");
+                        RecRef.SETVIEW(STRSUBSTNO(ExMap."View Formula",pKey1,pKey2,pKey3,pKey4,'',DateFilterText,PeriodFilterText));
+                      END;
+                      IF NOT RecRef.ISEMPTY THEN BEGIN
+                        RecRef.FINDSET;
+                        bDetailsWritten := TRUE;
+                        REPEAT
+                          IF (bKeysWritten = FALSE) THEN BEGIN
+                            WriteKeys(pRowNo,RecRef.RECORDID);
+                            WriteFormula(ExMap,pRowNo,MainRowNo,MainRowNo + 1,MainRowNo + RecRef.COUNT);
+                            WriteFieldsRelatedToDetail(RecRef,ExMap,pRowNo);
+                            WrittenKeyRow := pRowNo;
+                          END;
+                          FieldRef := RecRef.FIELD(ExMap."Source Field No.");
+                          FieldType := FORMAT(FieldRef.TYPE);
+                          FieldClass := FORMAT(FieldRef.CLASS);
+                          IF FieldClass = 'FlowField' THEN
+                            FieldRef.CALCFIELD;
+                          IF FieldType = 'Integer' THEN BEGIN
+                            IF ExMap."Change Sign" THEN BEGIN
+                              lInt := FieldRef.VALUE;
+                              lInt := lInt * (-1);
+                              EnterCell(pRowNo,pColumnNo,FORMAT(lInt),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tIntFormat);
+                            END ELSE
+                              EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tIntFormat);
+                          END;
+                          IF FieldType = 'Decimal' THEN BEGIN
+                            IF ExMap."Change Sign" THEN BEGIN
+                              lDec := FieldRef.VALUE;
+                              lDec := lDec * (-1);
+                              EnterCell(pRowNo,pColumnNo,FORMAT(lDec),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tNumFormat)
+                            END ELSE
+                              EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,tNumFormat);
+                          END;
+                          IF FieldType IN ['Code','Text','Option'] THEN
+                            EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,1,'');
+                          IF FieldType IN ['Date','DateTime'] THEN
+                            EnterCell(pRowNo,pColumnNo,FORMAT(FieldRef.VALUE),ExMap.Bold,ExMap.Itallic,ExMap.Underline,2,'');
+                          IF FieldType = 'Boolean' THEN BEGIN
+                            lBool := FieldRef.VALUE;
+                            IF ExMap."Change Sign" THEN
+                              lBool := NOT lBool;
+                            EnterCell(pRowNo,pColumnNo,FORMAT(lBool),ExMap.Bold,ExMap.Itallic,ExMap.Underline,1,'');
+                          END;
+                          pRowNo += 1;
+                          pColumnNo -= 1;
+                        UNTIL RecRef.NEXT = 0;
+                        IF ExMap."Add Totals" THEN BEGIN
+                          EnterFormula(MainRowNo,pColumnNo,STRSUBSTNO('SUM(%1%2:%3%4)',GetxColID(pColumnNo),BeginRowNo,GetxColID(pColumnNo),pRowNo-1),TRUE,FALSE,tNumFormat);
+                        END;
+                      END ELSE
+                        pColumnNo += 1;
+                      RecRef.CLOSE;
+                      bKeysWritten := TRUE;
+                      bFormulaWritten := TRUE;
+                      IF ExMap.NEXT <> 0 THEN BEGIN
+                        pRowNo := BeginRowNo;
+                        ExMap.NEXT(-1);
+                      END;
+                    END ELSE
+                      EnterCell(pRowNo,pColumnNo,'',ExMap.Bold,ExMap.Itallic,ExMap.Underline,0,'');
+                  END;
+
+                ExMap."Field Type"::Formula:
+                  BEGIN
+                    EnterFormula(pRowNo,pColumnNo,FORMAT(STRSUBSTNO(ExMap.Formula,pRowNo)),ExMap.Bold,ExMap.Underline,tNumFormat);
+                    IF ExMap.NEXT <> 0 THEN BEGIN
+                      pRowNo := BeginRowNo;
+                      ExMap.NEXT(-1);
+                    END;
+                  END;
+                END; //CASE
+              END;
+            END;
+          UNTIL (ExMap.NEXT = 0);
+          pRowNo -= 1;
+          EXIT(bDetailsWritten);
+
+      END;
+      EXIT(bDetailsWritten);
+    END;
+
+    LOCAL PROCEDURE InsertHeader@60014();
+    BEGIN
+      NextColumn := 1;
+      EnterCell(1,NextColumn,'Report Nr.',TRUE,FALSE,FALSE,1,'');
+      EnterCell(1,NextColumn,FORMAT(ExMapHeader."Nr."),FALSE,FALSE,FALSE,1,'');
+      NextColumn := 1;
+      EnterCell(2,NextColumn,'Name',TRUE,FALSE,FALSE,1,'');
+      EnterCell(2,NextColumn,FORMAT(ExMapHeader.Description),FALSE,FALSE,FALSE,1,'');
+      NextColumn := 1;
+      EnterCell(3,NextColumn,'Datum',TRUE,FALSE,FALSE,1,'');
+      EnterCell(3,NextColumn,FORMAT(TODAY),FALSE,FALSE,FALSE,2,'');
+      NextColumn := 1;
+      EnterCell(4,NextColumn,'UserID',TRUE,FALSE,FALSE,1,'');
+      EnterCell(4,NextColumn,FORMAT(USERID),FALSE,FALSE,FALSE,1,'');
+      NextColumn := 1;
+    END;
+
+    PROCEDURE SetMainTable@60000(pTableNo@60000 : Integer;pFieldNo@60001 : Integer;pReportNo@60002 : Integer;pImport@60003 : Boolean;pParameter@60004 : Text[50];pParameterCaption@60005 : Text[100]);
+    BEGIN
+      ExMapHeader.GET(pReportNo);
+      ExMapHeader.CALCFIELDS("Parameter Field Name","Date Filter Field Name");
+      ReportNo := pReportNo;
+      bImport := pImport;
+      ParameterValue := pParameter;
+      ParameterValueCaption := ExMapHeader."Parameter Field Name";
+      DateFilterText := ExMapHeader."Date Filter";
+      DateFilterValueCaption := ExMapHeader."Date Filter Field Name";
+      IF bImport THEN
+        CurrReport.USEREQUESTPAGE(FALSE);
+    END;
+
+    LOCAL PROCEDURE ImportFields@60011();
+    VAR
+      ExMap@60005 : Record 50018;
+      TempExMap@60014 : Record 50018;
+      RecRef@60004 : RecordRef;
+      FieldRef@60003 : FieldRef;
+      FieldType@60002 : Text[30];
+      OldPos@60001 : Integer;
+      Dif@60000 : Integer;
+      tKey@60006 : Text[250];
+      ValueVariant@60007 : Variant;
+      DateValue@60008 : Date;
+      OldDateValue@60018 : Date;
+      tKey1@60010 : Text[50];
+      tKey2@60011 : Text[50];
+      tKey3@60012 : Text[50];
+      tKey4@60013 : Text[50];
+      tKey5@60022 : Text[50];
+      f@60009 : Dialog;
+      lInt@60015 : Integer;
+      lOldInt@60019 : Integer;
+      lDec@60016 : Decimal;
+      lOldDec@60020 : Decimal;
+      lOldTxt@60021 : Text[250];
+      lRecID@60017 : RecordID;
+      IsRelatedToMainTable@60023 : Boolean;
+      lBool@50000 : Boolean;
+      lOldBool@50001 : Boolean;
+      OptionString@50002 : Text[250];
+      OptionValue@50004 : Text[100];
+      lNewTxt@50003 : Text[250];
+      OptionPos@50005 : Integer;
+      j@50006 : Integer;
+      k@50007 : Integer;
+      l@60026 : Integer;
+      RecIDText@60024 : Text[100];
+      IdFromImport@60025 : Boolean;
+      KeyRef@60027 : KeyRef;
+    BEGIN
+
+      //IF ExMapHeader."View Formula" <> '' THEN BEGIN
+      //  IF COPYSTR(ExMapHeader."View Formula",1,1) <> 'W' THEN BEGIN
+      //    EVALUATE(lInt,COPYSTR(ExMapHeader."View Formula",1,1));
+      //    ExcelBuf.SETFILTER("Row No.",'>%1',lInt);
+      //  END ELSE
+      //    ExcelBuf.SETFILTER("Row No.",'>%1',6);
+      //END ELSE
+      //  ExcelBuf.SETFILTER("Row No.",'>%1',6);
+      ExMapHeader.TESTFIELD("First Data Row");
+      ExcelBuf.SETFILTER("Row No.",'>=%1',ExMapHeader."First Data Row");
+
+      f.OPEN('Daten werden importiert: Zeile #######1# Spalte #######2#');
+      IF ExcelBuf.FINDSET THEN REPEAT
+        IF ExMap.GET(ReportNo,ExcelBuf."Column No.") THEN BEGIN
+          f.UPDATE(1,ExcelBuf."Row No.");
+          f.UPDATE(2,ExcelBuf."Column No.");
+          ExMap.CALCFIELDS("Source Table Name");
+          IF ExMap."Field Type" = ExMap."Field Type"::Input THEN BEGIN
+            IdFromImport := FALSE;
+            IsRelatedToMainTable := FALSE;
+            IF (ExMapHeader."Main Table No." <> ExMap."Source Table No.") AND
+               (ExMapHeader."Detail Table No." <> ExMap."Source Table No.") THEN BEGIN
+              IsRelatedToMainTable := TRUE;  // Here we have no RecID from Export
+              IF ExMap."Source Field No." <> 0 THEN BEGIN
+                EVALUATE(lRecID,FORMAT(GetRecRef(ExMap,ExcelBuf)));  // This is the RecID From Main Record
+                GetKeyValuesForRecRef(lRecID,tKey1,tKey2,tKey3,tKey4,tKey5);
+                IF ExMap."Related to Position" <> 0 THEN BEGIN
+                  TempExMap := ExMap;
+                  GetKeysForRefRec(tKey1,tKey2,tKey3,tKey4,tKey5,TempExMap);  // Recursive Function to step through Relations
+                END;
+
+                RecRef.OPEN(ExMap."Source Table No.");
+                RecRef.SETVIEW(STRSUBSTNO(ExMap."View Formula",tKey1,tKey2,tKey3,tKey4,tKey5,DateFilterText,PeriodFilterText));
+              END;
+            END ELSE BEGIN
+              RecIDText := GetRecRef(ExMap,ExcelBuf);
+              IF RecIDText <> '' THEN BEGIN
+                EVALUATE(lRecID,FORMAT(RecIDText));
+                RecRef.GET(lRecID);
+                RecRef.SETRECFILTER;
+              END ELSE BEGIN
+                // Get RecID from Import Fields
+                IdFromImport := TRUE;
+                GetKeyValues(tKey1,tKey2,tKey3,tKey4,ExcelBuf);
+                RecRef.OPEN(ExMap."Source Table No.");
+                IF ExMap."Source Table No." = ExMapHeader."Main Table No." THEN BEGIN
+                  RecRef.SETVIEW(STRSUBSTNO(ExMap."View Formula",tKey1,tKey2,tKey3,tKey4,tKey5,DateFilterText,PeriodFilterText));
+                END ELSE BEGIN
+                  KeyRef := RecRef.KEYINDEX(1);
+                  FOR l := 1 TO KeyRef.FIELDCOUNT DO BEGIN
+                    FieldRef := KeyRef.FIELDINDEX(l);
+                    CASE l OF
+                      1: FieldRef.VALUE := tKey1;
+                      2: FieldRef.VALUE := tKey2;
+                      3: FieldRef.VALUE := tKey3;
+                      4: FieldRef.VALUE := tKey4;
+                    END; //CASE
+                  END;
+                  IF RecRef.ISEMPTY THEN BEGIN
+                    RecRef.INIT;
+                    AssignKeyValuesToRecRef(RecRef,ExcelBuf."Row No.");  // Includes only Main Field No's, need to be Part of ExMap for Value Assignment to Primary Key, Integer by +10000
+                    RecRef.INSERT(ExMapHeader."Run Insert Trigger");
+                  END;
+                END;
+              END;
+            END;
+            IF (STRPOS(GetRecRef(ExMap,ExcelBuf),ExMap."Source Table Name") <> 0) OR (IsRelatedToMainTable) OR (IdFromImport) THEN BEGIN
+              IF NOT RecRef.ISEMPTY THEN BEGIN
+                IF RecRef.COUNT <> 1 THEN BEGIN
+                  ExMap.CALCFIELDS("Destination Table Name");
+                  MESSAGE('%1....%2',RecRef.GETFILTERS,lRecID);
+                  ERROR(TextErr02,RecRef.GETFILTERS,ExMap."Destination Table Name");
+                END;
+                IF ExMap."Find last Record" THEN
+                  RecRef.FINDLAST
+                ELSE
+                  RecRef.FINDFIRST;
+                IF ExMap."Import Deletion" = ExMap."Import Deletion"::Record THEN BEGIN
+                  RecRef.DELETE(ExMap.Validation);
+                  NoOfDeletedrecords += 1;
+                END ELSE BEGIN
+                  FieldRef := RecRef.FIELD(ExMap."Destination Field No.");
+                  FieldType := FORMAT(FieldRef.TYPE);
+                  FieldClass := FORMAT(FieldRef.CLASS);
+                  IF FieldClass = 'FlowField' THEN
+                    FieldRef.CALCFIELD;
+
+                  CASE FieldType OF
+                    'Date':
+                      BEGIN
+                        IF ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" THEN BEGIN
+                          DateValue := 0D;;
+                          IF ExMap.Validation THEN
+                            FieldRef.VALIDATE(DateValue)
+                          ELSE
+                            FieldRef.VALUE := DateValue;
+                          NoOfChangedFields += 1;
+                        END ELSE BEGIN
+                          ValueVariant := ExcelBuf."Cell Value as Text";
+                          EVALUATE(DateValue,ExcelBuf."Cell Value as Text");
+                          ValueVariant := FieldRef.VALUE;
+                          OldDateValue := ValueVariant;
+                          IF DateValue <> OldDateValue THEN BEGIN
+                            IF ExMap.Validation THEN
+                              FieldRef.VALIDATE(DateValue)
+                            ELSE
+                              FieldRef.VALUE := DateValue;
+                            NoOfChangedFields += 1;
+                          END;
+                        END;
+                      END;
+                    'Integer':
+                      BEGIN
+                        IF ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" THEN BEGIN
+                          lInt := 0;
+                          IF ExMap.Validation THEN
+                            FieldRef.VALIDATE(lInt)
+                          ELSE
+                            FieldRef.VALUE := lInt;
+                          NoOfChangedFields += 1;
+                        END ELSE BEGIN
+                          EVALUATE(lInt,ExcelBuf."Cell Value as Text");
+                          ValueVariant := FieldRef.VALUE;
+                          lOldInt := ValueVariant;
+                          IF ExMap."Change Sign" THEN
+                            lInt := lInt * (-1);
+                          IF lInt <> lOldInt THEN BEGIN
+                            IF ExMap.Validation THEN
+                              FieldRef.VALIDATE(lInt)
+                            ELSE
+                              FieldRef.VALUE := lInt;
+                            NoOfChangedFields += 1;
+                          END;
+                        END;
+                      END;
+                    'Decimal':
+                      BEGIN
+                        IF ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" THEN BEGIN
+                          lDec := 0;
+                          IF ExMap.Validation THEN
+                            FieldRef.VALIDATE(lDec)
+                          ELSE
+                            FieldRef.VALUE := lDec;
+                          NoOfChangedFields += 1;
+                        END ELSE BEGIN
+                          EVALUATE(lDec,ExcelBuf."Cell Value as Text");
+                          ValueVariant := FieldRef.VALUE;
+                          lOldDec := ValueVariant;
+                          IF ExMap."Change Sign" THEN
+                            lDec := lDec * (-1);
+                          IF lDec <> lOldDec THEN BEGIN
+                            IF ExMap.Validation THEN
+                              FieldRef.VALIDATE(lDec)
+                            ELSE
+                              FieldRef.VALUE := lDec;
+                            NoOfChangedFields += 1;
+                          END;
+                        END;
+                      END;
+                    'Boolean':
+                      BEGIN
+                        IF ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" THEN BEGIN
+                          lBool := FALSE;
+                          IF ExMap.Validation THEN
+                            FieldRef.VALIDATE(lBool)
+                          ELSE
+                            FieldRef.VALUE := lBool;
+                          NoOfChangedFields += 1;
+                        END ELSE BEGIN
+                          ValueVariant := FieldRef.VALUE;
+                          lOldBool := ValueVariant;
+                          lBool := FALSE;
+                          CASE UPPERCASE(ExcelBuf."Cell Value as Text") OF
+                            'JA','YES','TRUE','1': lBool := TRUE;
+
+                          END;//CASE
+                          IF lBool <> lOldBool THEN BEGIN
+                            IF ExMap.Validation THEN
+                              FieldRef.VALIDATE(lBool)
+                            ELSE
+                              FieldRef.VALUE := lBool;
+                            NoOfChangedFields += 1;
+                          END;
+                        END;
+                      END;
+                    'Option':
+                      BEGIN
+                        IF ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" THEN BEGIN
+                          lInt := 0;
+                          IF ExMap.Validation THEN
+                            FieldRef.VALIDATE(lInt)
+                          ELSE
+                            FieldRef.VALUE := lInt;
+                          NoOfChangedFields += 1;
+                        END ELSE BEGIN
+                          ValueVariant := FieldRef.VALUE;
+                          //EVALUATE(lOldTxt,ValueVariant);
+                          lOldTxt := FORMAT(ValueVariant);
+                          OptionString := FieldRef.OPTIONCAPTION;
+                          EVALUATE(lNewTxt,ExcelBuf."Cell Value as Text");
+                          IF STRPOS(OptionString,lNewTxt) <> 0 THEN BEGIN
+                            j := 1;
+                            FOR k := 1 TO STRLEN(OptionString) DO BEGIN
+                              IF OptionString[k] = ',' THEN
+                                j+=1;
+                            END;
+                            FOR k := 1 TO j DO BEGIN
+                              OptionValue := SELECTSTR(k,OptionString);
+                              IF OptionValue = lNewTxt THEN
+                                OptionPos := k;
+                            END;
+                            IF lOldTxt <> lNewTxt THEN BEGIN
+                              IF ExMap.Validation THEN
+                                FieldRef.VALIDATE(OptionPos-1)
+                              ELSE
+                                FieldRef.VALUE := OptionPos-1;
+                              NoOfChangedFields +=1;
+                            END;
+                          END;
+                        END;
+                      END;
+                    ELSE
+                      BEGIN
+                        IF ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" THEN BEGIN
+                          lOldTxt := '';
+                          IF ExMap.Validation THEN
+                            FieldRef.VALIDATE(lOldTxt)
+                          ELSE
+                            FieldRef.VALUE := lOldTxt;
+                          NoOfChangedFields += 1;
+                        END ELSE BEGIN
+                          ValueVariant := FieldRef.VALUE;
+                          lOldTxt := ValueVariant;
+                          IF ExcelBuf."Cell Value as Text" <> lOldTxt THEN BEGIN
+                            IF ExMap.Validation THEN
+                              FieldRef.VALIDATE(ExcelBuf."Cell Value as Text")
+                            ELSE
+                              FieldRef.VALUE := FORMAT(ExcelBuf."Cell Value as Text");
+                            NoOfChangedFields += 1;
+                          END;
+                        END;
+                      END;
+                  END;//CASE
+                  RecRef.MODIFY;
+                END;
+              END;
+              //RecRef.CLOSE;
+            END;
+            RecRef.CLOSE;
+          END;
+        END;
+      UNTIL ExcelBuf.NEXT = 0;
+      f.CLOSE;
+      MESSAGE(Text010,NoOfChangedFields);
+      IF NoOfDeletedrecords <> 0 THEN
+        MESSAGE('%1 Records deleted.',NoOfDeletedrecords);
+    END;
+
+    LOCAL PROCEDURE ImportOnlyFields@50000();
+    VAR
+      BeginInt@60000 : Integer;
+      DataColumn@50032 : Integer;
+      OptStr@50031 : Text[30];
+      ExMap@50023 : Record 50018;
+      ExMap2@50028 : Record 50018;
+      TempExMap@50022 : Record 50018;
+      NoOfRec@50027 : Integer;
+      RecRefIsOpen@50024 : Boolean;
+      RecRef@50021 : RecordRef;
+      FieldRef@50020 : FieldRef;
+      FieldType@50019 : Text[30];
+      OldPos@50018 : Integer;
+      Dif@50017 : Integer;
+      tKey@50016 : Text[250];
+      ValueVariant@50015 : Variant;
+      DateValue@50014 : Date;
+      OldDateValue@50013 : Date;
+      TimeValue@50033 : Time;
+      OldTimeValue@50034 : Time;
+      BoolValue@50035 : Boolean;
+      OldBoolValue@50036 : Boolean;
+      tKey1@50012 : Text[50];
+      tKey2@50011 : Text[50];
+      tKey3@50010 : Text[50];
+      tKey4@50009 : Text[50];
+      tKey5@50008 : Text[50];
+      f@50007 : Dialog;
+      lInt@50006 : Integer;
+      lOldInt@50005 : Integer;
+      lDec@50004 : Decimal;
+      lOldDec@50003 : Decimal;
+      lOldTxt@50002 : Text[250];
+      lRecID@50001 : RecordID;
+      IsRelatedToMainTable@50000 : Boolean;
+      TempExcelBuf@50025 : TEMPORARY Record 370;
+      CurrCellValueText@50026 : Text[250];
+      FixColID@50029 : Text[10];
+      FixRowID@50030 : Text[10];
+    BEGIN
+      // DAKO++ Define Import Range
+      //ExcelBuf.SETRANGE("Column No.",1);
+      ExMapHeader.GET(ReportNo);
+      //IF ExMapHeader."View Formula" <> '' THEN  BEGIN
+      //  OptStr := SELECTSTR(1,ExMapHeader."View Formula");
+      //  IF OptStr <> '' THEN BEGIN
+      //    EVALUATE(Dif,OptStr);
+      //    ExcelBuf.SETFILTER("Row No.",'>%1',Dif);
+      //    BeginInt := Dif;
+      //  END;
+      ExMapHeader.TESTFIELD("First Data Row");
+      ExcelBuf.SETFILTER("Row No.",'>%1',Dif);
+      IF ExMapHeader."View Formula" <> '' THEN  BEGIN
+        //EVALUATE(Dif,COPYSTR(ExMapHeader."View Formula",1,1));  // 1st Char = No. of Header Lines to skip
+        //ExcelBuf.SETFILTER("Row No.",'>%1',Dif);
+        //BeginInt := Dif;
+        OptStr := SELECTSTR(2,ExMapHeader."View Formula");
+        IF OptStr <> '' THEN BEGIN
+          IF OptStr = '<' THEN
+            ExcelBuf.SETFILTER("Cell Value as Text",'<>%1','');     // --> Calculation of Import End via Count of Results in Filter
+                                                                    // '<' means to involve Lines only which contain data in first row
+        END;
+        OptStr := SELECTSTR(3,ExMapHeader."View Formula");
+        IF OptStr <> '' THEN BEGIN
+          EVALUATE(DataColumn,OptStr);
+          ExcelBuf.SETRANGE("Column No.",DataColumn);
+        END ELSE
+          ExcelBuf.SETRANGE("Column No.",1);
+      END ELSE
+        ExcelBuf.SETRANGE("Column No.",1);
+
+      IF NOT ExcelBuf.FINDSET THEN BEGIN
+        MESSAGE('No Excel Data found in Filter %1',ExcelBuf.GETFILTERS);
+        EXIT;
+      END;
+
+      RecRefIsOpen := FALSE;
+      IF ExcelBuf.FINDFIRST THEN
+        NoOfRec := ExcelBuf.COUNT;
+      ExcelBuf.FINDFIRST;
+      BeginInt := ExcelBuf."Row No.";
+      ExcelBuf.FINDLAST;
+      NoOfRec := ExcelBuf."Row No.";
+      ExcelBuf.SETRANGE("Column No.");
+      // DAKO-- Define Import Range
+
+      f.OPEN('Daten werden importiert: Zeile #######1# Spalte #######2#');
+      FOR i := BeginInt TO NoOfRec DO BEGIN
+        // DAKO++ Add new Line
+        IF RecRefIsOpen THEN BEGIN
+          RecRef.MODIFY;
+          RecRef.CLOSE;
+        END;
+        RecRef.OPEN(ExMapHeader."Main Table No.");
+        RecRefIsOpen := TRUE;
+        RecRef.INIT;
+        AssignKeyValuesToRecRef(RecRef,i);  // Includes only Main Field No's, need to be Part of ExMap for Value Assignment to Primary Key, Integer by +10000
+        RecRef.INSERT(ExMapHeader."Run Insert Trigger");
+        // DAKO-- Add new Line
+
+        // DAKO++ Find all Input Fields sorted by Import Order
+        ExMap.RESET;
+        ExMap.SETCURRENTKEY("Import Order");
+        ExMap.SETRANGE("Report No.",ReportNo);
+        ExMap.SETFILTER("Destination Field No.",'<>%1',0);
+        IF ExMap.FINDSET THEN REPEAT
+          CurrCellValueText := '';
+
+          IF (ExMap."Source Field No." <> ExMapHeader."Main Field No.") AND
+            (ExMap."Source Field No." <> ExMapHeader."Main Field 2 No.") AND
+            (ExMap."Source Field No." <> ExMapHeader."Main Field 3 No.") AND
+            (ExMap."Source Field No." <> ExMapHeader."Main Field 4 No.") THEN BEGIN
+
+
+            IF ExMap."Field Type" = ExMap."Field Type"::Input THEN BEGIN  // Field to be Imported from Sheet
+              ExcelBuf.RESET;
+              ExcelBuf.SETRANGE("Row No.",i);
+              ExcelBuf.SETRANGE("Column No.",ExMap.Position);
+              IF ExMap.Formula = '>0' THEN
+                ExcelBuf.SETFILTER("Cell Value as Text",'<>%1','');
+              IF ExcelBuf.FINDFIRST THEN BEGIN
+                f.UPDATE(1,ExcelBuf."Row No.");
+                f.UPDATE(2,ExcelBuf."Column No.");
+                CurrCellValueText := ExcelBuf."Cell Value as Text";
+                // Consider further Action based on related Info
+                IF ExMap."Related to Position" <> 0 THEN BEGIN
+                  IF ExMap2.GET(ReportNo,ExMap."Related to Position") THEN BEGIN
+                    IF ExMap2."Change Sign" THEN BEGIN
+                      ExcelBuf.RESET;
+                      ExcelBuf.SETRANGE("Row No.",i);
+                      ExcelBuf.SETRANGE("Column No.",ExMap2.Position);
+                      IF ExcelBuf.FINDFIRST THEN BEGIN
+                        ExMap."Change Sign" := ExcelBuf."Cell Value as Text" = ExMap.Formula;
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+            END;
+            IF ExMap."Field Type" = ExMap."Field Type"::Export THEN BEGIN
+              // Field to be set by constant
+              CurrCellValueText := ExMap.Formula;
+              // Consider related Fields
+              IF ExMap."Related to Position" <> 0 THEN BEGIN
+                IF ExMap2.GET(ReportNo,ExMap."Related to Position") THEN BEGIN
+                  IF ExMap2."Change Sign" THEN BEGIN
+                    ExMap."Change Sign" := ExcelBuf."Cell Value as Text" = ExMap2.Formula;
+                  END;
+                END;
+              END;
+              // Formula: Get a specific Field Value from Sheet by Formula ($A$%1 or $A$%1/$B$%2)
+              IF (ExMap.Formula <> '') AND (STRPOS(ExMap.Formula,'$') <> 0) THEN BEGIN
+                CurrCellValueText := '';
+                ExMap.Formula := STRSUBSTNO(ExMap.Formula,i);
+                // add multiple Fields
+                IF STRPOS(ExMap.Formula,'/') <> 0 THEN BEGIN
+                  REPEAT
+                    FixColID := ExtractColID(ExMap.Formula);
+                    FixRowID := ExtractRowID(ExMap.Formula);
+                    ExcelBuf.RESET;
+                    ExcelBuf.SETRANGE(xlColID,FixColID);
+                    ExcelBuf.SETRANGE(xlRowID,FixRowID);
+                    IF ExcelBuf.FINDFIRST THEN
+                      IF CurrCellValueText = '' THEN
+                        CurrCellValueText := ExcelBuf."Cell Value as Text"
+                      ELSE
+                        CurrCellValueText := CurrCellValueText + '/' + ExcelBuf."Cell Value as Text";
+                    IF STRPOS(ExMap.Formula,'/') <> 0 THEN
+                      ExMap.Formula := COPYSTR(ExMap.Formula,STRPOS(ExMap.Formula,'/')+1)
+                    ELSE
+                      ExMap.Formula := '';
+                  UNTIL ExMap.Formula = '';
+                END ELSE BEGIN
+                  FixColID := ExtractColID(ExMap.Formula);
+                  FixRowID := ExtractRowID(ExMap.Formula);
+                  ExcelBuf.RESET;
+                  ExcelBuf.SETRANGE(xlColID,FixColID);
+                  ExcelBuf.SETRANGE(xlRowID,FixRowID);
+                  IF ExcelBuf.FINDFIRST THEN
+                    IF CurrCellValueText = '' THEN
+                      CurrCellValueText := ExcelBuf."Cell Value as Text"
+                    ELSE
+                      CurrCellValueText := CurrCellValueText + '/' + ExcelBuf."Cell Value as Text";
+                END;
+              END;
+            END;
+            // Formula: Excel Field without Destination, but to be referred to (Change Sign)
+            IF ExMap."Field Type" = ExMap."Field Type"::Formula THEN BEGIN
+                CurrCellValueText := '';
+            END;
+            // Write CurrentCellValue to Destination
+            IF CurrCellValueText <> '' THEN BEGIN
+              FieldRef := RecRef.FIELD(ExMap."Destination Field No.");
+              FieldType := FORMAT(FieldRef.TYPE);
+              CASE FieldType OF
+                'Date':
+                  BEGIN
+                    IF ExMap.Formula <> '' THEN BEGIN
+                      OldDateValue := ConvertDate(ExMap,CurrCellValueText);
+                      CurrCellValueText := FORMAT(OldDateValue);
+                    END;
+                    ValueVariant := CurrCellValueText;
+                    EVALUATE(DateValue,CurrCellValueText);
+                    ValueVariant := FieldRef.VALUE;
+                    OldDateValue := ValueVariant;
+                    IF DateValue <> OldDateValue THEN BEGIN
+                      IF ExMap.Validation THEN
+                        FieldRef.VALIDATE(DateValue)
+                      ELSE
+                        FieldRef.VALUE := DateValue;
+                      NoOfChangedFields += 1;
+                    END;
+                  END;
+                'Time':
+                  BEGIN
+                    ValueVariant := CurrCellValueText;
+                    EVALUATE(TimeValue,CurrCellValueText);
+                    ValueVariant := FieldRef.VALUE;
+                    OldTimeValue := ValueVariant;
+                    IF TimeValue <> OldTimeValue THEN BEGIN
+                      IF ExMap.Validation THEN
+                        FieldRef.VALIDATE(TimeValue)
+                      ELSE
+                        FieldRef.VALUE := TimeValue;
+                      NoOfChangedFields += 1;
+                    END;
+                  END;
+                'Integer':
+                  BEGIN
+                    EVALUATE(lInt,CurrCellValueText);
+                    ValueVariant := FieldRef.VALUE;
+                    lOldInt := ValueVariant;
+                    IF ExMap."Change Sign" THEN
+                      lInt := lInt * (-1);
+                    IF lInt <> lOldInt THEN BEGIN
+                      IF ExMap.Validation THEN
+                        FieldRef.VALIDATE(lInt)
+                      ELSE
+                        FieldRef.VALUE := lInt;
+                      NoOfChangedFields += 1;
+                    END;
+                  END;
+                'Boolean':
+                  BEGIN
+                    IF STRPOS('Ja,JA,TRUE,1,Yes,YES',CurrCellValueText) <> 0 THEN
+                      BoolValue := TRUE
+                    ELSE
+                      BoolValue := FALSE;
+                    //EVALUATE(BoolValue,CurrCellValueText);
+                    ValueVariant := FieldRef.VALUE;
+                    OldBoolValue := ValueVariant;
+                    IF BoolValue <> OldBoolValue THEN BEGIN
+                      IF ExMap.Validation THEN
+                        FieldRef.VALIDATE(BoolValue)
+                      ELSE
+                        FieldRef.VALUE := BoolValue;
+                      NoOfChangedFields += 1;
+                    END;
+                  END;
+                'Decimal':
+                  BEGIN
+                    EVALUATE(lDec,CurrCellValueText);
+                    ValueVariant := FieldRef.VALUE;
+                    lOldDec := ValueVariant;
+                    IF ExMap."Change Sign" THEN
+                      lDec := lDec * (-1);
+                    IF lDec <> lOldDec THEN BEGIN
+                      IF ExMap.Validation THEN
+                        FieldRef.VALIDATE(lDec)
+                      ELSE
+                        FieldRef.VALUE := lDec;
+                      NoOfChangedFields += 1;
+                    END;
+                  END;
+                ELSE
+                  BEGIN
+                    //ValueVariant := FieldRef.VALUE;
+                    //lOldTxt := ValueVariant;
+                    //IF CurrCellValueText <> lOldTxt THEN BEGIN
+                      IF STRLEN(CurrCellValueText) > FieldRef.LENGTH THEN
+                        CurrCellValueText := COPYSTR(CurrCellValueText,1,FieldRef.LENGTH);
+
+                      IF ExMap.Validation THEN
+                        FieldRef.VALIDATE(CurrCellValueText)
+                      ELSE
+                        FieldRef.VALUE := FORMAT(CurrCellValueText);
+                      NoOfChangedFields += 1;
+                    //END;
+                  END;
+              END;//CASE
+            END;
+          END;
+        UNTIL ExMap.NEXT = 0;
+        //END;
+        //RecRef.INSERT(ExMapHeader."Run Insert Trigger");
+        RecRef.MODIFY;
+        RecRef.CLOSE;
+        RecRefIsOpen := FALSE;
+      END;
+
+      f.CLOSE;
+      MESSAGE(Text010,NoOfChangedFields);
+    END;
+
+    LOCAL PROCEDURE CopyRowToTempBuffer@50002(VAR pTempExBuf@50000 : TEMPORARY Record 370;pExBuf@50002 : Record 370;pRow@50001 : Integer);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetNextLineNo@50003(pSteps@50001 : Text[10];pRecRef@60000 : RecordRef;pFieldRef@60002 : FieldRef) : Text[10];
+    VAR
+      GLLine@50000 : Record 81;
+      LineSteps@50002 : Integer;
+      lFieldRef@60001 : FieldRef;
+    BEGIN
+      EVALUATE(LineSteps,pSteps);
+      IF pRecRef.FINDLAST THEN BEGIN
+        lFieldRef := pRecRef.FIELD(pFieldRef.NUMBER);
+        NextLineNo := lFieldRef.VALUE;
+      END;
+      IF NextLineNo = 0 THEN
+        NextLineNo := LineSteps
+      ELSE
+        NextLineNo := NextLineNo + LineSteps;
+      EXIT(FORMAT(NextLineNo));
+    END;
+
+    LOCAL PROCEDURE AssignKeyValuesToRecRef@50001(VAR pRecRef@50000 : RecordRef;pCurrRow@50005 : Integer);
+    VAR
+      ExMap@50001 : Record 50018;
+      FieldRef@50002 : FieldRef;
+      FieldType@50003 : Text[30];
+      CurrValueText@50006 : Text[100];
+      ValueVariant@50008 : Variant;
+      DateValue@50007 : Date;
+      OldDateValue@50004 : Date;
+      lInt@50009 : Integer;
+      lOldInt@50010 : Integer;
+      lDec@50011 : Decimal;
+      lOldDec@50012 : Decimal;
+      NoSerMgt@60000 : Codeunit 396;
+      KeyValues@60001 : ARRAY [3] OF Code[20];
+      KeyNo@60002 : Integer;
+      lRecRef@60003 : RecordRef;
+    BEGIN
+      ExMap.SETCURRENTKEY("Import Order");
+      ExMap.SETRANGE("Report No.",ExMapHeader."Nr.");
+      //ExMap.SETRANGE("Field Type",ExMap."Field Type"::Export);
+      //ExMap.SETRANGE("Destination Field No.",0);
+      KeyNo := 1;
+      IF ExMap.FINDSET THEN REPEAT
+        IF (ExMap."Source Field No." = ExMapHeader."Main Field No.") OR
+           (ExMap."Source Field No." = ExMapHeader."Main Field 2 No.") OR
+           (ExMap."Source Field No." = ExMapHeader."Main Field 3 No.") OR
+           (ExMap."Source Field No." = ExMapHeader."Main Field 4 No.") THEN BEGIN
+          FieldRef := pRecRef.FIELD(ExMap."Source Field No.");
+          FieldType := FORMAT(FieldRef.TYPE);
+          IF ExMap."Field Type" = ExMap."Field Type"::Export THEN BEGIN
+            IF FieldType <> 'Integer' THEN BEGIN
+              IF ExMap."Import No. Series Code" <> '' THEN BEGIN
+                CurrValueText := NoSerMgt.GetNextNo(ExMap."Import No. Series Code",WORKDATE,TRUE);
+              END ELSE BEGIN
+                IF ExMap.Formula <> '' THEN
+                  CurrValueText := ExMap.Formula
+                ELSE BEGIN
+                  ExcelBuf.RESET;
+                  ExcelBuf.SETRANGE("Row No.",pCurrRow);
+                  ExcelBuf.SETRANGE("Column No.",ExMap.Position);
+                  IF ExcelBuf.FINDFIRST THEN
+                    CurrValueText := ExcelBuf."Cell Value as Text";
+                END;
+              END;
+            END ELSE BEGIN
+              lRecRef := pRecRef;
+              lRecRef.SETVIEW(STRSUBSTNO(ExMap."View Formula",KeyValues[1],KeyValues[2],KeyValues[3]));
+              IF ExMap.Formula = '' THEN
+                CurrValueText := GetNextLineNo('10000',lRecRef,FieldRef)
+              ELSE
+                CurrValueText := GetNextLineNo(ExMap.Formula,lRecRef,FieldRef);
+            END;
+          END ELSE IF ExMap."Field Type" = ExMap."Field Type"::Input THEN BEGIN
+            ExcelBuf.RESET;
+            ExcelBuf.SETRANGE("Row No.",pCurrRow);
+            ExcelBuf.SETRANGE("Column No.",ExMap.Position);
+            IF ExcelBuf.FINDFIRST THEN
+              CurrValueText := ExcelBuf."Cell Value as Text";
+          END;
+          // Write CurrentCellValue to Destination
+          IF CurrValueText <> '' THEN BEGIN
+            FieldRef := pRecRef.FIELD(ExMap."Source Field No.");
+            FieldType := FORMAT(FieldRef.TYPE);
+            CASE FieldType OF
+              'Date':
+                BEGIN
+                  ValueVariant := CurrValueText;
+                  EVALUATE(DateValue,CurrValueText);
+                  ValueVariant := FieldRef.VALUE;
+                  OldDateValue := ValueVariant;
+                  IF DateValue <> OldDateValue THEN BEGIN
+                    IF ExMap.Validation THEN
+                      FieldRef.VALIDATE(DateValue)
+                    ELSE
+                      FieldRef.VALUE := DateValue;
+                    NoOfChangedFields += 1;
+                  END;
+                END;
+              'Integer':
+                BEGIN
+                  EVALUATE(lInt,CurrValueText);
+                  ValueVariant := FieldRef.VALUE;
+                  lOldInt := ValueVariant;
+                  IF ExMap."Change Sign" THEN
+                    lInt := lInt * (-1);
+                  IF lInt <> lOldInt THEN BEGIN
+                    IF ExMap.Validation THEN
+                      FieldRef.VALIDATE(lInt)
+                    ELSE
+                      FieldRef.VALUE := lInt;
+                    NoOfChangedFields += 1;
+                  END;
+                END;
+              'Decimal':
+                BEGIN
+                  EVALUATE(lDec,CurrValueText);
+                  ValueVariant := FieldRef.VALUE;
+                  lOldDec := ValueVariant;
+                  IF ExMap."Change Sign" THEN
+                    lDec := lDec * (-1);
+                  IF lDec <> lOldDec THEN BEGIN
+                    IF ExMap.Validation THEN
+                      FieldRef.VALIDATE(lDec)
+                    ELSE
+                      FieldRef.VALUE := lDec;
+                    NoOfChangedFields += 1;
+                  END;
+                END;
+              ELSE
+                BEGIN
+                    IF STRLEN(CurrValueText) > FieldRef.LENGTH THEN
+                      CurrValueText := COPYSTR(CurrValueText,1,FieldRef.LENGTH);
+
+                    IF ExMap.Validation THEN
+                      FieldRef.VALIDATE(CurrValueText)
+                    ELSE
+                      FieldRef.VALUE := FORMAT(CurrValueText);
+                    NoOfChangedFields += 1;
+                    KeyValues[KeyNo] := CurrValueText;
+                  //END;
+                END;
+            END;//CASE
+            KeyNo += 1;
+          END;
+        END;
+      UNTIL ExMap.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetKeyValues@60009(VAR pKey1@60000 : Text[100];VAR pKey2@60001 : Text[100];VAR pKey3@60002 : Text[100];VAR pKey4@60010 : Text[100];VAR pExcelBuf@60004 : Record 370) : Boolean;
+    VAR
+      ExMap@60003 : Record 50018;
+      rExcelBuf@60005 : TEMPORARY Record 370;
+      ColumnFilter@60006 : Text[50];
+      FieldFilter@60007 : Text[50];
+      CurrRow@60008 : Integer;
+      CurrCol@60009 : Integer;
+    BEGIN
+      CurrRow := pExcelBuf."Row No.";
+      CurrCol := pExcelBuf."Column No.";
+      IF pExcelBuf.FINDSET THEN REPEAT
+        rExcelBuf := pExcelBuf;
+        rExcelBuf.INSERT;
+      UNTIL pExcelBuf.NEXT = 0;
+      pExcelBuf.GET(CurrRow,CurrCol);
+      IF ExMapHeader."Main Field No." <> 0 THEN BEGIN
+        ExMapHeader.CALCFIELDS("Main Field Name");
+        ExMap.RESET;
+        ExMap.SETRANGE("Report No.",ExMapHeader."Nr.");
+        ExMap.SETRANGE("Source Table No.",ExMapHeader."Main Table No.");
+        ExMap.SETRANGE("Source Field No.",ExMapHeader."Main Field No.");
+        IF ExMap.FINDFIRST THEN BEGIN
+          rExcelBuf.RESET;
+          rExcelBuf.SETRANGE("Row No.",pExcelBuf."Row No.");
+          rExcelBuf.SETRANGE("Column No.",ExMap.Position);
+          IF rExcelBuf.FINDFIRST THEN
+            pKey1 := FORMAT(rExcelBuf."Cell Value as Text");
+        END;
+      END;
+
+      IF ExMapHeader."Main Field 2 No." <> 0 THEN BEGIN
+        ExMapHeader.CALCFIELDS("Main Field 2 Name");
+        ExMap.RESET;
+        ExMap.SETRANGE("Report No.",ExMapHeader."Nr.");
+        ExMap.SETRANGE("Source Table No.",ExMapHeader."Main Table No.");
+        ExMap.SETRANGE("Source Field No.",ExMapHeader."Main Field 2 No.");
+        IF ExMap.FINDFIRST THEN BEGIN
+          rExcelBuf.RESET;
+          rExcelBuf.SETRANGE("Row No.",pExcelBuf."Row No.");
+          rExcelBuf.SETRANGE("Column No.",ExMap.Position);
+          IF rExcelBuf.FINDFIRST THEN
+            pKey2 := FORMAT(rExcelBuf."Cell Value as Text");
+        END;
+      END;
+
+      IF ExMapHeader."Main Field 3 No." <> 0 THEN BEGIN
+        ExMapHeader.CALCFIELDS("Main Field 3 Name");
+        ExMap.RESET;
+        ExMap.SETRANGE("Report No.",ExMapHeader."Nr.");
+        ExMap.SETRANGE("Source Table No.",ExMapHeader."Main Table No.");
+        ExMap.SETRANGE("Source Field No.",ExMapHeader."Main Field 3 No.");
+        IF ExMap.FINDFIRST THEN BEGIN
+          rExcelBuf.RESET;
+          rExcelBuf.SETRANGE("Row No.",pExcelBuf."Row No.");
+          rExcelBuf.SETRANGE("Column No.",ExMap.Position);
+          IF rExcelBuf.FINDFIRST THEN
+            pKey3 := FORMAT(rExcelBuf."Cell Value as Text");
+        END;
+      END;
+
+      IF ExMapHeader."Main Field 4 No." <> 0 THEN BEGIN
+        ExMapHeader.CALCFIELDS("Main Field 4 Name");
+        ExMap.RESET;
+        ExMap.SETRANGE("Report No.",ExMapHeader."Nr.");
+        ExMap.SETRANGE("Source Table No.",ExMapHeader."Main Table No.");
+        ExMap.SETRANGE("Source Field No.",ExMapHeader."Main Field 4 No.");
+        IF ExMap.FINDFIRST THEN BEGIN
+          rExcelBuf.RESET;
+          rExcelBuf.SETRANGE("Row No.",pExcelBuf."Row No.");
+          rExcelBuf.SETRANGE("Column No.",ExMap.Position);
+          IF rExcelBuf.FINDFIRST THEN
+            pKey4 := FORMAT(rExcelBuf."Cell Value as Text");
+        END;
+      END;
+      EXIT(pKey1 <> '');
+    END;
+
+    LOCAL PROCEDURE GetKeysForRefRec@60012(VAR pKey1@60000 : Text[250];VAR pKey2@60001 : Text[250];VAR pKey3@60002 : Text[250];VAR pKey4@60003 : Text[250];VAR pKey5@60015 : Text[250];VAR pExMap@60005 : Record 50018) RefRecFound : Boolean;
+    VAR
+      RefRecRef@60014 : RecordRef;
+      RefFieldRef1@60013 : FieldRef;
+      RefFieldRef2@60012 : FieldRef;
+      RefFieldRef3@60011 : FieldRef;
+      RefFieldRef4@60010 : FieldRef;
+      RefFieldRef5@60016 : FieldRef;
+      tKey1@60009 : Text[250];
+      tKey2@60008 : Text[250];
+      tKey3@60007 : Text[250];
+      tKey4@60006 : Text[250];
+      tKey5@60017 : Text[250];
+      pRefExMap@60004 : Record 50018;
+    BEGIN
+      IF pExMap."Related to Position" <> 0 THEN BEGIN
+
+        pRefExMap.GET(ExMapHeader."Nr.",pExMap."Related to Position");
+        IF pRefExMap."Related to Position" <> 0 THEN
+          RefRecFound := GetKeysForRefRec(pKey1,pKey2,pKey3,pKey4,pKey5,pRefExMap);
+          IF RefRecFound THEN
+            EXIT(RefRecFound);
+        RefRecRef.OPEN(pRefExMap."Source Table No.");
+        RefRecRef.SETVIEW(STRSUBSTNO(pRefExMap."View Formula",pKey1,pKey2,pKey3,pKey4,pKey5,DateFilterText,PeriodFilterText));
+        IF NOT RefRecRef.ISEMPTY THEN BEGIN
+          IF pRefExMap."Find last Record" THEN
+            RefRecRef.FINDLAST
+          ELSE
+            RefRecRef.FINDFIRST;
+          pKey1 := '';
+          pKey2 := '';
+          pKey3 := '';
+          pKey4 := '';
+          pKey5 := '';
+          RefFieldRef1 := RefRecRef.FIELD(pExMap."Related to Field No.");
+          pKey1 := FORMAT(RefFieldRef1.VALUE);
+          IF pExMap."Related to Field No. 2" <> 0 THEN BEGIN
+            RefFieldRef2 := RefRecRef.FIELD(pExMap."Related to Field No. 2");
+            pKey2 := FORMAT(RefFieldRef2.VALUE);
+          END;
+          IF pExMap."Related to Field No. 3" <> 0 THEN BEGIN
+            RefFieldRef3 := RefRecRef.FIELD(pExMap."Related to Field No. 3");
+            pKey3 := FORMAT(RefFieldRef3.VALUE);
+          END;
+          IF pExMap."Related to Field No. 4" <> 0 THEN BEGIN
+            RefFieldRef4 := RefRecRef.FIELD(pExMap."Related to Field No. 4");
+            pKey4 := FORMAT(RefFieldRef4.VALUE);
+          END;
+          IF pExMap."Related to Field No. 5" <> 0 THEN BEGIN
+            RefFieldRef5 := RefRecRef.FIELD(pExMap."Related to Field No. 5");
+            pKey5 := FORMAT(RefFieldRef5.VALUE);
+          END;
+        END;
+        RefRecRef.CLOSE;
+      END;
+      IF pRefExMap."Related to Position" = 0 THEN
+        RefRecFound := TRUE;
+      EXIT(RefRecFound);
+    END;
+
+    LOCAL PROCEDURE GetKeyValuesForRecRef@60028(pRecID@60006 : RecordID;VAR pKey1@60007 : Text[50];VAR pKey2@60008 : Text[50];VAR pKey3@60009 : Text[50];VAR pKey4@60010 : Text[50];VAR pKey5@60016 : Text[50]);
+    VAR
+      rField@60005 : Record 2000000041;
+      RecRef@60004 : RecordRef;
+      FieldRef@60003 : FieldRef;
+      KeyRef@60002 : KeyRef;
+      KeyIndex@60001 : Integer;
+      j@60000 : Integer;
+      lRecRef@60011 : RecordRef;
+      tKey1@60015 : Text[250];
+      tKey2@60014 : Text[250];
+      tKey3@60013 : Text[250];
+      tKey4@60012 : Text[250];
+    BEGIN
+      CLEAR(KeyRef);
+      KeyIndex := 1;
+      lRecRef.GET(pRecID);
+      lRecRef.CURRENTKEYINDEX(KeyIndex);
+      KeyRef := lRecRef.KEYINDEX(KeyIndex);
+      FOR j := 1 TO KeyRef.FIELDCOUNT DO BEGIN
+        CLEAR(FieldRef);
+        FieldRef := KeyRef.FIELDINDEX(j);
+        IF j = 1 THEN BEGIN
+          pKey1 := FORMAT(FieldRef.VALUE);
+        END;
+        IF j = 2 THEN BEGIN
+          pKey2 := FORMAT(FieldRef.VALUE);
+        END;
+        IF j = 3 THEN BEGIN
+          pKey3 := FORMAT(FieldRef.VALUE);
+        END;
+        IF j = 4 THEN BEGIN
+          pKey4 := FORMAT(FieldRef.VALUE);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetKeyValuesForDetail@60047(pRecID@60005 : RecordID;VAR pKey1@60004 : Text[50];VAR pKey2@60003 : Text[50];VAR pKey3@60002 : Text[50];VAR pKey4@60001 : Text[50];VAR pKey5@60000 : Text[50];pExMap@60006 : Record 50018);
+    VAR
+      RefRecRef@60007 : RecordRef;
+      RefFieldRef1@60017 : FieldRef;
+      RefFieldRef2@60016 : FieldRef;
+      RefFieldRef3@60015 : FieldRef;
+      RefFieldRef4@60014 : FieldRef;
+      RefFieldRef5@60013 : FieldRef;
+      tKey1@60012 : Text[250];
+      tKey2@60011 : Text[250];
+      tKey3@60010 : Text[250];
+      tKey4@60009 : Text[250];
+      tKey5@60008 : Text[250];
+    BEGIN
+      RefRecRef.GET(pRecID);
+      RefRecRef.SETRECFILTER;
+      IF NOT RefRecRef.ISEMPTY THEN BEGIN
+        IF pExMap."Find last Record" THEN
+          RefRecRef.FINDLAST
+        ELSE
+          RefRecRef.FINDFIRST;
+        pKey1 := '';
+        pKey2 := '';
+        pKey3 := '';
+        pKey4 := '';
+        pKey5 := '';
+        RefFieldRef1 := RefRecRef.FIELD(pExMap."Related to Field No.");
+        pKey1 := FORMAT(RefFieldRef1.VALUE);
+        IF pExMap."Related to Field No. 2" <> 0 THEN BEGIN
+          RefFieldRef2 := RefRecRef.FIELD(pExMap."Related to Field No. 2");
+          pKey2 := FORMAT(RefFieldRef2.VALUE);
+        END;
+        IF pExMap."Related to Field No. 3" <> 0 THEN BEGIN
+          RefFieldRef3 := RefRecRef.FIELD(pExMap."Related to Field No. 3");
+          pKey3 := FORMAT(RefFieldRef3.VALUE);
+        END;
+        IF pExMap."Related to Field No. 4" <> 0 THEN BEGIN
+          RefFieldRef4 := RefRecRef.FIELD(pExMap."Related to Field No. 4");
+          pKey4 := FORMAT(RefFieldRef4.VALUE);
+        END;
+        IF pExMap."Related to Field No. 5" <> 0 THEN BEGIN
+          RefFieldRef5 := RefRecRef.FIELD(pExMap."Related to Field No. 5");
+          pKey5 := FORMAT(RefFieldRef5.VALUE);
+        END;
+      END;
+      RefRecRef.CLOSE;
+    END;
+
+    LOCAL PROCEDURE GetRecRef@60015(pExMap@60000 : Record 50018;pExcelBuf@60001 : Record 370) : Text[250];
+    VAR
+      OldExcelBuf@60002 : TEMPORARY Record 370;
+      CellValue@60003 : Text[250];
+    BEGIN
+      OldExcelBuf := pExcelBuf;
+      IF ExcelBuf.GET(pExcelBuf."Row No.",RecIDCol) THEN BEGIN
+        CellValue := ExcelBuf."Cell Value as Text";
+        ExcelBuf.GET(OldExcelBuf."Row No.",OldExcelBuf."Column No.");
+        EXIT(CellValue);
+      END ELSE
+        EXIT('');
+    END;
+
+    LOCAL PROCEDURE WriteKeys@60026(pRow@60004 : Integer;pRecID@60006 : RecordID);
+    VAR
+      lColumn@60005 : Integer;
+    BEGIN
+      lColumn := RecIDCol;
+      EnterCell(pRow,lColumn,FORMAT(pRecID),FALSE,FALSE,FALSE,0,'');
+    END;
+
+    LOCAL PROCEDURE WriteFormula@60018(pExMap@60000 : Record 50018;pRowNo@60001 : Integer;pMainRowNo@60005 : Integer;pBeginRowNo@60006 : Integer;pEndRowNo@60007 : Integer);
+    VAR
+      lExMap@60003 : Record 50018;
+      lColNo@60002 : Integer;
+      lMainRowNo@60004 : Integer;
+    BEGIN
+      lExMap.SETRANGE("Report No.",pExMap."Report No.");
+      lExMap.SETRANGE("Field Type",lExMap."Field Type"::Formula);
+      lExMap.SETRANGE("Source Table No.",pExMap."Source Table No.");
+      IF lExMap.FINDSET THEN BEGIN
+        REPEAT
+          lColNo := lExMap.Position;
+          EnterFormula(pRowNo,lColNo,FORMAT(STRSUBSTNO(lExMap.Formula,pRowNo,pMainRowNo)),lExMap.Bold,lExMap.Underline,tNumFormat);
+          IF (pMainRowNo  = pRowNo - 1) AND (pBeginRowNo <> 0) THEN
+            IF lExMap."Add Totals" THEN BEGIN
+              lColNo -= 1;
+              EnterFormula(pMainRowNo,lColNo,STRSUBSTNO('SUM(%1%2:%3%4)',GetxColID(lColNo),pBeginRowNo,GetxColID(lColNo),pEndRowNo),TRUE,FALSE,tNumFormat);
+            END;
+        UNTIL lExMap.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE WriteFieldsRelatedToDetail@60039(pRecRef@60000 : RecordRef;pExMap@60003 : Record 50018;pRowNo@60015 : Integer);
+    VAR
+      lRecID@60001 : RecordID;
+      lExMap@60002 : Record 50018;
+      lRecRef@60004 : RecordRef;
+      tKey1@60005 : Text[250];
+      tKey2@60006 : Text[250];
+      tKey3@60007 : Text[250];
+      tKey4@60008 : Text[250];
+      tKey5@60009 : Text[250];
+      lColNo@60010 : Integer;
+      lFieldRef@60011 : FieldRef;
+      lFieldType@60012 : Text[50];
+      lInt@60013 : Integer;
+      lDec@60014 : Decimal;
+      lBool@50000 : Boolean;
+    BEGIN
+      lExMap.SETRANGE("Report No.",pExMap."Report No.");
+      lExMap.SETRANGE("Related to Position",pExMap.Position);
+      IF lExMap.FINDSET THEN REPEAT
+        GetKeyValuesForDetail(pRecRef.RECORDID,tKey1,tKey2,tKey3,tKey4,tKey5,lExMap);
+        lColNo := lExMap.Position;
+        lRecRef.OPEN(lExMap."Source Table No.");
+        lRecRef.SETVIEW(STRSUBSTNO(lExMap."View Formula",tKey1,tKey2,tKey3,tKey4,tKey5,DateFilterText,PeriodFilterText));
+        //lRecRef.SETRECFILTER;
+        IF NOT (lExMap."Detail Total") AND NOT (lExMap."Find first Record") AND NOT (lExMap."Find last Record") THEN
+          IF lRecRef.COUNT <> 1 THEN
+            ERROR('zu viele Datens„tze im Filter %1',lRecRef.GETFILTERS);
+        IF lRecRef.FINDFIRST THEN BEGIN
+          IF lExMap."Find last Record" THEN
+            lRecRef.FINDLAST;
+          lFieldRef := lRecRef.FIELD(lExMap."Source Field No.");
+          FieldClass := FORMAT(lFieldRef.CLASS);
+          IF FieldClass = 'FlowField' THEN
+            lFieldRef.CALCFIELD;
+          IF lExMap."Detail Total" THEN
+            lFieldRef.CALCSUM;
+          lFieldType := FORMAT(lFieldRef.TYPE);
+          IF lFieldType = 'Integer' THEN BEGIN
+            IF lExMap."Change Sign" THEN BEGIN
+              lInt := lFieldRef.VALUE;
+              lInt := lInt * (-1);
+              EnterCell(pRowNo,lColNo,FORMAT(lInt),lExMap.Bold,lExMap.Itallic,lExMap.Underline,0,tIntFormat);
+            END ELSE
+              EnterCell(pRowNo,lColNo,FORMAT(lFieldRef.VALUE),lExMap.Bold,lExMap.Itallic,lExMap.Underline,0,tIntFormat);
+          END;
+          IF lFieldType = 'Decimal' THEN BEGIN
+            IF lExMap."Change Sign" THEN BEGIN
+              lDec := lFieldRef.VALUE;
+              lDec := lDec * (-1);
+              EnterCell(pRowNo,lColNo,FORMAT(lDec),lExMap.Bold,lExMap.Itallic,lExMap.Underline,0,tNumFormat)
+            END ELSE
+              EnterCell(pRowNo,lColNo,FORMAT(lFieldRef.VALUE),lExMap.Bold,lExMap.Itallic,lExMap.Underline,0,tNumFormat);
+          END;
+          IF lFieldType IN ['Code','Text','Option'] THEN
+            EnterCell(pRowNo,lColNo,FORMAT(lFieldRef.VALUE),lExMap.Bold,lExMap.Itallic,lExMap.Underline,1,'');
+          IF lFieldType IN ['Date','DateTime'] THEN
+            EnterCell(pRowNo,lColNo,FORMAT(lFieldRef.VALUE),lExMap.Bold,lExMap.Itallic,lExMap.Underline,2,'');
+          IF lFieldType = 'Boolean' THEN BEGIN
+            lBool := lFieldRef.VALUE;
+            IF lExMap."Change Sign" THEN
+              lBool := NOT lBool;
+            EnterCell(pRowNo,lColNo,FORMAT(lBool),lExMap.Bold,lExMap.Itallic,lExMap.Underline,2,'');
+          END;
+        END;
+        lRecRef.CLOSE;
+      UNTIL lExMap.NEXT = 0;
+    END;
+
+    PROCEDURE GetSheetsNames@6(FileName@1000 : Text);
+    VAR
+      SheetNames@1008 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.ArrayList";
+      SheetName@1002 : Text[250];
+      SelectedSheetName@1007 : Text[250];
+      i@1001 : Integer;
+      XlWrkBkReader@60000 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookReader";
+      lColNo@60001 : Integer;
+    BEGIN
+      IF FileName = '' THEN
+        ERROR('Bitte geben Sie einen Dateinamen an');
+
+      XlWrkBkReader := XlWrkBkReader.Open(FileName);
+
+      SelectedSheetName := '';
+      SheetNames := SheetNames.ArrayList(XlWrkBkReader.SheetNames);
+      IF NOT ISNULL(SheetNames) THEN BEGIN
+        FOR i := 0 TO SheetNames.Count - 1 DO BEGIN
+          SheetName := SheetNames.Item(i);
+          IF SheetName <> '' THEN BEGIN
+            TempNameValueBuffer.INIT;
+            TempNameValueBuffer.ID := i;
+            TempNameValueBuffer.Name := FORMAT(i + 1);
+            TempNameValueBuffer.Value := SheetName;
+            TempNameValueBuffer.INSERT;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetPeriodFilterText@60019() pDateFilter : Text[30];
+    VAR
+      rDate@60000 : Record 2000000007;
+    BEGIN
+      IF ExMapHeader."Period Filter" = 0 THEN BEGIN
+        pDateFilter := '';
+        EXIT;
+      END;
+      CASE ExMapHeader."Period Filter" OF
+        ExMapHeader."Period Filter"::Day:
+          rDate.SETRANGE("Period Type",rDate."Period Type"::Date);
+        ExMapHeader."Period Filter"::Week:
+          rDate.SETRANGE("Period Type",rDate."Period Type"::Week);
+        ExMapHeader."Period Filter"::Month:
+          rDate.SETRANGE("Period Type",rDate."Period Type"::Month);
+        ExMapHeader."Period Filter"::Quarter:
+          rDate.SETRANGE("Period Type",rDate."Period Type"::Quarter);
+        ExMapHeader."Period Filter"::Year:
+          rDate.SETRANGE("Period Type",rDate."Period Type"::Year);
+      END; //CASE
+      rDate.SETFILTER("Period Start",'<=%1',WORKDATE);
+      rDate.SETFILTER("Period End",'>=%1',WORKDATE);
+      IF rDate.FINDFIRST THEN
+        pDateFilter := FORMAT(rDate."Period Start") + '..' + DELCHR(FORMAT(rDate."Period End"),'=','U')
+      ELSE
+        pDateFilter := '';
+    END;
+
+    LOCAL PROCEDURE IsRelatedToDetail@60020(pExMap@60000 : Record 50018) : Boolean;
+    VAR
+      lExMap@60001 : Record 50018;
+    BEGIN
+      lExMap.SETRANGE("Report No.",pExMap."Report No.");
+      lExMap.SETRANGE(Position,pExMap."Related to Position");
+      IF lExMap.FINDFIRST THEN
+        EXIT(lExMap."Source Table No." = ExMapHeader."Detail Table No.")
+      ELSE
+        EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE AddTotals@60003();
+    VAR
+      ExMap@60000 : Record 50018;
+      SumColID@60001 : Integer;
+    BEGIN
+
+      Row +=1;
+      ExMap.SETRANGE("Report No.",ExMapHeader."Nr.");
+      ExMap.SETRANGE("Add Totals",TRUE);
+      ExMap.SETFILTER("Source Table No.",'<>%1',ExMapHeader."Detail Table No.");
+      IF ExMap.FINDSET THEN REPEAT
+        SumColID := ExMap.Position;
+        EnterFormula(Row,SumColID,STRSUBSTNO('SUM(%1%2:%3%4)',GetxColID(SumColID),2,GetxColID(SumColID),Row-1),FALSE,TRUE,tNumFormat);
+      UNTIL ExMap.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE HideColumns@60017();
+    VAR
+      lExMap@60000 : Record 50018;
+    BEGIN
+      lExMap.SETRANGE("Report No.",ExMapHeader."Nr.");
+      lExMap.SETRANGE("Hide Column",TRUE);
+      IF lExMap.FINDSET THEN REPEAT
+        ExcelBuf.HideColumn(GetxColID(lExMap.Position));
+      UNTIL lExMap.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE "--Helper--"@60010();
+    BEGIN
+    END;
+
+    PROCEDURE OpenFile@1(WindowTitle@1000 : Text[50];DefaultFileName@1001 : Text;DefaultFileType@1002 : ' ,Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt';FilterString@1003 : Text[250];Action@1004 : 'Open,Save') : Text;
+    VAR
+      FileDialog@1005 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.FileDialog" RUNONCLIENT;
+      OpenFileDialog@1006 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.OpenFileDialog" RUNONCLIENT;
+      SaveFileDialog@1008 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.SaveFileDialog" RUNONCLIENT;
+      Filter@1007 : Text[255];
+      DefaultFolder@1009 : Text;
+    BEGIN
+      IF DefaultFileType = DefaultFileType::Custom THEN BEGIN
+        GetDefaultFileType(DefaultFileName,DefaultFileType);
+        Filter := FilterString;
+      END ELSE
+        Filter := GetFilterString(DefaultFileType);
+
+      IF Action = Action::Open THEN BEGIN
+        OpenFileDialog := OpenFileDialog.OpenFileDialog;
+        OpenFileDialog.ShowReadOnly := FALSE;
+        FileDialog := OpenFileDialog;
+      END ELSE BEGIN
+        SaveFileDialog := SaveFileDialog.SaveFileDialog;
+        SaveFileDialog.CheckPathExists := TRUE;
+        SaveFileDialog.OverwritePrompt := TRUE;
+        FileDialog := SaveFileDialog;
+      END;
+
+      SplitFileName(DefaultFolder,DefaultFileName);
+      FileDialog.FileName := DefaultFileName;
+      FileDialog.Title := WindowTitle;
+      FileDialog.Filter := Filter;
+      FileDialog.InitialDirectory := DefaultFolder;
+
+      FileDialog.ShowDialog;
+
+      EXIT(FileDialog.FileName);
+    END;
+
+    LOCAL PROCEDURE GetDefaultFileType@60005(DefaultFileName@1001 : Text;VAR DefaultFileType@1002 : ' ,Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt');
+    BEGIN
+      CASE TRUE OF
+          CheckFileNameForFileType(DefaultFileName,'.DOC'):
+          DefaultFileType := DefaultFileType::Word;
+        CheckFileNameForFileType(DefaultFileName,'.XLS'):
+          DefaultFileType := DefaultFileType::Excel;
+        CheckFileNameForFileType(DefaultFileName,'.TXT'):
+          DefaultFileType := DefaultFileType::Custom;
+        CheckFileNameForFileType(DefaultFileName,'.XML'):
+          DefaultFileType := DefaultFileType::Xml;
+        CheckFileNameForFileType(DefaultFileName,'.HTM'):
+          DefaultFileType := DefaultFileType::Htm;
+        CheckFileNameForFileType(DefaultFileName,'.XSD'):
+          DefaultFileType := DefaultFileType::Xsd;
+        CheckFileNameForFileType(DefaultFileName,'.XSLT'):
+          DefaultFileType := DefaultFileType::Xslt;
+        ELSE
+          DefaultFileType := DefaultFileType::Custom;
+      END;
+    END;
+
+    PROCEDURE GetFilterString@5(FileType@1000 : ' ,Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt') : Text[255];
+    BEGIN
+      CASE FileType OF
+        FileType::Text:
+          EXIT(Text003);
+        FileType::Excel:
+          EXIT(Text004);
+        FileType::Word:
+          EXIT(Text005);
+        FileType::Xml:
+          EXIT(Text006);
+        FileType::Htm:
+          EXIT(Text007);
+        FileType::Xsd:
+          EXIT(Text008);
+        FileType::Xslt:
+          EXIT(Text009);
+        FileType::Custom:
+          EXIT('');
+      END;
+    END;
+
+    LOCAL PROCEDURE SplitFileName@12(VAR Path@1000 : Text;VAR FileName@1001 : Text);
+    VAR
+      i@1002 : Integer;
+    BEGIN
+      FOR i := STRLEN(FileName) DOWNTO 1 DO
+        IF FileName[i] = '\' THEN BEGIN
+          Path := COPYSTR(FileName,1,i);
+          FileName := COPYSTR(FileName,i + 1);
+          EXIT
+        END
+    END;
+
+    LOCAL PROCEDURE CheckFileNameForFileType@4(DefaultFileName@1001 : Text;FileExtension@1002 : Text[5]) : Boolean;
+    VAR
+      Position@1003 : Integer;
+    BEGIN
+      Position := STRPOS(UPPERCASE(DefaultFileName),FileExtension);
+      EXIT((Position > 0) AND (Position - 1 = STRLEN(DefaultFileName) - STRLEN(FileExtension)));
+    END;
+
+    LOCAL PROCEDURE ExcelBufHasKey@60013(pExcelBuf@60000 : Record 370) : Boolean;
+    BEGIN
+      IF NOT pExcelBuf.GET(pExcelBuf."Row No.",1) THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE GetRecIDCol@60016() : Integer;
+    VAR
+      lExMap@60000 : Record 50018;
+    BEGIN
+      lExMap.SETRANGE("Report No.",ExMapHeader."Nr.");
+      IF lExMap.FINDLAST THEN
+        EXIT(lExMap.Position + 1)
+      ELSE
+        EXIT(0);
+    END;
+
+    LOCAL PROCEDURE ConvertDate@50005(pExMap@50000 : Record 50018;pTextValue@50001 : Text[100]) NewDate : Date;
+    VAR
+      IntDay@50002 : Integer;
+      IntMonth@50003 : Integer;
+      IntYear@50004 : Integer;
+    BEGIN
+      IF pTextValue = '' THEN
+        NewDate := TODAY
+      ELSE BEGIN
+        IF STRPOS(pExMap.Formula,'DD') <> 0 THEN
+          EVALUATE(IntDay,COPYSTR(pTextValue,STRPOS(pExMap.Formula,'DD'),2))
+        ELSE
+          IntDay := DATE2DMY(TODAY,1);
+        IF STRPOS(pExMap.Formula,'MM') <> 0 THEN
+          EVALUATE(IntMonth,COPYSTR(pTextValue,STRPOS(pExMap.Formula,'MM'),2))
+        ELSE
+          IntMonth := DATE2DMY(TODAY,2);
+        IF STRPOS(pExMap.Formula,'YY') <> 0 THEN
+          EVALUATE(IntYear,COPYSTR(pTextValue,STRPOS(pExMap.Formula,'YY'),2))
+        ELSE
+          IntYear := DATE2DMY(TODAY,3);
+        IF STRPOS(pExMap.Formula,'YYYY') <> 0 THEN
+          EVALUATE(IntYear,COPYSTR(pTextValue,STRPOS(pExMap.Formula,'YYYY'),4))
+        ELSE
+          IntYear := DATE2DMY(TODAY,3);
+
+        NewDate := DMY2DATE(IntDay,IntMonth,IntYear);
+      END;
+    END;
+
+    LOCAL PROCEDURE ExtractRowID@50010(pFormula@50000 : Text[20]) pRowID : Text[10];
+    BEGIN
+      IF STRPOS(pFormula,'/') <> 0 THEN BEGIN
+        pFormula := COPYSTR(pFormula,1,STRPOS(pFormula,'/')-1);
+        pFormula := DELCHR(pFormula,'<','/');
+      END;
+      pFormula := COPYSTR(pFormula,2,STRLEN(pFormula)-1);
+      pRowID := COPYSTR(pFormula,
+                        STRPOS(pFormula,'$')+1,
+                        STRLEN(pFormula)-STRPOS(pFormula,'$'));
+    END;
+
+    LOCAL PROCEDURE ExtractColID@50011(pFormula@50000 : Text[20]) pColID : Text[10];
+    BEGIN
+      IF STRPOS(pFormula,'/') <> 0 THEN BEGIN
+        pFormula := COPYSTR(pFormula,1,STRPOS(pFormula,'/')-1);
+        pFormula := DELCHR(pFormula,'<','/');
+      END;
+      pFormula := COPYSTR(pFormula,2,STRLEN(pFormula)-1);
+      pColID := COPYSTR(pFormula,1, STRPOS(pFormula,'$')-1);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS105  2020-07-01  DAKO                 New Object.
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

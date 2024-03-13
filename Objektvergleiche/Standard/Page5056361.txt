@@ -1,0 +1,1360 @@
+OBJECT Page 5056361 PropertyList/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.03.18;
+    Time=16:41:00;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Eigenschaft öbersicht;
+               ENU=Property List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5056400;
+    PageType=List;
+    OnOpenPage=VAR
+                 LbExit@1000000000 : Boolean;
+                 LbFlag@1000000001 : Boolean;
+               BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056361');
+
+                 GrSetupTM.GET('1');
+
+                 CreatePropDynFilter;
+
+                 LbExit := FALSE;
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLineTM.RESET;
+                   GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                   IF GrUserLineTM.FIND('-') THEN BEGIN
+                     IF GrUserLineTM.PropJob = GrUserLineTM.PropJob::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Job THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropJobMatrix = GrUserLineTM.PropJobMatrix::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::"Job Matrix" THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropPosition = GrUserLineTM.PropPosition::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Position THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropFunction = GrUserLineTM.PropFunction::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::"Function" THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropTask = GrUserLineTM.PropTask::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Task THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropActivity = GrUserLineTM.PropActivity::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Activity THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropContract = GrUserLineTM.PropContract::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Contract THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropStatusHistory = GrUserLineTM.PropStatusHistory::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::"Status History" THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropEquipmentPayment = GrUserLineTM.PropEquipmentPayment::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::"Equipment/Payment in Kind" THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropFavourites = GrUserLineTM.PropFavourites::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Favourites THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropGeneralInfoType = GrUserLineTM.PropGeneralInfoType::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::"General Info Type" THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropGeneralInfo = GrUserLineTM.PropGeneralInfo::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::"General Info" THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropTemplate = GrUserLineTM.PropTemplate::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Template THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropAttachment = GrUserLineTM.PropAttachment::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Attachment THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropInterview = GrUserLineTM.PropInterview::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Interview THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropQualification = GrUserLineTM.PropQualification::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Qualification THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropEducation = GrUserLineTM.PropEducation::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Education THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropWorkingProgram = GrUserLineTM.PropWorkingProgram::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::"Working Program" THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropProfession = GrUserLineTM.PropProfession::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Profession THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropProfessionalExperience = GrUserLineTM.PropProfessionalExperience::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::"Professional Experience" THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropTitle = GrUserLineTM.PropTitle::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Title THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropSpecialSkillProject = GrUserLineTM.PropSpecialSkillProject::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::"Special Skill/Project" THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropCertificate = GrUserLineTM.PropCertificate::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Certificate THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropAward = GrUserLineTM.PropAward::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Award THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropInstitute = GrUserLineTM.PropInstitute::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Institute THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropMembership = GrUserLineTM.PropMembership::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Membership THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropIndividualPerspective = GrUserLineTM.PropIndividualPerspective::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::"Individual Perspective" THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropDenomination = GrUserLineTM.PropDenomination::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Denomination THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropLanguage = GrUserLineTM.PropLanguage::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Language THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropBudgetCompensation = GrUserLineTM.PropBudgetCompensation::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::"Budget/Compensation" THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropLocation = GrUserLineTM.PropLocation::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Location THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropReason = GrUserLineTM.PropReason::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::Reason THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                     IF GrUserLineTM.PropAssessmentLevel = GrUserLineTM.PropAssessmentLevel::blocked THEN BEGIN
+                       IF GoRelatedInformation1 = GoRelatedInformation1::"Assessment Level" THEN BEGIN
+                         LbExit := TRUE;
+                       END;
+                     END;
+                   END;
+                 END;
+                 IF LbExit THEN BEGIN
+                   ERROR(TgError997);
+                 END;
+
+                 GbAttachment := FALSE;
+
+                 Rec.RESET;
+                 Rec.FILTERGROUP(4);
+                 IF GtPropDynFilter <> '' THEN BEGIN
+                   Rec.SETFILTER(Rec.AttachmentRefPropertyType,GtPropDynFilter);
+                 END;
+                 IF (GcEmplNo <> '') AND (GiLineNo > 0) THEN BEGIN
+                   IF NOT GbApplication THEN BEGIN
+                     IF (GoRelatedInformation2 <> GoRelatedInformation2::Qualification) AND
+                        (GoRelatedInformation2 <> GoRelatedInformation2::"Special Skill/Project") AND
+                        (GoRelatedInformation2 <> GoRelatedInformation2::"Working Program") AND
+                        (GoRelatedInformation2 <> GoRelatedInformation2::Interview) THEN BEGIN
+                       GrEmplControl.RESET;
+                       GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GcEmplNo);
+                       GrEmplControl.SETRANGE(GrEmplControl."Line No.",GiLineNo);
+                       IF GrEmplControl.FIND('-') THEN BEGIN
+                         Rec.SETRANGE(Rec.PropertyType,GoRelatedInformation1);
+                         IF GoRelatedInformation1 = GoRelatedInformation1::Attachment THEN BEGIN
+                           GbAttachment := TRUE;
+                         END;
+                         Rec.SETRANGE(Rec.AttachmentReferenceEmplNo,GcEmplNo);
+                         IF GbAll THEN BEGIN
+                           IF (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Job) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Position) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::"Function") OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Title) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Profession) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::"Special Skill/Project") OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::"Equipment/Payment in Kind") OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::"Individual Perspective") OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Education) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Qualification) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Certificate) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Activity) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Contract) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Task) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Language) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::"Professional Experience") OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::"Working Program") OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Favourites) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::"Status History") OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Membership) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Award) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::"General Info Type") OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::"Budget/Compensation") OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Reason) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Interview) OR
+                              (GrEmplControl.PropertyType = GrEmplControl.PropertyType::"General Info") THEN BEGIN
+                             Rec.SETRANGE(Rec.AttachmentRefPropertyType,GrEmplControl.PropertyType);
+                             Rec.SETRANGE(Rec.AttachmentRefPropertyNo,GrEmplControl.PropertyNo);
+                             Rec.SETRANGE(Rec.AttachmentRefPropertyLineNo,GrEmplControl.PropertyLineNo);
+                           END;
+                           IF GrEmplControl.CompGoalPotPropType = GrEmplControl.CompGoalPotPropType::Competence THEN BEGIN
+                             Rec.SETRANGE(Rec.AttachmentRefCGPType,Rec.AttachmentRefCGPType::Competence);
+                             Rec.SETRANGE(Rec.AttachmentRefCGPGroupNo,GrEmplControl.CompetenceGroupNo);
+                           END;
+                           IF GrEmplControl.CompGoalPotPropType = GrEmplControl.CompGoalPotPropType::Goal THEN BEGIN
+                             Rec.SETRANGE(Rec.AttachmentRefCGPType,Rec.AttachmentRefCGPType::Goal);
+                             Rec.SETRANGE(Rec.AttachmentRefCGPGroupNo,GrEmplControl.GoalGroupNo);
+                           END;
+                           IF GrEmplControl.CompGoalPotPropType = GrEmplControl.CompGoalPotPropType::Potential THEN BEGIN
+                             Rec.SETRANGE(Rec.AttachmentRefCGPType,Rec.AttachmentRefCGPType::Potential);
+                             Rec.SETRANGE(Rec.AttachmentRefCGPGroupNo,GrEmplControl.PotentialGroupNo);
+                           END;
+                         END ELSE BEGIN
+                           IF (GoRelatedInformation2 = GoRelatedInformation2::Job) OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::Position) OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::"Function") OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::Title) OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::Profession) OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::"Special Skill/Project") OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::"Equipment/Payment in Kind") OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::"Individual Perspective") OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::Education) OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::Certificate) OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::Activity) OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::Contract) OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::Task) OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::Language) OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::"Professional Experience") OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::Favourites) OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::"Status History") OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::Membership) OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::Award) OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::"General Info Type") OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::"Budget/Compensation") OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::Reason) OR
+                              (GoRelatedInformation2 = GoRelatedInformation2::"General Info") THEN BEGIN
+                             Rec.SETRANGE(Rec.AttachmentRefPropertyType,GrEmplControl.PropertyType);
+                             Rec.SETRANGE(Rec.AttachmentRefPropertyNo,GrEmplControl.PropertyNo);
+                             Rec.SETRANGE(Rec.AttachmentRefPropertyLineNo,GrEmplControl.PropertyLineNo);
+                             Rec.SETRANGE(Rec.AttachmentRefEmplCtrlLineNo,GrEmplControl."Line No.");
+                           END;
+                           IF GoRelatedInformation2 = GoRelatedInformation2::"Competence-Group" THEN BEGIN
+                             Rec.SETRANGE(Rec.AttachmentRefCGPType,Rec.AttachmentRefCGPType::Competence);
+                             Rec.SETRANGE(Rec.AttachmentRefCGPGroupNo,GrEmplControl.CompetenceGroupNo);
+                           END;
+                           IF GoRelatedInformation2 = GoRelatedInformation2::"Goal-Group" THEN BEGIN
+                             Rec.SETRANGE(Rec.AttachmentRefCGPType,Rec.AttachmentRefCGPType::Goal);
+                             Rec.SETRANGE(Rec.AttachmentRefCGPGroupNo,GrEmplControl.GoalGroupNo);
+                           END;
+                           IF GoRelatedInformation2 = GoRelatedInformation2::"Potential-Group" THEN BEGIN
+                             Rec.SETRANGE(Rec.AttachmentRefCGPType,Rec.AttachmentRefCGPType::Potential);
+                             Rec.SETRANGE(Rec.AttachmentRefCGPGroupNo,GrEmplControl.PotentialGroupNo);
+                           END;
+                         END;
+                       END;
+                     END ELSE BEGIN
+                       GrEmplControlAdditive.RESET;
+                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GcEmplNo);
+                       GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Line No.",GiLineNo);
+                       IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                         Rec.SETRANGE(Rec.PropertyType,GoRelatedInformation1);
+                         Rec.SETRANGE(Rec.AttachmentReferenceEmplNo,GcEmplNo);
+                         Rec.SETRANGE(Rec.AttachmentRefPropertyType,GrEmplControlAdditive.PropertyType);
+                         Rec.SETRANGE(Rec.AttachmentRefPropertyNo,GrEmplControlAdditive.PropertyNo);
+                         Rec.SETRANGE(Rec.AttachmentRefPropertyLineNo,GrEmplControlAdditive.PropertyLineNo);
+                         Rec.SETRANGE(Rec.AttachmentRefEmplCtrlAddLineNo,GrEmplControlAdditive."Line No.");
+                       END;
+                     END;
+                   END ELSE BEGIN
+                     GbAttachment := TRUE;
+                     Rec.SETRANGE(Rec.PropertyType,Rec.PropertyType::Attachment);
+                     Rec.SETRANGE(Rec.AttachmentRefApplicantNo,GcEmplNo);
+                     Rec.SETRANGE(Rec.AttachmentRefApplicantLineNo,GiLineNo);
+                   END;
+                 END ELSE BEGIN
+                   IF (GcEmplNo <> '') AND (GiLineNo = 0) AND (GoRelatedInformation1 = GoRelatedInformation1::Attachment) AND
+                      (GoRelatedInformation2 = GoRelatedInformation2::"Special Skill/Project") THEN BEGIN
+                     GbAttachment := TRUE;
+                     Rec.SETRANGE(Rec.PropertyType,GoRelatedInformation1);
+                     Rec.SETRANGE(Rec.AttachmentReferenceEmplNo,GcEmplNo);
+                     Rec.SETRANGE(Rec.AttachmentRefPropertyType,Rec.AttachmentRefPropertyType::"Special Skill/Project");
+                     Rec.SETRANGE(Rec.AttachmentRefPropertyNo,GrSetupTM.SpecSkillLicencePropertyNo);
+                     Rec.SETRANGE(Rec.AttachmentRefPropertyLineNo,GrSetupTM.SpecSkillLicencePropertyLineNo);
+                   END ELSE BEGIN
+                     IF GcPropertyNo <> '' THEN BEGIN
+                       Rec.SETRANGE(Rec."No.",GcPropertyNo);
+                     END;
+                     IF GoRelatedInformation1 > 0 THEN BEGIN
+                       Rec.SETRANGE(Rec.PropertyType,GoRelatedInformation1);
+                     END;
+                     CASE GoRelatedInformation1 OF
+                       GoRelatedInformation1::Job:
+                         BEGIN
+                           IF (GtVarName = 'JobDescrRefJobGroupNo') OR (GtVarName = 'RefJobGroupNo') THEN BEGIN
+                             Rec.SETRANGE(Rec.JobDescrJobGroup,TRUE);
+                           END ELSE BEGIN
+                             Rec.SETRANGE(Rec.JobType,Rec.JobType::"Job Description");
+                           END;
+                         END;
+                       GoRelatedInformation1::Template:
+                         BEGIN
+                           IF GtVarName = 'ApplyWordTemplate' THEN BEGIN
+                             Rec.SETFILTER(Rec.AttachmentTemplateExtension,
+                               '%1|%2|%3|%4|%5|%6|%7|%8','DOC','DOCX','.DOC','.DOCX','doc','docx','.doc','.docx');
+                           END;
+                         END;
+                       GoRelatedInformation1::"Assessment Level":
+                         BEGIN
+                           IF GtVarName = 'InterviewImpressAssLevelNo' THEN BEGIN
+                             LbFlag := FALSE;
+                             GrProperty.RESET;
+                             GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+                             GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Interview Impression");
+                             IF GrProperty.FIND('-') THEN BEGIN
+                               LbFlag := TRUE;
+                             END;
+                             IF LbFlag THEN BEGIN
+                               Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::"Interview Impression");
+                             END ELSE BEGIN
+                               Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::Standard);
+                             END;
+                           END;
+                           IF GtVarName = 'InterviewAppearAssLevelNo' THEN BEGIN
+                             LbFlag := FALSE;
+                             GrProperty.RESET;
+                             GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+                             GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Interview Appearance");
+                             IF GrProperty.FIND('-') THEN BEGIN
+                               LbFlag := TRUE;
+                             END;
+                             IF LbFlag THEN BEGIN
+                               Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::"Interview Appearance");
+                             END ELSE BEGIN
+                               Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::Standard);
+                             END;
+                           END;
+                           IF GtVarName = 'AssessmentLevelNo' THEN BEGIN
+                             LbFlag := FALSE;
+                             GrProperty.RESET;
+                             GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+                             GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,
+                               GrProperty.AssessmentLevelSource::"Job Description Evaluation Target");
+                             IF GrProperty.FIND('-') THEN BEGIN
+                               LbFlag := TRUE;
+                             END;
+                             IF LbFlag THEN BEGIN
+                               Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::"Job Description Evaluation Target");
+                             END ELSE BEGIN
+                               Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::Standard);
+                             END;
+                           END;
+                           IF (GtVarName = 'AssessmentLevelNo1') OR (GtVarName = 'AssessmentLevelNo1Comp') OR
+                              (GtVarName = 'AssessmentLevelNo1Goal') OR (GtVarName = 'AssessmentLevelNo1Pot') OR
+                              (GtVarName = 'AssessmentLevelNoDef') OR (GtVarName = 'AssessmentLevelNoDefComp') OR
+                              (GtVarName = 'AssessmentLevelNoDefGoal') OR (GtVarName = 'AssessmentLevelNoDefPot') OR
+                              (GtVarName = 'AssessmentLevelNoAss') OR (GtVarName = 'AssessmentLevelNoAssComp') OR
+                              (GtVarName = 'AssessmentLevelNoAssGoal') OR (GtVarName = 'AssessmentLevelNoAssPot') THEN BEGIN
+                             LbFlag := FALSE;
+                             GrProperty.RESET;
+                             GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+                             IF (GtVarName = 'AssessmentLevelNo1') OR (GtVarName = 'AssessmentLevelNoDef') OR
+                                (GtVarName = 'AssessmentLevelNoAss') THEN BEGIN
+                               GrProperty.SETFILTER(GrProperty.AssessmentLevelSource,'%1|%2|%3',
+                                 GrProperty.AssessmentLevelSource::"Performance Assessment",
+                                 GrProperty.AssessmentLevelSource::"Perform Ass Property (Alter)",
+                                 GrProperty.AssessmentLevelSource::"Perform Ass CGP (Alter)");
+                             END;
+                             IF (GtVarName = 'AssessmentLevelNo1Comp') OR (GtVarName = 'AssessmentLevelNoDefComp') OR
+                                (GtVarName = 'AssessmentLevelNoAssComp') THEN BEGIN
+                               GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,
+                                 GrProperty.AssessmentLevelSource::"Perform Ass Competence (Lookup)");
+                             END;
+                             IF (GtVarName = 'AssessmentLevelNo1Goal') OR (GtVarName = 'AssessmentLevelNoDefGoal') OR
+                                (GtVarName = 'AssessmentLevelNoAssGoal') THEN BEGIN
+                               GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,
+                                 GrProperty.AssessmentLevelSource::"Perform Ass Goal (Lookup)");
+                             END;
+                             IF (GtVarName = 'AssessmentLevelNo1Pot') OR (GtVarName = 'AssessmentLevelNoDefPot') OR
+                                (GtVarName = 'AssessmentLevelNoAssPot') THEN BEGIN
+                               GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,
+                                 GrProperty.AssessmentLevelSource::"Perform Ass Potential (Lookup)");
+                             END;
+                             IF GrProperty.FIND('-') THEN BEGIN
+                               LbFlag := TRUE;
+                             END;
+                             IF LbFlag THEN BEGIN
+                               IF (GtVarName = 'AssessmentLevelNo1') OR (GtVarName = 'AssessmentLevelNoDef') OR
+                                  (GtVarName = 'AssessmentLevelNoAss') THEN BEGIN
+                                 Rec.SETFILTER(Rec.AssessmentLevelSource,'%1|%2|%3',
+                                   Rec.AssessmentLevelSource::"Performance Assessment",
+                                   Rec.AssessmentLevelSource::"Perform Ass Property (Alter)",
+                                   Rec.AssessmentLevelSource::"Perform Ass CGP (Alter)");
+                               END;
+                               IF (GtVarName = 'AssessmentLevelNo1Comp') OR (GtVarName = 'AssessmentLevelNoDefComp') OR
+                                  (GtVarName = 'AssessmentLevelNoAssComp') THEN BEGIN
+                                 Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::"Perform Ass Competence (Lookup)");
+                               END;
+                               IF (GtVarName = 'AssessmentLevelNo1Goal') OR (GtVarName = 'AssessmentLevelNoDefGoal') OR
+                                  (GtVarName = 'AssessmentLevelNoAssGoal') THEN BEGIN
+                                 Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::"Perform Ass Goal (Lookup)");
+                               END;
+                               IF (GtVarName = 'AssessmentLevelNo1Pot') OR (GtVarName = 'AssessmentLevelNoDefPot') OR
+                                  (GtVarName = 'AssessmentLevelNoAssPot') THEN BEGIN
+                                 Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::"Perform Ass Potential (Lookup)");
+                               END;
+                             END ELSE BEGIN
+                               Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::Standard);
+                             END;
+                           END;
+                           IF GtVarName = 'OurInterestEngAssLevelNo' THEN BEGIN
+                             LbFlag := FALSE;
+                             GrProperty.RESET;
+                             GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+                             GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Application Our Interest");
+                             IF GrProperty.FIND('-') THEN BEGIN
+                               LbFlag := TRUE;
+                             END;
+                             IF LbFlag THEN BEGIN
+                               Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::"Application Our Interest");
+                             END ELSE BEGIN
+                               Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::Standard);
+                             END;
+                           END;
+                           IF (GtVarName = 'AptitudeDegreeAssLevelNo') OR (GtVarName = 'AssessmentLevelNo2') THEN BEGIN
+                             LbFlag := FALSE;
+                             GrProperty.RESET;
+                             GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+                             GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Application Aptitude Degree");
+                             IF GrProperty.FIND('-') THEN BEGIN
+                               LbFlag := TRUE;
+                             END;
+                             IF LbFlag THEN BEGIN
+                               Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::"Application Aptitude Degree");
+                             END ELSE BEGIN
+                               Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::Standard);
+                             END;
+                           END;
+                           IF GtVarName = 'CurrentTendencyAssLevelNo' THEN BEGIN
+                             LbFlag := FALSE;
+                             GrProperty.RESET;
+                             GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+                             GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Application Current Tendency");
+                             IF GrProperty.FIND('-') THEN BEGIN
+                               LbFlag := TRUE;
+                             END;
+                             IF LbFlag THEN BEGIN
+                               Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::"Application Current Tendency");
+                             END ELSE BEGIN
+                               Rec.SETRANGE(Rec.AssessmentLevelSource,Rec.AssessmentLevelSource::Standard);
+                             END;
+                           END;
+                         END;
+                       GoRelatedInformation1::Location:
+                         BEGIN
+                           IF GtVarName = 'QualiLocationNo' THEN BEGIN
+                             Rec.SETRANGE(Rec.LocationType,Rec.LocationType::"Seminar Location");
+                           END;
+                           IF GtVarName = 'InterviewLocationNo' THEN BEGIN
+                             Rec.SETRANGE(Rec.LocationType,Rec.LocationType::Room);
+                           END;
+                           IF GtVarName = 'EquipPayLocationNo' THEN BEGIN
+                             Rec.SETRANGE(Rec.LocationType,Rec.LocationType::"Equipment/Payment Location");
+                           END;
+                           IF GtVarName = 'PlaceNo' THEN BEGIN
+                             Rec.SETRANGE(Rec.LocationType,Rec.LocationType::"Job Advertisement Place");
+                           END;
+                         END;
+                       GoRelatedInformation1::Reason:
+                         BEGIN
+                           IF GtVarName = 'StatusHistReasonEmployNo' THEN BEGIN
+                             Rec.SETRANGE(Rec.ReasonType,Rec.ReasonType::Employment);
+                           END;
+                           IF GtVarName = 'StatusHistReasonLeaveNo' THEN BEGIN
+                             Rec.SETRANGE(Rec.ReasonType,Rec.ReasonType::Leaving);
+                           END;
+                         END;
+                       GoRelatedInformation1::Institute:
+                         BEGIN
+                           IF GtVarName = 'EducationInstituteNo' THEN BEGIN
+                             Rec.SETFILTER(Rec.InstituteType,'%1|%2',1,3);
+                           END;
+                           IF GtVarName = 'CertificateInstituteNo' THEN BEGIN
+                             Rec.SETFILTER(Rec.InstituteType,'%1',4);
+                           END;
+                           IF GtVarName = 'AwardInstituteNo' THEN BEGIN
+                             Rec.SETFILTER(Rec.InstituteType,'%1',5);
+                           END;
+                           IF GtVarName = 'QualiInstituteNo' THEN BEGIN
+                             Rec.SETFILTER(Rec.InstituteType,'%1|%2',1,2);
+                           END;
+                         END;
+                       GoRelatedInformation1::"General Info":
+                         BEGIN
+                           IF GtVarName = 'EducationMajorSubjectNo' THEN BEGIN
+                             Rec.SETRANGE(Rec.GeneralInfoDefault,Rec.GeneralInfoDefault::"Education Major Subject");
+                           END;
+                           IF GtVarName = 'CertificateMajorSubjectNo' THEN BEGIN
+                             Rec.SETRANGE(Rec.GeneralInfoDefault,Rec.GeneralInfoDefault::"Education Major Subject");
+                           END;
+                           IF GtVarName = 'IssueNo' THEN BEGIN
+                             Rec.SETRANGE(Rec.GeneralInfoDefault,Rec.GeneralInfoDefault::"Complaint Issue");
+                           END;
+                           IF GtVarName = 'MeasureNo' THEN BEGIN
+                             Rec.SETRANGE(Rec.GeneralInfoDefault,Rec.GeneralInfoDefault::"Complaint Measure");
+                           END;
+                           IF GtVarName = 'ConsequenceNo' THEN BEGIN
+                             Rec.SETRANGE(Rec.GeneralInfoDefault,Rec.GeneralInfoDefault::"Complaint Consequence");
+                           END;
+                           IF GtVarName = 'EquipPayStatusNo' THEN BEGIN
+                             Rec.SETRANGE(Rec.GeneralInfoDefault,Rec.GeneralInfoDefault::"Status Equipment Payment");
+                           END;
+                           IF GtVarName = 'ClassPropertyNo' THEN BEGIN
+                             IF (GoRelatedInformation3 = GoRelatedInformation3::Job) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Position) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::"Function") OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Title) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Profession) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Denomination) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::"Special Skill/Project") OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::"Equipment/Payment in Kind") OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::"Individual Perspective") OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Education) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Qualification) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Certificate) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Activity) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Institute) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Contract) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::"Status History") OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Attachment) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Template) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::"Assessment Level") OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Task) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Location) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Language) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::"Professional Experience") OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::"Working Program") OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Favourites) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Membership) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Award) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::"General Info Type") OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::"Budget/Compensation") OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Reason) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::Interview) OR
+                                (GoRelatedInformation3 = GoRelatedInformation3::"General Info") THEN BEGIN
+                               Rec.SETRANGE(Rec.GeneralInfoClassPropertyType,GoRelatedInformation3);
+                             END;
+                           END;
+                           IF GtVarName = 'CommApplPriority1No' THEN BEGIN
+                             Rec.SETRANGE(Rec.GeneralInfoDefault,Rec.GeneralInfoDefault::"Technical Communication");
+                           END;
+                           IF GtVarName = 'CommApplPriority2No' THEN BEGIN
+                             Rec.SETRANGE(Rec.GeneralInfoDefault,Rec.GeneralInfoDefault::"Technical Communication");
+                           END;
+                         END;
+                       GoRelatedInformation1::"Job Matrix":
+                         BEGIN
+                           Rec.SETRANGE(Rec.PropertyType,Rec.PropertyType::Job);
+                           Rec.SETRANGE(Rec.JobType,Rec.JobType::"Job Matrix");
+                         END;
+                       GoRelatedInformation1::Attachment:
+                         BEGIN
+                           GbAttachment := TRUE;
+                         END;
+                     END;
+                   END;
+                 END;
+                 Rec.FILTERGROUP(0);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000007;  ;ActionContainer;
+                      Name=<Action1113500001>;
+                      CaptionML=DEU=<Action1113500001>;
+                      ActionContainerType=ActionItems }
+      { 1000000022;1 ;ActionGroup;
+                      Name=<Action50>;
+                      CaptionML=DEU=Vorgang }
+      { 1000000023;2 ;Action    ;
+                      Name=<Action51>;
+                      CaptionML=DEU=Lîschen;
+                      Promoted=Yes;
+                      Visible=GbDeleteVisible;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF NOT Rec.ISEMPTY THEN BEGIN
+                                   GrEmplControl.RESET;
+                                   GrEmplControl.RESET;
+                                   GrEmplControl.SETRANGE(GrEmplControl."Employee No.",GcEmplNo);
+                                   GrEmplControl.SETRANGE(GrEmplControl.PropertyType,Rec.PropertyType);
+                                   GrEmplControl.SETRANGE(GrEmplControl.PropertyNo,Rec."No.");
+                                   GrEmplControl.SETRANGE(GrEmplControl.PropertyLineNo,Rec."Line No.");
+                                   IF GrEmplControl.FIND('-') THEN BEGIN
+                                     GrEmplControl.DELETE(TRUE);
+                                   END;
+
+                                   Rec.DELETE(TRUE);
+                                 END;
+                               END;
+                                }
+      { 1000000003;1 ;ActionGroup;
+                      Name=<Action41>;
+                      CaptionML=[DEU=Dateianhang;
+                                 ENU=&Attachment] }
+      { 1000000001;2 ;Action    ;
+                      Name=<Action47>;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Export;
+                                 ENU=Export];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Export;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 LtTempFileName@1113500001 : Text[260];
+                               BEGIN
+                                 CLEAR(GrBLOBRef);
+                                 IF GrProperty.GET(Rec."No.",Rec."Line No.") THEN BEGIN
+                                   GrProperty.CALCFIELDS(GrProperty.AttachmentTemplateBLOB);
+                                   IF (GrProperty.AttachmentTemplateFilename <> '') AND (GrProperty.AttachmentTemplateBLOB.HASVALUE) THEN BEGIN
+                                     LtTempFileName := GrProperty.AttachmentTemplateFilename;
+                                     GrBLOBRef.Blob := GrProperty.AttachmentTemplateBLOB;
+                                     LtTempFileName := Gu3TAutoMgt.BLOBExport(GrBLOBRef,LtTempFileName,TRUE);
+                                   END ELSE BEGIN
+                                     ERROR(TgError051);
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1000000019;2 ;Action    ;
+                      Name=<Action48>;
+                      CaptionML=[DEU=Word Dokument bearbeiten;
+                                 ENU=Processing Word-Document];
+                      Image=Word;
+                      OnAction=BEGIN
+                                 IF GrProperty.GET(Rec."No.",Rec."Line No.") THEN BEGIN
+                                   GuApplServices.FillChangeWordDocument(GrProperty);
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1113500009;1;Group  ;
+                GroupType=Repeater }
+
+    { 1113500000;2;Field  ;
+                Name=No.;
+                CaptionML=[DEU=Eigenschaft Nr.;
+                           ENU=Property No.];
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 1113500001;2;Field  ;
+                Name=Line No.;
+                CaptionML=[DEU=Zeile Nr.;
+                           ENU=Line No.];
+                SourceExpr="Line No.";
+                ImplicitType=Integer }
+
+    { 1113500002;2;Field  ;
+                Name=PropertyType;
+                CaptionML=[DEU=Eigenschaft Art;
+                           ENU=Property Type];
+                SourceExpr=PropertyType;
+                ImplicitType=Option }
+
+    { 1113500003;2;Field  ;
+                Name=PropertyDescription;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Property Description];
+                SourceExpr=PropertyDescription;
+                ImplicitType=Text250 }
+
+    { 1113500004;2;Field  ;
+                Name=PropertyDescription2;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Property Description2];
+                SourceExpr=PropertyDescription2;
+                ImplicitType=Text30 }
+
+    { 1000000000;2;Field  ;
+                Name=AttachmentRefPropertyType;
+                CaptionML=[DEU=Anhang Eigenschaft Art;
+                           ENU=Attachment Ref Property Type];
+                SourceExpr=AttachmentRefPropertyType;
+                Visible=GbAttachment;
+                ImplicitType=Option }
+
+    { 1000000002;2;Field  ;
+                Name=AttachmentRefPropertyNo;
+                CaptionML=[DEU=Anhang Eigenschaft Nr.;
+                           ENU=Attachment Ref Property No];
+                SourceExpr=AttachmentRefPropertyNo;
+                Visible=GbAttachment;
+                ImplicitType=Code20 }
+
+    { 1000000004;2;Field  ;
+                Name=AttachmentRefPropertyLineNo;
+                CaptionML=[DEU=Anhang Eigenschaft Zeile Nr.;
+                           ENU=Attachment Ref Property LineNo];
+                SourceExpr=AttachmentRefPropertyLineNo;
+                Visible=GbAttachment;
+                ImplicitType=Integer }
+
+    { 1000000005;2;Field  ;
+                Name=AttachmentRefPropertyDescr;
+                CaptionML=[DEU=Anhang Eigenschaft Beschreibung;
+                           ENU=Attachment Ref Property Descr];
+                SourceExpr=AttachmentRefPropertyDescr;
+                Visible=GbAttachment;
+                ImplicitType=Text250 }
+
+    { 1000000020;2;Field  ;
+                Name=AttachmentRefEmplCtrlLineNo;
+                CaptionML=[DEU=Anhang Steuerung Zeile Nr.;
+                           ENU=Attachment Ref Empl Control LineNo];
+                SourceExpr=AttachmentRefEmplCtrlLineNo;
+                Visible=GbAttachment;
+                ImplicitType=Integer }
+
+    { 1000000018;2;Field  ;
+                Name=AttachmentRefEmplCtrlAddLineNo;
+                CaptionML=[DEU=Anhang Steuerung Additiv Zeile Nr.;
+                           ENU=Attachment Ref Empl Control Additive LineNo];
+                SourceExpr=AttachmentRefEmplCtrlAddLineNo;
+                Visible=GbAttachment;
+                ImplicitType=Integer }
+
+    { 1000000006;2;Field  ;
+                Name=AttachmentRefCGPType;
+                CaptionML=[DEU=Anhang Kompetenz/Ziel/Potenzial Art;
+                           ENU=Attachment Ref CGP Type];
+                SourceExpr=AttachmentRefCGPType;
+                Visible=GbAttachment;
+                ImplicitType=Option }
+
+    { 1000000008;2;Field  ;
+                Name=AttachmentRefCGPGroupNo;
+                CaptionML=[DEU=Anhang Kompetenz/Ziel/Potenzial Gruppe Nr.;
+                           ENU=Attachment Ref CGP Group No];
+                SourceExpr=AttachmentRefCGPGroupNo;
+                Visible=GbAttachment;
+                ImplicitType=Code20 }
+
+    { 1000000009;2;Field  ;
+                Name=AttachmentRefCGPGroupDescr;
+                CaptionML=[DEU=Anhang Kompetenz/Ziel/Potenzial Gruppe Beschreibung;
+                           ENU=Attachment Ref CGP Group Descr];
+                SourceExpr=AttachmentRefCGPGroupDescr;
+                Visible=GbAttachment;
+                ImplicitType=Text250 }
+
+    { 1000000010;2;Field  ;
+                Name=AttachmentTemplateBLOB;
+                CaptionML=[DEU=Vorlage BLOB;
+                           ENU=Attachment Template BLOB];
+                SourceExpr=AttachmentTemplateBLOB;
+                Visible=GbAttachment;
+                ImplicitType=BLOB }
+
+    { 1000000011;2;Field  ;
+                Name=AttachmentTemplateFilename;
+                CaptionML=[DEU=Vorlage Dateiname;
+                           ENU=Attachment Template Filename];
+                SourceExpr=AttachmentTemplateFilename;
+                Visible=GbAttachment;
+                ImplicitType=Text250 }
+
+    { 1000000012;2;Field  ;
+                Name=AttachmentTemplateExtension;
+                CaptionML=[DEU=Vorlage Zusatz;
+                           ENU=Attachment Template Extension];
+                SourceExpr=AttachmentTemplateExtension;
+                Visible=GbAttachment;
+                ImplicitType=Text10 }
+
+    { 1000000021;2;Field  ;
+                Name=AttachmentTemplatePath;
+                CaptionML=[DEU=Vorlage Pfad;
+                           ENU=Attachment Template Pfad];
+                SourceExpr=AttachmentTemplatePath;
+                Visible=GbAttachment;
+                ImplicitType=Text250 }
+
+    { 1000000013;2;Field  ;
+                Name=AttachmentReferenceEmplNo;
+                CaptionML=[DEU=Anhang Personal Nr.;
+                           ENU=Attachment Reference EmplNo];
+                SourceExpr=AttachmentReferenceEmplNo;
+                Visible=GbAttachment;
+                ImplicitType=Code20 }
+
+    { 1000000014;2;Field  ;
+                Name=AttachmentReferenceEmplName;
+                CaptionML=[DEU=Anhang Personal Name;
+                           ENU=Attachment Reference EmplName];
+                SourceExpr=AttachmentReferenceEmplName;
+                Visible=GbAttachment;
+                ImplicitType=Text50 }
+
+    { 1000000015;2;Field  ;
+                Name=AttachmentRefApplicantNo;
+                CaptionML=[DEU=Anhang Referenz Bewerber Nr.;
+                           ENU=Attachment Ref Applicant No];
+                SourceExpr=AttachmentRefApplicantNo;
+                Visible=GbAttachment;
+                ImplicitType=Code20 }
+
+    { 1000000016;2;Field  ;
+                Name=AttachmentRefApplicantLineNo;
+                CaptionML=[DEU=Anhang Referenz Bewerber Zeile Nr.;
+                           ENU=Attachment Ref Applicant LineNo];
+                SourceExpr=AttachmentRefApplicantLineNo;
+                Visible=GbAttachment;
+                ImplicitType=Integer }
+
+    { 1000000017;2;Field  ;
+                Name=AttachmentRefApplicantName;
+                CaptionML=[DEU=Anhang Referenz Bewerber Name;
+                           ENU=Attachment Ref Applicant Name];
+                SourceExpr=AttachmentRefApplicantName;
+                Visible=GbAttachment;
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+    VAR
+      Gu3TAutoMgt@1000000001 : Codeunit 419;
+      GuApplServices@1113500003 : Codeunit 5056255;
+      GrSetupTM@1113500000 : Record 5056275;
+      GrUserLineTM@1000000003 : Record 5056261;
+      GrBLOBRef@1000000083 : Record 99008535;
+      TgText054@1000000019 : TextConst 'DEU=TEMP';
+      TgText055@1000000018 : TextConst 'DEU=Soll das Dokument aktualisiert werden?;ENU=Should the document be updated?';
+      TgError051@1000000080 : TextConst 'DEU=Der Datensatz enthÑlt keine Datei zum exportieren!;ENU=Record contains no exportable file!';
+      GrProperty@1000000008 : Record 5056400;
+      GrEmplControl@1000000005 : Record 5056317;
+      GrEmplControlAdditive@1000000013 : Record 5056276;
+      GtPropDynFilter@1000000012 : Text[1024];
+      GcEmplNo@1000000011 : Code[20];
+      GiLineNo@1000000010 : Integer;
+      GoRelatedInformation1@1000000009 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      GoRelatedInformation2@1000000002 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      TgError997@1000000004 : TextConst 'DEU=Bearbeitung der Eigenschaft fÅr diesen Benutzer nicht gestattet!;ENU=Modifying this property not allowed for this user';
+      GoRelatedInformation3@1000000015 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      GtVarName@1000000007 : Text[30];
+      GcPropertyNo@1000000006 : Code[20];
+      GbAll@1000000014 : Boolean;
+      GbApplication@1000000016 : Boolean;
+      GbAttachment@1000000000 : Boolean INDATASET;
+      GbDeleteVisible@1000000017 : Boolean;
+
+    PROCEDURE Def@1113500000(PcEmplNo@1000000006 : Code[20];PiLineNo@1000000005 : Integer;PoRelatedInformation1@1000000004 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';PoRelatedInformation2@1000000003 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';PtVarName@1000000002 : Text[30];PcPropertyNo@1000000001 : Code[20];PbAll@1000000000 : Boolean);
+    BEGIN
+      GcEmplNo := PcEmplNo;
+      GiLineNo := PiLineNo;
+      GoRelatedInformation1 := PoRelatedInformation1;
+      GoRelatedInformation2 := PoRelatedInformation2;
+      GtVarName := PtVarName;
+      GcPropertyNo := PcPropertyNo;
+      GbAll := PbAll;
+    END;
+
+    PROCEDURE Def1@1000000001(PoRelatedInformation3@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix');
+    BEGIN
+      GoRelatedInformation3 := PoRelatedInformation3;
+    END;
+
+    PROCEDURE Def2@1000000002(PbApplication@1113500000 : Boolean);
+    BEGIN
+      GbApplication := PbApplication;
+    END;
+
+    PROCEDURE Def3@1000000003(PbDeleteVisible@1000000000 : Boolean);
+    BEGIN
+      GbDeleteVisible := PbDeleteVisible;
+    END;
+
+    PROCEDURE CreatePropDynFilter@1000000000();
+    VAR
+      LbFav@1000000031 : Boolean;
+      LbDim@1000000030 : Boolean;
+      LbJob@1000000029 : Boolean;
+      LbRel@1000000028 : Boolean;
+      LbPos@1000000027 : Boolean;
+      LbFunc@1000000026 : Boolean;
+      LbTask@1000000025 : Boolean;
+      LbAct@1000000024 : Boolean;
+      LbContr@1000000023 : Boolean;
+      LbHist@1000000022 : Boolean;
+      LbEquip@1000000021 : Boolean;
+      LbLang@1000000020 : Boolean;
+      LbReason@1000000019 : Boolean;
+      LbGenInfo@1000000018 : Boolean;
+      LbBudg@1000000017 : Boolean;
+      LbAttach@1000000016 : Boolean;
+      LbAttachAppl@1000000032 : Boolean;
+      LbInter@1000000015 : Boolean;
+      LbQuali@1000000014 : Boolean;
+      LbEdu@1000000013 : Boolean;
+      LbWorkProg@1000000012 : Boolean;
+      LbProf@1000000011 : Boolean;
+      LbProfExp@1000000010 : Boolean;
+      LbTitle@1000000009 : Boolean;
+      LbSkill@1000000008 : Boolean;
+      LbCert@1000000007 : Boolean;
+      LbAward@1000000006 : Boolean;
+      LbMember@1000000005 : Boolean;
+      LbIndPers@1000000004 : Boolean;
+      LbComp@1000000003 : Boolean;
+      LbGoal@1000000002 : Boolean;
+      LbPotent@1000000001 : Boolean;
+      LbProp@1000000000 : Boolean;
+    BEGIN
+      //CreateDynFilter
+
+      GtPropDynFilter := '';
+
+      LbFav := FALSE;
+      LbDim := FALSE;
+      LbJob := FALSE;
+      LbRel := FALSE;
+      LbPos := FALSE;
+      LbFunc := FALSE;
+      LbTask := FALSE;
+      LbAct := FALSE;
+      LbContr := FALSE;
+      LbHist := FALSE;
+      LbEquip := FALSE;
+      LbLang := FALSE;
+      LbReason := FALSE;
+      LbGenInfo := FALSE;
+      LbBudg := FALSE;
+      LbAttach := FALSE;
+      LbAttachAppl := FALSE;
+      LbInter := FALSE;
+      LbQuali := FALSE;
+      LbEdu := FALSE;
+      LbWorkProg := FALSE;
+      LbProf := FALSE;
+      LbProfExp := FALSE;
+      LbTitle := FALSE;
+      LbSkill := FALSE;
+      LbCert := FALSE;
+      LbAward := FALSE;
+      LbMember := FALSE;
+      LbIndPers := FALSE;
+      LbComp := FALSE;
+      LbGoal := FALSE;
+      LbPotent := FALSE;
+      LbProp := FALSE;
+      IF UPPERCASE(USERID) <> '' THEN BEGIN
+        GrUserLineTM.RESET;
+        GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+        IF GrUserLineTM.FIND('-') THEN BEGIN
+          IF GrUserLineTM.EmplFavourites = GrUserLineTM.EmplFavourites::blocked THEN BEGIN
+            LbFav := TRUE;
+          END;
+          IF GrUserLineTM.EmplDimension = GrUserLineTM.EmplDimension::blocked THEN BEGIN
+            LbDim := TRUE;
+          END;
+          IF GrUserLineTM.EmplJob = GrUserLineTM.EmplJob::blocked THEN BEGIN
+            LbJob := TRUE;
+          END;
+          IF GrUserLineTM.EmplRelationMatrix = GrUserLineTM.EmplRelationMatrix::blocked THEN BEGIN
+            LbRel := TRUE;
+          END;
+          IF GrUserLineTM.EmplPosition = GrUserLineTM.EmplPosition::blocked THEN BEGIN
+            LbPos := TRUE;
+          END;
+          IF GrUserLineTM.EmplFunction = GrUserLineTM.EmplFunction::blocked THEN BEGIN
+            LbFunc := TRUE;
+          END;
+          IF GrUserLineTM.EmplTask = GrUserLineTM.EmplTask::blocked THEN BEGIN
+            LbTask := TRUE;
+          END;
+          IF GrUserLineTM.EmplActivity = GrUserLineTM.EmplActivity::blocked THEN BEGIN
+            LbAct := TRUE;
+          END;
+          IF GrUserLineTM.EmplContract = GrUserLineTM.EmplContract::blocked THEN BEGIN
+            LbContr := TRUE;
+          END;
+          IF GrUserLineTM.EmplStatusHistory = GrUserLineTM.EmplStatusHistory::blocked THEN BEGIN
+            LbHist := TRUE;
+          END;
+          IF GrUserLineTM.EmplEquipmentPayment = GrUserLineTM.EmplEquipmentPayment::blocked THEN BEGIN
+            LbEquip := TRUE;
+          END;
+          IF GrUserLineTM.EmplLanguage = GrUserLineTM.EmplLanguage::blocked THEN BEGIN
+            LbLang := TRUE;
+          END;
+          IF GrUserLineTM.EmplReason = GrUserLineTM.EmplReason::blocked THEN BEGIN
+            LbReason := TRUE;
+          END;
+          IF GrUserLineTM.EmplGeneralInfo = GrUserLineTM.EmplGeneralInfo::blocked THEN BEGIN
+            LbGenInfo := TRUE;
+          END;
+          IF GrUserLineTM.EmplBudgetCompensation = GrUserLineTM.EmplBudgetCompensation::blocked THEN BEGIN
+            LbBudg := TRUE;
+          END;
+          IF GrUserLineTM.EmplAttachment = GrUserLineTM.EmplAttachment::blocked THEN BEGIN
+            LbAttach := TRUE;
+          END;
+          IF GrUserLineTM.EmplAttachmentApplication = GrUserLineTM.EmplAttachmentApplication::blocked THEN BEGIN
+            LbAttachAppl := TRUE;
+          END;
+          IF GrUserLineTM.EmplInterview = GrUserLineTM.EmplInterview::blocked THEN BEGIN
+            LbInter := TRUE;
+          END;
+          IF GrUserLineTM.EmplQualification = GrUserLineTM.EmplQualification::blocked THEN BEGIN
+            LbQuali := TRUE;
+          END;
+          IF GrUserLineTM.EmplEducation = GrUserLineTM.EmplEducation::blocked THEN BEGIN
+            LbEdu := TRUE;
+          END;
+          IF GrUserLineTM.EmplWorkingProgram = GrUserLineTM.EmplWorkingProgram::blocked THEN BEGIN
+            LbWorkProg := TRUE;
+          END;
+          IF GrUserLineTM.EmplProfession = GrUserLineTM.EmplProfession::blocked THEN BEGIN
+            LbProf := TRUE;
+          END;
+          IF GrUserLineTM.EmplProfessionalExperience = GrUserLineTM.EmplProfessionalExperience::blocked THEN BEGIN
+            LbProfExp := TRUE;
+          END;
+          IF GrUserLineTM.EmplTitle = GrUserLineTM.EmplTitle::blocked THEN BEGIN
+            LbTitle := TRUE;
+          END;
+          IF GrUserLineTM.EmplSpecialSkillProject = GrUserLineTM.EmplSpecialSkillProject::blocked THEN BEGIN
+            LbSkill := TRUE;
+          END;
+          IF GrUserLineTM.EmplCertificate = GrUserLineTM.EmplCertificate::blocked THEN BEGIN
+            LbCert := TRUE;
+          END;
+          IF GrUserLineTM.EmplAward = GrUserLineTM.EmplAward::blocked THEN BEGIN
+            LbAward := TRUE;
+          END;
+          IF GrUserLineTM.EmplMembership = GrUserLineTM.EmplMembership::blocked THEN BEGIN
+            LbMember := TRUE;
+          END;
+          IF GrUserLineTM.EmplIndividualPerspective = GrUserLineTM.EmplIndividualPerspective::blocked THEN BEGIN
+            LbIndPers := TRUE;
+          END;
+          IF GrUserLineTM.EmplCompetenceGroup = GrUserLineTM.EmplCompetenceGroup::blocked THEN BEGIN
+            LbComp := TRUE;
+          END;
+          IF GrUserLineTM.EmplGoalGroup = GrUserLineTM.EmplGoalGroup::blocked THEN BEGIN
+            LbGoal := TRUE;
+          END;
+          IF GrUserLineTM.EmplPotentialGroup = GrUserLineTM.EmplPotentialGroup::blocked THEN BEGIN
+            LbPotent := TRUE;
+          END;
+          IF GrUserLineTM.EmplPropertyGroup = GrUserLineTM.EmplPropertyGroup::blocked THEN BEGIN
+            LbProp := TRUE;
+          END;
+        END;
+      END;
+
+      IF LbFav THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>25';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>25';
+        END;
+      END;
+      IF LbDim THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>33';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>33';
+        END;
+      END;
+      IF LbJob THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>1';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>1';
+        END;
+      END;
+      IF LbRel THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>34';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>34';
+        END;
+      END;
+      IF LbPos THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>2';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>2';
+        END;
+      END;
+      IF LbFunc THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>3';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>3';
+        END;
+      END;
+      IF LbTask THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>20';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>20';
+        END;
+      END;
+      IF LbAct THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>13';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>13';
+        END;
+      END;
+      IF LbContr THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>15';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>15';
+        END;
+      END;
+      IF LbHist THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>16';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>16';
+        END;
+      END;
+      IF LbEquip THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>8';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>8';
+        END;
+      END;
+      IF LbLang THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>22';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>22';
+        END;
+      END;
+      IF LbReason THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>30';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>30';
+        END;
+      END;
+      IF LbGenInfo THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>32';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>32';
+        END;
+      END;
+      IF LbBudg THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>29';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>29';
+        END;
+      END;
+      IF LbAttach THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>17';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>17';
+        END;
+      END;
+      IF LbAttachAppl THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>40';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>40';
+        END;
+      END;
+      IF LbInter THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>31';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>31';
+        END;
+      END;
+      IF LbQuali THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>11';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>11';
+        END;
+      END;
+      IF LbEdu THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>10';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>10';
+        END;
+      END;
+      IF LbWorkProg THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>24';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>24';
+        END;
+      END;
+      IF LbProf THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>5';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>5';
+        END;
+      END;
+      IF LbProfExp THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>23';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>23';
+        END;
+      END;
+      IF LbTitle THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>4';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>4';
+        END;
+      END;
+      IF LbSkill THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>7';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>7';
+        END;
+      END;
+      IF LbCert THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>12';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>12';
+        END;
+      END;
+      IF LbAward THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>27';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>27';
+        END;
+      END;
+      IF LbMember THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>26';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>26';
+        END;
+      END;
+      IF LbIndPers THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>9';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>9';
+        END;
+      END;
+      IF LbComp THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>35';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>35';
+        END;
+      END;
+      IF LbGoal THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>36';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>36';
+        END;
+      END;
+      IF LbPotent THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>37';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>37';
+        END;
+      END;
+      IF LbProp THEN BEGIN
+        IF GtPropDynFilter = '' THEN BEGIN
+          GtPropDynFilter := '<>38';
+        END ELSE BEGIN
+          GtPropDynFilter := GtPropDynFilter + '&<>38';
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

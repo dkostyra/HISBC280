@@ -1,0 +1,824 @@
+OBJECT Page 67425 Sales Advance Invoice Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=AZ7.10,PSA11.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    SourceTable=Table37;
+    DelayedInsert=Yes;
+    SourceTableView=WHERE(Document Type=FILTER(Invoice));
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       DescriptionIndent := 0;
+                       ShowShortcutDimCode(ShortcutDimCode);
+                       DescriptionOnFormat;
+                       LineAmountOnFormat(FORMAT("Line Amount"));
+
+                       // start psa012.mz
+                       // DescriptionIndent := 0;
+                       SalesLib.CalcSubTotalsTab37(Rec);
+                       // DescriptionOnFormat;
+                       // stop psa012.mz
+                       //start psa02.mr
+                       IF Type IN [Type::Heading,Type::Subtotal,Type::"End-Subtotal/Bundle"] THEN
+                         PrintBold := TRUE
+                       ELSE
+                         PrintBold := FALSE;
+                       //stop psa02.mr
+                     END;
+
+    OnNewRecord=BEGIN
+                  Type := xRec.Type;
+                  CLEAR(ShortcutDimCode);
+                END;
+
+    OnModifyRecord=BEGIN
+                     // start psa012.mz
+                     SalesLib.ResetSubTotalsTab37(Rec);
+                     // stop psa012.mz
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           // start az006.mz
+                           DocumentTotals.SalesUpdateTotalsControls(Rec,TotalSalesHeader,TotalSalesLine,RefreshMessageEnabled,
+                             TotalAmountStyle,RefreshMessageText,InvDiscAmountEditable,CurrPage.EDITABLE,VATAmount);
+                           // stop az006.mz
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1906587504;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1900205804;2 ;Action    ;
+                      CaptionML=[DEU=Rechnungsrab. berechnen;
+                                 ENU=Calculate &Invoice Discount];
+                      ApplicationArea=#KVSAZBase;
+                      Image=CalculateInvoiceDiscount;
+                      OnAction=BEGIN
+                                 //This functionality was copied from page #67422. Unsupported part was commented. Please check it.
+                                 {CurrPage.SalesLines.PAGE.}
+                                 ApproveCalcInvDisc;
+                               END;
+                                }
+      { 1900206204;2 ;Action    ;
+                      CaptionML=[DEU=Textbausteine &einfÅgen;
+                                 ENU=Insert &Ext. Texts];
+                      ApplicationArea=#KVSAZBase;
+                      Image=EditReminder;
+                      OnAction=BEGIN
+                                 //This functionality was copied from page #67422. Unsupported part was commented. Please check it.
+                                 {CurrPage.SalesLines.PAGE.}
+                                 InsertExtendedText(TRUE);
+                               END;
+                                }
+      { 1901600804;2 ;Action    ;
+                      CaptionML=[DEU=Arbeitspaket holen;
+                                 ENU=Get Work Package];
+                      ApplicationArea=#KVSAZBase;
+                      Image=TransferToLines;
+                      OnAction=BEGIN
+                                 //This functionality was copied from page #67422. Unsupported part was commented. Please check it.
+                                 {CurrPage.SalesLines.PAGE.}
+                                 GetActivity;
+                               END;
+                                }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1904522204;2 ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ApplicationArea=#KVSAZBase;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 //This functionality was copied from page #67422. Unsupported part was commented. Please check it.
+                                 {CurrPage.SalesLines.PAGE.}
+                                 ShowDimensions;
+                               END;
+                                }
+      { 1903047204;2 ;Action    ;
+                      CaptionML=[DEU=V&ortext;
+                                 ENU=&Beginning Text];
+                      ApplicationArea=#KVSAZBase;
+                      Image=BeginningText;
+                      OnAction=BEGIN
+                                 // start kfw06.MS
+                                 //This functionality was copied from page #43. Unsupported part was commented. Please check it.
+                                 {CurrPage.SalesLines.PAGE.}
+                                 ShowSalesDocText(0);  // 0: Beginning Text
+                                 // stop Kfw06.MS
+                               END;
+                                }
+      { 1903499904;2 ;Action    ;
+                      CaptionML=[DEU=N&achtext;
+                                 ENU=&Ending Text];
+                      ApplicationArea=#KVSAZBase;
+                      Image=EndingText;
+                      OnAction=BEGIN
+                                 // start kfw06.MS
+                                 //This functionality was copied from page #43. Unsupported part was commented. Please check it.
+                                 {CurrPage.SalesLines.PAGE.}
+                                 ShowSalesDocText(1);  // 1: Ending Text
+                                 // stop Kfw06.MS
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 5025850;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Position No.";
+                Style=Strong;
+                StyleExpr=PrintBold;
+                ImplicitType=Code20 }
+
+    { 2   ;2   ;Field     ;
+                OptionCaptionML=[DEU=" ,Sachkonto,,,,,,,,öberschrift,Von Zwischensumme,Ende Zwischens./Bundle,Bundle";
+                                 ENU=" ,G/L Account,,,,,,,,Heading,Subtotal,End-Subtotal/Bundle,Bundle"];
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=Type;
+                Style=Strong;
+                StyleExpr=PrintBold;
+                OnValidate=BEGIN
+                             TypeOnAfterValidate;
+
+                             IF xRec."No." <> '' THEN
+                               RedistributeTotalsOnAfterValidate;
+                           END;
+
+                ImplicitType=Option }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="No.";
+                OnValidate=BEGIN
+                             ShowShortcutDimCode(ShortcutDimCode);
+                               NoOnAfterValidate;
+
+                             IF xRec."No." <> '' THEN
+                               RedistributeTotalsOnAfterValidate;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 58  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Cross-Reference No.";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             CrossReferenceNoOnAfterValidat;
+                           END;
+
+                OnLookup=BEGIN
+                           CrossReferenceNoLookUp;
+                           InsertExtendedText(FALSE);
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 30  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Variant Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 14  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="VAT Prod. Posting Group";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             RedistributeTotalsOnAfterValidate;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=Description;
+                Style=Strong;
+                StyleExpr=PrintBold;
+                ImplicitType=Text100 }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Description 2";
+                ImplicitType=Text50 }
+
+    { 32  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Location Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 76  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Bin Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                BlankZero=Yes;
+                SourceExpr=Quantity;
+                OnValidate=BEGIN
+                             QuantityOnAfterValidate;
+
+                             RedistributeTotalsOnAfterValidate;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 34  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Unit of Measure Code";
+                OnValidate=BEGIN
+                             UnitofMeasureCodeOnAfterValida;
+                             RedistributeTotalsOnAfterValidate;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 10  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Unit of Measure";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 67420;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Entry No. Planning Entry";
+                ImplicitType=Integer }
+
+    { 26  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Unit Cost (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 88  ;2   ;Field     ;
+                CaptionML=[DEU=VK-Preis vorhanden;
+                           ENU=Sales Price Exists];
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=PriceExists;
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 12  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                BlankZero=Yes;
+                SourceExpr="Unit Price";
+                OnValidate=BEGIN
+                             RedistributeTotalsOnAfterValidate;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 64  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                BlankZero=Yes;
+                SourceExpr="Line Amount";
+                Style=Strong;
+                StyleExpr=PrintBold;
+                OnValidate=BEGIN
+                             RedistributeTotalsOnAfterValidate;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 90  ;2   ;Field     ;
+                CaptionML=[DEU=VK-Zeilenrabatt vorhanden;
+                           ENU=Sales Line Disc. Exists];
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=LineDiscExists;
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 16  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                BlankZero=Yes;
+                SourceExpr="Line Discount %";
+                OnValidate=BEGIN
+                             RedistributeTotalsOnAfterValidate;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 40  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Line Discount Amount";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             RedistributeTotalsOnAfterValidate;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 42  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Allow Invoice Disc.";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 80  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Inv. Discount Amount";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 52  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Job No.";
+                OnValidate=BEGIN
+                             ShowShortcutDimCode(ShortcutDimCode);
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 5025851;2;Field     ;
+                DrillDown=No;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Job Description";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 1109600006;2;Field  ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Work Package Code";
+                OnLookup=BEGIN
+                           GetActivity;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1109600000;2;Field  ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1109600004;2;Field  ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1140000;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 20  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 22  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 300 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=ShortcutDimCode[3];
+                CaptionClass='1,2,3';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(3,ShortcutDimCode[3]);
+                         END;
+                          }
+
+    { 302 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=ShortcutDimCode[4];
+                CaptionClass='1,2,4';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(4,ShortcutDimCode[4]);
+                         END;
+                          }
+
+    { 304 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=ShortcutDimCode[5];
+                CaptionClass='1,2,5';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(5,ShortcutDimCode[5]);
+                         END;
+                          }
+
+    { 306 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=ShortcutDimCode[6];
+                CaptionClass='1,2,6';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(6,ShortcutDimCode[6]);
+                         END;
+                          }
+
+    { 308 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=ShortcutDimCode[7];
+                CaptionClass='1,2,7';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(7,ShortcutDimCode[7]);
+                         END;
+                          }
+
+    { 310 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=ShortcutDimCode[8];
+                CaptionClass='1,2,8';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(8,ShortcutDimCode[8]);
+                         END;
+                          }
+
+    { 1140002;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Previous Text";
+                OnValidate=BEGIN
+                             HeadlineOnPush;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1140004;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="After Text";
+                OnValidate=BEGIN
+                             ExtTextOnPush;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 5025860;1;Group     ;
+                GroupType=Group }
+
+    { 5025859;2;Group     ;
+                GroupType=Group }
+
+    { 5025858;3;Field     ;
+                Name=Invoice Discount Amount;
+                CaptionML=[DEU=Rechnungsrab.-Betrag;
+                           ENU=Invoice Discount Amount];
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=TotalSalesLine."Inv. Discount Amount";
+                AutoFormatType=1;
+                Editable=InvDiscAmountEditable;
+                Style=Subordinate;
+                StyleExpr=RefreshMessageEnabled;
+                OnValidate=VAR
+                             SalesHeader@1000 : Record 36;
+                           BEGIN
+                             SalesHeader.GET("Document Type","Document No.");
+                             SalesCalcDiscByType.ApplyInvDiscBasedOnAmt(TotalSalesLine."Inv. Discount Amount",SalesHeader);
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 5025857;3;Field     ;
+                Name=Invoice Disc. Pct.;
+                CaptionML=[DEU=Rechnungsrabatt in %;
+                           ENU=Invoice Discount %];
+                ApplicationArea=#KVSAZBase;
+                DecimalPlaces=0:2;
+                SourceExpr=SalesCalcDiscByType.GetCustInvoiceDiscountPct(Rec);
+                Visible=TRUE;
+                Editable=FALSE;
+                Style=Subordinate;
+                StyleExpr=RefreshMessageEnabled }
+
+    { 5025856;2;Group     ;
+                GroupType=Group }
+
+    { 5025855;3;Field     ;
+                Name=Total Amount Excl. VAT;
+                DrillDown=No;
+                CaptionML=[DEU=Gesamtbetrag ohne MwSt.;
+                           ENU=Total Amount Excl. VAT];
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=TotalSalesLine.Amount;
+                AutoFormatType=1;
+                CaptionClass=DocumentTotals.GetTotalExclVATCaption(SalesHeader."Currency Code");
+                Editable=FALSE;
+                Style=Subordinate;
+                StyleExpr=RefreshMessageEnabled }
+
+    { 5025854;3;Field     ;
+                Name=Total VAT Amount;
+                CaptionML=[DEU=MwSt. gesamt;
+                           ENU=Total VAT];
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=VATAmount;
+                AutoFormatType=1;
+                CaptionClass=DocumentTotals.GetTotalVATCaption(SalesHeader."Currency Code");
+                Editable=FALSE;
+                Style=Subordinate;
+                StyleExpr=RefreshMessageEnabled;
+                ImplicitType=Decimal }
+
+    { 5025853;3;Field     ;
+                Name=Total Amount Incl. VAT;
+                CaptionML=[DEU=Gesamtbetrag inkl. MwSt.;
+                           ENU=Total Amount Incl. VAT];
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=TotalSalesLine."Amount Including VAT";
+                AutoFormatType=1;
+                CaptionClass=DocumentTotals.GetTotalInclVATCaption(SalesHeader."Currency Code");
+                Editable=FALSE;
+                StyleExpr=TotalAmountStyle }
+
+    { 5025852;3;Field     ;
+                Name=RefreshTotals;
+                DrillDown=Yes;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=RefreshMessageText;
+                Enabled=RefreshMessageEnabled;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              DocumentTotals.SalesRedistributeInvoiceDiscountAmounts(Rec,VATAmount,TotalSalesLine);
+                              CurrPage.UPDATE(FALSE);
+                            END;
+
+                ShowCaption=No;
+                ImplicitType=Text }
+
+  }
+  CODE
+  {
+    VAR
+      TotalSalesHeader@5025852 : Record 36;
+      TotalSalesLine@5025851 : Record 37;
+      SalesHeader@1000 : Record 36;
+      TransferExtendedText@1003 : Codeunit 378;
+      SalesPriceCalcMgt@1005 : Codeunit 7000;
+      SalesInfoPaneMgt@1001 : Codeunit 7171;
+      ShortcutDimCode@1004 : ARRAY [8] OF Code[20];
+      ItemPanelVisible@19014573 : Boolean INDATASET;
+      DescriptionEmphasize@19010547 : Boolean INDATASET;
+      DescriptionIndent@19057867 : Integer INDATASET;
+      "Line AmountEmphasize"@19015471 : Boolean INDATASET;
+      SalesCalcDiscByType@5025858 : Codeunit 56;
+      DocumentTotals@5025857 : Codeunit 57;
+      VATAmount@5025862 : Decimal;
+      InvDiscAmountEditable@5025856 : Boolean;
+      TotalAmountStyle@5025855 : Text;
+      RefreshMessageEnabled@5025854 : Boolean;
+      RefreshMessageText@5025853 : Text;
+      __KFWV__@5026351 : Integer;
+      SalesLib@5026350 : Codeunit 5048873;
+      PrintBold@5025850 : Boolean INDATASET;
+
+    LOCAL PROCEDURE ApproveCalcInvDisc@1();
+    BEGIN
+      CODEUNIT.RUN(CODEUNIT::"Sales-Disc. (Yes/No)",Rec);
+    END;
+
+    PROCEDURE CalcInvDisc@8();
+    BEGIN
+      CODEUNIT.RUN(CODEUNIT::"Sales-Calc. Discount",Rec);
+    END;
+
+    LOCAL PROCEDURE InsertExtendedText@7(Unconditionally@1000 : Boolean);
+    BEGIN
+      IF TransferExtendedText.SalesCheckIfAnyExtText(Rec,Unconditionally) THEN BEGIN
+        CurrPage.SAVERECORD;
+        TransferExtendedText.InsertSalesExtText(Rec);
+      END;
+      IF TransferExtendedText.MakeUpdate THEN
+        UpdateForm(TRUE);
+    END;
+
+    PROCEDURE UpdateForm@12(SetSaveRecord@1000 : Boolean);
+    BEGIN
+      CurrPage.UPDATE(SetSaveRecord);
+    END;
+
+    PROCEDURE _PSAF_@5025850();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetActivity@5025851();
+    BEGIN
+      // START PSA011.stw
+      GetActivitySingleLine;
+      CurrPage.UPDATE;
+      // STOP PSA011.stw
+    END;
+
+    LOCAL PROCEDURE TypeOnAfterValidate@19069045();
+    BEGIN
+      ItemPanelVisible := Type = Type::Item;
+    END;
+
+    LOCAL PROCEDURE NoOnAfterValidate@19066594();
+    BEGIN
+      InsertExtendedText(FALSE);
+      IF (Type = Type::"Charge (Item)") AND ("No." <> xRec."No.") AND
+         (xRec."No." <> '')
+      THEN
+        CurrPage.SAVERECORD;
+    END;
+
+    LOCAL PROCEDURE CrossReferenceNoOnAfterValidat@19048248();
+    BEGIN
+      InsertExtendedText(FALSE);
+    END;
+
+    LOCAL PROCEDURE QuantityOnAfterValidate@19032465();
+    BEGIN
+      IF Reserve = Reserve::Always THEN BEGIN
+        CurrPage.SAVERECORD;
+        AutoReserve;
+      END;
+    END;
+
+    LOCAL PROCEDURE UnitofMeasureCodeOnAfterValida@19057939();
+    BEGIN
+      IF Reserve = Reserve::Always THEN BEGIN
+        CurrPage.SAVERECORD;
+        AutoReserve;
+      END;
+    END;
+
+    LOCAL PROCEDURE HeadlineOnPush@19072030();
+    BEGIN
+      //start psa01.kpk
+      ShowSalesDocText(0);
+      //stop psa01.kpk
+    END;
+
+    LOCAL PROCEDURE ExtTextOnPush@19078631();
+    BEGIN
+      //start psa01.kpk
+      ShowSalesDocText(1);
+      //stop psa01.kpk
+    END;
+
+    LOCAL PROCEDURE DescriptionOnFormat@19023855();
+    BEGIN
+      //start psa04.rd
+      IF  Indentation > 0 THEN
+        DescriptionIndent := Indentation - 1;
+
+      IF Type IN [Type::Heading,Type::Subtotal,Type::"End-Subtotal/Bundle"] THEN
+        DescriptionEmphasize := TRUE;
+      //stop psa04.rd
+    END;
+
+    LOCAL PROCEDURE LineAmountOnFormat@19072411(Text@19069127 : Text[1024]);
+    BEGIN
+      //start psa04.rd
+      IF (Type = Type::"End-Subtotal/Bundle") AND (Totaling <> '') THEN BEGIN
+        CALCFIELDS(Subtotal);
+        IF ISSERVICETIER THEN
+          "Line Amount" := Subtotal
+        ELSE
+          Text := FORMAT(Subtotal,0,'<Precision,2:2><Standard Format,0>');
+        "Line AmountEmphasize" := TRUE;
+      END;
+      //stop psa04.rd
+    END;
+
+    LOCAL PROCEDURE RedistributeTotalsOnAfterValidate@2();
+    BEGIN
+      CurrPage.SAVERECORD;
+
+      SalesHeader.GET("Document Type","Document No.");
+      IF DocumentTotals.SalesCheckNumberOfLinesLimit(SalesHeader) THEN
+        DocumentTotals.SalesRedistributeInvoiceDiscountAmounts(Rec,VATAmount,TotalSalesLine);
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE _KFWF_@5048751();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ShowSalesDocText@5048752(positionPar@1119300000 : 'Beginning,Ending');
+    BEGIN
+      // Start kfw04.MS
+      SalesLib.ShowSalesDocTextLines(
+        "Document Type", "Document No.", "Line No.",
+        positionPar)
+      // Stop kfw04.MS
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Advanced Payment (AZ)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      mz   Monika Ziegelin
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  07.04.03    AZ.mz             created
+      02  13.05.03    az.mr             OptionString in Type changed:
+                                        ,Account (G/L),,,,,,,,
+      03  26.01.05    az.mz             Upgrade 4.00 -> point 02
+      04  13.07.07    az.mz             delete Appl.Job Entry
+      005 29.06.11    mz                delete Lines in Propertie SourceTableView
+                                        Advance CONSTYes
+                                        Advance Document Type CONST AdvInvoice
+      006 2016-01-28  az.mz             Update NAV8: Calc Sum. insert
+      007 2016-08-11  mr                not necessary Shippment fields visible=FALSE
+      008 2016-10-17  mr                missing Bundle in Option
+
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  2005-07-15  mr                New Fields Phase code, Task Code Step Code, Work Paket code
+                                        New Function GetActivity
+                                        JobNo: Visible=Yes
+                                        GetActivity in OnLookup in Field "Work Paket Code"
+      02  2007-11-05  kpk  3072         New Fields "Header" & "Footer"
+                                        Function "ShowExtText" created
+      03  2009-01-08  mr   3173         GetActivity: GetDimensions
+      04  2009-03-17  rd   3186         Type options activated  Heading,"Begin-Total","End-Total"
+                                        New field PositionNo added
+                                        Code added in description and Lineamount onformat trigger
+      05  2009-04-20  mr                Construction deleted in function GetActivity
+      06  2010-04-16  stw  3276         Fix Translation Issues
+      07  2010-11-18  MR                adaption to KFW (Text Tables changed)
+      08  2010-03-25  mr                PrintBold for SumLines
+      009 2014-11-25  stw  610          Show Job Description
+      010 2015-03-12  mr   722          Indention + not used fields deleted
+      011 2015-06-17  stw  795          One Call
+      012 2015-11-10  mz                OnAfterGEtRecord: Aufruf CalcSubTotalsTAb37 / OnModifyRec ResetSubTotalTab37
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS175  2021-01-14  DAKO    200043187    New Field "Description 2"
+    }
+    END.
+  }
+}
+

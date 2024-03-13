@@ -1,0 +1,512 @@
+OBJECT Report 50058 Trans. Res. Perf. f. Job Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.10.22;
+    Time=09:27:11;
+    Version List=HIS14.02,KVS14.02;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 203=r,
+                TableData 50100=r;
+    CaptionML=[DEU=Ressourcenleistung aus Projektposten in Ktr.-konto Åbern.;
+               ENU=Transfer Resource Performance from Job Ledger Entry to Proj. Acc.];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  IF SystCreatedEntry = FALSE THEN
+                    Window.OPEN(
+                      Text1105000000 +
+                      Text1105000001 )
+                  ELSE
+                    Window.OPEN(
+                      Text1105000000 +
+                      Text1105000001 +
+                      Text1105000002);
+
+                  SourceCodeSetup.GET;
+                  ProjectAccSetup.GET;
+                END;
+
+  }
+  DATASET
+  {
+    { 1105100000;;DataItem;Job Ledger Entry  ;
+               DataItemTable=Table169;
+               DataItemTableView=SORTING(Entry Type,Type,No.,Posting Date);
+               OnPreDataItem=BEGIN
+                               // Start KVS001.job
+                               SETRANGE(Type,Type::Resource);
+                               SETRANGE("Entry Type","Entry Type"::Usage);
+                               // Stop KVS001.job
+                               NoOfData := COUNT;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  // Only Entries with Projects were transferred
+                                  IF ("Global Dimension 2 Code" = '') THEN
+                                    CurrReport.SKIP;
+
+                                  Pointer := Pointer + 1;
+                                  IF Pointer MOD 100=0 THEN BEGIN
+                                    Window.UPDATE(1,Pointer);
+                                    Window.UPDATE(2,ROUND(Pointer / NoOfData * 10000,1));
+                                  END;
+
+                                  ProjAccLedgEntry.RESET;
+                                  ProjAccLedgEntry.SETCURRENTKEY("Performance Source Type",ProjAccLedgEntry."Entry No. Performance Source");
+                                  ProjAccLedgEntry.SETRANGE("Performance Source Type",ProjAccLedgEntry."Performance Source Type"::"Job Ledger Entry");
+                                  ProjAccLedgEntry.SETRANGE("Entry No. Performance Source","Entry No.");
+                                  ProjAccLedgEntry.SETRANGE(Correction,FALSE);
+                                  IF NOT ProjAccLedgEntry.FINDFIRST THEN BEGIN
+                                    ProjAccJnlLine.RESET;
+                                    ProjAccJnlLine.SETCURRENTKEY("Performance Source Type","Entry No. Performance Source");
+                                    ProjAccJnlLine.SETRANGE("Performance Source Type",ProjAccJnlLine."Performance Source Type"::"Job Ledger Entry");
+                                    ProjAccJnlLine.SETRANGE("Entry No. Performance Source","Entry No.");
+                                    IF NOT ProjAccJnlLine.FINDFIRST THEN BEGIN
+                                      Pointer2 := Pointer2 + 1;
+                                      IF Pointer2 MOD 100=0 THEN
+                                      Window.UPDATE(3,Pointer2);
+                                      SourceType := SourceType::"Job Ledger Entry";
+                                      InsertProjJournalLine(SourceType);
+                                    END;
+                                  END;
+                                END;
+
+               ReqFilterFields=No.,Resource Group No.,Posting Date }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      SaveValues=Yes;
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text1105000000@1105000000 : TextConst 'DEU=Leistungsposten prÅfen        #1###### @2@@@@@@@@@@@@@ \;ENU=Check Performance Entries       #1###### @2@@@@@@@@@@@@@ \';
+      Text1105000001@1105000001 : TextConst 'DEU=Leistungsposten Åbernehmen    #3###### \;ENU=Transfer Performance Entries    #3###### \';
+      Text1105000002@1105000002 : TextConst 'DEU=Zeilen buchen                      #4###### @5@@@@@@@@@@@@@;ENU=Post Lines                      #4###### @5@@@@@@@@@@@@@';
+      Text1105000003@1105000003 : TextConst 'DEU=Es sind keine Leistungsposten zur öbernahme vorhanden.;ENU=There are no performance entries to transfer.';
+      Text1105000004@1105000004 : TextConst 'DEU=Die Leistungsposten wurden Åbernommen und gebucht.;ENU=The performance entries were transfered and posted.';
+      Text1105000005@1105000005 : TextConst 'DEU=Die Leistungsposten wurden Åbernommen.;ENU=The perfromance entries were transfered.';
+      Text1105000006@1105000006 : TextConst 'DEU=%1 Buch.-Blatt;ENU=%1 Journal';
+      SourceCodeSetup@1002 : Record 242;
+      ProjectAccSetup@1015 : Record 5000221;
+      ProjAccLedgEntry@1004 : Record 5000203;
+      ProjAccJnlTemplate2@1005 : Record 5000200;
+      ProjAccJnlName2@1006 : Record 5000201;
+      ProjAccJnlLine@1008 : Record 5000202;
+      ProjAccJnlLine2@1009 : Record 5000202;
+      Dimension@1030 : Record 348;
+      DimensionValue@1031 : Record 349;
+      Resource@1025 : Record 156;
+      UnitOfMeasure@1028 : Record 204;
+      CostRatePerfSource@1105100001 : Record 5000020;
+      PostProjAccJnlLine@1011 : Codeunit 5000201;
+      DimManagement@1010 : Codeunit 408;
+      AutomaticCAPosting@1000 : Codeunit 5000099;
+      Window@1013 : Dialog;
+      NoOfData@1024 : Integer;
+      Pointer@1023 : Integer;
+      Pointer2@1022 : Integer;
+      SystCreatedEntry@1021 : Boolean;
+      LastData@1012 : Integer;
+      SourceType@1014 : ' ,Resource,Machine Centers,Work Centers,,,,,,,,,,Performance Type,Job Ledger Entry';
+      _KVS_@50000 : Integer;
+      RefUnitPostingSetupExists@50001 : Boolean;
+      RefUnitPostingSetup@50002 : Record 50100;
+
+    PROCEDURE ActJournal@2(VAR ProjAccJnlLine3@1000 : Record 5000202);
+    BEGIN
+      ProjAccJnlLine2 := ProjAccJnlLine3;
+      ProjAccJnlTemplate2.GET(ProjAccJnlLine3."Journal Template Name");
+      ProjAccJnlName2.GET(ProjAccJnlLine3."Journal Template Name",ProjAccJnlLine3."Journal Batch Name");
+      SystCreatedEntry := FALSE;
+      IF ProjAccJnlLine3.FIND('+')THEN
+        LastData := ProjAccJnlLine3."Line No."
+      ELSE
+        LastData := 0;
+    END;
+
+    PROCEDURE WithoutJournal@4();
+    BEGIN
+      ProjAccJnlTemplate2.SETRANGE(Type,0);
+      IF NOT ProjAccJnlTemplate2.FIND('-') THEN BEGIN
+        ProjAccJnlTemplate2.INIT;
+        ProjAccJnlTemplate2.Type := 0;
+        ProjAccJnlTemplate2.Name := FORMAT(ProjAccJnlTemplate2.Type,MAXSTRLEN(ProjAccJnlTemplate2.Name));
+        ProjAccJnlTemplate2.Description := STRSUBSTNO(Text1105000006,ProjAccJnlTemplate2.Type);
+        ProjAccJnlTemplate2.VALIDATE(Type);
+        ProjAccJnlTemplate2.INSERT;
+        COMMIT;
+      END;
+      SystCreatedEntry := TRUE;
+    END;
+
+    PROCEDURE InsertProjJournalLine@1(VAR SourceType@1000 : ' ,Resource,Machine Centers,Work Centers,,,,,,,,,,Performance Type,Job Ledger Entry');
+    VAR
+      WorkType@1001 : Record 200;
+    BEGIN
+      WITH ProjAccJnlLine DO BEGIN
+        INIT;
+        "Line No." := LastData + 10000;
+        "Journal Template Name" := ProjAccJnlTemplate2.Name;
+        IF NOT SystCreatedEntry THEN BEGIN
+          "Journal Batch Name" := ProjAccJnlLine2."Journal Batch Name";
+          "Reason Code" := ProjAccJnlName2."Reason Code";
+        END;
+        "Posting Type" := "Posting Type"::"Reference Unit";
+
+        "Performance Source Type" := SourceType;
+        "Entry No. Performance Source" := "Job Ledger Entry"."Entry No.";
+        "Posting Date" := "Job Ledger Entry"."Posting Date";
+        "Shortcut Dimension 2 Code" := "Job Ledger Entry"."Global Dimension 2 Code";
+        Quantity := "Job Ledger Entry".Quantity;
+        // Find the Project Account No.
+        IF "Job Ledger Entry"."Work Type Code" <> '' THEN BEGIN
+          WorkType.GET("Job Ledger Entry"."Work Type Code");
+          "Project Account No." := WorkType."Project Account No.";
+          VALIDATE("Project Account No.");
+        END;
+        IF ("Project Account No." = '') THEN BEGIN
+          "Project Account No." := ProjectAccSetup."Project Account No.";
+          VALIDATE("Project Account No.");
+        END;
+
+        // find the Reference Unit for Posting
+        IF ("Job Ledger Entry"."Unit of Measure Code" <> '') THEN BEGIN
+          IF UnitOfMeasure.GET("Job Ledger Entry"."Unit of Measure Code") THEN BEGIN
+            IF (UnitOfMeasure."Reference Unit Code" <> '') THEN
+              "Reference Unit Code" := UnitOfMeasure."Reference Unit Code";
+          END ELSE BEGIN
+            IF Resource.GET("Job Ledger Entry"."No.") THEN
+              IF (Resource."Base Unit of Measure" <> '') THEN
+                IF UnitOfMeasure.GET(Resource."Base Unit of Measure") THEN
+                  IF (UnitOfMeasure."Reference Unit Code" <> '') THEN
+                    "Reference Unit Code" := UnitOfMeasure."Reference Unit Code";
+          END;
+          VALIDATE("Reference Unit Code");
+        END ELSE BEGIN
+          IF Resource.GET("Job Ledger Entry"."No.") THEN BEGIN
+            IF (Resource."Base Unit of Measure" <> '') THEN
+              IF UnitOfMeasure.GET(Resource."Base Unit of Measure") THEN
+                IF (UnitOfMeasure."Reference Unit Code" <> '') THEN
+                  "Reference Unit Code" := UnitOfMeasure."Reference Unit Code";
+          END;
+          VALIDATE("Reference Unit Code");
+        END;
+        IF ("Reference Unit Code" = '') THEN BEGIN
+          IF (ProjectAccSetup."Reference Unit Code" <> '') THEN
+            "Reference Unit Code" := ProjectAccSetup."Reference Unit Code";
+          VALIDATE("Reference Unit Code");
+        END;
+
+        "Source Code" := SourceCodeSetup."Trans. Perfo. to Proj. Account";
+        "Document No." := "Job Ledger Entry"."Document No.";
+        "Gen. Bus. Posting Group" := "Job Ledger Entry"."Gen. Bus. Posting Group";
+        "Gen. Prod. Posting Group" := "Job Ledger Entry"."Gen. Prod. Posting Group";
+        Description := "Job Ledger Entry".Description;
+        "Dimension Set ID" := "Job Ledger Entry"."Dimension Set ID";
+        IF "Job Ledger Entry"."No." <> '' THEN BEGIN
+          Resource.GET("Job Ledger Entry"."No.");
+          VALIDATE("Shortcut Dimension 1 Code",Resource."Global Dimension 1 Code");
+        END;
+
+        AutomaticCAPosting.CreateDimProjAcc(ProjAccJnlLine,SourceCodeSetup."Trans. Perfo. to Proj. Account");
+
+        RefUnitPostingSetupExists := InsertPerformanceRefUnitPostSetup;
+
+        IF NOT RefUnitPostingSetupExists THEN
+          InsertPerformanceSourceValues;
+
+        "User ID" := USERID;
+        "Document Date" := TODAY;
+        "Operational Amount Var" := ROUND("Operational Amount Var");
+        "Tax Amount Var" := ROUND("Tax Amount Var");
+        "Operational Amount" := ROUND("Operational Amount");
+        "Tax Amount" := ROUND("Tax Amount");
+        "Operational Amount Fix" := ROUND("Operational Amount Fix");
+        "Tax Amount Fix" := ROUND("Tax Amount Fix");
+        IF ("Operational Amount" + "Tax Amount" <> 0) THEN BEGIN
+          INSERT;
+          LastData := "Line No.";
+        END;
+      END;
+    END;
+
+    PROCEDURE InsertPerformanceSourceValues@1105100000();
+    BEGIN
+      WITH ProjAccJnlLine DO BEGIN
+        IF (CostRatePerfSource."Ref. Unit Type" <> CostRatePerfSource."Ref. Unit Type"::"Reference Unit") OR
+           (CostRatePerfSource."Reference Unit Code" <> "Reference Unit Code") OR
+           (CostRatePerfSource.Type <> CostRatePerfSource.Type::"Work Type") OR
+           (CostRatePerfSource.Code <> "Job Ledger Entry"."No.")
+        THEN BEGIN
+          IF NOT CostRatePerfSource.GetCostRatePerformanceSource(
+            "Posting Date",
+            CostRatePerfSource."Ref. Unit Type"::"Reference Unit",
+            "Reference Unit Code",
+            CostRatePerfSource.Type::"Work Type",
+            "Job Ledger Entry"."Work Type Code",
+            "Job Ledger Entry"."No.",
+            "Shortcut Dimension 1 Code",
+            CostRatePerfSource)
+          THEN
+            EXIT;
+        END;
+
+        VALIDATE("Cost Rate Fix",0);
+        VALIDATE("Cost Rate Var",0);
+
+        IF CostRatePerfSource."Project Account Direct Cost" <> CostRatePerfSource."Project Account Overhead Cost" THEN BEGIN
+          // use direct cost values for first line and insert that line
+          IF CostRatePerfSource."Project Account Direct Cost" <> '' THEN BEGIN
+            "Project Account No." := CostRatePerfSource."Project Account Direct Cost";
+            VALIDATE("Project Account No.");
+          END;
+          CASE CostRatePerfSource."Cost Type Direct Cost" OF
+            CostRatePerfSource."Cost Type Direct Cost"::Fix:
+              VALIDATE("Cost Rate Fix","Job Ledger Entry"."Direct Unit Cost (LCY)");
+            CostRatePerfSource."Cost Type Direct Cost"::Variable:
+              VALIDATE("Cost Rate Var","Job Ledger Entry"."Direct Unit Cost (LCY)");
+            CostRatePerfSource."Cost Type Direct Cost"::"Mixed %":
+              BEGIN
+                VALIDATE("Cost Rate Fix",ROUND("Job Ledger Entry"."Direct Unit Cost (LCY)" * CostRatePerfSource."Fix % Direct Cost" / 100));
+                VALIDATE("Cost Rate Var","Job Ledger Entry"."Direct Unit Cost (LCY)" - "Cost Rate Fix");
+              END;
+          END;
+
+          "User ID" := USERID;
+          "Document Date" := TODAY;
+          "Operational Amount Var" := ROUND("Operational Amount Var");
+          "Tax Amount Var" := ROUND("Tax Amount Var");
+          "Operational Amount" := ROUND("Operational Amount");
+          "Tax Amount" := ROUND("Tax Amount");
+          "Operational Amount Fix" := ROUND("Operational Amount Fix");
+          "Tax Amount Fix" := ROUND("Tax Amount Fix");
+          INSERT;
+          LastData := "Line No.";
+
+          // Change to overhead cost values for second line
+          "Line No." := LastData + 10000;
+          "Second Split Line Perf. Source" := TRUE;
+
+          IF CostRatePerfSource."Project Account Overhead Cost" <> '' THEN BEGIN
+            "Project Account No." := CostRatePerfSource."Project Account Overhead Cost";
+            VALIDATE("Project Account No.");
+          END;
+
+
+          // Start KVS001.job
+          Quantity := 1;
+          // Stop KVS001.job
+          VALIDATE("Cost Rate Fix",0);
+          VALIDATE("Cost Rate Var",0);
+
+          CASE CostRatePerfSource."Cost Type Overhead Cost" OF
+            CostRatePerfSource."Cost Type Direct Cost"::Fix:
+              VALIDATE("Cost Rate Fix","Job Ledger Entry"."Overhead Level 1 (LCY)");
+            CostRatePerfSource."Cost Type Overhead Cost"::Variable:
+              VALIDATE("Cost Rate Var","Job Ledger Entry"."Overhead Level 1 (LCY)");
+            CostRatePerfSource."Cost Type Overhead Cost"::"Mixed %":
+              BEGIN
+                VALIDATE("Cost Rate Fix",ROUND(
+                  ("Job Ledger Entry"."Overhead Level 1 (LCY)") * CostRatePerfSource."Fix % Direct Cost" / 100));
+                VALIDATE("Cost Rate Var",
+                  "Job Ledger Entry"."Overhead Level 1 (LCY)" - "Cost Rate Fix");
+              END;
+          END;
+        END ELSE BEGIN
+          // Use unit cost values
+          IF CostRatePerfSource."Project Account Direct Cost" <> '' THEN BEGIN
+            "Project Account No." := CostRatePerfSource."Project Account Direct Cost";
+            VALIDATE("Project Account No.");
+          END;
+          CASE CostRatePerfSource."Cost Type Direct Cost" OF
+            CostRatePerfSource."Cost Type Direct Cost"::Fix:
+              VALIDATE("Cost Rate Fix","Job Ledger Entry"."Unit Cost (LCY)");
+            CostRatePerfSource."Cost Type Direct Cost"::Variable:
+              VALIDATE("Cost Rate Var","Job Ledger Entry"."Unit Cost (LCY)");
+            CostRatePerfSource."Cost Type Direct Cost"::"Mixed %":
+              BEGIN
+                VALIDATE("Cost Rate Fix",ROUND("Job Ledger Entry"."Unit Cost (LCY)" * CostRatePerfSource."Fix % Direct Cost" / 100));
+                VALIDATE("Cost Rate Var","Job Ledger Entry"."Unit Cost (LCY)" - "Cost Rate Fix");
+              END;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE _KVSf_@50000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE InsertPerformanceRefUnitPostSetup@50001() : Boolean;
+    BEGIN
+      WITH ProjAccJnlLine DO BEGIN
+        IF NOT RefUnitPostingSetup.GetRefUnitPostingSetup(
+            "Reference Unit Code",
+            "Posting Date",
+            "Job Ledger Entry"."Resource Group No.",
+            "Shortcut Dimension 1 Code",
+            "Shortcut Dimension 2 Code",
+            RefUnitPostingSetup)
+        THEN
+          EXIT(FALSE);
+
+        VALIDATE("Cost Rate Fix",0);
+        VALIDATE("Cost Rate Var",0);
+
+        IF RefUnitPostingSetup."Proj. Acc. Direct Cost" <> RefUnitPostingSetup."Proj. Acc. Overhead Cost" THEN BEGIN
+          // use direct cost values for first line and insert that line
+          IF RefUnitPostingSetup."Proj. Acc. Direct Cost" <> '' THEN BEGIN
+            "Project Account No." := RefUnitPostingSetup."Proj. Acc. Direct Cost";
+            VALIDATE("Project Account No.");
+          END;
+          CASE RefUnitPostingSetup."Cost Type Direct Cost" OF
+            RefUnitPostingSetup."Cost Type Direct Cost"::Fix:
+              VALIDATE("Cost Rate Fix","Job Ledger Entry"."Direct Unit Cost (LCY)" - RefUnitPostingSetup."Car Share");
+            RefUnitPostingSetup."Cost Type Direct Cost"::Variable:
+              VALIDATE("Cost Rate Var","Job Ledger Entry"."Direct Unit Cost (LCY)" - RefUnitPostingSetup."Car Share");
+            RefUnitPostingSetup."Cost Type Direct Cost"::"Mixed %":
+              BEGIN
+                VALIDATE("Cost Rate Fix",ROUND(("Job Ledger Entry"."Direct Unit Cost (LCY)" - RefUnitPostingSetup."Car Share") * RefUnitPostingSetup."Fix % Direct Cost" / 100));
+                VALIDATE("Cost Rate Var","Job Ledger Entry"."Direct Unit Cost (LCY)" - RefUnitPostingSetup."Car Share" - "Cost Rate Fix");
+              END;
+          END;
+
+          "User ID" := USERID;
+          "Document Date" := TODAY;
+          "Operational Amount Var" := ROUND("Operational Amount Var");
+          "Tax Amount Var" := ROUND("Tax Amount Var");
+          "Operational Amount" := ROUND("Operational Amount");
+          "Tax Amount" := ROUND("Tax Amount");
+          "Operational Amount Fix" := ROUND("Operational Amount Fix");
+          "Tax Amount Fix" := ROUND("Tax Amount Fix");
+          IF ("Operational Amount" + "Tax Amount" <> 0) THEN BEGIN
+            INSERT;
+            LastData := "Line No.";
+          END;
+
+          // Change to overhead cost values for second line
+          "Line No." := LastData + 10000;
+          "Second Split Line Perf. Source" := TRUE;
+
+          IF RefUnitPostingSetup."Proj. Acc. Overhead Cost" <> '' THEN BEGIN
+            "Project Account No." := RefUnitPostingSetup."Proj. Acc. Overhead Cost";
+            VALIDATE("Project Account No.");
+          END;
+
+          // Start KVS001.job
+          Quantity := 1;
+          // Stop KVS001.job
+          VALIDATE("Cost Rate Fix",0);
+          VALIDATE("Cost Rate Var",0);
+
+          CASE RefUnitPostingSetup."Cost Type Overhead Cost" OF
+            RefUnitPostingSetup."Cost Type Overhead Cost"::Fix:
+              VALIDATE("Cost Rate Fix","Job Ledger Entry"."Overhead Level 1 (LCY)");
+            RefUnitPostingSetup."Cost Type Overhead Cost"::Variable:
+              VALIDATE("Cost Rate Var","Job Ledger Entry"."Overhead Level 1 (LCY)");
+            RefUnitPostingSetup."Cost Type Overhead Cost"::"Mixed %":
+              BEGIN
+                VALIDATE("Cost Rate Fix",ROUND(
+                  ("Job Ledger Entry"."Overhead Level 1 (LCY)") * RefUnitPostingSetup."Fix % Overhead Cost" / 100));
+                VALIDATE("Cost Rate Var",
+                  "Job Ledger Entry"."Overhead Level 1 (LCY)" - "Cost Rate Fix");
+              END;
+          END;
+        END ELSE BEGIN
+          // Use unit cost values
+          IF RefUnitPostingSetup."Proj. Acc. Direct Cost" <> '' THEN BEGIN
+            "Project Account No." := RefUnitPostingSetup."Proj. Acc. Direct Cost";
+            VALIDATE("Project Account No.");
+          END;
+          CASE RefUnitPostingSetup."Cost Type Direct Cost" OF
+            RefUnitPostingSetup."Cost Type Direct Cost"::Fix:
+              VALIDATE("Cost Rate Fix","Job Ledger Entry"."Unit Cost (LCY)" - RefUnitPostingSetup."Car Share");
+            RefUnitPostingSetup."Cost Type Direct Cost"::Variable:
+              VALIDATE("Cost Rate Var","Job Ledger Entry"."Unit Cost (LCY)" - RefUnitPostingSetup."Car Share");
+            RefUnitPostingSetup."Cost Type Direct Cost"::"Mixed %":
+              BEGIN
+                VALIDATE("Cost Rate Fix",ROUND(("Job Ledger Entry"."Unit Cost (LCY)"  - RefUnitPostingSetup."Car Share") * RefUnitPostingSetup."Fix % Direct Cost" / 100));
+                VALIDATE("Cost Rate Var","Job Ledger Entry"."Unit Cost (LCY)" - RefUnitPostingSetup."Car Share" - "Cost Rate Fix");
+              END;
+          END;
+        END;
+        "User ID" := USERID;
+        "Document Date" := TODAY;
+        "Operational Amount Var" := ROUND("Operational Amount Var");
+        "Tax Amount Var" := ROUND("Tax Amount Var");
+        "Operational Amount" := ROUND("Operational Amount");
+        "Tax Amount" := ROUND("Tax Amount");
+        "Operational Amount Fix" := ROUND("Operational Amount Fix");
+        "Tax Amount Fix" := ROUND("Tax Amount Fix");
+        IF ("Operational Amount" + "Tax Amount" <> 0) AND (RefUnitPostingSetup."Car Share" <> 0) THEN BEGIN
+          INSERT;
+          LastData := "Line No.";
+        END;
+
+        // Change to car share values for third line
+        IF (RefUnitPostingSetup."Car Share" <> 0) THEN BEGIN
+          "Line No." := LastData + 10000;
+          "Second Split Line Perf. Source" := TRUE;
+
+          IF RefUnitPostingSetup."Proj. Acc. Car Share" <> '' THEN BEGIN
+            "Project Account No." := RefUnitPostingSetup."Proj. Acc. Car Share";
+            VALIDATE("Project Account No.");
+          END;
+
+          // Start KVS001.job
+          Quantity := "Job Ledger Entry".Quantity;
+          // Stop KVS001.job
+          VALIDATE("Cost Rate Fix",0);
+          VALIDATE("Cost Rate Var",0);
+
+          CASE RefUnitPostingSetup."Cost Type Car Share" OF
+            RefUnitPostingSetup."Cost Type Car Share"::Fix:
+              VALIDATE("Cost Rate Fix",RefUnitPostingSetup."Car Share");
+            RefUnitPostingSetup."Cost Type Car Share"::Variable:
+              VALIDATE("Cost Rate Var",RefUnitPostingSetup."Car Share");
+            RefUnitPostingSetup."Cost Type Car Share"::"Mixed %":
+              BEGIN
+                VALIDATE("Cost Rate Fix",ROUND(
+                  RefUnitPostingSetup."Car Share" * RefUnitPostingSetup."Fix % Car Share" / 100));
+                VALIDATE("Cost Rate Var",
+                  RefUnitPostingSetup."Car Share" - "Cost Rate Fix");
+              END;
+          END;
+        END;
+
+        EXIT(TRUE);
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-18  stw     1487         Copy report 5000231 "Transfer Res.Perf. to ProjAcc." inkl. KVS001
+                                           Changed from Resource Entry to Job Ledger Entry
+
+      HIS.DAKO  2022-10-26  Save Values for Request Page
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

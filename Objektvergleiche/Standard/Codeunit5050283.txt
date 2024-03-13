@@ -1,0 +1,139 @@
+OBJECT Codeunit 5050283 CRK Other Table Hooks
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.21;
+    Time=12:00:00;
+    Version List=CRK7.13.03.03;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      UserIdNotAssignedErr@1113400000 : TextConst 'DEU=Ihre User ID %1 ist noch keiner RK-Mitarbeiternr. zugeordnet. Wenden Sie sich an Ihren Administrator.;ENU=User ID %1 is not associated with an employee. Please contact your administrator.';
+      UserIdHasNoApprovalGroupErr@1113400001 : TextConst 'DEU=Ihre USER ID %1 hat keine Genehmigungsgruppe. Wenden Sie sich an Ihren Administrator.;ENU=Your User ID %1 is not connected with a Permissiongroup. Please contact your administrator.';
+
+    LOCAL PROCEDURE "-- Table VoucherType"@1113400004();
+    BEGIN
+    END;
+
+    PROCEDURE CopyVoucherTypeFromVoucherType@1113400000(VAR pVoucherType@1113400000 : Record 5050251) rCopied : Boolean;
+    VAR
+      lVoucherTypeSelection@1113400001 : Record 5050251;
+      lTempVoucherTypeBackup@1113400002 : TEMPORARY Record 5050251;
+      lDefaultDim@1113400003 : Record 352;
+      lDefaultDimCopy@1113400004 : Record 352;
+    BEGIN
+      rCopied := FALSE;
+
+      lTempVoucherTypeBackup.TRANSFERFIELDS(pVoucherType);
+      lVoucherTypeSelection.SETFILTER("No.",'<>%1',pVoucherType."No.");
+      IF PAGE.RUNMODAL(0,lVoucherTypeSelection) = ACTION::LookupOK THEN BEGIN
+        pVoucherType.TRANSFERFIELDS(lVoucherTypeSelection,FALSE);
+        pVoucherType."No. Serie" := lTempVoucherTypeBackup."No. Serie";
+        rCopied := pVoucherType.MODIFY(TRUE);
+
+        //Dimensionen kopieren ...
+        lDefaultDim.SETRANGE("Table ID",DATABASE::"CRK Voucher Type");
+        lDefaultDim.SETRANGE("No.",lVoucherTypeSelection."No.");
+        IF lDefaultDim.FINDSET() THEN
+          REPEAT
+            lDefaultDimCopy := lDefaultDim;
+            lDefaultDimCopy."No." := pVoucherType."No.";
+            IF lDefaultDimCopy.INSERT() THEN;
+          UNTIL lDefaultDim.NEXT() = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE "-- Table Employee"@1113400003();
+    BEGIN
+    END;
+
+    PROCEDURE EmployeeHasMCertificateInPeriod@1113400001(pEmployeeNo@1113400000 : Code[20];pStartDate@1113400001 : Date;pEndDate@1113400004 : Date) rHasMCertificate : Boolean;
+    VAR
+      lDetailedLedgerEntry@1113400002 : Record 5050287;
+    BEGIN
+      lDetailedLedgerEntry.SETCURRENTKEY("Employee No.","Entry Type","Account Date");
+      lDetailedLedgerEntry.SETRANGE("Employee No.",pEmployeeNo);
+      lDetailedLedgerEntry.SETRANGE("Entry Type",lDetailedLedgerEntry."Entry Type"::"M Certificate");
+      lDetailedLedgerEntry.SETRANGE("Account Date",pStartDate,pEndDate);
+      lDetailedLedgerEntry.CALCSUMS(Quantity);
+      rHasMCertificate := lDetailedLedgerEntry.Quantity > 0;
+    END;
+
+    PROCEDURE AuthorizationAccAndEntry@1113400002(VAR pEmployeeNo@1113400000 : Code[20];VAR pGroupClassification@1113400001 : Code[20]) rReturnCode : Integer;
+    VAR
+      lTEEmployee@1113400003 : Record 5050250;
+      lTESetup@1113400002 : Record 5050253;
+    BEGIN
+      //Returncode entitlement
+      //1 no filter
+      //2 Employee
+      //3 Calculate employee entitlement
+      //4 calculate group entitlement
+      lTESetup.GET();
+      IF NOT lTEEmployee.GetEmployeeFromActiveUser(lTEEmployee) THEN
+        IF lTESetup.Authorization = lTESetup.Authorization::"without limit" THEN
+          EXIT(1)
+        ELSE
+          ERROR(UserIdNotAssignedErr,USERID);
+      pEmployeeNo := lTEEmployee."No.";
+      IF lTESetup.Authorization = lTESetup.Authorization::"without limit" THEN
+        EXIT(1);
+      IF lTEEmployee.Administrator THEN
+        EXIT(1);
+
+      pGroupClassification := lTEEmployee."Account Group";
+      IF lTEEmployee."Account Group" = '' THEN
+        EXIT(2);
+      CASE lTESetup.Authorization OF
+        lTESetup.Authorization::"according to table": EXIT(4);
+        lTESetup.Authorization::"Group authorization": EXIT(3);
+      END;
+    END;
+
+    PROCEDURE ApprovalAccess@3(VAR pEmployeeNo@1000 : Code[20];VAR pGroupClassification@1001 : Code[20];VAR pType@1113400000 : 'Grant,Proof') rHasApprovalGroup : Boolean;
+    VAR
+      lTEEmployee@1113400001 : Record 5050250;
+      lTESetup@1113400002 : Record 5050253;
+    BEGIN
+      IF NOT lTEEmployee.GetEmployeeFromActiveUser(lTEEmployee) THEN
+        ERROR(UserIdNotAssignedErr,USERID);
+
+      rHasApprovalGroup := TRUE;
+      IF lTEEmployee."Permission Group" = '' THEN BEGIN
+        lTESetup.GET();
+        IF lTESetup.ApprovalByJobManager THEN
+          EXIT(FALSE)
+        ELSE
+          ERROR(UserIdHasNoApprovalGroupErr,USERID);
+      END;
+      pEmployeeNo := lTEEmployee."No.";
+      pGroupClassification := lTEEmployee."Permission Group";
+    END;
+
+    PROCEDURE ShowJobSplitting@1113400005(pEmployee@1113400000 : Record 5050250);
+    VAR
+      lTEJobSplitt@1000 : Record 5050275;
+      lTEJobSplitting@1113400001 : Page 5050320;
+    BEGIN
+      pEmployee.TESTFIELD("No.");
+      lTEJobSplitt.SETRANGE("Table No.",DATABASE::"CRK Employee");
+      lTEJobSplitt.SETRANGE("Table-Type",lTEJobSplitt."Table-Type"::Splitting);
+      lTEJobSplitt.SETRANGE("Account No.",pEmployee."No.");
+      lTEJobSplitt.SETRANGE("Part Account No.",0);
+      lTEJobSplitt.SETRANGE("Line No.",0);
+      lTEJobSplitting.SETTABLEVIEW(lTEJobSplitt);
+      lTEJobSplitting.RUNMODAL;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,1119 @@
+OBJECT Codeunit 229 Document-Print
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.02.21;
+    Time=12:00:00;
+    Version List=NAVW114.23,NAVDACH14.23,ZPE14.00.10,PSA14.00.30;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1001 : TextConst 'DEU=Es fehlt %1 fÅr %2 %3.;ENU=%1 is missing for %2 %3.';
+      Text002@1002 : TextConst 'DEU=%1 fÅr %2 fehlt in %3.;ENU=%1 for %2 is missing in %3.';
+      SalesSetup@1003 : Record 311;
+      PurchSetup@1004 : Record 312;
+      _KFW_@5048826 : Boolean;
+      GeneralLib@5048825 : Codeunit 5048750;
+      DocComMgmt@5048824 : Codeunit 5048824;
+      CallFromDocComMgmt@5048823 : Boolean;
+      SentByMail@5048822 : Boolean;
+      PrintUsage@5048821 : 'Order Confirmation,Work Order,,,,,,,,,,Pro Forma Invoice';
+      DocDispMgt@5048827 : Codeunit 5048821;
+      ReportLayoutSelection@5048850 : Record 9651;
+      DocumentDispSingleInstance@55048851 : Codeunit 5048823;
+
+    [External]
+    PROCEDURE EmailSalesHeader@12(SalesHeader@1000 : Record 36);
+    BEGIN
+      // start KFW014.mba
+      PrintUsage := PrintUsage::"Order Confirmation";
+      // stop KFW014.mba
+      DoPrintSalesHeader(SalesHeader,TRUE);
+    END;
+
+    [External]
+    PROCEDURE PrintSalesHeader@1(SalesHeader@1000 : Record 36);
+    BEGIN
+      DoPrintSalesHeader(SalesHeader,FALSE);
+    END;
+
+    LOCAL PROCEDURE DoPrintSalesHeader@14(SalesHeader@1000 : Record 36;SendAsEmail@1002 : Boolean);
+    VAR
+      ReportSelections@1001 : Record 77;
+      _TKFWLoc_@5048821 : Boolean;
+      docDispatchMgtLoc@5048822 : Codeunit 5048821;
+      IsPrinted@1003 : Boolean;
+    BEGIN
+      SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesHeader.SETRANGE("No.",SalesHeader."No.");
+      CalcSalesDisc(SalesHeader);
+
+      // start KFW018.mba + kfw022.dm
+      IF DocDispMgt.DocumentDispatchingIsActive THEN BEGIN
+        IF NOT SendAsEmail THEN BEGIN
+          IF NOT CallFromDocComMgmt THEN BEGIN
+            IF DocComMgmt.DocComSalesHeader(SalesHeader,PrintUsage) THEN BEGIN
+              SentByMail := DocComMgmt.GetSentByMail;
+              EXIT;
+            END ELSE BEGIN
+              IF DocComMgmt.GetDialogExit THEN BEGIN
+                EXIT;
+              END;
+            END;
+          END;
+        END ELSE BEGIN
+          // run trade mail job
+          // call Trade Logic for Email
+          CASE SalesHeader."Document Type" OF
+            SalesHeader."Document Type"::Quote: BEGIN
+              docDispatchMgtLoc.CreateNewDocDispatchEntry(0,ReportSelections.Usage::"S.Quote",SalesHeader."Document Type",SalesHeader."No.",SalesHeader."Sell-to Customer No.",TRUE,'');
+            END;
+            SalesHeader."Document Type"::"Blanket Order": BEGIN
+              docDispatchMgtLoc.CreateNewDocDispatchEntry(0,ReportSelections.Usage::"S.Blanket",SalesHeader."Document Type",SalesHeader."No.",SalesHeader."Sell-to Customer No.",TRUE,'');
+            END;
+            SalesHeader."Document Type"::Order: BEGIN
+              CASE PrintUsage OF
+                PrintUsage::"Order Confirmation":
+                  docDispatchMgtLoc.CreateNewDocDispatchEntry(0,ReportSelections.Usage::"S.Order",SalesHeader."Document Type",SalesHeader."No.",SalesHeader."Sell-to Customer No.",TRUE,'');
+                PrintUsage::"Work Order":
+                  docDispatchMgtLoc.CreateNewDocDispatchEntry(0,ReportSelections.Usage::"S.Work Order",SalesHeader."Document Type",SalesHeader."No.",SalesHeader."Sell-to Customer No.",TRUE,'');
+                PrintUsage::"Pro Forma Invoice":
+                  docDispatchMgtLoc.CreateNewDocDispatchEntry(0,ReportSelections.Usage::"Pro Forma S. Invoice",SalesHeader."Document Type",SalesHeader."No.",SalesHeader."Bill-to Customer No.",TRUE,'');
+              END;
+            END;
+            SalesHeader."Document Type"::"Return Order": BEGIN
+              // Start kfw019.dde
+              // IF SalesHeader."Rental Document" THEN BEGIN
+              //   docDispatchMgtLoc.CreateNewDocDispatchEntry(0,ReportSelections.Usage::"R.Invoice",SalesHeader."Document Type",SalesHeader."No.",SalesHeader."Sell-to Customer No.",TRUE,'');
+              // END ELSE BEGIN
+              // Stop kfw019.dde
+              docDispatchMgtLoc.CreateNewDocDispatchEntry(0,ReportSelections.Usage::"S.Return",SalesHeader."Document Type",SalesHeader."No.",SalesHeader."Sell-to Customer No.",TRUE,'');
+              // Start kfw019.dde
+              // END;
+              // Stop kfw019.dde
+            END;
+          END;
+          EXIT;
+        END;
+      END;
+      // stop KFW018.mba + kfw022.dm
+
+      OnBeforeDoPrintSalesHeader(SalesHeader,GetSalesDocTypeUsage(SalesHeader),SendAsEmail,IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
+
+      IF SendAsEmail THEN
+        ReportSelections.SendEmailToCust(
+          GetSalesDocTypeUsage(SalesHeader),SalesHeader,SalesHeader."No.",SalesHeader.GetDocTypeTxt,TRUE,SalesHeader.GetBillToNo)
+      ELSE
+        ReportSelections.Print(GetSalesDocTypeUsage(SalesHeader),SalesHeader,SalesHeader.FIELDNO("Bill-to Customer No."));
+    END;
+
+    [External]
+    PROCEDURE PrintPurchHeader@5(PurchHeader@1000 : Record 38);
+    VAR
+      ReportSelections@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
+    BEGIN
+      PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type");
+      PurchHeader.SETRANGE("No.",PurchHeader."No.");
+      CalcPurchDisc(PurchHeader);
+      OnBeforeDoPrintPurchHeader(PurchHeader,GetPurchDocTypeUsage(PurchHeader),IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
+
+      // Start KFW018.mba
+      IF DocDispMgt.DocumentDispatchingIsActive THEN BEGIN
+        IF NOT CallFromDocComMgmt THEN BEGIN
+          IF DocComMgmt.DocComPurchHeader(PurchHeader) THEN BEGIN
+            SentByMail := DocComMgmt.GetSentByMail;
+            EXIT;
+          END ELSE BEGIN
+            IF DocComMgmt.GetDialogExit THEN BEGIN
+              EXIT;
+            END;
+          END;
+        END;
+      END;
+      // Stop KFW018.mba
+      ReportSelections.PrintWithGUIYesNoVendor(
+        GetPurchDocTypeUsage(PurchHeader),PurchHeader,TRUE,PurchHeader.FIELDNO("Buy-from Vendor No."));
+    END;
+
+    [External]
+    PROCEDURE PrintBankAccStmt@10(BankAccStmt@1000 : Record 275);
+    VAR
+      ReportSelections@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
+    BEGIN
+      BankAccStmt.SETRECFILTER;
+      OnBeforePrintBankAccStmt(BankAccStmt,IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
+
+      ReportSelections.Print(ReportSelections.Usage::"B.Stmt",BankAccStmt,0);
+    END;
+
+    [External]
+    PROCEDURE PrintCheck@11(VAR NewGenJnlLine@1000 : Record 81);
+    VAR
+      GenJnlLine@1001 : Record 81;
+      ReportSelections@1002 : Record 77;
+      IsPrinted@1003 : Boolean;
+    BEGIN
+      GenJnlLine.COPY(NewGenJnlLine);
+      GenJnlLine.OnCheckGenJournalLinePrintCheckRestrictions;
+      OnBeforePrintCheck(GenJnlLine,IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
+
+      ReportSelections.Print(ReportSelections.Usage::"B.Check",GenJnlLine,0);
+    END;
+
+    [External]
+    PROCEDURE PrintTransferHeader@2(TransHeader@1000 : Record 5740);
+    VAR
+      ReportSelections@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
+    BEGIN
+      TransHeader.SETRANGE("No.",TransHeader."No.");
+      OnBeforePrintTransferHeader(TransHeader,IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
+
+      ReportSelections.Print(ReportSelections.Usage::Inv1,TransHeader,0);
+    END;
+
+    [External]
+    PROCEDURE PrintServiceContract@3(ServiceContract@1000 : Record 5965);
+    VAR
+      ReportSelection@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
+    BEGIN
+      // start KFW018.mba
+      IF DocDispMgt.DocumentDispatchingIsActive THEN BEGIN
+        IF NOT CallFromDocComMgmt THEN BEGIN
+          IF DocComMgmt.DocComServiceContractHeader(ServiceContract) THEN BEGIN
+            SentByMail := DocComMgmt.GetSentByMail;
+            EXIT;
+          END ELSE BEGIN
+            IF DocComMgmt.GetDialogExit THEN BEGIN
+              EXIT;
+            END;
+          END;
+        END;
+      END;
+      // stop KFW018.mba
+      ServiceContract.SETRANGE("Contract No.",ServiceContract."Contract No.");
+      OnBeforePrintServiceContract(ServiceContract,GetServContractTypeUsage(ServiceContract),IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
+
+      ReportSelection.FilterPrintUsage(GetServContractTypeUsage(ServiceContract));
+      IF ReportSelection.ISEMPTY THEN
+        ERROR(Text001,ReportSelection.TABLECAPTION,FORMAT(ServiceContract."Contract Type"),ServiceContract."Contract No.");
+
+      ReportSelection.Print(
+        GetServContractTypeUsage(ServiceContract),ServiceContract,ServiceContract.FIELDNO("Bill-to Customer No."));
+    END;
+
+    [External]
+    PROCEDURE PrintServiceHeader@4(ServiceHeader@1000 : Record 5900);
+    VAR
+      ReportSelection@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
+    BEGIN
+      // start TKFW018.mba
+      IF DocDispMgt.DocumentDispatchingIsActive THEN BEGIN
+        IF NOT CallFromDocComMgmt THEN BEGIN
+          IF DocComMgmt.DocComServiceHeader(ServiceHeader) THEN BEGIN
+            SentByMail := DocComMgmt.GetSentByMail;
+            EXIT;
+          END ELSE BEGIN
+            IF DocComMgmt.GetDialogExit THEN BEGIN
+              EXIT;
+            END;
+          END;
+        END;
+      END;
+      // stop TKFW018.mba
+      ServiceHeader.SETRANGE("Document Type",ServiceHeader."Document Type");
+      ServiceHeader.SETRANGE("No.",ServiceHeader."No.");
+      CalcServDisc(ServiceHeader);
+      OnBeforePrintServiceHeader(ServiceHeader,GetServHeaderDocTypeUsage(ServiceHeader),IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
+
+      ReportSelection.FilterPrintUsage(GetServHeaderDocTypeUsage(ServiceHeader));
+      IF ReportSelection.ISEMPTY THEN
+        ERROR(Text002,ReportSelection.FIELDCAPTION("Report ID"),ServiceHeader.TABLECAPTION,ReportSelection.TABLECAPTION);
+
+      ReportSelection.Print(GetServHeaderDocTypeUsage(ServiceHeader),ServiceHeader,ServiceHeader.FIELDNO("Customer No."));
+    END;
+
+    [External]
+    PROCEDURE PrintAsmHeader@9(AsmHeader@1000 : Record 900);
+    VAR
+      ReportSelections@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
+    BEGIN
+      AsmHeader.SETRANGE("Document Type",AsmHeader."Document Type");
+      AsmHeader.SETRANGE("No.",AsmHeader."No.");
+      OnBeforePrintAsmHeader(AsmHeader,GetAsmHeaderDocTypeUsage(AsmHeader),IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
+
+      ReportSelections.Print(GetAsmHeaderDocTypeUsage(AsmHeader),AsmHeader,0);
+    END;
+
+    [External]
+    PROCEDURE PrintSalesOrder@6(SalesHeader@1000 : Record 36;Usage@1001 : 'Order Confirmation,Work Order,Pick Instruction');
+    VAR
+      ReportSelection@1002 : Record 77;
+      IsPrinted@1003 : Boolean;
+    BEGIN
+      // Start kfw009.mr
+      //Standard:
+      //IF SalesHeader."Document Type" <> SalesHeader."Document Type"::Order THEN
+      //  EXIT;
+
+      IF NOT (SalesHeader."Document Type" IN [SalesHeader."Document Type"::Order,SalesHeader."Document Type"::Invoice]) THEN
+        EXIT;
+
+      SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type");
+      // Stop kfw009.mr
+
+      SalesHeader.SETRECFILTER;
+      CalcSalesDisc(SalesHeader);
+      // start KFW018.mba
+      IF DocDispMgt.DocumentDispatchingIsActive AND (Usage <> Usage::"Pick Instruction") THEN BEGIN
+        IF NOT CallFromDocComMgmt THEN BEGIN
+          IF DocComMgmt.DocComSalesHeader(SalesHeader,Usage) THEN BEGIN
+            SentByMail := DocComMgmt.GetSentByMail;
+            EXIT;
+          END ELSE BEGIN
+            IF DocComMgmt.GetDialogExit THEN BEGIN
+              EXIT;
+            END;
+          END;
+        END;
+      END;
+      // stop KFW018.mba
+
+      OnBeforePrintSalesOrder(SalesHeader,GetSalesOrderUsage(Usage),IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
+
+      ReportSelection.PrintWithGUIYesNo(GetSalesOrderUsage(Usage),SalesHeader,GUIALLOWED,SalesHeader.FIELDNO("Bill-to Customer No."));
+    END;
+
+    [External]
+    PROCEDURE PrintSalesHeaderArch@7(SalesHeaderArch@1000 : Record 5107);
+    VAR
+      ReportSelection@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
+    BEGIN
+      SalesHeaderArch.SETRECFILTER;
+      OnBeforePrintSalesHeaderArch(SalesHeaderArch,GetSalesArchDocTypeUsage(SalesHeaderArch),IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
+
+      ReportSelection.Print(GetSalesArchDocTypeUsage(SalesHeaderArch),SalesHeaderArch,SalesHeaderArch.FIELDNO("Bill-to Customer No."));
+    END;
+
+    [External]
+    PROCEDURE PrintPurchHeaderArch@8(PurchHeaderArch@1000 : Record 5109);
+    VAR
+      ReportSelection@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
+    BEGIN
+      PurchHeaderArch.SETRECFILTER;
+      OnBeforePrintPurchHeaderArch(PurchHeaderArch,GetPurchArchDocTypeUsage(PurchHeaderArch),IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
+
+      ReportSelection.PrintWithGUIYesNoVendor(
+        GetPurchArchDocTypeUsage(PurchHeaderArch),PurchHeaderArch,TRUE,PurchHeaderArch.FIELDNO("Buy-from Vendor No."));
+    END;
+
+    PROCEDURE PrintIntrastatForm@1140000(NewIntrastatJnlLine@1140000 : Record 263);
+    VAR
+      DACHReportSelection@1140001 : Record 26100;
+      IntrastatJnlLine@1140002 : Record 263;
+    BEGIN
+      IntrastatJnlLine.COPY(NewIntrastatJnlLine);
+      IntrastatJnlLine.SETRANGE("Journal Template Name",IntrastatJnlLine."Journal Template Name");
+      IntrastatJnlLine.SETRANGE("Journal Batch Name",IntrastatJnlLine."Journal Batch Name");
+      DACHReportSelection.SETRANGE(Usage,DACHReportSelection.Usage::"Intrastat Form");
+      DACHReportSelection.SETFILTER("Report ID", '<>0');
+      DACHReportSelection.FIND('-');
+      REPEAT
+        REPORT.RUN(DACHReportSelection."Report ID",TRUE,FALSE,IntrastatJnlLine);
+      UNTIL DACHReportSelection.NEXT = 0;
+    END;
+
+    PROCEDURE PrintIntrastatDisk@1140001(NewIntrastatJnlLine@1140000 : Record 263);
+    VAR
+      DACHReportSelection@1140001 : Record 26100;
+      IntrastatJnlLine@1140002 : Record 263;
+    BEGIN
+      IntrastatJnlLine.COPY(NewIntrastatJnlLine);
+      IntrastatJnlLine.SETRANGE("Journal Template Name",IntrastatJnlLine."Journal Template Name");
+      IntrastatJnlLine.SETRANGE("Journal Batch Name",IntrastatJnlLine."Journal Batch Name");
+      DACHReportSelection.SETRANGE(Usage,DACHReportSelection.Usage::"Intrastat Disk");
+      DACHReportSelection.SETFILTER("Report ID", '<>0');
+      DACHReportSelection.FIND('-');
+      REPEAT
+        REPORT.RUN(DACHReportSelection."Report ID",TRUE,FALSE,IntrastatJnlLine);
+      UNTIL DACHReportSelection.NEXT = 0;
+    END;
+
+    PROCEDURE PrintIntrastatDisklabel@1140002();
+    VAR
+      DACHReportSelection@1140001 : Record 26100;
+    BEGIN
+      DACHReportSelection.SETRANGE(Usage,DACHReportSelection.Usage::"Intrastat Disklabel");
+      DACHReportSelection.SETFILTER("Report ID", '<>0');
+      DACHReportSelection.FIND('-');
+      REPEAT
+        REPORT.RUN(DACHReportSelection."Report ID",TRUE,FALSE);
+      UNTIL DACHReportSelection.NEXT = 0;
+    END;
+
+    PROCEDURE PrintSalesVATAdvNotAccProof@1140003(VATStatementName@1140000 : Record 257);
+    VAR
+      DACHReportSelection@1140001 : Record 26100;
+    BEGIN
+      VATStatementName.SETRECFILTER;
+      DACHReportSelection.SETRANGE(Usage,DACHReportSelection.Usage::"Sales VAT Acc. Proof");
+      DACHReportSelection.SETFILTER("Report ID", '<>0');
+      DACHReportSelection.FIND('-');
+      REPEAT
+        REPORT.RUN(DACHReportSelection."Report ID",TRUE,FALSE,VATStatementName);
+      UNTIL DACHReportSelection.NEXT = 0;
+    END;
+
+    PROCEDURE PrintVATStatementSchedule@1140004(VATStatementName@1140000 : Record 257);
+    VAR
+      DACHReportSelection@1140001 : Record 26100;
+    BEGIN
+      VATStatementName.SETRECFILTER;
+      DACHReportSelection.SETRANGE(Usage,DACHReportSelection.Usage::"VAT Statement Schedule");
+      DACHReportSelection.SETFILTER("Report ID", '<>0');
+      DACHReportSelection.FIND('-');
+      REPEAT
+        REPORT.RUN(DACHReportSelection."Report ID",TRUE,FALSE,VATStatementName);
+      UNTIL DACHReportSelection.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE PrintProformaSalesInvoice@15(SalesHeader@1000 : Record 36);
+    VAR
+      ReportSelections@1001 : Record 77;
+      IsPrinted@1002 : Boolean;
+    BEGIN
+      SalesHeader.SETRECFILTER;
+      OnBeforePrintProformaSalesInvoice(SalesHeader,ReportSelections.Usage::"Pro Forma S. Invoice",IsPrinted);
+      IF IsPrinted THEN
+        EXIT;
+
+      ReportSelections.Print(ReportSelections.Usage::"Pro Forma S. Invoice",SalesHeader,SalesHeader.FIELDNO("Bill-to Customer No."));
+    END;
+
+    [External]
+    PROCEDURE PrintInvtOrderTest@46(PhysInvtOrderHeader@1000 : Record 5875;ShowRequestForm@1001 : Boolean);
+    VAR
+      ReportSelections@1002 : Record 77;
+    BEGIN
+      PhysInvtOrderHeader.SETRANGE("No.",PhysInvtOrderHeader."No.");
+      ReportSelections.SETRANGE(Usage,ReportSelections.Usage::"Phys.Invt.Order Test");
+      ReportSelections.SETFILTER("Report ID",'<>0');
+      IF ReportSelections.FINDSET THEN
+        REPEAT
+          REPORT.RUNMODAL(ReportSelections."Report ID",ShowRequestForm,FALSE,PhysInvtOrderHeader);
+        UNTIL ReportSelections.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE PrintInvtOrder@47(PhysInvtOrderHeader@1000 : Record 5875;ShowRequestForm@1001 : Boolean);
+    VAR
+      ReportSelections@1002 : Record 77;
+    BEGIN
+      PhysInvtOrderHeader.SETRANGE("No.",PhysInvtOrderHeader."No.");
+      ReportSelections.SETRANGE(Usage,ReportSelections.Usage::"Phys.Invt.Order");
+      ReportSelections.SETFILTER("Report ID",'<>0');
+      IF ReportSelections.FINDSET THEN
+        REPEAT
+          REPORT.RUNMODAL(ReportSelections."Report ID",ShowRequestForm,FALSE,PhysInvtOrderHeader);
+        UNTIL ReportSelections.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE PrintPostedInvtOrder@48(PstdPhysInvtOrderHdr@1000 : Record 5879;ShowRequestForm@1001 : Boolean);
+    VAR
+      ReportSelections@1002 : Record 77;
+    BEGIN
+      PstdPhysInvtOrderHdr.SETRANGE("No.",PstdPhysInvtOrderHdr."No.");
+      ReportSelections.SETRANGE(Usage,ReportSelections.Usage::"P.Phys.Invt.Order");
+      ReportSelections.SETFILTER("Report ID",'<>0');
+      IF ReportSelections.FINDSET THEN
+        REPEAT
+          REPORT.RUNMODAL(ReportSelections."Report ID",ShowRequestForm,FALSE,PstdPhysInvtOrderHdr);
+        UNTIL ReportSelections.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE PrintInvtRecording@49(PhysInvtRecordHeader@1000 : Record 5877;ShowRequestForm@1001 : Boolean);
+    VAR
+      ReportSelections@1002 : Record 77;
+    BEGIN
+      PhysInvtRecordHeader.SETRANGE("Order No.",PhysInvtRecordHeader."Order No.");
+      PhysInvtRecordHeader.SETRANGE("Recording No.",PhysInvtRecordHeader."Recording No.");
+      ReportSelections.SETRANGE(Usage,ReportSelections.Usage::"Phys.Invt.Rec.");
+      ReportSelections.SETFILTER("Report ID",'<>0');
+      IF ReportSelections.FINDSET THEN
+        REPEAT
+          REPORT.RUNMODAL(ReportSelections."Report ID",ShowRequestForm,FALSE,PhysInvtRecordHeader);
+        UNTIL ReportSelections.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE PrintPostedInvtRecording@50(PstdPhysInvtRecordHdr@1000 : Record 5881;ShowRequestForm@1001 : Boolean);
+    VAR
+      ReportSelections@1002 : Record 77;
+    BEGIN
+      PstdPhysInvtRecordHdr.SETRANGE("Order No.",PstdPhysInvtRecordHdr."Order No.");
+      PstdPhysInvtRecordHdr.SETRANGE("Recording No.",PstdPhysInvtRecordHdr."Recording No.");
+      ReportSelections.SETRANGE(Usage,ReportSelections.Usage::"P.Phys.Invt.Rec.");
+      ReportSelections.SETFILTER("Report ID",'<>0');
+      IF ReportSelections.FINDSET THEN
+        REPEAT
+          REPORT.RUNMODAL(ReportSelections."Report ID",ShowRequestForm,FALSE,PstdPhysInvtRecordHdr);
+        UNTIL ReportSelections.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetSalesDocTypeUsage@23(SalesHeader@1000 : Record 36) : Integer;
+    VAR
+      ReportSelections@1001 : Record 77;
+      TypeUsage@1002 : Integer;
+      IsHandled@1003 : Boolean;
+    BEGIN
+      CASE SalesHeader."Document Type" OF
+        SalesHeader."Document Type"::Quote:
+          EXIT(ReportSelections.Usage::"S.Quote");
+        SalesHeader."Document Type"::"Blanket Order":
+          EXIT(ReportSelections.Usage::"S.Blanket");
+        SalesHeader."Document Type"::Order:
+          EXIT(ReportSelections.Usage::"S.Order");
+        SalesHeader."Document Type"::"Return Order":
+          EXIT(ReportSelections.Usage::"S.Return");
+        SalesHeader."Document Type"::Invoice:
+          EXIT(ReportSelections.Usage::"S.Invoice Draft");
+        SalesHeader."Document Type"::"Credit Memo":
+          EXIT(ReportSelections.Usage::"S.Cr.Memo");
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetSalesDocTypeUsageElseCase(SalesHeader,TypeUsage,IsHandled);
+          IF IsHandled THEN
+            EXIT(TypeUsage);
+          ERROR('');
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetPurchDocTypeUsage@13(PurchHeader@1000 : Record 38) : Integer;
+    VAR
+      ReportSelections@1001 : Record 77;
+      TypeUsage@1003 : Integer;
+      IsHandled@1002 : Boolean;
+    BEGIN
+      CASE PurchHeader."Document Type" OF
+        PurchHeader."Document Type"::Quote:
+          EXIT(ReportSelections.Usage::"P.Quote");
+        PurchHeader."Document Type"::"Blanket Order":
+          EXIT(ReportSelections.Usage::"P.Blanket");
+        PurchHeader."Document Type"::Order:
+          EXIT(ReportSelections.Usage::"P.Order");
+        PurchHeader."Document Type"::"Return Order":
+          EXIT(ReportSelections.Usage::"P.Return");
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetPurchDocTypeUsageElseCase(PurchHeader,TypeUsage,IsHandled);
+          IF IsHandled THEN
+            EXIT(TypeUsage);
+          ERROR('');
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetServContractTypeUsage@21(ServiceContractHeader@1000 : Record 5965) : Integer;
+    VAR
+      ReportSelections@1001 : Record 77;
+      TypeUsage@1003 : Integer;
+      IsHandled@1002 : Boolean;
+    BEGIN
+      CASE ServiceContractHeader."Contract Type" OF
+        ServiceContractHeader."Contract Type"::Quote:
+          EXIT(ReportSelections.Usage::"SM.Contract Quote");
+        ServiceContractHeader."Contract Type"::Contract:
+          EXIT(ReportSelections.Usage::"SM.Contract");
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetServContractTypeUsageElseCase(ServiceContractHeader,TypeUsage,IsHandled);
+          IF IsHandled THEN
+            EXIT(TypeUsage);
+          ERROR('');
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetServHeaderDocTypeUsage@22(ServiceHeader@1000 : Record 5900) : Integer;
+    VAR
+      ReportSelections@1001 : Record 77;
+      TypeUsage@1003 : Integer;
+      IsHandled@1002 : Boolean;
+    BEGIN
+      CASE ServiceHeader."Document Type" OF
+        ServiceHeader."Document Type"::Quote:
+          EXIT(ReportSelections.Usage::"SM.Quote");
+        ServiceHeader."Document Type"::Order:
+          EXIT(ReportSelections.Usage::"SM.Order");
+        ServiceHeader."Document Type"::Invoice:
+          EXIT(ReportSelections.Usage::"SM.Invoice");
+        ServiceHeader."Document Type"::"Credit Memo":
+          EXIT(ReportSelections.Usage::"SM.Credit Memo");
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetServHeaderDocTypeUsageElseCase(ServiceHeader,TypeUsage,IsHandled);
+          IF IsHandled THEN
+            EXIT(TypeUsage);
+          ERROR('');
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetAsmHeaderDocTypeUsage@18(AsmHeader@1000 : Record 900) : Integer;
+    VAR
+      ReportSelections@1001 : Record 77;
+      TypeUsage@1003 : Integer;
+      IsHandled@1002 : Boolean;
+    BEGIN
+      CASE AsmHeader."Document Type" OF
+        AsmHeader."Document Type"::Quote,
+        AsmHeader."Document Type"::"Blanket Order",
+        AsmHeader."Document Type"::Order:
+          EXIT(ReportSelections.Usage::"Asm.Order");
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetAsmHeaderTypeUsageElseCase(AsmHeader,TypeUsage,IsHandled);
+          IF IsHandled THEN
+            EXIT(TypeUsage);
+          ERROR('');
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetSalesOrderUsage@24(Usage@1001 : 'Order Confirmation,Work Order,Pick Instruction,,,,,,,,,ProformaInvoice') : Integer;
+    VAR
+      ReportSelections@1000 : Record 77;
+    BEGIN
+      CASE Usage OF
+        Usage::"Order Confirmation":
+          EXIT(ReportSelections.Usage::"S.Order");
+        Usage::"Work Order":
+          EXIT(ReportSelections.Usage::"S.Work Order");
+        Usage::"Pick Instruction":
+          EXIT(ReportSelections.Usage::"S.Order Pick Instruction");
+        // start KFW017.tmi + kfw022.dm
+        Usage::ProformaInvoice :
+          EXIT(ReportSelections.Usage::"Pro Forma S. Invoice");
+        // stop KFW017.tmi + kfw002.dm
+        ELSE
+          ERROR('');
+      END;
+    END;
+
+    LOCAL PROCEDURE GetSalesArchDocTypeUsage@29(SalesHeaderArchive@1000 : Record 5107) : Integer;
+    VAR
+      ReportSelections@1001 : Record 77;
+      TypeUsage@1003 : Integer;
+      IsHandled@1002 : Boolean;
+    BEGIN
+      CASE SalesHeaderArchive."Document Type" OF
+        SalesHeaderArchive."Document Type"::Quote:
+          EXIT(ReportSelections.Usage::"S.Arch.Quote");
+        SalesHeaderArchive."Document Type"::Order:
+          EXIT(ReportSelections.Usage::"S.Arch.Order");
+        SalesHeaderArchive."Document Type"::"Return Order":
+          EXIT(ReportSelections.Usage::"S.Arch.Return");
+        SalesHeaderArchive."Document Type"::"Blanket Order":
+          EXIT(ReportSelections.Usage::"S.Arch.Blanket");
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetSalesArchDocTypeUsageElseCase(SalesHeaderArchive,TypeUsage,IsHandled);
+          IF IsHandled THEN
+            EXIT(TypeUsage);
+          ERROR('');
+        END;
+      END
+    END;
+
+    LOCAL PROCEDURE GetPurchArchDocTypeUsage@35(PurchHeaderArchive@1000 : Record 5109) : Integer;
+    VAR
+      ReportSelections@1001 : Record 77;
+      TypeUsage@1003 : Integer;
+      IsHandled@1002 : Boolean;
+    BEGIN
+      CASE PurchHeaderArchive."Document Type" OF
+        PurchHeaderArchive."Document Type"::Quote:
+          EXIT(ReportSelections.Usage::"P.Arch.Quote");
+        PurchHeaderArchive."Document Type"::Order:
+          EXIT(ReportSelections.Usage::"P.Arch.Order");
+        PurchHeaderArchive."Document Type"::"Return Order":
+          EXIT(ReportSelections.Usage::"P.Arch.Return");
+        PurchHeaderArchive."Document Type"::"Blanket Order":
+          EXIT(ReportSelections.Usage::"P.Arch.Blanket");
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnGetPurchArchDocTypeUsageElseCase(PurchHeaderArchive,TypeUsage,IsHandled);
+          IF IsHandled THEN
+            EXIT(TypeUsage);
+          ERROR('');
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcSalesDisc@25(VAR SalesHeader@1000 : Record 36);
+    VAR
+      SalesLine@1004 : Record 37;
+      IsHandled@1001 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeCalcSalesDisc(SalesHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      SalesSetup.GET;
+      IF SalesSetup."Calc. Inv. Discount" THEN BEGIN
+        SalesLine.RESET;
+        SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+        SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+        SalesLine.FINDFIRST;
+        CODEUNIT.RUN(CODEUNIT::"Sales-Calc. Discount",SalesLine);
+        SalesHeader.GET(SalesHeader."Document Type",SalesHeader."No.");
+        COMMIT;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcPurchDisc@28(VAR PurchHeader@1000 : Record 38);
+    VAR
+      PurchLine@1003 : Record 39;
+      IsHandled@1001 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeCalcPurchDisc(PurchHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      PurchSetup.GET;
+      IF PurchSetup."Calc. Inv. Discount" THEN BEGIN
+        PurchLine.RESET;
+        PurchLine.SETRANGE("Document Type",PurchHeader."Document Type");
+        PurchLine.SETRANGE("Document No.",PurchHeader."No.");
+        PurchLine.FINDFIRST;
+        CODEUNIT.RUN(CODEUNIT::"Purch.-Calc.Discount",PurchLine);
+        PurchHeader.GET(PurchHeader."Document Type",PurchHeader."No.");
+        COMMIT;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcServDisc@31(VAR ServHeader@1000 : Record 5900);
+    VAR
+      ServLine@1002 : Record 5902;
+      IsHandled@1001 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeCalcServDisc(ServHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      SalesSetup.GET;
+      IF SalesSetup."Calc. Inv. Discount" THEN BEGIN
+        ServLine.RESET;
+        ServLine.SETRANGE("Document Type",ServHeader."Document Type");
+        ServLine.SETRANGE("Document No.",ServHeader."No.");
+        ServLine.FINDFIRST;
+        CODEUNIT.RUN(CODEUNIT::"Service-Calc. Discount",ServLine);
+        ServHeader.GET(ServHeader."Document Type",ServHeader."No.");
+        COMMIT;
+      END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcSalesDisc@20(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcServDisc@17(VAR ServiceHeader@1000 : Record 5900;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcPurchDisc@30(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDoPrintSalesHeader@16(VAR SalesHeader@1000 : Record 36;ReportUsage@1001 : Integer;SendAsEmail@1002 : Boolean;VAR IsPrinted@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDoPrintPurchHeader@19(VAR PurchHeader@1000 : Record 38;ReportUsage@1001 : Integer;VAR IsPrinted@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintBankAccStmt@33(VAR BankAccountStatement@1000 : Record 275;VAR IsPrinted@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintCheck@36(VAR GenJournalLine@1000 : Record 81;VAR IsPrinted@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintTransferHeader@26(VAR TransferHeader@1000 : Record 5740;VAR IsPrinted@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintServiceContract@27(VAR ServiceContractHeader@1000 : Record 5965;ReportUsage@1001 : Integer;VAR IsPrinted@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintServiceHeader@37(VAR ServiceHeader@1000 : Record 5900;ReportUsage@1001 : Integer;VAR IsPrinted@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintAsmHeader@38(VAR AssemblyHeader@1000 : Record 900;ReportUsage@1001 : Integer;VAR IsPrinted@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintSalesOrder@40(VAR SalesHeader@1000 : Record 36;ReportUsage@1001 : Integer;VAR IsPrinted@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintSalesHeaderArch@42(VAR SalesHeaderArchive@1000 : Record 5107;ReportUsage@1001 : Integer;VAR IsPrinted@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintPurchHeaderArch@43(VAR PurchaseHeaderArchive@1000 : Record 5109;ReportUsage@1001 : Integer;VAR IsPrinted@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintProformaSalesInvoice@45(VAR SalesHeader@1000 : Record 36;ReportUsage@1002 : Integer;VAR IsPrinted@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetAsmHeaderTypeUsageElseCase@51(AssemblyHeader@1002 : Record 900;VAR TypeUsage@1001 : Integer;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetPurchDocTypeUsageElseCase@32(PurchaseHeader@1000 : Record 38;VAR TypeUsage@1001 : Integer;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetSalesDocTypeUsageElseCase@39(SalesHeader@1000 : Record 36;VAR TypeUsage@1001 : Integer;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetServHeaderDocTypeUsageElseCase@41(ServiceHeader@1000 : Record 5900;VAR TypeUsage@1001 : Integer;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetServContractTypeUsageElseCase@44(ServiceContractHeader@1000 : Record 5965;VAR TypeUsage@1001 : Integer;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetSalesArchDocTypeUsageElseCase@52(SalesHeaderArchive@1002 : Record 5107;VAR TypeUsage@1001 : Integer;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetPurchArchDocTypeUsageElseCase@53(PurchaseHeaderArchive@1002 : Record 5109;VAR TypeUsage@1001 : Integer;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE _KFWF_@5048750();
+    BEGIN
+    END;
+
+    PROCEDURE SetPrintUsage@5048827(PrintUsagePar@5048750 : Integer);
+    BEGIN
+      // start KFW014.mba
+      PrintUsage := PrintUsagePar;
+      // stop KFW014.mba
+    END;
+
+    PROCEDURE SetCallFromDocComMgmt@5048828(callFromDocComMgmtPar@5048750 : Boolean);
+    BEGIN
+      // Start KFW021.DM
+      CallFromDocComMgmt := callFromDocComMgmtPar;
+      // Stop KFW021.DM
+    END;
+
+    PROCEDURE GetSentByMail@5048829() : Boolean;
+    BEGIN
+      // Start KFW021.DM
+      EXIT(SentByMail);
+      // Stop KFW021.DM
+    END;
+
+    PROCEDURE PrintSalesContract@5048751(SalesContractHeaderPar@5157102 : Record 5049017;UsagePar@5157103 : 'Contract Confirmation');
+    VAR
+      ReportSelectionLoc@5157104 : Record 77;
+    BEGIN
+      // Start TRD04.wme
+      SalesContractHeaderPar.TESTFIELD("No.");
+      SalesContractHeaderPar.SETRANGE("No.",SalesContractHeaderPar."No.");
+
+      SentByMail := FALSE;
+
+      IF NOT CallFromDocComMgmt THEN BEGIN
+        CASE UsagePar OF
+          UsagePar::"Contract Confirmation":
+            BEGIN
+              IF DocComMgmt.DocComSalesContract(SalesContractHeaderPar,UsagePar) THEN BEGIN
+                SentByMail := DocComMgmt.GetSentByMail;
+                EXIT;
+              // Start kfw016.dde
+              END ELSE BEGIN
+                IF DocComMgmt.GetDialogExit THEN BEGIN
+                  EXIT;
+                END;
+              // Stop kfw016.dde
+              END;
+            END;
+        END;
+      END;
+
+      ReportSelectionLoc.RESET;
+      CASE UsagePar OF
+        UsagePar::"Contract Confirmation":
+          BEGIN
+            ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"S.Contr.Conf.");
+          END;
+        ELSE
+          EXIT;
+      END;
+
+      ReportSelectionLoc.SETFILTER("Report ID",'<>0');
+      ReportSelectionLoc.FINDSET(FALSE);
+      REPEAT
+        REPORT.RUNMODAL(ReportSelectionLoc."Report ID",GUIALLOWED,FALSE,SalesContractHeaderPar);
+      UNTIL ReportSelectionLoc.NEXT = 0;
+      // Stop TRD04.wme
+    END;
+
+    PROCEDURE KFWReportRun@5048850(ReportIDPar@5048750 : Integer;ShowRequestPagePar@5048751 : Boolean;SysPrinterPar@5048752 : Boolean;RecordPar@5048753 : Variant) PrintedLoc : Boolean;
+    BEGIN
+      // start kfw023.tmi
+      PrintedLoc := FALSE;
+      IF ReportLayoutSelection.IsClientMasterReport(ReportIDPar) THEN BEGIN
+        DocumentDispSingleInstance.SetOutputOptions(FALSE,ShowRequestPagePar,0,'');
+        REPORT.RUN(ReportIDPar,ShowRequestPagePar,SysPrinterPar,RecordPar);
+        DocumentDispSingleInstance.ResetOutputOptions;
+        PrintedLoc := TRUE;
+      END;
+      EXIT(PrintedLoc);
+      // stop kfw023.tmi
+    END;
+
+    PROCEDURE KFWReportSaveAsPDF@5048851(ReportIDPar@5048750 : Integer;FilePathPar@5048751 : Text;RecordPar@5048752 : Variant) PrintedLoc : Boolean;
+    BEGIN
+      // start kfw023.tmi
+      PrintedLoc := FALSE;
+      IF ReportLayoutSelection.IsClientMasterReport(ReportIDPar) THEN BEGIN
+        DocumentDispSingleInstance.SetOutputOptions(TRUE,FALSE,4,FilePathPar);
+        REPORT.SAVEASPDF(ReportIDPar,FilePathPar+'empty',RecordPar);
+        DocumentDispSingleInstance.ResetOutputOptions;
+        PrintedLoc := TRUE;
+      END;
+      EXIT(PrintedLoc);
+      // stop kfw023.tmi
+    END;
+
+    PROCEDURE KFWReportSaveAsHTML@5487185(ReportIDPar@5048750 : Integer;FilePathPar@5048751 : Text;RecordPar@5048752 : Variant) PrintedLoc : Boolean;
+    BEGIN
+      // start zpe001.tmi
+      PrintedLoc := FALSE;
+      IF ReportLayoutSelection.IsClientMasterReport(ReportIDPar) THEN BEGIN
+        DocumentDispSingleInstance.SetOutputOptions(TRUE,FALSE,8,FilePathPar);
+        REPORT.SAVEASHTML(ReportIDPar,FilePathPar+'empty',RecordPar);
+        DocumentDispSingleInstance.ResetOutputOptions;
+        PrintedLoc := TRUE;
+      END;
+      EXIT(PrintedLoc);
+      // stop zpe001.tmi
+    END;
+
+    PROCEDURE _PSAF_@5025855();
+    BEGIN
+    END;
+
+    PROCEDURE PrintJobDocuments@5025850(JobDocumentHeaderPar@5025850 : Record 5025920);
+    VAR
+      ReportSelectionJobDocumentsLoc@5025851 : Record 5025870;
+    BEGIN
+      // Start psa007.mr
+      JobDocumentHeaderPar.SETRANGE("No.",JobDocumentHeaderPar."No.");
+      CASE JobDocumentHeaderPar."Document Type" OF
+        JobDocumentHeaderPar."Document Type"::"Internal Job Order":
+          EXIT;  //not in use anymore
+        JobDocumentHeaderPar."Document Type"::"Job Shipment":
+          IF JobDocumentHeaderPar."Receive Type" = JobDocumentHeaderPar."Receive Type"::Vendor THEN
+            ReportSelectionJobDocumentsLoc.SETRANGE(Usage,ReportSelectionJobDocumentsLoc.Usage::"Job V. Ship.")
+          ELSE
+            ReportSelectionJobDocumentsLoc.SETRANGE(Usage,ReportSelectionJobDocumentsLoc.Usage::"Job Ship.")
+        ELSE
+          EXIT;
+      END;
+      ReportSelectionJobDocumentsLoc.SETFILTER("Report ID",'<>0');
+      ReportSelectionJobDocumentsLoc.FIND('-');
+      REPEAT
+        REPORT.RUNMODAL(ReportSelectionJobDocumentsLoc."Report ID",TRUE,FALSE,JobDocumentHeaderPar)
+      UNTIL ReportSelectionJobDocumentsLoc.NEXT = 0;
+      // Stop psa007.mr
+    END;
+
+    PROCEDURE PrintPostedJobDocuments@5025851(PostedJobDocumentHeaderPar@5025850 : Record 5025923);
+    VAR
+      ReportSelectionJobDocumentsLoc@5025851 : Record 5025870;
+    BEGIN
+      // Start psa007.mr
+      PostedJobDocumentHeaderPar.SETRANGE("No.",PostedJobDocumentHeaderPar."No.");
+      CASE PostedJobDocumentHeaderPar."Document Type" OF
+        PostedJobDocumentHeaderPar."Document Type"::"Internal Job Order":
+          EXIT; //not in use anymore
+        PostedJobDocumentHeaderPar."Document Type"::"Job Shipment":
+          IF PostedJobDocumentHeaderPar."Receive Type" = PostedJobDocumentHeaderPar."Receive Type"::Vendor THEN
+            ReportSelectionJobDocumentsLoc.SETRANGE(Usage,ReportSelectionJobDocumentsLoc.Usage::"Post. Job V. Ship. ")
+          ELSE
+            ReportSelectionJobDocumentsLoc.SETRANGE(Usage,ReportSelectionJobDocumentsLoc.Usage::"Post. Job Ship.");
+        ELSE
+          EXIT;
+      END;
+      ReportSelectionJobDocumentsLoc.SETFILTER("Report ID",'<>0');
+      ReportSelectionJobDocumentsLoc.FIND('-');
+      REPEAT
+        REPORT.RUNMODAL(ReportSelectionJobDocumentsLoc."Report ID",TRUE,FALSE,PostedJobDocumentHeaderPar)
+      UNTIL ReportSelectionJobDocumentsLoc.NEXT = 0;
+      // Stop psa007.mr
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------------------------------------
+      DDE  Daniel Detzel
+      MS   Matthias Schubert
+      MR   Michael Romano
+      TMI  Thomas Milz
+      USC  Ulrich Schmitt
+      DM   David Maravic
+      ---------------------------------------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------------------------------------
+      01  2007-07-14  USC  01-05        New functionality added for printing report selections for order types.
+      02  2010-08-16  MS   01-05.KuQS04 - Call of Generallib after SalesCalcDisc.RUN, PurchCalcDisc.Run (not before)
+                                        - function SalesPrintOrder: call new function GeneralLib.SalesPrintOrder
+      03  2010-08-16  MS   01-12.02     support Sales Proforma Invoices
+                                        - function PrintSalesOrder enlarged
+      006 2015-12-20  UZ   FCY910       Delete 01, 04 based on standard changes
+      007 2015-01-29  DJU  FCY910       Functionality for considering custom report selection and mailing in common documents added.
+      008 2015-02-11  DJU  FCY1030      Bugfixing for considering purchase documents.
+      009 2016-03-17  mr                BugFixing ProForma for Invoice
+      010 2016-03-18  dde  1148         allow printing ProForma for Invoice
+      011 2015-03-11  MBA  637          implement new email-logic
+      012 2015-10-23  MBA  913          implement mail logic for service
+      013 2015-11-11  MBA  924          add parameter in mail calling
+      014 2016-04-08  MBA  1156,961     add parameter for mail- set documentation to KFW, handle rental mail too
+      015 2016-08-22  mr   1288         deactivate never used e-mail function of 007
+      016 2016-10-04  dde  1224         call exit on dialog close
+      017 2016-12-05  TMI  1386         Test KWF Report integration
+      018 2017-02-03  MBA  1367         clean up and implement document dispatching for NAV2017
+      019 2017-04-28  dde  1471         no Rental Document for "Return Order"
+      020 2017-06-20  dde  1472         delete old unused functions:
+                                         - PrintDocumentKFW
+                                         - PrintSpecificDocumentKFW
+                                         - GetTempReportSelectionForDocument
+                                         - GetCustomReportSelectionForDocument
+                                         - GetStandardReportSelectionForDocument
+                                         - ProcessSelectedReport
+                                         - GetDocumentNameFromReportID
+      021 2017-11-09  dm   50200        Extraction of KFW from TRD
+      022 2017-12-26  dm   226          Merge of KFW to NAV2018
+      023 2018-03-28  tmi  273          New functions to simply handle KFW reports
+                                         - KFWReportRun
+                                         - KFWReportSaveAsPDF
+      025 2018-04-16  dm   357          Upgrade to NAV2018 CU4
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2019-07-23  tmi 0638          New function to simply handle KFW reports
+                                         - KFWReportSaveAsHTML
+
+      ---------------------------------------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------------------------------------
+      DDE  Daniel Detzel
+      MR   Michael Romano
+      ---------------------------------------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------------------------------------
+      01  09.09.09    rd   3232         New Functions Added PrintJobDocuments,printPostedJobDocuments
+      02  25.11.11    mr                Print SalesProformaInvoice from unposted SalesInvoice
+      003 2015-08-17  mr                BugFix: Filter on DocID in PrintSalesOrder
+      004 2016-05-17  mr                SendAsEmail: Use Standard
+      005 2016-05-23  dde  1112         Implement the PDF/FAX communication
+                                        New function SetCallFromDocComMgmt
+                                        add funtion GetSentByMail and call superior function
+                                        add GetSentByMail in functions PrintSalesHeader, PrintPurchHeader
+      006 2018-10-04  stw               Add (External) Function PrintSalesHEaderExternal. (I do not want to change the signature).
+      007 2020-04-03  mr   2618         correct Options for JobShipment
+    }
+    END.
+  }
+}
+

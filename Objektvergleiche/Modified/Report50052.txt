@@ -1,0 +1,487 @@
+OBJECT Report 50052 Salary Import
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lohnbuchhaltung Import;
+               ENU=Salary Import];
+    ProcessingOnly=Yes;
+    OnPostReport=VAR
+                   ExMap@60000 : Record 50018;
+                 BEGIN
+                 END;
+
+    UseRequestPage=Yes;
+  }
+  DATASET
+  {
+    { 60001;   ;DataItem;Integer             ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number)
+                                 WHERE(Number=CONST(1));
+               OnPreDataItem=VAR
+                               ImportReportNo@60000 : Integer;
+                             BEGIN
+                               MyFileName := OpenFile('Excel Import','',2,'*.*',0);
+                               GetSheetsNames(MyFileName);
+                               IF TempNameValueBuffer.FINDSET THEN
+                                 REPEAT
+                                   CLEAR(ExcelBuf);
+                                   ExcelBuf.DELETEALL;
+                                   ExcelBuf.OpenBook(MyFileName,TempNameValueBuffer.Value);
+                                   ExcelBuf.ReadSheet;
+                                   ExcelBuf.GET(1,2);
+                                   EVALUATE(ImportReportNo,ExcelBuf."Cell Value as Text");
+                                   IF ImportReportNo <> ReportNo THEN
+                                     ERROR(TextErr03,ImportReportNo,ReportNo);
+                                   ImportOnlyFields;
+                                   ExcelBuf.CloseBook;
+                                 UNTIL TempNameValueBuffer.NEXT = 0;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  RecRef@60000 : RecordRef;
+                                  FieldRef1@60001 : FieldRef;
+                                  FieldRef2@60002 : FieldRef;
+                                  FieldRef3@60003 : FieldRef;
+                                  FieldRef4@60009 : FieldRef;
+                                  FieldRefText1@60004 : Text[50];
+                                  FieldRefText2@60005 : Text[50];
+                                  FieldRefText3@60006 : Text[50];
+                                  FieldRefText4@60010 : Text[50];
+                                  f@60007 : Dialog;
+                                  CurrFieldRefText1@60008 : Text[50];
+                                  CurrFieldRefTextOld@60011 : Text[50];
+                                  MainRow@60012 : Integer;
+                                BEGIN
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   bShowDateFilter := TRUE;
+                   bShowParameter := FALSE;
+                   //IF ExMapHeader."Date Filter Field No." <> 0 THEN
+                   //  bShowDateFilter := TRUE;
+                   DateFilterValueCaption := txtDateFilter;
+                   IF ExMapHeader."Parameter Field No." <> 0 THEN
+                     bShowParameter := TRUE;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 60000;   ;Container ;
+                  Name=Parameter;
+                  ContainerType=ContentArea }
+
+      { 60003;1  ;Group     ;
+                  Name=Parameters;
+                  CaptionML=[DEU=Parameter;
+                             ENU=Parameters];
+                  Visible=TRUE;
+                  GroupType=Group }
+
+      { 60001;2  ;Field     ;
+                  Name=Parameter Value;
+                  CaptionML=[DEU=Parameter Wert;
+                             ENU=Parameter Value];
+                  SourceExpr=ParameterValue;
+                  CaptionClass='1,5,,'+ParameterValueCaption;
+                  Visible=bShowParameter;
+                  OnLookup=VAR
+                             RecRef@60002 : RecordRef;
+                             VarRecRef@60001 : Variant;
+                             FldRef@60000 : FieldRef;
+                           BEGIN
+                             RecRef.OPEN(ExMapHeader."Main Table No.");
+                             VarRecRef := RecRef;
+
+                             IF PAGE.RUNMODAL(0,VarRecRef) = ACTION::LookupOK THEN BEGIN
+                               GLOBALLANGUAGE(1033);
+                               RecRef := VarRecRef;
+                               FldRef := RecRef.FIELD(ExMapHeader."Parameter Field No.");
+                               ParameterValue := FORMAT(FldRef.VALUE);
+                               GLOBALLANGUAGE(1031);
+                             END;
+                           END;
+                            }
+
+      { 60002;2  ;Field     ;
+                  Name=Date Filter Text;
+                  CaptionML=[DEU=Datumsfilter Text;
+                             ENU=Date Filter Text];
+                  SourceExpr=DateFilterText;
+                  CaptionClass='1,5,,'+DateFilterValueCaption;
+                  Visible=bShowDateFilter }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      TemplateName@50000 : Code[20];
+      TemplateBatch@50001 : Code[20];
+      NextLineNo@50002 : Integer;
+      ColumnValuesDisplayed@60005 : ARRAY [10,10] OF Decimal;
+      ColumnTextDisplayed@60004 : ARRAY [10,10] OF Text;
+      EvalTemplateCode@60003 : Code[20];
+      i@60002 : Integer;
+      j@60001 : Integer;
+      EvalTemplate@60000 : Record 5025985;
+      ExcelBuf@60007 : TEMPORARY Record 370;
+      Row@60006 : Integer;
+      NextColumn@60008 : Integer;
+      C_KVS_ValuePercTxt@60010 : TextConst 'DEU=%1%;ENU=%1%';
+      tNumFormat@60009 : TextConst 'DEU=#,##0.00;ENU=#,##0.00';
+      bHeadline@60011 : Boolean;
+      MainTableNo@60012 : Integer;
+      MainFieldNo@60013 : Integer;
+      ReportNo@60014 : Integer;
+      ExMapHeader@60015 : Record 50017;
+      RowRangeSTart@60016 : Integer;
+      RowRangeEnd@60017 : Integer;
+      bImport@60018 : Boolean;
+      MyFileName@60020 : Text[250];
+      tIntFormat@60028 : TextConst 'DEU=#0;ENU=#0';
+      Text003@60027 : TextConst 'DEU=Textdateien (*.txt)|*.txt|Alle Dateien (*.*)|*.*;ENU=Text Files (*.txt)|*.txt|All Files (*.*)|*.*';
+      Text004@60026 : TextConst 'DEU=Microsoft Excel-Dateien (*.xl*)|*.xl*|Alle Dateien (*.*)|*.*;ENU=Microsoft Excel Files (*.xl*)|*.xl*|All Files (*.*)|*.*';
+      Text005@60025 : TextConst 'DEU=Word-Dokumente (*.doc)|*.doc|Alle Dateien (*.*)|*.*;ENU=Word Documents (*.doc)|*.doc|All Files (*.*)|*.*';
+      Text006@60024 : TextConst 'DEU=XML-Dateien (*.xml)|*.xml|Alle Dateien (*.*)|*.*;ENU=XML files (*.xml)|*.xml|All Files (*.*)|*.*';
+      Text007@60023 : TextConst 'DEU=HTM-Dateien (*.htm)|*.htm|Alle Dateien (*.*)|*.*;ENU=HTM files (*.htm)|*.htm|All Files (*.*)|*.*';
+      Text008@60022 : TextConst 'DEU=XML-Schemadateien (*.xsd)|*.xsd|Alle Dateien (*.*)|*.*;ENU=XML Schema Files (*.xsd)|*.xsd|All Files (*.*)|*.*';
+      Text009@60021 : TextConst 'DEU=XSL-Transformationsdateien(*.xslt)|*.xslt|Alle Dateien (*.*)|*.*;ENU=XSL Transform Files(*.xslt)|*.xslt|All Files (*.*)|*.*';
+      TextErr01@60029 : TextConst 'DEU=Hauptfeld %1 konnte im Excel Sheet nicht gefunden werden.;ENU=Main Field %1 was not found in Excel Sheet.';
+      ParameterValue@60030 : Text[50];
+      ParameterValueCaption@60031 : Text[100];
+      DateFilterText@60032 : Text[50];
+      DateFilterValueCaption@60033 : Text[100];
+      TextErr02@60034 : TextConst 'DEU=Import Referenz Fehler: Es wurden mehrere Datens„tze in der Ansicht %1 von Tabelle %2 gefunden;ENU=Import Reference Error: There are multiple records found in view %1 of Table %2';
+      PeriodFilterText@60045 : Text[30];
+      bShowParameter@60035 : Boolean INDATASET;
+      bShowDateFilter@60036 : Boolean INDATASET;
+      TextMes01@60037 : TextConst 'DEU=Warnung: Fr das Input Feld von Tabelle %2 mit dem Filter %1 gibt es mehrere Datens„tze. Ein Import wird nicht m”glich sein.;ENU=Warning: There are multiple Records for Input Field of Table %2 in View %1';
+      TempNameValueBuffer@60038 : TEMPORARY Record 823;
+      TextErr03@60039 : TextConst 'DEU=Die zu importierende Datei geh”rt zu Report %1 und kann nicht mit Report %2 importiert werden.;ENU=The File you want to import is assigned to Report %1. It is not possible to import with Report %2';
+      NoOfChangedFields@60040 : Integer;
+      TextErr04@60044 : TextConst 'DEU=Es wurden keine Daten im Filter %1 gefunden.;ENU=No records found in Filter %1';
+      Text010@60041 : TextConst 'DEU=Es wurden %1 ge„nderte Werte importiert.;ENU=%1 imported Values changed.';
+      RecIDCol@60042 : Integer;
+      txtDateFilter@60043 : TextConst 'DEU=Datumsfilter;ENU=Date Filter';
+
+    LOCAL PROCEDURE SetPrimaryKeys@50002(pTemplateName@50000 : Code[20];pTemplateBatch@50001 : Code[20]);
+    BEGIN
+      TemplateName := pTemplateName;
+      TemplateBatch := pTemplateBatch;
+    END;
+
+    LOCAL PROCEDURE ImportOnlyFields@60011();
+    VAR
+      bSoll@50001 : Boolean;
+      RecRef@60004 : RecordRef;
+      FieldRef@60003 : FieldRef;
+      FieldType@60002 : Text[30];
+      OldPos@60001 : Integer;
+      Dif@60000 : Integer;
+      tKey@60006 : Text[250];
+      ValueVariant@60007 : Variant;
+      DateValue@60008 : Date;
+      OldDateValue@60018 : Date;
+      tKey1@60010 : Text[50];
+      tKey2@60011 : Text[50];
+      tKey3@60012 : Text[50];
+      tKey4@60013 : Text[50];
+      tKey5@60022 : Text[50];
+      f@60009 : Dialog;
+      lInt@60015 : Integer;
+      lOldInt@60019 : Integer;
+      lDec@60016 : Decimal;
+      lOldDec@60020 : Decimal;
+      lOldTxt@60021 : Text[250];
+      lRecID@60017 : RecordID;
+      IsRelatedToMainTable@60023 : Boolean;
+      Validation@50000 : Boolean;
+    BEGIN
+      NextLineNo := GetNextLineNo;
+      ExcelBuf.SETFILTER("Row No.",'>%1',3);
+      f.OPEN('Daten werden importiert: Zeile #######1# Spalte #######2#');
+      IF ExcelBuf.FINDSET THEN REPEAT
+        f.UPDATE(1,ExcelBuf."Row No.");
+        f.UPDATE(2,ExcelBuf."Column No.");
+        RecRef.OPEN(81);
+        IF ExcelBuf."Column No."= 1 THEN BEGIN
+          RecRef.INIT;
+          FieldRef := RecRef.FIELD(1);
+          IF Validation THEN
+            FieldRef.VALIDATE(TemplateName)
+          ELSE
+            FieldRef.VALUE := FORMAT(TemplateName);
+          FieldRef := RecRef.FIELD(51);
+          IF Validation THEN
+            FieldRef.VALIDATE(TemplateBatch)
+          ELSE
+            FieldRef.VALUE := FORMAT(TemplateBatch);
+          FieldRef := RecRef.FIELD(2);
+          IF Validation THEN
+            FieldRef.VALIDATE(NextLineNo)
+          ELSE
+            FieldRef.VALUE := NextLineNo;
+          NextLineNo += 10000;
+        END;
+        bSoll := FALSE;
+        CASE ExcelBuf."Column No." OF
+          1:  FieldRef := RecRef.FIELD(13);
+          2:  IF ExcelBuf."Cell Value as Text" = 'S' THEN
+                bSoll := TRUE;
+          1:  FieldRef := RecRef.FIELD(3);
+          1:  FieldRef := RecRef.FIELD(4);
+          1:  FieldRef := RecRef.FIELD(5);
+          1:  FieldRef := RecRef.FIELD(6);
+          1:  FieldRef := RecRef.FIELD(7);
+          1:  FieldRef := RecRef.FIELD(8);
+          1:  FieldRef := RecRef.FIELD(9);
+        END;  //CASE
+
+        FieldType := FORMAT(FieldRef.TYPE);
+        CASE FieldType OF
+          'Date':
+            BEGIN
+              ValueVariant := ExcelBuf."Cell Value as Text";
+              EVALUATE(DateValue,ExcelBuf."Cell Value as Text");
+              ValueVariant := FieldRef.VALUE;
+              OldDateValue := ValueVariant;
+              IF DateValue <> OldDateValue THEN BEGIN
+                IF Validation THEN
+                  FieldRef.VALIDATE(DateValue)
+                ELSE
+                  FieldRef.VALUE := DateValue;
+                NoOfChangedFields += 1;
+              END;
+            END;
+          'Integer':
+            BEGIN
+              EVALUATE(lInt,ExcelBuf."Cell Value as Text");
+              ValueVariant := FieldRef.VALUE;
+              lOldInt := ValueVariant;
+              IF lInt <> lOldInt THEN BEGIN
+                IF Validation THEN
+                  FieldRef.VALIDATE(lInt)
+                ELSE
+                  FieldRef.VALUE := lInt;
+                NoOfChangedFields += 1;
+              END;
+            END;
+          'Decimal':
+            BEGIN
+              EVALUATE(lDec,ExcelBuf."Cell Value as Text");
+              ValueVariant := FieldRef.VALUE;
+              lOldDec := ValueVariant;
+              IF lDec <> lOldDec THEN BEGIN
+                IF Validation THEN
+                  FieldRef.VALIDATE(lDec)
+                ELSE
+                  FieldRef.VALUE := lDec;
+                NoOfChangedFields += 1;
+              END;
+            END;
+          ELSE
+            BEGIN
+              ValueVariant := FieldRef.VALUE;
+              lOldTxt := ValueVariant;
+              IF ExcelBuf."Cell Value as Text" <> lOldTxt THEN BEGIN
+                IF Validation THEN
+                  FieldRef.VALIDATE(ExcelBuf."Cell Value as Text")
+                ELSE
+                  FieldRef.VALUE := FORMAT(ExcelBuf."Cell Value as Text");
+                NoOfChangedFields += 1;
+              END;
+            END;
+        END;//CASE
+        RecRef.MODIFY;
+        RecRef.CLOSE;
+      UNTIL ExcelBuf.NEXT = 0;
+      f.CLOSE;
+      MESSAGE(Text010,NoOfChangedFields);
+    END;
+
+    LOCAL PROCEDURE GetNextLineNo@50003() : Integer;
+    VAR
+      GLLine@50000 : Record 81;
+    BEGIN
+      GLLine.SETRANGE("Journal Template Name",TemplateName);
+      GLLine.SETRANGE("Journal Batch Name",TemplateBatch);
+      IF GLLine.FINDLAST THEN
+        EXIT(GLLine."Line No." + 10000)
+      ELSE
+        EXIT(10000);
+    END;
+
+    LOCAL PROCEDURE "--Helper--"@60010();
+    BEGIN
+    END;
+
+    PROCEDURE OpenFile@1(WindowTitle@1000 : Text[50];DefaultFileName@1001 : Text;DefaultFileType@1002 : ' ,Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt';FilterString@1003 : Text[250];Action@1004 : 'Open,Save') : Text;
+    VAR
+      FileDialog@1005 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.FileDialog" RUNONCLIENT;
+      OpenFileDialog@1006 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.OpenFileDialog" RUNONCLIENT;
+      SaveFileDialog@1008 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.SaveFileDialog" RUNONCLIENT;
+      Filter@1007 : Text[255];
+      DefaultFolder@1009 : Text;
+    BEGIN
+      IF DefaultFileType = DefaultFileType::Custom THEN BEGIN
+        GetDefaultFileType(DefaultFileName,DefaultFileType);
+        Filter := FilterString;
+      END ELSE
+        Filter := GetFilterString(DefaultFileType);
+
+      IF Action = Action::Open THEN BEGIN
+        OpenFileDialog := OpenFileDialog.OpenFileDialog;
+        OpenFileDialog.ShowReadOnly := FALSE;
+        FileDialog := OpenFileDialog;
+      END ELSE BEGIN
+        SaveFileDialog := SaveFileDialog.SaveFileDialog;
+        SaveFileDialog.CheckPathExists := TRUE;
+        SaveFileDialog.OverwritePrompt := TRUE;
+        FileDialog := SaveFileDialog;
+      END;
+
+      SplitFileName(DefaultFolder,DefaultFileName);
+      FileDialog.FileName := DefaultFileName;
+      FileDialog.Title := WindowTitle;
+      FileDialog.Filter := Filter;
+      FileDialog.InitialDirectory := DefaultFolder;
+
+      FileDialog.ShowDialog;
+
+      EXIT(FileDialog.FileName);
+    END;
+
+    LOCAL PROCEDURE GetDefaultFileType@60005(DefaultFileName@1001 : Text;VAR DefaultFileType@1002 : ' ,Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt');
+    BEGIN
+      CASE TRUE OF
+          CheckFileNameForFileType(DefaultFileName,'.DOC'):
+          DefaultFileType := DefaultFileType::Word;
+        CheckFileNameForFileType(DefaultFileName,'.XLS'):
+          DefaultFileType := DefaultFileType::Excel;
+        CheckFileNameForFileType(DefaultFileName,'.TXT'):
+          DefaultFileType := DefaultFileType::Custom;
+        CheckFileNameForFileType(DefaultFileName,'.XML'):
+          DefaultFileType := DefaultFileType::Xml;
+        CheckFileNameForFileType(DefaultFileName,'.HTM'):
+          DefaultFileType := DefaultFileType::Htm;
+        CheckFileNameForFileType(DefaultFileName,'.XSD'):
+          DefaultFileType := DefaultFileType::Xsd;
+        CheckFileNameForFileType(DefaultFileName,'.XSLT'):
+          DefaultFileType := DefaultFileType::Xslt;
+        ELSE
+          DefaultFileType := DefaultFileType::Custom;
+      END;
+    END;
+
+    PROCEDURE GetFilterString@5(FileType@1000 : ' ,Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt') : Text[255];
+    BEGIN
+      CASE FileType OF
+        FileType::Text:
+          EXIT(Text003);
+        FileType::Excel:
+          EXIT(Text004);
+        FileType::Word:
+          EXIT(Text005);
+        FileType::Xml:
+          EXIT(Text006);
+        FileType::Htm:
+          EXIT(Text007);
+        FileType::Xsd:
+          EXIT(Text008);
+        FileType::Xslt:
+          EXIT(Text009);
+        FileType::Custom:
+          EXIT('');
+      END;
+    END;
+
+    LOCAL PROCEDURE SplitFileName@12(VAR Path@1000 : Text;VAR FileName@1001 : Text);
+    VAR
+      i@1002 : Integer;
+    BEGIN
+      FOR i := STRLEN(FileName) DOWNTO 1 DO
+        IF FileName[i] = '\' THEN BEGIN
+          Path := COPYSTR(FileName,1,i);
+          FileName := COPYSTR(FileName,i + 1);
+          EXIT
+        END
+    END;
+
+    LOCAL PROCEDURE CheckFileNameForFileType@4(DefaultFileName@1001 : Text;FileExtension@1002 : Text[5]) : Boolean;
+    VAR
+      Position@1003 : Integer;
+    BEGIN
+      Position := STRPOS(UPPERCASE(DefaultFileName),FileExtension);
+      EXIT((Position > 0) AND (Position - 1 = STRLEN(DefaultFileName) - STRLEN(FileExtension)));
+    END;
+
+    LOCAL PROCEDURE ExcelBufHasKey@60013(pExcelBuf@60000 : Record 370) : Boolean;
+    BEGIN
+      IF NOT pExcelBuf.GET(pExcelBuf."Row No.",1) THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetSheetsNames@6(FileName@1000 : Text);
+    VAR
+      SheetNames@1008 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.ArrayList";
+      SheetName@1002 : Text[250];
+      SelectedSheetName@1007 : Text[250];
+      i@1001 : Integer;
+      XlWrkBkReader@60000 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookReader";
+      lColNo@60001 : Integer;
+    BEGIN
+      IF FileName = '' THEN
+        ERROR('Bitte geben Sie einen Dateinamen an');
+
+      XlWrkBkReader := XlWrkBkReader.Open(FileName);
+      SelectedSheetName := '';
+      SheetNames := SheetNames.ArrayList(XlWrkBkReader.SheetNames);
+      IF NOT ISNULL(SheetNames) THEN BEGIN
+        FOR i := 0 TO SheetNames.Count - 1 DO BEGIN
+          SheetName := SheetNames.Item(i);
+          IF SheetName <> '' THEN BEGIN
+            TempNameValueBuffer.INIT;
+            TempNameValueBuffer.ID := i;
+            TempNameValueBuffer.Name := FORMAT(i + 1);
+            TempNameValueBuffer.Value := SheetName;
+            TempNameValueBuffer.INSERT;
+          END;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS105  2020-07-01  DAKO                 New Object.
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

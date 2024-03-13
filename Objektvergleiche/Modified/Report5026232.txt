@@ -1,0 +1,3336 @@
+OBJECT Report 5026232 PSA Job Post WIP to G/L
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA13.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 169=rimd,
+                TableData 5026230=rimd;
+    CaptionML=[DEU=Projektbewertung Akt. buchen;
+               ENU=Job Evaluation post Act.];
+    ApplicationArea=#KVSPSAEval;
+    OnPreReport=BEGIN
+                  IF PostingDocNo = '' THEN
+                    ERROR(C_PSA_DocNoMissingErr);
+                  JobFilter := Job.GETFILTERS;
+                  JobLedgEntryFilter := "Job Evaluation Entry".GETFILTERS;
+
+                  SourceCodeSetup.GET;
+                END;
+
+    UsageCategory=Tasks;
+  }
+  DATASET
+  {
+    { 5025885; ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               DataItemTableView=SORTING(No.);
+               PrintOnlyIfDetail=Yes;
+               OnPreDataItem=BEGIN
+                               "Job Evaluation Entry".LOCKTABLE;
+                               JobEntry.LOCKTABLE;
+                               JobPostingBuffer.DELETEALL;
+                               Window.OPEN(C_PSA_ProgWindTxt);
+                               GLSetup.GET;
+
+                               // START KVS001.stw
+                               // SETRANGE("Closing Invoice created",FALSE);
+                               // STOP KVS001.stw
+
+                               IF PostingMethod = 0 THEN BEGIN
+                                 PostingMethodText := C_PSA_PerEntryTxt;
+                               END ELSE BEGIN
+                                 PostingMethodText := C_PSA_PerJobTxt;
+                               END;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  Window.UPDATE(1,"No.");
+                                  Window.UPDATE(2,'');
+                                END;
+
+               ReqFilterFields=No.,Responsibility Center }
+
+    { 5025850;1;Column  ;COMPANYNAME         ;
+               SourceExpr=COMPANYNAME }
+
+    { 5025855;1;Column  ;PostingMethodText   ;
+               SourceExpr=PostingMethodText }
+
+    { 5025854;1;Column  ;PostingDate         ;
+               SourceExpr=PostingDate }
+
+    { 5025856;1;Column  ;PostingDocNo        ;
+               SourceExpr=PostingDocNo }
+
+    { 5025857;1;Column  ;JobFilterTxt        ;
+               SourceExpr=Job.TABLECAPTION + ': ' + JobFilter }
+
+    { 5025887;1;Column  ;JobFilter           ;
+               SourceExpr=JobFilter }
+
+    { 5025858;1;Column  ;JobLedgEntryFilterTxt;
+               SourceExpr="Job Evaluation Entry".TABLECAPTION + ': ' + JobLedgEntryFilter }
+
+    { 5025888;1;Column  ;JobLedgEntryFilter  ;
+               SourceExpr=JobLedgEntryFilter }
+
+    { 5025852;1;Column  ;No_Job              ;
+               SourceExpr="No." }
+
+    { 5025853;1;Column  ;Description_Job     ;
+               SourceExpr=Description }
+
+    { 5025884;1;DataItem;Job Evaluation Book ;
+               DataItemTable=Table5026237;
+               DataItemTableView=SORTING(Job No.,Evaluation Book Code);
+               PrintOnlyIfDetail=Yes;
+               DataItemLink=Job No.=FIELD(No.) }
+
+    { 5025893;2;Column  ;EvalBookCode_JEB    ;
+               SourceExpr="Evaluation Book Code" }
+
+    { 5025878;2;Column  ;Job_Evaluation_Book_Job_No_;
+               SourceExpr="Job No." }
+
+    { 5025886;2;DataItem;Job Evaluation Entry;
+               DataItemTable=Table5026230;
+               DataItemTableView=SORTING(Job No.,Posting Date)
+                                 WHERE(Evaluation Type=CONST(Activation),
+                                       Integration GL=CONST(Yes));
+               OnAfterGetRecord=BEGIN
+                                  Window.UPDATE(2,"Posting Date");
+
+                                  AdjAmount := "Evaluation Amount" - "Post. Evaluation Amount";
+                                  AdjAmountAddCurr := "Evaluation Amount (ACY)" - "Post. Evaluation Amount (ACY)";
+                                  AdjShareOfEarnings := "Share of Earnings";
+                                  AdjShareOfEarningsAddCurr := "Share Of Earnings (ACY)";
+
+                                  JobEvaluationBook.GET("Job No.","Evaluation Book Code");
+                                  JobEvaluationBook."Job Posting Date" := PostingDate;
+                                  IF PerformPosting THEN
+                                    JobEvaluationBook.MODIFY;
+
+                                  IF (AdjAmount <> 0) OR (AdjAmountAddCurr <> 0) THEN BEGIN
+                                    AdjAmount := AdjAmount - AdjShareOfEarnings;
+                                    AdjAmountAddCurr := AdjAmountAddCurr - AdjShareOfEarningsAddCurr;
+
+                                    TotalEarning := TotalEarning + "Share of Earnings";
+
+                                    JobPostingBuffer."Job No." := "Job No.";
+                                    JobPostingBuffer."Entry Type" := "Entry Type";
+                                    IF "Job Evaluation Entry".Type = "Job Evaluation Entry".Type::HGB THEN BEGIN
+                                      JobPostingBuffer."Entry Type" := JobPostingBuffer."Entry Type"::HGB;
+                                    END;
+                                    IF "Job Evaluation Entry".Type = "Job Evaluation Entry".Type::IFRS THEN BEGIN
+                                      JobPostingBuffer."Entry Type" := JobPostingBuffer."Entry Type"::IFRS;
+                                    END;
+                                    JobPostingBuffer."Posting Group Type" := Type;
+                                    CASE JobPostingBuffer."Entry Type" OF
+                                      JobPostingBuffer."Entry Type"::HGB,JobPostingBuffer."Entry Type"::IFRS:
+                                        JobPostingBuffer."Posting Group" := "G/L Integration";
+                                      ELSE
+                                        JobPostingBuffer."Posting Group" := "Posting Group";
+                                    END;
+                                    JobPostingBuffer."Gen. Bus. Posting Group" := "Gen. Bus. Posting Group";
+                                    JobPostingBuffer."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
+                                    JobPostingBuffer."Evaluation Book Code" := "Evaluation Book Code";
+
+                                    IF FIELDACTIVE("Shortcut Dimension 1 Code") THEN
+                                      JobPostingBuffer."Global Dimension 1 Code" := "Shortcut Dimension 1 Code";
+
+                                    IF FIELDACTIVE("Shortcut Dimension 2 Code") THEN
+                                      JobPostingBuffer."Global Dimension 2 Code" := "Shortcut Dimension 2 Code";
+
+                                    JobPostingBuffer."Dimension Set ID" := "Dimension Set ID";
+                                    IF JobPostingBuffer."Entry Type" = JobPostingBuffer."Entry Type"::Usage THEN BEGIN
+                                      SalesAmount := 0;
+                                      UsageAmount := AdjAmount;
+                                      TotalUsage := TotalUsage + AdjAmount;
+                                    END ELSE BEGIN
+                                      UsageAmount := 0;
+                                      SalesAmount := AdjAmount;
+                                      TotalPriceTotal := TotalPriceTotal + AdjAmount;
+                                    END;
+
+                                    UpdateJobPostingBuffer(AdjAmount,AdjAmountAddCurr,JobPostingBuffer);
+
+                                    // Total Cost of Progress Lines
+                                    IF "Job Evaluation Entry".Type = "Job Evaluation Entry".Type::Progress THEN BEGIN
+                                      JobPostingBuffer."Job No." := "Job No.";
+                                      JobPostingBuffer."Entry Type" := JobPostingBuffer."Entry Type"::Progress;
+                                      JobPostingBuffer."Posting Group Type" := Type;
+                                      JobPostingBuffer."Posting Group" := "Posting Group";
+                                      JobPostingBuffer."Gen. Bus. Posting Group" := "Gen. Bus. Posting Group";
+                                      JobPostingBuffer."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
+                                      JobPostingBuffer."Evaluation Book Code" := "Evaluation Book Code";
+
+                                      IF FIELDACTIVE("Shortcut Dimension 1 Code") THEN
+                                        JobPostingBuffer."Global Dimension 1 Code" := "Shortcut Dimension 1 Code";
+
+                                      IF FIELDACTIVE("Shortcut Dimension 2 Code") THEN
+                                        JobPostingBuffer."Global Dimension 2 Code" := "Shortcut Dimension 2 Code";
+
+                                      JobPostingBuffer."Dimension Set ID" := "Dimension Set ID";
+                                      UpdateJobPostingBuffer(AdjAmount,AdjAmountAddCurr,JobPostingBuffer);
+                                    END;
+
+                                    // Build up Share of Earnings
+                                    IF AdjShareOfEarnings <> 0 THEN BEGIN
+                                      JobPostingBuffer."Job No." := "Job No.";
+                                      JobPostingBuffer."Entry Type" := JobPostingBuffer."Entry Type"::ShareOfEarnings;
+                                      JobPostingBuffer."Posting Group Type" := Type;
+                                      JobPostingBuffer."Posting Group" := "Posting Group";
+                                      JobPostingBuffer."Gen. Bus. Posting Group" := "Gen. Bus. Posting Group";
+                                      JobPostingBuffer."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
+                                      JobPostingBuffer."Evaluation Book Code" := "Evaluation Book Code";
+
+                                      IF FIELDACTIVE("Shortcut Dimension 1 Code") THEN
+                                        JobPostingBuffer."Global Dimension 1 Code" := "Shortcut Dimension 1 Code";
+
+                                      IF FIELDACTIVE("Shortcut Dimension 2 Code") THEN
+                                        JobPostingBuffer."Global Dimension 2 Code" := "Shortcut Dimension 2 Code";
+
+                                      JobPostingBuffer."Dimension Set ID" := "Dimension Set ID";
+                                      UpdateJobPostingBuffer(AdjShareOfEarnings,AdjShareOfEarningsAddCurr,JobPostingBuffer);
+                                    END;
+
+                                    "Post. Evaluation Amount" := "Evaluation Amount";
+                                    "Post. Evaluation Amount (ACY)" := "Evaluation Amount (ACY)";
+                                    IF PerformPosting THEN
+                                      MODIFY;
+
+                                    WIP := UsageAmount + -SalesAmount + "Share of Earnings";
+                                    TotalWIP := TotalWIP + WIP;
+                                  END;
+
+                                  IF PostingMethod = PostingMethod::JobEvaluationEntry THEN BEGIN
+                                    IF PerformPosting THEN
+                                      PostJobPostingBuffer;
+                                    JobPostingBuffer.DELETEALL;
+                                  END;
+
+                                  IF AdjAmount = 0 THEN BEGIN
+                                    CurrReport.SKIP;
+                                  END;
+                                END;
+
+               ReqFilterFields=Evaluation Book Code,Entry Type,Posting Date;
+               DataItemLink=Job No.=FIELD(Job No.),
+                            Evaluation Book Code=FIELD(Evaluation Book Code) }
+
+    { 5025851;3;Column  ;EntryNo_JEE         ;
+               IncludeCaption=Yes;
+               SourceExpr="Entry No." }
+
+    { 5025859;3;Column  ;PostingDate_JEE     ;
+               IncludeCaption=Yes;
+               SourceExpr="Posting Date" }
+
+    { 5025860;3;Column  ;DocNo_JEE           ;
+               IncludeCaption=Yes;
+               SourceExpr="Document No." }
+
+    { 5025861;3;Column  ;No_JEE              ;
+               IncludeCaption=Yes;
+               SourceExpr="No." }
+
+    { 5025862;3;Column  ;EntryType_JEE       ;
+               IncludeCaption=Yes;
+               SourceExpr="Entry Type" }
+
+    { 5025864;3;Column  ;SalesAmount         ;
+               SourceExpr=-SalesAmount;
+               AutoFormatType=1 }
+
+    { 5025865;3;Column  ;UsageAmount         ;
+               SourceExpr=UsageAmount;
+               AutoFormatType=1 }
+
+    { 5025889;3;Column  ;ShareOfEarnings_JEE ;
+               IncludeCaption=Yes;
+               SourceExpr="Share of Earnings" }
+
+    { 5025891;3;Column  ;WIP                 ;
+               SourceExpr=WIP }
+
+    { 5025894;3;Column  ;Type_JEE            ;
+               IncludeCaption=Yes;
+               SourceExpr=Type }
+
+    { 5025882;3;Column  ;JobNo_JEE           ;
+               SourceExpr="Job No." }
+
+    { 5025881;3;Column  ;EvalBookCode_JEE    ;
+               SourceExpr="Evaluation Book Code" }
+
+    { 5025879; ;DataItem;Job2                ;
+               DataItemTable=Table167;
+               DataItemTableView=SORTING(No.);
+               PrintOnlyIfDetail=Yes;
+               OnPreDataItem=BEGIN
+                               IF (PostingMethod = PostingMethod::Job) AND
+                                   JobPostingBuffer.FINDSET(FALSE,FALSE)
+                               THEN
+                                 CurrReport.NEWPAGE
+                               ELSE
+                                 CurrReport.BREAK;
+
+                               Job2.COPYFILTERS(Job);
+                             END;
+
+               OnPostDataItem=BEGIN
+                                Window.CLOSE;
+                                JobPostingBuffer.RESET;
+                                IF PerformPosting THEN
+                                  PostJobPostingBuffer;
+                                JobPostingBuffer.DELETEALL;
+                              END;
+                               }
+
+    { 5025866;1;Column  ;Description_Job2    ;
+               SourceExpr=Description }
+
+    { 5025867;1;Column  ;No_Job2             ;
+               SourceExpr="No." }
+
+    { 5025870;1;Column  ;GlobDim1Caption     ;
+               SourceExpr=CAPTIONCLASSTRANSLATE('1,1,1') }
+
+    { 5025872;1;Column  ;GlobDim2Caption     ;
+               SourceExpr=CAPTIONCLASSTRANSLATE('1,1,2') }
+
+    { 5025880;1;DataItem;JobPostingBufferLoop;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number)
+                                 WHERE(Number=FILTER(1..));
+               OnPreDataItem=BEGIN
+                               JobPostingBuffer.RESET;
+                               JobPostingBuffer.SETRANGE("Job No.",Job2."No.");
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF Number = 1 THEN BEGIN
+                                    IF NOT JobPostingBuffer.FINDSET(FALSE,FALSE) THEN
+                                      CurrReport.BREAK;
+                                  END ELSE
+                                    IF JobPostingBuffer.NEXT = 0 THEN
+                                      CurrReport.BREAK;
+                                END;
+                                 }
+
+    { 5025863;2;Column  ;EntryType_JPB       ;
+               SourceExpr=FORMAT(JobPostingBuffer."Entry Type") }
+
+    { 5025869;2;Column  ;GlobDim1_JPB        ;
+               SourceExpr=JobPostingBuffer."Global Dimension 1 Code" }
+
+    { 5025871;2;Column  ;GlobDim2_JPB        ;
+               SourceExpr=JobPostingBuffer."Global Dimension 2 Code" }
+
+    { 5025868;2;Column  ;PostingGrp_JPB      ;
+               IncludeCaption=Yes;
+               SourceExpr=JobPostingBuffer."Posting Group" }
+
+    { 5025874;2;Column  ;Usage_JPB           ;
+               SourceExpr=JobPostingBuffer.Amount;
+               AutoFormatType=1 }
+
+    { 5025873;2;Column  ;Sales_JPB           ;
+               SourceExpr=-JobPostingBuffer.Amount;
+               AutoFormatType=1 }
+
+    { 5025877;2;Column  ;PostingGroupType_JPB;
+               SourceExpr=FORMAT(JobPostingBuffer."Posting Group Type") }
+
+    { 5025883; ;DataItem;Integer             ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number)
+                                 WHERE(Number=CONST(1));
+               OnAfterGetRecord=BEGIN
+                                  IF (TotalUsage = 0) AND (TotalPriceTotal = 0) THEN BEGIN
+                                    CurrReport.SKIP;
+                                  END;
+                                END;
+                                 }
+
+    { 5025875;1;Column  ;TotalUsage          ;
+               SourceExpr=TotalUsage;
+               AutoFormatType=1 }
+
+    { 5025876;1;Column  ;TotalPriceTotal     ;
+               SourceExpr=-TotalPriceTotal;
+               AutoFormatType=1 }
+
+    { 5025890;1;Column  ;TotalEarning        ;
+               SourceExpr=TotalEarning;
+               AutoFormatType=1 }
+
+    { 5025892;1;Column  ;TotalWIP            ;
+               SourceExpr=TotalWIP;
+               AutoFormatType=1 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   IF PostingDate = 0D THEN
+                     PostingDate := WORKDATE;
+                   IF PostingDescription = '' THEN
+                     PostingDescription := C_PSA_DefDocNoTxt;
+                   PerformPosting := FALSE;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 5025853;0;Container ;
+                  ContainerType=ContentArea }
+
+      { 5025850;1;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 5025856;2;Field     ;
+                  CaptionML=[DEU=Buchungsmethode;
+                             ENU=PostingMethod];
+                  ToolTipML=[DEU=Gibt an, ob die Bewertungsposten zusammengefasst werden pro Projekt oder einzeln gebucht werden.;
+                             ENU=Specifies, if the evaluation entries are grouped by job or posted per evaluation entry.];
+                  OptionCaptionML=[DEU=Je Projektbewertungsposten,Je Projekt;
+                                   ENU=Per Job Evaluation Entry,Per Job];
+                  ApplicationArea=#KVSPSAEval;
+                  SourceExpr=PostingMethod }
+
+      { 5025851;2;Field     ;
+                  CaptionML=[DEU=Buchungsdatum;
+                             ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Buchungsdatum an.;
+                             ENU=Specifies the posting date.];
+                  ApplicationArea=#KVSPSAEval;
+                  SourceExpr=PostingDate;
+                  ShowMandatory=TRUE }
+
+      { 5025852;2;Field     ;
+                  CaptionML=[DEU=Belegnr.;
+                             ENU=Document No.];
+                  ToolTipML=[DEU=Gibt die Belegnummer an, die beim Buchen verwendet werden soll.;
+                             ENU=Specifies the document number, which should be used on posting.];
+                  ApplicationArea=#KVSPSAEval;
+                  SourceExpr=PostingDocNo }
+
+      { 5025854;2;Field     ;
+                  CaptionML=[DEU=Buchungsbeschreibung;
+                             ENU=Posting Description];
+                  ToolTipML=[DEU=Gibt die Beschreibung fÅr den neuen Posten an.;
+                             ENU=Specifies the description for the new entry.];
+                  ApplicationArea=#KVSPSAEval;
+                  SourceExpr=PostingDescription }
+
+      { 5025855;2;Field     ;
+                  CaptionML=[DEU=Buchen;
+                             ENU=Post];
+                  ToolTipML=[DEU=Gibt an, ob nur eine Vorschau erstellt werden oder gleich gebucht werden soll.;
+                             ENU=Specifies whether only a preview is to be created or whether it is to be booked immediately.];
+                  ApplicationArea=#KVSPSAEval;
+                  SourceExpr=PerformPosting }
+
+    }
+  }
+  LABELS
+  {
+    { 5025905;ReportCaptionLbl ;CaptionML=[DEU=Projekt Aktivierung buchen;
+                                           ENU=Post Job WIP Value to G/L] }
+    { 5025904;PageCaptionLbl   ;CaptionML=[DEU=Seite;
+                                           ENU=Page] }
+    { 5025903;DetInfoLbl       ;CaptionML=[DEU=Detail Information;
+                                           ENU=Detailed information] }
+    { 5025902;PostingMethodLbl ;CaptionML=[DEU=Buchungsmethode;
+                                           ENU=PostingMethod] }
+    { 5025901;UsageLbl         ;CaptionML=[DEU=Verbrauch;
+                                           ENU=Usage] }
+    { 5025900;SalesLbl         ;CaptionML=[DEU=Verkauf;
+                                           ENU=Sales] }
+    { 5025899;EvaluationBookLbl;CaptionML=[DEU=Bewertungsbuch;
+                                           ENU=Evaluation Book] }
+    { 5025898;SummarizedInfoLbl;CaptionML=[DEU=Zusammengefasste Information;
+                                           ENU=Summarized information] }
+    { 5025897;WIPLbl           ;CaptionML=[DEU=Aktivierungsbetrag;
+                                           ENU=WIP] }
+    { 5025896;PostingGroupTypeLbl;
+                                CaptionML=[DEU=Buchungsgruppenart;
+                                           ENU=Posting Group Type] }
+    { 5025895;JobPostingGrpLbl ;CaptionML=[DEU=Projektbuchungsgruppe;
+                                           ENU=Job Posting Group] }
+  }
+  CODE
+  {
+    VAR
+      C_PSA_DocNoMissingErr@5025876 : TextConst 'DEU=Bitte geben Sie eine Belegnr. ein.;ENU=Please enter a Document No.';
+      C_PSA_ProgWindTxt@5025877 : TextConst 'DEU=Projektbewertungsposten werden durchgelesen  #1####### #2#######;ENU=Job Evaluation Entries will be read  #1####### #2#######';
+      C_PSA_DefDocNoTxt@5025878 : TextConst 'DEU=%1 buchen f. Projekt Buch.-Gr. %2;ENU=Posting %1 for Job Posting Group %2';
+      JobPostingGr@5025854 : Record 5025862;
+      GenJnlLine@5025855 : Record 81;
+      GenPostingSetup@5025856 : Record 252;
+      SourceCodeSetup@5025857 : Record 242;
+      JobPostingBuffer@5025858 : TEMPORARY Record 5026235;
+      GLSetup@5025859 : Record 98;
+      JobEntry@5025860 : Record 169;
+      JobEvaluationBook@5025861 : Record 5026237;
+      JobEvalAccount@5025879 : Record 5026242;
+      GenJnlPostLine@5025862 : Codeunit 12;
+      PostingDocNo@5025875 : Code[20];
+      PostingDescription@5025874 : Text[50];
+      JobLedgEntryFilter@5025872 : Text[250];
+      JobFilter@5025871 : Text[250];
+      PostingMethodText@5025884 : Text[30];
+      Window@5025863 : Dialog;
+      AdjAmount@5025864 : Decimal;
+      AdjAmountAddCurr@5025865 : Decimal;
+      AdjShareOfEarnings@5025880 : Decimal;
+      AdjShareOfEarningsAddCurr@5025881 : Decimal;
+      UsageAmount@5025866 : Decimal;
+      SalesAmount@5025867 : Decimal;
+      TotalUsage@5025868 : Decimal;
+      TotalPriceTotal@5025869 : Decimal;
+      TotalEarning@5025851 : Decimal;
+      WIP@5025852 : Decimal;
+      TotalWIP@5025853 : Decimal;
+      PostingDate@5025870 : Date;
+      PostingMethod@5025873 : 'JobEvaluationEntry,Job';
+      C_PSA_PerEntryTxt@5025882 : TextConst 'DEU=je Projektbewertungsposten;ENU=per Job Evaluation Entry';
+      C_PSA_PerJobTxt@5025883 : TextConst 'DEU=je Projekt;ENU=per Job';
+      PerformPosting@5025850 : Boolean;
+
+    LOCAL PROCEDURE UpdateJobPostingBuffer@5025851(AdjAmountpar@5025850 : Decimal;AdjAmountAddCurrpar@5025851 : Decimal;JobPostingBuffer2@5025852 : Record 5026235);
+    BEGIN
+      JobPostingBuffer := JobPostingBuffer2;
+
+      IF JobPostingBuffer.FIND THEN BEGIN
+        JobPostingBuffer.Amount := JobPostingBuffer.Amount + AdjAmountpar;
+        JobPostingBuffer."Additional-Currency Amount" :=
+          JobPostingBuffer."Additional-Currency Amount" + AdjAmountAddCurrpar;
+        JobPostingBuffer.MODIFY;
+      END ELSE BEGIN
+        JobPostingBuffer.Amount := AdjAmountpar;
+        JobPostingBuffer."Additional-Currency Amount" := AdjAmountAddCurrpar;
+        JobPostingBuffer.INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE PostJobPostingBuffer@5025850();
+    VAR
+      GLIntegrationLoc@5025850 : Record 5025991;
+    BEGIN
+      WITH JobPostingBuffer DO
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          GenJnlLine."Posting Date" := PostingDate;
+          GenJnlLine."Document No." := PostingDocNo;
+          GenJnlLine."Source Code" := SourceCodeSetup."Post Value";
+          GenJnlLine."System-Created Entry" := TRUE;
+
+          REPEAT
+            CASE "Posting Group Type" OF
+              "Posting Group Type"::Resource,"Posting Group Type"::Item:
+                BEGIN
+                  IF NOT JobEvalAccount.GET("Gen. Bus. Posting Group","Gen. Prod. Posting Group",
+                       "Evaluation Book Code")
+                  THEN
+                    CLEAR(JobEvalAccount);
+                  GenPostingSetup.GET("Gen. Bus. Posting Group","Gen. Prod. Posting Group");
+                  IF "Entry Type" = "Entry Type"::Usage THEN BEGIN
+                    IF JobEvalAccount."Job Cost Adjmt. Account" <> '' THEN BEGIN
+                      GenJnlLine."Account No." := JobEvalAccount."Job Cost Adjmt. Account";
+                    END ELSE BEGIN
+                      GenPostingSetup.TESTFIELD("Job Cost Adjmt. Account");
+                      GenJnlLine."Account No." := GenPostingSetup."Job Cost Adjmt. Account";
+                    END;
+                  END ELSE BEGIN
+                    IF JobEvalAccount."Job Sales Adjmt. Account" <> '' THEN BEGIN
+                      GenJnlLine."Account No." := JobEvalAccount."Job Sales Adjmt. Account";
+                    END ELSE BEGIN
+                      GenPostingSetup.TESTFIELD("Job Sales Adjmt. Account");
+                      GenJnlLine."Account No." := GenPostingSetup."Job Sales Adjmt. Account";
+                    END;
+                  END;
+                END;
+              "Posting Group Type"::"Account(G/L)":
+                IF "Gen. Prod. Posting Group" = '' THEN
+                  GenJnlLine."Account No." := "Posting Group"
+                ELSE BEGIN
+                  IF NOT JobEvalAccount.GET("Gen. Bus. Posting Group","Gen. Prod. Posting Group",
+                       "Evaluation Book Code")
+                  THEN
+                    CLEAR(JobEvalAccount);
+                  GenPostingSetup.GET("Gen. Bus. Posting Group","Gen. Prod. Posting Group");
+                  IF "Entry Type" = "Entry Type"::Usage THEN BEGIN
+                    IF JobEvalAccount."Job Cost Adjmt. Account" <> '' THEN BEGIN
+                      GenJnlLine."Account No." := JobEvalAccount."Job Cost Adjmt. Account";
+                    END ELSE BEGIN
+                      GenPostingSetup.TESTFIELD("Job Cost Adjmt. Account");
+                      GenJnlLine."Account No." := GenPostingSetup."Job Cost Adjmt. Account";
+                    END;
+                  END ELSE BEGIN
+                    IF JobEvalAccount."Job Sales Adjmt. Account" <> '' THEN BEGIN
+                      GenJnlLine."Account No." := JobEvalAccount."Job Sales Adjmt. Account";
+                    END ELSE BEGIN
+                      GenPostingSetup.TESTFIELD("Job Sales Adjmt. Account");
+                      GenJnlLine."Account No." := GenPostingSetup."Job Sales Adjmt. Account";
+                    END;
+                  END;
+                END;
+              "Posting Group Type"::Progress:
+                BEGIN
+                  JobPostingGr.GET("Posting Group");
+                  IF "Entry Type" = "Entry Type"::Usage THEN BEGIN
+                    JobPostingGr.TESTFIELD("Sales Account");
+                    GenJnlLine."Account No." := JobPostingGr."Sales Account";
+                  END;
+                  IF "Entry Type" = "Entry Type"::ShareOfEarnings THEN BEGIN
+                    JobPostingGr.TESTFIELD("Share Of Earning Account");
+                    GenJnlLine."Account No." := JobPostingGr."Share Of Earning Account";
+                  END;
+                  IF "Entry Type" = "Entry Type"::Progress THEN BEGIN
+                    JobPostingGr.TESTFIELD("Adj. Account WIP");
+                    GenJnlLine."Account No." := JobPostingGr."Adj. Account WIP";
+                  END;
+                END;
+              "Posting Group Type"::HGB,"Posting Group Type"::IFRS:
+                BEGIN
+                  GLIntegrationLoc.GET("Posting Group");  //GefÅllt mit G/L INTEGRATION CODE
+                  GLIntegrationLoc.TESTFIELD("Credit Account Activation");
+                  GenJnlLine."Account No." := GLIntegrationLoc."Credit Account Activation";
+                END;
+            END;
+
+            IF GenJnlLine.FIELDACTIVE("Shortcut Dimension 1 Code") THEN
+              GenJnlLine."Shortcut Dimension 1 Code" := "Global Dimension 1 Code";
+            IF GenJnlLine.FIELDACTIVE("Shortcut Dimension 2 Code") THEN
+              GenJnlLine."Shortcut Dimension 2 Code" := "Global Dimension 2 Code";
+
+            GenJnlLine."Dimension Set ID" := "Dimension Set ID";
+
+            GenJnlLine.Description :=
+              COPYSTR(
+                STRSUBSTNO(
+                  PostingDescription,"Entry Type","Posting Group"),
+                  1,MAXSTRLEN(GenJnlLine.Description));
+            GenJnlLine."Additional-Currency Posting" :=
+              GenJnlLine."Additional-Currency Posting"::None;
+            GenJnlLine.VALIDATE(Amount,-Amount);
+
+            IF GLSetup."Additional Reporting Currency" <> '' THEN BEGIN
+              GenJnlLine."Source Currency Code" := GLSetup."Additional Reporting Currency";
+              GenJnlLine."Source Currency Amount" := -"Additional-Currency Amount";
+            END;
+
+            IF (GenJnlLine.Amount = 0) AND
+               (GenJnlLine."Source Currency Amount" <> 0)
+            THEN BEGIN
+              GenJnlLine."Additional-Currency Posting" :=
+                GenJnlLine."Additional-Currency Posting"::"Additional-Currency Amount Only";
+              GenJnlLine.Amount := GenJnlLine."Source Currency Amount";
+              GenJnlLine."Source Currency Amount" := 0;
+            END;
+
+            GenJnlPostLine.RunWithCheck(GenJnlLine);
+
+            Job.GET("Job No.");
+            CASE "Entry Type" OF
+              "Entry Type"::Usage,"Entry Type"::ShareOfEarnings:
+                BEGIN
+                  JobPostingGr.GET("Posting Group");
+                  JobPostingGr.TESTFIELD("WIP Cost Account");
+                  GenJnlLine."Account No." := JobPostingGr."WIP Cost Account";
+                END;
+              "Entry Type"::Progress:
+                BEGIN
+                  JobPostingGr.GET("Posting Group");
+                  JobPostingGr.TESTFIELD("Cost Account");
+                  GenJnlLine."Account No." := JobPostingGr."Cost Account";
+                END;
+              "Entry Type"::Sale:
+                BEGIN
+                  JobPostingGr.GET("Posting Group");
+                  JobPostingGr.TESTFIELD("WIP Sales Account");
+                  GenJnlLine."Account No." := JobPostingGr."WIP Sales Account";
+                END;
+              "Entry Type"::HGB,"Entry Type"::IFRS:
+                BEGIN
+                  GLIntegrationLoc.GET("Posting Group");
+                  GLIntegrationLoc.TESTFIELD("Debit Account Activation");
+                  GenJnlLine."Account No." := GLIntegrationLoc."Debit Account Activation";
+                END;
+            END;
+            GenJnlLine.Description :=
+              COPYSTR(
+                STRSUBSTNO(
+                  PostingDescription,"Entry Type","Posting Group"),
+                  1,MAXSTRLEN(GenJnlLine.Description));
+            GenJnlLine."Additional-Currency Posting" :=
+              GenJnlLine."Additional-Currency Posting"::None;
+            GenJnlLine.VALIDATE(Amount,Amount);
+
+            IF GLSetup."Additional Reporting Currency" <> '' THEN BEGIN
+              GenJnlLine."Source Currency Code" := GLSetup."Additional Reporting Currency";
+              GenJnlLine."Source Currency Amount" := "Additional-Currency Amount";
+            END;
+
+            IF (GenJnlLine.Amount = 0) AND
+               (GenJnlLine."Source Currency Amount" <> 0)
+            THEN BEGIN
+              GenJnlLine."Additional-Currency Posting" :=
+                GenJnlLine."Additional-Currency Posting"::"Additional-Currency Amount Only";
+              GenJnlLine.Amount := GenJnlLine."Source Currency Amount";
+              GenJnlLine."Source Currency Amount" := 0;
+            END;
+
+            GenJnlPostLine.RunWithCheck(GenJnlLine);
+          UNTIL NEXT = 0;
+        END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Job post WIP to G/L
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00                                created
+      01  2005-09-16  mr   ST7-0093
+      02  2007-04-20  mr                Update to 5.0
+                                        PerformPosting in RequestForm
+      03  2008-07-25  stw  3128         Extended Job Evaluation
+      04  2008-10-20  rd   3144         renamed Locals in UpdateJobPostingBuffer
+                                        AdjAmount -> AdjAmountpar, AdjAmountAddCurr -> AdjAmountAddCurrpar
+      05  2011-07-04  mr   3363         BugFix: dimensions got lost
+      06  2011-11-18  mr   3390         Job OnAfterGetRecord: Modify deactivated
+                                        CaptionClass in JobPostingBufferLoop for Label GlobalDim1 + 2
+      07  2012-05-30  dde  37           RDLC created
+      008 2012-07-27  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      009 2014-03-27  stw  357          RequestFilterField "Responsibility Center"
+      010 2016-03-08  stw  1122         RDLC Layout
+      011 2018-08-21  stw  2016         Add Tooltips
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-17  stw     922          activate entries after Closing Invoice created
+    }
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="COMPANYNAME">
+          <DataField>COMPANYNAME</DataField>
+        </Field>
+        <Field Name="PostingMethodText">
+          <DataField>PostingMethodText</DataField>
+        </Field>
+        <Field Name="PostingDate">
+          <DataField>PostingDate</DataField>
+        </Field>
+        <Field Name="PostingDocNo">
+          <DataField>PostingDocNo</DataField>
+        </Field>
+        <Field Name="JobFilterTxt">
+          <DataField>JobFilterTxt</DataField>
+        </Field>
+        <Field Name="JobFilter">
+          <DataField>JobFilter</DataField>
+        </Field>
+        <Field Name="JobLedgEntryFilterTxt">
+          <DataField>JobLedgEntryFilterTxt</DataField>
+        </Field>
+        <Field Name="JobLedgEntryFilter">
+          <DataField>JobLedgEntryFilter</DataField>
+        </Field>
+        <Field Name="No_Job">
+          <DataField>No_Job</DataField>
+        </Field>
+        <Field Name="Description_Job">
+          <DataField>Description_Job</DataField>
+        </Field>
+        <Field Name="EvalBookCode_JEB">
+          <DataField>EvalBookCode_JEB</DataField>
+        </Field>
+        <Field Name="Job_Evaluation_Book_Job_No_">
+          <DataField>Job_Evaluation_Book_Job_No_</DataField>
+        </Field>
+        <Field Name="EntryNo_JEE">
+          <DataField>EntryNo_JEE</DataField>
+        </Field>
+        <Field Name="PostingDate_JEE">
+          <DataField>PostingDate_JEE</DataField>
+        </Field>
+        <Field Name="DocNo_JEE">
+          <DataField>DocNo_JEE</DataField>
+        </Field>
+        <Field Name="No_JEE">
+          <DataField>No_JEE</DataField>
+        </Field>
+        <Field Name="EntryType_JEE">
+          <DataField>EntryType_JEE</DataField>
+        </Field>
+        <Field Name="SalesAmount">
+          <DataField>SalesAmount</DataField>
+        </Field>
+        <Field Name="SalesAmountFormat">
+          <DataField>SalesAmountFormat</DataField>
+        </Field>
+        <Field Name="UsageAmount">
+          <DataField>UsageAmount</DataField>
+        </Field>
+        <Field Name="UsageAmountFormat">
+          <DataField>UsageAmountFormat</DataField>
+        </Field>
+        <Field Name="ShareOfEarnings_JEE">
+          <DataField>ShareOfEarnings_JEE</DataField>
+        </Field>
+        <Field Name="ShareOfEarnings_JEEFormat">
+          <DataField>ShareOfEarnings_JEEFormat</DataField>
+        </Field>
+        <Field Name="WIP">
+          <DataField>WIP</DataField>
+        </Field>
+        <Field Name="WIPFormat">
+          <DataField>WIPFormat</DataField>
+        </Field>
+        <Field Name="Type_JEE">
+          <DataField>Type_JEE</DataField>
+        </Field>
+        <Field Name="JobNo_JEE">
+          <DataField>JobNo_JEE</DataField>
+        </Field>
+        <Field Name="EvalBookCode_JEE">
+          <DataField>EvalBookCode_JEE</DataField>
+        </Field>
+        <Field Name="Description_Job2">
+          <DataField>Description_Job2</DataField>
+        </Field>
+        <Field Name="No_Job2">
+          <DataField>No_Job2</DataField>
+        </Field>
+        <Field Name="GlobDim1Caption">
+          <DataField>GlobDim1Caption</DataField>
+        </Field>
+        <Field Name="GlobDim2Caption">
+          <DataField>GlobDim2Caption</DataField>
+        </Field>
+        <Field Name="EntryType_JPB">
+          <DataField>EntryType_JPB</DataField>
+        </Field>
+        <Field Name="GlobDim1_JPB">
+          <DataField>GlobDim1_JPB</DataField>
+        </Field>
+        <Field Name="GlobDim2_JPB">
+          <DataField>GlobDim2_JPB</DataField>
+        </Field>
+        <Field Name="PostingGrp_JPB">
+          <DataField>PostingGrp_JPB</DataField>
+        </Field>
+        <Field Name="Usage_JPB">
+          <DataField>Usage_JPB</DataField>
+        </Field>
+        <Field Name="Usage_JPBFormat">
+          <DataField>Usage_JPBFormat</DataField>
+        </Field>
+        <Field Name="Sales_JPB">
+          <DataField>Sales_JPB</DataField>
+        </Field>
+        <Field Name="Sales_JPBFormat">
+          <DataField>Sales_JPBFormat</DataField>
+        </Field>
+        <Field Name="PostingGroupType_JPB">
+          <DataField>PostingGroupType_JPB</DataField>
+        </Field>
+        <Field Name="TotalUsage">
+          <DataField>TotalUsage</DataField>
+        </Field>
+        <Field Name="TotalUsageFormat">
+          <DataField>TotalUsageFormat</DataField>
+        </Field>
+        <Field Name="TotalPriceTotal">
+          <DataField>TotalPriceTotal</DataField>
+        </Field>
+        <Field Name="TotalPriceTotalFormat">
+          <DataField>TotalPriceTotalFormat</DataField>
+        </Field>
+        <Field Name="TotalEarning">
+          <DataField>TotalEarning</DataField>
+        </Field>
+        <Field Name="TotalEarningFormat">
+          <DataField>TotalEarningFormat</DataField>
+        </Field>
+        <Field Name="TotalWIP">
+          <DataField>TotalWIP</DataField>
+        </Field>
+        <Field Name="TotalWIPFormat">
+          <DataField>TotalWIPFormat</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="MainTable">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>1.5cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.65cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.65cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.65cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.95cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.8cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.8cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.8cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.22222cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.22222cm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.846cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="EntryNoCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!EntryNo_JEECaption.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>28</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>0.15cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="EntryTypeCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!EntryType_JEECaption.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>27</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TypeCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!Type_JEECaption.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>26</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="NoCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!No_JEECaption.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>25</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="DocNoCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!DocNo_JEECaption.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>24</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="PostingDateCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!PostingDate_JEECaption.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>23</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.15cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="UsageCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!UsageLbl.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>22</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.3cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="SalesCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!SalesLbl.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>21</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.3cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="ShareOfEarningsCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!ShareOfEarnings_JEECaption.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>20</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.3cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="WIPCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!WIPLbl.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>19</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.3cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.45cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="JobNo">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!No_Job.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>18</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>0.15cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>2</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="JobDescription">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Description_Job.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>17</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>8</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.45cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="JobEvalBookCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!EvaluationBookLbl.Value</Value>
+                                  <Style>
+                                    <FontStyle>Italic</FontStyle>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>16</ZIndex>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>2</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="JobEvalBook">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!EvalBookCode_JEB.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>15</ZIndex>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>8</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.45cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="EntryNo">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!EntryNo_JEE.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>9</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>0.15cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="EntryType">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!EntryType_JEE.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>8</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Type">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Type_JEE.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>7</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="No">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!No_JEE.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>6</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="DocNo">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!DocNo_JEE.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>5</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="PostingDate">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!PostingDate_JEE.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>d</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>4</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.15cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="UsageAmount">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Code.BlankZero(Fields!UsageAmount.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!UsageAmountFormat.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>3</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.3cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Sales">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Code.BlankZero(Fields!SalesAmount.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!SalesAmountFormat.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>2</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.3cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="ShareOfEarnings">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Code.BlankZero(Fields!ShareOfEarnings_JEE.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!ShareOfEarnings_JEEFormat.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>1</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.3cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="WIP">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Code.BlankZero(Fields!WIP.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!WIPFormat.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.3cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
+                  <KeepTogether>true</KeepTogether>
+                </TablixMember>
+                <TablixMember>
+                  <Group Name="JobGroup">
+                    <GroupExpressions>
+                      <GroupExpression>=Fields!No_Job.Value</GroupExpression>
+                    </GroupExpressions>
+                  </Group>
+                  <TablixMembers>
+                    <TablixMember>
+                      <KeepWithGroup>After</KeepWithGroup>
+                      <KeepTogether>true</KeepTogether>
+                    </TablixMember>
+                    <TablixMember>
+                      <Group Name="EvalBookGroup">
+                        <GroupExpressions>
+                          <GroupExpression>=Fields!Job_Evaluation_Book_Job_No_.Value</GroupExpression>
+                          <GroupExpression>=Fields!EvalBookCode_JEB.Value</GroupExpression>
+                        </GroupExpressions>
+                      </Group>
+                      <TablixMembers>
+                        <TablixMember>
+                          <KeepWithGroup>After</KeepWithGroup>
+                          <KeepTogether>true</KeepTogether>
+                        </TablixMember>
+                        <TablixMember>
+                          <Group Name="Table1_Details_Group">
+                            <DataElementName>Detail</DataElementName>
+                          </Group>
+                          <TablixMembers>
+                            <TablixMember />
+                          </TablixMembers>
+                          <DataElementName>Detail_Collection</DataElementName>
+                          <DataElementOutput>Output</DataElementOutput>
+                          <KeepTogether>true</KeepTogether>
+                        </TablixMember>
+                      </TablixMembers>
+                    </TablixMember>
+                  </TablixMembers>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>DataSet_Result</DataSetName>
+            <Filters>
+              <Filter>
+                <FilterExpression>=Fields!No_Job.Value</FilterExpression>
+                <Operator>GreaterThan</Operator>
+                <FilterValues>
+                  <FilterValue>""</FilterValue>
+                </FilterValues>
+              </Filter>
+            </Filters>
+            <Top>3.49206cm</Top>
+            <Height>2.196cm</Height>
+            <Width>18.24444cm</Width>
+            <Style />
+          </Tablix>
+          <Textbox Name="JobLedgEntryFilters">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!JobLedgEntryFilterTxt.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.74992cm</Top>
+            <Height>0.423cm</Height>
+            <Width>18.15cm</Width>
+            <ZIndex>1</ZIndex>
+            <Visibility>
+              <Hidden>=Iif(First(Fields!JobLedgEntryFilter.Value)&gt;"",false,true)</Hidden>
+            </Visibility>
+            <DataElementOutput>NoOutput</DataElementOutput>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="JobFilters">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!JobFilterTxt.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.32692cm</Top>
+            <Height>0.423cm</Height>
+            <Width>18.15cm</Width>
+            <ZIndex>2</ZIndex>
+            <Visibility>
+              <Hidden>=Iif(First(Fields!JobFilter.Value)&gt;"",false,true)</Hidden>
+            </Visibility>
+            <DataElementOutput>NoOutput</DataElementOutput>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="PostingDocNoCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Parameters!DocNo_JEECaption.Value</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.48092cm</Top>
+            <Height>0.423cm</Height>
+            <Width>3.3cm</Width>
+            <ZIndex>3</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="PostingDocNo">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!PostingDocNo.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.48092cm</Top>
+            <Left>3.45cm</Left>
+            <Height>0.423cm</Height>
+            <Width>5.5cm</Width>
+            <ZIndex>4</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="PostingDateHdrCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Parameters!PostingDate_JEECaption.Value</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.05792cm</Top>
+            <Height>0.423cm</Height>
+            <Width>3.3cm</Width>
+            <ZIndex>5</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="PostingDateHdr">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!PostingDate.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <Format>d</Format>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.05792cm</Top>
+            <Left>3.45cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.65cm</Width>
+            <ZIndex>6</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="PostingMethodTextCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Parameters!PostingMethodLbl.Value</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.63492cm</Top>
+            <Height>0.423cm</Height>
+            <Width>3.3cm</Width>
+            <ZIndex>7</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="PostingMethodText">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!PostingMethodText.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.63492cm</Top>
+            <Left>3.45cm</Left>
+            <Height>0.423cm</Height>
+            <Width>5.5cm</Width>
+            <ZIndex>8</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Tablix Name="SummarizedInfo">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>1.5cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.90476cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.90476cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.53968cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.95cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.8cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.90476cm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.63492cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Header">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!SummarizedInfoLbl.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>17</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>0.15cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>7</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.846cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="EntryTypeSIHdr">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!EntryType_JEECaption.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>16</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>0.15cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="GlobDim1SIHdr">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!GlobDim1Caption.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>15</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="GlobDim2SIHdr">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!GlobDim2Caption.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>14</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="JobPostingGrpSIHdr">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!PostingGrp_JPBCaption.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>13</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="UsageSIHdr">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!UsageLbl.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>12</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="SalesSIHdr">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!SalesLbl.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>11</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.15cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="PostingGrpTypeSIHdr">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!PostingGroupTypeLbl.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>10</ZIndex>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.3cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.45cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="JobNoSI">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!No_Job2.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>9</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>0.15cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>2</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="DescJobSI">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Description_Job2.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>8</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>5</ColSpan>
+                        <rd:Selected>true</rd:Selected>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.45cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="EntryTypeSI">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!EntryType_JPB.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>6</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>0.15cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="GlobDim1SI">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!GlobDim1_JPB.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>5</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="GlobDim2SI">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!GlobDim2_JPB.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>4</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="JobPostingGrpTypeSIHdr">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!PostingGrp_JPB.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>3</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="UsageSI">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Code.BlankNeg(Fields!Usage_JPB.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!Usage_JPBFormat.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>2</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="SalesSI">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Code.BlankNeg(Fields!Sales_JPB.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!Sales_JPBFormat.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>1</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.15cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="PostingGrpTypeSI">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!PostingGroupType_JPB.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.3cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <Visibility>
+                    <Hidden>=Iif(Fields!No_Job2.Value&gt;"",false,true)</Hidden>
+                  </Visibility>
+                  <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
+                  <KeepTogether>true</KeepTogether>
+                </TablixMember>
+                <TablixMember>
+                  <Visibility>
+                    <Hidden>=Iif(Fields!No_Job2.Value&gt;"",false,true)</Hidden>
+                  </Visibility>
+                  <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
+                  <KeepTogether>true</KeepTogether>
+                </TablixMember>
+                <TablixMember>
+                  <Group Name="JobGrp">
+                    <GroupExpressions>
+                      <GroupExpression>=Fields!No_Job2.Value</GroupExpression>
+                    </GroupExpressions>
+                  </Group>
+                  <TablixMembers>
+                    <TablixMember>
+                      <KeepWithGroup>After</KeepWithGroup>
+                      <KeepTogether>true</KeepTogether>
+                    </TablixMember>
+                    <TablixMember>
+                      <Group Name="table2_Details_Group">
+                        <DataElementName>Detail</DataElementName>
+                      </Group>
+                      <TablixMembers>
+                        <TablixMember />
+                      </TablixMembers>
+                      <DataElementName>Detail_Collection</DataElementName>
+                      <DataElementOutput>Output</DataElementOutput>
+                      <KeepTogether>true</KeepTogether>
+                    </TablixMember>
+                  </TablixMembers>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>DataSet_Result</DataSetName>
+            <Filters>
+              <Filter>
+                <FilterExpression>=Fields!No_Job2.Value</FilterExpression>
+                <Operator>GreaterThan</Operator>
+                <FilterValues>
+                  <FilterValue>""</FilterValue>
+                </FilterValues>
+              </Filter>
+            </Filters>
+            <Top>6.03175cm</Top>
+            <Height>2.38092cm</Height>
+            <Width>13.50396cm</Width>
+            <ZIndex>9</ZIndex>
+            <Style />
+          </Tablix>
+          <Tablix Name="Totals">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>1.8cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.8cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.22222cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.22222cm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.63492cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="UsageTtl">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Code.BlankZero(LAST(Fields!TotalUsage.Value))</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Format>=LAST(Fields!TotalUsageFormat.Value)</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>3</ZIndex>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="SalesTtl">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Code.BlankZero(LAST(Fields!TotalPriceTotal.Value))</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Format>=LAST(Fields!TotalPriceTotalFormat.Value)</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>2</ZIndex>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="EarningsTtl">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Code.BlankZero(LAST(Fields!TotalEarning.Value))</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Format>=LAST(Fields!TotalEarningFormat.Value)</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>1</ZIndex>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="WIPTtl">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Code.BlankZero(LAST(Fields!TotalWIP.Value))</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Format>=LAST(Fields!TotalWIPFormat.Value)</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <KeepWithGroup>Before</KeepWithGroup>
+                  <KeepTogether>true</KeepTogether>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <Top>9.20635cm</Top>
+            <Left>10.15873cm</Left>
+            <Height>0.63492cm</Height>
+            <Width>8.04444cm</Width>
+            <ZIndex>10</ZIndex>
+            <Style />
+          </Tablix>
+          <Textbox Name="DetInfo">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Parameters!DetInfoLbl.Value</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Height>0.423cm</Height>
+            <Width>12.38095cm</Width>
+            <ZIndex>11</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+        </ReportItems>
+        <Height>9.84127cm</Height>
+        <Style />
+      </Body>
+      <Width>18.30793cm</Width>
+      <Page>
+        <PageHeader>
+          <Height>1.5873cm</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="PageCaption">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Parameters!PageCaptionLbl.Value</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.423cm</Top>
+              <Left>16.95cm</Left>
+              <Height>0.423cm</Height>
+              <Width>0.75cm</Width>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="ReportCaption">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Parameters!ReportCaptionLbl.Value</Value>
+                      <Style>
+                        <FontSize>8pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Height>0.423cm</Height>
+              <Width>7.5cm</Width>
+              <ZIndex>1</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="Company">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=First(Fields!COMPANYNAME.Value, "DataSet_Result")</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.423cm</Top>
+              <Height>0.423cm</Height>
+              <Width>7.5cm</Width>
+              <ZIndex>2</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="Date">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Globals!ExecutionTime</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                        <Format>g</Format>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Left>15cm</Left>
+              <Height>0.423cm</Height>
+              <Width>3.15cm</Width>
+              <ZIndex>3</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="User">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=User!UserID</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.846cm</Top>
+              <Left>14.9cm</Left>
+              <Height>0.423cm</Height>
+              <Width>3.25cm</Width>
+              <ZIndex>4</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="PageNumber">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Globals!PageNumber</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.423cm</Top>
+              <Left>17.7cm</Left>
+              <Height>0.423cm</Height>
+              <Width>0.45cm</Width>
+              <ZIndex>5</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+          </ReportItems>
+          <Style />
+        </PageHeader>
+        <PageHeight>29.7cm</PageHeight>
+        <PageWidth>21cm</PageWidth>
+        <LeftMargin>1.5cm</LeftMargin>
+        <TopMargin>2cm</TopMargin>
+        <BottomMargin>2cm</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="EntryNo_JEECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>EntryNo_JEECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>EntryNo_JEECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PostingDate_JEECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PostingDate_JEECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PostingDate_JEECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="DocNo_JEECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>DocNo_JEECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>DocNo_JEECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="No_JEECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>No_JEECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>No_JEECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="EntryType_JEECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>EntryType_JEECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>EntryType_JEECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="ShareOfEarnings_JEECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>ShareOfEarnings_JEECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>ShareOfEarnings_JEECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Type_JEECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Type_JEECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Type_JEECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PostingGrp_JPBCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PostingGrp_JPBCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PostingGrp_JPBCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="ReportCaptionLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>ReportCaptionLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>ReportCaptionLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PageCaptionLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PageCaptionLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PageCaptionLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="DetInfoLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>DetInfoLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>DetInfoLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PostingMethodLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PostingMethodLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PostingMethodLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="UsageLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>UsageLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>UsageLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="SalesLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>SalesLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>SalesLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="EvaluationBookLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>EvaluationBookLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>EvaluationBookLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="SummarizedInfoLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>SummarizedInfoLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>SummarizedInfoLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="WIPLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>WIPLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>WIPLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PostingGroupTypeLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PostingGroupTypeLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PostingGroupTypeLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="JobPostingGrpLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>JobPostingGrpLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>JobPostingGrpLbl</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>19</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>EntryNo_JEECaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>PostingDate_JEECaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>DocNo_JEECaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>No_JEECaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>EntryType_JEECaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>5</RowIndex>
+          <ParameterName>ShareOfEarnings_JEECaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>6</RowIndex>
+          <ParameterName>Type_JEECaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>7</RowIndex>
+          <ParameterName>PostingGrp_JPBCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>8</RowIndex>
+          <ParameterName>ReportCaptionLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>9</RowIndex>
+          <ParameterName>PageCaptionLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>10</RowIndex>
+          <ParameterName>DetInfoLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>11</RowIndex>
+          <ParameterName>PostingMethodLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>12</RowIndex>
+          <ParameterName>UsageLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>13</RowIndex>
+          <ParameterName>SalesLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>14</RowIndex>
+          <ParameterName>EvaluationBookLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>15</RowIndex>
+          <ParameterName>SummarizedInfoLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>16</RowIndex>
+          <ParameterName>WIPLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>17</RowIndex>
+          <ParameterName>PostingGroupTypeLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>18</RowIndex>
+          <ParameterName>JobPostingGrpLbl</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

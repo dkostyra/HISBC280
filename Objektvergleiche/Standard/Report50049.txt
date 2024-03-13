@@ -1,0 +1,272 @@
+OBJECT Report 50049 Create My Object versions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.02.21;
+    Time=16:31:59;
+    Modified=Yes;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+    OnPreReport=VAR
+                  MyLocalVersions@50000 : Record 50003;
+                BEGIN
+                  f.OPEN('################################################################1#');
+                  f.UPDATE(1,'DELETING VERSIONS');
+                  MyLocalVersions.SETFILTER(ID,'<>%1',0);
+                  MyLocalVersions.DELETEALL;
+                END;
+
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;My Object Table     ;
+               DataItemTable=Table50004;
+               OnAfterGetRecord=VAR
+                                  MyVersionText@50000 : Text[250];
+                                  NoOfSubStr@50001 : Integer;
+                                  i@50002 : Integer;
+                                  MyChr@50003 : Char;
+                                  MyLocalObjectTable@50004 : Record 50004;
+                                  MyLocalVersions@50005 : Record 50003;
+                                  MyCurrentVersions@50006 : Record 50003;
+                                  LicPerm@50007 : Record 2000000043;
+                                BEGIN
+                                  IF "My Object Table"."Version List" = '' THEN
+                                    CurrReport.SKIP;
+                                  f.UPDATE(1,"My Object Table".Name);
+                                  MyVersionText := "My Object Table"."Version List";
+                                  NoOfSubStr := 1;
+                                  EVALUATE(MyChr,',');
+                                  FOR i := 1 TO STRLEN(MyVersionText) DO BEGIN
+                                    IF MyVersionText[i] = MyChr THEN
+                                      NoOfSubStr +=1;
+                                  END;
+                                  IF NoOfSubStr = 1 THEN
+                                    InsertRecord("My Object Table",MyVersionText)
+                                  ELSE BEGIN
+                                    FOR i := 1 TO NoOfSubStr DO BEGIN
+                                      InsertRecord("My Object Table",SELECTSTR(i,MyVersionText));
+                                    END;
+                                  END;
+                                  MyLocalObjectTable.RESET;
+                                  MyLocalObjectTable.SETRANGE(Type,Type);
+                                  MyLocalObjectTable.SETRANGE(ID,ID);
+                                  MyLocalObjectTable.SETFILTER(Database,'<>%1',Database);
+                                  IF MyLocalObjectTable.FINDFIRST THEN BEGIN
+                                    "My Object Table".Present := TRUE;
+                                    "My Object Table".MODIFY;
+                                  END;
+                                  CASE "My Object Table".Type OF
+                                    1:
+                                      LicPerm.SETRANGE( "Object Type",LicPerm."Object Type"::Table);
+                                    8:
+                                      LicPerm.SETRANGE( "Object Type",LicPerm."Object Type"::Page);
+                                    3:
+                                      LicPerm.SETRANGE( "Object Type",LicPerm."Object Type"::Report);
+                                    5:
+                                      LicPerm.SETRANGE( "Object Type",LicPerm."Object Type"::Codeunit);
+                                    9:
+                                      LicPerm.SETRANGE( "Object Type",LicPerm."Object Type"::Query);
+                                    7:
+                                      LicPerm.SETRANGE( "Object Type",LicPerm."Object Type"::MenuSuite);
+                                    6:
+                                      LicPerm.SETRANGE( "Object Type",LicPerm."Object Type"::XMLport);
+                                  END; //CASE
+                                  LicPerm.SETRANGE("Object Number","My Object Table".ID);
+                                  LicPerm.SETFILTER("Read Permission",'<>%1',LicPerm."Read Permission"::" ");
+                                  IF LicPerm.FINDFIRST THEN BEGIN
+                                    "My Object Table".Licensed := TRUE;
+                                    "My Object Table".MODIFY;
+                                  END;
+                                END;
+
+               OnPostDataItem=VAR
+                                MyLocalVersions@50000 : Record 50003;
+                                MyCurrentVersions@50001 : Record 50003;
+                                MyLocalObjects@50002 : Record 50004;
+                                MissingText@50003 : Text[250];
+                                bEqual@50004 : Boolean;
+                                UnknownText@50005 : Text[250];
+                                KnownText@50006 : Text[250];
+                              BEGIN
+
+                                f.UPDATE(1,'UPDATING VERSIONS');
+                                IF MyCurrentVersions.FINDSET(TRUE) THEN REPEAT
+                                  MyLocalVersions.RESET;
+                                  MyLocalVersions.SETRANGE(Type,MyCurrentVersions.Type);
+                                  MyLocalVersions.SETRANGE(ID,MyCurrentVersions.ID);
+                                  MyLocalVersions.SETRANGE(Version,MyCurrentVersions.Version);
+                                  MyLocalVersions.SETFILTER(DBName,'<>%1',MyCurrentVersions.DBName);
+                                  IF MyLocalVersions.FINDFIRST THEN BEGIN
+                                    MyCurrentVersions.Present := TRUE;
+                                    MyCurrentVersions.MODIFY;
+                                  END;
+                                UNTIL MyCurrentVersions.NEXT = 0;
+                                f.UPDATE(1,'UPDATING OBJECTS');
+                                IF MyLocalObjects.FINDSET(TRUE) THEN REPEAT
+                                  MissingText := '';
+                                  UnknownText := '';
+                                  KnownText := '';
+
+                                  MyLocalVersions.RESET;
+                                  MyLocalVersions.SETRANGE(Type,MyLocalObjects.Type);
+                                  MyLocalVersions.SETRANGE(ID,MyLocalObjects.ID);
+                                  MyLocalVersions.SETFILTER(DBName,'%1',MyLocalObjects.Database);
+                                  IF MyLocalVersions.FINDFIRST THEN REPEAT
+
+                                    MyCurrentVersions.RESET;
+                                    MyCurrentVersions.SETRANGE(Type,MyLocalVersions.Type);
+                                    MyCurrentVersions.SETRANGE(ID,MyLocalVersions.ID);
+                                    MyCurrentVersions.SETRANGE(Version,MyLocalVersions.Version);
+                                    MyCurrentVersions.SETFILTER(DBName,'<>%1',MyLocalVersions.DBName);
+                                    IF NOT MyCurrentVersions.FINDFIRST THEN BEGIN
+                                      IF MissingText = '' THEN
+                                        MissingText := MyLocalVersions.Version
+                                      ELSE
+                                        MissingText := MissingText + ',' + MyLocalVersions.Version;
+                                    END;
+                                    MyCurrentVersions.SETRANGE(ID);
+                                    MyCurrentVersions.SETRANGE(Type);
+                                    IF NOT MyCurrentVersions.FINDFIRST THEN BEGIN
+                                      IF UnknownText = '' THEN
+                                        UnknownText := MyLocalVersions.Version
+                                      ELSE
+                                        UnknownText := UnknownText + ',' + MyLocalVersions.Version;
+                                    END ELSE BEGIN
+                                      IF KnownText = '' THEN
+                                        KnownText := MyLocalVersions.Version
+                                      ELSE
+                                        KnownText := KnownText + ',' + MyLocalVersions.Version;
+                                    END;
+                                    IF MyLocalObjects.Licensed THEN BEGIN
+                                      IF MyLocalObjects.Present THEN BEGIN
+                                        MyCurrentVersions.RESET;
+                                        MyCurrentVersions.SETRANGE(Type,0);
+                                        MyCurrentVersions.SETRANGE(ID,0);
+                                        MyCurrentVersions.SETRANGE(DBName,MyLocalObjects.Database);
+                                        MyCurrentVersions.SETRANGE(Version,MyLocalVersions.Version);
+                                        MyCurrentVersions.SETRANGE(Action,MyCurrentVersions.Action::Merge);
+
+                                        IF MyCurrentVersions.FINDFIRST THEN
+                                          MyLocalObjects."Version Action" := MyLocalVersions."Version Action"::Merge
+                                        ELSE
+                                          IF MyLocalObjects."Version Action" <> MyLocalObjects."Version Action"::Merge THEN
+                                            MyLocalObjects."Version Action" := MyLocalVersions."Version Action"::Skip;
+                                      END ELSE BEGIN
+                                        MyCurrentVersions.RESET;
+                                        MyCurrentVersions.SETRANGE(Type,0);
+                                        MyCurrentVersions.SETRANGE(ID,0);
+                                        MyCurrentVersions.SETRANGE(DBName,MyLocalObjects.Database);
+                                        MyCurrentVersions.SETRANGE(Version,MyLocalVersions.Version);
+                                        MyCurrentVersions.SETRANGE(Action,MyCurrentVersions.Action::Merge);
+                                        IF MyCurrentVersions.FINDFIRST THEN
+                                          MyLocalObjects."Version Action" := MyLocalObjects."Version Action"::Keep
+                                        ELSE
+                                          IF MyLocalObjects."Version Action" <> MyLocalObjects."Version Action"::Keep THEN
+                                            MyLocalObjects."Version Action" := MyLocalObjects."Version Action"::Skip;
+                                        MyLocalObjects.MODIFY;
+                                      END;
+                                    END ELSE BEGIN
+                                      MyLocalObjects."Version Action" := MyLocalObjects."Version Action"::Skip;
+                                      MyLocalObjects.MODIFY;
+                                    END;
+                                  UNTIL MyLocalVersions.NEXT = 0;
+
+                                  bEqual := TRUE;
+                                  MyCurrentVersions.RESET;
+                                  MyCurrentVersions.SETRANGE(Type,MyLocalObjects.Type);
+                                  MyCurrentVersions.SETRANGE(ID,MyLocalObjects.ID);
+                                  MyCurrentVersions.SETRANGE(DBName,MyLocalObjects.Database);
+                                  IF MyCurrentVersions.FINDSET THEN REPEAT
+                                    MyLocalVersions.RESET;
+                                    MyLocalVersions.SETRANGE(Type,MyLocalObjects.Type);
+                                    MyLocalVersions.SETRANGE(ID,MyLocalObjects.ID);
+                                    MyLocalVersions.SETRANGE(Version,MyCurrentVersions.Version);
+                                    MyLocalVersions.SETFILTER(DBName,'<>%1',MyCurrentVersions.DBName);
+                                    IF NOT MyLocalVersions.FINDFIRST THEN
+                                      bEqual := FALSE
+                                    ELSE BEGIN
+                                      //MyLocalVersions.CALCFIELDS("Object Name");
+                                      //MyCurrentVersions.CALCFIELDS("Object Name");
+                                      IF MyLocalVersions."Object Name" <> MyCurrentVersions."Object Name" THEN BEGIN
+                                        MyCurrentVersions.Conflict := TRUE;
+                                        MyCurrentVersions.MODIFY;
+                                        MyLocalVersions.Conflict := TRUE;
+                                        MyLocalVersions.MODIFY;
+                                      END;
+                                    END;
+                                  UNTIL MyCurrentVersions.NEXT = 0;
+
+                                  MyLocalObjects."Unknown Version" := UnknownText;
+                                  MyLocalObjects."Missing Version" := MissingText;
+                                  MyLocalObjects."Known Version" := KnownText;
+                                  MyLocalObjects."Same Version" := bEqual;
+                                  MyLocalObjects.MODIFY;
+                                UNTIL MyLocalObjects.NEXT = 0;
+
+                                f.CLOSE;
+                              END;
+
+               ReqFilterFields=Database,Type,ID }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      f@50000 : Dialog;
+
+    LOCAL PROCEDURE InsertRecord@50000(pObject@50000 : Record 50004;pVersion@50001 : Text[100]);
+    VAR
+      rVersion@50002 : Record 50003;
+      tDelStr@50003 : Text;
+    BEGIN
+      tDelStr := '1234567890._#^=)(-';
+      rVersion.SETRANGE(DBName,pObject.Database);
+      rVersion.SETRANGE(Version,DELCHR(pVersion,'=',tDelStr));
+      rVersion.SETRANGE(Type,0);
+      rVersion.SETRANGE(ID,0);
+      IF NOT rVersion.FINDFIRST THEN BEGIN
+        rVersion.INIT;
+        rVersion.DBName := pObject.Database;
+        rVersion.Version := DELCHR(pVersion,'=',tDelStr);
+        IF NOT rVersion.INSERT THEN
+          rVersion.MODIFY;
+      END;
+
+
+      rVersion.RESET;
+      rVersion.INIT;
+      rVersion.DBName := pObject.Database;
+      rVersion.Type := pObject.Type;
+      rVersion.ID := pObject.ID;
+      rVersion.Version := DELCHR(pVersion,'=',tDelStr);
+      rVersion."Full Version":= pObject."Version List";
+      rVersion."Object Name" := pObject.Name;
+      IF NOT rVersion.INSERT THEN
+        rVersion.MODIFY;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

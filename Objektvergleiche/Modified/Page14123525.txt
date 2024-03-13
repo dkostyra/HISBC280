@@ -1,0 +1,95 @@
+OBJECT Page 14123525 ES Comments
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bemerkungen;
+               ENU=Comments];
+    ApplicationArea=#All;
+    SourceTable=Table14123524;
+    PopulateAllFields=Yes;
+    PageType=List;
+    AutoSplitKey=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520015;1 ;ActionGroup;
+                      CaptionML=[DEU=Be&merkung;
+                                 ENU=&Comment] }
+      { 1240520016;2 ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Quelle anzeigen;
+                                 ENU=Show Source];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SourceDocLine;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowRecord;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Text;
+                ImplicitType=Text250 }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Created By User";
+                ImplicitType=Code50 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Created Date Time";
+                ImplicitType=DateTime }
+
+    { 1240520007;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Created Manually";
+                ImplicitType=Boolean }
+
+    { 1240520001;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Modified By User";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 1240520003;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Modified Date Time";
+                Visible=FALSE;
+                ImplicitType=DateTime }
+
+    { 1240520005;2;Field  ;
+                CaptionML=[DEU=Referenz;
+                           ENU=Reference];
+                ApplicationArea=#ALL;
+                SourceExpr=ShowRecordReference;
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

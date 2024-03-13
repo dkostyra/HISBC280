@@ -1,0 +1,70 @@
+OBJECT Table 5056439 Terminal Record Type Mapping/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.05.16;
+    Time=14:43:18;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Terminal Satzart Zuordnung;
+               ENU=Terminal Record Type Mapping];
+    Description=GrTermRecTypeMap;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Terminal No.        ;Code10        ;CaptionML=[DEU=Terminalnr.;
+                                                              ENU=Terminal No.] }
+    { 2   ;   ;Record Type         ;Code2         ;CaptionML=[DEU=Satzart;
+                                                              ENU=Record Type] }
+    { 3   ;   ;Terminal Entry      ;Code10        ;CaptionML=[DEU=Terminaleingabe;
+                                                              ENU=Terminal Entry] }
+    { 4   ;   ;Terminal Entry Length;Integer      ;CaptionML=[DEU=Terminal Eingabe L„nge;
+                                                              ENU=Terminal Entry Length] }
+    { 5   ;   ;Org-Form            ;Option        ;CaptionML=[DEU=Organisationsform;
+                                                              ENU=Org-Form];
+                                                   OptionCaptionML=[DEU=Alle,Personal,Kostenstelle,Abteilung,T„tigkeit,Firma,Abrechnungskreis,Gruppe 1,Gruppe 2,Gruppe 3,Zeitobjekt;
+                                                                    ENU=All,Employee,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object];
+                                                   OptionString=All,Employee,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object }
+    { 6   ;   ;Org-Value from      ;Code20        ;CaptionML=[DEU=Organisationswert von;
+                                                              ENU=Org-Value from] }
+    { 7   ;   ;Org-Value to        ;Code20        ;CaptionML=[DEU=Organisationswert bis;
+                                                              ENU=Org-Value to] }
+    { 8   ;   ;Org-Group No.       ;Code20        ;CaptionML=[DEU=Organisationsgruppennr.;
+                                                              ENU=Org-Group No.] }
+    { 9   ;   ;Org-Form NOT        ;Boolean       ;CaptionML=[DEU=Organisationsform NOT;
+                                                              ENU=Org-Form NOT] }
+    { 10  ;   ;Record Type Result  ;Code2         ;CaptionML=[DEU=Satzart Ergebnis;
+                                                              ENU=Record Type Result] }
+    { 11  ;   ;Terminal Entry Result;Code10       ;CaptionML=[DEU=Terminaleingabe Ergebnis;
+                                                              ENU=Terminal Entry Result] }
+    { 12  ;   ;Clockings sequential;Boolean       ;CaptionML=[DEU=Buchungen sequentiell;
+                                                              ENU=Clockings sequentiell] }
+    { 13  ;   ;Clockings sequential/Break;Boolean ;CaptionML=[DEU=Buchungen sequentiell/Pause;
+                                                              ENU=Clockings sequential/Break] }
+    { 14  ;   ;Clockings sequential/Access;Boolean;CaptionML=[DEU=Buchungen sequentiell/Zugang;
+                                                              ENU=Clockings sequential/Access] }
+    { 20  ;   ;If Last Clocking    ;Code2         ;CaptionML=[DEU=Wenn letzte Buchung;
+                                                              ENU=If Last Clocking] }
+    { 21  ;   ;Then Additional Record Type;Code2  ;CaptionML=[DEU=Dann zus„tzliche Satzart;
+                                                              ENU=Then Additional Record Type] }
+    { 22  ;   ;Then Additional Terminal Entry;Code10;
+                                                   CaptionML=[DEU=Dann zus„tzliche Terminaleingabe;
+                                                              ENU=Then Additional Terminal Entry] }
+  }
+  KEYS
+  {
+    {    ;Terminal No.,Record Type,Terminal Entry ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,70 @@
+OBJECT Codeunit 50062 Ext. Item Jnl.-Post Batch
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      UpdateShelfQst@50000 : TextConst 'DEU=Mîchten Sie die Regalnr. (Vorgabe Lagerplatz) fÅr Artikel %1 von %2 auf %3 Ñndern?;ENU=Do you want to update Shelf No. (Default Bin) of Item %1 from %2 to %3?';
+
+    [EventSubscriber(Codeunit,23,OnAfterPostWhseJnlLine)]
+    LOCAL PROCEDURE UpdateShelfAfterPostWhseJnlLine@50001(ItemJournalLine@50000 : Record 83;CommitIsSuppressed@50001 : Boolean);
+    VAR
+      InventorySetupLoc@50003 : Record 313;
+      ItemLoc@50002 : Record 27;
+      BinContent@50004 : Record 7302;
+    BEGIN
+      IF ItemJournalLine."Entry Type" <> ItemJournalLine."Entry Type"::Transfer THEN BEGIN
+        EXIT;
+      END;
+
+      IF ItemLoc.GET(ItemJournalLine."Item No.") THEN BEGIN
+        InventorySetupLoc.GET();
+        IF (InventorySetupLoc."Update Shelf No.") AND
+            (ItemLoc."Shelf No." <> ItemJournalLine."New Bin Code") AND
+            (ItemJournalLine."New Bin Code" <> '')
+        THEN BEGIN
+          IF STRPOS(ItemJournalLine."New Bin Code",InventorySetupLoc."Location Filter Shelf Update") = 0 THEN BEGIN
+            //IF CONFIRM(UpdateShelfQst,TRUE,ItemLoc."No.",ItemLoc."Shelf No.",ItemJournalLine."New Bin Code") THEN BEGIN
+              ItemLoc."Shelf No." := ItemJournalLine."New Bin Code";
+              ItemLoc.MODIFY(FALSE);
+              BinContent.GET(ItemJournalLine."New Bin Code");
+              BinContent.Default := TRUE;
+              BinContent.MODIFY;
+              IF BinContent.GET(ItemJournalLine."Bin Code") THEN BEGIN
+                BinContent.Default := FALSE;
+                BinContent.MODIFY;
+              END;
+          END;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS066  2020-04-02  DAKO    100052905    Update Shelf No. with New Bin Code
+      002 HIS066  2020-05-13  DAKO    100052905    Check New Bin Code - not New Location code
+      003 HIS     2022-08-31  DAKO    HIS          Set default Bin Content to new Bin
+
+      // Note by STW: a question during the posting process my lead to long locks.
+      --> HIS.DAKO: No question necessary because of Setup, commented out.
+    }
+    END.
+  }
+}
+

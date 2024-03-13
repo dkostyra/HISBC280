@@ -1,0 +1,276 @@
+OBJECT Table 5048885 Commission Journal Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.06.19;
+    Time=01:00:00;
+    Version List=ZPE14.00.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               ComJnlTemplate.GET("Journal Template Name");
+               ComJnlBatch.GET("Journal Template Name","Journal Batch Name");
+             END;
+
+    CaptionML=[DEU=Prov. Buch.-Blattzeile;
+               ENU=Commission Journal Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Journal Template Name;Code10       ;TableRelation="Commission Journal Template";
+                                                   CaptionML=[DEU=Buch.-Blatt Vorlagenname;
+                                                              ENU=Journal Template Name] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=VerkÑufercode;
+                                                              ENU=Salesperson Code] }
+    { 4   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 5   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Rechnung (Verkauf),Gutschrift (Verkauf);
+                                                                    ENU=Invoice (Sales),Credit Memo (Sales)];
+                                                   OptionString=Invoice (Sales),Credit Memo (Sales);
+                                                   Editable=No }
+    { 6   ;   ;Document No.        ;Code20        ;TableRelation=IF (Document Type=CONST("Invoice (Sales)")) "Sales Invoice Header"
+                                                                 ELSE IF (Document Type=CONST("Credit Memo (Sales)")) "Sales Cr.Memo Header";
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   Editable=No }
+    { 7   ;   ;Document Line No.   ;Integer       ;CaptionML=[DEU=Belegzeilennummer;
+                                                              ENU=Document Line No.];
+                                                   Editable=No }
+    { 8   ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date];
+                                                   Editable=No }
+    { 10  ;   ;Posting Description ;Text100       ;CaptionML=[DEU=Buchungsbeschreibung;
+                                                              ENU=Posting Description] }
+    { 11  ;   ;Currency Code       ;Code10        ;CaptionML=[DEU=WÑhrungscode;
+                                                              ENU=Currency Code];
+                                                   Editable=No }
+    { 12  ;   ;Currency Factor     ;Decimal       ;CaptionML=[DEU=WÑhrungsfaktor;
+                                                              ENU=Currency Factor];
+                                                   DecimalPlaces=4:4;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 13  ;   ;Commission %        ;Decimal       ;OnValidate=BEGIN
+                                                                "Commission Amount (LCY)" := ROUND("Commission Base Amount (LCY)" * "Commission %" / 100);
+                                                              END;
+
+                                                   CaptionML=[DEU=Provision %;
+                                                              ENU=Commission %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 15  ;   ;Commission Base Amount (LCY);Decimal;
+                                                   CaptionML=[DEU=Provisionsbasisbetrag (MW);
+                                                              ENU=Commission Base Amount (LCY)];
+                                                   Editable=No }
+    { 17  ;   ;Commission Amount (LCY);Decimal    ;OnValidate=BEGIN
+                                                                IF "Commission Base Amount (LCY)" <> 0 THEN BEGIN
+                                                                  VALIDATE("Commission %", ROUND(100 * "Commission Amount (LCY)" / "Commission Base Amount (LCY)", 0.00001) );
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Provision Betrag (MW);
+                                                              ENU=Commission Amount (LCY)] }
+    { 25  ;   ;Recurring Method    ;Option        ;CaptionML=[DEU=Wiederholungsart;
+                                                              ENU=Recurring Method];
+                                                   OptionCaptionML=[DEU=,Fix,Variabel;
+                                                                    ENU=,Fixed,Variable];
+                                                   OptionString=,Fix,Variabel;
+                                                   BlankZero=Yes }
+    { 26  ;   ;Expiration Date     ;Date          ;CaptionML=[DEU=Ablaufdatum;
+                                                              ENU=Expiration Date] }
+    { 27  ;   ;Recurring Frequency ;Code20        ;CaptionML=[DEU=Wiederholungsrate;
+                                                              ENU=Recurring Frequency];
+                                                   DateFormula=Yes }
+    { 30  ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Sachkonto,Artikel,Ressource,WG/Anlage,Zu-/Abschlag (Artikel)";
+                                                                    ENU=" ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)"];
+                                                   OptionString=[ ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)];
+                                                   Editable=No }
+    { 31  ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(" ")) "Standard Text"
+                                                                 ELSE IF (Type=CONST(G/L Account)) "G/L Account" WHERE (Direct in Sales=CONST(Yes))
+                                                                 ELSE IF (Type=CONST(Item)) Item
+                                                                 ELSE IF (Type=CONST(Resource)) Resource
+                                                                 ELSE IF (Type=CONST(Fixed Asset)) "Fixed Asset"
+                                                                 ELSE IF (Type=CONST("Charge (Item)")) "Item Charge";
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 35  ;   ;Customer No.        ;Code20        ;TableRelation=Customer WHERE (No.=FIELD(Customer No.));
+                                                   CaptionML=[DEU=Debitornr.;
+                                                              ENU=Customer No.];
+                                                   Editable=No }
+    { 40  ;   ;Customer Commission Group;Code10   ;TableRelation="Customer Commission Group";
+                                                   CaptionML=[DEU=Debitorenprovisionsgruppencode;
+                                                              ENU=Customer Commission Group];
+                                                   Editable=No }
+    { 41  ;   ;Product Commission Group;Code10    ;TableRelation="Product Commission Group";
+                                                   CaptionML=[DEU=Produktprovisionsgruppencode;
+                                                              ENU=Product Commission Group];
+                                                   Editable=No }
+    { 43  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Shortcutdimensionscode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 44  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Shortcutdimensionscode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   CaptionClass='1,2,2' }
+    { 46  ;   ;Journal Batch Name  ;Code10        ;TableRelation="Commission Journal Batch".Name WHERE (Journal Template Name=FIELD(Journal Template Name));
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Buch.-Blatt Name;
+                                                              ENU=Journal Batch Name] }
+    { 47  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code] }
+    { 48  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code] }
+    { 49  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
+                                                   CaptionML=[DEU=GeschÑftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group] }
+    { 50  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
+                                                   CaptionML=[DEU=Produktbuchungsgruppe;
+                                                              ENU=Gen. Prod. Posting Group] }
+    { 60  ;   ;Correction          ;Boolean       ;CaptionML=[DEU=Storno;
+                                                              ENU=Correction];
+                                                   Editable=No }
+    { 61  ;   ;Correction Entry No.;Integer       ;TableRelation="Commission Entry";
+                                                   CaptionML=[DEU=Storniert Lfd. Nr.;
+                                                              ENU=Correction Entry No.];
+                                                   Editable=No }
+    { 65  ;   ;Commission Base     ;Option        ;OnValidate=BEGIN
+                                                                CASE "Commission Base" OF
+                                                                  "Commission Base"::" ":
+                                                                    BEGIN
+                                                                      "Commission Base Amount (LCY)" := 0;
+                                                                    END;
+                                                                  "Commission Base"::"Amount excl. VAT":
+                                                                    BEGIN
+                                                                      "Commission Base Amount (LCY)" := "Doc.-Line Amt. (LCY)";
+                                                                    END;
+                                                                  "Commission Base"::Profit:
+                                                                    BEGIN
+                                                                      "Commission Base Amount (LCY)" := "Doc.-Line Profit (LCY)";
+                                                                    END;
+                                                                  "Commission Base"::"Adj. Profit":
+                                                                    BEGIN
+                                                                      "Commission Base Amount (LCY)" := "Doc.-Line Adj. Profit (LCY)";
+                                                                    END;
+                                                                  "Commission Base"::"Amount incl. VAT":
+                                                                    BEGIN
+                                                                      "Commission Base Amount (LCY)" := "Doc.-Line Amt. Inc. VAT (LCY)";
+                                                                    END;
+                                                                END;
+                                                                VALIDATE("Commission %");
+                                                              END;
+
+                                                   CaptionML=[DEU=Berechnungsbasis;
+                                                              ENU=Commission Base];
+                                                   OptionCaptionML=[DEU=" ,Nettoumsatz,Urspr. Deckungsbeitrag,Reg. Deckungsbeitrag,Bruttoumsatz";
+                                                                    ENU=" ,Amount excl. VAT,Profit,Adj. Profit,Amount incl. VAT"];
+                                                   OptionString=[ ,Amount excl. VAT,Profit,Adj. Profit,Amount incl. VAT] }
+    { 66  ;   ;Doc.-Line Amt. Inc. VAT (LCY);Decimal;
+                                                   CaptionML=[DEU=Belegzeile Bruttobetrag (MW);
+                                                              ENU=Doc.-Line Amt. Inc. VAT (LCY)];
+                                                   Editable=No }
+    { 67  ;   ;Doc.-Line Amt. (LCY);Decimal       ;CaptionML=[DEU=Belegzeile Nettobetrag (MW);
+                                                              ENU=Doc.-Line Amt. (LCY)];
+                                                   Editable=No }
+    { 68  ;   ;Doc.-Line Cost (LCY);Decimal       ;CaptionML=[DEU=Belegzeile Urspr. Einst.-Betrag (MW);
+                                                              ENU=Doc.-Line Cost (LCY)];
+                                                   Editable=No }
+    { 69  ;   ;Doc.-Line Adj. Cost (LCY);Decimal  ;CaptionML=[DEU=Belegzeile Reg. Einst.-Betrag (MW);
+                                                              ENU=Doc.-Line Adj. Cost (LCY)];
+                                                   Editable=No }
+    { 70  ;   ;Doc.-Line Profit (LCY);Decimal     ;CaptionML=[DEU=Belegzeile Urspr. DB (MW);
+                                                              ENU=Doc.-Line Profit (LCY)];
+                                                   Editable=No }
+    { 71  ;   ;Doc.-Line Adj. Profit (LCY);Decimal;CaptionML=[DEU=Belegzeile Reg. DB (MW);
+                                                              ENU=Doc.-Line Adj. Profit (LCY)];
+                                                   Editable=No }
+    { 75  ;   ;Calculation For     ;Option        ;CaptionML=[DEU=Abrechnung FÅr;
+                                                              ENU=Calculation For];
+                                                   OptionCaptionML=[DEU=VerkÑufer,2. VerkÑufer;
+                                                                    ENU=Salesperson,2. Salesperson];
+                                                   OptionString=Salesperson,2. Salesperson;
+                                                   Editable=No }
+    { 80  ;   ;Count of valid Comm.-Rates;Integer ;CaptionML=[DEU=Anzahl gÅltige Prov.-SÑtze;
+                                                              ENU=Count of valid Comm.-Rates];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Journal Template Name,Journal Batch Name,Line No.;
+                                                   Clustered=Yes }
+    {    ;Document Type,Document No.,Document Line No. }
+    {    ;Salesperson Code,Customer Commission Group,Product Commission Group }
+    {    ;Journal Template Name,Journal Batch Name,Salesperson Code;
+                                                   SumIndexFields=Commission Amount (LCY) }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      ComJnlTemplate@1113300000 : Record 5048884;
+      ComJnlBatch@1113300001 : Record 5048886;
+      ComJnlLine@1113300002 : Record 5048885;
+
+    PROCEDURE EmptyLine@5() : Boolean;
+    BEGIN
+      EXIT("Salesperson Code" = '');
+    END;
+
+    PROCEDURE SetupNewLine@8(lastCommJnlLinePar@1113300000 : Record 5048885);
+    BEGIN
+      ComJnlTemplate.GET("Journal Template Name");
+      ComJnlBatch.GET("Journal Template Name","Journal Batch Name");
+
+      ComJnlLine.SETRANGE("Journal Template Name","Journal Template Name");
+      ComJnlLine.SETRANGE("Journal Batch Name","Journal Batch Name");
+      IF ComJnlLine.FINDLAST THEN BEGIN
+        "Posting Date" := lastCommJnlLinePar."Posting Date";
+      END ELSE BEGIN
+        "Posting Date" := WORKDATE;
+      END;
+      "Recurring Method" := lastCommJnlLinePar."Recurring Method";
+      "Source Code" := ComJnlTemplate."Source Code";
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Modul : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MS  Matthias Schubert
+      DM   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      00  2007-08-27  MS   43-0004      Created
+      001 2017-09-19  DM   1707         OMA Tool suggestions applied
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2018-05-02  mr        Enlarged field "Gen. Bus. Posting Group" + "Gen. Prod. Posting Group" to Code20 - Adapt to NAV2018
+      002 2018-05-15  tme 0369  Field "Salesperson Code" enlarged to Code 20
+      003 2019-04-23  tme 0583  Field "Posting Description" enlarged to Text 100
+    }
+    END.
+  }
+}
+

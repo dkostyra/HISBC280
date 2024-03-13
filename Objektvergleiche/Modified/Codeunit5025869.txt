@@ -1,0 +1,2219 @@
+OBJECT Codeunit 5025869 JobAccSchedManagement
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA13.00.10,KVS14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=5025866;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=STANDARD;ENU=DEFAULT';
+      Text001@1001 : TextConst 'DEU=Standardkontenschema;ENU=Default Schedule';
+      Text002@1002 : TextConst 'DEU=Standard Spalten;ENU=Default Columns';
+      Text012@1006 : TextConst 'DEU=Sie haben einen ungÅltigen Wert oder eine nicht vorhandene Rubrikennr. eingegeben.;ENU=You have entered an illegal value or a nonexistent row number.';
+      Text013@1007 : TextConst 'DEU=Sie haben einen ungÅltigen Wert oder eine nicht vorhandene Spaltennr. eingegeben.;ENU=You have entered an illegal value or a nonexistent column number.';
+      Text016@1003 : TextConst '@@@={Locked};DEU=%1\\ %2 %3 %4;ENU=%1\\ %2 %3 %4';
+      Text017@1011 : TextConst 'DEU=Der Fehler trat auf, als das Programm versuchte, Folgendes zu berechnen:\;ENU=The error occurred when the program tried to calculate:\';
+      Text018@1012 : TextConst '@@@="%1 = Row No., %2= Line No., %3 = Totaling";DEU="Kontenschemazeile: Rubrikennr. = %1, Zeilennr. = %2, ZusammenzÑhlung = %3\";ENU="Acc. Sched. Line: Row No. = %1, Line No. = %2, Totaling = %3\"';
+      Text019@1013 : TextConst '@@@="%1 = Column No., %2= Line No., %3 = Formula";DEU="Kontenschemaspalte: Spaltennr. = %1, Zeilennr. = %2, Formel = %3";ENU="Acc. Sched. Column: Column No. = %1, Line No. = %2, Formula  = %3"';
+      Text020@1014 : TextConst 'DEU=Da die Verweise auf sich selbst zeigen, kann das Programm die Formel nicht berechnen.;ENU=Because of circular references, the program cannot calculate a formula.';
+      AccSchedName@1015 : Record 5025867;
+      AccountScheduleLine@1016 : Record 5025866;
+      ColumnLayoutName@1039 : Record 5025865;
+      AccSchedCellValue@1017 : TEMPORARY Record 5025863;
+      CurrExchRate@1018 : Record 330;
+      JobsSetup@5025850 : Record 315;
+      GLSetup@1019 : Record 98;
+      AnalysisView@1036 : Record 5025973;
+      MatrixMgt@1009 : Codeunit 9200;
+      AnalysisViewRead@1037 : Boolean;
+      StartDate@1020 : Date;
+      EndDate@1021 : Date;
+      FiscalStartDate@1022 : Date;
+      DivisionError@1023 : Boolean;
+      PeriodError@1034 : Boolean;
+      CallLevel@1024 : Integer;
+      CallingAccSchedLineID@1025 : Integer;
+      CallingColumnLayoutID@1026 : Integer;
+      OldAccSchedLineFilters@1027 : Text;
+      OldColumnLayoutFilters@1028 : Text;
+      OldAccSchedLineName@1029 : Code[10];
+      OldColumnLayoutName@1030 : Code[10];
+      OldCalcAddCurr@1031 : Boolean;
+      GLSetupRead@1033 : Boolean;
+      Text021@1040 : TextConst 'DEU=Die Konvertierung des Dimensionssummenfilters %1 ergibt einen Filter mit öberlÑnge.;ENU=Conversion of dimension totaling filter %1 results in a filter that becomes too long.';
+      BasePercentLine@1038 : ARRAY [50] OF Integer;
+      Text022@1041 : TextConst 'DEU=Es kînnen nicht mehr als %1 Zeilen mit %2 von %3 vorhanden sein.;ENU=You cannot have more than %1 lines with %2 of %3.';
+      Text023@1042 : TextConst 'DEU=In Formeln, die mit einem Prozentzeichen enden, ist %2 %1 in einer vorhergehenden Zeile erforderlich.;ENU=Formulas ending with a percent sign require %2 %1 on a line before it.';
+      Text024@1043 : TextConst 'DEU=%1 %3 fÅr %2 mÅssen gleich %4 %6 fÅr %5 sein , wenn Dimensionssummen in Spalten verwendet werden.;ENU=The %1 %3 on the %2 must equal the %4 %6 on the %5 when any Dimension Totaling is used in any Column.';
+      ColumnFormulaMsg@1005 : TextConst 'DEU=Spaltenformel: %1.;ENU=Column formula: %1.';
+      RowFormulaMsg@1004 : TextConst 'DEU=Rubrikformel: %1.;ENU=Row formula: %1.';
+      ColumnFormulaErrorMsg@1008 : TextConst 'DEU=Column formula: %1. \Error: %2.;ENU=Column formula: %1. \Error: %2.';
+      Recalculate@1049 : Boolean;
+      SystemGeneratedAccSchedMsg@1010 : TextConst 'DEU=Warnung: Dieses Kontenschema kann automatisch vom System aktualisiert werden, sodass sÑmtliche vorgenommenen énderungen mîglicherweise verloren gehen.;ENU=Warning: This account schedule may be automatically updated by the system, so any changes you make may be lost.';
+      C_KVS_UnsupportedCombErr@50000 : TextConst 'DEU="Forecast kann nur mit Spalteneinstellung %1 = %2 berechnet werden.";ENU="Forecast can only be calcuclated by column layout %1 = %2."';
+
+    [External]
+    PROCEDURE OpenSchedule@1(VAR CurrentSchedName@1000 : Code[10];VAR AccSchedLine@1001 : Record 5025866);
+    BEGIN
+      CheckTemplateAndSetFilter(CurrentSchedName,AccSchedLine);
+    END;
+
+    [External]
+    PROCEDURE OpenAndCheckSchedule@57(VAR CurrentSchedName@1000 : Code[10];VAR AccSchedLine@1001 : Record 5025866);
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+    BEGIN
+      CheckTemplateAndSetFilter(CurrentSchedName,AccSchedLine);
+      IF AccSchedLine.ISEMPTY THEN
+        EXIT;
+      GeneralLedgerSetup.GET;
+      IF CurrentSchedName IN
+         [GeneralLedgerSetup."Acc. Sched. for Balance Sheet",GeneralLedgerSetup."Acc. Sched. for Cash Flow Stmt",
+          GeneralLedgerSetup."Acc. Sched. for Income Stmt.",GeneralLedgerSetup."Acc. Sched. for Retained Earn."]
+      THEN
+        MESSAGE(SystemGeneratedAccSchedMsg);
+    END;
+
+    LOCAL PROCEDURE CheckTemplateAndSetFilter@46(VAR CurrentSchedName@1000 : Code[10];VAR AccSchedLine@1001 : Record 5025866);
+    BEGIN
+      CheckTemplateName(CurrentSchedName);
+      AccSchedLine.FILTERGROUP(2);
+      AccSchedLine.SETRANGE("Schedule Name",CurrentSchedName);
+      AccSchedLine.FILTERGROUP(0);
+    END;
+
+    LOCAL PROCEDURE CheckTemplateName@2(VAR CurrentSchedName@1000 : Code[10]);
+    VAR
+      AccSchedName@1001 : Record 5025867;
+    BEGIN
+      IF NOT AccSchedName.GET(CurrentSchedName) THEN BEGIN
+        IF NOT AccSchedName.FINDFIRST THEN BEGIN
+          AccSchedName.INIT;
+          AccSchedName.Name := Text000;
+          AccSchedName.Description := Text001;
+          AccSchedName.INSERT;
+          COMMIT;
+        END;
+        CurrentSchedName := AccSchedName.Name;
+      END;
+    END;
+
+    [External]
+    PROCEDURE CheckName@3(CurrentSchedName@1000 : Code[10]);
+    VAR
+      AccSchedName@1001 : Record 5025867;
+    BEGIN
+      AccSchedName.GET(CurrentSchedName);
+    END;
+
+    [External]
+    PROCEDURE SetName@4(CurrentSchedName@1000 : Code[10];VAR AccSchedLine@1001 : Record 5025866);
+    BEGIN
+      AccSchedLine.FILTERGROUP(2);
+      AccSchedLine.SETRANGE("Schedule Name",CurrentSchedName);
+      AccSchedLine.FILTERGROUP(0);
+      IF AccSchedLine.FIND('-') THEN;
+    END;
+
+    [External]
+    PROCEDURE LookupName@5(CurrentSchedName@1000 : Code[10];VAR EntrdSchedName@1001 : Text[10]) : Boolean;
+    VAR
+      AccSchedName@1002 : Record 5025867;
+    BEGIN
+      AccSchedName.Name := CurrentSchedName;
+      IF PAGE.RUNMODAL(0,AccSchedName) <> ACTION::LookupOK THEN
+        EXIT(FALSE);
+
+      EntrdSchedName := AccSchedName.Name;
+      EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE OpenColumns@16(VAR CurrentColumnName@1000 : Code[10];VAR ColumnLayout@1001 : Record 5025864);
+    BEGIN
+      CheckColumnTemplateName(CurrentColumnName);
+      ColumnLayout.FILTERGROUP(2);
+      ColumnLayout.SETRANGE("Column Layout Name",CurrentColumnName);
+      ColumnLayout.FILTERGROUP(0);
+    END;
+
+    LOCAL PROCEDURE CheckColumnTemplateName@15(VAR CurrentColumnName@1000 : Code[10]);
+    VAR
+      ColumnLayoutName@1001 : Record 5025865;
+    BEGIN
+      IF NOT ColumnLayoutName.GET(CurrentColumnName) THEN BEGIN
+        IF NOT ColumnLayoutName.FINDFIRST THEN BEGIN
+          ColumnLayoutName.INIT;
+          ColumnLayoutName.Name := Text000;
+          ColumnLayoutName.Description := Text002;
+          ColumnLayoutName.INSERT;
+          COMMIT;
+        END;
+        CurrentColumnName := ColumnLayoutName.Name;
+      END;
+    END;
+
+    [External]
+    PROCEDURE CheckColumnName@14(CurrentColumnName@1000 : Code[10]);
+    VAR
+      ColumnLayoutName@1001 : Record 5025865;
+    BEGIN
+      ColumnLayoutName.GET(CurrentColumnName);
+    END;
+
+    [External]
+    PROCEDURE SetColumnName@13(CurrentColumnName@1000 : Code[10];VAR ColumnLayout@1001 : Record 5025864);
+    BEGIN
+      ColumnLayout.RESET;
+      ColumnLayout.FILTERGROUP(2);
+      ColumnLayout.SETRANGE("Column Layout Name",CurrentColumnName);
+      ColumnLayout.FILTERGROUP(0);
+    END;
+
+    [External]
+    PROCEDURE CopyColumnsToTemp@21(NewColumnName@1000 : Code[10];VAR TempColumnLayout@1001 : Record 5025864);
+    VAR
+      ColumnLayout@1002 : Record 5025864;
+    BEGIN
+      TempColumnLayout.DELETEALL;
+      ColumnLayout.SETRANGE("Column Layout Name",NewColumnName);
+      IF ColumnLayout.FIND('-') THEN
+        REPEAT
+          TempColumnLayout := ColumnLayout;
+          TempColumnLayout.INSERT;
+        UNTIL ColumnLayout.NEXT = 0;
+      IF TempColumnLayout.FIND('-') THEN;
+    END;
+
+    [External]
+    PROCEDURE LookupColumnName@11(CurrentColumnName@1000 : Code[10];VAR EntrdColumnName@1001 : Text[10]) : Boolean;
+    VAR
+      ColumnLayoutName@1002 : Record 5025865;
+    BEGIN
+      ColumnLayoutName.Name := CurrentColumnName;
+      IF PAGE.RUNMODAL(0,ColumnLayoutName) <> ACTION::LookupOK THEN
+        EXIT(FALSE);
+
+      EntrdColumnName := ColumnLayoutName.Name;
+      EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CheckAnalysisView@36(CurrentSchedName@1000 : Code[10];CurrentColumnName@1001 : Code[10];TestColumnName@1002 : Boolean);
+    VAR
+      ColumnLayout2@1003 : Record 5025864;
+      AnyColumnDimensions@1004 : Boolean;
+    BEGIN
+      IF NOT AnalysisViewRead THEN BEGIN
+        AnalysisViewRead := TRUE;
+        IF CurrentSchedName <> AccSchedName.Name THEN BEGIN
+          CheckTemplateName(CurrentSchedName);
+          AccSchedName.GET(CurrentSchedName);
+        END;
+        IF TestColumnName THEN
+          IF CurrentColumnName <> ColumnLayoutName.Name THEN BEGIN
+            CheckColumnTemplateName(CurrentColumnName);
+            ColumnLayoutName.GET(CurrentColumnName);
+          END;
+        IF AccSchedName."Analysis View Name" = '' THEN BEGIN
+          IF NOT GLSetupRead THEN
+            GLSetup.GET;
+          GLSetupRead := TRUE;
+          AnalysisView.INIT;
+          AnalysisView."Dimension 1 Code" := GLSetup."Global Dimension 1 Code";
+          AnalysisView."Dimension 2 Code" := GLSetup."Global Dimension 2 Code";
+        END ELSE
+          AnalysisView.GET(AccSchedName."Analysis View Name");
+        IF AccSchedName."Analysis View Name" <> ColumnLayoutName."Analysis View Name" THEN BEGIN
+          AnyColumnDimensions := FALSE;
+          ColumnLayout2.SETRANGE("Column Layout Name",ColumnLayoutName.Name);
+          IF ColumnLayout2.FIND('-') THEN
+            REPEAT
+              AnyColumnDimensions :=
+                (ColumnLayout2."Dimension 1 Totaling" <> '') OR
+                (ColumnLayout2."Dimension 2 Totaling" <> '') OR
+                (ColumnLayout2."Dimension 3 Totaling" <> '') OR
+                (ColumnLayout2."Dimension 4 Totaling" <> '');
+            UNTIL AnyColumnDimensions OR (ColumnLayout2.NEXT = 0);
+          IF AnyColumnDimensions THEN
+            ERROR(
+              Text024,
+              AccSchedName.FIELDCAPTION("Analysis View Name"),
+              AccSchedName.TABLECAPTION,
+              AccSchedName."Analysis View Name",
+              ColumnLayoutName.FIELDCAPTION("Analysis View Name"),
+              ColumnLayoutName.TABLECAPTION,
+              ColumnLayoutName."Analysis View Name");
+        END;
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindFiscalYear@10(BalanceDate@1000 : Date) : Date;
+    VAR
+      AccountingPeriod@1001 : Record 50;
+    BEGIN
+      AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
+      AccountingPeriod.SETRANGE("Starting Date",0D,BalanceDate);
+      IF AccountingPeriod.FINDLAST THEN
+        EXIT(AccountingPeriod."Starting Date");
+      AccountingPeriod.RESET;
+      AccountingPeriod.FINDFIRST;
+      EXIT(AccountingPeriod."Starting Date");
+    END;
+
+    LOCAL PROCEDURE FindEndOfFiscalYear@27(BalanceDate@1000 : Date) : Date;
+    VAR
+      AccountingPeriod@1001 : Record 50;
+    BEGIN
+      AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
+      AccountingPeriod.SETFILTER("Starting Date",'>%1',FindFiscalYear(BalanceDate));
+      IF AccountingPeriod.FINDFIRST THEN
+        EXIT(CALCDATE('<-1D>',AccountingPeriod."Starting Date"));
+      EXIT(DMY2DATE(31,12,9999));
+    END;
+
+    LOCAL PROCEDURE AccPeriodStartEnd@26(ColumnLayout@1002 : Record 5025864;Date@1000 : Date;VAR StartDate@1013 : Date;VAR EndDate@1014 : Date);
+    VAR
+      AccountingPeriod@1001 : Record 50;
+      AccountingPeriodFY@1007 : Record 50;
+      Steps@1005 : Integer;
+      Type@1004 : ' ,Period,Fiscal Year';
+      CurrentPeriodNo@1003 : Integer;
+      RangeFromType@1012 : 'Int,CP,LP';
+      RangeToType@1011 : 'Int,CP,LP';
+      RangeFromInt@1010 : Integer;
+      RangeToInt@1009 : Integer;
+    BEGIN
+      IF ColumnLayout."Comparison Period Formula" = '' THEN
+        EXIT;
+
+      ColumnLayout.ParsePeriodFormula(
+        ColumnLayout."Comparison Period Formula",Steps,Type,RangeFromType,RangeToType,RangeFromInt,RangeToInt);
+
+      // Find current period
+      AccountingPeriod.SETFILTER("Starting Date",'<=%1',Date);
+      IF NOT AccountingPeriod.FIND('+') THEN BEGIN
+        AccountingPeriod.RESET;
+        IF Steps < 0 THEN
+          AccountingPeriod.FIND('-')
+        ELSE
+          AccountingPeriod.FIND('+')
+      END;
+      AccountingPeriod.RESET;
+
+      CASE Type OF
+        Type::Period:
+          BEGIN
+            IF AccountingPeriod.NEXT(Steps) <> Steps THEN
+              PeriodError := TRUE;
+            StartDate := AccountingPeriod."Starting Date";
+            EndDate := AccPeriodEndDate(StartDate);
+          END;
+        Type::"Fiscal Year":
+          BEGIN
+            AccountingPeriodFY := AccountingPeriod;
+            WHILE NOT AccountingPeriodFY."New Fiscal Year" DO
+              IF AccountingPeriodFY.FIND('<') THEN
+                CurrentPeriodNo += 1
+              ELSE
+                AccountingPeriodFY."New Fiscal Year" := TRUE;
+            AccountingPeriodFY.SETRANGE("New Fiscal Year",TRUE);
+            AccountingPeriodFY.NEXT(Steps);
+
+            AccPeriodStartOrEnd(AccountingPeriodFY,CurrentPeriodNo,RangeFromType,RangeFromInt,FALSE,StartDate);
+            AccPeriodStartOrEnd(AccountingPeriodFY,CurrentPeriodNo,RangeToType,RangeToInt,TRUE,EndDate);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE AccPeriodEndDate@29(StartDate@1000 : Date) : Date;
+    VAR
+      AccountingPeriod@1001 : Record 50;
+    BEGIN
+      AccountingPeriod."Starting Date" := StartDate;
+      IF AccountingPeriod.FIND('>') THEN
+        EXIT(AccountingPeriod."Starting Date" - 1);
+      EXIT(DMY2DATE(31,12,9999));
+    END;
+
+    LOCAL PROCEDURE AccPeriodGetPeriod@35(VAR AccountingPeriod@1001 : Record 50;AccPeriodNo@1000 : Integer);
+    BEGIN
+      CASE TRUE OF
+        AccPeriodNo > 0:
+          BEGIN
+            AccountingPeriod.NEXT(AccPeriodNo);
+            EXIT;
+          END;
+        AccPeriodNo = 0:
+          EXIT;
+        AccPeriodNo < 0:
+          BEGIN
+            AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
+            IF NOT AccountingPeriod.FIND('>') THEN BEGIN
+              AccountingPeriod.RESET;
+              AccountingPeriod.FIND('+');
+              EXIT;
+            END;
+            AccountingPeriod.RESET;
+            AccountingPeriod.FIND('<');
+            EXIT;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE AccPeriodStartOrEnd@30(AccountingPeriod@1000 : Record 50;CurrentPeriodNo@1007 : Integer;RangeType@1006 : 'Int,CP,LP';RangeInt@1009 : Integer;EndDate@1003 : Boolean;VAR Date@1002 : Date);
+    BEGIN
+      CASE RangeType OF
+        RangeType::CP:
+          AccPeriodGetPeriod(AccountingPeriod,CurrentPeriodNo);
+        RangeType::LP:
+          AccPeriodGetPeriod(AccountingPeriod,-1);
+        RangeType::Int:
+          AccPeriodGetPeriod(AccountingPeriod,RangeInt - 1);
+      END;
+      IF EndDate THEN
+        Date := AccPeriodEndDate(AccountingPeriod."Starting Date")
+      ELSE
+        Date := AccountingPeriod."Starting Date";
+    END;
+
+    LOCAL PROCEDURE InitBasePercents@33(AccSchedLine@1000 : Record 5025866;ColumnLayout@1001 : Record 5025864);
+    VAR
+      BaseIdx@1002 : Integer;
+    BEGIN
+      CLEAR(BasePercentLine);
+      BaseIdx := 0;
+
+      WITH AccSchedLine DO BEGIN
+        SETRANGE("Schedule Name","Schedule Name");
+        IF FIND('-') THEN
+          REPEAT
+            IF "Totaling Type" = "Totaling Type"::"Set Base For Percent" THEN BEGIN
+              BaseIdx := BaseIdx + 1;
+              IF BaseIdx > ARRAYLEN(BasePercentLine) THEN
+                ShowError(
+                  STRSUBSTNO(Text022,ARRAYLEN(BasePercentLine),FIELDCAPTION("Totaling Type"),"Totaling Type"),
+                  AccSchedLine,ColumnLayout);
+              BasePercentLine[BaseIdx] := "Line No.";
+            END;
+          UNTIL NEXT = 0;
+      END;
+
+      IF BaseIdx = 0 THEN BEGIN
+        AccSchedLine."Totaling Type" := AccSchedLine."Totaling Type"::"Set Base For Percent";
+        ShowError(
+          STRSUBSTNO(Text023,AccSchedLine.FIELDCAPTION("Totaling Type"),AccSchedLine."Totaling Type"),
+          AccSchedLine,ColumnLayout);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetBasePercentLine@34(AccSchedLine@1000 : Record 5025866;ColumnLayout@1001 : Record 5025864) : Integer;
+    VAR
+      BaseIdx@1002 : Integer;
+    BEGIN
+      IF BasePercentLine[1] = 0 THEN
+        InitBasePercents(AccSchedLine,ColumnLayout);
+
+      BaseIdx := ARRAYLEN(BasePercentLine);
+      REPEAT
+        IF BasePercentLine[BaseIdx] <> 0 THEN
+          IF BasePercentLine[BaseIdx] < AccSchedLine."Line No." THEN
+            EXIT(BasePercentLine[BaseIdx]);
+        BaseIdx := BaseIdx - 1;
+      UNTIL BaseIdx = 0;
+
+      AccSchedLine."Totaling Type" := AccSchedLine."Totaling Type"::"Set Base For Percent";
+      ShowError(
+        STRSUBSTNO(Text023,AccSchedLine.FIELDCAPTION("Totaling Type"),AccSchedLine."Totaling Type"),
+        AccSchedLine,ColumnLayout);
+    END;
+
+    [Internal]
+    PROCEDURE CalcCell@8(VAR AccSchedLine@1000 : Record 5025866;VAR ColumnLayout@1001 : Record 5025864;CalcAddCurr@1002 : Boolean) : Decimal;
+    VAR
+      Result@1003 : Decimal;
+    BEGIN
+      AccountScheduleLine.COPYFILTERS(AccSchedLine);
+      StartDate := AccountScheduleLine.GETRANGEMIN("Date Filter");
+      IF EndDate <> AccountScheduleLine.GETRANGEMAX("Date Filter") THEN BEGIN
+        EndDate := AccountScheduleLine.GETRANGEMAX("Date Filter");
+        FiscalStartDate := FindFiscalYear(EndDate);
+      END;
+      DivisionError := FALSE;
+      PeriodError := FALSE;
+      CallLevel := 0;
+      CallingAccSchedLineID := AccSchedLine."Line No.";
+      CallingColumnLayoutID := ColumnLayout."Line No.";
+
+      IF (OldAccSchedLineFilters <> AccSchedLine.GETFILTERS) OR
+         (OldColumnLayoutFilters <> ColumnLayout.GETFILTERS) OR
+         (OldAccSchedLineName <> AccSchedLine."Schedule Name") OR
+         (OldColumnLayoutName <> ColumnLayout."Column Layout Name") OR
+         (OldCalcAddCurr <> CalcAddCurr) OR
+         Recalculate
+      THEN BEGIN
+        AccSchedCellValue.RESET;
+        AccSchedCellValue.DELETEALL;
+        CLEAR(BasePercentLine);
+        OldAccSchedLineFilters := AccSchedLine.GETFILTERS;
+        OldColumnLayoutFilters := ColumnLayout.GETFILTERS;
+        OldAccSchedLineName := AccSchedLine."Schedule Name";
+        OldColumnLayoutName := ColumnLayout."Column Layout Name";
+        OldCalcAddCurr := CalcAddCurr;
+      END;
+
+      Result := CalcCellValue(AccSchedLine,ColumnLayout,CalcAddCurr);
+      WITH ColumnLayout DO BEGIN
+        CASE Show OF
+          Show::"When Positive":
+            IF Result < 0 THEN
+              Result := 0;
+          Show::"When Negative":
+            IF Result > 0 THEN
+              Result := 0;
+        END;
+        IF "Show Opposite Sign" THEN
+          Result := -Result;
+        CASE "Show Indented Lines" OF
+          "Show Indented Lines"::"Indented Only":
+            IF AccSchedLine.Indentation = 0 THEN
+              Result := 0;
+          "Show Indented Lines"::"Non-Indented Only":
+            IF AccSchedLine.Indentation > 0 THEN
+              Result := 0;
+        END;
+      END;
+      IF AccSchedLine."Show Opposite Sign" THEN
+        Result := -Result;
+
+      OnBeforeCalcCellExit(AccountScheduleLine,ColumnLayout,CalcAddCurr,Result);
+      EXIT(Result);
+    END;
+
+    LOCAL PROCEDURE CalcCellValue@6(AccSchedLine@1000 : Record 5025866;ColumnLayout@1001 : Record 5025864;CalcAddCurr@1002 : Boolean) : Decimal;
+    VAR
+      JobAcc@1004 : Record 5025869;
+      Result@1015 : Decimal;
+    BEGIN
+      Result := 0;
+      IF AccSchedLine.Totaling <> '' THEN BEGIN
+        IF AccSchedCellValue.GET(AccSchedLine."Line No.",ColumnLayout."Line No.") THEN BEGIN
+          Result := AccSchedCellValue.Value;
+          DivisionError := DivisionError OR AccSchedCellValue."Has Error";
+          PeriodError := PeriodError OR AccSchedCellValue."Period Error";
+        END ELSE BEGIN
+          IF ColumnLayout."Column Type" = ColumnLayout."Column Type"::Formula THEN
+            Result :=
+              EvaluateExpression(
+                FALSE,ColumnLayout.Formula,AccSchedLine,ColumnLayout,CalcAddCurr)
+          ELSE
+            IF AccSchedLine."Totaling Type" IN
+               [AccSchedLine."Totaling Type"::Formula,AccSchedLine."Totaling Type"::"Set Base For Percent"]
+            THEN
+              Result :=
+                EvaluateExpression(
+                  TRUE,AccSchedLine.Totaling,AccSchedLine,ColumnLayout,CalcAddCurr)
+            ELSE
+              IF (StartDate = 0D) OR (EndDate = 0D) OR (EndDate = DMY2DATE(31,12,9999)) THEN BEGIN
+                Result := 0;
+                PeriodError := TRUE;
+              END ELSE BEGIN
+                IF AccSchedLine."Totaling Type" IN
+                   [AccSchedLine."Totaling Type"::"Job Accounts",AccSchedLine."Totaling Type"::"Total Accounts"]
+                THEN BEGIN
+                  AccSchedLine.COPYFILTERS(AccountScheduleLine);
+                  SetJobAccRowFilters(JobAcc,AccSchedLine);
+                  SetJobAccColumnFilters(JobAcc,AccSchedLine,ColumnLayout);
+                  // START PSA001.stw
+                  IF AccSchedLine.Area = AccSchedLine.Area::Jobs THEN BEGIN
+                  // STOP PSA001.stw
+                    IF (AccSchedLine."Totaling Type" = AccSchedLine."Totaling Type"::"Job Accounts") AND
+                       (STRLEN(AccSchedLine.Totaling) <= MAXSTRLEN(JobAcc.Totaling)) AND
+                       (STRPOS(AccSchedLine.Totaling,'*') = 0)
+                    THEN BEGIN
+                      JobAcc."Account Type" := JobAcc."Account Type"::Total;
+                      JobAcc.Totaling := AccSchedLine.Totaling;
+                      Result := Result + CalcJobAcc(JobAcc,AccSchedLine,ColumnLayout,CalcAddCurr);
+                    END ELSE
+                      IF JobAcc.FIND('-') THEN
+                        REPEAT
+                          Result := Result + CalcJobAcc(JobAcc,AccSchedLine,ColumnLayout,CalcAddCurr);
+                        UNTIL JobAcc.NEXT = 0;
+                  // START PSA001.stw
+                  END;
+                  // STOP PSA001.stw
+                END;
+
+              END;
+
+          AccSchedCellValue."Row No." := AccSchedLine."Line No.";
+          AccSchedCellValue."Column No." := ColumnLayout."Line No.";
+          AccSchedCellValue.Value := Result;
+          AccSchedCellValue."Has Error" := DivisionError;
+          AccSchedCellValue."Period Error" := PeriodError;
+          AccSchedCellValue.INSERT;
+        END;
+      // START PSA05.stw
+      END ELSE BEGIN
+        AccSchedLine.COPYFILTERS(AccountScheduleLine);
+        SetJobAccRowFilters(JobAcc,AccSchedLine);
+        SetJobAccColumnFilters(JobAcc,AccSchedLine,ColumnLayout);
+        IF AccSchedCellValue.GET(AccSchedLine."Line No.",ColumnLayout."Line No.") THEN BEGIN
+          Result := AccSchedCellValue.Value;
+          DivisionError := DivisionError OR AccSchedCellValue."Has Error";
+          PeriodError := PeriodError OR AccSchedCellValue."Period Error";
+        END ELSE BEGIN
+          IF AccSchedLine.Area = AccSchedLine.Area::"Recieved Payments" THEN BEGIN
+            Result := Result + CalcRecPayments(JobAcc,AccSchedLine,ColumnLayout,CalcAddCurr);
+          END;
+          IF AccSchedLine.Area = AccSchedLine.Area::"Recieved Advances" THEN BEGIN
+            Result := Result + CalcRecPrepayments(JobAcc,AccSchedLine,ColumnLayout,CalcAddCurr);
+          END;
+          IF AccSchedLine.Area = AccSchedLine.Area::"Sales POC" THEN BEGIN
+            Result := Result + CalcSalesPOC(JobAcc,AccSchedLine,ColumnLayout,CalcAddCurr);
+          END;
+          AccSchedCellValue."Row No." := AccSchedLine."Line No.";
+          AccSchedCellValue."Column No." := ColumnLayout."Line No.";
+          AccSchedCellValue.Value := Result;
+          AccSchedCellValue."Has Error" := DivisionError;
+          AccSchedCellValue."Period Error" := PeriodError;
+          AccSchedCellValue.INSERT;
+        END;
+      END;
+      // STOP PSA05.stw
+      EXIT(Result);
+    END;
+
+    LOCAL PROCEDURE CalcJobAcc@7(VAR JobAcc@1001 : Record 5025869;VAR AccSchedLine@1002 : Record 5025866;VAR ColumnLayout@1003 : Record 5025864;CalcAddCurr@1004 : Boolean) ColValue@1000 : Decimal;
+    VAR
+      JobEntry@1005 : Record 169;
+      JobAccountEntry@1006 : Record 5026272;
+      PurchLine@5025850 : Record 39;
+      TimeEntry@5025851 : Record 5025854;
+      AnalysisViewEntry@1007 : Record 5025975;
+      AnalysisViewBudgetEntry@1008 : Record 5025976;
+      AmountType@1009 : 'Quantity,Amount';
+      TestBalance@1010 : Boolean;
+      Balance@1011 : Decimal;
+      UseBusUnitFilter@1111 : Boolean;
+      UseDimFilter@1012 : Boolean;
+    BEGIN
+      ColValue := 0;
+      UseDimFilter := FALSE;
+      IF AccSchedName.Name <> AccSchedLine."Schedule Name" THEN
+        AccSchedName.GET(AccSchedLine."Schedule Name");
+
+      IF ConflictAmountType(AccSchedLine,ColumnLayout."Amount Type",AmountType) THEN
+        EXIT(0);
+      TestBalance :=
+        AccSchedLine.Show IN [AccSchedLine.Show::"When Positive Balance",AccSchedLine.Show::"When Negative Balance"];
+      IF ColumnLayout."Column Type" <> ColumnLayout."Column Type"::Formula THEN BEGIN
+        UseBusUnitFilter := (AccSchedLine.GETFILTER("Job Filter") <> '');
+        UseDimFilter := HasDimFilter(AccSchedLine,ColumnLayout);
+        CASE ColumnLayout."Ledger Entry Type" OF
+          ColumnLayout."Ledger Entry Type"::"Job Entries" :
+            BEGIN
+              IF AccSchedName."Analysis View Name" = '' THEN
+                WITH JobEntry DO BEGIN
+                  SETCURRENTKEY(
+                    "Entry Type","Job Account No.","Job No.","Global Dimension 1 Code",
+                    "Global Dimension 2 Code","Posting Date");
+                  IF JobAcc.Totaling = '' THEN
+                    SETRANGE("Job Account No.",JobAcc."No.")
+                  ELSE
+                    SETFILTER("Job Account No.",JobAcc.Totaling);
+                  JobAcc.COPYFILTER("Date Filter","Posting Date");
+                  AccSchedLine.COPYFILTER("Job Filter","Job No.");
+                  AccSchedLine.COPYFILTER("Dimension 1 Filter","Global Dimension 1 Code");
+                  AccSchedLine.COPYFILTER("Dimension 2 Filter","Global Dimension 2 Code");
+                  FILTERGROUP(2);
+                  SETFILTER("Global Dimension 1 Code",GetDimTotalingFilter(1,AccSchedLine."Dimension 1 Totaling"));
+                  SETFILTER("Global Dimension 2 Code",GetDimTotalingFilter(2,AccSchedLine."Dimension 2 Totaling"));
+                  FILTERGROUP(8);
+                  SETFILTER("Global Dimension 1 Code",GetDimTotalingFilter(1,ColumnLayout."Dimension 1 Totaling"));
+                  SETFILTER("Global Dimension 2 Code",GetDimTotalingFilter(2,ColumnLayout."Dimension 2 Totaling"));
+                  FILTERGROUP(0);
+                  OnBeforeTestBalance(JobAcc,AccSchedName,AccSchedLine,ColumnLayout,AmountType,ColValue,CalcAddCurr,TestBalance);
+                  CASE AmountType OF
+                    AmountType::Quantity :
+                      BEGIN
+                        CALCSUMS("Quantity (Base)");
+                        ColValue := "Quantity (Base)";
+                      END;
+                    AmountType::Amount :
+                      BEGIN
+                        IF (AccSchedLine."Schedule Type" = AccSchedLine."Schedule Type"::"Total Cost") THEN BEGIN
+                          // START KVS001.stw
+                          // CALCSUMS("Total Cost (LCY)");
+                          // Start PSA001.psc
+                          IF ColumnLayout."Include FA Total Cost" THEN BEGIN
+                            CALCSUMS("FA Total Cost (LCY)");
+                            "Total Cost (LCY)" += "FA Total Cost (LCY)";
+                          END;
+                          // Stop PSA001.psc
+                          // ColValue := "Total Cost (LCY)";
+                          ColValue := GetTotalCostWithAdditionTypeJobLedgerEntry(AccSchedLine,JobEntry);
+                          IF ColumnLayout."Include FA Total Cost" THEN BEGIN
+                            CALCSUMS("FA Total Cost (LCY)");
+                            ColValue := ColValue + "FA Total Cost (LCY)";
+                          END;
+                          // STOP KVS001.stw
+                        END;
+                        IF (AccSchedLine."Schedule Type" = AccSchedLine."Schedule Type"::"Total Price") THEN BEGIN
+                          // START KVS001.stw
+                          // CALCSUMS("Line Amount (LCY)");
+                          // ColValue := "Line Amount (LCY)";
+                          ColValue := GetTotalPriceWithAdditionTypeJobLedgerEntry(AccSchedLine,JobEntry);
+                          // STOP KVS001.stw
+                        END;
+                      END;
+                  END;
+                END
+              ELSE
+                WITH AnalysisViewEntry DO BEGIN
+                  SETRANGE("Analysis View Code",AccSchedName."Analysis View Name");
+                  IF JobAcc.Totaling = '' THEN
+                    SETRANGE("Job Account No.",JobAcc."No.")
+                  ELSE
+                    SETFILTER("Job Account No.",JobAcc.Totaling);
+                  JobAcc.COPYFILTER("Date Filter","Posting Date");
+                  AccSchedLine.COPYFILTER("Job Filter","Job No.");
+                  CopyDimFilters(AccSchedLine);
+                  FILTERGROUP(2);
+                  SetDimFilters(
+                    GetDimTotalingFilter(1,AccSchedLine."Dimension 1 Totaling"),
+                    GetDimTotalingFilter(2,AccSchedLine."Dimension 2 Totaling"),
+                    GetDimTotalingFilter(3,AccSchedLine."Dimension 3 Totaling"),
+                    GetDimTotalingFilter(4,AccSchedLine."Dimension 4 Totaling"));
+                  FILTERGROUP(8);
+                  SetDimFilters(
+                    GetDimTotalingFilter(1,ColumnLayout."Dimension 1 Totaling"),
+                    GetDimTotalingFilter(2,ColumnLayout."Dimension 2 Totaling"),
+                    GetDimTotalingFilter(3,ColumnLayout."Dimension 3 Totaling"),
+                    GetDimTotalingFilter(4,ColumnLayout."Dimension 4 Totaling"));
+                  FILTERGROUP(0);
+
+                  CASE AmountType OF
+                     AmountType::Quantity :
+                      BEGIN
+                        CALCSUMS("Quantity (Base)");
+                        ColValue := "Quantity (Base)";
+                      END;
+                    AmountType::Amount :
+                      BEGIN
+                        CALCSUMS("Amount (LCY)");
+                        ColValue := "Amount (LCY)";
+                      END;
+                  END;
+                END;
+            END;
+          ColumnLayout."Ledger Entry Type"::"Job Account Entries" :
+            BEGIN
+              IF AccSchedName."Analysis View Name" = '' THEN
+                WITH JobAccountEntry DO BEGIN
+                  SETCURRENTKEY(Active,"Job Status","Job Account No.","Sales Job Account No.",
+                                "Job No.","Job Budget Name","Global Dimension 1 Code","Global Dimension 2 Code",Date);
+
+                  IF JobAcc.Totaling = '' THEN BEGIN
+                    CASE AccSchedLine."Schedule Type" OF
+                       AccSchedLine."Schedule Type"::"Total Cost":
+                         SETRANGE("Job Account No.",JobAcc."No.");
+                       AccSchedLine."Schedule Type"::"Total Price":
+                         SETRANGE("Sales Job Account No.",JobAcc."No.");
+                    END;
+                  END ELSE BEGIN
+                    CASE AccSchedLine."Schedule Type" OF
+                      AccSchedLine."Schedule Type"::"Total Cost":
+                        SETFILTER("Job Account No.",JobAcc.Totaling);
+                      AccSchedLine."Schedule Type"::"Total Price":
+                        SETFILTER("Sales Job Account No.",JobAcc.Totaling);
+                    END;
+                  END;
+                  SETRANGE(Active,TRUE);
+                  JobAcc.COPYFILTER("Date Filter",Date);
+                  AccSchedLine.COPYFILTER("Budget Filter","Job Budget Name");
+                  AccSchedLine.COPYFILTER("Job Filter","Job No.");
+                  AccSchedLine.COPYFILTER("Dimension 1 Filter","Global Dimension 1 Code");
+                  AccSchedLine.COPYFILTER("Dimension 2 Filter","Global Dimension 2 Code");
+                  FILTERGROUP(2);
+                  SETFILTER("Global Dimension 1 Code",GetDimTotalingFilter(1,AccSchedLine."Dimension 1 Totaling"));
+                  SETFILTER("Global Dimension 2 Code",GetDimTotalingFilter(2,AccSchedLine."Dimension 2 Totaling"));
+                  FILTERGROUP(8);
+                  SETFILTER("Global Dimension 1 Code",GetDimTotalingFilter(1,ColumnLayout."Dimension 1 Totaling"));
+                  SETFILTER("Global Dimension 2 Code",GetDimTotalingFilter(2,ColumnLayout."Dimension 2 Totaling"));
+                  FILTERGROUP(0);
+
+                  CASE AmountType OF
+                    AmountType::Quantity :
+                      BEGIN
+                        CALCSUMS("Quantity (Base)");
+                        ColValue := "Quantity (Base)";
+                      END;
+                    AmountType::Amount :
+                      BEGIN
+                        IF (AccSchedLine."Schedule Type" = AccSchedLine."Schedule Type"::"Total Cost") THEN BEGIN
+                          // START KVS001.stw
+                          // CALCSUMS("Total Cost (LCY)");
+                          // ColValue := "Total Cost (LCY)";
+                          ColValue := GetTotalCostWithAdditionTypeJobAccountEntry(AccSchedLine,JobAccountEntry);
+                          // STOP KVS001.stw
+                        END;
+                        IF (AccSchedLine."Schedule Type" = AccSchedLine."Schedule Type"::"Total Price") THEN BEGIN
+                          // START KVS001.stw
+                          // CALCSUMS("Total Price (LCY)");
+                          // ColValue := -"Total Price (LCY)";
+                          ColValue := -GetTotalPriceWithAdditionTypeJobAccountEntry(AccSchedLine,JobAccountEntry);
+                          // STOP KVS001.stw
+                        END;
+                      END;
+                  END;
+                  Balance := ColValue;
+                END
+              ELSE
+                WITH AnalysisViewBudgetEntry DO BEGIN
+                  IF JobAcc.Totaling = '' THEN
+                    SETRANGE("Job Account No.",JobAcc."No.")
+                  ELSE
+                    SETFILTER("Job Account No.",JobAcc.Totaling);
+                  SETRANGE("Analysis View Code",AccSchedName."Analysis View Name");
+                  JobAcc.COPYFILTER("Date Filter","Posting Date");
+                  AccSchedLine.COPYFILTER("Budget Filter","Budget Name");
+                  AccSchedLine.COPYFILTER("Job Filter","Job No.");
+                  CopyDimFilters(AccSchedLine);
+                  FILTERGROUP(2);
+                  SetDimFilters(
+                    GetDimTotalingFilter(1,AccSchedLine."Dimension 1 Totaling"),
+                    GetDimTotalingFilter(2,AccSchedLine."Dimension 2 Totaling"),
+                    GetDimTotalingFilter(3,AccSchedLine."Dimension 3 Totaling"),
+                    GetDimTotalingFilter(4,AccSchedLine."Dimension 4 Totaling"));
+                  FILTERGROUP(8);
+                  SetDimFilters(
+                    GetDimTotalingFilter(1,ColumnLayout."Dimension 1 Totaling"),
+                    GetDimTotalingFilter(2,ColumnLayout."Dimension 2 Totaling"),
+                    GetDimTotalingFilter(3,ColumnLayout."Dimension 3 Totaling"),
+                    GetDimTotalingFilter(4,ColumnLayout."Dimension 4 Totaling"));
+                  FILTERGROUP(0);
+
+                  CASE AmountType OF
+                    AmountType::Quantity :
+                      BEGIN
+                        CALCSUMS("Quantity (Base)");
+                        ColValue := "Quantity (Base)";
+                      END;
+                    AmountType::Amount :
+                      BEGIN
+                        CALCSUMS("Amount (LCY)");
+                        ColValue := "Amount (LCY)";
+                      END;
+                  END;
+                  Balance := ColValue;
+                END;
+            END;
+          ColumnLayout."Ledger Entry Type"::Commitment :
+            BEGIN
+              IF AccSchedName."Analysis View Name" = '' THEN
+                WITH PurchLine DO BEGIN
+                  SETCURRENTKEY(
+                    "Document Type","Job Account No.","Planned Receipt Date","Job No.",
+                    "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+
+                  SETRANGE("Document Type","Document Type"::Order);
+                  IF JobAcc.Totaling = '' THEN
+                    SETRANGE("Job Account No.",JobAcc."No.")
+                  ELSE
+                    SETFILTER("Job Account No.",JobAcc.Totaling);
+
+                  JobAcc.COPYFILTER("Date Filter","Planned Receipt Date");
+                  AccSchedLine.COPYFILTER("Job Filter","Job No.");
+                  AccSchedLine.COPYFILTER("Dimension 1 Filter","Shortcut Dimension 1 Code");
+                  AccSchedLine.COPYFILTER("Dimension 2 Filter","Shortcut Dimension 2 Code");
+                  FILTERGROUP(2);
+                  SETFILTER("Shortcut Dimension 1 Code",GetDimTotalingFilter(1,AccSchedLine."Dimension 1 Totaling"));
+                  SETFILTER("Shortcut Dimension 2 Code",GetDimTotalingFilter(2,AccSchedLine."Dimension 2 Totaling"));
+                  FILTERGROUP(8);
+                  SETFILTER("Shortcut Dimension 1 Code",GetDimTotalingFilter(1,ColumnLayout."Dimension 1 Totaling"));
+                  SETFILTER("Shortcut Dimension 2 Code",GetDimTotalingFilter(2,ColumnLayout."Dimension 2 Totaling"));
+                  FILTERGROUP(0);
+                  CASE ColumnLayout."Amount Type" OF
+                    ColumnLayout."Amount Type"::Quantity :
+                      BEGIN
+                        ColValue := 0;
+                      END;
+                    ColumnLayout."Amount Type"::Amount :
+                      BEGIN
+                        IF (AccSchedLine."Schedule Type" = AccSchedLine."Schedule Type"::"Total Cost") THEN BEGIN
+                          // START KVS001.stw
+                          IF AccSchedLine."Addition Type" = AccSchedLine."Addition Type"::Normal THEN BEGIN
+                          // STOP KVS001.stw
+                            // START PSA018.stw
+                            CALCSUMS("Outstanding Amt. Ex. VAT (LCY)");
+                            ColValue := "Outstanding Amt. Ex. VAT (LCY)";
+                            // STOP PSA018.stw
+                          // START KVS001.stw
+                          END ELSE BEGIN
+                            ColValue := 0;
+                          END;
+                          // STOP KVS001.stw
+                        END;
+                        IF (AccSchedLine."Schedule Type" = AccSchedLine."Schedule Type"::"Total Price") THEN BEGIN
+                          ColValue := 0;
+                        END;
+                      END;
+                  END;
+                END
+              ELSE
+                WITH AnalysisViewEntry DO BEGIN
+                  ColValue := 0;
+                END;
+            END;
+          ColumnLayout."Ledger Entry Type"::"Time Commitment" :
+            BEGIN
+              IF AccSchedName."Analysis View Name" = '' THEN
+                WITH TimeEntry DO BEGIN
+                  SETCURRENTKEY(
+                    "Transfered into Job","Correction of Entry No.","Posting Date","Job Account No.",
+                    "Job No.","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+                  SETRANGE("Transfered into Job",FALSE);
+                  SETRANGE("Correction of Entry No.",0);
+                  IF JobAcc.Totaling = '' THEN
+                    SETRANGE("Job Account No.",JobAcc."No.")
+                  ELSE
+                    SETFILTER("Job Account No.",JobAcc.Totaling);
+
+                  JobAcc.COPYFILTER("Date Filter","Posting Date");
+                  AccSchedLine.COPYFILTER("Job Filter","Job No.");
+                  AccSchedLine.COPYFILTER("Dimension 1 Filter","Shortcut Dimension 1 Code");
+                  AccSchedLine.COPYFILTER("Dimension 2 Filter","Shortcut Dimension 2 Code");
+                  FILTERGROUP(2);
+                  SETFILTER("Shortcut Dimension 1 Code",GetDimTotalingFilter(1,AccSchedLine."Dimension 1 Totaling"));
+                  SETFILTER("Shortcut Dimension 2 Code",GetDimTotalingFilter(2,AccSchedLine."Dimension 2 Totaling"));
+                  FILTERGROUP(8);
+                  SETFILTER("Shortcut Dimension 1 Code",GetDimTotalingFilter(1,ColumnLayout."Dimension 1 Totaling"));
+                  SETFILTER("Shortcut Dimension 2 Code",GetDimTotalingFilter(2,ColumnLayout."Dimension 2 Totaling"));
+                  FILTERGROUP(0);
+                  CASE ColumnLayout."Amount Type" OF
+                    ColumnLayout."Amount Type"::Quantity :
+                      BEGIN
+                        CALCSUMS("Quantity (Base)");
+                        ColValue := "Quantity (Base)";
+                      END;
+                    ColumnLayout."Amount Type"::Amount :
+                      BEGIN
+                        IF (AccSchedLine."Schedule Type" = AccSchedLine."Schedule Type"::"Total Cost") THEN BEGIN
+                          // START KVS001.stw
+                          IF AccSchedLine."Addition Type" = AccSchedLine."Addition Type"::Normal THEN BEGIN
+                          // STOP KVS001.stw
+                            CALCSUMS("Total Cost (LCY)");
+                            ColValue := "Total Cost (LCY)";
+                          // START KVS001.stw
+                          END ELSE BEGIN
+                            ColValue := 0;
+                          END;
+                          // STOP KVS001.stw
+                        END;
+                        IF (AccSchedLine."Schedule Type" = AccSchedLine."Schedule Type"::"Total Price") THEN BEGIN
+                            ColValue := 0;
+                        END;
+                      END;
+                  END;
+                END
+              ELSE
+                WITH AnalysisViewEntry DO BEGIN
+                  ColValue := 0;
+                END;
+            END;
+          // START KVS001.stw
+          ColumnLayout."Ledger Entry Type"::"Job Forecast Entries":
+            BEGIN
+              ColValue := GetInfosFromForecastEntries(JobAcc,AccSchedLine,ColumnLayout);
+            END;
+          // STOP KVS001.stw
+        END;
+        IF TestBalance THEN BEGIN
+          IF AccSchedLine.Show = AccSchedLine.Show::"When Positive Balance" THEN
+            IF Balance < 0 THEN
+              EXIT(0);
+          IF AccSchedLine.Show = AccSchedLine.Show::"When Negative Balance" THEN
+            IF Balance > 0 THEN
+              EXIT(0);
+        END;
+      END;
+      EXIT(ColValue);
+    END;
+
+    [External]
+    PROCEDURE SetJobAccRowFilters@17(VAR JobAcc@1000 : Record 5025869;VAR AccSchedLine2@1001 : Record 5025866);
+    BEGIN
+      WITH AccSchedLine2 DO
+        CASE "Totaling Type" OF
+          "Totaling Type"::"Job Accounts":
+            BEGIN
+              JobAcc.SETFILTER("No.",Totaling);
+              JobAcc.SETRANGE("Account Type",JobAcc."Account Type"::Posting);
+            END;
+          "Totaling Type"::"Total Accounts":
+            BEGIN
+              JobAcc.SETFILTER("No.",Totaling);
+              JobAcc.SETFILTER("Account Type",'<>%1',JobAcc."Account Type"::Posting);
+            END;
+        END;
+    END;
+
+    [External]
+    PROCEDURE SetJobAccColumnFilters@20(VAR JobAcc@1000 : Record 5025869;AccSchedLine2@1005 : Record 5025866;VAR ColumnLayout@1001 : Record 5025864);
+    VAR
+      FromDate@1002 : Date;
+      ToDate@1003 : Date;
+      FiscalStartDate2@1004 : Date;
+    BEGIN
+      WITH ColumnLayout DO BEGIN
+        CalcColumnDates(ColumnLayout,FromDate,ToDate,FiscalStartDate2);
+        CASE "Column Type" OF
+          "Column Type"::"Net Change":
+            CASE AccSchedLine2."Row Type" OF
+              AccSchedLine2."Row Type"::"Net Change":
+                JobAcc.SETRANGE("Date Filter",FromDate,ToDate);
+              AccSchedLine2."Row Type"::"Beginning Balance":
+                JobAcc.SETFILTER("Date Filter",'..%1',CLOSINGDATE(FromDate - 1)); // always includes closing date
+              AccSchedLine2."Row Type"::"Balance at Date":
+                JobAcc.SETRANGE("Date Filter",0D,ToDate);
+            END;
+          "Column Type"::"Balance at Date":
+            IF AccSchedLine2."Row Type" = AccSchedLine2."Row Type"::"Beginning Balance" THEN
+              JobAcc.SETRANGE("Date Filter",0D) // Force a zero return
+            ELSE
+              JobAcc.SETRANGE("Date Filter",0D,ToDate);
+          "Column Type"::"Beginning Balance":
+            IF AccSchedLine2."Row Type" = AccSchedLine2."Row Type"::"Balance at Date" THEN
+              JobAcc.SETRANGE("Date Filter",0D) // Force a zero return
+            ELSE
+              JobAcc.SETRANGE(
+                "Date Filter",0D,CLOSINGDATE(FromDate - 1));
+          "Column Type"::"Year to Date":
+            CASE AccSchedLine2."Row Type" OF
+              AccSchedLine2."Row Type"::"Net Change":
+                JobAcc.SETRANGE("Date Filter",FiscalStartDate2,ToDate);
+              AccSchedLine2."Row Type"::"Beginning Balance":
+                JobAcc.SETFILTER("Date Filter",'..%1',CLOSINGDATE(FiscalStartDate2 - 1)); // always includes closing date
+              AccSchedLine2."Row Type"::"Balance at Date":
+                JobAcc.SETRANGE("Date Filter",0D,ToDate);
+            END;
+          "Column Type"::"Rest of Fiscal Year":
+            CASE AccSchedLine2."Row Type" OF
+              AccSchedLine2."Row Type"::"Net Change":
+                JobAcc.SETRANGE(
+                  "Date Filter",CALCDATE('<+1D>',ToDate),FindEndOfFiscalYear(FiscalStartDate2));
+              AccSchedLine2."Row Type"::"Beginning Balance":
+                JobAcc.SETRANGE("Date Filter",0D,ToDate);
+              AccSchedLine2."Row Type"::"Balance at Date":
+                JobAcc.SETRANGE("Date Filter",0D,FindEndOfFiscalYear(ToDate));
+            END;
+          "Column Type"::"Entire Fiscal Year":
+            CASE AccSchedLine2."Row Type" OF
+              AccSchedLine2."Row Type"::"Net Change":
+                JobAcc.SETRANGE(
+                  "Date Filter",
+                  FiscalStartDate2,
+                  FindEndOfFiscalYear(FiscalStartDate2));
+              AccSchedLine2."Row Type"::"Beginning Balance":
+                JobAcc.SETFILTER("Date Filter",'..%1',CLOSINGDATE(FiscalStartDate2 - 1)); // always includes closing date
+              AccSchedLine2."Row Type"::"Balance at Date":
+                JobAcc.SETRANGE("Date Filter",0D,FindEndOfFiscalYear(ToDate));
+            END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE EvaluateExpression@9(IsAccSchedLineExpression@1000 : Boolean;Expression@1001 : Text;AccSchedLine@1002 : Record 5025866;ColumnLayout@1003 : Record 5025864;CalcAddCurr@1004 : Boolean) : Decimal;
+    VAR
+      AccSchedLine2@1018 : Record 5025866;
+      Result@1005 : Decimal;
+      Parantheses@1006 : Integer;
+      Operator@1007 : Char;
+      LeftOperand@1008 : Text;
+      RightOperand@1009 : Text;
+      LeftResult@1010 : Decimal;
+      RightResult@1011 : Decimal;
+      i@1012 : Integer;
+      IsExpression@1013 : Boolean;
+      IsFilter@1014 : Boolean;
+      Operators@1015 : Text[8];
+      OperatorNo@1016 : Integer;
+      AccSchedLineID@1017 : Integer;
+    BEGIN
+      Result := 0;
+
+      CallLevel := CallLevel + 1;
+      IF CallLevel > 25 THEN
+        ShowError(Text020,
+          AccSchedLine,ColumnLayout);
+
+      Expression := DELCHR(Expression,'<>',' ');
+      IF STRLEN(Expression) > 0 THEN BEGIN
+        Parantheses := 0;
+        IsExpression := FALSE;
+        Operators := '+-*/^%';
+        OperatorNo := 1;
+        REPEAT
+          i := STRLEN(Expression);
+          REPEAT
+            IF Expression[i] = '(' THEN
+              Parantheses := Parantheses + 1
+            ELSE
+              IF Expression[i] = ')' THEN
+                Parantheses := Parantheses - 1;
+            IF (Parantheses = 0) AND (Expression[i] = Operators[OperatorNo]) THEN
+              IsExpression := TRUE
+            ELSE
+              i := i - 1;
+          UNTIL IsExpression OR (i <= 0);
+          IF NOT IsExpression THEN
+            OperatorNo := OperatorNo + 1;
+        UNTIL (OperatorNo > STRLEN(Operators)) OR IsExpression;
+        IF IsExpression THEN BEGIN
+          IF i > 1 THEN
+            LeftOperand := COPYSTR(Expression,1,i - 1)
+          ELSE
+            LeftOperand := '';
+          IF i < STRLEN(Expression) THEN
+            RightOperand := COPYSTR(Expression,i + 1)
+          ELSE
+            RightOperand := '';
+          Operator := Expression[i];
+          LeftResult :=
+            EvaluateExpression(
+              IsAccSchedLineExpression,LeftOperand,AccSchedLine,ColumnLayout,CalcAddCurr);
+          IF (RightOperand = '') AND (Operator = '%') AND NOT IsAccSchedLineExpression AND
+             (AccSchedLine."Totaling Type" <> AccSchedLine."Totaling Type"::"Set Base For Percent")
+          THEN BEGIN
+            AccSchedLine2.COPY(AccSchedLine);
+            AccSchedLine2."Line No." := GetBasePercentLine(AccSchedLine,ColumnLayout);
+            AccSchedLine2.FIND;
+            RightResult :=
+              EvaluateExpression(
+                IsAccSchedLineExpression,LeftOperand,AccSchedLine2,ColumnLayout,CalcAddCurr);
+          END ELSE
+            RightResult :=
+              EvaluateExpression(
+                IsAccSchedLineExpression,RightOperand,AccSchedLine,ColumnLayout,CalcAddCurr);
+          CASE Operator OF
+            '^':
+              Result := POWER(LeftResult,RightResult);
+            '%':
+              IF RightResult = 0 THEN BEGIN
+                Result := 0;
+                DivisionError := TRUE;
+              END ELSE
+                Result := 100 * LeftResult / RightResult;
+            '*':
+              Result := LeftResult * RightResult;
+            '/':
+              IF RightResult = 0 THEN BEGIN
+                Result := 0;
+                DivisionError := TRUE;
+              END ELSE
+                Result := LeftResult / RightResult;
+            '+':
+              Result := LeftResult + RightResult;
+            '-':
+              Result := LeftResult - RightResult;
+          END;
+        END ELSE
+          IF (Expression[1] = '(') AND (Expression[STRLEN(Expression)] = ')') THEN
+            Result :=
+              EvaluateExpression(
+                IsAccSchedLineExpression,COPYSTR(Expression,2,STRLEN(Expression) - 2),
+                AccSchedLine,ColumnLayout,CalcAddCurr)
+          ELSE BEGIN
+            IsFilter :=
+              (STRPOS(Expression,'..') +
+               STRPOS(Expression,'|') +
+               STRPOS(Expression,'<') +
+               STRPOS(Expression,'>') +
+               STRPOS(Expression,'&') +
+               STRPOS(Expression,'=') > 0);
+            IF (STRLEN(Expression) > 10) AND (NOT IsFilter) THEN
+              EVALUATE(Result,Expression)
+            ELSE
+              IF IsAccSchedLineExpression THEN BEGIN
+                AccSchedLine.SETRANGE("Schedule Name",AccSchedLine."Schedule Name");
+                AccSchedLine.SETFILTER("Row No.",Expression);
+                AccSchedLineID := AccSchedLine."Line No.";
+                IF AccSchedLine.FIND('-') THEN
+                  REPEAT
+                    IF AccSchedLine."Line No." <> AccSchedLineID THEN
+                      Result := Result + CalcCellValue(AccSchedLine,ColumnLayout,CalcAddCurr);
+                  UNTIL AccSchedLine.NEXT = 0
+                ELSE
+                  IF IsFilter OR (NOT EVALUATE(Result,Expression)) THEN
+                    ShowError(Text012,AccSchedLine,ColumnLayout);
+              END ELSE BEGIN
+                ColumnLayout.SETRANGE("Column Layout Name",ColumnLayout."Column Layout Name");
+                ColumnLayout.SETFILTER("Column No.",Expression);
+                AccSchedLineID := ColumnLayout."Line No.";
+                IF ColumnLayout.FIND('-') THEN
+                  REPEAT
+                    IF ColumnLayout."Line No." <> AccSchedLineID THEN
+                      Result := Result + CalcCellValue(AccSchedLine,ColumnLayout,CalcAddCurr);
+                  UNTIL ColumnLayout.NEXT = 0
+                ELSE
+                  IF IsFilter OR (NOT EVALUATE(Result,Expression)) THEN
+                    ShowError(Text013,AccSchedLine,ColumnLayout);
+              END;
+          END;
+      END;
+      CallLevel := CallLevel - 1;
+      EXIT(Result);
+    END;
+
+    [External]
+    PROCEDURE FormatCellAsText@24(VAR ColumnLayout2@1000 : Record 5025864;Value@1001 : Decimal) : Text[30];
+    VAR
+      ValueAsText@1003 : Text[30];
+    BEGIN
+      ValueAsText := MatrixMgt.FormatValue(Value,ColumnLayout2."Rounding Factor",FALSE);
+
+      IF (ValueAsText <> '') AND
+         (ColumnLayout2."Column Type" = ColumnLayout2."Column Type"::Formula) AND
+         (STRPOS(ColumnLayout2.Formula,'%') > 1)
+      THEN
+        ValueAsText := ValueAsText + '%';
+
+      EXIT(ValueAsText);
+    END;
+
+    [External]
+    PROCEDURE GetDivisionError@18() : Boolean;
+    BEGIN
+      EXIT(DivisionError);
+    END;
+
+    [External]
+    PROCEDURE GetPeriodError@31() : Boolean;
+    BEGIN
+      EXIT(PeriodError);
+    END;
+
+    LOCAL PROCEDURE ShowError@19(MessageLine@1000 : Text;VAR AccSchedLine@1001 : Record 5025866;VAR ColumnLayout@1002 : Record 5025864);
+    BEGIN
+      AccSchedLine.SETRANGE("Schedule Name",AccSchedLine."Schedule Name");
+      AccSchedLine.SETRANGE("Line No.",CallingAccSchedLineID);
+      IF AccSchedLine.FINDFIRST THEN;
+      ColumnLayout.SETRANGE("Column Layout Name",ColumnLayout."Column Layout Name");
+      ColumnLayout.SETRANGE("Line No.",CallingColumnLayoutID);
+      IF ColumnLayout.FINDFIRST THEN;
+      ERROR(
+        STRSUBSTNO(
+          Text016,
+          MessageLine,
+          Text017,
+          STRSUBSTNO(Text018,AccSchedLine."Row No.",AccSchedLine."Line No.",AccSchedLine.Totaling),
+          STRSUBSTNO(Text019,ColumnLayout."Column No.",ColumnLayout."Line No.",ColumnLayout.Formula)));
+    END;
+
+    [External]
+    PROCEDURE InsertJobAccounts@12(VAR AccSchedLine@1000 : Record 5025866);
+    VAR
+      JobAcc@1001 : Record 5025869;
+      JobAccList@1002 : Page 5025867;
+      AccCounter@1003 : Integer;
+      AccSchedLineNo@1004 : Integer;
+    BEGIN
+      JobAccList.LOOKUPMODE(TRUE);
+      IF JobAccList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        JobAccList.GetSelection(JobAcc);
+        AccCounter := JobAcc.COUNT;
+        IF AccCounter > 0 THEN BEGIN
+          AccSchedLineNo := AccSchedLine."Line No.";
+          MoveAccSchedLines(AccSchedLine,AccCounter);
+          IF JobAcc.FINDSET THEN
+            REPEAT
+              AccSchedLine.INIT;
+              AccSchedLineNo := AccSchedLineNo + 10000;
+              AccSchedLine."Line No." := AccSchedLineNo;
+              AccSchedLine.Description := JobAcc.Name;
+              AccSchedLine.Indentation := JobAcc.Indentation;
+              AccSchedLine.Bold := JobAcc."Account Type" <> JobAcc."Account Type"::Posting;
+              IF JobAcc."Account Type" IN
+                 [JobAcc."Account Type"::Posting,JobAcc."Account Type"::Total,JobAcc."Account Type"::"End-Total"]
+              THEN BEGIN
+                AccSchedLine.Totaling := JobAcc."No.";
+                AccSchedLine."Row No." := COPYSTR(JobAcc."No.",1,MAXSTRLEN(AccSchedLine."Row No."));
+              END;
+              IF JobAcc."Account Type" IN
+                 [JobAcc."Account Type"::Total,JobAcc."Account Type"::"End-Total"]
+              THEN
+                AccSchedLine."Totaling Type" := AccSchedLine."Totaling Type"::"Total Accounts"
+              ELSE
+                AccSchedLine."Totaling Type" := AccSchedLine."Totaling Type"::"Job Accounts";
+              AccSchedLine.INSERT;
+            UNTIL JobAcc.NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ExchangeAmtAddCurrToLCY@23(AmountLCY@1000 : Decimal) : Decimal;
+    BEGIN
+      IF NOT GLSetupRead THEN BEGIN
+        GLSetup.GET;
+        GLSetupRead := TRUE;
+      END;
+
+      EXIT(
+        CurrExchRate.ExchangeAmtLCYToFCY(
+          WORKDATE,GLSetup."Additional Reporting Currency",AmountLCY,
+          CurrExchRate.ExchangeRate(WORKDATE,GLSetup."Additional Reporting Currency")));
+    END;
+
+    [External]
+    PROCEDURE SetAccSchedName@22(VAR NewAccSchedName@1000 : Record 5025867);
+    BEGIN
+      AccSchedName := NewAccSchedName;
+    END;
+
+    [External]
+    PROCEDURE GetDimTotalingFilter@32(DimNo@1001 : Integer;DimTotaling@1000 : Text[250]) : Text[1024];
+    VAR
+      DimTotaling2@1002 : Text[250];
+      DimTotalPart@1005 : Text[250];
+      ResultFilter@1003 : Text[1024];
+      ResultFilter2@1006 : Text[1024];
+      i@1004 : Integer;
+    BEGIN
+      IF DimTotaling = '' THEN
+        EXIT(DimTotaling);
+      DimTotaling2 := DimTotaling;
+      REPEAT
+        i := STRPOS(DimTotaling2,'|');
+        IF i > 0 THEN BEGIN
+          DimTotalPart := COPYSTR(DimTotaling2,1,i - 1);
+          IF i < STRLEN(DimTotaling2) THEN
+            DimTotaling2 := COPYSTR(DimTotaling2,i + 1)
+          ELSE
+            DimTotaling2 := '';
+        END ELSE
+          DimTotalPart := DimTotaling2;
+        ResultFilter2 := ConvDimTotalingFilter(DimNo,DimTotalPart);
+        IF ResultFilter2 <> '' THEN
+          IF STRLEN(ResultFilter) + STRLEN(ResultFilter2) + 1 > MAXSTRLEN(ResultFilter) THEN
+            ERROR(Text021,DimTotaling);
+
+        IF ResultFilter <> '' THEN
+          ResultFilter := ResultFilter + '|';
+        ResultFilter := COPYSTR(ResultFilter + ResultFilter2,1,MAXSTRLEN(ResultFilter));
+      UNTIL i <= 0;
+      EXIT(ResultFilter);
+    END;
+
+    LOCAL PROCEDURE ConvDimTotalingFilter@28(DimNo@1000 : Integer;DimTotaling@1001 : Text[250]) : Text[1024];
+    VAR
+      DimVal@1003 : Record 349;
+      DimCode@1002 : Code[20];
+      ResultFilter@1004 : Text[1024];
+      DimValTotaling@1005 : Boolean;
+    BEGIN
+      IF DimTotaling = '' THEN
+        EXIT(DimTotaling);
+
+      CheckAnalysisView(AccSchedName.Name,'',FALSE);
+
+      CASE DimNo OF
+        1:
+          DimCode := AnalysisView."Dimension 1 Code";
+        2:
+          DimCode := AnalysisView."Dimension 2 Code";
+        3:
+          DimCode := AnalysisView."Dimension 3 Code";
+        4:
+          DimCode := AnalysisView."Dimension 4 Code";
+      END;
+      IF DimCode = '' THEN
+        EXIT(DimTotaling);
+
+      DimVal.SETRANGE("Dimension Code",DimCode);
+      DimVal.SETFILTER(Code,DimTotaling);
+      IF DimVal.FIND('-') THEN
+        REPEAT
+          DimValTotaling :=
+            DimVal."Dimension Value Type" IN
+            [DimVal."Dimension Value Type"::Total,DimVal."Dimension Value Type"::"End-Total"];
+          IF DimValTotaling AND (DimVal.Totaling <> '') THEN BEGIN
+            IF STRLEN(ResultFilter) + STRLEN(DimVal.Totaling) + 1 > MAXSTRLEN(ResultFilter) THEN
+              ERROR(Text021,DimTotaling);
+            IF ResultFilter <> '' THEN
+              ResultFilter := ResultFilter + '|';
+            ResultFilter := ResultFilter + DimVal.Totaling;
+          END;
+        UNTIL (DimVal.NEXT = 0) OR NOT DimValTotaling;
+
+      IF DimValTotaling THEN
+        EXIT(ResultFilter);
+
+      EXIT(DimTotaling);
+    END;
+
+    LOCAL PROCEDURE HasDimFilter@42(VAR AccSchedLine@1001 : Record 5025866;VAR ColumnLayout@1000 : Record 5025864) : Boolean;
+    BEGIN
+      EXIT((AccSchedLine."Dimension 1 Totaling" <> '') OR
+        (AccSchedLine."Dimension 2 Totaling" <> '') OR
+        (AccSchedLine."Dimension 3 Totaling" <> '') OR
+        (AccSchedLine."Dimension 4 Totaling" <> '') OR
+        (AccSchedLine.GETFILTER("Dimension 1 Filter") <> '') OR
+        (AccSchedLine.GETFILTER("Dimension 2 Filter") <> '') OR
+        (AccSchedLine.GETFILTER("Dimension 3 Filter") <> '') OR
+        (AccSchedLine.GETFILTER("Dimension 4 Filter") <> '') OR
+        (ColumnLayout."Dimension 1 Totaling" <> '') OR
+        (ColumnLayout."Dimension 2 Totaling" <> '') OR
+        (ColumnLayout."Dimension 3 Totaling" <> '') OR
+        (ColumnLayout."Dimension 4 Totaling" <> ''));
+    END;
+
+    [External]
+    PROCEDURE CalcColumnDates@41(ColumnLayout@1003 : Record 5025864;VAR FromDate@1001 : Date;VAR ToDate@1002 : Date;VAR FiscalStartDate2@1005 : Date);
+    VAR
+      ComparisonDateFormula@1004 : DateFormula;
+      ComparisonPeriodFormula@1000 : Code[20];
+    BEGIN
+      ComparisonDateFormula := ColumnLayout."Comparison Date Formula";
+      ComparisonPeriodFormula := ColumnLayout."Comparison Period Formula";
+
+      IF (FORMAT(ComparisonDateFormula) <> '0') AND (FORMAT(ComparisonDateFormula) <> '') THEN BEGIN
+        FromDate := CALCDATE(ComparisonDateFormula,StartDate);
+        ToDate := CALCDATE(ComparisonDateFormula,EndDate);
+        IF (StartDate = CALCDATE('<-CM>',StartDate)) AND
+           (FromDate = CALCDATE('<-CM>',FromDate)) AND
+           (EndDate = CALCDATE('<CM>',EndDate))
+        THEN
+          ToDate := CALCDATE('<CM>',ToDate);
+        FiscalStartDate2 := FindFiscalYear(ToDate);
+      END ELSE
+        IF ComparisonPeriodFormula <> '' THEN BEGIN
+          AccPeriodStartEnd(ColumnLayout,StartDate,FromDate,ToDate);
+          FiscalStartDate2 := FindFiscalYear(ToDate);
+        END ELSE BEGIN
+          FromDate := StartDate;
+          ToDate := EndDate;
+          FiscalStartDate2 := FiscalStartDate;
+        END;
+    END;
+
+    LOCAL PROCEDURE MoveAccSchedLines@44(VAR AccSchedLine@1000 : Record 5025866;Place@1001 : Integer);
+    VAR
+      AccSchedLineNo@1002 : Integer;
+      I@1003 : Integer;
+    BEGIN
+      AccSchedLineNo := AccSchedLine."Line No.";
+      AccSchedLine.SETRANGE("Schedule Name",AccSchedLine."Schedule Name");
+      IF AccSchedLine.FIND('+') THEN
+        REPEAT
+          I := AccSchedLine."Line No.";
+          IF I > AccSchedLineNo THEN BEGIN
+            AccSchedLine.DELETE;
+            AccSchedLine."Line No." := I + 10000 * Place;
+            AccSchedLine.INSERT;
+          END;
+        UNTIL (I <= AccSchedLineNo) OR (AccSchedLine.NEXT(-1) = 0);
+    END;
+
+    [External]
+    PROCEDURE SetStartDateEndDate@50(NewStartDate@1000 : Date;NewEndDate@1001 : Date);
+    BEGIN
+      StartDate := NewStartDate;
+      EndDate := NewEndDate;
+    END;
+
+    LOCAL PROCEDURE ConflictAmountType@45(AccSchedLine@1000 : Record 5025866;ColumnLayoutAmtType@1001 : 'Net Amount,Debit Amount,Credit Amount';VAR AmountType@1002 : Option) : Boolean;
+    BEGIN
+      IF (ColumnLayoutAmtType = AccSchedLine."Amount Type") OR
+         (AccSchedLine."Amount Type" = AccSchedLine."Amount Type"::"Net Amount")
+      THEN
+        AmountType := ColumnLayoutAmtType
+      ELSE
+        IF ColumnLayoutAmtType = ColumnLayoutAmtType::"Net Amount" THEN
+          AmountType := AccSchedLine."Amount Type"
+        ELSE
+          EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    [External]
+    PROCEDURE DrillDown@52(TempColumnLayout@1001 : TEMPORARY Record 5025864;VAR AccScheduleLine@1000 : Record 5025866;PeriodLength@1002 : Option);
+    VAR
+      AccScheduleOverview@1003 : Page 490;
+      ErrorType@1004 : 'None,Division by Zero,Period Error,Both';
+    BEGIN
+      WITH AccScheduleLine DO BEGIN
+        IF TempColumnLayout."Column Type" = TempColumnLayout."Column Type"::Formula THEN BEGIN
+          CalcFieldError(ErrorType,"Line No.",TempColumnLayout."Line No.");
+          IF ErrorType <> ErrorType::None THEN
+            MESSAGE(STRSUBSTNO(ColumnFormulaErrorMsg,TempColumnLayout.Formula,FORMAT(ErrorType)))
+          ELSE
+            MESSAGE(ColumnFormulaMsg,TempColumnLayout.Formula);
+          EXIT;
+        END;
+
+        IF "Totaling Type" IN ["Totaling Type"::Formula,"Totaling Type"::"Set Base For Percent"] THEN BEGIN
+          AccScheduleOverview.SetAccSchedName("Schedule Name");
+          AccScheduleOverview.SETTABLEVIEW(AccScheduleLine);
+          AccScheduleOverview.SETRECORD(AccScheduleLine);
+          AccScheduleOverview.SetPeriodType(PeriodLength);
+          AccScheduleOverview.RUN;
+          EXIT;
+        END;
+
+        IF Totaling = '' THEN
+          EXIT;
+
+        DrillDownOnJobAccount(TempColumnLayout,AccScheduleLine);
+      END;
+    END;
+
+    [External]
+    PROCEDURE DrillDownFromOverviewPage@54(TempColumnLayout@1001 : TEMPORARY Record 5025864;VAR AccScheduleLine@1000 : Record 5025866;PeriodLength@1002 : Option);
+    BEGIN
+      WITH AccScheduleLine DO BEGIN
+        IF "Totaling Type" IN ["Totaling Type"::Formula,"Totaling Type"::"Set Base For Percent"] THEN
+          MESSAGE(RowFormulaMsg,Totaling)
+        ELSE
+          DrillDown(TempColumnLayout,AccScheduleLine,PeriodLength);
+      END;
+    END;
+
+    LOCAL PROCEDURE DrillDownOnJobAccount@51(TempColumnLayout@1007 : TEMPORARY Record 5025864;VAR AccScheduleLine@1003 : Record 5025866);
+    VAR
+      JobAcc@1006 : Record 5025869;
+      JobAccAnalysisView@1005 : Record 5025978;
+      ChartOfAccsAnalysisView@1002 : Page 5026006;
+    BEGIN
+      WITH AccScheduleLine DO BEGIN
+          COPYFILTER("Budget Filter",JobAcc."PSA Budget Filter");
+          SetJobAccRowFilters(JobAcc,AccScheduleLine);
+          SetJobAccColumnFilters(JobAcc,AccScheduleLine,TempColumnLayout);
+          AccSchedName.GET("Schedule Name");
+          IF AccSchedName."Analysis View Name" = '' THEN BEGIN
+            COPYFILTER("Dimension 1 Filter",JobAcc."Global Dimension 1 Filter");
+            COPYFILTER("Dimension 2 Filter",JobAcc."Global Dimension 2 Filter");
+            COPYFILTER("Job Filter",JobAcc."Job Filter");
+            JobAcc.FILTERGROUP(2);
+            JobAcc.SETFILTER("Global Dimension 1 Filter",GetDimTotalingFilter(1,"Dimension 1 Totaling"));
+            JobAcc.SETFILTER("Global Dimension 2 Filter",GetDimTotalingFilter(2,"Dimension 2 Totaling"));
+            JobAcc.FILTERGROUP(8);
+            JobAcc.SETFILTER("Global Dimension 1 Filter",GetDimTotalingFilter(1,TempColumnLayout."Dimension 1 Totaling"));
+            JobAcc.SETFILTER("Global Dimension 2 Filter",GetDimTotalingFilter(2,TempColumnLayout."Dimension 2 Totaling"));
+            JobAcc.FILTERGROUP(0);
+            PAGE.RUN(PAGE::"Chart of Job Accounts",JobAcc)
+          END ELSE BEGIN
+            JobAcc.COPYFILTER("Date Filter",JobAccAnalysisView."Date Filter");
+            JobAcc.COPYFILTER("PSA Budget Filter",JobAccAnalysisView."PSA Budget Filter");
+            JobAcc.COPYFILTER("Job Filter",JobAccAnalysisView."Job Filter");
+            JobAccAnalysisView.SETRANGE("Analysis View Filter",AccSchedName."Analysis View Name");
+            JobAccAnalysisView.CopyDimFilters(AccScheduleLine);
+            JobAccAnalysisView.FILTERGROUP(2);
+            JobAccAnalysisView.SetDimFilters(
+              GetDimTotalingFilter(1,"Dimension 1 Totaling"),GetDimTotalingFilter(2,"Dimension 2 Totaling"),
+              GetDimTotalingFilter(3,"Dimension 3 Totaling"),GetDimTotalingFilter(4,"Dimension 4 Totaling"));
+            JobAccAnalysisView.FILTERGROUP(8);
+            JobAccAnalysisView.SetDimFilters(
+              GetDimTotalingFilter(1,TempColumnLayout."Dimension 1 Totaling"),
+              GetDimTotalingFilter(2,TempColumnLayout."Dimension 2 Totaling"),
+              GetDimTotalingFilter(3,TempColumnLayout."Dimension 3 Totaling"),
+              GetDimTotalingFilter(4,TempColumnLayout."Dimension 4 Totaling"));
+            JobAccAnalysisView.FILTERGROUP(0);
+            CLEAR(ChartOfAccsAnalysisView);
+            ChartOfAccsAnalysisView.InsertTempJobAccAnalysisViews(JobAcc);
+            ChartOfAccsAnalysisView.SETTABLEVIEW(JobAccAnalysisView);
+            ChartOfAccsAnalysisView.RUN;
+          END;
+        END;
+    END;
+
+    [Internal]
+    PROCEDURE FindPeriod@48(VAR AccScheduleLine@1004 : Record 5025866;SearchText@1003 : Text[3];PeriodType@1000 : 'Day,Week,Month,Quarter,Year,Accounting Period');
+    VAR
+      Calendar@1002 : Record 2000000007;
+      PeriodFormMgt@1001 : Codeunit 359;
+    BEGIN
+      WITH AccScheduleLine DO BEGIN
+        IF GETFILTER("Date Filter") <> '' THEN BEGIN
+          Calendar.SETFILTER("Period Start",GETFILTER("Date Filter"));
+          IF NOT PeriodFormMgt.FindDate('+',Calendar,PeriodType) THEN
+            PeriodFormMgt.FindDate('+',Calendar,PeriodType::Day);
+          Calendar.SETRANGE("Period Start");
+        END;
+        PeriodFormMgt.FindDate(SearchText,Calendar,PeriodType);
+        SETRANGE("Date Filter",Calendar."Period Start",Calendar."Period End");
+        IF GETRANGEMIN("Date Filter") = GETRANGEMAX("Date Filter") THEN
+          SETRANGE("Date Filter",GETRANGEMIN("Date Filter"));
+      END;
+    END;
+
+    [External]
+    PROCEDURE CalcFieldError@53(VAR ErrorType@1002 : 'None,Division by Zero,Period Error,Both';RowNo@1000 : Integer;ColumnNo@1001 : Integer);
+    BEGIN
+      AccSchedCellValue.SETRANGE("Row No.",RowNo);
+      AccSchedCellValue.SETRANGE("Column No.",ColumnNo);
+      ErrorType := ErrorType::None;
+      IF AccSchedCellValue.FINDFIRST THEN
+        CASE TRUE OF
+          AccSchedCellValue."Has Error":
+            ErrorType := ErrorType::"Division by Zero";
+          AccSchedCellValue."Period Error":
+            ErrorType := ErrorType::"Period Error";
+          AccSchedCellValue."Has Error" AND AccSchedCellValue."Period Error":
+            ErrorType := ErrorType::Both;
+        END;
+
+      AccSchedCellValue.SETRANGE("Row No.");
+      AccSchedCellValue.SETRANGE("Column No.");
+    END;
+
+    [External]
+    PROCEDURE ForceRecalculate@55(NewRecalculate@1000 : Boolean);
+    BEGIN
+      Recalculate := NewRecalculate;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcCellExit@58(VAR AccSchedLine@1002 : Record 5025866;VAR ColumnLayout@1001 : Record 5025864;CalcAddCurr@1000 : Boolean;VAR Result@1003 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestBalance@59(JobAccount@1000 : Record 5025869;VAR AccScheduleName@1003 : Record 5025867;VAR AccScheduleLine@1001 : Record 5025866;VAR ColumnLayout@1002 : Record 5025864;AmountType@1004 : Integer;ColValue@1005 : Decimal;CalcAddCurr@1006 : Boolean;VAR TestBalance@1007 : Boolean);
+    BEGIN
+    END;
+
+    PROCEDURE _PSAF_@50555();
+    BEGIN
+    END;
+
+    PROCEDURE CalcRecPayments@5032(VAR JobAcc@1003 : Record 5025869;VAR AccSchedLine@1002 : Record 5025866;VAR ColumnLayout@1001 : Record 5025864;CalcAddCurr@1000 : Boolean) ColValue : Decimal;
+    VAR
+      CustLedgEntry@1007 : Record 21;
+      AnalysisViewEntry@1005 : Record 5025975;
+    BEGIN
+      // START PSA05.stw
+      JobsSetup.GET;
+      ColValue := 0;
+      IF AccSchedName.Name <> AccSchedLine."Schedule Name" THEN
+        AccSchedName.GET(AccSchedLine."Schedule Name");
+      IF ColumnLayout."Column Type" <> ColumnLayout."Column Type"::Formula THEN
+        CASE ColumnLayout."Ledger Entry Type" OF
+          ColumnLayout."Ledger Entry Type"::"Job Entries" :
+            BEGIN
+              IF AccSchedName."Analysis View Name" = '' THEN BEGIN
+                WITH CustLedgEntry DO BEGIN
+                  SETCURRENTKEY(
+                      "Job No.","Posting Date",Advance,"Document Type");
+                  SETRANGE("Document Type",CustLedgEntry."Document Type"::Invoice);
+                  SETFILTER("Advance Document Type",'<>%1',CustLedgEntry."Advance Document Type"::AdvInvoice);
+                  JobAcc.COPYFILTER("Date Filter","Date Filter");
+                  AccSchedLine.COPYFILTER("Job Filter","Job No.");
+                  AccSchedLine.COPYFILTER("Dimension 1 Filter","Global Dimension 1 Code");
+                  AccSchedLine.COPYFILTER("Dimension 2 Filter","Global Dimension 2 Code");
+                  FILTERGROUP(2);
+                  SETFILTER("Global Dimension 1 Code",GetDimTotalingFilter(1,AccSchedLine."Dimension 1 Totaling"));
+                  SETFILTER("Global Dimension 2 Code",GetDimTotalingFilter(2,AccSchedLine."Dimension 2 Totaling"));
+                  FILTERGROUP(0);
+                  CASE ColumnLayout."Amount Type" OF
+                    ColumnLayout."Amount Type"::Amount :
+                      BEGIN
+                        IF FINDSET THEN
+                          REPEAT
+                            CALCFIELDS("Net Amount Paid (LCY)");
+                            ColValue := ColValue + "Net Amount Paid (LCY)";
+                          UNTIL NEXT = 0;
+                      END;
+                  END;
+                  SETCURRENTKEY(
+                    "Job No.","Posting Date",Advance,"Document Type");
+                  SETRANGE("Document Type",CustLedgEntry."Document Type"::"Credit Memo");
+                  SETRANGE("Advance Document Type",CustLedgEntry."Advance Document Type"::"AdvClos. Credit Memo");
+                  SETRANGE(Advance,FALSE);
+                  JobAcc.COPYFILTER("Date Filter","Posting Date");
+                  AccSchedLine.COPYFILTER("Job Filter","Job No.");
+                  AccSchedLine.COPYFILTER("Dimension 1 Filter","Global Dimension 1 Code");
+                  AccSchedLine.COPYFILTER("Dimension 2 Filter","Global Dimension 2 Code");
+                  FILTERGROUP(2);
+                  SETFILTER("Global Dimension 1 Code",GetDimTotalingFilter(1,AccSchedLine."Dimension 1 Totaling"));
+                  SETFILTER("Global Dimension 2 Code",GetDimTotalingFilter(2,AccSchedLine."Dimension 2 Totaling"));
+                  FILTERGROUP(0);
+
+                  FILTERGROUP(0);
+                  CASE ColumnLayout."Amount Type" OF
+                    ColumnLayout."Amount Type"::Amount :
+                      BEGIN
+                        IF FINDSET THEN
+                          REPEAT
+                            CALCFIELDS("Net Amount (LCY)");
+                            ColValue := ColValue + "Net Amount (LCY)";
+                          UNTIL NEXT = 0;
+                      END;
+                  END;
+                END
+              END ELSE BEGIN
+                WITH AnalysisViewEntry DO BEGIN
+                  JobsSetup.TESTFIELD("Rec. Payments Job Account No.");
+                  SETFILTER("Analysis View Code",AccSchedName."Analysis View Name");
+                  SETRANGE("Job Account No.",JobsSetup."Rec. Payments Job Account No.");
+                  JobAcc.COPYFILTER("Date Filter","Posting Date");
+                  AccSchedLine.COPYFILTER("Dimension 1 Filter","Dimension 1 Value Code");
+                  AccSchedLine.COPYFILTER("Dimension 2 Filter","Dimension 2 Value Code");
+                  AccSchedLine.COPYFILTER("Dimension 3 Filter","Dimension 3 Value Code");
+                  AccSchedLine.COPYFILTER("Dimension 4 Filter","Dimension 4 Value Code");
+                  FILTERGROUP(2);
+                  SETFILTER("Dimension 1 Value Code",GetDimTotalingFilter(1,AccSchedLine."Dimension 1 Totaling"));
+                  SETFILTER("Dimension 2 Value Code",GetDimTotalingFilter(2,AccSchedLine."Dimension 2 Totaling"));
+                  SETFILTER("Dimension 3 Value Code",GetDimTotalingFilter(3,AccSchedLine."Dimension 3 Totaling"));
+                  SETFILTER("Dimension 4 Value Code",GetDimTotalingFilter(4,AccSchedLine."Dimension 4 Totaling"));
+
+                  FILTERGROUP(0);
+
+                  CASE ColumnLayout."Amount Type" OF
+                     ColumnLayout."Amount Type"::Quantity :
+                      BEGIN
+                        CALCSUMS("Quantity (Base)");
+                        ColValue := "Quantity (Base)";
+                      END;
+                    ColumnLayout."Amount Type"::Amount :
+                      BEGIN
+                        CALCSUMS("Amount (LCY)");
+                        ColValue := "Amount (LCY)";
+                      END;
+                  END;
+                END;
+              END;
+            END;
+        END;
+      EXIT(ColValue);
+      // STOP PSA05.stw
+    END;
+
+    PROCEDURE CalcRecPrepayments@5033(VAR JobAcc@1003 : Record 5025869;VAR AccSchedLine@1002 : Record 5025866;VAR ColumnLayout@1001 : Record 5025864;CalcAddCurr@1000 : Boolean) ColValue : Decimal;
+    VAR
+      CustLedgEntry@1006 : Record 21;
+      AnalysisViewEntry@1005 : Record 5025975;
+      PrepAmount@1000000002 : Decimal;
+    BEGIN
+      // START PSA001.stw
+      JobsSetup.GET;
+      ColValue := 0;
+      IF AccSchedName.Name <> AccSchedLine."Schedule Name" THEN
+        AccSchedName.GET(AccSchedLine."Schedule Name");
+      IF ColumnLayout."Column Type" <> ColumnLayout."Column Type"::Formula THEN
+        CASE ColumnLayout."Ledger Entry Type" OF
+          ColumnLayout."Ledger Entry Type"::"Job Entries" :
+            BEGIN
+              IF AccSchedName."Analysis View Name" = '' THEN
+                WITH CustLedgEntry DO BEGIN
+                  SETCURRENTKEY(
+                    "Posting Date",Prepayment,"Document Type");
+                  SETFILTER("Advance Document Type",'%1|%2',CustLedgEntry."Advance Document Type"::AdvInvoice,
+                           CustLedgEntry."Advance Document Type"::"AdvClos. Credit Memo");
+                  JobAcc.COPYFILTER("Date Filter","Date Filter");
+                  AccSchedLine.COPYFILTER("Job Filter","Job No.");
+                  AccSchedLine.COPYFILTER("Dimension 1 Filter","Global Dimension 1 Code");
+                  AccSchedLine.COPYFILTER("Dimension 2 Filter","Global Dimension 2 Code");
+                  FILTERGROUP(2);
+                  SETFILTER("Global Dimension 1 Code",GetDimTotalingFilter(1,AccSchedLine."Dimension 1 Totaling"));
+                  SETFILTER("Global Dimension 2 Code",GetDimTotalingFilter(2,AccSchedLine."Dimension 2 Totaling"));
+                  FILTERGROUP(0);
+                  CASE ColumnLayout."Amount Type" OF
+                    ColumnLayout."Amount Type"::Amount :
+                      BEGIN
+                        IF FINDSET THEN
+                          REPEAT
+                            CALCFIELDS("Net Amount (LCY)","Net Amount Paid (LCY)");
+                            IF CustLedgEntry."Advance Document Type" =
+                               CustLedgEntry."Advance Document Type"::"AdvClos. Credit Memo"
+                            THEN
+                              PrepAmount := - CustLedgEntry."Net Amount (LCY)"
+                            ELSE
+                              PrepAmount := CustLedgEntry."Net Amount Paid (LCY)";
+                            ColValue := ColValue + PrepAmount;
+                          UNTIL NEXT = 0;
+                      END;
+                  END;
+                END
+              ELSE
+                WITH AnalysisViewEntry DO BEGIN
+                  JobsSetup.TESTFIELD("Rec. Advance Job Acc. No.");
+                  SETFILTER("Analysis View Code",AccSchedName."Analysis View Name");
+                  SETRANGE("Job Account No.",JobsSetup."Rec. Advance Job Acc. No.");
+                  JobAcc.COPYFILTER("Date Filter","Posting Date");
+                  AccSchedLine.COPYFILTER("Dimension 1 Filter","Dimension 1 Value Code");
+                  AccSchedLine.COPYFILTER("Dimension 2 Filter","Dimension 2 Value Code");
+                  AccSchedLine.COPYFILTER("Dimension 3 Filter","Dimension 3 Value Code");
+                  AccSchedLine.COPYFILTER("Dimension 4 Filter","Dimension 4 Value Code");
+                  FILTERGROUP(2);
+                  SETFILTER("Dimension 1 Value Code",GetDimTotalingFilter(1,AccSchedLine."Dimension 1 Totaling"));
+                  SETFILTER("Dimension 2 Value Code",GetDimTotalingFilter(2,AccSchedLine."Dimension 2 Totaling"));
+                  SETFILTER("Dimension 3 Value Code",GetDimTotalingFilter(3,AccSchedLine."Dimension 3 Totaling"));
+                  SETFILTER("Dimension 4 Value Code",GetDimTotalingFilter(4,AccSchedLine."Dimension 4 Totaling"));
+                  FILTERGROUP(0);
+
+                  CASE ColumnLayout."Amount Type" OF
+                     ColumnLayout."Amount Type"::Quantity :
+                      BEGIN
+                        CALCSUMS("Quantity (Base)");
+                        ColValue := "Quantity (Base)";
+                      END;
+                    ColumnLayout."Amount Type"::Amount :
+                      BEGIN
+                        CALCSUMS("Amount (LCY)");
+                        ColValue := "Amount (LCY)";
+                      END;
+                  END;
+                END;
+            END;
+        END;
+      EXIT(ColValue);
+      // STOP PSA001.stw
+    END;
+
+    PROCEDURE CalcSalesPOC@5034(VAR JobAcc@1003 : Record 5025869;VAR AccSchedLine@1002 : Record 5025866;VAR ColumnLayout@1001 : Record 5025864;CalcAddCurr@1000 : Boolean) ColValue : Decimal;
+    VAR
+      AnalysisViewEntry@1005 : Record 5025975;
+      Job2@1000000004 : Record 167;
+      JobEvalTemplLine@1000000008 : Record 5025987;
+      PostedJobEvalTemplLine@1000000007 : Record 5025990;
+      GLIntegrationCode@1000000001 : Record 5025991;
+    BEGIN
+      // START PSA05.stw
+      JobsSetup.GET;
+      ColValue := 0;
+      IF AccSchedName.Name <> AccSchedLine."Schedule Name" THEN
+        AccSchedName.GET(AccSchedLine."Schedule Name");
+      IF ColumnLayout."Column Type" <> ColumnLayout."Column Type"::Formula THEN
+        CASE ColumnLayout."Ledger Entry Type" OF
+          ColumnLayout."Ledger Entry Type"::"Job Entries" :
+            BEGIN
+              IF AccSchedName."Analysis View Name" = '' THEN BEGIN
+                AccSchedLine.COPYFILTER("Job Filter",Job2."No.");
+                IF Job2.FINDSET THEN
+                  REPEAT
+                    JobEvalTemplLine.SETRANGE("Job No.",Job2."No.");
+                    JobAcc.COPYFILTER("Date Filter",JobEvalTemplLine."Posting Period");
+                    JobEvalTemplLine.SETFILTER("G/L Integration",'%1',GLIntegrationCode.GetGLIntegrationFilter('6..8'));  // POC-Filter
+                    JobEvalTemplLine.SETFILTER("Amount to Post",'<>%1',0);
+                    IF JobEvalTemplLine.FINDSET THEN
+                       REPEAT
+                         IF JobEvalTemplLine."G/L Integration" <> '' THEN BEGIN
+                           GLIntegrationCode.GET(JobEvalTemplLine."G/L Integration");
+                           IF GLIntegrationCode."Integration Type" IN
+                             [GLIntegrationCode."Integration Type"::POC,
+                              GLIntegrationCode."Integration Type"::"POC Job(Debit)"]
+                           THEN
+                             JobEvalTemplLine."Amount to Post" := - JobEvalTemplLine."Amount to Post";
+                         END;
+                         ColValue := ColValue + JobEvalTemplLine."Amount to Post";
+                       UNTIL JobEvalTemplLine.NEXT = 0;
+                     PostedJobEvalTemplLine.SETRANGE("Job No.",Job2."No.");
+                     JobAcc.COPYFILTER("Date Filter",PostedJobEvalTemplLine."Posting Period");
+                     PostedJobEvalTemplLine.SETFILTER("G/L Integration",GLIntegrationCode.GetGLIntegrationFilter('6..8'));
+                     PostedJobEvalTemplLine.SETFILTER("Amount to Post",'<>%1',0);
+                     IF PostedJobEvalTemplLine.FINDSET THEN
+                       REPEAT
+                        IF PostedJobEvalTemplLine."G/L Integration" <> '' THEN BEGIN
+                          GLIntegrationCode.GET(PostedJobEvalTemplLine."G/L Integration");
+                          IF GLIntegrationCode."Integration Type" IN
+                            [GLIntegrationCode."Integration Type"::POC,
+                             GLIntegrationCode."Integration Type"::"POC Job(Debit)"]
+                          THEN
+                            PostedJobEvalTemplLine."Amount to Post" := - PostedJobEvalTemplLine."Amount to Post";
+                        END;
+                        ColValue := ColValue + PostedJobEvalTemplLine."Amount to Post";
+                      UNTIL PostedJobEvalTemplLine.NEXT = 0;
+                  UNTIL Job2.NEXT = 0;
+              END ELSE
+                WITH AnalysisViewEntry DO BEGIN
+                  JobsSetup.TESTFIELD("Sales POC Job Account No.");
+                  SETFILTER("Analysis View Code",AccSchedName."Analysis View Name");
+                  SETRANGE("Job Account No.",JobsSetup."Sales POC Job Account No.");
+                  JobAcc.COPYFILTER("Date Filter","Posting Date");
+                  AccSchedLine.COPYFILTER("Dimension 1 Filter","Dimension 1 Value Code");
+                  AccSchedLine.COPYFILTER("Dimension 2 Filter","Dimension 2 Value Code");
+                  AccSchedLine.COPYFILTER("Dimension 3 Filter","Dimension 3 Value Code");
+                  AccSchedLine.COPYFILTER("Dimension 4 Filter","Dimension 4 Value Code");
+                  FILTERGROUP(2);
+                  SETFILTER("Dimension 1 Value Code",GetDimTotalingFilter(1,AccSchedLine."Dimension 1 Totaling"));
+                  SETFILTER("Dimension 2 Value Code",GetDimTotalingFilter(2,AccSchedLine."Dimension 2 Totaling"));
+                  SETFILTER("Dimension 3 Value Code",GetDimTotalingFilter(3,AccSchedLine."Dimension 3 Totaling"));
+                  SETFILTER("Dimension 4 Value Code",GetDimTotalingFilter(4,AccSchedLine."Dimension 4 Totaling"));
+                  FILTERGROUP(0);
+
+                  CASE ColumnLayout."Amount Type" OF
+                     ColumnLayout."Amount Type"::Quantity :
+                      BEGIN
+                        CALCSUMS("Quantity (Base)");
+                        ColValue := "Quantity (Base)";
+                      END;
+                    ColumnLayout."Amount Type"::Amount :
+                      BEGIN
+                        CALCSUMS("Amount (LCY)");
+                        ColValue := "Amount (LCY)";
+                      END;
+                  END;
+                END;
+            END;
+        END;
+      EXIT(ColValue);
+      // STOP PSA05.stw
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50001();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetTotalCostWithAdditionTypeJobLedgerEntry@50002(VAR JobAccScheduleLineVar@50000 : Record 5025866;VAR JobLedgerEntryVar@50001 : Record 169) : Decimal;
+    BEGIN
+      // START KVS001.stw
+      WITH JobLedgerEntryVar DO BEGIN
+        SETRANGE("Entry Type","Entry Type"::Usage);
+        CASE JobAccScheduleLineVar."Addition Type" OF
+          JobAccScheduleLineVar."Addition Type"::Normal:
+            BEGIN
+              CALCSUMS("Total Cost (LCY)");
+              EXIT("Total Cost (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::"Level 1":
+            BEGIN
+              CALCSUMS("Overhead Level 1 (LCY)");
+              EXIT("Overhead Level 1 (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Administration:
+            BEGIN
+              CALCSUMS("Administration Overhead (LCY)");
+              EXIT("Administration Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Sales:
+            BEGIN
+              CALCSUMS("Sales Overhead (LCY)");
+              EXIT("Sales Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Risk:
+            BEGIN
+              CALCSUMS("Risk Overhead (LCY)");
+              EXIT("Risk Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Interest:
+            BEGIN
+              CALCSUMS("Interest Overhead (LCY)");
+              EXIT("Interest Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::"Level 2":
+            BEGIN
+              CALCSUMS("Overhead Level 2 (LCY)");
+              EXIT("Overhead Level 2 (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::"Total With Level 2":
+            BEGIN
+              CALCSUMS("Total Cost with Overhead (LCY)");
+              EXIT("Total Cost with Overhead (LCY)");
+            END;
+          ELSE BEGIN
+            JobAccScheduleLineVar.FIELDERROR("Addition Type");
+          END;
+        END;
+      END;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE GetTotalCostWithAdditionTypeJobAccountEntry@50007(VAR JobAccScheduleLineVar@50000 : Record 5025866;VAR PSAJobAccountEntryVar@50001 : Record 5026272) : Decimal;
+    BEGIN
+      // START KVS001.stw
+      WITH PSAJobAccountEntryVar DO BEGIN
+        CASE JobAccScheduleLineVar."Addition Type" OF
+          JobAccScheduleLineVar."Addition Type"::Normal:
+            BEGIN
+              CALCSUMS("Total Cost (LCY)");
+              EXIT("Total Cost (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::"Level 1":
+            BEGIN
+              CALCSUMS("Overhead Level 1 (LCY)");
+              EXIT("Overhead Level 1 (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Administration:
+            BEGIN
+              CALCSUMS("Administration Overhead (LCY)");
+              EXIT("Administration Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Sales:
+            BEGIN
+              CALCSUMS("Sales Overhead (LCY)");
+              EXIT("Sales Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Risk:
+            BEGIN
+              CALCSUMS("Risk Overhead (LCY)");
+              EXIT("Risk Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Interest:
+            BEGIN
+              CALCSUMS("Interest Overhead (LCY)");
+              EXIT("Interest Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::"Level 2":
+            BEGIN
+              CALCSUMS("Overhead Level 2 (LCY)");
+              EXIT("Overhead Level 2 (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::"Total With Level 2":
+            BEGIN
+              CALCSUMS("Total Cost with Overhead (LCY)");
+              EXIT("Total Cost with Overhead (LCY)");
+            END;
+          ELSE BEGIN
+            JobAccScheduleLineVar.FIELDERROR("Addition Type");
+          END;
+        END;
+      END;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE GetTotalPriceWithAdditionTypeJobLedgerEntry@50004(VAR JobAccScheduleLineVar@50000 : Record 5025866;VAR JobLedgerEntryVar@50001 : Record 169) : Decimal;
+    BEGIN
+      // START KVS001.stw
+      WITH JobLedgerEntryVar DO BEGIN
+        SETRANGE("Entry Type","Entry Type"::Sale);
+        CASE JobAccScheduleLineVar."Addition Type" OF
+          JobAccScheduleLineVar."Addition Type"::Normal:
+            BEGIN
+              CALCSUMS("Line Amount (LCY)");
+              EXIT("Line Amount (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::"Level 1":
+            BEGIN
+              CALCSUMS("Overhead Level 1 (LCY)");
+              EXIT("Overhead Level 1 (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Administration:
+            BEGIN
+              CALCSUMS("Administration Overhead (LCY)");
+              EXIT("Administration Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Sales:
+            BEGIN
+              CALCSUMS("Sales Overhead (LCY)");
+              EXIT("Sales Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Risk:
+            BEGIN
+              CALCSUMS("Risk Overhead (LCY)");
+              EXIT("Risk Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Interest:
+            BEGIN
+              CALCSUMS("Interest Overhead (LCY)");
+              EXIT("Interest Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::"Level 2":
+            BEGIN
+              CALCSUMS("Overhead Level 2 (LCY)");
+              EXIT("Overhead Level 2 (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::"Total With Level 2":
+            BEGIN
+              CALCSUMS("Total Cost with Overhead (LCY)");
+              EXIT("Total Cost with Overhead (LCY)");
+            END;
+          ELSE BEGIN
+            JobAccScheduleLineVar.FIELDERROR("Addition Type");
+          END;
+        END;
+      END;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE GetTotalPriceWithAdditionTypeJobAccountEntry@50005(VAR JobAccScheduleLineVar@50000 : Record 5025866;VAR PSAJobAccountEntryVar@50002 : Record 5026272) : Decimal;
+    BEGIN
+      // START KVS001.stw
+      WITH PSAJobAccountEntryVar DO BEGIN
+        CASE JobAccScheduleLineVar."Addition Type" OF
+          JobAccScheduleLineVar."Addition Type"::Normal:
+            BEGIN
+              CALCSUMS("Total Price (LCY)");
+              EXIT("Total Price (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::"Level 1":
+            BEGIN
+              CALCSUMS("Overhead Level 1 (LCY)");
+              EXIT("Overhead Level 1 (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Administration:
+            BEGIN
+              CALCSUMS("Administration Overhead (LCY)");
+              EXIT("Administration Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Sales:
+            BEGIN
+              CALCSUMS("Sales Overhead (LCY)");
+              EXIT("Sales Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Risk:
+            BEGIN
+              CALCSUMS("Risk Overhead (LCY)");
+              EXIT("Risk Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::Interest:
+            BEGIN
+              CALCSUMS("Interest Overhead (LCY)");
+              EXIT("Interest Overhead (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::"Level 2":
+            BEGIN
+              CALCSUMS("Overhead Level 2 (LCY)");
+              EXIT("Overhead Level 2 (LCY)");
+            END;
+          JobAccScheduleLineVar."Addition Type"::"Total With Level 2":
+            BEGIN
+              CALCSUMS("Total Cost with Overhead (LCY)");
+              EXIT("Total Cost with Overhead (LCY)");
+            END;
+          ELSE BEGIN
+            JobAccScheduleLineVar.FIELDERROR("Addition Type");
+          END;
+        END;
+      END;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE GetInfosFromForecastEntries@50003(VAR JobAccountVar@50001 : Record 5025869;VAR JobAccScheduleLineVar@50002 : Record 5025866;VAR JobColumnLayoutVar@50003 : Record 5025864) : Decimal;
+    VAR
+      ForecastEntryLoc@50000 : Record 50601;
+    BEGIN
+      // START KVS001.stw
+      IF AccSchedName."Analysis View Name" <> '' THEN BEGIN
+        EXIT(0);
+      END;
+
+      WITH ForecastEntryLoc DO BEGIN
+        SETRANGE("Latest Version",TRUE);
+        CASE JobAccScheduleLineVar."Schedule Type" OF
+          JobAccScheduleLineVar."Schedule Type"::"Total Cost":
+            BEGIN
+              IF JobAccountVar.Totaling = '' THEN BEGIN
+                SETRANGE("Job Account No.",JobAccountVar."No.")
+              END ELSE BEGIN
+                SETFILTER("Job Account No.",JobAccountVar.Totaling);
+              END;
+            END;
+          JobAccScheduleLineVar."Schedule Type"::"Total Price":
+            BEGIN
+              IF JobAccountVar.Totaling = '' THEN BEGIN
+                SETRANGE("Sales Job Account No.",JobAccountVar."No.")
+              END ELSE BEGIN
+                SETFILTER("Sales Job Account No.",JobAccountVar.Totaling);
+              END;
+            END;
+        END;
+        JobAccountVar.COPYFILTER("Date Filter",Date);
+        JobAccScheduleLineVar.COPYFILTER("Job Filter","Job No.");
+        JobAccScheduleLineVar.COPYFILTER("Dimension 1 Filter","Shortcut Dimension 1 Code");
+        JobAccScheduleLineVar.COPYFILTER("Dimension 2 Filter","Shortcut Dimension 2 Code");
+        FILTERGROUP(2);
+        SETFILTER("Shortcut Dimension 1 Code",GetDimTotalingFilter(1,JobAccScheduleLineVar."Dimension 1 Totaling"));
+        SETFILTER("Shortcut Dimension 2 Code",GetDimTotalingFilter(2,JobAccScheduleLineVar."Dimension 2 Totaling"));
+        FILTERGROUP(8);
+        SETFILTER("Shortcut Dimension 1 Code",GetDimTotalingFilter(1,JobColumnLayoutVar."Dimension 1 Totaling"));
+        SETFILTER("Shortcut Dimension 2 Code",GetDimTotalingFilter(2,JobColumnLayoutVar."Dimension 2 Totaling"));
+        FILTERGROUP(0);
+        CASE JobColumnLayoutVar."Amount Type" OF
+          JobColumnLayoutVar."Amount Type"::Quantity :
+            BEGIN
+              JobColumnLayoutVar."Amount Type" := JobColumnLayoutVar."Amount Type"::Amount;
+              ERROR(C_KVS_UnsupportedCombErr,JobColumnLayoutVar.FIELDCAPTION("Amount Type"),JobColumnLayoutVar."Amount Type");
+            END;
+          JobColumnLayoutVar."Amount Type"::Amount :
+            BEGIN
+              IF (JobAccScheduleLineVar."Schedule Type" = JobAccScheduleLineVar."Schedule Type"::"Total Cost") THEN BEGIN
+                CASE JobAccScheduleLineVar."Addition Type" OF
+                  JobAccScheduleLineVar."Addition Type"::Normal:
+                    BEGIN
+                      CALCSUMS("Total EAC");
+                      EXIT("Total EAC");
+                    END;
+                  JobAccScheduleLineVar."Addition Type"::"Level 1":
+                    BEGIN
+                      CALCSUMS("Overhead Level 1 (LCY)");
+                      EXIT("Overhead Level 1 (LCY)");
+                    END;
+                  JobAccScheduleLineVar."Addition Type"::Administration:
+                    BEGIN
+                      CALCSUMS("Administration Overhead (LCY)");
+                      EXIT("Administration Overhead (LCY)");
+                    END;
+                  JobAccScheduleLineVar."Addition Type"::Sales:
+                    BEGIN
+                      CALCSUMS("Sales Overhead (LCY)");
+                      EXIT("Sales Overhead (LCY)");
+                    END;
+                  JobAccScheduleLineVar."Addition Type"::Risk:
+                    BEGIN
+                      CALCSUMS("Risk Overhead (LCY)");
+                      EXIT("Risk Overhead (LCY)");
+                    END;
+                  JobAccScheduleLineVar."Addition Type"::Interest:
+                    BEGIN
+                      CALCSUMS("Interest Overhead (LCY)");
+                      EXIT("Interest Overhead (LCY)");
+                    END;
+                  JobAccScheduleLineVar."Addition Type"::"Level 2":
+                    BEGIN
+                      CALCSUMS("Overhead Level 2 (LCY)");
+                      EXIT("Overhead Level 2 (LCY)");
+                    END;
+                  JobAccScheduleLineVar."Addition Type"::"Total With Level 2":
+                    BEGIN
+                      CALCSUMS("Total Cost with Overhead (LCY)");
+                      EXIT("Total Cost with Overhead (LCY)");
+                    END;
+                  ELSE BEGIN
+                    JobAccScheduleLineVar.FIELDERROR("Addition Type");
+                  END;
+                END;
+              END;
+              IF (JobAccScheduleLineVar."Schedule Type" = JobAccScheduleLineVar."Schedule Type"::"Total Price") THEN BEGIN
+                CALCSUMS("Sales Profit EAC");
+                EXIT(- "Sales Profit EAC");
+              END;
+            END;
+        END;
+      END
+      // STOP KVS001.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      JobAccSchedManagement
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2018-03-23  stw  1920         Reapply Changes from STandard
+      001 2018-11-09  psc  1952         Code added
+      002 2019-05-20  mr                Function ShowError, Parameter MessageLine : Text without limitation
+    }
+    END.
+  }
+}
+

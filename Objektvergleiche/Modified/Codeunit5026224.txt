@@ -1,0 +1,338 @@
+OBJECT Codeunit 5026224 ZDE-Cancel-Function
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA14.00.20,KVS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5200=r,
+                TableData 5207=ri,
+                TableData 5026246=rimd,
+                TableData 5026247=rimd;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      JobSetup@5025852 : Record 315;
+      ZDEHeaderTEMP@5025853 : TEMPORARY Record 5026244;
+      PostZDELine@5025854 : Record 5026246;
+      ZDEHeader@5025855 : Record 5026244;
+      ZDELine@5025856 : Record 5026243;
+      C_PSA001@5025857 : TextConst 'DEU=Mindestens 1 Projektzeitposten wurde bereits in Projektposten Åbernommen. Soll die ZDE-Karte inkl. der Projektposten trotzdem storniert werden?;ENU=At least 1 Job Time Ledger Entry has been posted into Job Ledger Entry. Cancel ZDE-Card incl. the Job Ledger Entry?';
+      C_PSA002@5025858 : TextConst 'DEU=Verarbeitung wurde abgebrochen.;ENU=Transaction canceled.';
+      C_PSA_CancellationSuccessMsg@5025859 : TextConst 'DEU=ZDE-Karte fÅr %1 vom %2 wurde storniert.;ENU=ZDE-Card for %1 on %2 has been cancelled.';
+      C_PSA004@5025860 : TextConst 'DEU=Storno ZDE am %1;ENU=Cancel ZDE on %1';
+      JobTransferLine@5025851 : Codeunit 1004;
+      JobTimeTransferLine@5025863 : Codeunit 5025858;
+      ConfirmationDone@5025850 : Boolean;
+      C_PSA005@5025861 : TextConst 'DEU=ZDESTORNO;ENU=ZDECANCEL';
+      C_PSA006@5025862 : TextConst 'DEU=Zeile stornieren   #2######\;ENU=Cancel Line #2#####\';
+
+    PROCEDURE CancelPostZDECard@5025850(VAR PostZDEHeader@5025850 : Record 5026247);
+    VAR
+      DialogWindow@5025851 : Dialog;
+      LineCounterCancel@5025852 : Integer;
+    BEGIN
+      JobSetup.GET;
+      ConfirmationDone := FALSE;
+
+      WITH PostZDEHeader DO BEGIN
+        // START PSA021.stw
+        IF GUIALLOWED THEN BEGIN
+        // STOP PSA021.stw
+          DialogWindow.OPEN(
+            '#1########################################\' +
+            C_PSA006);
+          DialogWindow.UPDATE(1,STRSUBSTNO('%1 %2 %3 %4',TABLECAPTION,"No.",Description,Date));
+        // START PSA021.stw
+        END;
+        // STOP PSA021.stw
+
+        // START PSA021.stw
+        // CopyFromPostHeadDocDimToHeader(PostZDEHeader);
+        // STOP PSA021.stw
+        LineCounterCancel := 0;
+        PostZDELine.RESET;
+        PostZDELine.SETRANGE("ZDE No.","No.");
+        PostZDELine.SETRANGE(Date,Date);
+        IF PostZDELine.FINDSET THEN
+          REPEAT
+            //start psa19.mr
+            //Position changed
+            IF PostZDELine."Entry No. Job Time" <> 0 THEN BEGIN
+              LineCounterCancel := LineCounterCancel + 1;
+              // START PSA021.stw
+              IF GUIALLOWED THEN BEGIN
+              // STOP PSA021.stw
+                DialogWindow.UPDATE(2,LineCounterCancel);
+              // START PSA021.stw
+              END;
+              // STOP PSA021.stw
+              PostJobTimeJournalCancelation(PostZDELine."Entry No. Job Time");  //incl. JobLedger!
+            END;
+
+            IF (PostZDELine."Entry No. Job Entry Employee" <> 0) AND
+               (PostZDELine."Entry No. Job Time" = 0)
+            THEN BEGIN
+            //only if only JobLedger have been posted without TimeLedger
+              LineCounterCancel := LineCounterCancel + 1;
+              // START PSA021.stw
+              IF GUIALLOWED THEN BEGIN
+              // STOP PSA021.stw
+                DialogWindow.UPDATE(2,LineCounterCancel);
+              // START PSA021.stw
+              END;
+              // STOP PSA021.stw
+              PostJobJournalCancelation(PostZDELine."Entry No. Job Entry Employee");
+            END;
+            //stop psa19.mr
+            IF PostZDELine."Reason Absence Code" <> '' THEN
+              CancelAbsence(PostZDELine,PostZDEHeader);
+          UNTIL PostZDELine.NEXT = 0;
+
+        // delete posted ZDE-Header /-lines
+        // START PSA021.stw
+        // DocDim.SETRANGE("Table ID",DATABASE::"Post. ZDE-Header");
+        // DocDim.SETRANGE("Document No.",PostZDEHeader."No.");
+        // DocDim.SETRANGE(ZDEDate,PostZDEHeader.Date);
+        // DocDim.DELETEALL;
+        // STOP PSA021.stw
+
+        PostZDELine.RESET;
+        PostZDELine.SETRANGE("ZDE No.","No.");
+        PostZDELine.SETRANGE(Date,Date);
+        ZDEHeaderTEMP.TRANSFERFIELDS(PostZDEHeader);
+        DELETE;
+        ZDEHeader.TRANSFERFIELDS(ZDEHeaderTEMP);
+        ZDEHeader.Status := ZDEHeader.Status::open;
+        ZDEHeader.INSERT;
+        IF PostZDELine.FINDSET THEN BEGIN
+          REPEAT
+            ZDELine.TRANSFERFIELDS(PostZDELine);
+            ZDELine."ZDE No." := ZDEHeader."No.";
+            ZDELine.Date := ZDEHeader.Date;
+            ZDELine."Job No." := PostZDELine."Job No.";
+            //start psa20.mr
+            ZDELine."To-Do Progress" := 0;
+            ZDELine."Qty. to Complete" := 0;
+            //stop psa20.mr
+            ZDELine.INSERT;
+            // START PSA021.stw
+            // CopyFromPostLineDocDimToLine(PostZDELine);
+            // DocDim.SETRANGE("Table ID",DATABASE::"Post. ZDE-Line");
+            // DocDim.SETRANGE("Document Type",1);
+            // DocDim.SETRANGE("Document No.",PostZDELine."ZDE No.");
+            // DocDim.SETRANGE("Line No.",PostZDELine."Line No.");
+            // DocDim.SETRANGE(ZDEDate,PostZDELine.Date);
+            // DocDim.DELETEALL;
+            // STOP PSA021.stw
+            PostZDELine.DELETE;
+          UNTIL PostZDELine.NEXT = 0;
+        END;
+      END;
+
+      // START PSA031.stw
+      ShowSuccessMessage(PostZDEHeader);
+      // STOP PSA031.stw
+    END;
+
+    LOCAL PROCEDURE PostJobJournalCancelation@5025851(JobEntryNoPar@5025850 : Integer);
+    VAR
+      JobEntryLoc@5025851 : Record 169;
+      JobJnlLineLoc@5025852 : Record 210;
+      JobJnlPostLine@5025853 : Codeunit 1012;
+    BEGIN
+      IF NOT JobEntryLoc.GET(JobEntryNoPar) THEN
+        EXIT;
+
+      // START PSA023.stw
+      // Filling and Posting of ResJournalLine not necessary (is filled by Job Journal Line Posting)
+      // Code and Variables deleted
+      // STOP PSA023.stw
+
+      WITH JobJnlLineLoc DO BEGIN
+        CLEAR(JobJnlPostLine);
+        INIT;
+        // START PSA024.stw
+        JobTransferLine.FromJobLedgerEntryToJobJnlLine(JobEntryLoc,JobJnlLineLoc);
+        "Reason Code" := C_PSA005;
+        // STOP PSA024.stw
+        JobJnlPostLine.RunWithCheck(JobJnlLineLoc);
+        // STOP PSA021.stw
+      END;
+    END;
+
+    LOCAL PROCEDURE PostJobTimeJournalCancelation@5025852(JobTimeEntryNoPar@5025850 : Integer);
+    VAR
+      JobTimeEntryLoc@5025851 : Record 5025854;
+      JobEntryLoc@5025852 : Record 169;
+      JobTimeJnlLineLoc@5025853 : Record 5025850;
+      JobTimeJnlPostLine@5025854 : Codeunit 5025853;
+    BEGIN
+      IF NOT JobTimeEntryLoc.GET(JobTimeEntryNoPar) THEN
+        EXIT;
+
+      JobEntryLoc.SETCURRENTKEY("Entry No. Time Ledger");
+      JobEntryLoc.SETRANGE("Entry No. Time Ledger",JobTimeEntryNoPar);
+      IF NOT JobEntryLoc.ISEMPTY AND NOT ConfirmationDone THEN BEGIN
+        IF JobSetup."ZDE Posting" <> JobSetup."ZDE Posting"::"Job-TimeAndJobLedgerEntry" THEN BEGIN
+          IF NOT CONFIRM(C_PSA001,FALSE) THEN
+            ERROR(C_PSA002)
+          ELSE
+            ConfirmationDone := TRUE;
+        END ELSE BEGIN
+          ConfirmationDone := TRUE;
+        END;
+      END;
+
+      WITH JobTimeJnlLineLoc DO BEGIN
+        INIT;
+        // START PSA029.stw
+        JobTimeTransferLine.FromJobTimeLedgerEntryToJobTimeJournalLine(JobTimeEntryLoc,JobTimeJnlLineLoc);
+
+        "Transfer To TempVision" := JobTimeEntryLoc."Transfer To TempVision";
+        // STOP PSA029.stw
+        JobTimeJnlPostLine.RunWithCheck(JobTimeJnlLineLoc);
+      END;
+      // STOP PSA021.stw
+    END;
+
+    LOCAL PROCEDURE CancelAbsence@5025853(ZDELine3Par@5025850 : Record 5026246;PostZDEHeaderPar@5025851 : Record 5026247);
+    VAR
+      EmployeeAbsence@5025852 : Record 5207;
+      Resource@5025853 : Record 156;
+      NextNo@5025854 : Integer;
+    BEGIN
+      //start psa08.mr
+      CLEAR(EmployeeAbsence);
+      // START PSA021.stw
+      EmployeeAbsence.LOCKTABLE;
+      IF EmployeeAbsence.FINDLAST THEN
+      // STOP PSA021.stw
+        NextNo := EmployeeAbsence."Entry No." + 1
+      ELSE
+        NextNo := 1;
+
+      IF NOT Resource.GET(ZDELine3Par."Res.-No.") THEN
+        Resource.INIT;
+
+      EmployeeAbsence.INIT;
+      EmployeeAbsence."Entry No." := NextNo;
+      EmployeeAbsence."Employee No." := PostZDEHeaderPar."Employee No.";
+      EmployeeAbsence."From Date" := ZDELine3Par.Date;
+      EmployeeAbsence."Cause of Absence Code" := ZDELine3Par."Reason Absence Code";
+      EmployeeAbsence.Description := STRSUBSTNO(C_PSA004,TODAY);
+      EmployeeAbsence.Quantity := - ZDELine3Par.Quantity;
+      EmployeeAbsence."Quantity (Base)" := - ZDELine3Par.Quantity;
+      EmployeeAbsence."Unit of Measure Code" := Resource."Base Unit of Measure";
+      // START PSA021.stw
+      EmployeeAbsence."Resource No." := Resource."No.";
+      EmployeeAbsence."Res.-Grp. No." := Resource."Resource Group No.";
+      // START PSA030.stw
+      OnAfterInitializedEmployeeAbsenceCancellation(EmployeeAbsence,PostZDEHeaderPar,ZDELine3Par);
+      // STOP PSA030.stw
+
+      // STOP PSA021.stw
+      EmployeeAbsence.INSERT(FALSE);
+      //start psa08.mr
+    END;
+
+    LOCAL PROCEDURE ShowSuccessMessage@5025854(VAR PostZDEHeaderVar@5025850 : Record 5026247);
+    VAR
+      HandledLoc@5025851 : Boolean;
+    BEGIN
+      // START PSA031.stw
+      OnBeforeShowSuccessMessage(PostZDEHeaderVar,HandledLoc);
+      IF HandledLoc THEN BEGIN
+        EXIT;
+      END;
+
+      MESSAGE(C_PSA_CancellationSuccessMsg,PostZDEHeaderVar."No.",PostZDEHeaderVar.Date);
+      // STOP PSA031.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitializedEmployeeAbsenceCancellation@5025863(VAR EmployeeAbsenceVar@5025850 : Record 5207;PostZDEHeaderPar@5025851 : Record 5026247;PostZDELinePar@5025852 : Record 5026246);
+    BEGIN
+      // PSA030.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowSuccessMessage@5025856(VAR PostZDEHeaderVar@5025850 : Record 5026247;VAR HandledVar@5025852 : Boolean);
+    BEGIN
+      // PSA031.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      ZDE Cancel Function
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      cs   Christian Schnieringer
+      hpk  Hans-Peter Koros
+      mr   Michael Romano
+      rb
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2002-08-22  mr                created
+      01  2004-05-12  mr                Bugfix: Correction in TimeLedgerEntries were not set
+      02  2004-08-11  mr                New ZDE-Card Status::open
+      03  2004-08-24  cs   ST6-0021     new function: CopyFromPostHeadDocDimToHeader and CopyFromPostLineDocDimToLine
+      04  2004-11-11  mr                BugFix: Transfer Dim from PostedZDELine into JobTimeLedger
+                                         Add Fields into Cancel posting
+      05  2005-02-09  hpk  ST3-0002     Post JobLedgerEntry
+      06  2005-08-09  mr                Permissions
+      07  2005-08-10  mr                canceling JobTime + JobLedgerEntry
+      08  2005-09-16  mr   ST7-0091     BugFix: cancel Absence
+      09  2006-06-26  ms   1031         Uniqueness of Budgetlines
+                                          Transfer "Budgeline No." into Journallines
+      10  2006-07-10  mr   1039         Field Type in ZDE-Header and ZDE-Lines deleted
+      11  2008-01-28  mr   3006         Update to 5.0
+      12  2009-02-09  mr                Field "HGB Total Cost"
+                                        ConfirmationDone
+      13  2009-03-11  mr                Construction Deleted
+      14  2009-03-16  mr                Performance Optimization: Findfirst
+      15  2009-04-21  stw  3185         Transfer TV Fields
+      16  2009-09-15  rb   3235         New Posting Option to post JobLedger + JobTimeLedger
+      17  2010-02-01  mr                Messages corrected
+      18  2011-05-02  mr   3352         "To-Do No." (BudgetLines)
+      19  2011-12-08  mr                BugFix: changing Position of chanceling TimeLedger + JobLedger
+      20  2011-12-09  mr                clear "Qty. to complete" and progress%
+      21  2012-07-10  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+                                        (Delete Functions CopyFromPostHeadDocDimToHeader/CopyFromPostLineDocDimToLine/CopyCommentLine), Bugfix Absencde
+      22  2013-04-09  mr                Invoicing Currency Code, ToDoNo
+      23  2014-01-15  stw  389          Post No Resource Journal line
+      24  2014-02-10  stw  403          Call JobTransferLine.FromJobLedgerEntryToJobJnlLine
+      25  2014-02-27  stw  397          Delete Job To-Do
+      026 2015-07-13  stw  QA           IDs Corrected (PSA Range)
+      027 2015-11-13  stw  879          Set Status
+      028 2017-09-11  dm   1694         OMA Tool suggestions applied
+      029 2017-09-29  stw  1717         Centralize Field Transfer from JobTimeEntry to Journal Line
+      030 2019-09-02  stw  2287         new EventPublisher
+      031 2019-10-22  stw  2287         New EventPublisher for Success Message
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     285          Property Permission extended TableID: 5200 r, 5207 ri
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,345 @@
+OBJECT Codeunit 50097 Export Table Definitions to AL
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.01.24;
+    Time=12:13:25;
+    Modified=Yes;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            //ExportTablesAndTableExt();
+            ExportFields;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Field@50000 : Record 2000000041;
+      Object@50001 : Record 2000000001;
+      InStr@50002 : InStream;
+      OutStr@50003 : OutStream;
+      tmpBlob@50004 : TEMPORARY Record 99008535;
+      CR@50005 : Char;
+      LF@50006 : Char;
+      Filename@50008 : Text[100];
+      FileMgt@50009 : Codeunit 419;
+      ExtensionID@50010 : Integer;
+      Keys@50011 : Record 2000000063;
+      KeyText@50012 : Text[1000];
+      TAB@50013 : Char;
+      TabText@50014 : Text[250];
+      MagicPath@50015 : Text[180];
+      DestinationFileName@50016 : Text[250];
+      FileSystemObject@50017 : Automation "{420B2830-E718-11CF-893D-00A0C9054228} 1.0:{0D43FE01-F093-11CF-8940-00A0C9054228}:'Microsoft Scripting Runtime'.FileSystemObject";
+      GLang@50018 : Integer;
+      OptStr@50019 : Text[250];
+      i@50020 : Integer;
+      NewOptStr@50021 : Text[250];
+      NewOpt@50022 : Text[100];
+      Pos@50023 : Integer;
+      CaptionText@50024 : Text[250];
+
+    LOCAL PROCEDURE ExportTablesAndTableExt@50018();
+    BEGIN
+      IF NOT ISSERVICETIER THEN
+      EXIT;
+      GLang := GLOBALLANGUAGE;
+      GLOBALLANGUAGE(1033);
+      CR := 13;
+      LF := 10;
+      TAB := 9;
+      TabText := FORMAT(TAB);
+      ExtensionID := 50000;
+      Object.SETRANGE(Type,Object.Type::Table);
+      //Object.SETFILTER(ID,'27|50000');
+      IF Object.FIND('-') THEN REPEAT
+        IF (Object.ID < 50000) OR (Object.ID > 99999) THEN BEGIN
+          // Table Extension
+          //Field.SETRANGE(Type,Object.Type);
+          Field.SETRANGE(TableNo,Object.ID);
+          Field.SETFILTER("No.",'%1..%2',50000,99999);
+          IF NOT Field.ISEMPTY THEN BEGIN
+            Filename := 'TableExt_' + FORMAT(Object.ID) + '_' + Object.Name + '.al';
+            Filename := DELCHR(Filename,'=','/\');
+            ExportTableExt;
+            ExtensionID += 1;
+          END;
+        END ELSE BEGIN
+          // Table
+          Filename := 'Table_' + FORMAT(Object.ID) + '_' + Object.Name + '.al';
+          Filename := DELCHR(Filename,'=','/\');
+          ExportTable;
+        END;
+      UNTIL Object.NEXT = 0;
+      GLOBALLANGUAGE(GLang);
+    END;
+
+    LOCAL PROCEDURE ExportTableExt@50001();
+    BEGIN
+      CLEAR(tmpBlob);
+      Field.RESET;
+      Field.SETRANGE(TableNo,Object.ID);
+      Field.SETRANGE(Class,Field.Class::Normal);
+      Field.SETFILTER("No.",'%1..%2',50000,99999);
+      IF Field.FIND('-') THEN BEGIN
+
+        tmpBlob.Blob.CREATEOUTSTREAM(OutStr);
+        OutStr.WRITETEXT('tableextension ' + FORMAT(ExtensionID) + ' "' + Object.Name + '" extends "' + Object.Name + '"');
+        OutStr.WRITETEXT;
+        OutStr.WRITETEXT('{');
+        OutStr.WRITETEXT;
+        OutStr.WRITETEXT(TabText);
+        OutStr.WRITETEXT('fields');
+        OutStr.WRITETEXT;
+        OutStr.WRITETEXT(TabText);
+        OutStr.WRITETEXT('{');
+        OutStr.WRITETEXT;
+        REPEAT
+          OptStr := '';
+          NewOptStr := '';
+          NewOpt := '';
+          OutStr.WRITETEXT(TabText);
+          OutStr.WRITETEXT(TabText);
+          IF Field.Type IN [Field.Type::Code,Field.Type::Text] THEN
+            OutStr.WRITETEXT('field(' + FORMAT(Field."No.") + '; "' + Field.FieldName + '"; ' + FORMAT(Field.Type) + '[' + FORMAT(Field.Len) + '])')
+          ELSE
+            OutStr.WRITETEXT('field(' + FORMAT(Field."No.") + '; "' + Field.FieldName + '"; ' + FORMAT(Field.Type) + ')');
+
+          OutStr.WRITETEXT;
+          OutStr.WRITETEXT(TabText);
+          OutStr.WRITETEXT(TabText);
+          OutStr.WRITETEXT('{');
+          OutStr.WRITETEXT;
+          OutStr.WRITETEXT(TabText);
+          OutStr.WRITETEXT(TabText);
+          OutStr.WRITETEXT(TabText);
+          CaptionText := Field."Field Caption";
+          IF STRPOS(CaptionText,'''') <> 0 THEN BEGIN
+            Pos := STRPOS(CaptionText,'''');
+            CaptionText := INSSTR(CaptionText,'''',Pos);
+          END;
+          OutStr.WRITETEXT('Caption = ''' + CaptionText + '''' + ';');
+          OutStr.WRITETEXT;
+          IF Field.Type = Field.Type::Option THEN BEGIN
+            OutStr.WRITETEXT(TabText);
+            OutStr.WRITETEXT(TabText);
+            OutStr.WRITETEXT(TabText);
+            OutStr.WRITETEXT('OptionMembers = ' + GetOptionText + ';');
+            OutStr.WRITETEXT;
+          END;
+          OutStr.WRITETEXT(TabText);
+          OutStr.WRITETEXT(TabText);
+          OutStr.WRITETEXT('}');
+          OutStr.WRITETEXT;
+        UNTIL Field.NEXT = 0;
+        OutStr.WRITETEXT(TabText);
+        OutStr.WRITETEXT('}');
+        OutStr.WRITETEXT;
+        OutStr.WRITETEXT('}');
+        OutStr.WRITETEXT;
+        tmpBlob.Blob.CREATEINSTREAM(InStr);
+        //DOWNLOADFROMSTREAM(InStr, '', 'D:\BC2x\TableDefinitions', '',Filename);
+        CLEAR(MagicPath);
+        DOWNLOADFROMSTREAM(InStr,'','<TEMP>','',MagicPath);
+        //MESSAGE('Path = ' + MagicPath);
+        CLEAR(FileSystemObject);
+        CREATE(FileSystemObject,TRUE,TRUE);
+        DestinationFileName := 'D:\BC2x\TableDefinitions\' + Filename;
+        IF FileSystemObject.FileExists(DestinationFileName) THEN
+          FileSystemObject.DeleteFile(DestinationFileName,TRUE);
+        FileSystemObject.CopyFile(MagicPath,DestinationFileName);
+        FileSystemObject.DeleteFile(MagicPath,TRUE);
+
+
+      END;
+    END;
+
+    LOCAL PROCEDURE ExportTable@50002();
+    VAR
+      txtSep@50001 : TextConst 'ENU=""","""';
+    BEGIN
+      CLEAR(tmpBlob);
+      Keys.GET(Object.ID,1);
+      Field.RESET;
+      Field.SETRANGE(TableNo,Object.ID);
+      KeyText := Keys.Key;
+      KeyText := CONVERTSTR(KeyText,',','*');
+      WHILE STRPOS(KeyText,'*') <> 0 DO BEGIN
+        Pos := STRPOS(KeyText,'*');
+        KeyText := DELSTR(KeyText,Pos,1);
+        KeyText := INSSTR(KeyText,txtSep,Pos);
+      END;
+      //KeyText := CONVERTSTR(KeyText,'***',txtSep);
+      IF Field.FIND('-') THEN BEGIN
+
+        tmpBlob.Blob.CREATEOUTSTREAM(OutStr);
+        OutStr.WRITETEXT('table ' + FORMAT(Object.ID) + ' ' + '"' + Object.Name + '"');
+        OutStr.WRITETEXT;
+        OutStr.WRITETEXT('{');
+        OutStr.WRITETEXT;
+        OutStr.WRITETEXT(TabText);
+        OutStr.WRITETEXT('fields');
+        OutStr.WRITETEXT;
+        OutStr.WRITETEXT(TabText);
+        OutStr.WRITETEXT('{');
+        OutStr.WRITETEXT;
+        REPEAT
+          OptStr := '';
+          NewOptStr := '';
+          NewOpt := '';
+          OutStr.WRITETEXT(TabText);
+          OutStr.WRITETEXT(TabText);
+          IF Field.Type IN [Field.Type::Code,Field.Type::Text] THEN
+            OutStr.WRITETEXT('field(' + FORMAT(Field."No.") + '; "' + Field.FieldName + '"; ' + FORMAT(Field.Type) + '[' + FORMAT(Field.Len) + '])')
+          ELSE
+            OutStr.WRITETEXT('field(' + FORMAT(Field."No.") + '; "' + Field.FieldName + '"; ' + FORMAT(Field.Type) + ')');
+
+          OutStr.WRITETEXT;
+          OutStr.WRITETEXT(TabText);
+          OutStr.WRITETEXT(TabText);
+          OutStr.WRITETEXT('{');
+          OutStr.WRITETEXT;
+          OutStr.WRITETEXT(TabText);
+          OutStr.WRITETEXT(TabText);
+          OutStr.WRITETEXT(TabText);
+          CaptionText := Field."Field Caption";
+          IF STRPOS(CaptionText,'''') <> 0 THEN BEGIN
+            Pos := STRPOS(CaptionText,'''');
+            CaptionText := INSSTR(CaptionText,'''',Pos);
+          END;
+          OutStr.WRITETEXT('Caption = ''' + CaptionText + '''' + ';');
+          OutStr.WRITETEXT;
+          IF Field.Type = Field.Type::Option THEN BEGIN
+            OutStr.WRITETEXT(TabText);
+            OutStr.WRITETEXT(TabText);
+            OutStr.WRITETEXT(TabText);
+            OutStr.WRITETEXT('OptionMembers = ' + GetOptionText + ';');
+            OutStr.WRITETEXT;
+          END;
+          OutStr.WRITETEXT(TabText);
+          OutStr.WRITETEXT(TabText);
+          OutStr.WRITETEXT('}');
+          OutStr.WRITETEXT;
+        UNTIL Field.NEXT = 0;
+        OutStr.WRITETEXT(TabText);
+        OutStr.WRITETEXT('}');
+        OutStr.WRITETEXT;
+        OutStr.WRITETEXT(TabText);
+        OutStr.WRITETEXT('Keys');
+        OutStr.WRITETEXT;
+        OutStr.WRITETEXT(TabText);
+        OutStr.WRITETEXT('{');
+        OutStr.WRITETEXT;
+        OutStr.WRITETEXT(TabText);
+        OutStr.WRITETEXT(TabText);
+        OutStr.WRITETEXT('Key(Key1;"' + KeyText + '")');
+        OutStr.WRITETEXT;
+        OutStr.WRITETEXT(TabText);
+        OutStr.WRITETEXT(TabText);
+        OutStr.WRITETEXT('{');
+        OutStr.WRITETEXT;
+        OutStr.WRITETEXT(TabText);
+        OutStr.WRITETEXT(TabText);
+        OutStr.WRITETEXT('}');
+        OutStr.WRITETEXT;
+        OutStr.WRITETEXT(TabText);
+        OutStr.WRITETEXT('}');
+        OutStr.WRITETEXT;
+        OutStr.WRITETEXT('}');
+        OutStr.WRITETEXT;
+        tmpBlob.Blob.CREATEINSTREAM(InStr);
+
+        //DOWNLOADFROMSTREAM(InStr, '', 'D:\BC2x\TableDefinitions', '',Filename);
+        CLEAR(MagicPath);
+        DOWNLOADFROMSTREAM(InStr,'','<TEMP>','',MagicPath);
+        CLEAR(FileSystemObject);
+        CREATE(FileSystemObject,TRUE,TRUE);
+        DestinationFileName := 'D:\BC2x\TableDefinitions\' + Filename;
+        IF FileSystemObject.FileExists(DestinationFileName) THEN
+          FileSystemObject.DeleteFile(DestinationFileName,TRUE);
+        FileSystemObject.CopyFile(MagicPath,DestinationFileName);
+        FileSystemObject.DeleteFile(MagicPath,TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateTextFile@50004();
+    BEGIN
+
+    END;
+
+    LOCAL PROCEDURE GetOptionText@50007() : Text[1000];
+    VAR
+      Counter@50000 : Integer;
+    BEGIN
+      OptStr := Field.OptionString;
+      Counter := 1;
+      FOR i := 1 TO STRLEN(OptStr) DO BEGIN
+        IF OptStr[i] = ',' THEN
+          Counter += 1;
+      END;
+      FOR i := 1 TO Counter DO BEGIN
+        NewOpt := SELECTSTR(i,OptStr);
+        IF (STRPOS(NewOpt,' ') <> 0) OR
+           (STRPOS(NewOpt,'+') <> 0) OR
+           (STRPOS(NewOpt,'0') <> 0) OR
+           (STRPOS(NewOpt,'1') <> 0) OR
+           (STRPOS(NewOpt,'2') <> 0) OR
+           (STRPOS(NewOpt,'3') <> 0) OR
+           (STRPOS(NewOpt,'4') <> 0) OR
+           (STRPOS(NewOpt,'5') <> 0) OR
+           (STRPOS(NewOpt,'6') <> 0) OR
+           (STRPOS(NewOpt,'7') <> 0) OR
+           (STRPOS(NewOpt,'8') <> 0) OR
+           (STRPOS(NewOpt,'9') <> 0) OR
+           (STRPOS(NewOpt,'-') <> 0) THEN
+          NewOpt := '"' + NewOpt + '"';
+        IF i = 1 THEN
+          NewOptStr := NewOpt
+        ELSE
+          NewOptStr := NewOptStr + ',' + NewOpt;
+      END;
+      EXIT(NewOptStr);
+    END;
+
+    LOCAL PROCEDURE ExportFields@50017();
+    BEGIN
+      Field.SETFILTER("No.",'%1..%2',50000,99999);
+      IF Field.FIND('-') THEN BEGIN
+        tmpBlob.Blob.CREATEOUTSTREAM(OutStr);
+        OutStr.WRITETEXT('Type;TableNo;TableName;FieldNo;FieldName;Len;OptionString;Class');
+        OutStr.WRITETEXT;
+        REPEAT
+          OutStr.WRITETEXT(
+            'table' + ';' +
+            FORMAT(Field.TableNo) + ';' +
+            Field.TableName + ';' +
+            FORMAT(Field."No.") + ';' +
+            Field.FieldName + ';' +
+            FORMAT(Field.Len) + ';' +
+            Field.OptionString + ';' +
+            FORMAT(Field.Class));
+            OutStr.WRITETEXT;
+        UNTIL Field.NEXT = 0;
+      END;
+
+      tmpBlob.Blob.CREATEINSTREAM(InStr);
+      CLEAR(MagicPath);
+      DOWNLOADFROMSTREAM(InStr,'','<TEMP>','',MagicPath);
+      CLEAR(FileSystemObject);
+      CREATE(FileSystemObject,TRUE,TRUE);
+      DestinationFileName := 'D:\BC2x\TableDefinitions\' + 'FieldList.txt';
+      IF FileSystemObject.FileExists(DestinationFileName) THEN
+        FileSystemObject.DeleteFile(DestinationFileName,TRUE);
+      FileSystemObject.CopyFile(MagicPath,DestinationFileName);
+      FileSystemObject.DeleteFile(MagicPath,TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

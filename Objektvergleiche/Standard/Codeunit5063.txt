@@ -1,0 +1,1011 @@
+OBJECT Codeunit 5063 ArchiveManagement
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03,KFW10.10.00,ZPE11.00.20,PSA14.00.20;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5026197=rimd;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1000 : TextConst 'DEU=Beleg %1 wurde archiviert.;ENU=Document %1 has been archived.';
+      Text002@1003 : TextConst 'DEU=Mîchten Sie %1 %2 aus Version %3 wiederherstellen?;ENU=Do you want to Restore %1 %2 Version %3?';
+      Text003@1002 : TextConst 'DEU=%1 %2 wurde wiederhergestellt.;ENU=%1 %2 has been restored.';
+      Text004@1001 : TextConst 'DEU=Beleg wurde aus Version %1 wiederhergestellt.;ENU=Document restored from Version %1.';
+      Text005@1004 : TextConst 'DEU=%1 %2 wurde teilweise gebucht.\Wiederherstellung nicht mîglich.;ENU=%1 %2 has been partly posted.\Restore not possible.';
+      Text006@1005 : TextConst 'DEU=FÅr eine oder mehrere der folgenden Arten sind Posten vorhanden:\ - %1\ - %2\ - %3.\Beim Wiederherstellen des Belegs werden diese Posten gelîscht.\Soll der Vorgang fortgesetzt werden?;ENU=Entries exist for on or more of the following:\  - %1\  - %2\  - %3.\Restoration of document will delete these entries.\Continue with restore?';
+      Text007@1006 : TextConst 'DEU=%1 mit der Nummer %2 archivieren?;ENU=Archive %1 no.: %2?';
+      Text008@1007 : TextConst 'DEU=Artikelverfolgungszeile;ENU=Item Tracking Line';
+      ReleaseSalesDoc@1008 : Codeunit 414;
+      Text009@1009 : TextConst 'DEU=%1 %2 (nicht gebucht) ist nicht mehr vorhanden.\%1 kann nicht wiederhergestellt werden.;ENU=Unposted %1 %2 does not exist anymore.\It is not possible to restore the %1.';
+      DeferralUtilities@1010 : Codeunit 1720;
+      _KFWV_@5048755 : Boolean;
+      SalesLib@5048754 : Codeunit 5048873;
+      SalesPriceLib@5048753 : Codeunit 5048879;
+      PurchLib@5048752 : Codeunit 5048883;
+      PurchPriceLib@5048751 : Codeunit 5048889;
+      RecordLinkLib@5048750 : Codeunit 5049001;
+      RecordLinkManagement@1011 : Codeunit 447;
+
+    [External]
+    PROCEDURE AutoArchiveSalesDocument@18(VAR SalesHeader@1004 : Record 36);
+    VAR
+      SalesReceivablesSetup@1000 : Record 311;
+      IsHandled@1001 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeAutoArchiveSalesDocument(SalesHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      SalesReceivablesSetup.GET;
+
+      WITH SalesHeader DO
+        CASE "Document Type" OF
+          "Document Type"::Quote:
+            CASE SalesReceivablesSetup."Archive Quotes" OF
+              SalesReceivablesSetup."Archive Quotes"::Always:
+                ArchSalesDocumentNoConfirm(SalesHeader);
+              SalesReceivablesSetup."Archive Quotes"::Question:
+                ArchiveSalesDocument(SalesHeader);
+            END;
+          "Document Type"::Order:
+            IF SalesReceivablesSetup."Archive Orders" THEN BEGIN
+              PrepareDeferralsForSalesOrder(SalesHeader);
+              ArchSalesDocumentNoConfirm(SalesHeader);
+            END;
+          "Document Type"::"Blanket Order":
+            IF SalesReceivablesSetup."Archive Blanket Orders" THEN
+              ArchSalesDocumentNoConfirm(SalesHeader);
+          "Document Type"::"Return Order":
+            IF SalesReceivablesSetup."Archive Return Orders" THEN
+              ArchSalesDocumentNoConfirm(SalesHeader);
+        END;
+
+      OnAfterAutoArchiveSalesDocument(SalesHeader);
+    END;
+
+    [External]
+    PROCEDURE AutoArchivePurchDocument@17(VAR PurchaseHeader@1000 : Record 38);
+    VAR
+      PurchasesPayablesSetup@1001 : Record 312;
+      IsHandled@1002 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeAutoArchivePurchDocument(PurchaseHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      PurchasesPayablesSetup.GET;
+
+      WITH PurchaseHeader DO
+        CASE "Document Type" OF
+          "Document Type"::Quote:
+            CASE PurchasesPayablesSetup."Archive Quotes" OF
+              PurchasesPayablesSetup."Archive Quotes"::Always:
+                ArchPurchDocumentNoConfirm(PurchaseHeader);
+              PurchasesPayablesSetup."Archive Quotes"::Question:
+                ArchivePurchDocument(PurchaseHeader);
+            END;
+          "Document Type"::Order:
+            IF PurchasesPayablesSetup."Archive Orders" THEN BEGIN
+              PrepareDeferralsPurchaseOrder(PurchaseHeader);
+              ArchPurchDocumentNoConfirm(PurchaseHeader);
+            END;
+          "Document Type"::"Blanket Order":
+            IF PurchasesPayablesSetup."Archive Blanket Orders" THEN
+              ArchPurchDocumentNoConfirm(PurchaseHeader);
+          "Document Type"::"Return Order":
+            IF PurchasesPayablesSetup."Archive Return Orders" THEN
+              ArchPurchDocumentNoConfirm(PurchaseHeader);
+        END;
+
+      OnAfterAutoArchivePurchDocument(PurchaseHeader);
+    END;
+
+    [External]
+    PROCEDURE ArchiveSalesDocument@2(VAR SalesHeader@1004 : Record 36);
+    VAR
+      ConfirmManagement@1000 : Codeunit 27;
+    BEGIN
+      IF ConfirmManagement.ConfirmProcess(
+           STRSUBSTNO(Text007,SalesHeader."Document Type",SalesHeader."No."),TRUE)
+      THEN BEGIN
+        StoreSalesDocument(SalesHeader,FALSE);
+        MESSAGE(Text001,SalesHeader."No.");
+      END;
+    END;
+
+    [External]
+    PROCEDURE ArchivePurchDocument@10(VAR PurchHeader@1000 : Record 38);
+    VAR
+      ConfirmManagement@1001 : Codeunit 27;
+    BEGIN
+      IF ConfirmManagement.ConfirmProcess(
+           STRSUBSTNO(Text007,PurchHeader."Document Type",PurchHeader."No."),TRUE)
+      THEN BEGIN
+        StorePurchDocument(PurchHeader,FALSE);
+        MESSAGE(Text001,PurchHeader."No.");
+      END;
+    END;
+
+    [External]
+    PROCEDURE StoreSalesDocument@4(VAR SalesHeader@1000 : Record 36;InteractionExist@1005 : Boolean);
+    VAR
+      SalesLine@1002 : Record 37;
+      SalesHeaderArchive@1004 : Record 5107;
+      SalesLineArchive@1001 : Record 5108;
+      ZPE_@5487185 : Boolean;
+      salesSetupLoc@5487186 : Record 311;
+    BEGIN
+      // Start ZPE002.tme
+      salesSetupLoc.GET;
+      SalesLib.CheckTotalStructureInSalesLine(
+        SalesHeader,
+        TRUE);          // TRUE: Also check field Totaling in the lines
+      IF salesSetupLoc."Check Pos.-No. In Sales Lines" <> salesSetupLoc."Check Pos.-No. In Sales Lines"::" " THEN BEGIN
+        SalesLib.CheckPosNoNotEmptyInSalesLine(SalesHeader);
+      END;
+      // Stop ZPE002.tme
+
+      SalesHeaderArchive.INIT;
+      SalesHeaderArchive.TRANSFERFIELDS(SalesHeader);
+      SalesHeaderArchive."Archived By" := USERID;
+      SalesHeaderArchive."Date Archived" := WORKDATE;
+      SalesHeaderArchive."Time Archived" := TIME;
+      SalesHeaderArchive."Version No." := GetNextVersionNo(
+          DATABASE::"Sales Header",SalesHeader."Document Type",SalesHeader."No.",SalesHeader."Doc. No. Occurrence");
+      SalesHeaderArchive."Interaction Exist" := InteractionExist;
+      RecordLinkManagement.CopyLinks(SalesHeader,SalesHeaderArchive);
+      OnBeforeSalesHeaderArchiveInsert(SalesHeaderArchive,SalesHeader);
+      SalesHeaderArchive.INSERT;
+      OnAfterSalesHeaderArchiveInsert(SalesHeaderArchive,SalesHeader);
+
+      StoreSalesDocumentComments(
+        SalesHeader."Document Type",SalesHeader."No.",
+        SalesHeader."Doc. No. Occurrence",SalesHeaderArchive."Version No.");
+
+      // start kfw02.ms
+      SalesLib.CopyAddedTablesTab36ToTab5107(SalesHeader, SalesHeaderArchive);
+      // stop KFW02.ms
+
+      // Start TKFW09.she + TKFW10.she + KFW012.stw
+      RecordLinkLib.CopyDocLinks(SalesHeader.RECORDID,SalesHeaderArchive.RECORDID);
+      // Stop TKFW09.she + TKFW10.she + KFW012.stw
+
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      IF SalesLine.FINDSET THEN
+        REPEAT
+          WITH SalesLineArchive DO BEGIN
+            INIT;
+            TRANSFERFIELDS(SalesLine);
+            "Doc. No. Occurrence" := SalesHeader."Doc. No. Occurrence";
+            "Version No." := SalesHeaderArchive."Version No.";
+
+            // start kfw01.mkl
+            "Date Archived" := SalesHeaderArchive."Date Archived";
+            // stop kfw01.mkl
+
+            RecordLinkManagement.CopyLinks(SalesLine,SalesLineArchive);
+            OnBeforeSalesLineArchiveInsert(SalesLineArchive,SalesLine);
+            INSERT;
+
+            // start kfw02.ms
+            SalesLib.CopyAddedTablesTab37ToTab5108(SalesLine,SalesLineArchive);
+            SalesPriceLib.CopySalesPriceDiscTab37Tab5108(
+              SalesLine,SalesLineArchive);
+            // stop KFW02.ms
+
+          END;
+          IF SalesLine."Deferral Code" <> '' THEN
+            StoreDeferrals(DeferralUtilities.GetSalesDeferralDocType,SalesLine."Document Type",
+              SalesLine."Document No.",SalesLine."Line No.",SalesHeader."Doc. No. Occurrence",SalesHeaderArchive."Version No.");
+
+          OnAfterStoreSalesLineArchive(SalesHeader,SalesLine,SalesHeaderArchive,SalesLineArchive);
+        UNTIL SalesLine.NEXT = 0;
+
+      OnAfterStoreSalesDocument(SalesHeader,SalesHeaderArchive);
+    END;
+
+    [External]
+    PROCEDURE StorePurchDocument@12(VAR PurchHeader@1001 : Record 38;InteractionExist@1000 : Boolean);
+    VAR
+      PurchLine@1005 : Record 39;
+      PurchHeaderArchive@1004 : Record 5109;
+      PurchLineArchive@1003 : Record 5110;
+      ZPE_@5487185 : Boolean;
+      purchSetupLoc@5487186 : Record 312;
+      PurchLib@5487187 : Codeunit 5048883;
+    BEGIN
+      // Start ZPE002.tme
+      purchSetupLoc.GET;
+      PurchLib.CheckTotalStructureInPurchLine(
+        PurchHeader,
+        TRUE);          // TRUE: Also check field Totaling in the lines
+
+      IF purchSetupLoc."Check Pos.-No. In Purch. Lines" <> purchSetupLoc."Check Pos.-No. In Purch. Lines"::" " THEN BEGIN
+        PurchLib.CheckPosNoNotEmptyInPurchLine(PurchHeader);
+      END;
+      // Stop ZPE002.tme
+
+      PurchHeaderArchive.INIT;
+      PurchHeaderArchive.TRANSFERFIELDS(PurchHeader);
+      PurchHeaderArchive."Archived By" := USERID;
+      PurchHeaderArchive."Date Archived" := WORKDATE;
+      PurchHeaderArchive."Time Archived" := TIME;
+      PurchHeaderArchive."Version No." := GetNextVersionNo(
+          DATABASE::"Purchase Header",PurchHeader."Document Type",PurchHeader."No.",PurchHeader."Doc. No. Occurrence");
+      PurchHeaderArchive."Interaction Exist" := InteractionExist;
+      RecordLinkManagement.CopyLinks(PurchHeader,PurchHeaderArchive);
+      OnBeforePurchHeaderArchiveInsert(PurchHeaderArchive,PurchHeader);
+      PurchHeaderArchive.INSERT;
+      OnAfterPurchHeaderArchiveInsert(PurchHeaderArchive,PurchHeader);
+
+      StorePurchDocumentComments(
+        PurchHeader."Document Type",PurchHeader."No.",
+        PurchHeader."Doc. No. Occurrence",PurchHeaderArchive."Version No.");
+
+      // start kfw02.ms
+      PurchLib.CopyAddedTablesTab38ToTab5109(PurchHeader, PurchHeaderArchive);
+      // stop KFW02.ms
+
+      // Start TKFW09.she + TKFW10.she + KFW012.stw
+      RecordLinkLib.CopyDocLinks(PurchHeader.RECORDID, PurchHeaderArchive.RECORDID);
+      // Stop TKFW09.she + TKFW10.she + KFW012.stw
+
+      PurchLine.SETRANGE("Document Type",PurchHeader."Document Type");
+      PurchLine.SETRANGE("Document No.",PurchHeader."No.");
+      IF PurchLine.FINDSET THEN
+        REPEAT
+          WITH PurchLineArchive DO BEGIN
+            INIT;
+            TRANSFERFIELDS(PurchLine);
+            "Doc. No. Occurrence" := PurchHeader."Doc. No. Occurrence";
+            "Version No." := PurchHeaderArchive."Version No.";
+
+            // start kfw04.MS
+            "Date Archived" := PurchHeaderArchive."Date Archived";
+            // stop kfw04.MS
+            RecordLinkManagement.CopyLinks(PurchLine,PurchLineArchive);
+            OnBeforePurchLineArchiveInsert(PurchLineArchive,PurchLine);
+            INSERT;
+
+            // start kfw02.ms
+            PurchLib.CopyAddedTablesTab39ToTab5110(PurchLine, PurchLineArchive);
+            PurchPriceLib.CopyPurchPriceDiscTab39Tab5110(
+              PurchLine, PurchLineArchive);
+            // stop KFW02.ms
+          END;
+          IF PurchLine."Deferral Code" <> '' THEN
+            StoreDeferrals(DeferralUtilities.GetPurchDeferralDocType,PurchLine."Document Type",
+              PurchLine."Document No.",PurchLine."Line No.",PurchHeader."Doc. No. Occurrence",PurchHeaderArchive."Version No.");
+
+          OnAfterStorePurchLineArchive(PurchHeader,PurchLine,PurchHeaderArchive,PurchLineArchive);
+        UNTIL PurchLine.NEXT = 0;
+
+      OnAfterStorePurchDocument(PurchHeader,PurchHeaderArchive);
+    END;
+
+    [External]
+    PROCEDURE RestoreSalesDocument@7(VAR SalesHeaderArchive@1000 : Record 5107);
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesShptHeader@1000000001 : Record 110;
+      SalesInvHeader@1000000002 : Record 112;
+      ReservEntry@1000000005 : Record 337;
+      ItemChargeAssgntSales@1000000007 : Record 5809;
+      ConfirmManagement@1004 : Codeunit 27;
+      ConfirmRequired@1000000006 : Boolean;
+      RestoreDocument@1000000009 : Boolean;
+      OldOpportunityNo@1015 : Code[20];
+      IsHandled@1002 : Boolean;
+      DoCheck@1003 : Boolean;
+    BEGIN
+      OnBeforeRestoreSalesDocument(SalesHeaderArchive,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      IF NOT SalesHeader.GET(SalesHeaderArchive."Document Type",SalesHeaderArchive."No.") THEN
+        ERROR(Text009,SalesHeaderArchive."Document Type",SalesHeaderArchive."No.");
+
+      SalesHeader.TESTFIELD(Status,SalesHeader.Status::Open);
+
+      DoCheck := TRUE;
+      OnBeforeCheckIfDocumentIsPartiallyPosted(SalesHeaderArchive,DoCheck);
+
+      IF (SalesHeader."Document Type" = SalesHeader."Document Type"::Order) AND DoCheck THEN BEGIN
+        SalesShptHeader.RESET;
+        SalesShptHeader.SETCURRENTKEY("Order No.");
+        SalesShptHeader.SETRANGE("Order No.",SalesHeader."No.");
+        IF NOT SalesShptHeader.ISEMPTY THEN
+          ERROR(Text005,SalesHeader."Document Type",SalesHeader."No.");
+        SalesInvHeader.RESET;
+        SalesInvHeader.SETCURRENTKEY("Order No.");
+        SalesInvHeader.SETRANGE("Order No.",SalesHeader."No.");
+        IF NOT SalesInvHeader.ISEMPTY THEN
+          ERROR(Text005,SalesHeader."Document Type",SalesHeader."No.");
+      END;
+
+      ConfirmRequired := FALSE;
+      ReservEntry.RESET;
+      ReservEntry.SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype");
+      ReservEntry.SETRANGE("Source ID",SalesHeader."No.");
+      ReservEntry.SETRANGE("Source Type",DATABASE::"Sales Line");
+      ReservEntry.SETRANGE("Source Subtype",SalesHeader."Document Type");
+      IF ReservEntry.FINDFIRST THEN
+        ConfirmRequired := TRUE;
+
+      ItemChargeAssgntSales.RESET;
+      ItemChargeAssgntSales.SETRANGE("Document Type",SalesHeader."Document Type");
+      ItemChargeAssgntSales.SETRANGE("Document No.",SalesHeader."No.");
+      IF ItemChargeAssgntSales.FINDFIRST THEN
+        ConfirmRequired := TRUE;
+
+      RestoreDocument := FALSE;
+      IF ConfirmRequired THEN BEGIN
+        IF ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(
+               Text006,ReservEntry.TABLECAPTION,ItemChargeAssgntSales.TABLECAPTION,Text008),TRUE)
+        THEN
+          RestoreDocument := TRUE;
+      END ELSE
+        IF ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(
+               Text002,SalesHeaderArchive."Document Type",
+               SalesHeaderArchive."No.",SalesHeaderArchive."Version No."),TRUE)
+        THEN
+          RestoreDocument := TRUE;
+      IF RestoreDocument THEN BEGIN
+        SalesHeader.TESTFIELD("Doc. No. Occurrence",SalesHeaderArchive."Doc. No. Occurrence");
+        SalesHeaderArchive.CALCFIELDS("Work Description");
+        IF SalesHeader."Opportunity No." <> '' THEN BEGIN
+          OldOpportunityNo := SalesHeader."Opportunity No.";
+          SalesHeader."Opportunity No." := '';
+        END;
+        OnRestoreDocumentOnBeforeDeleteSalesHeader(SalesHeader);
+        SalesHeader.DELETELINKS;
+        SalesHeader.DELETE(TRUE);
+        OnRestoreDocumentOnAfterDeleteSalesHeader(SalesHeader);
+
+        SalesHeader.INIT;
+        SalesHeader.SetHideValidationDialog(TRUE);
+        SalesHeader."Document Type" := SalesHeaderArchive."Document Type";
+        SalesHeader."No." := SalesHeaderArchive."No.";
+        OnBeforeSalesHeaderInsert(SalesHeader,SalesHeaderArchive);
+        SalesHeader.INSERT(TRUE);
+        SalesHeader.TRANSFERFIELDS(SalesHeaderArchive);
+        SalesHeader.Status := SalesHeader.Status::Open;
+        IF SalesHeaderArchive."Sell-to Contact No." <> '' THEN
+          SalesHeader.VALIDATE("Sell-to Contact No.",SalesHeaderArchive."Sell-to Contact No.")
+        ELSE
+          SalesHeader.VALIDATE("Sell-to Customer No.",SalesHeaderArchive."Sell-to Customer No.");
+        IF SalesHeaderArchive."Bill-to Contact No." <> '' THEN
+          SalesHeader.VALIDATE("Bill-to Contact No.",SalesHeaderArchive."Bill-to Contact No.")
+        ELSE
+          SalesHeader.VALIDATE("Bill-to Customer No.",SalesHeaderArchive."Bill-to Customer No.");
+        SalesHeader.VALIDATE("Salesperson Code",SalesHeaderArchive."Salesperson Code");
+        // Start ZPE001.tme
+        SalesHeader.VALIDATE("Salesperson Code 2",SalesHeaderArchive."Salesperson Code 2");
+        // Stop ZPE001.tme
+        SalesHeader.VALIDATE("Payment Terms Code",SalesHeaderArchive."Payment Terms Code");
+        SalesHeader.VALIDATE("Payment Discount %",SalesHeaderArchive."Payment Discount %");
+        SalesHeader."Shortcut Dimension 1 Code" := SalesHeaderArchive."Shortcut Dimension 1 Code";
+        SalesHeader."Shortcut Dimension 2 Code" := SalesHeaderArchive."Shortcut Dimension 2 Code";
+        SalesHeader."Dimension Set ID" := SalesHeaderArchive."Dimension Set ID";
+        RecordLinkManagement.CopyLinks(SalesHeaderArchive,SalesHeader);
+        SalesHeader.LinkSalesDocWithOpportunity(OldOpportunityNo);
+        OnAfterTransferFromArchToSalesHeader(SalesHeader,SalesHeaderArchive);
+        SalesHeader.MODIFY(TRUE);
+        RestoreSalesLines(SalesHeaderArchive,SalesHeader);
+        SalesHeader.Status := SalesHeader.Status::Released;
+
+        ReleaseSalesDoc.Reopen(SalesHeader);
+
+        OnAfterRestoreSalesDocument(SalesHeader,SalesHeaderArchive);
+
+        MESSAGE(Text003,SalesHeader."Document Type",SalesHeader."No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE RestoreSalesLines@24(VAR SalesHeaderArchive@1000 : Record 5107;SalesHeader@1005 : Record 36);
+    VAR
+      SalesLine@1003 : Record 37;
+      SalesLineArchive@1002 : Record 5108;
+    BEGIN
+      RestoreSalesLineComments(SalesHeaderArchive,SalesHeader);
+
+      // start kfw03.ms
+      SalesLib.DeleteAddedTablesTab36(SalesHeader);
+      SalesLib.CopyAddedTablesTab5107ToTab36(SalesHeaderArchive,SalesHeader);
+      // stop KFW03.ms
+
+      SalesLineArchive.SETRANGE("Document Type",SalesHeaderArchive."Document Type");
+      SalesLineArchive.SETRANGE("Document No.",SalesHeaderArchive."No.");
+      SalesLineArchive.SETRANGE("Doc. No. Occurrence",SalesHeaderArchive."Doc. No. Occurrence");
+      SalesLineArchive.SETRANGE("Version No.",SalesHeaderArchive."Version No.");
+      IF SalesLineArchive.FINDSET THEN
+        REPEAT
+          WITH SalesLine DO BEGIN
+            INIT;
+            TRANSFERFIELDS(SalesLineArchive);
+            INSERT(TRUE);
+            OnRestoreSalesLinesOnAfterSalesLineInsert(SalesLine,SalesLineArchive);
+            IF Type <> Type::" " THEN BEGIN
+              VALIDATE("No.");
+              IF SalesLineArchive."Variant Code" <> '' THEN
+                VALIDATE("Variant Code",SalesLineArchive."Variant Code");
+              IF SalesLineArchive."Unit of Measure Code" <> '' THEN
+                VALIDATE("Unit of Measure Code",SalesLineArchive."Unit of Measure Code");
+              VALIDATE("Location Code",SalesLineArchive."Location Code");
+              IF Quantity <> 0 THEN
+                VALIDATE(Quantity,SalesLineArchive.Quantity);
+              VALIDATE("Unit Price",SalesLineArchive."Unit Price");
+              VALIDATE("Unit Cost (LCY)",SalesLineArchive."Unit Cost (LCY)");
+              VALIDATE("Line Discount %",SalesLineArchive."Line Discount %");
+
+              // Start KFW013.dm
+              "Line Discount Origin" := SalesLineArchive."Line Discount Origin";
+              "Blanket Order No." := SalesLineArchive."Blanket Order No.";
+              "Blanket Order Line No." := SalesLineArchive."Blanket Order Line No.";
+              "Contract No." := SalesLineArchive."Contract No.";
+              "Contract Line No." := SalesLineArchive."Contract Line No.";
+              // Stop KFW013.dm
+
+              IF SalesLineArchive."Inv. Discount Amount" <> 0 THEN
+                VALIDATE("Inv. Discount Amount",SalesLineArchive."Inv. Discount Amount");
+              IF Amount <> SalesLineArchive.Amount THEN
+                VALIDATE(Amount,SalesLineArchive.Amount);
+              VALIDATE(Description,SalesLineArchive.Description);
+            END;
+
+            // start KFW07.MS
+            SalesLib.TransfldsArchSalesLi2SalesLine(
+              SalesLineArchive, SalesLine);
+            // stop KFW07.MS
+
+            "Shortcut Dimension 1 Code" := SalesLineArchive."Shortcut Dimension 1 Code";
+            "Shortcut Dimension 2 Code" := SalesLineArchive."Shortcut Dimension 2 Code";
+            "Dimension Set ID" := SalesLineArchive."Dimension Set ID";
+            "Deferral Code" := SalesLineArchive."Deferral Code";
+            RestoreDeferrals(DeferralUtilities.GetSalesDeferralDocType,
+              SalesLineArchive."Document Type",
+              SalesLineArchive."Document No.",
+              SalesLineArchive."Line No.",
+              SalesHeaderArchive."Doc. No. Occurrence",
+              SalesHeaderArchive."Version No.");
+            RecordLinkManagement.CopyLinks(SalesLineArchive,SalesLine);
+            OnAfterTransferFromArchToSalesLine(SalesLine,SalesLineArchive);
+            MODIFY(TRUE);
+
+           // start kfw03.ms + KFW05.MS
+           SalesLib.DeleteAddedTablesTab37(SalesLine);
+           SalesLib.CopyAddedTablesTab5108ToTab37(SalesLineArchive, SalesLine);
+           SalesPriceLib.DeleteSalesPriceDiscCalcTab37(
+             SalesLine, 0,                 // 0:    LineType::Price
+             TRUE,                         // TRUE: Delete the lines unconditional
+             0, FALSE);
+
+           SalesPriceLib.DeleteSalesPriceDiscCalcTab37(
+             SalesLine, 1,                 // 1:    Line Type::"Line Discount"
+             TRUE,                         // TRUE: Delete the lines unconditional
+             0, FALSE);
+           SalesPriceLib.CopySalesPriceDiscTab5108Tab37(SalesLineArchive, SalesLine);
+           // stop KFW03.ms + kfw05.MS
+
+          END;
+
+          OnAfterRestoreSalesLine(SalesHeader,SalesLine,SalesHeaderArchive,SalesLineArchive);
+        UNTIL SalesLineArchive.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE GetNextOccurrenceNo@3(TableId@1003 : Integer;DocType@1001 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';DocNo@1000 : Code[20]) : Integer;
+    VAR
+      SalesHeaderArchive@1002 : Record 5107;
+      PurchHeaderArchive@1004 : Record 5109;
+    BEGIN
+      CASE TableId OF
+        DATABASE::"Sales Header":
+          BEGIN
+            SalesHeaderArchive.LOCKTABLE;
+            SalesHeaderArchive.SETRANGE("Document Type",DocType);
+            SalesHeaderArchive.SETRANGE("No.",DocNo);
+            IF SalesHeaderArchive.FINDLAST THEN
+              EXIT(SalesHeaderArchive."Doc. No. Occurrence" + 1);
+
+            EXIT(1);
+          END;
+        DATABASE::"Purchase Header":
+          BEGIN
+            PurchHeaderArchive.LOCKTABLE;
+            PurchHeaderArchive.SETRANGE("Document Type",DocType);
+            PurchHeaderArchive.SETRANGE("No.",DocNo);
+            IF PurchHeaderArchive.FINDLAST THEN
+              EXIT(PurchHeaderArchive."Doc. No. Occurrence" + 1);
+
+            EXIT(1);
+          END;
+      END;
+    END;
+
+    [External]
+    PROCEDURE GetNextVersionNo@1(TableId@1004 : Integer;DocType@1000 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';DocNo@1001 : Code[20];DocNoOccurrence@1003 : Integer) : Integer;
+    VAR
+      SalesHeaderArchive@1002 : Record 5107;
+      PurchHeaderArchive@1005 : Record 5109;
+    BEGIN
+      CASE TableId OF
+        DATABASE::"Sales Header":
+          BEGIN
+            SalesHeaderArchive.LOCKTABLE;
+            SalesHeaderArchive.SETRANGE("Document Type",DocType);
+            SalesHeaderArchive.SETRANGE("No.",DocNo);
+            SalesHeaderArchive.SETRANGE("Doc. No. Occurrence",DocNoOccurrence);
+            IF SalesHeaderArchive.FINDLAST THEN
+              EXIT(SalesHeaderArchive."Version No." + 1);
+
+            EXIT(1);
+          END;
+        DATABASE::"Purchase Header":
+          BEGIN
+            PurchHeaderArchive.LOCKTABLE;
+            PurchHeaderArchive.SETRANGE("Document Type",DocType);
+            PurchHeaderArchive.SETRANGE("No.",DocNo);
+            PurchHeaderArchive.SETRANGE("Doc. No. Occurrence",DocNoOccurrence);
+            IF PurchHeaderArchive.FINDLAST THEN
+              EXIT(PurchHeaderArchive."Version No." + 1);
+
+            EXIT(1);
+          END;
+      END;
+    END;
+
+    [External]
+    PROCEDURE SalesDocArchiveGranule@6() : Boolean;
+    VAR
+      SalesHeaderArchive@1000 : Record 5107;
+    BEGIN
+      EXIT(SalesHeaderArchive.WRITEPERMISSION);
+    END;
+
+    [External]
+    PROCEDURE PurchaseDocArchiveGranule@5() : Boolean;
+    VAR
+      PurchaseHeaderArchive@1000 : Record 5109;
+    BEGIN
+      EXIT(PurchaseHeaderArchive.WRITEPERMISSION);
+    END;
+
+    LOCAL PROCEDURE StoreSalesDocumentComments@8(DocType@1005 : Option;DocNo@1004 : Code[20];DocNoOccurrence@1002 : Integer;VersionNo@1001 : Integer);
+    VAR
+      SalesCommentLine@1008 : Record 44;
+      SalesCommentLineArch@1007 : Record 5126;
+    BEGIN
+      SalesCommentLine.SETRANGE("Document Type",DocType);
+      SalesCommentLine.SETRANGE("No.",DocNo);
+      IF SalesCommentLine.FINDSET THEN
+        REPEAT
+          SalesCommentLineArch.INIT;
+          SalesCommentLineArch.TRANSFERFIELDS(SalesCommentLine);
+          SalesCommentLineArch."Doc. No. Occurrence" := DocNoOccurrence;
+          SalesCommentLineArch."Version No." := VersionNo;
+          SalesCommentLineArch.INSERT;
+        UNTIL SalesCommentLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE StorePurchDocumentComments@15(DocType@1005 : Option;DocNo@1004 : Code[20];DocNoOccurrence@1002 : Integer;VersionNo@1001 : Integer);
+    VAR
+      PurchCommentLine@1009 : Record 43;
+      PurchCommentLineArch@1010 : Record 5125;
+    BEGIN
+      PurchCommentLine.SETRANGE("Document Type",DocType);
+      PurchCommentLine.SETRANGE("No.",DocNo);
+      IF PurchCommentLine.FINDSET THEN
+        REPEAT
+          PurchCommentLineArch.INIT;
+          PurchCommentLineArch.TRANSFERFIELDS(PurchCommentLine);
+          PurchCommentLineArch."Doc. No. Occurrence" := DocNoOccurrence;
+          PurchCommentLineArch."Version No." := VersionNo;
+          PurchCommentLineArch.INSERT;
+        UNTIL PurchCommentLine.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE ArchSalesDocumentNoConfirm@13(VAR SalesHeader@1004 : Record 36);
+    BEGIN
+      StoreSalesDocument(SalesHeader,FALSE);
+    END;
+
+    [External]
+    PROCEDURE ArchPurchDocumentNoConfirm@9(VAR PurchHeader@1000 : Record 38);
+    BEGIN
+      StorePurchDocument(PurchHeader,FALSE);
+    END;
+
+    LOCAL PROCEDURE StoreDeferrals@11(DeferralDocType@1004 : Integer;DocType@1003 : Integer;DocNo@1002 : Code[20];LineNo@1009 : Integer;DocNoOccurrence@1001 : Integer;VersionNo@1000 : Integer);
+    VAR
+      DeferralHeaderArchive@1005 : Record 5127;
+      DeferralLineArchive@1006 : Record 5128;
+      DeferralHeader@1007 : Record 1701;
+      DeferralLine@1008 : Record 1702;
+    BEGIN
+      IF DeferralHeader.GET(DeferralDocType,'','',DocType,DocNo,LineNo) THEN BEGIN
+        DeferralHeaderArchive.INIT;
+        DeferralHeaderArchive.TRANSFERFIELDS(DeferralHeader);
+        DeferralHeaderArchive."Doc. No. Occurrence" := DocNoOccurrence;
+        DeferralHeaderArchive."Version No." := VersionNo;
+        DeferralHeaderArchive.INSERT;
+
+        DeferralLine.SETRANGE("Deferral Doc. Type",DeferralDocType);
+        DeferralLine.SETRANGE("Gen. Jnl. Template Name",'');
+        DeferralLine.SETRANGE("Gen. Jnl. Batch Name",'');
+        DeferralLine.SETRANGE("Document Type",DocType);
+        DeferralLine.SETRANGE("Document No.",DocNo);
+        DeferralLine.SETRANGE("Line No.",LineNo);
+        IF DeferralLine.FINDSET THEN
+          REPEAT
+            DeferralLineArchive.INIT;
+            DeferralLineArchive.TRANSFERFIELDS(DeferralLine);
+            DeferralLineArchive."Doc. No. Occurrence" := DocNoOccurrence;
+            DeferralLineArchive."Version No." := VersionNo;
+            DeferralLineArchive.INSERT;
+          UNTIL DeferralLine.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE RestoreDeferrals@16(DeferralDocType@1005 : Integer;DocType@1004 : Integer;DocNo@1003 : Code[20];LineNo@1002 : Integer;DocNoOccurrence@1001 : Integer;VersionNo@1000 : Integer);
+    VAR
+      DeferralHeaderArchive@1009 : Record 5127;
+      DeferralLineArchive@1008 : Record 5128;
+      DeferralHeader@1007 : Record 1701;
+      DeferralLine@1006 : Record 1702;
+    BEGIN
+      IF DeferralHeaderArchive.GET(DeferralDocType,DocType,DocNo,DocNoOccurrence,VersionNo,LineNo) THEN BEGIN
+        // Updates the header if is exists already and removes all the lines
+        DeferralUtilities.SetDeferralRecords(DeferralHeader,
+          DeferralDocType,'','',
+          DocType,DocNo,LineNo,
+          DeferralHeaderArchive."Calc. Method",
+          DeferralHeaderArchive."No. of Periods",
+          DeferralHeaderArchive."Amount to Defer",
+          DeferralHeaderArchive."Start Date",
+          DeferralHeaderArchive."Deferral Code",
+          DeferralHeaderArchive."Schedule Description",
+          DeferralHeaderArchive."Initial Amount to Defer",
+          TRUE,
+          DeferralHeaderArchive."Currency Code");
+
+        // Add lines as exist in the archives
+        DeferralLineArchive.SETRANGE("Deferral Doc. Type",DeferralDocType);
+        DeferralLineArchive.SETRANGE("Document Type",DocType);
+        DeferralLineArchive.SETRANGE("Document No.",DocNo);
+        DeferralLineArchive.SETRANGE("Doc. No. Occurrence",DocNoOccurrence);
+        DeferralLineArchive.SETRANGE("Version No.",VersionNo);
+        DeferralLineArchive.SETRANGE("Line No.",LineNo);
+        IF DeferralLineArchive.FINDSET THEN
+          REPEAT
+            DeferralLine.INIT;
+            DeferralLine.TRANSFERFIELDS(DeferralLineArchive);
+            DeferralLine.INSERT;
+          UNTIL DeferralLineArchive.NEXT = 0;
+      END ELSE
+        // Removes any lines that may have been defaulted
+        DeferralUtilities.RemoveOrSetDeferralSchedule('',DeferralDocType,'','',DocType,DocNo,LineNo,0,0D,'','',TRUE);
+    END;
+
+    LOCAL PROCEDURE RestoreSalesLineComments@14(SalesHeaderArchive@1000 : Record 5107;SalesHeader@1003 : Record 36);
+    VAR
+      SalesCommentLineArchive@1001 : Record 5126;
+      SalesCommentLine@1002 : Record 44;
+      NextLine@1004 : Integer;
+    BEGIN
+      SalesCommentLineArchive.SETRANGE("Document Type",SalesHeaderArchive."Document Type");
+      SalesCommentLineArchive.SETRANGE("No.",SalesHeaderArchive."No.");
+      SalesCommentLineArchive.SETRANGE("Doc. No. Occurrence",SalesHeaderArchive."Doc. No. Occurrence");
+      SalesCommentLineArchive.SETRANGE("Version No.",SalesHeaderArchive."Version No.");
+      IF SalesCommentLineArchive.FINDSET THEN
+        REPEAT
+          SalesCommentLine.INIT;
+          SalesCommentLine.TRANSFERFIELDS(SalesCommentLineArchive);
+          SalesCommentLine.INSERT;
+        UNTIL SalesCommentLineArchive.NEXT = 0;
+
+      SalesCommentLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesCommentLine.SETRANGE("No.",SalesHeader."No.");
+      SalesCommentLine.SETRANGE("Document Line No.",0);
+      IF SalesCommentLine.FINDLAST THEN
+        NextLine := SalesCommentLine."Line No.";
+      NextLine += 10000;
+      SalesCommentLine.INIT;
+      SalesCommentLine."Document Type" := SalesHeader."Document Type";
+      SalesCommentLine."No." := SalesHeader."No.";
+      SalesCommentLine."Document Line No." := 0;
+      SalesCommentLine."Line No." := NextLine;
+      SalesCommentLine.Date := WORKDATE;
+      SalesCommentLine.Comment := STRSUBSTNO(Text004,FORMAT(SalesHeaderArchive."Version No."));
+      SalesCommentLine.INSERT;
+    END;
+
+    [External]
+    PROCEDURE RoundSalesDeferralsForArchive@25(SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37);
+    VAR
+      DeferralHeader@1002 : Record 1701;
+      AmtToDefer@1004 : Decimal;
+      AmtToDeferACY@1003 : Decimal;
+    BEGIN
+      SalesLine.SETFILTER("Deferral Code",'<>%1','');
+      IF SalesLine.FINDSET THEN
+        REPEAT
+          IF DeferralHeader.GET(DeferralUtilities.GetSalesDeferralDocType,'','',
+               SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.")
+          THEN
+            DeferralUtilities.RoundDeferralAmount(
+              DeferralHeader,SalesHeader."Currency Code",
+              SalesHeader."Currency Factor",SalesHeader."Posting Date",
+              AmtToDeferACY,AmtToDefer);
+
+        UNTIL SalesLine.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE RoundPurchaseDeferralsForArchive@26(PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39);
+    VAR
+      DeferralHeader@1004 : Record 1701;
+      AmtToDefer@1003 : Decimal;
+      AmtToDeferACY@1002 : Decimal;
+    BEGIN
+      PurchaseLine.SETFILTER("Deferral Code",'<>%1','');
+      IF PurchaseLine.FINDSET THEN
+        REPEAT
+          IF DeferralHeader.GET(DeferralUtilities.GetPurchDeferralDocType,'','',
+               PurchaseLine."Document Type",PurchaseLine."Document No.",PurchaseLine."Line No.")
+          THEN
+            DeferralUtilities.RoundDeferralAmount(
+              DeferralHeader,PurchaseHeader."Currency Code",
+              PurchaseHeader."Currency Factor",PurchaseHeader."Posting Date",
+              AmtToDeferACY,AmtToDefer);
+        UNTIL PurchaseLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE PrepareDeferralsForSalesOrder@19(SalesHeader@1000 : Record 36);
+    VAR
+      SalesLine@1001 : Record 37;
+    BEGIN
+      IF SalesHeader."Document Type" = SalesHeader."Document Type"::Order THEN BEGIN
+        SalesLine.RESET;
+        SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+        SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+        SalesLine.SETFILTER("Qty. Invoiced (Base)",'<>%1',0);
+        IF SalesLine.ISEMPTY THEN
+          EXIT;
+        RoundSalesDeferralsForArchive(SalesHeader,SalesLine);
+      END;
+    END;
+
+    LOCAL PROCEDURE PrepareDeferralsPurchaseOrder@20(PurchaseHeader@1000 : Record 38);
+    VAR
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      IF PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::Order THEN BEGIN
+        PurchaseLine.RESET;
+        PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
+        PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
+        PurchaseLine.SETFILTER("Qty. Invoiced (Base)",'<>%1',0);
+        IF PurchaseLine.ISEMPTY THEN
+          EXIT;
+        RoundPurchaseDeferralsForArchive(PurchaseHeader,PurchaseLine);
+      END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAutoArchivePurchDocument@29(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAutoArchiveSalesDocument@28(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterStoreSalesDocument@38(VAR SalesHeader@1000 : Record 36;VAR SalesHeaderArchive@1001 : Record 5107);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterStoreSalesLineArchive@21(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;VAR SalesHeaderArchive@1002 : Record 5107;VAR SalesLineArchive@1003 : Record 5108);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterStorePurchDocument@39(VAR PurchaseHeader@1000 : Record 38;VAR PurchaseHeaderArchive@1001 : Record 5109);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterStorePurchLineArchive@22(VAR PurchHeader@1000 : Record 38;VAR PurchLine@1001 : Record 39;VAR PurchHeaderArchive@1002 : Record 5109;VAR PurchLineArchive@1003 : Record 5110);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRestoreSalesDocument@40(VAR SalesHeader@1000 : Record 36;VAR SalesHeaderArchive@1001 : Record 5107);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRestoreSalesLine@23(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;VAR SalesHeaderArchive@1002 : Record 5107;VAR SalesLineArchive@1003 : Record 5108);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSalesHeaderArchiveInsert@32(VAR SalesHeaderArchive@1000 : Record 5107;SalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPurchHeaderArchiveInsert@34(VAR PurchaseHeaderArchive@1000 : Record 5109;PurchaseHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromArchToSalesHeader@35(VAR SalesHeader@1000 : Record 36;VAR SalesHeaderArchive@1001 : Record 5107);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromArchToSalesLine@37(VAR SalesLine@1001 : Record 37;VAR SalesLineArchive@1000 : Record 5108);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoArchiveSalesDocument@42(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoArchivePurchDocument@45(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesHeaderInsert@47(VAR SalesHeader@1000 : Record 36;SalesHeaderArchive@1001 : Record 5107);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRestoreSalesDocument@27(VAR SalesHeaderArchive@1000 : Record 5107;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckIfDocumentIsPartiallyPosted@30(VAR SalesHeaderArchive@1000 : Record 5107;VAR DoCheck@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesHeaderArchiveInsert@31(VAR SalesHeaderArchive@1000 : Record 5107;SalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesLineArchiveInsert@41(VAR SalesLineArchive@1000 : Record 5108;SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePurchHeaderArchiveInsert@33(VAR PurchaseHeaderArchive@1000 : Record 5109;PurchaseHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePurchLineArchiveInsert@43(VAR PurchaseLineArchive@1000 : Record 5110;PurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRestoreDocumentOnAfterDeleteSalesHeader@46(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRestoreDocumentOnBeforeDeleteSalesHeader@44(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRestoreSalesLinesOnAfterSalesLineInsert@36(VAR SalesLine@1000 : Record 37;VAR SalesLineArchive@1001 : Record 5108);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mkl  Michael Kahlert
+      MS   Matthias Schubert
+      stw  Stephan Weidmann
+      WME  Walter Melchior
+      DM   David Maravic
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  2007-05-28  mkl  43-02        Fill new field "Date Archived" in arch. sales lines
+      02  2008-04-21  MS   01-07        Call some function of SalesProc
+                                        - to coppy added tables of SalesHeader or SalesLine to arch. tables (Headers or lines)
+                                        - to coppy added tables of PurchHeader or PurchLine to arch. tables (Headers or lines)
+      03  2008-06-17  MS   01-07        Call SalesProc in functions RestoreSalesDocument
+                                        - to coppy added tables of arch. SalesHeader or SalesLine to unposted tables (Headers or lines)
+      04  2007-05-28  MS   42-03        Fill new field "Date Archived" in arch. purchase lines
+      05  2009-02-23  MS   43-09        Function RestoreSalesDocument:
+                                        - Call SalesProc.CopyAddedTablesTab5108ToTab37 enlarged to copy the SalesPriceDiscCalcLines
+      06  2009-08-21  MS   01-06.02,    checking the Subtotal-structure in the Sales Lines, Purch. Lines (incl. Totaling) integrated
+                           01-12.KuQS11 checking the field "Position No." of the lines integrated
+      07  2010-08-09  MS   01-06.KuQS07 transfer new fields from archived sales lines to sales line:
+                                        - function RestoreSalesDocument
+                                          (Note: There is no restore-function for purchase in Standard-NAV)
+      08  2011-07-14  MS   01-06.08     run calculation of Position No. in Sales Lines at first before running in fct.
+                                        - ArchiveSalesDocument
+                                        - ArchivePurchDocument
+                                        Note: this call contains finish with a COMMIT !
+      09  2011-08-10  she  01-17        Fct. StoreSalesDocument and StorePurchDocument modified
+      10  2011-12-16  she  01-17        CopyLink-Paramater changed
+      011 2016-11-16  wme  1359         Undo kfw06.MS: Do not check subtotal structure or position nos.
+                                        Undo kfw08.MS: Do not fill position nos.
+      012 2016-12-09  stw  1337         RecordLink-KFW-Redesign
+      013 2017-11-30  dm   50200        Extraction of KFW from TRD
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2018-05-17  tme 0363  Validate "Salesperson Code 2" at Restore
+      002 2018-06-14  tme 0382  Check Pos No before Archiving
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      ArchiveManagement
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  2002-10-09  TR                New Funktion: ArchivSalesCalcBom
+      02  2002-11-08  TR                Call Funktion ArchiveSalesCalcBom with VersionNo from ArchiveSalesHeader
+                                        Insert in ArchivSalesCalcBom with VersionNo.
+      03  2002-11-08  TR                Restore Sales Calculation Bom Lines
+                                        Copy LineNo2 from SalesLineArchiv in SalesLine
+      04  2003-02-10  cs                new Function: ArchiveSalesDocument and ArchivePurchDocument
+      05  2005-07-15  mr                Permissions for 5026197
+      06  2006-11-08  mr                Transfer WP, HUT, JobTodo from Archive into Active document
+      07  2007-01-17  mr                Permissions for 5048757
+      08  2007-04-23  mr                SET Functionality deactivated
+      09  2008-11-18  mr   3160         no more KPL Sales Purch Comment in Archive
+      10  2009-07-22  stw  3218         Delete Code for Old Fields
+      11  2014-01-29  stw  397          Abandon Job To-Do
+      012 2016-10-05  stw  QA           Ids corrected
+      013 2019-01-28  dm   2159         Upgrade to BC CU2
+      014 2019-03-21  dm   2203         Multiple lines of code moved to subscribers
+    }
+    END.
+  }
+}
+

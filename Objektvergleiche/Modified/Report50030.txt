@@ -1,0 +1,225 @@
+OBJECT Report 50030 Assign Equipment Documents
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+    OnPostReport=BEGIN
+                   IF InitModus THEN
+                     ImportFromPath;
+                 END;
+
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Integer             ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number)
+                                 WHERE(Number=CONST(1));
+               OnPreDataItem=BEGIN
+                               IF NOT InitModus THEN
+                                 MyFolderName := FileMgt.BrowseForFolderDialog('Select Folder','C:\',FALSE);
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  File@50000 : File;
+                                  Files@50001 : Record 2000000022;
+                                  Equip@50002 : Record 50012;
+                                  RecPos@50003 : Text;
+                                  FieldMapNo@50004 : Integer;
+                                  RecRef@50005 : RecordRef;
+                                  ServerFileName@50006 : Text[250];
+                                  ServerDirectory@50007 : Text[250];
+                                  NameValues@50008 : Record 823;
+                                  i@50009 : Integer;
+                                BEGIN
+                                  IF InitModus THEN
+                                    CurrReport.SKIP;
+                                  CLEAR(ServerFileName);
+                                  ServerDirectory := FileMgt.UploadClientDirectorySilent(MyFolderName,'*.*',FALSE);
+                                  FileMgt.GetServerDirectoryFilesList(NameValues,ServerDirectory);
+
+                                  IF NameValues.FINDSET THEN BEGIN
+                                    IF CONFIRM(ImportFilesQst,TRUE,NameValues.COUNT) THEN BEGIN
+                                      f.OPEN(ImportFilesProgressDlg);
+                                      REPEAT
+                                        IF Equip.GET(GetRecordNo(NameValues.Name)) THEN BEGIN
+                                          RecRef.GETTABLE(Equip);
+                                          RecRef.SETPOSITION(Equip.GETPOSITION);
+                                          ECMBridge.ArchiveFile(NameValues.Name,RecRef.NAME,RecRef.GETPOSITION,0);
+                                          FileMgt.DeleteServerFile(NameValues.Name);
+                                          i+=1;
+                                          f.UPDATE(1,i);
+                                        END;
+                                      UNTIL NameValues.NEXT = 0;
+                                      f.CLOSE;
+                                    END ELSE BEGIN
+                                      REPEAT
+                                        FileMgt.DeleteServerFile(NameValues.Name);
+                                      UNTIL NameValues.NEXT = 0;
+                                    END;
+                                  END;
+                                  FileMgt.ServerRemoveDirectory(ServerDirectory,FALSE);
+                                  MESSAGE(SuccessMsg,i);
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      FileMgt@50000 : Codeunit 419;
+      MyFolderName@50001 : Text[250];
+      ECMBridge@50002 : Codeunit 5408907;
+      InitModus@60000 : Boolean;
+      Counter@60001 : Integer;
+      f@50003 : Dialog;
+      ImportFilesQst@50005 : TextConst 'DEU=%1 Dateien importieren?;ENU=Import %1 files?';
+      SuccessMsg@50004 : TextConst 'DEU=%1 Dateien importiert.;ENU=%1 files imported.';
+      ImportFilesProgressDlg@50006 : TextConst 'DEU=Dateien werden importiert #####################1#;ENU=Importing Files #####################1#';
+
+    LOCAL PROCEDURE GetRecordNo@50000(pFilename@50000 : Text[250]) : Integer;
+    VAR
+      MyInt@50001 : Integer;
+      MyPos@50002 : Integer;
+    BEGIN
+      MyInt := 0;
+      pFilename := FileMgt.GetFileName(pFilename);
+      MyPos := STRPOS(pFilename,'_');
+      IF MyPos = 0 THEN BEGIN
+        pFilename := DELCHR(pFilename,'=',
+                            'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ:;-*?=)(/&%$ı"!,.-#+·îÑÅôéö<>|');
+        pFilename := DELCHR(pFilename,'<>' ,' ');
+      END ELSE BEGIN
+        pFilename := COPYSTR(pFilename,1,MyPos - 1);
+      END;
+      IF pFilename <> '' THEN BEGIN
+        EVALUATE(MyInt,pFilename);
+        EXIT(MyInt);
+      END;
+      EXIT(0);
+    END;
+
+    PROCEDURE SetInitModus@60000();
+    BEGIN
+      InitModus := TRUE;
+    END;
+
+    LOCAL PROCEDURE ImportFromData@60001(pID@60012 : Text[10];pPath@60011 : Text[250];pFilename@60010 : Text[250]);
+    VAR
+      EqImport@60000 : Record 50015;
+      File@60007 : File;
+      Files@60006 : Record 2000000022;
+      Equip@60005 : Record 50012;
+      RecPos@60004 : Text;
+      FieldMapNo@60003 : Integer;
+      RecRef@60002 : RecordRef;
+      SubstPath@60008 : Text[100];
+      MyPath@60009 : Text[250];
+      MyInt@60013 : Integer;
+    BEGIN
+      IF NOT InitModus THEN
+        EXIT;
+      IF pFilename = '' THEN
+        EXIT;
+
+      SubstPath := 'G:\Einkauf';
+      IF pFilename <> '' THEN BEGIN
+        MyPath := DELSTR(pPath,1,STRLEN(SubstPath));
+        MyPath := 'C:\Tmp' + MyPath;
+        IF STRLEN(MyPath) > 98 THEN
+          EXIT;
+        Files.RESET;
+        Files.SETRANGE(Path,MyPath);
+        Files.SETRANGE(Name,DELCHR(pFilename,'=','\'));
+        Files.SETRANGE("Is a file",TRUE);
+        IF Files.FINDSET THEN BEGIN
+          REPEAT
+            EVALUATE(MyInt,pID);
+            IF Equip.GET(MyInt) THEN BEGIN
+              RecRef.GETTABLE(Equip);
+              RecRef.SETPOSITION(Equip.GETPOSITION);
+              ECMBridge.ArchiveFile(Files.Path + '\' +  Files.Name,RecRef.NAME,RecRef.GETPOSITION,0);
+              Counter += 1;
+            END;
+          UNTIL Files.NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ImportFromPath@60005();
+    VAR
+      EqImport@60000 : Record 50015;
+      lFilename@50000 : Text[250];
+    BEGIN
+      f.OPEN(ImportFilesProgressDlg);
+      IF EqImport.FINDSET THEN BEGIN
+        REPEAT
+          IF EqImport."Beleg Dateiname" <> '' THEN BEGIN
+            lFilename := DELCHR(EqImport."Beleg Pfad",'>','\') + '\' +  DELCHR(EqImport."Beleg Dateiname",'<','\');
+            IF FileMgt.ClientFileExists(lFilename) THEN
+              UploadAndImportFile(lFilename,EqImport.ID);
+          END;
+          IF EqImport.Dateiname2 <> '' THEN BEGIN
+            lFilename := DELCHR(EqImport.Pfad2,'>','\') + '\' +  DELCHR(EqImport.Dateiname2,'<','\');
+            IF FileMgt.ClientFileExists(lFilename) THEN
+              UploadAndImportFile(lFilename,EqImport.ID);
+          END;
+          IF EqImport.Dateiname3 <> '' THEN BEGIN
+            lFilename := DELCHR(EqImport.Pfad3,'>','\') + '\' +  DELCHR(EqImport.Dateiname3,'<','\');
+            IF FileMgt.ClientFileExists(lFilename) THEN
+              UploadAndImportFile(lFilename,EqImport.ID);
+          END;
+          f.UPDATE(1,Counter);
+        UNTIL EqImport.NEXT = 0;
+      END;
+      f.CLOSE;
+      MESSAGE(SuccessMsg,Counter);
+    END;
+
+    LOCAL PROCEDURE UploadAndImportFile@50001(pFilename@50000 : Text[250];pID@50005 : Text[10]);
+    VAR
+      ServerFilename@50001 : Text[250];
+      RecRef@50004 : RecordRef;
+      MyPath@50003 : Text[250];
+      MyInt@50002 : Integer;
+      Equip@50006 : Record 50012;
+    BEGIN
+      ServerFilename := FileMgt.UploadFileSilent(pFilename);
+      EVALUATE(MyInt,pID);
+      IF Equip.GET(MyInt) THEN BEGIN
+        RecRef.GETTABLE(Equip);
+        RecRef.SETPOSITION(Equip.GETPOSITION);
+        ECMBridge.ArchiveFile(ServerFilename,RecRef.NAME,RecRef.GETPOSITION,0);
+
+        Counter += 1;
+      END;
+      FileMgt.DeleteServerFile(pFilename);
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,58 @@
+OBJECT Table 5026135 UPG Plan Warning Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.18;
+    Time=12:00:00;
+    Version List=PSA11.00.20;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=šberplanung Einrichtung;
+               ENU=Plan Warning Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Global Dimension 1  ;Code20        ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Globale Dimension 1;
+                                                              ENU=Global Dimension 1];
+                                                   NotBlank=Yes;
+                                                   CaptionClass='1,1,1' }
+    { 2   ;   ;Plan Warning        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Meldung šberplanung;
+                                                              ENU=Plan Warning];
+                                                   OptionCaptionML=[DEU=Nicht ausgeben,Ausgeben;
+                                                                    ENU=Don't Show,Show];
+                                                   OptionString=Don't Show,Show }
+  }
+  KEYS
+  {
+    {    ;Global Dimension 1                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Upg Plan Warning Setup
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2018-09-04  stw  2063         created (for renumbering)
+    }
+    END.
+  }
+}
+

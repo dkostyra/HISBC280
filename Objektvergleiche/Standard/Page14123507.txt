@@ -1,0 +1,92 @@
+OBJECT Page 14123507 ES Companies
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=ENU=Companies;
+    ApplicationArea=#All;
+    SourceTable=Table14123507;
+    PageType=List;
+    UsageCategory=Lists;
+    OnOpenPage=BEGIN
+                 ESSecuritySetup.TestPublishCompany;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520018;1 ;ActionGroup;
+                      CaptionML=ENU=Co&mpany }
+      { 1240520022;2 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=ENU=Company Where-Used;
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Where-Used;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CompanyWhereUsed;
+                               END;
+                                }
+      { 1240520019;2 ;Action    ;
+                      CaptionML=ENU=Comments;
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=ViewComments;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Comment(2,'');
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Name;
+                ImplicitType=Text30 }
+
+    { 1240520016;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Windows Access Controls";
+                ImplicitType=Integer }
+
+    { 1240520020;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Company Groups";
+                ImplicitType=Integer }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#ALL;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ESSecuritySetup@1240520001 : Record 14123521;
+
+    BEGIN
+    END.
+  }
+}
+

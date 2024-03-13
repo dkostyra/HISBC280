@@ -1,0 +1,491 @@
+OBJECT Table 5000002 Cost Account
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.04.19;
+    Time=12:00:00;
+    Version List=CO14.03.00.29537;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 15=rm,
+                TableData 5000028=r,
+                TableData 5000082=rd;
+    DataCaptionFields=No.,Name;
+    OnModify=BEGIN
+               "Last Date Modified" := TODAY;
+             END;
+
+    OnDelete=BEGIN
+               RenameCostAccLedgerEntry.RenameCostAcc(Rec);
+
+               CostAccBudgLine.SETRANGE("Cost Account No.","No.");
+               CostAccBudgLine.DELETEALL(TRUE);
+
+               CostAccBudgEntry.SETRANGE("Cost Account No.","No.");
+               CostAccBudgEntry.DELETEALL(TRUE);
+
+               CACommentLine.SETRANGE("Table Name",CACommentLine."Table Name"::"Cost Account");
+               CACommentLine.SETRANGE("No.","No.");
+               CACommentLine.DELETEALL;
+
+               GlobDim1CostType.SETRANGE("Cost Account No.","No.");
+               GlobDim1CostType.DELETEALL;
+
+               CostAccFixAmount.SETRANGE("Cost Account No.","No.");
+               CostAccFixAmount.DELETEALL;
+
+               GLAcc.SETRANGE("Cost Account No.","No.");
+               IF GLAcc.FIND('-') THEN
+                 REPEAT
+                   GLAcc."Cost Account No." := '';
+                   GLAcc.MODIFY;
+                 UNTIL GLAcc.NEXT = 0;
+             END;
+
+    CaptionML=[DEU=Kostenart;
+               ENU=Cost Account];
+    LookupPageID=Page5000002;
+    DrillDownPageID=Page5000002;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Name                ;Text100       ;OnValidate=BEGIN
+                                                                "Search Name" := Name;
+                                                              END;
+
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 3   ;   ;Search Name         ;Code100       ;CaptionML=[DEU=Suchbegriff;
+                                                              ENU=Search Name] }
+    { 4   ;   ;Blocked             ;Boolean       ;InitValue=No;
+                                                   CaptionML=[DEU=Gesperrt;
+                                                              ENU=Blocked] }
+    { 5   ;   ;Cost Account Type   ;Option        ;OnValidate=BEGIN
+                                                                IF ("Cost Account Type" <> "Cost Account Type"::"Cost Account") AND
+                                                                   (xRec."Cost Account Type" = xRec."Cost Account Type"::"Cost Account")
+                                                                THEN BEGIN
+                                                                  CostAccLedgEntry.SETRANGE("Cost Account No.","No.");
+                                                                  IF CostAccLedgEntry.FIND('-') THEN
+                                                                    ERROR(
+                                                                      Text1105000000,
+                                                                      FIELDCAPTION("Cost Account Type"));
+                                                                  CostAccBudgEntry.SETRANGE("Cost Account No.","No.");
+                                                                  IF CostAccBudgEntry.FIND('-') THEN
+                                                                    ERROR(
+                                                                      Text1105000001,
+                                                                      FIELDCAPTION("Cost Account Type"));
+                                                                END;
+                                                                "Business Unit Filter" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Kostenartenart;
+                                                              ENU=Cost Account Type];
+                                                   OptionCaptionML=[DEU=Kostenart,öberschrift,Summe,Von-Summe,Bis-Summe;
+                                                                    ENU=Cost Account,Heading,Total,Begin-Total,End-Total];
+                                                   OptionString=Cost Account,Heading,Total,Begin-Total,End-Total }
+    { 6   ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Cost Accounting Comment Line" WHERE (Table Name=CONST(Cost Account),
+                                                                                                           No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 7   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 8   ;   ;Cost Type           ;Option        ;OnValidate=BEGIN
+                                                                IF "Cost Type" <> "Cost Type"::"Mixed %" THEN
+                                                                  "Fix %" := 0;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kostencharakter;
+                                                              ENU=Cost Type];
+                                                   OptionCaptionML=[DEU=Fix,Variabel,Misch %,Misch Betrag;
+                                                                    ENU=Fix,Variable,Mixed %,Mixed Amount];
+                                                   OptionString=Fix,Variable,Mixed %,Mixed Amount }
+    { 9   ;   ;Fix %               ;Integer       ;OnValidate=BEGIN
+                                                                IF "Cost Type" <> "Cost Type"::"Mixed %" THEN BEGIN
+                                                                  MESSAGE(Text1105000002);
+                                                                  "Fix %" := 0;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Fix %;
+                                                              ENU=Fix %];
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 10  ;   ;New Page            ;Boolean       ;CaptionML=[DEU=Neue Seite;
+                                                              ENU=New Page] }
+    { 11  ;   ;No. of Blank Lines  ;Integer       ;CaptionML=[DEU=Leerzeilen;
+                                                              ENU=No. of Blank Lines];
+                                                   MinValue=0 }
+    { 12  ;   ;Indentation         ;Integer       ;CaptionML=[DEU=EinrÅckung;
+                                                              ENU=Indentation];
+                                                   MinValue=0 }
+    { 13  ;   ;Print               ;Boolean       ;CaptionML=[DEU=Drucken;
+                                                              ENU=Print] }
+    { 14  ;   ;Operational         ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Betriebswirtschaftlich;
+                                                              ENU=Operational] }
+    { 15  ;   ;Tax                 ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Steuerlich;
+                                                              ENU=Tax] }
+    { 16  ;   ;Alloc. Global Dimension 1 Code;Code20;
+                                                   OnLookup=BEGIN
+                                                              DimMgt.LookupDimValueCode(1,"Alloc. Global Dimension 1 Code");
+                                                            END;
+
+                                                   CaptionML=[DEU=Uml. Globaler Dimensionscode 1;
+                                                              ENU=Alloc. Global Dimension 1 Code];
+                                                   CaptionClass=GetCaptionClass(FIELDNO("Alloc. Global Dimension 1 Code")) }
+    { 17  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 18  ;   ;Global Dimension 1 Filter;Code20   ;FieldClass=FlowFilter;
+                                                   TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Globaler Dimensionsfilter 1;
+                                                              ENU=Global Dimension 1 Filter];
+                                                   CaptionClass='1,3,1' }
+    { 19  ;   ;Reference Unit Filter;Code10       ;FieldClass=FlowFilter;
+                                                   TableRelation="Reference Unit";
+                                                   CaptionML=[DEU=Bezugsgrî·enfilter;
+                                                              ENU=Reference Unit Filter] }
+    { 24  ;   ;Business Unit Filter;Code20        ;FieldClass=FlowFilter;
+                                                   TableRelation="Business Unit";
+                                                   CaptionML=[DEU=Konzernmandantenfilter;
+                                                              ENU=Business Unit Filter] }
+    { 25  ;   ;Budget Filter       ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation="Cost Accounting Budget Name";
+                                                   CaptionML=[DEU=Budgetfilter;
+                                                              ENU=Budget Filter] }
+    { 26  ;   ;Totaling            ;Text250       ;OnValidate=BEGIN
+                                                                IF NOT ("Cost Account Type" IN ["Cost Account Type"::Total,"Cost Account Type"::"End-Total"]) THEN
+                                                                  FIELDERROR("Cost Account Type");
+                                                                CostAcc.SETFILTER("No.",Totaling);
+                                                                CALCFIELDS("Operational Amount","Tax Amount","Budgeted Amount");
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=ZusammenzÑhlung;
+                                                              ENU=Totaling] }
+    { 27  ;   ;Operational Amount  ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Cost Account Ledger Entry"."Operational Amount" WHERE (Cost Account No.=FIELD(No.),
+                                                                                                                           Cost Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                           Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                           Reference Unit Code=FIELD(Reference Unit Filter),
+                                                                                                                           Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                                           Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                                           Posting Date=FIELD(Date Filter),
+                                                                                                                           Bal. Global Dimension 1 Code=FIELD(Bal. Global Dimension 1 Filter),
+                                                                                                                           Dimension Set ID=FIELD(Dimension Set ID Filter)));
+                                                   CaptionML=[DEU=Bwl Betrag;
+                                                              ENU=Operational Amount];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 28  ;   ;Operational Amount Fix;Decimal     ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Cost Account Ledger Entry"."Operational Amount Fix" WHERE (Cost Account No.=FIELD(No.),
+                                                                                                                               Cost Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                               Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                               Reference Unit Code=FIELD(Reference Unit Filter),
+                                                                                                                               Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                                               Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                                               Posting Date=FIELD(Date Filter),
+                                                                                                                               Bal. Global Dimension 1 Code=FIELD(Bal. Global Dimension 1 Filter),
+                                                                                                                               Dimension Set ID=FIELD(Dimension Set ID Filter)));
+                                                   CaptionML=[DEU=Bwl Betrag fix;
+                                                              ENU=Operational Amount Fix];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 29  ;   ;Operational Amount Var;Decimal     ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Cost Account Ledger Entry"."Operational Amount Var" WHERE (Cost Account No.=FIELD(No.),
+                                                                                                                               Cost Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                               Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                               Reference Unit Code=FIELD(Reference Unit Filter),
+                                                                                                                               Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                                               Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                                               Posting Date=FIELD(Date Filter),
+                                                                                                                               Bal. Global Dimension 1 Code=FIELD(Bal. Global Dimension 1 Filter),
+                                                                                                                               Dimension Set ID=FIELD(Dimension Set ID Filter)));
+                                                   CaptionML=[DEU=Bwl Betrag var;
+                                                              ENU=Operational Amount Var];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 30  ;   ;Tax Amount          ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Cost Account Ledger Entry"."Tax Amount" WHERE (Cost Account No.=FIELD(No.),
+                                                                                                                   Cost Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                   Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                   Reference Unit Code=FIELD(Reference Unit Filter),
+                                                                                                                   Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                                   Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                                   Posting Date=FIELD(Date Filter),
+                                                                                                                   Bal. Global Dimension 1 Code=FIELD(Bal. Global Dimension 1 Filter),
+                                                                                                                   Dimension Set ID=FIELD(Dimension Set ID Filter)));
+                                                   CaptionML=[DEU=Steuerl. Betrag;
+                                                              ENU=Tax Amount];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 31  ;   ;Tax Amount Fix      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Cost Account Ledger Entry"."Tax Amount Fix" WHERE (Cost Account No.=FIELD(No.),
+                                                                                                                       Cost Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                       Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                       Reference Unit Code=FIELD(Reference Unit Filter),
+                                                                                                                       Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                                       Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                                       Posting Date=FIELD(Date Filter),
+                                                                                                                       Bal. Global Dimension 1 Code=FIELD(Bal. Global Dimension 1 Filter),
+                                                                                                                       Dimension Set ID=FIELD(Dimension Set ID Filter)));
+                                                   CaptionML=[DEU=Steuerl. Betrag fix;
+                                                              ENU=Tax Amount Fix];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 32  ;   ;Tax Amount Var      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Cost Account Ledger Entry"."Tax Amount Var" WHERE (Cost Account No.=FIELD(No.),
+                                                                                                                       Cost Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                       Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                       Reference Unit Code=FIELD(Reference Unit Filter),
+                                                                                                                       Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                                       Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                                       Posting Date=FIELD(Date Filter),
+                                                                                                                       Bal. Global Dimension 1 Code=FIELD(Bal. Global Dimension 1 Filter),
+                                                                                                                       Dimension Set ID=FIELD(Dimension Set ID Filter)));
+                                                   CaptionML=[DEU=Steuerl. Betrag var;
+                                                              ENU=Tax Amount Var];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 33  ;   ;Budgeted Amount     ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Cost Account Budget Entry".Amount WHERE (Cost Account No.=FIELD(No.),
+                                                                                                             Cost Account No.=FIELD(FILTER(Totaling)),
+                                                                                                             Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                             Reference Unit Code=FIELD(Reference Unit Filter),
+                                                                                                             Budget Name=FIELD(Budget Filter),
+                                                                                                             Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                             Date=FIELD(Date Filter),
+                                                                                                             Bal. Global Dimension 1 Code=FIELD(Bal. Global Dimension 1 Filter),
+                                                                                                             Dimension Set ID=FIELD(Dimension Set ID Filter)));
+                                                   CaptionML=[DEU=Budgetierter Betrag;
+                                                              ENU=Budgeted Amount];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 34  ;   ;Budgeted Amount Fix ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Cost Account Budget Entry"."Amount Fix" WHERE (Cost Account No.=FIELD(No.),
+                                                                                                                   Cost Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                   Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                                   Reference Unit Code=FIELD(Reference Unit Filter),
+                                                                                                                   Budget Name=FIELD(Budget Filter),
+                                                                                                                   Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                                   Date=FIELD(Date Filter),
+                                                                                                                   Bal. Global Dimension 1 Code=FIELD(Bal. Global Dimension 1 Filter),
+                                                                                                                   Dimension Set ID=FIELD(Dimension Set ID Filter)));
+                                                   CaptionML=[DEU=Budgetierter Betrag fix;
+                                                              ENU=Budgeted Amount Fix];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 35  ;   ;Budgeted Amount Var ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Cost Account Budget Entry"."Amount Var" WHERE (Cost Account No.=FIELD(No.),
+                                                                                                                   Cost Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                   Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                                   Reference Unit Code=FIELD(Reference Unit Filter),
+                                                                                                                   Budget Name=FIELD(Budget Filter),
+                                                                                                                   Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                                   Date=FIELD(Date Filter),
+                                                                                                                   Bal. Global Dimension 1 Code=FIELD(Bal. Global Dimension 1 Filter),
+                                                                                                                   Dimension Set ID=FIELD(Dimension Set ID Filter)));
+                                                   CaptionML=[DEU=Budgetierter Betrag var;
+                                                              ENU=Budgeted Amount Var];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 36  ;   ;Budgeted Quantity   ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Cost Account Budget Entry".Quantity WHERE (Cost Account No.=FIELD(No.),
+                                                                                                               Cost Account No.=FIELD(FILTER(Totaling)),
+                                                                                                               Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                               Reference Unit Code=FIELD(Reference Unit Filter),
+                                                                                                               Budget Name=FIELD(Budget Filter),
+                                                                                                               Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                               Date=FIELD(Date Filter),
+                                                                                                               Bal. Global Dimension 1 Code=FIELD(Bal. Global Dimension 1 Filter),
+                                                                                                               Dimension Set ID=FIELD(Dimension Set ID Filter)));
+                                                   CaptionML=[DEU=Budgetierte Menge;
+                                                              ENU=Budgeted Quantity];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 37  ;   ;Global Dimension 2 Filter;Code20   ;FieldClass=FlowFilter;
+                                                   TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Globaler Dimensionsfilter 2;
+                                                              ENU=Global Dimension 2 Filter];
+                                                   CaptionClass='1,3,2' }
+    { 38  ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;
+                                                              ENU=Last Date Modified] }
+    { 39  ;   ;Bal. Global Dimension 1 Filter;Code20;
+                                                   FieldClass=FlowFilter;
+                                                   TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Geg. Globaler Dimensionsfilter 1;
+                                                              ENU=Bal. Global Dimension 1 Filter];
+                                                   CaptionClass=GetCaptionClass(FIELDNO("Bal. Global Dimension 1 Filter")) }
+    { 40  ;   ;Dimension Set ID Filter;Integer    ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Dimensionssatz-ID Filter;
+                                                              ENU=Dimension Set ID Filter] }
+    { 200 ;   ;Account Category    ;Option        ;OnValidate=BEGIN
+                                                                IF "Account Category" = "Account Category"::" " THEN
+                                                                  EXIT;
+
+                                                                IF "Account Category" <> xRec."Account Category" THEN
+                                                                  "Account Subcategory Entry No." := 0;
+
+                                                                UpdateAccountCategoryOfSubAccounts;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kontokategorie;
+                                                              ENU=Account Category];
+                                                   OptionCaptionML=[DEU=" ,Personalaufwand,Abschreibung,Sonstige betriebliche Aufwendungen,,Umlagen KST an KST,Strukturverrechnung,ZuschlÑge KTR an KST,Leistungsverrechnung KTR an KST,Umsatzerlîse,Erlîsminderungen,BestandsverÑnderungen,Andere aktivierte Eigenleistungen,Sonstige betriebliche ErtrÑge,Umsatzkosten";
+                                                                    ENU=" ,Staff costs,Depreciation,Other operating expenditures,,Allocations CA to CA,Structural calculation,Surcharges PA to CA,Activity allocation PA to CA,Sales revenue,Sales deductions,Inventory change,Production overheads,Other operating income,Cost of Sales"];
+                                                   OptionString=[ ,Staff costs,Depreciation,Other operating expenditures,,Allocations CA to CA,Structural calculation,Surcharges PA to CA,Activity allocation PA to CA,Sales revenue,Sales deductions,Inventory change,Production overheads,Other operating income,Cost of Sales];
+                                                   BlankZero=Yes }
+    { 201 ;   ;Account Subcategory Entry No.;Integer;
+                                                   TableRelation="Cost Account Category";
+                                                   OnValidate=VAR
+                                                                CostAccountCategory@1000 : Record 5000370;
+                                                              BEGIN
+                                                                IF "Account Subcategory Entry No." = 0 THEN
+                                                                  EXIT;
+                                                                CostAccountCategory.GET("Account Subcategory Entry No.");
+                                                                "Account Category" := CostAccountCategory."Account Category";
+                                                              END;
+
+                                                   CaptionML=[DEU=Konto-Unterkategorie Lfd. Nr.;
+                                                              ENU=Account Subcategory Entry No.] }
+    { 202 ;   ;Account Subcategory Descript.;Text80;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Cost Account Category".Description WHERE (Entry No.=FIELD(Account Subcategory Entry No.)));
+                                                   CaptionML=[DEU=Konto-Unterkategorie Beschreibung;
+                                                              ENU=Account Subcategory Descript.];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Line No.,No.                             }
+    {    ;Name                                     }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;No.,Name,Blocked,Cost Account Type,Cost Type }
+  }
+  CODE
+  {
+    VAR
+      Text1105000000@1105000000 : TextConst 'DEU=Sie kînnen %1 nicht Ñndern, da Buchungen auf dieser Kostenart vorhanden sind.;ENU=You cannot change %1, because there are postings on this cost account.';
+      Text1105000001@1105000001 : TextConst 'DEU=Sie kînnen %1 nicht Ñndern, da Budgets auf dieser Kostenart vorhanden sind.;ENU=You cannot change %1, because there are budgets for this cost account.';
+      Text1105000002@1105000002 : TextConst 'DEU=Die Eingabe ist nicht erforderlich.;ENU=This input is not necessary.';
+      CostAcc@1003 : Record 5000002;
+      CostAccLedgEntry@1005 : Record 5000028;
+      CostAccBudgLine@1006 : Record 5000081;
+      CACommentLine@1007 : Record 5000008;
+      CostAccBudgEntry@1008 : Record 5000082;
+      CostAccFixAmount@1012 : Record 5000023;
+      GLAcc@1011 : Record 15;
+      GlobDim1CostType@1004 : Record 5000022;
+      RenameCostAccLedgerEntry@1009 : Codeunit 5000029;
+      DimMgt@1010 : Codeunit 408;
+      Text1105000003@1105000003 : TextConst 'DEU="Umlage ";ENU="Allocation "';
+      Text1105000004@1105100000 : TextConst 'DEU="Gegen ";ENU="Balance "';
+      NoAccountCategoryMatchErr@1105000004 : TextConst '@@@="%1=account category value, %2=the user input.";DEU=Es gibt keine Unterkategoriebeschreibung fÅr %1, die mit ''%2'' Åbereinstimmt.;ENU=There is no subcategory description for %1 that matches ''%2''.';
+
+    [External]
+    PROCEDURE SetupNewCostAcc@1(OldCostAcc@1000 : Record 5000002;BelowOldCostAcc@1001 : Boolean);
+    VAR
+      OldCostAcc2@1002 : Record 5000002;
+    BEGIN
+      IF NOT BelowOldCostAcc THEN BEGIN
+        OldCostAcc2 := OldCostAcc;
+        OldCostAcc.COPY(Rec);
+        OldCostAcc := OldCostAcc2;
+        IF NOT OldCostAcc.FIND('<') THEN
+          OldCostAcc.INIT;
+      END;
+    END;
+
+    PROCEDURE GetCaptionClass@2(FieldNo@1000 : Integer) : Text[80];
+    BEGIN
+      CASE FieldNo OF
+        16:
+          EXIT('1,1,1,' + Text1105000003);
+        39:
+          EXIT('1,3,1,' + Text1105000004);
+      END;
+    END;
+
+    [External]
+    PROCEDURE ValidateAccountSubCategory@6(NewValue@1000 : Text[80]);
+    VAR
+      CostAccountCategory@1001 : Record 5000370;
+    BEGIN
+      IF NewValue = "Account Subcategory Descript." THEN
+        EXIT;
+      IF NewValue = '' THEN
+        VALIDATE("Account Subcategory Entry No.",0)
+      ELSE BEGIN
+        CostAccountCategory.SETRANGE("Account Category","Account Category");
+        CostAccountCategory.SETRANGE(Description,NewValue);
+        IF NOT CostAccountCategory.FINDFIRST THEN BEGIN
+          CostAccountCategory.SETFILTER(Description,'''@*' + NewValue + '*''');
+          IF NOT CostAccountCategory.FINDFIRST THEN
+            ERROR(NoAccountCategoryMatchErr,"Account Category",NewValue);
+        END;
+        VALIDATE("Account Subcategory Entry No.",CostAccountCategory."Entry No.");
+      END;
+    END;
+
+    [External]
+    PROCEDURE LookupAccountSubCategory@5();
+    VAR
+      CostAccountCategory@1001 : Record 5000370;
+      CostAccountCategories@1000 : Page 5000370;
+    BEGIN
+      IF "Account Subcategory Entry No." <> 0 THEN
+        IF CostAccountCategory.GET("Account Subcategory Entry No.") THEN
+          CostAccountCategories.SETRECORD(CostAccountCategory);
+      IF "Account Category" <> 0 THEN
+        CostAccountCategory.SETRANGE("Account Category","Account Category");
+      CostAccountCategories.SETTABLEVIEW(CostAccountCategory);
+      CostAccountCategories.LOOKUPMODE(TRUE);
+      IF CostAccountCategories.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        CostAccountCategories.GETRECORD(CostAccountCategory);
+        VALIDATE("Account Category",CostAccountCategory."Account Category");
+        "Account Subcategory Entry No." := CostAccountCategory."Entry No.";
+      END;
+      CALCFIELDS("Account Subcategory Descript.");
+    END;
+
+    LOCAL PROCEDURE UpdateAccountCategoryOfSubAccounts@7();
+    VAR
+      CostAccountSubAccount@1001 : Record 5000002;
+    BEGIN
+      IF "Cost Account Type" <> "Cost Account Type"::"Begin-Total" THEN
+        EXIT;
+
+      CostAccountSubAccount.SETFILTER("No.",'>%1',"No.");
+      CostAccountSubAccount.SETRANGE(Indentation,Indentation,Indentation + 1);
+      CostAccountSubAccount.SETFILTER("Account Category",'%1|%2',"Account Category"::" ",xRec."Account Category");
+
+      IF NOT CostAccountSubAccount.FINDSET THEN
+        EXIT;
+
+      REPEAT
+        IF (CostAccountSubAccount.Indentation = Indentation) AND
+           (CostAccountSubAccount."Cost Account Type" <> "Cost Account Type"::"End-Total")
+        THEN
+          EXIT;
+
+        CostAccountSubAccount.VALIDATE("Account Category","Account Category");
+        CostAccountSubAccount.MODIFY
+      UNTIL CostAccountSubAccount.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,122 @@
+OBJECT Page 5026088 Job Team Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.10.22;
+    Time=11:09:45;
+    Version List=PSA7.10.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektteam;
+               ENU=Job Team Setup];
+    SourceTable=Table5025884;
+    DataCaptionFields=Job No.;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5025851 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025852 ;1   ;Action    ;
+                      CaptionML=[DEU=Ressourcenteam hinzufÅgen;
+                                 ENU=Add Resource Team];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=HRSetup;
+                      OnAction=BEGIN
+                                 // START PSA003.stw
+                                 AddResourceTeam;
+                                 CurrPage.UPDATE(FALSE);
+                                 // STOP PSA003.stw
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Resource No.";
+                ImplicitType=Code20 }
+
+    { 1140016;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="User ID";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 1140003;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 1140005;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job Title";
+                ImplicitType=Option }
+
+    { 50000;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="Resource Group Code";
+                ImplicitType=Code20 }
+
+    { 50001;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="Resource Group Name";
+                ImplicitType=Text50 }
+
+    { 1140009;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Time Posting";
+                ImplicitType=Boolean }
+
+    { 5025850;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Release Time Entries";
+                ImplicitType=Boolean }
+
+    { 1140011;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Invoice Suggestion";
+                ImplicitType=Boolean }
+
+    { 1140007;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Comment;
+                ImplicitType=Text80 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision PSA
+      Modul : KUMAvision:PSA
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      KPK K Phani Kumar
+      mr
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      01  12.11.07    kpk   3076         New Form Created
+      02  12.03.12    mr    23           new field "Release Time Entries"
+      003 2014-03-07  stw   92           Ressource Teams
+
+      HIS
+      _________________________________________________________________
+      001  2022-02-23  DAKO  200066745   New Fields "Resource Group Code", "Resource Group Name"
+    }
+    END.
+  }
+}
+

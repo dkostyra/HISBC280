@@ -1,0 +1,249 @@
+OBJECT Page 5026230 Job Evaluation Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA9.00.10,KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektbewertungsposten;
+               ENU=Job Evaluation Entries];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5026230;
+    DataCaptionFields=Job No.,Evaluation Book Code;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5025851 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025858 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry];
+                      Image=Entry }
+      { 5025856 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=&Dimensionen;
+                                 ENU=&Dimensions];
+                      ApplicationArea=#KVSPSAEval;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 // START PSA007.stw
+                                 ShowDimensions;
+                                 // STOP PSA007.stw
+                               END;
+                                }
+      { 5025850 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025869 ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      ApplicationArea=#KVSPSAEval;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025852;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025878;1;Group     ;
+                GroupType=Repeater }
+
+    { 5025875;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Posting Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025872;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Evaluation Type";
+                ImplicitType=Option }
+
+    { 5025864;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Entry Type";
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Evaluation Book Code";
+                ImplicitType=Code10 }
+
+    { 5025857;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 5025855;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="G/L Integration";
+                ImplicitType=Code20 }
+
+    { 5025859;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Integration GL";
+                ImplicitType=Boolean }
+
+    { 5025873;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=Description;
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 5025868;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Evaluation Amount";
+                ImplicitType=Decimal }
+
+    { 5025867;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Post. Evaluation Amount";
+                ImplicitType=Decimal }
+
+    { 5025871;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Total Cost";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025870;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Total Price";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025860;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Share of Earnings";
+                ImplicitType=Decimal }
+
+    { 5025874;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Document No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025876;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Job No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Responsibility Center";
+                ImplicitType=Code10 }
+
+    { 5025866;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025865;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025863;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="User ID";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code50 }
+
+    { 5025862;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Source Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025861;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Reason Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025877;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Entry No.";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Entry No. Job Entry";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      Navigate@5025850 : Page 344;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Job Evaluation Entries
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00                                created
+      01  2003-07-03  mr                New Field "EvaluationBookCode"
+      02  2004-10-28  mr                Field inserted "Entry No. JobEntry"
+      03  2005-09-16  mr                Field EvaluationBookCode was redundant
+      04  2007-06-04  mr                Update to 5.0
+      05  2008-07-28  stw  3128         New Field "G/L Integration"
+      06  2011-11-17  mr   3390         engl.Page Caption
+      007 2012-07-10  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      008 2016-03-08  stw  1122         Ids
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-25  stw     922          Show field "G/L Integration"
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS104  2020-08-25  DAKO    100057732    New Field "Responsibility Center"
+    }
+    END.
+  }
+}
+

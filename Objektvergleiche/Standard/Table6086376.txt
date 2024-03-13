@@ -1,0 +1,80 @@
+OBJECT Table 6086376 CEM Bank Account Statement
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.02.19;
+    Time=01:00:00;
+    Version List=EMW16.00.10.3.50;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Bank Account No.,Statement No.;
+    OnDelete=BEGIN
+               EMBankAccStmtLine.SETRANGE("Bank Account Type","Bank Account Type");
+               EMBankAccStmtLine.SETRANGE("Bank Account No.","Bank Account No.");
+               EMBankAccStmtLine.SETRANGE("Statement No.","Statement No.");
+               EMBankAccStmtLine.DELETEALL;
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text000,TABLECAPTION);
+             END;
+
+    CaptionML=[DEU=Bankkontoauszug;
+               ENU=Bank Account Statement];
+    LookupPageID=Page6086417;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Bank Account Type   ;Option        ;CaptionML=[DEU=Kontoart;
+                                                              ENU=Bank Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,,Kreditor,Bankkonto;
+                                                                    ENU=G/L Account,,Vendor,Bank Account];
+                                                   OptionString=G/L Account,,Vendor,Bank Account }
+    { 2   ;   ;Bank Account No.    ;Code20        ;TableRelation=IF (Bank Account Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Bank Account Type=CONST(Bank Account)) "Bank Account"
+                                                                 ELSE IF (Bank Account Type=CONST(Vendor)) Vendor;
+                                                   CaptionML=[DEU=Kontonummer;
+                                                              ENU=Bank Account No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Statement No.       ;Code20        ;CaptionML=[DEU=Auszugsnr.;
+                                                              ENU=Statement No.];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Statement Ending Balance;Decimal   ;CaptionML=[DEU=Auszug Abschlussaldo;
+                                                              ENU=Statement Ending Balance];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCode }
+    { 5   ;   ;Statement Date      ;Date          ;CaptionML=[DEU=Auszugsdatum;
+                                                              ENU=Statement Date] }
+    { 6   ;   ;Balance Last Statement;Decimal     ;CaptionML=[DEU=Saldo Letzter Auszug;
+                                                              ENU=Balance Last Statement];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCode }
+  }
+  KEYS
+  {
+    {    ;Bank Account Type,Bank Account No.,Statement No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      EMBankAccStmtLine@1160040000 : Record 6086377;
+      Text000@1000 : TextConst 'DEU=Sie k”nnen %1 nicht umbenennen.;ENU=You cannot rename a %1.';
+
+    LOCAL PROCEDURE GetCurrencyCode@1160040000() : Code[10];
+    VAR
+      ContiniaUserCreditCard@1160040000 : Record 6086311;
+    BEGIN
+      ContiniaUserCreditCard.GetAccountCurrencyCode("Bank Account Type","Bank Account No.");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

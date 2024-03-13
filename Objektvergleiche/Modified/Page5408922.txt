@@ -1,0 +1,113 @@
+OBJECT Page 5408922 Archiving History
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Archivierungshistorie;
+               ENU=Archiving History];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5408917;
+    PageType=List;
+    OnInit=BEGIN
+             "Record PositionVisible" := TRUE;
+             "Table IDVisible" := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 IF GETFILTERS = '' THEN BEGIN
+                   "Table IDVisible" := TRUE;
+                   "Record PositionVisible" := TRUE;
+                 END ELSE BEGIN
+                   "Table IDVisible" := FALSE;
+                   "Record PositionVisible" := FALSE;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1000000001;2;Field  ;
+                SourceExpr="Table ID";
+                Visible="Table IDVisible";
+                ImplicitType=Integer }
+
+    { 1000000003;2;Field  ;
+                SourceExpr="Record Position";
+                Visible="Record PositionVisible";
+                ImplicitType=Text250 }
+
+    { 1000000005;2;Field  ;
+                SourceExpr="Entry No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1000000007;2;Field  ;
+                SourceExpr=UID;
+                ImplicitType=Text250 }
+
+    { 1000000011;2;Field  ;
+                SourceExpr="Archiving Date";
+                ImplicitType=Date }
+
+    { 1000000013;2;Field  ;
+                SourceExpr="Archiving Time";
+                ImplicitType=Time }
+
+    { 1000000015;2;Field  ;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 1000000017;2;Field  ;
+                SourceExpr="User ID";
+                ImplicitType=Code50 }
+
+    { 1000000019;2;Field  ;
+                SourceExpr=Success;
+                ImplicitType=Boolean }
+
+    { 1000000002;2;Field  ;
+                SourceExpr=Description;
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+    VAR
+      SaperionBridge@1000000000 : Codeunit 5408907;
+      "Table IDVisible"@19026619 : Boolean INDATASET;
+      "Record PositionVisible"@19006246 : Boolean INDATASET;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge ()
+      ------------------------------------------------------------------------------
+      Page for ECMBridge Addin
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create page ...
+    }
+    END.
+  }
+}
+

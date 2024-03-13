@@ -1,0 +1,49 @@
+OBJECT Codeunit 50060 Ext. Gen. Jnl.-Post Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.02.23;
+    Time=10:46:07;
+    Version List=KVS14.19;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,12,OnPostFixedAssetOnBeforeInsertGLEntry)]
+    LOCAL PROCEDURE FillFAPostingTypeDimValueOnPostFixedAssetOnBeforeInsertGLEntry@50000(VAR Sender@50000 : Codeunit 12;VAR GenJournalLine@50001 : Record 81;VAR GLEntry@50002 : Record 17;VAR IsHandled@50003 : Boolean;VAR TempFAGLPostBuf@50004 : TEMPORARY Record 5637);
+    BEGIN
+      IF TempFAGLPostBuf."FA Posting Type Dim. Value" <> '' THEN BEGIN
+        GLEntry."FA Posting Type Dim. Value" := TempFAGLPostBuf."FA Posting Type Dim. Value";
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterCalcPmtDiscPossible)]
+    LOCAL PROCEDURE SetRemainingDiscPossibleOnPostGenJnlLine@50001(GenJnlLine@50000 : Record 81;VAR CVLedgEntryBuf@50001 : Record 382);
+    BEGIN
+      // HIS087.dako++
+      IF GenJnlLine."Remaining Pmt. Disc. Possible" > 0 THEN
+        CVLedgEntryBuf."Remaining Pmt. Disc. Possible" := GenJnlLine."Remaining Pmt. Disc. Possible" * (-1);
+      IF GenJnlLine."Remaining Pmt. Disc. Possible" < 0 THEN
+        CVLedgEntryBuf."Remaining Pmt. Disc. Possible" := GenJnlLine."Remaining Pmt. Disc. Possible";
+      // HIS087.dako--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-17  stw     272          post FA Posting Type Dimension
+    }
+    END.
+  }
+}
+

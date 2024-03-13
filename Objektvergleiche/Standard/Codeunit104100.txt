@@ -1,0 +1,183 @@
+OBJECT Codeunit 104100 UPG Local Functionality
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.06.19;
+    Time=15:24:43;
+    Version List=UPGTK14.01.00 ** Upgrade disabled **;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CheckPreconditions@1003();
+    BEGIN
+    END;
+
+    PROCEDURE GetTableSyncSetupRegion@114(VAR TableSynchSetup@1000 : Record 2000000135);
+    BEGIN
+    END;
+
+    PROCEDURE UpdatePhysInventoryOrders@1160000();
+    VAR
+      SourceCodeSetup@1160028 : Record 242;
+      InventorySetup@1160027 : Record 313;
+      PhysInvtOrderHeader@1160000 : Record 5875;
+      PhysInvtOrderLine@1160001 : Record 5876;
+      PhysInvtRecordHeader@1160002 : Record 5877;
+      PhysInvtRecordLine@1160003 : Record 5878;
+      PstdPhysInvtOrderHdr@1160004 : Record 5879;
+      PstdPhysInvtOrderLine@1160005 : Record 5880;
+      PstdPhysInvtRecordHdr@1160006 : Record 5881;
+      PstdPhysInvtRecordLine@1160007 : Record 5882;
+      PhysInvtCommentLine@1160008 : Record 5883;
+      PstdPhysInvtTracking@1160009 : Record 5884;
+      PhysInvtTracking@1160010 : Record 5885;
+      ExpPhysInvtTracking@1160011 : Record 5886;
+      PstdExpPhysInvtTrack@1160029 : Record 5887;
+      PhysInvtCountBuffer@1160012 : Record 5888;
+      UPGPhysInventoryOrderHeader@1160013 : Record 5005350;
+      UPGPhysInventoryOrderLine@1160014 : Record 5005351;
+      UPGPhysInvtRecordingHeader@1160015 : Record 5005352;
+      UPGPhysInvtRecordingLine@1160016 : Record 5005353;
+      UPGPostPhysInvtOrderHeader@1160017 : Record 5005354;
+      UPGPostedPhysInvtOrderLine@1160018 : Record 5005355;
+      UPGPostedPhysInvtRecHeader@1160019 : Record 5005356;
+      UPGPostedPhysInvtRecLine@1160020 : Record 5005357;
+      UPGPhysInventoryCommentLine@1160021 : Record 5005358;
+      UPGPostedPhysInvtTrackLine@1160022 : Record 5005359;
+      UPGPhysInvtTrackingBuffer@1160023 : Record 5005360;
+      UPGExpectPhysInvTrackLine@1160024 : Record 5005361;
+      UPGPostExpPhInTrackLine@1160025 : Record 5005362;
+      UPGPhysInvtDiffListBuffer@1160026 : Record 5005363;
+      UpgradeTagMgt@1160087 : Codeunit 9999;
+      UpgradeTags@1160088 : Codeunit 9998;
+    BEGIN
+      IF UpgradeTagMgt.HasUpgradeTag(UpgradeTags.GetPhysInvntOrdersUpgradeTag) THEN
+        EXIT;
+
+      IF InventorySetup.GET THEN BEGIN
+        InventorySetup."Phys. Invt. Order Nos." := InventorySetup."Phys. Inv. Order Nos.";
+        InventorySetup."Posted Phys. Invt. Order Nos." := InventorySetup."Posted Phys. Inv. Order Nos.";
+        InventorySetup.MODIFY;
+      END;
+
+      IF SourceCodeSetup.GET THEN BEGIN
+        SourceCodeSetup."Phys. Invt. Orders" := SourceCodeSetup."Phys. Invt. Order";
+        SourceCodeSetup.MODIFY;
+      END;
+
+      IF UPGPhysInventoryOrderHeader.FINDSET THEN
+        REPEAT
+          PhysInvtOrderHeader.INIT;
+          PhysInvtOrderHeader.TRANSFERFIELDS(UPGPhysInventoryOrderHeader,TRUE);
+          PhysInvtOrderHeader.INSERT;
+        UNTIL UPGPhysInventoryOrderHeader.NEXT = 0;
+
+      IF UPGPhysInventoryOrderLine.FINDSET THEN
+        REPEAT
+          PhysInvtOrderLine.INIT;
+          PhysInvtOrderLine.TRANSFERFIELDS(UPGPhysInventoryOrderLine,TRUE);
+          PhysInvtOrderLine.INSERT;
+        UNTIL UPGPhysInventoryOrderLine.NEXT = 0;
+
+      IF UPGPhysInvtRecordingHeader.FINDSET THEN
+        REPEAT
+          PhysInvtRecordHeader.INIT;
+          PhysInvtRecordHeader.TRANSFERFIELDS(UPGPhysInvtRecordingHeader,TRUE);
+          PhysInvtRecordHeader.INSERT;
+        UNTIL UPGPhysInvtRecordingHeader.NEXT = 0;
+
+      IF UPGPhysInvtRecordingLine.FINDSET THEN
+        REPEAT
+          PhysInvtRecordLine.INIT;
+          PhysInvtRecordLine.TRANSFERFIELDS(UPGPhysInvtRecordingLine,TRUE);
+          PhysInvtRecordLine.INSERT;
+        UNTIL UPGPhysInvtRecordingLine.NEXT = 0;
+
+      IF UPGPostPhysInvtOrderHeader.FINDSET THEN
+        REPEAT
+          PstdPhysInvtOrderHdr.INIT;
+          PstdPhysInvtOrderHdr.TRANSFERFIELDS(UPGPostPhysInvtOrderHeader,TRUE);
+          PstdPhysInvtOrderHdr.INSERT;
+        UNTIL UPGPostPhysInvtOrderHeader.NEXT = 0;
+
+      IF UPGPostedPhysInvtOrderLine.FINDSET THEN
+        REPEAT
+          PstdPhysInvtOrderLine.INIT;
+          PstdPhysInvtOrderLine.TRANSFERFIELDS(UPGPostedPhysInvtOrderLine,TRUE);
+          PstdPhysInvtOrderLine.INSERT;
+        UNTIL UPGPostedPhysInvtOrderLine.NEXT = 0;
+
+      IF UPGPostedPhysInvtRecHeader.FINDSET THEN
+        REPEAT
+          PstdPhysInvtRecordHdr.INIT;
+          PstdPhysInvtRecordHdr.TRANSFERFIELDS(UPGPostedPhysInvtRecHeader,TRUE);
+          PstdPhysInvtRecordHdr.INSERT;
+        UNTIL UPGPostedPhysInvtRecHeader.NEXT = 0;
+
+      IF UPGPostedPhysInvtRecLine.FINDSET THEN
+        REPEAT
+          PstdPhysInvtRecordLine.INIT;
+          PstdPhysInvtRecordLine.TRANSFERFIELDS(UPGPostedPhysInvtRecLine,TRUE);
+          PstdPhysInvtRecordLine.INSERT;
+        UNTIL UPGPostedPhysInvtRecLine.NEXT = 0;
+
+      IF UPGPhysInventoryCommentLine.FINDSET THEN
+        REPEAT
+          PhysInvtCommentLine.INIT;
+          PhysInvtCommentLine.TRANSFERFIELDS(UPGPhysInventoryCommentLine,TRUE);
+          PhysInvtCommentLine.INSERT;
+        UNTIL UPGPhysInventoryCommentLine.NEXT = 0;
+
+      IF UPGPostedPhysInvtTrackLine.FINDSET THEN
+        REPEAT
+          PstdPhysInvtTracking.INIT;
+          PstdPhysInvtTracking.TRANSFERFIELDS(UPGPostedPhysInvtTrackLine,TRUE);
+          PstdPhysInvtTracking.INSERT;
+        UNTIL UPGPostedPhysInvtTrackLine.NEXT = 0;
+
+      IF UPGPhysInvtTrackingBuffer.FINDSET THEN
+        REPEAT
+          PhysInvtTracking.INIT;
+          PhysInvtTracking.TRANSFERFIELDS(UPGPhysInvtTrackingBuffer);
+          PhysInvtTracking.INSERT;
+        UNTIL UPGPhysInvtTrackingBuffer.NEXT = 0;
+
+      IF UPGExpectPhysInvTrackLine.FINDSET THEN
+        REPEAT
+          ExpPhysInvtTracking.INIT;
+          ExpPhysInvtTracking.TRANSFERFIELDS(UPGExpectPhysInvTrackLine);
+          ExpPhysInvtTracking.INSERT;
+        UNTIL UPGExpectPhysInvTrackLine.NEXT = 0;
+
+      IF UPGPostExpPhInTrackLine.FINDSET THEN
+        REPEAT
+          PstdExpPhysInvtTrack.INIT;
+          PstdExpPhysInvtTrack.TRANSFERFIELDS(UPGPostExpPhInTrackLine);
+          PstdExpPhysInvtTrack.INSERT;
+        UNTIL UPGPostExpPhInTrackLine.NEXT = 0;
+
+      IF UPGPhysInvtDiffListBuffer.FINDSET THEN
+        REPEAT
+          PhysInvtCountBuffer.INIT;
+          PhysInvtCountBuffer.TRANSFERFIELDS(UPGPhysInvtDiffListBuffer);
+          PhysInvtCountBuffer.INSERT;
+        UNTIL UPGPhysInvtDiffListBuffer.NEXT = 0;
+
+      UpgradeTagMgt.SetUpgradeTag(UpgradeTags.GetPhysInvntOrdersUpgradeTag);
+    END;
+
+    BEGIN
+    {
+      Subtype is <Normal> set it to Upgrade if you want to use it.
+    }
+    END.
+  }
+}
+

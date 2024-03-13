@@ -1,0 +1,234 @@
+OBJECT Table 5048832 Issued P.Ord. Conf. Rem. Hdr.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.06.21;
+    Time=01:00:00;
+    Version List=ZPE14.00.30;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Name;
+    OnDelete=BEGIN
+               TESTFIELD("No. Printed");
+               LOCKTABLE;
+               IssuePurchOrdConfRem.DeleteIssuedPOrdConfRemLines(Rec);
+
+               PurchOrdConfRemCommentLine.RESET;
+               PurchOrdConfRemCommentLine.SETRANGE("Document Type", PurchOrdConfRemCommentLine."Document Type"::"Issued P.Ord. Conf. Rem.");
+               PurchOrdConfRemCommentLine.SETRANGE("No.", "No.");
+               PurchOrdConfRemCommentLine.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Reg. Bestellbest„t.-Mahn. Kopf;
+               ENU=Issued Purch. Order Conf. Rem. Hdr.];
+    LookupPageID=Page5048835;
+    DrillDownPageID=Page5048835;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.] }
+    { 3   ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 4   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
+                                                              ENU=Name 2] }
+    { 5   ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
+                                                              ENU=Address] }
+    { 6   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
+                                                              ENU=Address 2] }
+    { 7   ;   ;Post Code           ;Code20        ;TableRelation="Post Code";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=PLZ Code;
+                                                              ENU=Post Code] }
+    { 8   ;   ;City                ;Text30        ;CaptionML=[DEU=Ort;
+                                                              ENU=City] }
+    { 9   ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
+                                                              ENU=County] }
+    { 10  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=L„nder-/Regionscode;
+                                                              ENU=Country/Region Code] }
+    { 11  ;   ;Language Code       ;Code10        ;TableRelation=Language;
+                                                   CaptionML=[DEU=Sprachcode;
+                                                              ENU=Language Code] }
+    { 12  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=W„hrungscode;
+                                                              ENU=Currency Code];
+                                                   Editable=No }
+    { 13  ;   ;Contact             ;Text100       ;CaptionML=[DEU=Kontakt;
+                                                              ENU=Contact] }
+    { 14  ;   ;Your Reference      ;Text30        ;CaptionML=[DEU=Ihre Referenz;
+                                                              ENU=Your Reference] }
+    { 21  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 22  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 24  ;   ;Reminder Terms Code ;Code10        ;TableRelation="P.Ord. Conf. Rem. Term";
+                                                   CaptionML=[DEU=Mahnmethodencode;
+                                                              ENU=Reminder Terms Code] }
+    { 27  ;   ;Due Date            ;Date          ;CaptionML=[DEU=F„lligkeitsdatum;
+                                                              ENU=Due Date] }
+    { 28  ;   ;Reminder Level      ;Integer       ;CaptionML=[DEU=Mahnstufe;
+                                                              ENU=Reminder Level] }
+    { 29  ;   ;Posting Description ;Text50        ;CaptionML=[DEU=Buchungsbeschreibung;
+                                                              ENU=Posting Description] }
+    { 30  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("P.Ord. Conf. Rem. Comment Line" WHERE (Document Type=CONST(Issued P.Ord. Conf. Rem.),
+                                                                                                             No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 31  ;   ;No. Printed         ;Integer       ;CaptionML=[DEU=Anzahl gedruckt;
+                                                              ENU=No. Printed];
+                                                   Editable=No }
+    { 32  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 37  ;   ;Pre-Assigned No. Series;Code20     ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Zugeordnete Nr. Serie;
+                                                              ENU=Pre-Assigned No. Series];
+                                                   Editable=No }
+    { 38  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series] }
+    { 39  ;   ;Pre-Assigned No.    ;Code20        ;CaptionML=[DEU=Zugeordnete Nr.;
+                                                              ENU=Pre-Assigned No.] }
+    { 40  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code] }
+    { 5048750;;Name 3              ;Text50        ;CaptionML=[DEU=Name 3;
+                                                              ENU=Name 3] }
+    { 5048752;;Assigned User ID    ;Code50        ;TableRelation="User Setup";
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Zugewiesene Benutzer-ID;
+                                                              ENU=Assigned User ID] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Vendor No.                               }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;No.,Name                                 }
+  }
+  CODE
+  {
+    VAR
+      IssuedPurchOrdConfRemLine@5048850 : Record 5048833;
+      PurchOrdConfRemCommentLine@5048851 : Record 5048835;
+      IssuePurchOrdConfRem@5048852 : Codeunit 5048830;
+      DocComMgmt@5048853 : Codeunit 5048824;
+      CallFromDocComMgmt@5048854 : Boolean;
+      SentByMail@5048855 : Boolean;
+      _ZPEV_@5487185 : Integer;
+      DocPrint@5487186 : Codeunit 229;
+
+    PROCEDURE PrintRecords@5048830(IssuedPOrdConfRemHdrPar@5048756 : Record 5048832;ShowRequestForm@5048850 : Boolean);
+    VAR
+      issuedPurchOrdConfRemHeaderLoc@5048755 : Record 5048832;
+      dACHReportSelectionLoc@5048851 : Record 26100;
+    BEGIN
+      WITH issuedPurchOrdConfRemHeaderLoc DO BEGIN
+        // Start TKFW011.mba
+        COPY(IssuedPOrdConfRemHdrPar);
+        SETRECFILTER;
+        CLEAR(SentByMail);
+
+        IF NOT CallFromDocComMgmt THEN BEGIN
+          IF ShowRequestForm THEN BEGIN
+            IF FINDFIRST THEN BEGIN
+              IF DocComMgmt.DocComIssPurchOrdConf(issuedPurchOrdConfRemHeaderLoc) THEN BEGIN
+                SentByMail := DocComMgmt.GetSentByMail;
+                EXIT;
+              END;
+            END;
+          END;
+        END;
+        // stop TKFW011.mba
+        dACHReportSelectionLoc.SETRANGE(Usage, dACHReportSelectionLoc.Usage::"Issued P.Order Conf. Rem.");
+        dACHReportSelectionLoc.SETFILTER("Report ID",'<>0');
+        dACHReportSelectionLoc.FINDSET;
+        REPEAT
+      //  start zpe003.jop
+          OnBeforeRunReportInPrintRecords(issuedPurchOrdConfRemHeaderLoc,ShowRequestForm,dACHReportSelectionLoc);
+      //  stop zpe003.jop
+          // start zpe005.tmi + zpe006.tmi
+          //REPORT.RUNMODAL(dACHReportSelectionLoc."Report ID", ShowRequestForm, FALSE, issuedPurchOrdConfRemHeaderLoc);
+          IF NOT DocPrint.KFWReportRun(dACHReportSelectionLoc."Report ID", ShowRequestForm, FALSE, issuedPurchOrdConfRemHeaderLoc)
+          THEN BEGIN
+            REPORT.RUNMODAL(dACHReportSelectionLoc."Report ID", ShowRequestForm, FALSE, issuedPurchOrdConfRemHeaderLoc);
+          END;
+          // stop zpe005.tmi + zpe006.tmi
+        UNTIL dACHReportSelectionLoc.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE SetCallFromDocComMgmt@5048831(callFromDocComMgmtPar@5048850 : Boolean);
+    BEGIN
+      // Start TKFW005.MBA
+      CallFromDocComMgmt := callFromDocComMgmtPar;
+      // Stop TKFW005.MBA
+    END;
+
+    PROCEDURE GetSentByMail@5048832() : Boolean;
+    BEGIN
+      // Start TKFW005.MBA
+      EXIT(SentByMail);
+      // Stop TKFW005.MBA
+    END;
+
+    LOCAL PROCEDURE _Publisher_@5487185();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRunReportInPrintRecords@5487186(VAR IssuedPOrdConfRemHdr@5487185 : Record 5048832;VAR ShowRequestPage@5487186 : Boolean;VAR DACHReportSelections@5487187 : Record 26100);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Modul : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MS   Matthias Schubert
+      SFR  Stephan Frei
+      stw  Stephan Weidmann
+      DM   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      01  2010-08-20  MS   42-08        created (by copy the equivalent object of Purchase Delivery Reminding)
+      02  2011-02-24  SFR  42-08        Set correct filter on print report.
+      03  2012-10-10  DDE  01-21        field length expanded for field 5048752 "Assigned User ID"
+      004 2015-08-14  stw  867          Delete Name-4 Fields
+      005 2015-10-26  mba  913          enhance printing of document for emailing
+      011 2016-04-28  MBA  961          moved mailfunction from trade to TKFW
+      012 2017-09-19  DM   1707         OMA Tool suggestions applied
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2018-04-20  tme        Change DataClassificationPrpoerty at "User ID", "Assigned User ID"
+      002 2018-05-02  dm         Enlarged fields Pre-Assigned No. Series, No. Series to Code20 - Adapt to NAV2018
+      003 2018-12-07  JOP  0515  New publisher "OnBeforeRunReportInPrintRecords" added
+      004 2019-04-23  tme  0583  Name, Contact and Address enlarged to Text 100
+      005 2019-06-06  tmi  0610  Add Print MasterDoc support
+      006 2020-03-18  tmi 691    Enable MasterDoc and StdReport printing
+    }
+    END.
+  }
+}
+

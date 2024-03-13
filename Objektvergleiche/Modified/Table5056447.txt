@@ -1,0 +1,242 @@
+OBJECT Table 5056447 Terminal/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.05.20;
+    Time=18:55:46;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnDelete=BEGIN
+               GrEmplFieldLine.RESET;
+               GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Terminal No.",Rec."No.");
+               IF GrEmplFieldLine.FIND('-') THEN BEGIN
+                 ERROR(TgError001,GrEmplFieldLine.TABLECAPTION,GrEmplFieldLine."Employee No.");
+               END;
+             END;
+
+    OnRename=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Terminal;
+               ENU=Terminal];
+    Description=GrTerminal;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code10        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Description 2       ;Text10        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 100 ;   ;Group Address (A..Z);Code1         ;CaptionML=[DEU=Gruppenadresse (A..Z);
+                                                              ENU=Group Address (A..Z)] }
+    { 105 ;   ;Device Address (A..Z);Code1        ;CaptionML=[DEU=GerÑteadresse (A..Z);
+                                                              ENU=Device Address (A..Z)] }
+    { 110 ;   ;Group No. (1..9)    ;Integer       ;CaptionML=[DEU=Gruppennr. (1..9);
+                                                              ENU=Group No. (1..9)] }
+    { 115 ;   ;Device No. (1..9)   ;Integer       ;CaptionML=[DEU=GerÑtenr. (1..9);
+                                                              ENU=Device No. (1..9)] }
+    { 120 ;   ;Terminal Key        ;Text30        ;CaptionML=[DEU=Terminaladresse;
+                                                              ENU=Terminal Key] }
+    { 125 ;   ;Group Address (Alphanum.);Text1    ;CaptionML=[DEU=Gruppenadresse (Alphanum.);
+                                                              ENU=Group Address (Alphanum.)] }
+    { 130 ;   ;Device Address (Alphanum.);Text1   ;CaptionML=[DEU=GerÑteadresse (Alphanum.);
+                                                              ENU=Device Address (Alphanum.)] }
+    { 135 ;   ;File Record Check (Star);Boolean   ;CaptionML=[DEU=Stammsatz PrÅfung (Stern);
+                                                              ENU=File Record Check (Star)] }
+    { 140 ;   ;Bedas 9290          ;Boolean       ;CaptionML=[DEU=Bedas 9290;
+                                                              ENU=Bedas 9290] }
+    { 145 ;   ;Status Access Control;Text50       ;CaptionML=[DEU=Status Zutrittskontrolle;
+                                                              ENU=Status Access Control] }
+    { 150 ;   ;Rec.Type Access (A0) in Change;Option;
+                                                   CaptionML=[DEU=Satzart Zugang (A0) im Tausch;
+                                                              ENU=Rec.Type Access (A0) in Change];
+                                                   OptionCaptionML=[DEU=" ,Kommen (B1),Gehen (B2),Kommen (B1)/Gehen (B2)";
+                                                                    ENU=" ,Coming (B1),Leaving (B2),Coming (B1)/Leaving (B2)"];
+                                                   OptionString=[ ,Coming (B1),Leaving (B2),Coming (B1)/Leaving (B2)] }
+    { 155 ;   ;Rec. Type Def.      ;Option        ;CaptionML=[DEU=Satzart Definition;
+                                                              ENU=Rec. Type Def.];
+                                                   OptionCaptionML=[DEU=" ,Pause Beginn,Pause Ende";
+                                                                    ENU=" ,Break Begin,Break End"];
+                                                   OptionString=[ ,Break Begin,Break End] }
+    { 160 ;   ;Destination File Filesend.Dat;Option;
+                                                   CaptionML=[DEU=Ziel-Datei Filesend.Dat;
+                                                              ENU=Destination File Filesend.Dat];
+                                                   OptionCaptionML=[DEU=Filesend.Dat1,Filesend.Dat2,Filesend.Dat3;
+                                                                    ENU=Filesend.Dat1,Filesend.Dat2,Filesend.Dat3];
+                                                   OptionString=Filesend.Dat1,Filesend.Dat2,Filesend.Dat3 }
+    { 300 ;   ;Access Clocking End Term-No.;Code10;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Terminal));
+                                                   CaptionML=[DEU=Zugangsbuchung Ende Term-Nr.;
+                                                              ENU=Access Clocking End Term-No.] }
+    { 305 ;   ;Access protected area;Boolean      ;CaptionML=[DEU=Zugang geschÅtzter Bereich;
+                                                              ENU=Access protected area] }
+    { 310 ;   ;Access (A0) Copy    ;Option        ;CaptionML=[DEU=Zugang (A0) kopieren;
+                                                              ENU=Access (A0) Copy];
+                                                   OptionCaptionML=[DEU=" ,Kommen (B1),Gehen (B2)";
+                                                                    ENU=" ,Coming (B1),Leaving (B2)"];
+                                                   OptionString=[ ,Coming (B1),Leaving (B2)] }
+    { 315 ;   ;Access Org-Form     ;Option        ;CaptionML=[DEU=Zugang Organisationsform;
+                                                              ENU=Access Org-Form];
+                                                   OptionCaptionML=[DEU=Alle,Personal,Kostenstelle,Abteilung,TÑtigkeit,Firma,Abrechnungskreis,Gruppe 1,Gruppe 2,Gruppe 3,Zeitobjekt;
+                                                                    ENU=All,Employee,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object];
+                                                   OptionString=All,Employee,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object }
+    { 320 ;   ;Access Org-Val. from;Code20        ;TableRelation=IF (Access Org-Form=CONST(Employee)) Employee/T.No.
+                                                                 ELSE IF (Access Org-Form=CONST(Department)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department))
+                                                                 ELSE IF (Access Org-Form=CONST(Division)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division))
+                                                                 ELSE IF (Access Org-Form=CONST(Activity)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity))
+                                                                 ELSE IF (Access Org-Form=CONST(Company)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company))
+                                                                 ELSE IF (Access Org-Form=CONST(Pay Group)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group))
+                                                                 ELSE IF (Access Org-Form=CONST(Group 1)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1))
+                                                                 ELSE IF (Access Org-Form=CONST(Group 2)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2))
+                                                                 ELSE IF (Access Org-Form=CONST(Group 3)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3))
+                                                                 ELSE IF (Access Org-Form=CONST(Time Object)) "Time Object/T".No.;
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Zugang Organisationswert von;
+                                                              ENU=Access Org-Val. from] }
+    { 325 ;   ;Access Org-Val. until;Code20       ;TableRelation=IF (Access Org-Form=CONST(Employee)) Employee/T.No.
+                                                                 ELSE IF (Access Org-Form=CONST(Department)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department))
+                                                                 ELSE IF (Access Org-Form=CONST(Division)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division))
+                                                                 ELSE IF (Access Org-Form=CONST(Activity)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity))
+                                                                 ELSE IF (Access Org-Form=CONST(Company)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company))
+                                                                 ELSE IF (Access Org-Form=CONST(Pay Group)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group))
+                                                                 ELSE IF (Access Org-Form=CONST(Group 1)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1))
+                                                                 ELSE IF (Access Org-Form=CONST(Group 2)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2))
+                                                                 ELSE IF (Access Org-Form=CONST(Group 3)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3))
+                                                                 ELSE IF (Access Org-Form=CONST(Time Object)) "Time Object/T".No.;
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Zugang Organisationswert bis;
+                                                              ENU=Access Org-Val. until] }
+    { 330 ;   ;Access Org-Group No.;Code20        ;TableRelation="Organization Group/T".No.;
+                                                   CaptionML=[DEU=Zugang Organisationsgruppennr.;
+                                                              ENU=Access Org-Group No.] }
+    { 335 ;   ;Access Org-Form NOT ;Boolean       ;CaptionML=[DEU=Zugang Organisationsform NOT;
+                                                              ENU=Access Org-Form NOT] }
+    { 340 ;   ;Access Coming+Dept. optional;Code10;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=Zugang Kommen+Kost. optional;
+                                                              ENU=Access Coming+Dept. optional] }
+    { 345 ;   ;Access Leaving optional;Boolean    ;CaptionML=[DEU=Zugang Gehen optional;
+                                                              ENU=Access Leaving optional] }
+    { 350 ;   ;Coming (B1)+Department (B4);Boolean;CaptionML=[DEU=Kommen (B1)+Kostenstelle (B4);
+                                                              ENU=Coming (B1)+Department (B4)] }
+    { 355 ;   ;TP/Rounding Inactive;Boolean       ;CaptionML=[DEU=ZV/Karenzierung deaktiv;
+                                                              ENU=TP/Rounding Inactive] }
+    { 360 ;   ;Ref. Department (B4);Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=Ref. Kostenstelle (B4);
+                                                              ENU=Ref. Department (B4)] }
+    { 365 ;   ;Ref. Department (Own);Boolean      ;CaptionML=[DEU=Ref. Kostenstelle (Stamm);
+                                                              ENU=Ref. Department (Own)] }
+    { 500 ;   ;P1 Ref. from Department;Code10     ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=P1 Ref. von Kostenstelle;
+                                                              ENU=P1 Ref. from Department] }
+    { 505 ;   ;Q1 Ref. to Department;Code10       ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=Q1 Ref. bis Kostenstelle;
+                                                              ENU=Q1 Ref. to Department] }
+    { 510 ;   ;P2 Ref. from Department;Code10     ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=P2 Ref. von Kostenstelle;
+                                                              ENU=P2 Ref. from Department] }
+    { 515 ;   ;Q2 Ref. to Department;Code10       ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=Q2 Ref. bis Kostenstelle;
+                                                              ENU=Q2 Ref. to Department] }
+    { 520 ;   ;P3 Ref. from Department;Code10     ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=P3 Ref. von Kostenstelle;
+                                                              ENU=P3 Ref. from Department] }
+    { 525 ;   ;Q3 Ref. to Department;Code10       ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=Q3 Ref. bis Kostenstelle;
+                                                              ENU=Q3 Ref. to Department] }
+    { 530 ;   ;P4 Ref. from Department;Code10     ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=P4 Ref. von Kostenstelle;
+                                                              ENU=P4 Ref. from Department] }
+    { 535 ;   ;Q4 Ref. to Department;Code10       ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=Q4 Ref. bis Kostenstelle;
+                                                              ENU=Q4 Ref. to Department] }
+    { 540 ;   ;P5 Ref. from Department;Code10     ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=P5 Ref. von Kostenstelle;
+                                                              ENU=P5 Ref. from Department] }
+    { 545 ;   ;Q5 Ref. to Department;Code10       ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=Q5 Ref. bis Kostenstelle;
+                                                              ENU=Q5 Ref. to Department] }
+    { 550 ;   ;P6 Ref. from Department;Code10     ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=P6 Ref. von Kostenstelle;
+                                                              ENU=P6 Ref. from Department] }
+    { 555 ;   ;Q6 Ref. to Department;Code10       ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=Q6 Ref. bis Kostenstelle;
+                                                              ENU=Q6 Ref. to Department] }
+    { 560 ;   ;P7 Ref. from Department;Code10     ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=P7 Ref. von Kostenstelle;
+                                                              ENU=P7 Ref. from Department] }
+    { 565 ;   ;Q7 Ref. to Department;Code10       ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=Q7 Ref. bis Kostenstelle;
+                                                              ENU=Q7 Ref. to Department] }
+    { 570 ;   ;P8 Ref. from Department;Code10     ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=P8 Ref. von Kostenstelle;
+                                                              ENU=P8 Ref. from Department] }
+    { 575 ;   ;Q8 Ref. to Department;Code10       ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=Q8 Ref. bis Kostenstelle;
+                                                              ENU=Q8 Ref. to Department] }
+    { 580 ;   ;P9 Ref. from Department;Code10     ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=P9 Ref. von Kostenstelle;
+                                                              ENU=P9 Ref. from Department] }
+    { 585 ;   ;Q9 Ref. to Department;Code10       ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=Q9 Ref. bis Kostenstelle;
+                                                              ENU=Q9 Ref. to Department] }
+    { 600 ;   ;First Break/Coming to Access;Boolean;
+                                                   CaptionML=[DEU=Erste Pause/Kommen in Zugang;
+                                                              ENU=First Break/Coming to Access] }
+    { 605 ;   ;Last Break/Leaving to Access;Boolean;
+                                                   CaptionML=[DEU=Letzte Pausen/Gehen in Zugang;
+                                                              ENU=Last Break/Leaving to Access] }
+    { 610 ;   ;First/Last Break to Access;Boolean ;CaptionML=[DEU=Erste/Letzte Pause in Zugang;
+                                                              ENU=First/Last Break to Access] }
+    { 615 ;   ;Soft-Terminal allocation check;Boolean;
+                                                   CaptionML=[DEU=Soft-Terminal PrÅfung Zuordnung;
+                                                              ENU=Soft-Terminal allocation check] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte énderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Line Vol.1/T"."User No.";
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      TgError001@1113500003 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit dem ZugriffsschlÅssel %2 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with key %2 and thus cannot be deleted.';
+      GrSetup@1000000000 : Record 5056250;
+      GrUserLine2@1000000002 : Record 5056445;
+      GrEmplFieldLine@1000000001 : Record 5056262;
+
+    BEGIN
+    END.
+  }
+}
+

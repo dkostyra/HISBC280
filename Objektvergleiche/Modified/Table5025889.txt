@@ -1,0 +1,217 @@
+OBJECT Table 5025889 Budget Line Task Link
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA14.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               // START PSA007.stw
+               PSATaskLinkMgt.CheckValidityTaskLinkBudget(Rec,FALSE);
+               PSATaskLinkMgt.CheckCircularReferenceBudget(Rec,TRUE);
+               // STOP PSA007.stw
+             END;
+
+    OnModify=BEGIN
+               // START PSA007.stw
+               PSATaskLinkMgt.CheckValidityTaskLinkBudget(Rec,FALSE);
+               PSATaskLinkMgt.CheckCircularReferenceBudget(Rec,FALSE);
+               // STOP PSA007.stw
+             END;
+
+    OnRename=BEGIN
+               // START PSA007.stw
+               ERROR(C_PSA001);
+               // STOP PSA007.stw
+             END;
+
+    CaptionML=[DEU=Budgetzeilen Vorgangsbeziehung;
+               ENU=Budget Line Task Link];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Job Budget Name     ;Code10        ;CaptionML=[DEU=Projektbudgetname;
+                                                              ENU=Job Budget Name];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Version No.         ;Code20        ;CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.];
+                                                   NotBlank=Yes }
+    { 4   ;   ;PSP Line No.        ;Integer       ;CaptionML=[DEU=PSP Zeilennr.;
+                                                              ENU=PSP Line No.];
+                                                   NotBlank=Yes }
+    { 5   ;   ;Budget Line No.     ;Integer       ;CaptionML=[DEU=Budgetzeilennr.;
+                                                              ENU=Budget Line No.] }
+    { 6   ;   ;Link To Line No.    ;Integer       ;TableRelation="PSA Job Budget Line"."Line No." WHERE (Job No.=FIELD(Job No.),
+                                                                                                         Job Budget Name=FIELD(Job Budget Name),
+                                                                                                         Version No.=FIELD(Version No.),
+                                                                                                         PSP Line No.=FIELD(PSP Line No.));
+                                                   OnValidate=BEGIN
+                                                                // START PSA007.stw
+                                                                PSATaskLinkMgt.CheckValidityTaskLinkBudget(Rec,TRUE);
+                                                                // STOP PSA007.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=Beziehung zu Zeilennr.;
+                                                              ENU=Link To Line No.];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 10  ;   ;To-Do No. (Link Target);Code10     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("PSA Job Budget Line"."To-Do No." WHERE (Job No.=FIELD(Job No.),
+                                                                                                               Job Budget Name=FIELD(Job Budget Name),
+                                                                                                               Version No.=FIELD(Version No.),
+                                                                                                               PSP Line No.=FIELD(PSP Line No.),
+                                                                                                               Line No.=FIELD(Link To Line No.)));
+                                                   CaptionML=[DEU=Aufgabennr. (Vorgangsziel);
+                                                              ENU=To-Do No. (Link Target)];
+                                                   Editable=No }
+    { 50  ;   ;Description (Link Target);Text100  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("PSA Job Budget Line".Description WHERE (Job No.=FIELD(Job No.),
+                                                                                                               Job Budget Name=FIELD(Job Budget Name),
+                                                                                                               Version No.=FIELD(Version No.),
+                                                                                                               PSP Line No.=FIELD(PSP Line No.),
+                                                                                                               Line No.=FIELD(Link To Line No.)));
+                                                   CaptionML=[DEU=Beschreibung (Vorgangsziel);
+                                                              ENU=Description Link Target];
+                                                   Editable=No }
+    { 51  ;   ;Type (Link Target)  ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("PSA Job Budget Line".Type WHERE (Job No.=FIELD(Job No.),
+                                                                                                        Job Budget Name=FIELD(Job Budget Name),
+                                                                                                        Version No.=FIELD(Version No.),
+                                                                                                        PSP Line No.=FIELD(PSP Line No.),
+                                                                                                        Line No.=FIELD(Link To Line No.)));
+                                                   CaptionML=[DEU=Art (Vorgangsziel);
+                                                              ENU=Type (Link Target)];
+                                                   OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto,Ressourcengruppe;
+                                                                    ENU=Resource,Item,Account (G/L),Group (Resource)];
+                                                   OptionString=Resource,Item,Account (G/L),Group (Resource);
+                                                   Editable=No }
+    { 52  ;   ;No. (Link Target)   ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("PSA Job Budget Line".No. WHERE (Job No.=FIELD(Job No.),
+                                                                                                       Job Budget Name=FIELD(Job Budget Name),
+                                                                                                       Version No.=FIELD(Version No.),
+                                                                                                       PSP Line No.=FIELD(PSP Line No.),
+                                                                                                       Line No.=FIELD(Link To Line No.)));
+                                                   CaptionML=[DEU=Nr. (Vorgangsziel);
+                                                              ENU=No. (Link Target)];
+                                                   Editable=No }
+    { 53  ;   ;Description (Link Source);Text100  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("PSA Job Budget Line".Description WHERE (Job No.=FIELD(Job No.),
+                                                                                                               Job Budget Name=FIELD(Job Budget Name),
+                                                                                                               Version No.=FIELD(Version No.),
+                                                                                                               PSP Line No.=FIELD(PSP Line No.),
+                                                                                                               Line No.=FIELD(Budget Line No.)));
+                                                   CaptionML=[DEU=Beschreibung (Vorgangsquelle);
+                                                              ENU=Description Link Source];
+                                                   Editable=No }
+    { 54  ;   ;Type (Link Source)  ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("PSA Job Budget Line".Type WHERE (Job No.=FIELD(Job No.),
+                                                                                                        Job Budget Name=FIELD(Job Budget Name),
+                                                                                                        Version No.=FIELD(Version No.),
+                                                                                                        PSP Line No.=FIELD(PSP Line No.),
+                                                                                                        Line No.=FIELD(Budget Line No.)));
+                                                   CaptionML=[DEU=Art (Vorgangsquelle);
+                                                              ENU=Type Link Source];
+                                                   OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto,Ressourcengruppe;
+                                                                    ENU=Resource,Item,Account (G/L),Group (Resource)];
+                                                   OptionString=Resource,Item,Account (G/L),Group (Resource);
+                                                   Editable=No }
+    { 55  ;   ;No. (Link Source)   ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("PSA Job Budget Line".No. WHERE (Job No.=FIELD(Job No.),
+                                                                                                       Job Budget Name=FIELD(Job Budget Name),
+                                                                                                       Version No.=FIELD(Version No.),
+                                                                                                       PSP Line No.=FIELD(PSP Line No.),
+                                                                                                       Line No.=FIELD(Budget Line No.)));
+                                                   CaptionML=[DEU=Nr. (Vorgangsquelle);
+                                                              ENU=No. (Link Source)];
+                                                   Editable=No }
+    { 56  ;   ;To-Do No. (Link Source);Code10     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("PSA Job Budget Line"."To-Do No." WHERE (Job No.=FIELD(Job No.),
+                                                                                                               Job Budget Name=FIELD(Job Budget Name),
+                                                                                                               Version No.=FIELD(Version No.),
+                                                                                                               PSP Line No.=FIELD(PSP Line No.),
+                                                                                                               Line No.=FIELD(Budget Line No.)));
+                                                   CaptionML=[DEU=Aufgabennr. (Vorgangsquelle);
+                                                              ENU=To-Do No. (Link Source)];
+                                                   Editable=No }
+    { 60  ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Ende-Anfang (EA),Anfang-Anfang (AA),Ende-Ende (EE),Anfang-Ende (AE);
+                                                                    ENU=End-Beginn (EB),Begin-Begin (BB),End-End (EE),Begin-End (BE)];
+                                                   OptionString=EB,BB,EE,BE }
+    { 61  ;   ;Time Lag in Days    ;Integer       ;CaptionML=[DEU=Zeitabstand in Tagen;
+                                                              ENU=Time Lag in Days] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Budget Line Task Link"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Job No.,Job Budget Name,Version No.,PSP Line No.,Budget Line No.,Link To Line No.;
+                                                   Clustered=Yes }
+    {    ;Job No.,Job Budget Name,Version No.,PSP Line No.,Link To Line No. }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      PSATaskLinkMgt@5025850 : Codeunit 5025861;
+      C_PSA001@5025851 : TextConst 'DEU=Rename ist nicht erlaubt. Bitte l”schen und neu einfgen.;ENU=Rename ist not allowed. Please delete and insert new line.';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project PSA
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2011-05-02  mr   3352         created
+      001 2012-11-15  mr                field Precursor Description
+                                        New function DefineNewPrecursors
+      002 2013-01-30  mr                BugFix: Clear in function DefineNewPrecursors
+      003 2013-03-08  mr                New fields
+                                         51 Precursor Type
+                                         52 Precursor No.
+      004 2014-07-23  stw  523          New Fields for Successor Info
+      005 2014-09-11  mr   563          Orderbase MB deleted
+      006 2015-03-23  mr   679          new fields
+                                          60 Type
+                                          61 Time Lag in Days
+                                        Lookup/Drilldown Pages deleted:
+                                        For Successors, use Page5025894 "Budget Line Task Links To-Line"
+                                        For PreCursors, use Page5025924 "Budget Line Task Links For-Line"
+      007 2017-09-14  dm   1694         OMA Tool suggestions applied
+                                        - FlowFields To-Do No. size Code 20 -> Code 10
+      008 2019-06-14  dm   2238         Increased field length for fields:
+                                        - Description (Link Source): Text50 -> Text100
+                                        - Description (Link Target): Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-11  stw     195          New Field 90000 "Job No. Filter" Code20
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,83 @@
+OBJECT Table 50203 Incoming HR Cockpit Data Hdr.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               "Created on/at" := CURRENTDATETIME;
+             END;
+
+    OnModify=VAR
+               UserSetupLoc@50000 : Record 91;
+             BEGIN
+               UserSetupLoc.GET(USERID);
+               UserSetupLoc.TESTFIELD("SAP Interface Administrator",TRUE);
+             END;
+
+    OnDelete=VAR
+               IncomingHRDataLineLoc@50000 : Record 50204;
+             BEGIN
+               IncomingHRDataLineLoc.RESET;
+               IncomingHRDataLineLoc.SETRANGE("Inc. G/L Data Header Entry No.","Entry No.");
+               IF NOT IncomingHRDataLineLoc.ISEMPTY THEN BEGIN
+                 IncomingHRDataLineLoc.DELETEALL(TRUE);
+               END;
+             END;
+
+    CaptionML=[DEU=Eingehender HR Cockpit Datenkopf;
+               ENU=Incoming HR Cockpit Data Header];
+    LookupPageID=Page50202;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 10  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 11  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Importiert,Fehler,šbergeben,Ignoriert;
+                                                                    ENU=Imported,Error,Transferred,Ignored];
+                                                   OptionString=Imported,Error,Transferred,Ignored;
+                                                   Editable=No }
+    { 12  ;   ;Qty. Errors         ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Incoming HR Data Error Log" WHERE (Inc. HR Data Header Entry No.=FIELD(Entry No.)));
+                                                   CaptionML=[DEU=Anzahl Fehler;
+                                                              ENU=Qty. Errors];
+                                                   Editable=No }
+    { 13  ;   ;Created on/at       ;DateTime      ;CaptionML=[DEU=Erstellt am/um;
+                                                              ENU=Created on/at];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     0131         Created
+                              0256         New Status option "Ignored"
+                                           Check user setup on modify
+    }
+    END.
+  }
+}
+

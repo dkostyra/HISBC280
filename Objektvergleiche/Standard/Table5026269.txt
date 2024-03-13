@@ -1,0 +1,572 @@
+OBJECT Table 5026269 Work Package
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.18;
+    Time=12:00:00;
+    Version List=PSA11.00.20;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Code,Description;
+    OnInsert=BEGIN
+               IF "Invoicing Type" = 0 THEN
+                 "Invoicing Type" := 1;
+             END;
+
+    OnDelete=VAR
+               WorkPackageExtendedTextLoc@5025850 : Record 279;
+               ActivityICPartnerRefLoc@5025851 : Record 5025963;
+               MessageTextLoc@5025852 : Text[200];
+             BEGIN
+               CALCFIELDS("Budget (Quantity)","Usage (Quantity)");
+               MessageTextLoc := '';
+
+               IF ("Budget (Quantity)" <> 0) AND
+                  ("Usage (Quantity)" <> 0)
+               THEN BEGIN
+                 MessageTextLoc := STRSUBSTNO(C_PSA_BudgetAndJobLedgerExistDeleteQst,TABLECAPTION);
+               END ELSE BEGIN
+                 IF ("Budget (Quantity)" <> 0) AND ("Usage (Quantity)" = 0) THEN BEGIN
+                   MessageTextLoc := STRSUBSTNO(C_PSA_BudgetExistDeleteQst,TABLECAPTION);
+                 END ELSE BEGIN
+                   IF ("Budget (Quantity)" = 0) AND ("Usage (Quantity)" <> 0) THEN BEGIN
+                     MessageTextLoc := STRSUBSTNO(C_PSA_JobLedgerExistDeleteQst,TABLECAPTION);
+                   END;
+                 END;
+               END;
+               IF MessageTextLoc <> '' THEN BEGIN
+                 IF NOT CONFIRM(MessageTextLoc) THEN
+                   ERROR(C_PSA_CancelledErr);
+               END;
+
+               WorkPackageExtendedTextLoc.RESET;
+               WorkPackageExtendedTextLoc.SETRANGE("Table Name",WorkPackageExtendedTextLoc."Table Name"::"Work Package");
+               WorkPackageExtendedTextLoc.SETRANGE("No.",Code);
+               WorkPackageExtendedTextLoc.DELETEALL(TRUE);
+
+               ActivityICPartnerRefLoc.RESET;
+               ActivityICPartnerRefLoc.SETRANGE(Type,ActivityICPartnerRefLoc.Type::"Work Package");
+               ActivityICPartnerRefLoc.SETRANGE(Code,Code);
+               ActivityICPartnerRefLoc.DELETEALL;
+
+               DimMgt.DeleteDefaultDim(DATABASE::"Work Package",Code);
+             END;
+
+    CaptionML=[DEU=Arbeitspaket;
+               ENU=Work Package];
+    LookupPageID=Page5026275;
+    DrillDownPageID=Page5026275;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;OnValidate=BEGIN
+                                                                IF ("Search Description" = UPPERCASE(xRec.Description)) OR
+                                                                   ("Search Description" = '')
+                                                                THEN BEGIN
+                                                                  "Search Description" := Description;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 10  ;   ;Invoice Type        ;Option        ;OnValidate=BEGIN
+                                                                IF "Invoice Type" <> xRec."Invoice Type" THEN BEGIN
+                                                                  "Invoice No." := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Art fÅr Abrechnung;
+                                                              ENU=Invoice Type];
+                                                   OptionCaptionML=[DEU=" ,Sachkonto,Artikel,Ressource";
+                                                                    ENU=" ,Account (GL),Item,Resource"];
+                                                   OptionString=[ ,Account (GL),Item,Resource] }
+    { 11  ;   ;Invoice No.         ;Code20        ;TableRelation=IF (Invoice Type=CONST(Item)) Item
+                                                                 ELSE IF (Invoice Type=CONST(Resource)) Resource
+                                                                 ELSE IF (Invoice Type=CONST("Account (GL)")) "G/L Account";
+                                                   OnValidate=VAR
+                                                                ResLoc@5025850 : Record 156;
+                                                                ItemLoc@5025851 : Record 27;
+                                                              BEGIN
+                                                                IF ("Invoice Type" = "Invoice Type"::Resource) AND
+                                                                   ("Work Type Code" = '')
+                                                                THEN BEGIN
+                                                                  IF ResLoc.GET("Invoice No.") THEN BEGIN
+                                                                    VALIDATE("Unit of Measure Code",ResLoc."Base Unit of Measure");
+                                                                    VALIDATE("Invoicing Unit of Measure Code",ResLoc."Base Unit of Measure");
+                                                                  END;
+                                                                END;
+
+                                                                IF ("Invoice Type" = "Invoice Type"::Item) AND
+                                                                   ("Work Type Code" = '')
+                                                                THEN BEGIN
+                                                                  IF ItemLoc.GET("Invoice No.") THEN BEGIN
+                                                                    VALIDATE("Unit of Measure Code",ItemLoc."Base Unit of Measure");
+                                                                    VALIDATE("Invoicing Unit of Measure Code",ItemLoc."Sales Unit of Measure");
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Abrechnungsnr.;
+                                                              ENU=Invoice No.] }
+    { 20  ;   ;Search Description  ;Code50        ;CaptionML=[DEU=Suchbegriff;
+                                                              ENU=Search Description] }
+    { 21  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 30  ;   ;Time Posting w. Progress;Boolean   ;CaptionML=[DEU=Zeitmeldung mit Fortschritt;
+                                                              ENU=Time Posting w. Progress] }
+    { 50  ;   ;Budget (Quantity)   ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("PSA Job Budget Entry"."Quantity (Base)" WHERE (Work Package Code=FIELD(Code),
+                                                                                                                   Active=CONST(Yes),
+                                                                                                                   Date=FIELD(Date Filter),
+                                                                                                                   Job No.=FIELD(Job Filter),
+                                                                                                                   Type=FIELD(Type Filter)));
+                                                   CaptionML=[DEU=Budget (Menge);
+                                                              ENU=Budget (Quantity)];
+                                                   Editable=No }
+    { 52  ;   ;Work Type Code      ;Code10        ;TableRelation="Work Type";
+                                                   OnValidate=VAR
+                                                                WPBOMLoc@5025850 : Record 5026283;
+                                                              BEGIN
+                                                                IF "Work Type Code" <> '' THEN BEGIN
+                                                                  WorkType.GET("Work Type Code");
+                                                                  WorkType.TESTFIELD("Unit of Measure Code");
+                                                                  WorkType.TESTFIELD("Invoicing Unit of Measure Code");
+                                                                  VALIDATE("Unit of Measure Code",WorkType."Unit of Measure Code");
+                                                                  VALIDATE("Invoicing Unit of Measure Code",WorkType."Invoicing Unit of Measure Code");
+                                                                END;
+
+                                                                IF "Work Type Code" <> xRec."Work Type Code" THEN BEGIN
+                                                                  WPBOMLoc.SETRANGE("Work Package Code",Code);
+                                                                  WPBOMLoc.SETFILTER(Type,'%1|%2',WPBOMLoc.Type::Resource,WPBOMLoc.Type::"Group (Resource)");
+                                                                  IF WPBOMLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+                                                                    REPEAT
+                                                                      WPBOMLoc.VALIDATE("Work Type Code","Work Type Code");
+                                                                      WPBOMLoc.MODIFY;
+                                                                    UNTIL WPBOMLoc.NEXT = 0;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Arbeitstypencode;
+                                                              ENU=Work Type Code] }
+    { 55  ;   ;Usage (Quantity)    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Job Ledger Entry"."Quantity (Base)" WHERE (Work Package Code=FIELD(Code),
+                                                                                                               Posting Date=FIELD(Date Filter),
+                                                                                                               Type=FIELD(Type Filter),
+                                                                                                               Job No.=FIELD(Job Filter)));
+                                                   CaptionML=[DEU=Verbrauch (Menge);
+                                                              ENU=Usage (Quantity)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 60  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 61  ;   ;Type Filter         ;Option        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Artfiler;
+                                                              ENU=Type Filter];
+                                                   OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto,Ressourcengruppe;
+                                                                    ENU=Resource,Item,Account (G/L),Group (Resource)];
+                                                   OptionString=Resource,Item,Account (G/L),Group (Resource) }
+    { 62  ;   ;Job Filter          ;Code20        ;FieldClass=FlowFilter;
+                                                   TableRelation=Job;
+                                                   CaptionML=[DEU=Projektfilter;
+                                                              ENU=Job Filter] }
+    { 63  ;   ;Invoicing Type      ;Option        ;OnValidate=BEGIN
+                                                                "Invoicing Delimination %" := 0;
+                                                                "Invoicing Delimination" := FALSE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Abrechnungsart;
+                                                              ENU=Invoicing Type];
+                                                   OptionCaptionML=[DEU=,nach Aufwand,Festpreis,ohne Berechnung,Meilenstein,Fortschritt,RK-Pauschale,Paketabrechnung;
+                                                                    ENU=" ,on Cost,Fixed Price,without Calc.,Milestone,POC,TC Fixed Rate,Package Invoice"];
+                                                   OptionString=[ ,on Cost,Fixed Price,without Calc.,Milestone,POC,TC Fixed Rate,Package Invoice] }
+    { 64  ;   ;Budget Calculation  ;Option        ;CaptionML=[DEU=BudgetÅbernahme;
+                                                              ENU=Budget Calculation];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 65  ;   ;Use as Bundle       ;Boolean       ;CaptionML=[DEU=Als Bundle Åbertragen;
+                                                              ENU=Use as Bundle] }
+    { 70  ;   ;Transfer in Sales Doc;Option       ;CaptionML=[DEU=In VK-Beleg Åbernehmen;
+                                                              ENU=Transfer in Sales Doc];
+                                                   OptionCaptionML=[DEU=PSP-Zeile,Budgetzeilen,Aufgaben,nicht Åbernehmen;
+                                                                    ENU=PSP-Line,Budget-Lines,To-Do,no transfer];
+                                                   OptionString=PSP-Line,Budget-Lines,To-Do,no transfer }
+    { 71  ;   ;Collecting Invoice  ;Boolean       ;ObsoleteState=Removed;
+                                                   ObsoleteReason=PSA Replaced by Package Invoicing;
+                                                   CaptionML=[DEU=Sammelabrechnung;
+                                                              ENU=Collecting Invoice] }
+    { 75  ;   ;No Consideration in Planning;Boolean;
+                                                   CaptionML=[DEU=Nicht in Planung einbeziehen;
+                                                              ENU=No Consideration in Planning];
+                                                   Description=PSA030.stw }
+    { 100 ;   ;Requisition         ;Boolean       ;CaptionML=[DEU=Disponierbar;
+                                                              ENU=Requisition] }
+    { 110 ;   ;Common Code         ;Code10        ;CaptionML=[DEU=Gemeinsamer Code;
+                                                              ENU=Common Code] }
+    { 200 ;   ;Info BOM Total Cost (LCY);Decimal  ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Work Package BOM"."Info Total Cost (LCY)" WHERE (Work Package Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Info Stckl. Einst.-Betrag (MW);
+                                                              ENU=Info BOM Total Cost (LCY)];
+                                                   Editable=No }
+    { 201 ;   ;Info BOM Total Price (LCY);Decimal ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Work Package BOM"."Info Total Price (LCY)" WHERE (Work Package Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Info Stckl. VK-Betrag (MW);
+                                                              ENU=Info BOM Total Price (LCY)];
+                                                   Editable=No }
+    { 202 ;   ;Last BOM Recalc.    ;Date          ;CaptionML=[DEU=Letzte Stckl. Kalk.;
+                                                              ENU=Last BOM Recalc.];
+                                                   Editable=No }
+    { 208 ;   ;Invoicing Delimination;Boolean     ;OnValidate=BEGIN
+                                                                CheckInvDelimCombination;
+                                                                IF NOT "Invoicing Delimination" THEN BEGIN
+                                                                  "Invoicing Delimination %" := 0;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Abrechnungsdeckelung;
+                                                              ENU=Invoicing Delimination] }
+    { 209 ;   ;Invoicing Delimination %;Decimal   ;OnValidate=BEGIN
+                                                                CheckInvDelimCombination;
+                                                                IF "Invoicing Delimination %" > 0 THEN BEGIN
+                                                                  "Invoicing Delimination" := TRUE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Abrechnungsdeckelung %;
+                                                              ENU=Invoicing Delimination %];
+                                                   MinValue=0;
+                                                   MaxValue=200 }
+    { 250 ;   ;No Transfer To TempVision;Boolean  ;CaptionML=[DEU=Keine öbertragung an TempVision;
+                                                              ENU=No Transfer To TempVision];
+                                                   Description=PSA031.stw }
+    { 251 ;   ;Use in Resource Planning;Boolean   ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=In Ressourcenplan verwenden;
+                                                              ENU=Use in Resource Planning];
+                                                   Description=PSA039.stw }
+    { 300 ;   ;Ignore for EVA      ;Boolean       ;CaptionML=[DEU=In EVA nicht beachten;
+                                                              ENU=Ignore for EVA];
+                                                   Description=EVA.tst }
+    { 301 ;   ;Calculation Base EVA;Option        ;InitValue=PSP;
+                                                   CaptionML=[DEU=Berechnungsbasis EVA;
+                                                              ENU=Calculation Base EVA];
+                                                   OptionCaptionML=[DEU=PSP,Budget;
+                                                                    ENU=PSP,Budget];
+                                                   OptionString=PSP,Budget;
+                                                   Description=EVA.tst }
+    { 302 ;   ;Automatic Progress Calculation;Boolean;
+                                                   CaptionML=[DEU=Automatische Fortschrittsberechnung;
+                                                              ENU=Automatic Progress Calculation];
+                                                   Description=EVA.tst }
+    { 310 ;   ;Budget Type Item    ;Boolean       ;InitValue=Yes;
+                                                   OnValidate=BEGIN
+                                                                // Start psa032.dde
+                                                                "Budget Allowed" := "Budget Type Item" OR "Budget Type G/L Account" OR "Budget Type Resource";
+                                                                // Stop psa032.dde
+                                                              END;
+
+                                                   CaptionML=[DEU=Budgetart Artikel;
+                                                              ENU=Budget Type Item] }
+    { 311 ;   ;Budget Type G/L Account;Boolean    ;InitValue=Yes;
+                                                   OnValidate=BEGIN
+                                                                // Start psa032.dde
+                                                                VALIDATE("Budget Type Item");
+                                                                // Stop psa032.dde
+                                                              END;
+
+                                                   CaptionML=[DEU=Budgetart Sachkonto;
+                                                              ENU=Budget Type G/L Account] }
+    { 312 ;   ;Budget Type Resource;Boolean       ;InitValue=Yes;
+                                                   OnValidate=BEGIN
+                                                                // Start psa032.dde
+                                                                VALIDATE("Budget Type Item");
+                                                                // Stop psa032.dde
+                                                              END;
+
+                                                   CaptionML=[DEU=Budgetart Ressource;
+                                                              ENU=Budget Type Resource] }
+    { 315 ;   ;Budget Allowed      ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Budget zulÑssig;
+                                                              ENU=Budget Allowed];
+                                                   Editable=No }
+    { 320 ;   ;HOAI Resource Group No.;Code20     ;TableRelation="Resource Group";
+                                                   CaptionML=[DEU=HOAI Ressourcengruppennr.;
+                                                              ENU=HOAI Resource Group No.];
+                                                   Description=PSA038.psc }
+    { 5407;   ;Unit of Measure Code;Code10        ;TableRelation=IF (Invoice Type=CONST(Resource)) "Unit of Measure"
+                                                                 ELSE IF (Invoice Type=CONST(Item)) "Item Unit of Measure".Code WHERE (Item No.=FIELD(Invoice No.))
+                                                                 ELSE IF (Invoice Type=CONST("Account (GL)")) "Unit of Measure"
+                                                                 ELSE IF (Invoice Type=FILTER(' ')) "Unit of Measure";
+                                                   OnValidate=BEGIN
+                                                                IF "Work Type Code" <> '' THEN BEGIN
+                                                                  WorkType.GET("Work Type Code");
+                                                                  WorkType.TESTFIELD("Unit of Measure Code");
+                                                                  TESTFIELD("Unit of Measure Code",WorkType."Unit of Measure Code");
+                                                                END ELSE BEGIN
+                                                                  TestUnitCodeByInvType;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Einheitencode;
+                                                              ENU=Unit of Measure Code] }
+    { 5408;   ;Invoicing Unit of Measure Code;Code10;
+                                                   TableRelation=IF (Invoice Type=CONST(Resource)) "Unit of Measure"
+                                                                 ELSE IF (Invoice Type=CONST(Item)) "Item Unit of Measure".Code WHERE (Item No.=FIELD(Invoice No.))
+                                                                 ELSE IF (Invoice Type=CONST("Account (GL)")) "Unit of Measure"
+                                                                 ELSE IF (Invoice Type=FILTER(' ')) "Unit of Measure";
+                                                   OnValidate=BEGIN
+                                                                IF "Work Type Code" <> '' THEN BEGIN
+                                                                  WorkType.GET("Work Type Code");
+                                                                  WorkType.TESTFIELD("Invoicing Unit of Measure Code");
+                                                                  TESTFIELD("Invoicing Unit of Measure Code",WorkType."Invoicing Unit of Measure Code");
+                                                                END ELSE BEGIN
+                                                                  TestUnitCodeByInvType;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Abrechn. Einheitencode;
+                                                              ENU=Invoicing Unit of Measure Code] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+    {    ;Description                             ;KeyGroups=SearchCol }
+    {    ;Search Description                      ;KeyGroups=SearchCol }
+    {    ;Description 2                           ;KeyGroups=SearchCol }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Code,Description,Description 2,Work Type Code,Invoicing Type,Search Description }
+  }
+  CODE
+  {
+    VAR
+      WorkType@5025854 : Record 200;
+      DimMgt@5025852 : Codeunit 408;
+      C_PSA_BudgetAndJobLedgerExistDeleteQst@5025855 : TextConst 'DEU=%1 wird in aktiven Budgets verwendet und ist in Projektposten vorhanden. %1 dennoch lîschen?;ENU=%1 is used in active budgets and in job ledger entries.Delete %1?';
+      C_PSA_BudgetExistDeleteQst@5025856 : TextConst 'DEU=%1 wird in aktiven Budgets verwendet. %1 dennoch lîschen?;ENU=%1 is used in active budgets. Delete %1?';
+      C_PSA_JobLedgerExistDeleteQst@5025857 : TextConst 'DEU=%1 ist in Projektposten vorhanden. %1 dennoch lîschen?;ENU=%1 is used in job ledger entries. Delete %1?';
+      C_PSA_CancelledErr@5025858 : TextConst 'DEU=Verarbeitung wurde abgebrochen.;ENU=Transaction stopped.';
+      C_PSA_CopyWorkPackageQst@5025850 : TextConst 'DEU=WÑhlen Sie ein Arbeitspaket aus, von welchem sÑmtliche Informationen inkl. Dimensionen, Zusatztexte und StÅckliste kopiert werden. Vorhandene Werte werden dabei Åberschrieben. Wollen Sie fortfahren?;ENU=Please select a Work Package, from where all Informations will be copied incl. Dimensions, Extended Texts and BOM. Existing data will be deleted. Do you want to continue?';
+      C_PSA_InvCapOnlyOnCostErr@5025853 : TextConst 'DEU=Abrechnungsdeckelung ist nur bei Positionen "nach Aufwand" mîglich.;ENU=Invoicing Delimination is only possible in combination with "on cost".';
+      C_PSA_MustNotDifferFromInvItemErr@5025860 : TextConst 'DEU=%1 darf sich nicht von %2 des Abrechnungsartikel unterscheiden.;ENU=%1 must not de different from %2 of the Invoicing Item.';
+      C_PSA_MustNotDifferFromInvREsErr@5025859 : TextConst 'DEU=%1 darf sich nicht von %2 der Abrechnungsressource unterscheiden.;ENU=%1 must not de different from %2 of the Invoicing Resource.';
+
+    PROCEDURE CopyWorkPackage@5025850();
+    VAR
+      WPLoc@5025850 : Record 5026269;
+      ExtTextHeaderLoc@5025851 : Record 279;
+      ExtTextHeaderNewLoc@5025855 : Record 279;
+      ExtTextLineLoc@5025852 : Record 280;
+      ExtTextLineNewLoc@5025856 : Record 280;
+      BOMLoc@5025853 : Record 5026283;
+      BOMNewLoc@5025857 : Record 5026283;
+      DimLoc@5025854 : Record 352;
+      DimNewLoc@5025858 : Record 352;
+    BEGIN
+      IF NOT CONFIRM(C_PSA_CopyWorkPackageQst) THEN
+        EXIT;
+
+      IF PAGE.RUNMODAL(PAGE::"Work Packages",WPLoc) <> ACTION::LookupOK THEN BEGIN
+        EXIT;
+      END;
+
+      TRANSFERFIELDS(WPLoc,FALSE);
+      MODIFY(FALSE);
+
+      ExtTextHeaderLoc.SETRANGE("Table Name",ExtTextHeaderLoc."Table Name"::"Work Package");
+      ExtTextHeaderLoc.SETRANGE("No.",WPLoc.Code);
+      IF ExtTextHeaderLoc.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          ExtTextHeaderNewLoc.INIT;
+          ExtTextHeaderNewLoc.TRANSFERFIELDS(ExtTextHeaderLoc,TRUE);
+          ExtTextHeaderNewLoc."No." := Code;
+          ExtTextHeaderNewLoc.INSERT(FALSE);
+        UNTIL ExtTextHeaderLoc.NEXT = 0;
+
+      ExtTextLineLoc.SETRANGE("Table Name",ExtTextHeaderLoc."Table Name"::"Work Package");
+      ExtTextLineLoc.SETRANGE("No.",WPLoc.Code);
+      // START PSA034.stw
+      ExtTextLineLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP PSA034.stw
+      IF ExtTextLineLoc.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          ExtTextLineNewLoc.INIT;
+          ExtTextLineNewLoc.TRANSFERFIELDS(ExtTextLineLoc,TRUE);
+          ExtTextLineNewLoc."No." := Code;
+          ExtTextLineNewLoc.INSERT(FALSE);
+        UNTIL ExtTextLineLoc.NEXT = 0;
+
+      BOMLoc.SETRANGE("Work Package Code",WPLoc.Code);
+      IF BOMLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          BOMNewLoc.INIT;
+          BOMNewLoc.TRANSFERFIELDS(BOMLoc,TRUE);
+          BOMNewLoc."Work Package Code" := Code;
+          BOMNewLoc.INSERT(FALSE);
+        UNTIL BOMLoc.NEXT = 0;
+      END;
+
+      DimLoc.SETRANGE("Table ID",DATABASE::"Work Package");
+      DimLoc.SETRANGE("No.",WPLoc.Code);
+      IF DimLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          DimNewLoc.INIT;
+          DimNewLoc.TRANSFERFIELDS(DimLoc,TRUE);
+          DimNewLoc."No." := Code;
+          DimNewLoc.INSERT(FALSE);
+        UNTIL DimLoc.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE RecalcBOMInfoPrices@5025851();
+    VAR
+      BOMLoc@5025850 : Record 5026283;
+    BEGIN
+      BOMLoc.SETRANGE("Work Package Code",Code);
+      IF BOMLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          BOMLoc.GetPrices;
+          BOMLoc.MODIFY(FALSE);
+        UNTIL BOMLoc.NEXT = 0;
+        "Last BOM Recalc." := TODAY;
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE TestUnitCodeByInvType@5025852();
+    VAR
+      ItemLoc@5025850 : Record 27;
+      ResourceLoc@5025851 : Record 156;
+    BEGIN
+      // Start psa037.mr
+      CASE "Invoice Type" OF
+        "Invoice Type"::Item:
+          BEGIN
+            IF ItemLoc.GET("Invoice No.") THEN BEGIN
+              IF ("Unit of Measure Code" <> '') AND
+                 ("Unit of Measure Code" <> ItemLoc."Base Unit of Measure")
+              THEN BEGIN
+                ERROR(C_PSA_MustNotDifferFromInvItemErr,FIELDCAPTION("Unit of Measure Code"),ItemLoc.FIELDCAPTION("Base Unit of Measure"));
+              END;
+              IF ("Invoicing Unit of Measure Code" <> '') AND
+                 ("Invoicing Unit of Measure Code" <> ItemLoc."Sales Unit of Measure")
+              THEN BEGIN
+                ERROR(C_PSA_MustNotDifferFromInvItemErr,FIELDCAPTION("Invoicing Unit of Measure Code"),ItemLoc.FIELDCAPTION("Sales Unit of Measure"));
+              END;
+            END;
+          END;
+        "Invoice Type"::Resource:
+          BEGIN
+            IF ResourceLoc.GET("Invoice No.") THEN BEGIN
+              IF ("Unit of Measure Code" <> '') AND
+                 ("Unit of Measure Code" <> ResourceLoc."Base Unit of Measure")
+              THEN BEGIN
+                ERROR(C_PSA_MustNotDifferFromInvREsErr,FIELDCAPTION("Unit of Measure Code"),ResourceLoc.FIELDCAPTION("Base Unit of Measure"));
+              END;
+              IF ("Invoicing Unit of Measure Code" <> '') AND
+                 ("Invoicing Unit of Measure Code" <> ResourceLoc."Base Unit of Measure")
+              THEN BEGIN
+                ERROR(C_PSA_MustNotDifferFromInvREsErr,FIELDCAPTION("Invoicing Unit of Measure Code"),ResourceLoc.FIELDCAPTION("Base Unit of Measure"));
+              END;
+            END;
+          END;
+      END;
+      // Stop psa037.mr
+    END;
+
+    LOCAL PROCEDURE CheckInvDelimCombination@5025863();
+    BEGIN
+      IF ("Invoicing Delimination %" > 0) AND
+         ("Invoicing Type" <> "Invoicing Type"::"on Cost")
+      THEN BEGIN
+        ERROR(C_PSA_InvCapOnlyOnCostErr);
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : Project PSA
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      ds
+      mr
+      ms   Michael Romano
+      ok
+      rd
+      stw  Stephan Weidmann
+      dde  Daniel Detzel
+      dm   David Maravic (Ever Near)
+      psc  Patrick Schwarzfischer
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2002-06-03  OK                Build
+      01  2003-08-25  mr                TabRelation in Unit of Measure Code
+      02  2004-10-13  ds                new field: Deductible
+      03  2005-03-03  mr                new field Search Description
+      04  2005-03-17  mr                New Field "Budget Calculation"
+      05  2005-09-26  mr                Field "Search Description" enlarged to 50
+      06  2006-02-28  ms                New field "Transfer in Sales Doc"
+      07  2006-07-25  mr   1050         Work Paket -> Work Package
+      08  2006-09-13  mr   1075         new field: "Collecting Invoice"
+      09  2007-03-27  mr   2061         Field Deductible: Option 0 no more visible
+      10  2007-04-25  mr                field renamed 63 Invoicing Type
+      11  2007-06-14  mr                Delete Dim in OnDelete
+      12  2008-10-07  rd   3144         removed unused variables.
+      13  2008-11-26  mr   3167         field "Collecting Invoice", German Caption changed
+      14  2009-10-02  mr                German Caption changed for field "Invoice Type"
+      15  2009-10-21  mr                Field Groups defined
+      16  2010-04-15  stw               Translation Problems corrected.
+      17  2010-12-10  mr   3335         Extended Text changed into StandardExtText Table 279  (Variable)
+                                        New function Copy
+      18  2010-12-13  mr   3337         new field "use as bundle"
+      19  2011-01-20  mr                changing InvoiceType -> clear InvoiceNo.
+                                        changing WorkType -> changing WT in BOM too
+      20  2011-06-06  mr   3359         new field "Description 2"
+      21  2011-06-06  mr   3360         new Option "Mileston" in Invoicing Type
+      22  2011-08-08  mr   3371         new Invoicing Type: POC
+      23  2011-08-08  mr   3372         new Invoicing Types: TC Fixed Rate, Package Invoice
+      24  2011-08-11  ms   3355         new field 110 "Common Code"
+                                        Ondelete: delete Activity IC Partner References too
+      25  2011-10-28  mr   3352         new field "Time Posting w. Progress"
+      26  2011-01-30  ms   2            new field "Invoicing Unit of Measure Code"  (+ get it from Work Type)
+      27  2012-02-01  mr   12           new fields
+                                        208 Invoicing Delimination
+                                        209 Invoicing Delimination %
+      28  2012-10-31  mr   100          new fields
+                                        200 Info BOM Total Cost (LCY)
+                                        201 Info BOM Total Price (LCY)
+                                        202 Last BOM Recalc.
+                                        new function RecalcBOMInfoPrices
+      29  2013-11-19  mr                new keys (KeyGroup SearchCol) to change SearchColum in DropDown
+      030 2015-04-30  stw  619          New Field 75 "No Consideration in Planning"
+      031 2015-07-03  stw  811          New Field 250 "No Transfer To TempVision"
+      032 2015-08-28  dde  72           New fields:
+                                         - 310 "Budget Type Item"
+                                         - 311 "Budget Type G/L Account"
+                                         - 312 "Budget Type Resource"
+                                         - 315 "Budget Allowed"
+      033 2016-02-04  dde  1077         increase field length from Code10 to Code20 for field 1 "Code"
+      034 2017-01-20  stw  950          Copy Formatted Text
+      035 2017-04-10  tst  1392         EVA Module
+                                        New fields
+                                          Ignore for EVA, Calculation Base EVA, Automatic Progess Calculation
+      036 2017-09-06  dm   1694         OMA Tool suggestions applied
+      037 2018-02-14  mr                Test on BaseUnit only if Unit is not empty
+      038 2018-05-30  psc  1895         Integration for HOAI:
+                                        Field added: 320 "HOAI Resource Group No."
+      039 2018-09-05  stw  2063         New Field 251 Use in Resource Planning (Boolean)
+    }
+    END.
+  }
+}
+

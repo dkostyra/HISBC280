@@ -1,0 +1,351 @@
+OBJECT Page 5050251 CRK Employee List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.21;
+    Time=12:00:00;
+    Version List=CRK14.13.03.03;
+  }
+  PROPERTIES
+  {
+    AccessByPermission=TableData 5050250=RIMD;
+    Editable=No;
+    CaptionML=[DEU=Reisekosten Mitarbeiter;
+               ENU=TravelExpense Employees];
+    ApplicationArea=#All;
+    SourceTable=Table5050250;
+    PageType=List;
+    UsageCategory=Administration;
+    CardPageID=CRK Employee Card;
+    OnOpenPage=BEGIN
+                 //Returncode Warranty
+                 //1 no filter
+                 //2 Employee
+                 // 3 Calculate warranty employee
+                 // 4 calculate warranty group
+                 Employee2 := "No.";
+                 FILTERGROUP(2);
+                 CASE AuthorizationAccAndEntry(Employee2,"Account Group Filter") OF
+                    2: SETRANGE("No.",Employee2);
+                    3: SETRANGE("Employee Authorization",TRUE);
+                    4: SETRANGE("Group Authorization",TRUE);
+                 END;
+                 TESetup.GET;
+                 IF TESetup.Authorization <> TESetup.Authorization::"without limit" THEN BEGIN
+                   TEEmployee.GET(Employee2);
+                   IF TEEmployee."Subunit Filter" <> '' THEN
+                     SETRANGE(Subunit,TEEmployee."Subunit Filter");
+                 END;
+
+                 SETFILTER("Account Group Filter","Account Group Filter");
+                 FILTERGROUP(0);
+                 CALCFIELDS("Group Authorization");
+                 CALCFIELDS("Employee Authorization");
+                 SETFILTER(Blocked,'%1',FALSE);
+                 OnActivateForm;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CALCFIELDS("Employee Authorization");
+                       CALCFIELDS("Group Authorization");
+                     END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction = ACTION::LookupOK THEN
+                           LookupOKOnPush;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 13      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Mitarbeiter;
+                                 ENU=E&mployee];
+                      ToolTipML=[DEU=Employee;
+                                 ENU=Employee] }
+      { 1113400000;2 ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=&Entry];
+                      ToolTipML=[DEU=Entry;
+                                 ENU=Entry];
+                      ApplicationArea=#All;
+                      RunObject=Page 5050265;
+                      RunPageLink=Employee No.=FIELD(No.);
+                      Image=Entry }
+      { 15      ;2   ;Action    ;
+                      CaptionML=[DEU=&Abrechnungen;
+                                 ENU=&Accounts];
+                      ToolTipML=[DEU=Accounts;
+                                 ENU=Accounts];
+                      ApplicationArea=#All;
+                      RunObject=Page 5050258;
+                      RunPageView=SORTING(Employee-No.,No.);
+                      RunPageLink=Employee-No.=FIELD(No.);
+                      Image=ListPage }
+      { 16      ;2   ;Action    ;
+                      CaptionML=[DEU=&Geb. Abrechnungen;
+                                 ENU=&Posted Accounts];
+                      ToolTipML=[DEU=Posted Accounts;
+                                 ENU=Posted Accounts];
+                      ApplicationArea=#All;
+                      RunObject=Page 5050266;
+                      RunPageLink=Employee-No.=FIELD(No.);
+                      Image=Travel }
+      { 1113400007;2 ;ActionGroup;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Dimensions;
+                                 ENU=Dimensions];
+                      Image=Dimensions }
+      { 1113400008;3 ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Zuordnung fÅr &aktuellen Datensatz;
+                                 ENU=&Assignment for actual Record];
+                      ToolTipML=[DEU=Assignment for actual Record;
+                                 ENU=Assignment for actual Record];
+                      ApplicationArea=#All;
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(5050250),
+                                  No.=FIELD(No.);
+                      Image=Line }
+      { 1113400009;3 ;Action    ;
+                      CaptionML=[DEU=Zuordnung fÅr &markierte DatensÑtze;
+                                 ENU=Assignment for &marked Records];
+                      ToolTipML=[DEU=Assignment for marked Records;
+                                 ENU=Assignment for marked Records];
+                      ApplicationArea=#All;
+                      Image=Line;
+                      OnAction=VAR
+                                 TEEmp@1113400000 : Record 5050250;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(TEEmp);
+                                 DefaultDimMultiple.SetMultiRecord(TEEmp,1);
+                                 DefaultDimMultiple.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[@@@=Please enter a unique number;
+                           DEU=In diesem Feld muss eine eindeutige Nummer vergeben werden.;
+                           ENU=Please enter a unique number];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[@@@=Please enter the employee's name (maximum 30 characters).;
+                           DEU=Hier geben Sie den Namen des Mitarbeiters (maximal 30 Zeichen) ein.;
+                           ENU=Please enter the employee's name (maximum 30 characters).];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                ImplicitType=Text50 }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[@@@=Please enter the place in the address of the employee;
+                           DEU=Hier kînnen Sie den Ort in der Adresse des Mitarbeiters eingeben;
+                           ENU=Please enter the place in the address of the employee];
+                ApplicationArea=#All;
+                SourceExpr=Adress;
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 1113400005;2;Field  ;
+                ToolTipML=[@@@=The employee can be assigned to a group. A group can be both, billing and approval group. For examples: Sales, the employee is assigned to both the approval and settlement group.;
+                           DEU="Hier kann der Mitarbeiter einer Gruppe zugeordnet werden. Unter Gruppe ist sowohl Abrechnungs- wie auch Genehmigungsgruppe gemeint. Wird hier z.B. Vertrieb eingetragen, wird der Mitarbeiter sowohl der Genehmigungs- wie auch Abrechnungsgruppe Vertrieb zugeordnet. ";
+                           ENU=The employee can be assigned to a group. A group can be both, billing and approval group. For examples: Sales, the employee is assigned to both the approval and settlement group.];
+                ApplicationArea=#All;
+                SourceExpr=Group;
+                ImplicitType=Code20 }
+
+    { 1113400001;2;Field  ;
+                ToolTipML=[@@@=Employee authority;
+                           DEU=Mitarbeiter Berechtigung;
+                           ENU=Employee authority];
+                ApplicationArea=#All;
+                SourceExpr="Employee Authorization";
+                ImplicitType=Boolean }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[@@@=Please enter the postal code of the employee's address;
+                           DEU=Hier kînnen Sie die Postleitzahl der Adresse des Mitarbeiters eingeben;
+                           ENU=Please enter the postal code of the employee's address];
+                ApplicationArea=#All;
+                SourceExpr="Post Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[@@@=Please enter the place in the address of the employee;
+                           DEU=Hier kînnen Sie den Ort in der Adresse des Mitarbeiters eingeben;
+                           ENU=Please enter the place in the address of the employee];
+                ApplicationArea=#All;
+                SourceExpr=City;
+                ImplicitType=Text50 }
+
+    { 1113400010;2;Field  ;
+                ToolTipML=[@@@=Payroll Area;
+                           DEU=Abrechnungskreis;
+                           ENU=Payroll Area];
+                ApplicationArea=#All;
+                SourceExpr=Subunit;
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[@@@=Diffent expense rates can be entered her In case your company pays different expense rates to various groups of employees.;
+                           DEU=Falls in Ihrem Unternehmen fÅr unterschiedliche Personengruppen unterschiedliche SpesensÑtze gezahlt werden, kînnen Sie Spesengruppen einrichten. Um die eingerichteten Spesengruppen-Codes zu sehen, klicken Sie auf den AssitButton rechts neben dem Feld. FÅr jede RK-Belegart kînnen unterschiedliche SÑtze fÅr jede RK-Gruppe mit unterschiedlichen LÑndern und GÅltigkeitsdatum erfasst werden.;
+                           ENU=Diffent expense rates can be entered her In case your company pays different expense rates to various groups of employees.];
+                ApplicationArea=#All;
+                SourceExpr="Expenses Group";
+                ImplicitType=Code20 }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[@@@=Ressource No.;
+                           DEU="Hier kînnen Sie dem Mitarbeiter eine Ressource zuweisen, wenn er im Modul ""Ressourcen"" als Ressource definiert wurde. Um die in der Tabelle Ressource eingerichteten Ressourcen einzusehen, klicken Sie auf den AssistButton rechts neben dem Feld. ";
+                           ENU=Please assign a resource to the employee, if it has been defined as a resource in the Resources module. To view the resources set up in the Resource table, click on the Assist button to the right of the field.];
+                ApplicationArea=#All;
+                SourceExpr="Ressource No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[@@@=Please link the employees department code to select a department code that has already been set up in the Cost Center table, click on the Assist button to the right of the field or F6.;
+                           DEU="Hier verknÅpfen Sie den MA mit einem Kostenstellen Code. Um einen Kostenstellen Code auszuwÑhlen, der bereits in der Tabelle Kostenstelle eingerichtet wurde, klicken Sie auf den AssistButton rechts neben dem Feld oder F6. ";
+                           ENU=Please link the employees department code to select a department code that has already been set up in the Cost Center table, click on the Assist button to the right of the field or F6.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[@@@=Please enter a cost unit code to select a cost unit code that has already been set up in the table Cost unit, click on the Assist button to the right of the field or F6;
+                           DEU=Hier geben Sie einen KostentrÑger Code ein. Um einen KostentrÑger Code auszuwÑhlen, der bereits in der Tabelle KostentrÑger eingerichtet wurde, klicken Sie auf den AssistButton rechts neben dem Feld oder F6;
+                           ENU=Please enter a cost unit code to select a cost unit code that has already been set up in the table Cost unit, click on the Assist button to the right of the field or F6];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[@@@=If the employee is also created as an employee in Human Resources, schows the field number to which the employee is linked;
+                           DEU=Ist der Mitarbeiter auch im Personalwesen als Mitarbeiter angelegt, zeigt dieses Feld die Nr. mit der der Mitarbeiter verknÅpft ist. Bei allen Buchungen, die mit Lohn und Gehalt verbunden sind, wird diese Nummer fÅr die öbertragung genutzt. Um die in der Mitarbeiter-Tabelle eingerichteten Personen zu sehen, klicken Sie auf den AssistButton rechts neben dem Feld;
+                           ENU=If the employee is also created as an employee in Human Resources, schows the field number to which the employee is linked];
+                ApplicationArea=#All;
+                SourceExpr="Employee No. (Pay)";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[@@@=Vendor No.;
+                           DEU=Hier kînnen Sie dem Mitarbeiter eine Kreditornummer zuordnen. Falls die Auszahlung der Reisekosten kreditorisch erfolgt, wird diese Kreditornummer als ZahlungsempfÑnger in der Reisekostenabrechnung abgestellt, kann aber nochmal Åberschrieben werden. Um die eingerichtete Kreditoren-Tabelle zu sehen, klicken Sie auf den AssistButton rechts neben dem Feld;
+                           ENU=Please enter the borrower number to the employee. If the travel expenses are credited, this creditor number is deposited as the payee in the travel expense report, but can be overwritten again. To see the vendor table, please click on the AssistButton to the right of the field];
+                ApplicationArea=#All;
+                SourceExpr="Vendor No.";
+                ImplicitType=Code20 }
+
+    { 1113400002;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="G/L Company";
+                ImplicitType=Text30 }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[@@@=Clearing Account;
+                           DEU=FÅr den Fall, dass Sie Leistungen z.B. aus Firmenkreditkarten Åber die Reisekosten abrechnen, kann hier beim Mitarbeiter angegeben werden, welches Gegenkonto angegeben wurde. Au·erdem besteht bei der Belegart die Mîglichkeit dieses Konto als Sachkonto einzustellen. Dies macht insbesondere als Konto fÅr VorschÅsse Sinn;
+                           ENU=In the event that you receive benefits, e.g. from company credit cards on travel expenses, can be specified here at the employee, which offset account was specified. In addition, the document type can be used to set this account as a G / L account. This makes sense especially as an account for advances];
+                ApplicationArea=#All;
+                SourceExpr="Clearing Account";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 37  ;2   ;Field     ;
+                ToolTipML=[@@@=Job No.;
+                           DEU="In diesem Feld kînnen Sie dem Mitarbeiter eine Projektnummer zuordnen. Diese Zuordnung macht nur dann Sinn, wenn der Mitarbeiter in einem festen Projekt arbeitet und die Projektnummer in die Reisekosten-Abrechnungen kopiert werden soll. Um die Tabelle der eingerichteten Projekte zu sehen, klicken Sie auf den AssistButton rechts neben dem Feld oder F6. ";
+                           ENU=Please assign a project number to the employee.This assignment only makes sense if the employee is working in a fixed project and the project number is to be copied into the travel expense statements. To see the table of configured projects, click on the Assist button to the right of the field or F6.];
+                ApplicationArea=#All;
+                SourceExpr="Job No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[@@@=Please enter the search term for a specific employee. You can also enter the search term (up to 30 digits / letters) manually.;
+                           DEU="Hier kînnen Sie einen Suchbegriff fÅr einen bestimmten Mitarbeiter eingeben. Dieses Feld kînnen Sie dazu benutzen, nach einem besteimmten Mitarbeiter zu suchen, dessen Mitarbeiter-Nr. Sie nicht prÑsent haben. Wenn Sie im Feld Name  eine Eingabe vornehmen und die Eingabetaste bestÑtigen, wird der Inhalt automatisch in das Feld Suchbegriff kopiert. Der Feldinhalt Suchbegriff muss nicht unbedingt mit dem Namen Åbereinstimmen. Sie kînnen den Suchbegriff (bis zu 30 Ziffern/Buchstaben) auch manuell eingeben. ";
+                           ENU=Please enter the search term for a specific employee. You can also enter the search term (up to 30 digits / letters) manually.];
+                ApplicationArea=#All;
+                SourceExpr="Search Name";
+                ImplicitType=Code50 }
+
+  }
+  CODE
+  {
+    VAR
+      TEEmployee@1113400001 : Record 5050250;
+      Employee2@1003 : Code[20];
+      Employeetemp@1113400000 : TEMPORARY Record 5050250;
+      TESetup@1105400000 : Record 5050253;
+      DefaultDimMultiple@1113400002 : Page 542;
+
+    PROCEDURE MarkedEmployees@1113400000(VAR Employeeselection@1113400000 : TEMPORARY Record 5050250);
+    BEGIN
+      Employeeselection.DELETEALL;
+      IF Employeetemp.FIND ('-') THEN
+         REPEAT
+           Employeeselection := Employeetemp;
+           Employeeselection.INSERT;
+         UNTIL Employeetemp.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE OnActivateForm@19002417();
+    BEGIN
+      //Returncode Warranty
+      //1 no filter
+      //2 Employee
+      // 3 Calculate warranty employee
+      // 4 calculate warranty group
+      Employee2 := "No.";
+      FILTERGROUP(2);
+      CASE AuthorizationAccAndEntry(Employee2,"Account Group Filter") OF
+         2: SETRANGE("No.",Employee2);
+         3: SETRANGE("Employee Authorization",TRUE);
+         4: SETRANGE("Group Authorization",TRUE);
+      END;
+      SETFILTER("Account Group Filter","Account Group Filter");
+      FILTERGROUP(0);
+      CALCFIELDS("Group Authorization");
+      CALCFIELDS("Employee Authorization");
+      SETFILTER(Blocked,'%1',FALSE);
+    END;
+
+    LOCAL PROCEDURE LookupOKOnPush@19031339();
+    VAR
+      emp@1113400001 : Record 5050250;
+    BEGIN
+      Employeetemp.DELETEALL;
+      CurrPage.SETSELECTIONFILTER(emp);
+
+      IF emp.FIND('-') THEN BEGIN
+        REPEAT
+          Employeetemp := emp;
+          Employeetemp.INSERT;
+        UNTIL emp.NEXT = 0;
+      END ELSE BEGIN
+        Employeetemp := Rec;
+        Employeetemp.INSERT;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

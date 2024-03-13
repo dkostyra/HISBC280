@@ -1,0 +1,83 @@
+OBJECT Table 5048961 UPG GDPR Search Result Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.06.21;
+    Time=01:00:00;
+    Version List=ZPEUPG14.00.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Request Log Entry No.;Integer      ;TableRelation="GDPR Request LOG";
+                                                   CaptionML=[DEU=Anfragepostennr.;
+                                                              ENU=Request Log Entry No.;
+                                                              ITA=Nr. movimento Log richieste] }
+    { 2   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.;
+                                                              ITA=Nr. movimento] }
+    { 3   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status;
+                                                              ITA=Stato];
+                                                   OptionCaptionML=[DEU=Neu,In Bearbeitung,Abgeschlossen;
+                                                                    ENU=Initial,Pending,Completed;
+                                                                    ITA=Nuovo,In modifica,Completato];
+                                                   OptionString=Initial,Pending,Completed }
+    { 10  ;   ;Completed User ID   ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              UserMgt@1000 : Codeunit 418;
+                                                            BEGIN
+                                                            END;
+
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Abgeschlossen von Benutzer-ID;
+                                                              ENU=Completed by User ID;
+                                                              ITA=Completato da ID Utente] }
+    { 11  ;   ;Completed Date      ;DateTime      ;CaptionML=[DEU=Abschlussdatum;
+                                                              ENU=Completed Date;
+                                                              ITA=Data Completamento] }
+    { 20  ;   ;Record ID           ;RecordID      ;CaptionML=DEU=Record ID }
+    { 21  ;   ;Table ID            ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Table));
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Tabellen-ID;
+                                                              ENU=Table ID;
+                                                              ITA=ID tabella] }
+    { 22  ;   ;Field ID            ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table ID));
+                                                   CaptionML=[DEU=Feld-ID;
+                                                              ENU=Field ID;
+                                                              ITA=ID campo] }
+    { 23  ;   ;Field Value         ;Text250       ;CaptionML=[DEU=Feldwert;
+                                                              ENU=Field Value;
+                                                              ITA=Valore campo] }
+    { 24  ;   ;To be Process       ;Boolean       ;CaptionML=[DEU=Zur Verarbeitung;
+                                                              ENU=To be Processed;
+                                                              ITA=Da processare] }
+    { 30  ;   ;Table Position      ;Text220       ;CaptionML=[DEU=Tabelle - Position;
+                                                              ENU=Table Position;
+                                                              ITA=Posizione Tabella] }
+  }
+  KEYS
+  {
+    {    ;Request Log Entry No.,Entry No.         ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      --------------------------------------------------------------
+      000 2019-05-25  tme 0590  created for Upgrade BC14
+    }
+    END.
+  }
+}
+

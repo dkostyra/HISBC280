@@ -1,0 +1,583 @@
+OBJECT Page 5056707 CompGoalPotStructElemCard/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.05.20;
+    Time=18:17:23;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kompetenz/Ziel/Potenzial Struktur-Element öbersicht;
+               ENU=Competence/Goal/Potential Structure-Element List];
+    SourceTable=Table5056271;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+
+                 Rec.FILTERGROUP(4);
+                 IF (GcStructureNo <> '') AND (GoStructureType > 0) AND (GoCompGoalPotType > 0) THEN BEGIN
+                   Rec.SETRANGE(Rec.StructureNo,GcStructureNo);
+                   Rec.SETRANGE(Rec.StructureType,GoStructureType);
+                   Rec.SETRANGE(Rec.CompGoalPotType,GoCompGoalPotType);
+                 END;
+                 Rec.FILTERGROUP(0);
+               END;
+
+    OnInsertRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+
+                     IF Rec.StructureType = 0 THEN BEGIN
+                       ERROR(TgError001);
+                     END;
+                   END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+
+                     IF Rec.StructureType = 0 THEN BEGIN
+                       ERROR(TgError001);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500024;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      ActionContainerType=ActionItems }
+      { 1113500023;1 ;ActionGroup;
+                      Name=<Action9>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1113500022;2 ;Action    ;
+                      Name=<Action20>;
+                      ShortCutKey=Ctrl+D;
+                      CaptionML=[DEU=Diagnose;
+                                 ENU=&Diagnostics];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GiRecordCounter := 0;
+                                 GcUserID := UPPERCASE(USERID);
+                                 IF GcUserID = '' THEN
+                                   GcUserID := '4711';
+
+                                 GrVarRec.RESET;
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   GrVarRec.DELETEALL;
+                                 END;
+
+                                 GrCGPGroupLine.RESET;
+                                 CASE Rec.StructureType OF
+                                   Rec.StructureType::"1. Structure-Element":
+                                     BEGIN
+                                       GrCGPGroupLine.SETRANGE(GrCGPGroupLine.StructureNo1,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"2. Structure-Element":
+                                     BEGIN
+                                       GrCGPGroupLine.SETRANGE(GrCGPGroupLine.StructureNo2,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"3. Structure-Element":
+                                     BEGIN
+                                       GrCGPGroupLine.SETRANGE(GrCGPGroupLine.StructureNo3,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"4. Structure-Element":
+                                     BEGIN
+                                       GrCGPGroupLine.SETRANGE(GrCGPGroupLine.StructureNo4,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"5. Structure-Element":
+                                     BEGIN
+                                       GrCGPGroupLine.SETRANGE(GrCGPGroupLine.StructureNo5,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"6. Structure-Element":
+                                     BEGIN
+                                       GrCGPGroupLine.SETRANGE(GrCGPGroupLine.StructureNo6,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"7. Structure-Element":
+                                     BEGIN
+                                       GrCGPGroupLine.SETRANGE(GrCGPGroupLine.StructureNo7,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"8. Structure-Element":
+                                     BEGIN
+                                       GrCGPGroupLine.SETRANGE(GrCGPGroupLine.StructureNo8,Rec.StructureNo);
+                                     END;
+                                 END;
+                                 GrCGPGroupLine.SETRANGE(GrCGPGroupLine.Type,Rec.CompGoalPotType);
+                                 CGPGroupLineCreate('StructureNo1/StructureNo2');
+
+                                 GrCGPStructTree.RESET;
+                                 CASE Rec.StructureType OF
+                                   Rec.StructureType::"1. Structure-Element":
+                                     BEGIN
+                                       GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo1,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"2. Structure-Element":
+                                     BEGIN
+                                       GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo2,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"3. Structure-Element":
+                                     BEGIN
+                                       GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo3,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"4. Structure-Element":
+                                     BEGIN
+                                       GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo4,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"5. Structure-Element":
+                                     BEGIN
+                                       GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo5,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"6. Structure-Element":
+                                     BEGIN
+                                       GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo6,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"7. Structure-Element":
+                                     BEGIN
+                                       GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo7,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"8. Structure-Element":
+                                     BEGIN
+                                       GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo8,Rec.StructureNo);
+                                     END;
+                                 END;
+                                 GrCGPStructTree.SETRANGE(GrCGPStructTree.CompGoalPotType,Rec.CompGoalPotType);
+                                 CGPStructTreeCreate('StructureNo1/StructureNo2');
+
+                                 GrCGPAssTemp.RESET;
+                                 CASE Rec.StructureType OF
+                                   Rec.StructureType::"1. Structure-Element":
+                                     BEGIN
+                                       GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo1,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"2. Structure-Element":
+                                     BEGIN
+                                       GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo2,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"3. Structure-Element":
+                                     BEGIN
+                                       GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo3,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"4. Structure-Element":
+                                     BEGIN
+                                       GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo4,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"5. Structure-Element":
+                                     BEGIN
+                                       GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo5,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"6. Structure-Element":
+                                     BEGIN
+                                       GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo6,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"7. Structure-Element":
+                                     BEGIN
+                                       GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo7,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"8. Structure-Element":
+                                     BEGIN
+                                       GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo8,Rec.StructureNo);
+                                     END;
+                                 END;
+                                 GrCGPAssTemp.SETRANGE(GrCGPAssTemp.CompGoalPotType,Rec.CompGoalPotType);
+                                 CGPAssTempCreate('StructureNo1/StructureNo2');
+
+                                 GrJobCGPGroupLine.RESET;
+                                 CASE Rec.StructureType OF
+                                   Rec.StructureType::"1. Structure-Element":
+                                     BEGIN
+                                       GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.StructureNo1,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"2. Structure-Element":
+                                     BEGIN
+                                       GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.StructureNo2,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"3. Structure-Element":
+                                     BEGIN
+                                       GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.StructureNo3,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"4. Structure-Element":
+                                     BEGIN
+                                       GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.StructureNo4,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"5. Structure-Element":
+                                     BEGIN
+                                       GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.StructureNo5,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"6. Structure-Element":
+                                     BEGIN
+                                       GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.StructureNo6,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"7. Structure-Element":
+                                     BEGIN
+                                       GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.StructureNo7,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"8. Structure-Element":
+                                     BEGIN
+                                       GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.StructureNo8,Rec.StructureNo);
+                                     END;
+                                 END;
+                                 GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.Type,Rec.CompGoalPotType);
+                                 JobCGPGroupLineCreate('StructureNo1/StructureNo2');
+
+                                 GrEmplCGPGroupLine.RESET;
+                                 CASE Rec.StructureType OF
+                                   Rec.StructureType::"1. Structure-Element":
+                                     BEGIN
+                                       GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.StructureNo1,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"2. Structure-Element":
+                                     BEGIN
+                                       GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.StructureNo2,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"3. Structure-Element":
+                                     BEGIN
+                                       GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.StructureNo3,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"4. Structure-Element":
+                                     BEGIN
+                                       GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.StructureNo4,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"5. Structure-Element":
+                                     BEGIN
+                                       GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.StructureNo5,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"6. Structure-Element":
+                                     BEGIN
+                                       GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.StructureNo6,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"7. Structure-Element":
+                                     BEGIN
+                                       GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.StructureNo7,Rec.StructureNo);
+                                     END;
+                                   Rec.StructureType::"8. Structure-Element":
+                                     BEGIN
+                                       GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.StructureNo8,Rec.StructureNo);
+                                     END;
+                                 END;
+                                 GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.Type,Rec.CompGoalPotType);
+                                 EmplCGPGroupLineCreate('StructureNo1/StructureNo2');
+
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   CLEAR(GfCheckAnal);
+                                   GfCheckAnal.Def(5056320);
+                                   GfCheckAnal.RUN;
+                                 END ELSE BEGIN
+                                   MESSAGE(TgText001);
+                                 END;
+                               END;
+                                }
+      { 1113500021;2 ;Action    ;
+                      Name=<Action16>;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=Kopieren nach;
+                                 ENU=&Copy to];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF (Rec.StructureNo <> '') AND (Rec.StructureType <> 0) AND (Rec.CompGoalPotType <> 0) THEN BEGIN
+                                   CLEAR(GfCopyTo);
+                                   IF GfCopyTo.RUNMODAL = ACTION::OK THEN BEGIN
+                                     IF GfCopyTo.CopyBack <> '' THEN BEGIN
+                                       IF GrCGPStructElem.GET(Rec.StructureType,GfCopyTo.CopyBack,Rec.CompGoalPotType) THEN BEGIN
+                                         ERROR(TgText002);
+                                       END ELSE BEGIN
+                                         GrCGPStructElem.COPY(Rec);
+                                         GrCGPStructElem.StructureNo := GfCopyTo.CopyBack;
+                                         GrCGPStructElem.StructureType := Rec.StructureType;
+                                         GrCGPStructElem.CompGoalPotType := Rec.CompGoalPotType;
+                                         GrCGPStructElem.INSERT;
+                                         Rec.RESET;
+                                         Rec.SETRANGE(Rec.StructureNo,GfCopyTo.CopyBack);
+                                         IF Rec.FIND('-') THEN;
+                                       END;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1113500000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 1113500025;2;Field  ;
+                Name=StructureNo;
+                CaptionML=[DEU=Struktur Nr.;
+                           ENU=Structure No];
+                ApplicationArea=#All;
+                SourceExpr=StructureNo;
+                ImplicitType=Code20 }
+
+    { 1113500026;2;Field  ;
+                Name=StructureType;
+                CaptionML=[DEU=Struktur Art;
+                           ENU=Structure Type];
+                ApplicationArea=#All;
+                SourceExpr=StructureType;
+                ImplicitType=Option }
+
+    { 1113500027;2;Field  ;
+                Name=CompGoalPotType;
+                CaptionML=[DEU=Kompetenz/Ziel/Potenzial Art;
+                           ENU=Comp Goal Pot Type];
+                ApplicationArea=#All;
+                SourceExpr=CompGoalPotType;
+                ImplicitType=Option }
+
+    { 1113500028;2;Field  ;
+                Name=CompetenceType;
+                CaptionML=[DEU=Kompetenz Art;
+                           ENU=Competence Type];
+                ApplicationArea=#All;
+                SourceExpr=CompetenceType;
+                ImplicitType=Option }
+
+    { 1113500029;2;Field  ;
+                Name=Description;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                OnValidate=BEGIN
+                             IF Rec.Description2 = '' THEN BEGIN
+                               IF (STRLEN(Rec.Description) > 0) AND  (STRLEN(Rec.Description) <= 30) THEN BEGIN
+                                 Rec.Description2 := PADSTR(Rec.Description,STRLEN(Rec.Description));
+                               END ELSE BEGIN
+                                 Rec.Description2 := PADSTR(Rec.Description,30);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Text250 }
+
+    { 1113500030;2;Field  ;
+                Name=Description2;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description2];
+                ApplicationArea=#All;
+                SourceExpr=Description2;
+                ImplicitType=Text30 }
+
+    { 1113500031;2;Field  ;
+                Name=RequirementProfileDescription;
+                CaptionML=[DEU=Anforderungsprofil Beschreibung;
+                           ENU=Requirement Profile Description];
+                ApplicationArea=#All;
+                SourceExpr=RequirementProfileDescription;
+                ImplicitType=Text250 }
+
+    { 1000000000;2;Field  ;
+                Name=Points;
+                CaptionML=[DEU=Punkte;
+                           ENU=Points];
+                ApplicationArea=#All;
+                SourceExpr=Points;
+                ImplicitType=Integer }
+
+    { 1113500004;1;Group  ;
+                Name=Parameter;
+                CaptionML=[DEU=Parameter;
+                           ENU=Parameter];
+                GroupType=Group }
+
+    { 1113500003;2;Field  ;
+                Name=RecordDateModify;
+                CaptionML=[DEU=Datensatz Datum letzte énderung;
+                           ENU=Record Date Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordDateModify;
+                ImplicitType=Date }
+
+    { 1113500002;2;Field  ;
+                Name=RecordTimeModify;
+                CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                           ENU=Record Time Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordTimeModify;
+                ImplicitType=Time }
+
+    { 1113500001;2;Field  ;
+                Name=RecordUserNoModify;
+                CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                           ENU=Record UserNo Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordUserNoModify;
+                ImplicitType=Code50 }
+
+  }
+  CODE
+  {
+    VAR
+      TgText001@1113500005 : TextConst 'DEU=Keine DatensÑtze innerhalb der Funktion <Diagnose> gefunden;ENU=No records found in function <Diagnostics>';
+      TgText002@1113500002 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+      TgError001@1113500001 : TextConst 'DEU=Datensatz kann nicht angelegt werden, da keine <Struktur Art> erfasst wurde;ENU=Record cannot be created without <Structure Type>';
+      GfCGPHeaderList@1113500009 : Page 5056511;
+      GfCheckAnal@1113500008 : Page 5056251;
+      GfCopyTo@1113500000 : Page 5056503;
+      GuStdServices@1000000005 : Codeunit 5056250;
+      GuApplServices@1113500017 : Codeunit 5056255;
+      GrVarRec@1113500013 : Record 5056327;
+      GrSetupTM@1113500018 : Record 5056275;
+      GrUserLineTM@1113500020 : Record 5056261;
+      GrCGPStructElem@1113500011 : Record 5056271;
+      GrCGPGroupLine@1000000004 : Record 5056274;
+      GrCGPStructTree@1000000003 : Record 5056402;
+      GrCGPAssTemp@1000000002 : Record 5056403;
+      GrJobCGPGroupLine@1000000001 : Record 5056423;
+      GrEmplCGPGroupLine@1000000000 : Record 5056432;
+      GoPermissionType@1000000007 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000006 : Boolean;
+      GcUserID@1113500004 : Code[50];
+      GiRecordCounter@1113500003 : Integer;
+      GcStructureNo@1113500023 : Code[20];
+      GoStructureType@1113500015 : ' ,1. Structure-Element,2. Structure-Element,3. Structure-Element,4. Structure-Element,5. Structure-Element,6. Structure-Element,7. Structure-Element,8. Structure-Element';
+      GoCompGoalPotType@1113500014 : ' ,Competence,Goal,Potential';
+      TgError999@1000000008 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE Def@1113500000(PcStructureNo@1113500001 : Code[20];PoStructureType@1113500002 : ' ,1. Structure-Element,2. Structure-Element,3. Structure-Element,4. Structure-Element,5. Structure-Element,6. Structure-Element,7. Structure-Element,8. Structure-Element';PoCompGoalPotType@1113500003 : ' ,Competence,Goal,Potential');
+    BEGIN
+      GcStructureNo := PcStructureNo;
+      GoStructureType := PoStructureType;
+      GoCompGoalPotType := PoCompGoalPotType;
+    END;
+
+    PROCEDURE CGPGroupLineCreate@1000000000(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrCGPGroupLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec.StructureNo;
+          GrVarRec."Code 6" := GrCGPGroupLine.StructureNo1;
+          GrVarRec."Code 8" := GrCGPGroupLine.StructureNo2;
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrCGPGroupLine.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrCGPGroupLine.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE CGPStructTreeCreate@1113500001(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrCGPStructTree.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec.StructureNo;
+          GrVarRec."Code 6" := GrCGPStructTree.StructureNo1;
+          GrVarRec."Code 8" := GrCGPStructTree.StructureNo2;
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrCGPStructTree.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrCGPStructTree.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE CGPAssTempCreate@1113500002(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrCGPAssTemp.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec.StructureNo;
+          GrVarRec."Code 6" := GrCGPAssTemp.StructureNo1;
+          GrVarRec."Code 8" := GrCGPAssTemp.StructureNo2;
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrCGPAssTemp.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrCGPAssTemp.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE JobCGPGroupLineCreate@1(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrCGPGroupLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec.StructureNo;
+          GrVarRec."Code 6" := GrCGPGroupLine.StructureNo1;
+          GrVarRec."Code 8" := GrCGPGroupLine.StructureNo2;
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrCGPGroupLine.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrCGPGroupLine.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE EmplCGPGroupLineCreate@1000000001(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrCGPGroupLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec.StructureNo;
+          GrVarRec."Code 6" := GrCGPGroupLine.StructureNo1;
+          GrVarRec."Code 8" := GrCGPGroupLine.StructureNo2;
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrCGPGroupLine.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrCGPGroupLine.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

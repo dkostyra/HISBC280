@@ -1,0 +1,683 @@
+OBJECT Codeunit 50032 AZDCBridgeLib
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.23;
+    Time=10:34:49;
+    Version List=KVS14.37_1;
+  }
+  PROPERTIES
+  {
+    TableNo=6085593;
+    Permissions=TableData 67420=rm;
+    SingleInstance=Yes;
+    OnRun=BEGIN
+            CASE Code OF
+              GetApplyToInvoiceNoFieldCode:
+                LookupAppliesToInvoiceNo(Rec);
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      MarkedAdvancePlanningEntries@50000 : Record 67420;
+      TempAdvancePlanningEntries@50001 : TEMPORARY Record 67420;
+      AmountsDifferTxt@50002 : TextConst 'DEU=Der geplante Anzahlungsbetrag aller ausgewÑhlten Anzahlungsplanzeilen weicht vom eingelesenen Rechnungsbetrag ab:\Geplant: %1\Eingelesen: %2\\;ENU=The planned advance amount of all advance planning entries differs from the captued invoice amount:\Planned: %1\Captured: %2\\';
+      ContinueQst@50003 : TextConst 'DEU=Wenn Sie fortfahren, werden die Anzahlungsplanzeilen automatisch aktualisiert. Mîchten Sie fortfahren?;ENU=If you continue the Advance Planning Lines will be automatically updated. Do you wish to continue?';
+      ContinueWithoutUpdateQst@50004 : TextConst 'DEU=Wenn Sie fortfahren, wird die Anzahlungsrechnung dennoch erstellt. Mîchten Sie fortfahren?;ENU=If you continue the Advance Invoice will be created anyway. Do you wish to continue?';
+      DatesDifferTxt@50005 : TextConst 'DEU=Das geplante Rechnungsdatum in mind. einer Anzahlungsplanzeile weicht vom eingelesenen Rechnungsdatum ab:\Geplant: %1\Eingelesen: %2\\;ENU=The planned invoice date of at least one advance planning entry differs from the captued invoice date:\Planned: %1\Captured: %2\\';
+      DifferencesFoundTxt@50006 : TextConst 'DEU=Es wurden Abweichungen zwischen den ausgewÑhlten Anzahlungsplanzeilen und der Rechnung festgestellt:\;ENU=Differences have been found between the selected Advance Planning Entry and the Invoice:\';
+      MultipleOrdersSelectedErr@50007 : TextConst 'DEU=Es dÅrfen fÅr eine Anzahlungsrechnung nur Anzahlungsplanzeilen aus einer Bestellung ausgewÑhlt werden.;ENU=Only advance planning entries of a single order may be chosen for an advance invoice.';
+      NoAdvPlanningEntriesExistWithOrderNoErr@50008 : TextConst 'DEU=Es existieren keine offenen Anzahlungsplanzeilen fÅr den Kreditor %1 an der Bestellung %2.;ENU=No open advance planning entries exist for the vendor %1 based on the order %2.';
+      NoAdvPlanningEntriesExistWithoutOrderNoErr@50009 : TextConst 'DEU=Es existieren keine offenen Anzahlungsplanzeilen fÅr den Kreditor %1 an einer beliebigen Bestellung.;ENU=No open advance planning entries exist for the vendor %1 based on any order.';
+      NoLinesFoundTxt@50010 : TextConst 'DEU=ACHTUNG: Keine Zeilen gefunden.;ENU=WARNING: No lines recognized.';
+      NoOrderMatchAllowedErr@50011 : TextConst 'DEU=FÅr Anzahlungsbelege darf kein Bestellabgleich verwendet werden, da sie nicht auf den Bestellpositionen selbst basieren, sondern auf den zugehîrigen AnzahlungsplÑnen.;ENU=No Order Match must be used for Advance Documents as they are not based on the order positions itself but on the related Advance Planning Chart.';
+      SelectAdvInvoiceToApplyToMsg@50012 : TextConst 'DEU=Bitte wÑhlen Sie die gebuchte Anzahlungsrechnung aus, mit der die Gutschrift %1 ausgeglichen werden soll.;ENU=Please select the posted Advance Invoice the Credit Memo %1 should be applied with.';
+
+    LOCAL PROCEDURE LookupAppliesToInvoiceNo@50002(VAR DocumentValue@50000 : Record 6085593);
+    VAR
+      Document@50001 : Record 6085590;
+      InvoiceNo@50002 : Code[20];
+    BEGIN
+      Document.GET(DocumentValue."Document No.");
+      IF NOT LookupAdvanceInvoiceNo(Document,InvoiceNo) THEN
+        EXIT;
+
+      DocumentValue."Value (Text)" := InvoiceNo;
+    END;
+
+    PROCEDURE GetAdvanceDocTypeFieldCode@50003() : Code[20];
+    BEGIN
+      EXIT('ADVANCEDOCTYPE');
+    END;
+
+    PROCEDURE GetApplyToInvoiceNoFieldCode@50004() : Code[20];
+    BEGIN
+      EXIT('ADVANCEAPPLYTO');
+    END;
+
+    LOCAL PROCEDURE GetDocumentIsAdvanceDocument@50005(Document@50000 : Record 6085590) : Boolean;
+    VAR
+      Field@50001 : Record 6085580;
+      FieldRule@50002 : Record 6085583;
+      CaptureMgt@50003 : Codeunit 6085576;
+      AdvanceDocType@50004 : Text;
+    BEGIN
+      // Code based on Function GetIsInvoice of codeunit 6085709 CDCPurchDocManagement
+      IF NOT Field.GET(Document."Template No.",Field.Type::Header,GetAdvanceDocTypeFieldCode) THEN
+        EXIT(FALSE);
+      CaptureMgt.FilterRule(Field,FieldRule);
+      FieldRule.FINDLAST;
+
+      AdvanceDocType := CaptureMgt.GetText(Document,Field.Type::Header,GetAdvanceDocTypeFieldCode,0);
+      IF AdvanceDocType = '' THEN
+        AdvanceDocType := FillAdvanceDocTypeByDefault(Document,Field);
+
+      EXIT(UPPERCASE(FieldRule.Rule) <> UPPERCASE(AdvanceDocType));
+    END;
+
+    LOCAL PROCEDURE LookupAdvanceInvoiceNo@50006(Document@50000 : Record 6085590;VAR SelectedInvoiceNo@50001 : Code[20]) : Boolean;
+    VAR
+      VendorLedgerEntry@50002 : Record 25;
+      PurchDocManagement@50003 : Codeunit 6085709;
+      VendorLedgerEntriesList@50004 : Page 29;
+      OrderNo@50006 : Code[20];
+    BEGIN
+      VendorLedgerEntry.FILTERGROUP(2);
+      VendorLedgerEntry.SETRANGE("Vendor No.",Document.GetSourceID);
+      VendorLedgerEntry.SETRANGE(Open,TRUE);
+
+      OrderNo := COPYSTR(PurchDocManagement.GetOurDocumentNo(Document),1,MAXSTRLEN(OrderNo));
+      IF OrderNo <> '' THEN BEGIN
+        VendorLedgerEntry.SETRANGE("Adv. Source No.",OrderNo);
+      END;
+
+      VendorLedgerEntry.SETRANGE("Advance Document Type",VendorLedgerEntry."Advance Document Type"::AdvInvoice);
+      VendorLedgerEntry.FILTERGROUP(0);
+
+      VendorLedgerEntriesList.SETTABLEVIEW(VendorLedgerEntry);
+      VendorLedgerEntriesList.LOOKUPMODE(TRUE);
+      IF VendorLedgerEntriesList.RUNMODAL <> ACTION::LookupOK THEN
+        EXIT(FALSE);
+
+      VendorLedgerEntriesList.GETRECORD(VendorLedgerEntry);
+      SelectedInvoiceNo := VendorLedgerEntry."Document No.";
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE FillAdvanceDocTypeByDefault@50007(VAR Document@50000 : Record 6085590;Field@50001 : Record 6085580) : Text;
+    VAR
+      CaptionEndWord@50002 : ARRAY [100] OF Record 6085592;
+      CaptionStartWord@50003 : ARRAY [100] OF Record 6085592;
+      TemplFieldCaption@50004 : Record 6085581;
+      CaptureEngine@50005 : Codeunit 6085575;
+      CaptureMgt@50006 : Codeunit 6085576;
+      CodePart@50007 : Code[250];
+      TopMostCodePart@50008 : Code[250];
+      TopMostY@50009 : Integer;
+      CaptionPart@50010 : Text[250];
+    BEGIN
+      // Code based on Section "FIND THE DOCUMENT TYPE" of codeunit 6085703 CDCPurchFullCapture
+      TemplFieldCaption.SETRANGE("Template No.",Document."Template No.");
+      TemplFieldCaption.SETRANGE(Type,Field.Type);
+      TemplFieldCaption.SETRANGE(Code,Field.Code);
+      IF NOT TemplFieldCaption.FINDSET(FALSE) THEN
+        EXIT;
+
+      TopMostY := 0;
+
+      REPEAT
+        IF STRPOS(TemplFieldCaption.Caption,':') <> 0 THEN BEGIN
+          CodePart := DELCHR(COPYSTR(TemplFieldCaption.Caption,1,STRPOS(TemplFieldCaption.Caption,':') - 1),'<>',' ');
+          CaptionPart := DELCHR(COPYSTR(TemplFieldCaption.Caption,STRPOS(TemplFieldCaption.Caption,':') + 1),'<>',' ');
+          IF (CodePart <> '') AND (CaptionPart <> '') THEN BEGIN
+            TemplFieldCaption.Caption := CaptionPart;
+            IF CaptureEngine.FindCaption(Document."No.",1,Field,TemplFieldCaption,CaptionStartWord,CaptionEndWord) THEN
+              IF (CaptionStartWord[1].Top < TopMostY) OR (TopMostY = 0) THEN BEGIN
+                TopMostY := CaptionStartWord[1].Top;
+                TopMostCodePart := CodePart;
+              END;
+          END;
+        END;
+      UNTIL TemplFieldCaption.NEXT = 0;
+
+      // By default assign regular invoice
+      IF TopMostCodePart = '' THEN
+        TopMostCodePart := CodePart;
+
+      CaptureMgt.UpdateFieldValue(Document."No.",0,0,Field,TopMostCodePart,TRUE,FALSE);
+      EXIT(TopMostCodePart);
+    END;
+
+    LOCAL PROCEDURE DeleteDCCommentByText@50008(DocumentNo@50000 : Code[20];CommentText@50001 : Text[250]);
+    VAR
+      DocumentComment@50002 : Record 6085594;
+    BEGIN
+      DocumentComment.SETRANGE("Document No.",DocumentNo);
+      DocumentComment.SETRANGE(Comment,CommentText);
+      IF DocumentComment.FINDFIRST THEN
+        DocumentComment.DELETE(TRUE);
+    END;
+
+    LOCAL PROCEDURE SelectAdvPlanningEntriesForAdvanceDocument@50009(VAR Document@50000 : Record 6085590);
+    VAR
+      AdvancePlanningEntry@50001 : Record 67420;
+      Currency@50002 : Record 4;
+      DCTemplate@50003 : Record 6085579;
+      DCDataTranslation@50004 : Record 6085584;
+      PurchPayablesSetup@50005 : Record 312;
+      PurchaseHeaderLoc@50020 : Record 38;
+      PurchDocMgt@50006 : Codeunit 6085709;
+      PurchAdvancePlanningEntr@50007 : Page 67428;
+      OrderNo@50008 : Code[20];
+      VendorNo@50009 : Code[20];
+      DCInvoiceDate@50010 : Date;
+      CumulatedDifferenceAmount@50011 : Decimal;
+      CurrentDifferenceAmount@50012 : Decimal;
+      DCAmount@50013 : Decimal;
+      OriginalAdvAmount@50014 : Decimal;
+      TotalDifferenceAmount@50015 : Decimal;
+      LastEntryNo@50016 : Integer;
+      WarningText@50017 : Text;
+      AdvSourceNo@50018 : Code[20];
+      NewAdvancePlanningEntryCreated@50019 : Boolean;
+    BEGIN
+      COMMIT;
+
+      // Filter for Advance Planning Entries
+      AdvancePlanningEntry.FILTERGROUP(2);
+      VendorNo := COPYSTR(Document.GetSourceID,1,MAXSTRLEN(VendorNo));
+      AdvancePlanningEntry.SETRANGE("Source Account No.",VendorNo);
+
+      OrderNo := COPYSTR(PurchDocMgt.GetOurDocumentNo(Document),1,MAXSTRLEN(OrderNo));
+      IF OrderNo <> '' THEN
+        AdvancePlanningEntry.SETRANGE("Source No.",OrderNo);
+
+      AdvancePlanningEntry.SETRANGE("Advance Invoice No.",'');
+      AdvancePlanningEntry.FILTERGROUP(0);
+
+      // Error if no Entries exist
+      IF NOT AdvancePlanningEntry.FINDFIRST THEN
+        IF CreateNewAdvancePlanningEntry(Document,VendorNo,OrderNo,TRUE,AdvancePlanningEntry) THEN
+          NewAdvancePlanningEntryCreated := TRUE
+        ELSE
+          IF OrderNo <> '' THEN
+            ERROR(NoAdvPlanningEntriesExistWithOrderNoErr,VendorNo,OrderNo)
+          ELSE
+            ERROR(NoAdvPlanningEntriesExistWithoutOrderNoErr,VendorNo);
+
+      // Prepare data
+      DCInvoiceDate := PurchDocMgt.GetDocumentDate(Document);
+      IF PurchaseHeaderLoc.GET(PurchaseHeaderLoc."Document Type"::Order,OrderNo) THEN
+        IF PurchaseHeaderLoc."Prices Including VAT" THEN BEGIN
+          DCAmount := PurchDocMgt.GetAmountInclVAT(Document);
+        END ELSE BEGIN
+          DCAmount := PurchDocMgt.GetAmountExclVAT(Document);
+        END;
+
+      IF NewAdvancePlanningEntryCreated THEN BEGIN // Use previously created entry
+        MarkedAdvancePlanningEntries := AdvancePlanningEntry;
+        MarkedAdvancePlanningEntries.MARK(TRUE);
+        MarkedAdvancePlanningEntries.SETRECFILTER;
+      END ELSE BEGIN // Show selectable advances
+        PurchAdvancePlanningEntr.SETTABLEVIEW(AdvancePlanningEntry);
+        PurchAdvancePlanningEntr.LOOKUPMODE(TRUE);
+        PurchAdvancePlanningEntr.SetParameter(Document,DCAmount,DCInvoiceDate,OrderNo,VendorNo);
+        IF PurchAdvancePlanningEntr.RUNMODAL <> ACTION::LookupOK THEN
+          ERROR(''); // Stop processing
+
+        PurchAdvancePlanningEntr.GetSelectedRecords(MarkedAdvancePlanningEntries);
+        IF NOT MarkedAdvancePlanningEntries.FINDSET(FALSE) THEN
+          ERROR(''); // Stop processing
+
+          // Check no advance planning entries of multiple orders have been selected
+        AdvSourceNo := MarkedAdvancePlanningEntries."Source No.";
+        WHILE MarkedAdvancePlanningEntries.NEXT <> 0 DO
+          IF MarkedAdvancePlanningEntries."Source No." <> AdvSourceNo THEN
+            ERROR(MultipleOrdersSelectedErr);
+      END;
+
+      // Compare Entries with DC Document
+      LastEntryNo := MarkedAdvancePlanningEntries."Entry No.";
+
+      MarkedAdvancePlanningEntries.SETFILTER("Date of Invoice",'<>%1',DCInvoiceDate);
+      IF MarkedAdvancePlanningEntries.FINDFIRST THEN
+        WarningText := STRSUBSTNO(DatesDifferTxt,MarkedAdvancePlanningEntries."Date of Invoice",DCInvoiceDate);
+      MarkedAdvancePlanningEntries.SETRANGE("Date of Invoice");
+
+      MarkedAdvancePlanningEntries.CALCSUMS("Adv. Amount");
+      OriginalAdvAmount := MarkedAdvancePlanningEntries."Adv. Amount";
+      TotalDifferenceAmount := DCAmount - OriginalAdvAmount;
+      IF TotalDifferenceAmount <> 0 THEN
+        WarningText += STRSUBSTNO(AmountsDifferTxt,OriginalAdvAmount,DCAmount);
+
+      IF WarningText = '' THEN
+        EXIT;
+
+      // Show Warning
+      DCTemplate.GET(Document."Template No.");
+      IF DCTemplate."Update Adv. Plan on Register" THEN
+        WarningText := DifferencesFoundTxt + WarningText + ContinueQst
+      ELSE
+        WarningText := DifferencesFoundTxt + WarningText + ContinueWithoutUpdateQst;
+
+      IF NOT CONFIRM(WarningText) THEN
+        ERROR(''); // Stop processing
+
+      // Update Advance Planning Entries
+      IF PurchaseHeaderLoc."Currency Code" = '' THEN
+        Currency.InitRoundingPrecision
+      ELSE
+        Currency.GET(PurchaseHeaderLoc."Currency Code");
+
+      MarkedAdvancePlanningEntries.FINDSET(TRUE);
+      CumulatedDifferenceAmount := 0;
+
+      PurchPayablesSetup.GET;
+
+      DCDataTranslation.SETRANGE("Template No.",Document."Template No.");
+      DCDataTranslation.SETRANGE(Type,DCDataTranslation.Type::"Header Field");
+      DCDataTranslation.SETRANGE("Field Code",'AMOUNTEXCLVAT');
+      IF DCDataTranslation.FINDFIRST THEN;
+
+      REPEAT
+        IF NOT DCTemplate."Update Adv. Plan on Register" THEN BEGIN
+          TempAdvancePlanningEntries := MarkedAdvancePlanningEntries; // Store original advance planning entry to restore it after the inovice has been created
+          IF NOT TempAdvancePlanningEntries.INSERT(FALSE) THEN
+            TempAdvancePlanningEntries.MODIFY(FALSE);
+        END;
+
+        IF MarkedAdvancePlanningEntries."Date of Invoice" <> DCInvoiceDate THEN
+          MarkedAdvancePlanningEntries.VALIDATE("Date of Invoice",DCInvoiceDate);
+
+        IF MarkedAdvancePlanningEntries."Adv. Amount" <> 0 THEN
+          IF OriginalAdvAmount <> DCAmount THEN BEGIN
+                  // Split difference proportionally
+            IF MarkedAdvancePlanningEntries."Entry No." = LastEntryNo THEN
+              CurrentDifferenceAmount := TotalDifferenceAmount - CumulatedDifferenceAmount
+            ELSE BEGIN
+              CurrentDifferenceAmount := ROUND(TotalDifferenceAmount * MarkedAdvancePlanningEntries."Adv. Amount" / OriginalAdvAmount,Currency."Amount Rounding Precision");
+              CumulatedDifferenceAmount += CurrentDifferenceAmount;
+            END;
+
+            MarkedAdvancePlanningEntries.VALIDATE("Adv. Amount",
+              MarkedAdvancePlanningEntries."Adv. Amount" + CurrentDifferenceAmount);
+          END;
+
+        MarkedAdvancePlanningEntries.MODIFY(FALSE);
+      UNTIL MarkedAdvancePlanningEntries.NEXT = 0;
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE SelectApplyToInvoiceNoForAdvanceCreditMemo@50010(VAR Document@50000 : Record 6085590);
+    VAR
+      DCTEmplateField@50001 : Record 6085580;
+      CaptureMgt@50002 : Codeunit 6085576;
+      InvoiceNo@50003 : Code[20];
+    BEGIN
+      IF CaptureMgt.GetText(Document,0,GetApplyToInvoiceNoFieldCode,0) <> '' THEN
+        EXIT;
+
+      DCTEmplateField.GET(Document."Template No.",DCTEmplateField.Type::Header,GetApplyToInvoiceNoFieldCode);
+      MESSAGE(SelectAdvInvoiceToApplyToMsg,Document."No.");
+      COMMIT;
+
+      IF NOT LookupAdvanceInvoiceNo(Document,InvoiceNo) THEN
+        ERROR(''); // Stop processing
+
+      CaptureMgt.UpdateFieldValue(Document."No.",1,0,DCTEmplateField,InvoiceNo,TRUE,FALSE);
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseLinesFromAdvPlanningEntries@50011(VAR PurchaseHeader@50000 : Record 38;TemplateCode@50001 : Code[20]);
+    VAR
+      AdvancePlanningEntry@50002 : Record 67420;
+      DCTEmplate@50003 : Record 6085579;
+      ManagementAdvance@50004 : Codeunit 67420;
+      NextLineNoLoc@50005 : Integer;
+    BEGIN
+      MarkedAdvancePlanningEntries.MARKEDONLY(TRUE);
+      MarkedAdvancePlanningEntries.FINDSET(FALSE); // Always has to be filled at this moment
+
+      PurchaseHeader.VALIDATE(Advance,TRUE);
+      PurchaseHeader.VALIDATE("Advance Document Type",PurchaseHeader."Advance Document Type"::AdvInvoice);
+      PurchaseHeader.VALIDATE("Adv. Source Type",PurchaseHeader."Adv. Source Type"::Purchase);
+      PurchaseHeader.VALIDATE("Adv. Source No.",MarkedAdvancePlanningEntries."Source No.");
+      // START KVS001.stw
+      IF MarkedAdvancePlanningEntries."Job No." <> '' THEN BEGIN
+        PurchaseHeader.VALIDATE("Job No.",MarkedAdvancePlanningEntries."Job No.");
+      END;
+      // STOP KVS001.stw
+      PurchaseHeader.MODIFY(FALSE);
+
+      REPEAT
+        NextLineNoLoc := NextLineNoLoc + 1000;
+        ManagementAdvance.TransferAdvPlanToPurchLine(PurchaseHeader,MarkedAdvancePlanningEntries, NextLineNoLoc,TRUE);
+      UNTIL MarkedAdvancePlanningEntries.NEXT = 0;
+
+      DCTEmplate.GET(TemplateCode);
+      IF DCTEmplate."Update Adv. Plan on Register" THEN // Advance Plan has been updated regardless of this setting to create the invoice correctly. If Advance Plan should not have been updated, we need to revert it at this point.
+        EXIT;
+      IF NOT TempAdvancePlanningEntries.FINDSET THEN
+        EXIT;
+
+      REPEAT
+        AdvancePlanningEntry.GET(TempAdvancePlanningEntries."Entry No.");
+        IF AdvancePlanningEntry."Date of Invoice" <> TempAdvancePlanningEntries."Date of Invoice" THEN
+          AdvancePlanningEntry.VALIDATE("Date of Invoice",TempAdvancePlanningEntries."Date of Invoice");
+        IF AdvancePlanningEntry."Adv. Amount" <> TempAdvancePlanningEntries."Adv. Amount" THEN
+          AdvancePlanningEntry.VALIDATE("Adv. Amount",TempAdvancePlanningEntries."Adv. Amount");
+        AdvancePlanningEntry.MODIFY(FALSE);
+      UNTIL TempAdvancePlanningEntries.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseLinesFromAdvInvoiceLines@50012(VAR Document@50000 : Record 6085590;VAR PurchaseHeader@50001 : Record 38);
+    VAR
+      Currency@50002 : Record 4;
+      PurchaseLine@50003 : Record 39;
+      PurchInvHeader@50004 : Record 122;
+      VendLedgerEntry@50005 : Record 25;
+      CaptureMgt@50006 : Codeunit 6085576;
+      PurchDocManagement@50007 : Codeunit 6085709;
+      PurchInvNo@50008 : Code[20];
+      CumulatedDifferenceAmount@50009 : Decimal;
+      CurrentDifferenceAmount@50010 : Decimal;
+      DCAmount@50011 : Decimal;
+      OriginalAdvAmount@50012 : Decimal;
+      TotalDifferenceAmount@50013 : Decimal;
+      LastLineNo@50014 : Integer;
+    BEGIN
+      PurchInvNo := COPYSTR(CaptureMgt.GetText(Document,0,GetApplyToInvoiceNoFieldCode,0),1,MAXSTRLEN(PurchInvNo));
+      IF PurchInvNo = '' THEN
+        ERROR('');
+
+      // Create Lines based on Advance Invoice Lines
+      IF PurchInvHeader.GET(PurchInvNo) AND (PurchInvHeader."Vendor Ledger Entry No." <> 0) THEN
+        VendLedgerEntry.GET(PurchInvHeader."Vendor Ledger Entry No.")
+      ELSE BEGIN
+        VendLedgerEntry.SETRANGE("Vendor No.",PurchaseHeader."Pay-to Vendor No.");
+        VendLedgerEntry.SETRANGE("Document Type",VendLedgerEntry."Document Type"::Invoice);
+        VendLedgerEntry.SETRANGE("Document No.",PurchInvNo);
+        VendLedgerEntry.FINDFIRST;
+      END;
+
+      PurchaseHeader.SetHideValidationDialog(TRUE);
+      PurchaseHeader.VALIDATE(Advance,TRUE);
+      PurchaseHeader.VALIDATE("Advance Document Type",PurchaseHeader."Advance Document Type"::"AdvCredit Memo");
+
+      PurchaseHeader.VALIDATE("Applies-to Doc. Type",PurchaseHeader."Applies-to Doc. Type"::Invoice);
+      PurchaseHeader.VALIDATE("Applies-to Doc. No.",VendLedgerEntry."Document No.");
+      PurchaseHeader.AutoPostingAdvCreditMemo(VendLedgerEntry."Entry No.",'');
+
+      PurchaseHeader.VALIDATE("Adv. Source Type",PurchaseHeader."Adv. Source Type"::Purchase);
+      PurchaseHeader.VALIDATE("Adv. Source No.",VendLedgerEntry."Adv. Source No.");
+
+      PurchaseHeader.SetHideValidationDialog(FALSE);
+
+      // Calculate amount difference and split proportionally towards all lines
+      PurchaseHeader.CALCFIELDS("Amount Including VAT"); // Advance Credit Memoes always use PricesInclusiveVAT
+      DCAmount := PurchDocManagement.GetAmountInclVAT(Document);
+
+      TotalDifferenceAmount := DCAmount - PurchaseHeader."Amount Including VAT";
+      OriginalAdvAmount := PurchaseHeader."Amount Including VAT";
+      IF TotalDifferenceAmount = 0 THEN
+        EXIT;
+
+      PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
+      PurchaseLine.SETFILTER(Quantity,'<>%1',0);
+      IF NOT PurchaseLine.FINDLAST THEN
+        EXIT;
+      LastLineNo := PurchaseLine."Line No.";
+
+      PurchaseLine.FINDSET(FALSE);
+      CumulatedDifferenceAmount := 0;
+      REPEAT
+        IF PurchaseLine."Line No." = LastLineNo THEN
+          CurrentDifferenceAmount := TotalDifferenceAmount - CumulatedDifferenceAmount
+        ELSE BEGIN
+          CurrentDifferenceAmount := ROUND(TotalDifferenceAmount * PurchaseLine."Amount Including VAT" / OriginalAdvAmount,Currency."Amount Rounding Precision");
+          CumulatedDifferenceAmount += CurrentDifferenceAmount;
+        END;
+        PurchaseLine.VALIDATE("Direct Unit Cost",PurchaseLine."Direct Unit Cost" + CurrentDifferenceAmount);
+        PurchaseLine.MODIFY(FALSE);
+      UNTIL PurchaseLine.NEXT = 0;
+    END;
+
+    PROCEDURE CreateNewAdvancePlanningEntry@50014(Document@50000 : Record 6085590;VendorNo@50001 : Code[20];OrderNo@50002 : Code[20];ShowNewEntryRequiredMessage@50003 : Boolean;VAR AdvancePlanningEntry@50004 : Record 67420) : Boolean;
+    VAR
+      PurchaseHeader@50005 : Record 38;
+      LastAdvancePlanningEntry@50006 : Record 67420;
+      CDCTemplate@50007 : Record 6085579;
+      TempAdvancePlanningEntry@50008 : TEMPORARY Record 67420;
+      PurchDocMgt@50009 : Codeunit 6085709;
+      CreateNewAdvPlanEntry@50010 : Page 50119;
+      DCAmount@50011 : Decimal;
+    BEGIN
+      CDCTemplate.GET(Document."Template No.");
+      IF NOT CDCTemplate."Allow Create Adv. Entry" THEN
+        EXIT(FALSE);
+
+      DCAmount := PurchDocMgt.GetAmountExclVAT(Document);
+      IF OrderNo <> '' THEN
+        IF PurchaseHeader.GET(PurchaseHeader."Document Type"::Order,OrderNo) THEN
+          IF PurchaseHeader."Prices Including VAT" THEN
+            DCAmount := PurchDocMgt.GetAmountInclVAT(Document);
+
+      CreateNewAdvPlanEntry.SetParameter(VendorNo,OrderNo,PurchDocMgt.GetDocumentDate(Document),DCAmount,COPYSTR(PurchDocMgt.GetPostingDescription(Document),1,MAXSTRLEN(AdvancePlanningEntry.Description)),ShowNewEntryRequiredMessage);
+      COMMIT;
+      IF NOT (CreateNewAdvPlanEntry.RUNMODAL IN [ACTION::OK,ACTION::Yes,ACTION::LookupOK]) THEN
+        EXIT(FALSE);
+
+      CreateNewAdvPlanEntry.GETRECORD(TempAdvancePlanningEntry);
+
+      IF TempAdvancePlanningEntry."Source No." = '' THEN
+        EXIT(FALSE);
+
+      LastAdvancePlanningEntry.LOCKTABLE;
+      IF LastAdvancePlanningEntry.FINDLAST THEN;
+
+      AdvancePlanningEntry.INIT;
+      AdvancePlanningEntry."Entry No." := LastAdvancePlanningEntry."Entry No." + 1;
+      AdvancePlanningEntry.VALIDATE("Source Type",TempAdvancePlanningEntry."Source Type");
+      AdvancePlanningEntry.VALIDATE("Source No.",TempAdvancePlanningEntries."Source No.");
+      AdvancePlanningEntry.INSERT(TRUE);
+
+      AdvancePlanningEntry.VALIDATE("Planing Type",AdvancePlanningEntry."Planing Type"::Advance);
+      AdvancePlanningEntry.VALIDATE("Date of Invoice",TempAdvancePlanningEntry."Date of Invoice");
+
+      AdvancePlanningEntry.VALIDATE("Adv. Amount",TempAdvancePlanningEntry."Adv. Amount");
+
+      AdvancePlanningEntry.Description := TempAdvancePlanningEntry.Description;
+      AdvancePlanningEntry."Description 2" := TempAdvancePlanningEntry."Description 2";
+
+      AdvancePlanningEntry.FromAdvancePlanningEntryToAdvancePlanningEntry(TempAdvancePlanningEntry,TRUE);
+
+      AdvancePlanningEntry.MODIFY(TRUE);
+      COMMIT;
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE _Subscriber@50000();
+    BEGIN
+    END;
+
+    [EventSubscriber(Codeunit,6085706,OnBeforeShowAfterRegister)]
+    LOCAL PROCEDURE ShowAdvanceDocInsteadRegularOnePurchRegisterOnBeforeShowAfterRegister@50001(VAR Document@50000 : Record 6085590;VAR Handled@50001 : Boolean);
+    VAR
+      PurchCrMemoHeader@50002 : Record 124;
+      PurchHeader@50003 : Record 38;
+      PurchInvHeader@50004 : Record 122;
+    BEGIN
+      IF NOT GetDocumentIsAdvanceDocument(Document) THEN
+        EXIT;
+
+      IF PurchHeader.GET(Document."Created Doc. Subtype",Document."Created Doc. No.") THEN BEGIN
+        IF NOT PurchHeader.Advance THEN
+          EXIT;
+        IF PurchHeader."Document Type" = PurchHeader."Document Type"::"Credit Memo" THEN
+          // START KVS001.stw
+          // PAGE.RUNMODAL(PAGE::"Purch.Advance Credit Memo",PurchHeader)
+          PAGE.RUNMODAL(PAGE::"CDC Purch. Cr. Memo With Image",PurchHeader)
+          // STOP KVS001.stw
+        ELSE
+          // START KVS001.stw
+          // PAGE.RUNMODAL(PAGE::"Purch.Advance Invoice",PurchHeader);
+          PAGE.RUNMODAL(PAGE::"CDC Purch. Invoice With Image",PurchHeader);
+          // STOP KVS001.stw
+
+        Handled := TRUE;
+      END ELSE
+        IF PurchHeader."Document Type" = PurchHeader."Document Type"::"Credit Memo" THEN BEGIN
+          PurchCrMemoHeader.SETRANGE("Pre-Assigned No.",Document."Created Doc. No.");
+          PurchCrMemoHeader.SETRANGE(Advance,TRUE);
+          IF PurchCrMemoHeader.FINDFIRST THEN BEGIN
+            PAGE.RUNMODAL(PAGE::"Posted Purchase Adv.Cr.Memo",PurchCrMemoHeader);
+            Handled := TRUE;
+          END;
+        END ELSE BEGIN
+          PurchInvHeader.SETRANGE("Pre-Assigned No.",Document."Created Doc. No.");
+          PurchInvHeader.SETRANGE(Advance,TRUE);
+          IF PurchInvHeader.FINDFIRST THEN BEGIN
+            PAGE.RUNMODAL(PAGE::"Posted Purchase Adv. Invoice",PurchInvHeader);
+            Handled := TRUE;
+          END;
+        END;
+    END;
+
+    [EventSubscriber(Codeunit,6085703,OnBeforeCalculateDueDate)]
+    LOCAL PROCEDURE AutoFillAdvanceDocTypePurchFullCaptureOnBeforeCalculateDueDate@50016(VAR Document@50000 : Record 6085590;VAR Handled@50001 : Boolean);
+    VAR
+      Field@50002 : Record 6085580;
+      CaptureMgt@50003 : Codeunit 6085576;
+    BEGIN
+      IF NOT Field.GET(Document."Template No.",Field.Type::Header,GetAdvanceDocTypeFieldCode) THEN
+        EXIT;
+
+      IF CaptureMgt.GetText(Document,Field.Type::Header,Field.Code,0) = '' THEN
+        FillAdvanceDocTypeByDefault(Document,Field);
+    END;
+
+    [EventSubscriber(Codeunit,6085709,OnBeforeAutoMatchEnabled)]
+    LOCAL PROCEDURE SupressAutoMatchForAdvanceDocumentsPurchDocMgtOnBeforeAutoMatchEnabled@50015(VAR Document@50000 : Record 6085590;VAR Result@50001 : Boolean;VAR IsHandled@50002 : Boolean);
+    BEGIN
+      IF NOT GetDocumentIsAdvanceDocument(Document) THEN
+        EXIT;
+
+      IsHandled := TRUE;
+      Result := FALSE;
+    END;
+
+    [EventSubscriber(Codeunit,6085705,OnBeforeValidateAmtAccounts)]
+    LOCAL PROCEDURE SupressAccountCheckForAdvanceDocumentsPurchDocValidateOnBeforeValidateAmtAccounts@50017(VAR Document@50000 : Record 6085590;Template@50001 : Record 6085579;VAR IsValid@50002 : Boolean;VAR IsHandled@50003 : Boolean);
+    BEGIN
+      IF NOT GetDocumentIsAdvanceDocument(Document) THEN
+        EXIT;
+
+      // Supress Account check
+      IsHandled := TRUE;
+      IsValid := TRUE;
+
+      // Delete unwanted comments
+      DeleteDCCommentByText(Document."No.",NoLinesFoundTxt);
+    END;
+
+    [EventSubscriber(Page,6085702,OnOpenPageEvent)]
+    LOCAL PROCEDURE ForbidOrderMatchForAdvanceDocumentsPurchShowMatchOnBeforeOpenPurchInvoiceMatch@50018(VAR Rec@50000 : Record 6085590);
+    BEGIN
+      IF NOT GetDocumentIsAdvanceDocument(Rec) THEN
+        EXIT;
+
+      ERROR(NoOrderMatchAllowedErr);
+    END;
+
+    [EventSubscriber(Page,6085704,OnOpenPageEvent)]
+    LOCAL PROCEDURE ForbidOrderMatchForAdvanceDocumentsPurchShowMatchOnBeforeOpenPurchCrMemoMatch@50020(VAR Rec@50000 : Record 6085590);
+    BEGIN
+      IF NOT GetDocumentIsAdvanceDocument(Rec) THEN
+        EXIT;
+
+      ERROR(NoOrderMatchAllowedErr);
+    END;
+
+    [EventSubscriber(Codeunit,6085575,OnBeforeRunLineCaptureCodeunit)]
+    LOCAL PROCEDURE SupressLineCapturingForAdvanceDocumentsCaptureEngineOnBeforeRunLineCaptureCodeunit@50019(VAR Document@50000 : Record 6085590;VAR Handled@50001 : Boolean);
+    VAR
+      DocCategory@50002 : Record 6085575;
+    BEGIN
+      IF NOT DocCategory.GET(Document."Document Category Code") THEN
+        EXIT;
+      IF DocCategory."Destination Header Table No." <> DATABASE::"Purchase Header" THEN
+        EXIT;
+      IF NOT GetDocumentIsAdvanceDocument(Document) THEN
+        EXIT;
+      Handled := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,6085706,OnBeforeRegisterDocument)]
+    LOCAL PROCEDURE SelectAdvPlanningEntriesOrApplyToInvoiceNoPurchRegisterOnBeforeRegisterDocument@50021(VAR Document@50000 : Record 6085590);
+    VAR
+      FieldRule@50001 : Record 6085583;
+      PurchDocMgt@50002 : Codeunit 6085709;
+    BEGIN
+      CLEAR(MarkedAdvancePlanningEntries);
+      TempAdvancePlanningEntries.RESET;
+      TempAdvancePlanningEntries.DELETEALL(FALSE);
+
+      IF NOT GetDocumentIsAdvanceDocument(Document) THEN
+        EXIT;
+
+      IF PurchDocMgt.GetIsInvoice(Document) THEN
+        SelectAdvPlanningEntriesForAdvanceDocument(Document)
+      ELSE
+        SelectApplyToInvoiceNoForAdvanceCreditMemo(Document);
+    END;
+
+    [EventSubscriber(Codeunit,6085706,OnBeforeCreateWithoutMatchCreateLinesByHeaderAmounts2)]
+    LOCAL PROCEDURE CreatePurchaseLinesForAdvanceDocumentPurchRegisterOnBeforeCreateWithoutMatchCreateLinesByHeaderAmounts@50022(VAR Document@50000 : Record 6085590;VAR PurchaseHeader@50001 : Record 38;PurchaserCode@50002 : Code[20];VAR IsHandled@50003 : Boolean);
+    VAR
+      FieldRule@50004 : Record 6085583;
+    BEGIN
+      IF NOT GetDocumentIsAdvanceDocument(Document) THEN
+        EXIT;
+
+      IF PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::"Credit Memo" THEN
+        CreatePurchaseLinesFromAdvPlanningEntries(PurchaseHeader,Document."Template No.")
+      ELSE
+        CreatePurchaseLinesFromAdvInvoiceLines(Document,PurchaseHeader);
+
+      IsHandled := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,6085706,OnBeforePurchHeaderInsert)]
+    LOCAL PROCEDURE SetAdvanceFieldsOnBeforePurchHeaderInsert@50013(Document@50000 : Record 6085590;VAR PurchHeader@50001 : Record 38);
+    BEGIN
+      IF NOT GetDocumentIsAdvanceDocument(Document) THEN
+        EXIT;
+
+      PurchHeader.VALIDATE(Advance,TRUE);
+      IF PurchHeader."Document Type" = PurchHeader."Document Type"::Invoice THEN BEGIN
+        PurchHeader.VALIDATE("Advance Document Type",PurchHeader."Advance Document Type"::AdvInvoice);
+      END ELSE BEGIN
+        PurchHeader.VALIDATE("Advance Document Type",PurchHeader."Advance Document Type"::"AdvCredit Memo");
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2023-10-06  stw  HOER99-1763  Created
+      001 2023-10-19  stw  HOER99-1763  open DC Pages with PDF instead of Advance Pages
+                                        Fill Job No.
+    }
+    END.
+  }
+}
+

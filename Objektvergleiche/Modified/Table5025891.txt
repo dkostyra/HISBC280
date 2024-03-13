@@ -1,0 +1,2091 @@
+OBJECT Table 5025891 HR Cockpit
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.02.23;
+    Time=16:49:24;
+    Version List=PSA14.00.30,HIS14.01,KVS14.24;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 13=rim,
+                TableData 23=rim,
+                TableData 91=rim,
+                TableData 156=rim,
+                TableData 160=rim,
+                TableData 209=rim,
+                TableData 237=rim,
+                TableData 288=rim,
+                TableData 349=rim,
+                TableData 352=rim,
+                TableData 5200=rim,
+                TableData 2000000120=rim;
+    OnInsert=BEGIN
+               GetSetups;
+
+               IF "Employee No." = '' THEN BEGIN
+                 // START KVS001.stw
+                 IF HideInsertConfirm THEN BEGIN
+                   InsertWithoutConfirm;
+                 END ELSE BEGIN
+                   IF "Employee Type" = "Employee Type"::Internal THEN BEGIN  // HIS240.DAKO++
+                 // STOP KVS001.STW
+                     // START PSA003.stw
+                     IF CONFIRM(C_PSA_CreateUserQst,FALSE) THEN BEGIN
+                     // STOP PSA003.stw
+                       Type := Type::New;
+                       // START KVS001.STW
+                       CheckSAPInterfaceActive;
+                       // STOP KVS001.STW
+                       HRSetup.TESTFIELD("Employee Nos.");
+                       NoSeriesMgt.InitSeries(HRSetup."Employee Nos.",xRec."No. Series",0D,"Employee No.","No. Series");
+                       InitNewEmployee;
+                       InsertDimensionValueRecord;
+                       // START KVS001.stw
+                       CheckSAPInterfaceActive;
+                       // STOP KVS001.stw
+                     // START PSA003.stw
+                     END ELSE BEGIN
+                       VALIDATE("Employee No.",ChooseEmployee);
+                     END;
+                     // STOP PSA003.stw
+                 // START KVS001.stw
+                   END;
+                 END;
+                 // STOP KVS001.stw
+               END;
+
+               "Record Creation Date" := TODAY;
+               "Record Creation UserID" := USERID;
+             END;
+
+    OnModify=BEGIN
+               IF "Employee Creation Date" <> 0D THEN BEGIN
+                 IF Type = Type::New THEN BEGIN
+                   Type := Type::Update;
+                 END;
+               END;
+             END;
+
+    OnDelete=BEGIN
+               DimMgt.DeleteDefaultDim(DATABASE::"HR Cockpit","Employee No.");
+             END;
+
+    OnRename=BEGIN
+               ERROR(C_PSA_NoRenameErr);
+             END;
+
+    CaptionML=[DEU=Personalcockpit;
+               ENU=HR Cockpit];
+    LookupPageID=Page5026205;
+    DrillDownPageID=Page5026205;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Employee No.        ;Code20        ;TableRelation=IF (Employee Type=CONST(Internal)) Employee
+                                                                 ELSE IF (Employee Type=CONST(External)) Resource;
+                                                   OnValidate=VAR
+                                                                EmployeeLoc@5025850 : Record 5200;
+                                                                _KVSV_@50000 : Boolean;
+                                                                ResourceLoc@50001 : Record 156;
+                                                              BEGIN
+                                                                GetSetups;
+
+                                                                // START KVS001.stw
+                                                                CASE "Employee Type" OF
+                                                                  "Employee Type"::Internal:
+                                                                    BEGIN
+                                                                // STOP KVs001.stw
+                                                                      IF EmployeeLoc.GET("Employee No.") THEN BEGIN
+                                                                        Type := Type::Update;
+                                                                        InitExistingEmployee;
+                                                                      END ELSE BEGIN
+                                                                        Type := Type::New;
+                                                                        IF "Employee No." <> xRec."Employee No." THEN BEGIN
+                                                                          NoSeriesMgt.TestManual(HRSetup."Employee Nos.");
+                                                                          "No. Series" := '';
+                                                                        END;
+                                                                        InitNewEmployee;
+                                                                        InsertDimensionValueRecord;
+                                                                      END;
+                                                                // START KVS001.stw
+                                                                    END;
+                                                                  "Employee Type"::External:
+                                                                    BEGIN
+                                                                      IF ResourceLoc.GET("Employee No.") THEN BEGIN
+                                                                        InitExistingEmployee;
+                                                                      END ELSE BEGIN
+                                                                        Type := Type::New;
+                                                                        CheckSAPInterfaceActive;
+                                                                        IF "Employee No." <> xRec."Employee No." THEN BEGIN
+                                                                          NoSeriesMgt.TestManual(HRSetup."Employee Nos.");
+                                                                          "No. Series" := '';
+                                                                        END;
+                                                                        InitNewEmployee;
+                                                                        InsertDimensionValueRecord;
+                                                                      END;
+                                                                    END;
+                                                                  ELSE BEGIN
+                                                                    FIELDERROR("Employee Type");
+                                                                  END;
+                                                                END;
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Mitarbeiternr.;
+                                                              ENU=Employee No.];
+                                                   Description=KVS: Changed Tablerelation }
+    { 9   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Neuanlage,énderung;
+                                                                    ENU=New,Update];
+                                                   OptionString=New,Update;
+                                                   Editable=No }
+    { 10  ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   OnValidate=BEGIN
+                                                                IF Type = Type::New THEN BEGIN
+                                                                  IF "Salesperson Code" <> '' THEN BEGIN
+                                                                    IF NOT TestSPName THEN BEGIN
+                                                                      "Salesperson Code" := '';
+                                                                      "Create SalesPerson" := TRUE;
+                                                                      EXIT;
+                                                                    END;
+                                                                    "Create SalesPerson" := FALSE;
+                                                                  END ELSE BEGIN
+                                                                    "Create SalesPerson" := TRUE;
+                                                                  END;
+                                                                END ELSE BEGIN
+                                                                  IF ("Salesperson Code" = '') AND
+                                                                     (xRec."Salesperson Code" <> '')
+                                                                  THEN BEGIN
+                                                                    IF NOT CONFIRM(C_PSA_ConnectionLossQst,FALSE) THEN BEGIN
+                                                                      "Salesperson Code" := xRec."Salesperson Code";
+                                                                    END;
+                                                                  END ELSE BEGIN
+                                                                    IF "Salesperson Code" <> '' THEN BEGIN
+                                                                      IF NOT TestSPName THEN BEGIN
+                                                                        "Salesperson Code" := xRec."Salesperson Code";
+                                                                      END;
+                                                                    END;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=VerkÑufercode;
+                                                              ENU=Salesperson Code];
+                                                   NotBlank=Yes;
+                                                   Description=PSA020.stw }
+    { 11  ;   ;Abbreviation        ;Code10        ;OnValidate=VAR
+                                                                EmployeeLoc@5025850 : Record 5200;
+                                                              BEGIN
+                                                                IF Abbreviation <> '' THEN BEGIN
+                                                                  EmployeeLoc.RESET;
+                                                                  EmployeeLoc.SETCURRENTKEY("Search Name");
+                                                                  EmployeeLoc.SETFILTER("No.",'<>%1',"Employee No.");
+                                                                  EmployeeLoc.SETRANGE("Search Name",Abbreviation);
+                                                                  IF EmployeeLoc.FINDFIRST THEN BEGIN
+                                                                    ERROR(C_PSA_AbbreviationAlreadyUsedErr,FIELDCAPTION(Abbreviation),EmployeeLoc.TABLECAPTION,EmployeeLoc."No.");
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=KÅrzel;
+                                                              ENU=Abbreviation] }
+    { 12  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
+                                                              ENU=County] }
+    { 13  ;   ;Sex                 ;Option        ;CaptionML=[DEU=Geschlecht;
+                                                              ENU=Sex];
+                                                   OptionCaptionML=[DEU=" ,Weiblich,MÑnnlich";
+                                                                    ENU=" ,Female,Male"];
+                                                   OptionString=[ ,Female,Male] }
+    { 14  ;   ;First Name          ;Text50        ;OnValidate=BEGIN
+                                                                ChangeNameInDim;
+                                                              END;
+
+                                                   CaptionML=[DEU=Vorname;
+                                                              ENU=First Name] }
+    { 15  ;   ;Last Name           ;Text50        ;OnValidate=BEGIN
+                                                                ChangeNameInDim;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nachname;
+                                                              ENU=Last Name] }
+    { 17  ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
+                                                              ENU=Address] }
+    { 18  ;   ;Post Code           ;Code20        ;TableRelation="Post Code";
+                                                   OnValidate=VAR
+                                                                PostCodeLoc@5025850 : Record 225;
+                                                              BEGIN
+                                                                PostCodeLoc.ValidatePostCode(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=PLZ-Code;
+                                                              ENU=Post Code] }
+    { 19  ;   ;City                ;Text30        ;OnValidate=VAR
+                                                                PostCodeLoc@5025850 : Record 225;
+                                                              BEGIN
+                                                                PostCodeLoc.ValidateCity(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
+                                                              END;
+
+                                                   CaptionML=[DEU=Ort;
+                                                              ENU=City] }
+    { 20  ;   ;E-Mail Business     ;Text80        ;OnValidate=BEGIN
+                                                                //start psa012.mr
+                                                                "Authentication Email O365" := "E-Mail Business";
+                                                                //stop psa012.mr
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
+                                                   CaptionML=[DEU=E-Mail GeschÑftlich;
+                                                              ENU=E-Mail Business] }
+    { 21  ;   ;E-Mail Privat       ;Text80        ;ExtendedDatatype=E-Mail;
+                                                   CaptionML=[DEU=E-Mail Privat;
+                                                              ENU=E-Mail Privat] }
+    { 22  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=LÑnder-/Regionscode;
+                                                              ENU=Country/Region Code] }
+    { 23  ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
+                                                              ENU=Address 2] }
+    { 30  ;   ;Phone No. Business  ;Text30        ;ExtendedDatatype=Phone No.;
+                                                   CaptionML=[DEU=Telefonnr. GeschÑftlich;
+                                                              ENU=Phone No. Business] }
+    { 31  ;   ;Phone No. Privat    ;Text30        ;ExtendedDatatype=Phone No.;
+                                                   CaptionML=[DEU=Telefonnr. Privat;
+                                                              ENU=Phone No. Privat] }
+    { 32  ;   ;Mobile Phone No.    ;Text30        ;ExtendedDatatype=Phone No.;
+                                                   CaptionML=[DEU=Mobiltelefonnr.;
+                                                              ENU=Mobile Phone No.] }
+    { 37  ;   ;Birth Date          ;Date          ;CaptionML=[DEU=Geburtsdatum;
+                                                              ENU=Birth Date] }
+    { 39  ;   ;Employment Date     ;Date          ;OnValidate=BEGIN
+                                                                // START PSA021.stw
+                                                                "Starting Date Capacity" := "Employment Date";
+                                                                // STOP PSA021.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=Anstellungsdatum;
+                                                              ENU=Employment Date] }
+    { 50  ;   ;Job Title           ;Text30        ;CaptionML=[DEU=Funktion;
+                                                              ENU=Job Title] }
+    { 51  ;   ;Trainee             ;Boolean       ;CaptionML=[DEU=Azubi;
+                                                              ENU=Trainee] }
+    { 52  ;   ;Project Manager     ;Boolean       ;CaptionML=[DEU=Projektleiter;
+                                                              ENU=Project Manager] }
+    { 53  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Description=PSA024 Length Corrected;
+                                                   Editable=No }
+    { 75  ;   ;Show in Planning Board;Boolean     ;CaptionML=[DEU=In Plantafel anzeigen;
+                                                              ENU=Show in Planning Board] }
+    { 80  ;   ;Bank Name           ;Text100       ;CaptionML=[DEU=Bank Name;
+                                                              ENU=Bank Name];
+                                                   Description=CRK }
+    { 81  ;   ;Bank Branch No.     ;Text20        ;CaptionML=[DEU=BLZ;
+                                                              ENU=Bank Branch No.];
+                                                   Description=CRK }
+    { 82  ;   ;Bank Account No.    ;Text34        ;CaptionML=[DEU=Bankkontonummer;
+                                                              ENU=Bank Account No.];
+                                                   Description=CRK }
+    { 83  ;   ;IBAN                ;Code50        ;OnValidate=VAR
+                                                                CompanyInfoLoc@5025850 : Record 79;
+                                                              BEGIN
+                                                                CompanyInfoLoc.CheckIBAN(IBAN);
+                                                              END;
+
+                                                   CaptionML=[DEU=IBAN;
+                                                              ENU=IBAN];
+                                                   Description=CRK }
+    { 84  ;   ;SWIFT Code          ;Code20        ;CaptionML=[DEU=SWIFT-Code;
+                                                              ENU=SWIFT Code];
+                                                   Description=CRK }
+    { 90  ;   ;Create Resource     ;Boolean       ;InitValue=Yes;
+                                                   OnValidate=BEGIN
+                                                                IF "Create Resource" THEN BEGIN
+                                                                  //HIS240.DAKO++
+                                                                  TESTFIELD("Employee Type","Employee Type"::Internal);
+                                                                  //HIS240.DAKO--
+                                                                  // START KVS001.stw
+                                                                  // "Resource No." := '';
+                                                                  "Resource No." := "Employee No.";
+                                                                  // STOP KVS001.stw
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Ressource errichten;
+                                                              ENU=Create Resource] }
+    { 91  ;   ;Create SalesPerson  ;Boolean       ;InitValue=Yes;
+                                                   OnValidate=BEGIN
+                                                                IF "Create SalesPerson" THEN BEGIN
+                                                                  "Salesperson Code" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=VerkÑufer errichten;
+                                                              ENU=Create Salesperson] }
+    { 92  ;   ;Create Vendor       ;Boolean       ;CaptionML=[DEU=Kreditor errichten;
+                                                              ENU=Create Vendor];
+                                                   Description=CRK }
+    { 93  ;   ;Create TE-Employee  ;Boolean       ;CaptionML=[DEU=RK-Mitarbeiter errichten;
+                                                              ENU=Create TE-Employee];
+                                                   Description=CRK }
+    { 100 ;   ;Last Collect User   ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Letzter Import durch;
+                                                              ENU=Last Collect User];
+                                                   Editable=No }
+    { 101 ;   ;Last Collect Date   ;Date          ;CaptionML=[DEU=Letzter Import am;
+                                                              ENU=Last Collect DateTime];
+                                                   Editable=No }
+    { 102 ;   ;Last Update         ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Letzter Abgleich durch;
+                                                              ENU=Last Update User];
+                                                   Editable=No }
+    { 103 ;   ;Last Update Date    ;Date          ;CaptionML=[DEU=Letzter Abgleich am;
+                                                              ENU=Last Update DateTime];
+                                                   Editable=No }
+    { 105 ;   ;Responsibility Center;Code10       ;TableRelation="Responsibility Center";
+                                                   CaptionML=[DEU=ZustÑndigkeitseinheitencode;
+                                                              ENU=Responsibility Center];
+                                                   Description=CRK }
+    { 110 ;   ;Direct Unit Cost    ;Decimal       ;CaptionML=[DEU=EK-Preis;
+                                                              ENU=Direct Unit Cost];
+                                                   MinValue=0;
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=2 }
+    { 111 ;   ;Unit Price          ;Decimal       ;CaptionML=[DEU=VK-Preis;
+                                                              ENU=Unit Price];
+                                                   MinValue=0;
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=2 }
+    { 115 ;   ;Social Security No. ;Text30        ;CaptionML=[DEU=Soz.-Versicherungsnr.;
+                                                              ENU=Social Security No.] }
+    { 116 ;   ;Authentication Email O365;Text250  ;CaptionML=[DEU=Authentifizierungs-E-Mail O365;
+                                                              ENU=Authentication Email O365] }
+    { 117 ;   ;Base Calendar Code  ;Code10        ;TableRelation="Base Calendar";
+                                                   CaptionML=[DEU=Basiskalendercode;
+                                                              ENU=Base Calendar Code] }
+    { 120 ;   ;Useable in Sales    ;Boolean       ;CaptionML=[DEU=In Verkauf Verwendbar;
+                                                              ENU=Useable in Sales] }
+    { 125 ;   ;Resource Group No.  ;Code20        ;TableRelation="Resource Group";
+                                                   CaptionML=[DEU=Res.-Gruppennr.;
+                                                              ENU=Resource Group No.] }
+    { 150 ;   ;TE-Account Group 1  ;Code20        ;TableRelation="CRK Account Group";
+                                                   CaptionML=[DEU=RK-Abrechnungsgruppe 1;
+                                                              ENU=TE-Account Group 1];
+                                                   Description=CRK }
+    { 151 ;   ;TE-Account Group 2  ;Code20        ;TableRelation="CRK Account Group";
+                                                   CaptionML=[DEU=RK-Abrechnungsgruppe 2;
+                                                              ENU=TE-Account Group 2];
+                                                   Description=CRK }
+    { 155 ;   ;Staff Car           ;Boolean       ;CaptionML=[DEU=Dienstwagen;
+                                                              ENU=Staff Car];
+                                                   Description=CRK }
+    { 156 ;   ;Location Code       ;Code20        ;TableRelation="Travel Cost Location";
+                                                   CaptionML=[DEU=Niederlassungscode;
+                                                              ENU=Location Code];
+                                                   Description=CRK }
+    { 200 ;   ;Record Creation Date;Date          ;CaptionML=[DEU=Datensatz erstellt am;
+                                                              ENU=Record Creation Date];
+                                                   Editable=No }
+    { 201 ;   ;Record Creation UserID;Code50      ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Datensatz erstellt von;
+                                                              ENU=Record Creation UserID];
+                                                   Editable=No }
+    { 210 ;   ;Employee Creation Date;Date        ;CaptionML=[DEU=Mitarbeiter erstellt am;
+                                                              ENU=Employee Creation Date];
+                                                   Editable=No }
+    { 211 ;   ;Employee Creation UserID;Code50    ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Mitarbeiter erstellt von;
+                                                              ENU=Employee Creation UserID];
+                                                   Editable=No }
+    { 231 ;   ;Status              ;Option        ;OnValidate=BEGIN
+                                                                IF Status <> Status::Active THEN BEGIN
+                                                                  Blocked := TRUE;
+                                                                  "Show in Planning Board" := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Aktiv,Inaktiv,Beendet;
+                                                                    ENU=Active,Inactive,Terminated];
+                                                   OptionString=Active,Inactive,Terminated }
+    { 232 ;   ;Inactive Date       ;Date          ;CaptionML=[DEU=Datum InaktivitÑt;
+                                                              ENU=Inactive Date] }
+    { 233 ;   ;Cause of Inactivity Code;Code10    ;TableRelation="Cause of Inactivity";
+                                                   CaptionML=[DEU=Grund InaktivitÑtscode;
+                                                              ENU=Cause of Inactivity Code] }
+    { 234 ;   ;Termination Date    ;Date          ;CaptionML=[DEU=Datum BeschÑftigungsende;
+                                                              ENU=Termination Date] }
+    { 235 ;   ;Grounds for Term. Code;Code10      ;TableRelation="Grounds for Termination";
+                                                   CaptionML=[DEU=Grund BeschÑftigungsendecode;
+                                                              ENU=Grounds for Term. Code] }
+    { 238 ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
+                                                              ENU=Blocked] }
+    { 600 ;   ;Vendor Posting Group;Code20        ;TableRelation="Vendor Posting Group";
+                                                   CaptionML=[DEU=Kreditorenbuchungsgruppe;
+                                                              ENU=Vendor Posting Group];
+                                                   Description=CRK }
+    { 601 ;   ;Payment Terms Code  ;Code10        ;TableRelation="Payment Terms";
+                                                   CaptionML=[DEU=Zlg.-Bedingungscode;
+                                                              ENU=Payment Terms Code];
+                                                   Description=CRK }
+    { 602 ;   ;Payment Method Code ;Code10        ;TableRelation="Payment Method";
+                                                   CaptionML=[DEU=Zahlungsformcode;
+                                                              ENU=Payment Method Code];
+                                                   Description=CRK }
+    { 603 ;   ;Application Method  ;Option        ;CaptionML=[DEU=Ausgleichsmethode;
+                                                              ENU=Application Method];
+                                                   OptionCaptionML=[DEU=Offener Posten,Saldomethode;
+                                                                    ENU=Manual,Apply to Oldest];
+                                                   OptionString=Manual,Apply to Oldest;
+                                                   Description=CRK }
+    { 604 ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
+                                                   OnValidate=VAR
+                                                                GenBusPostingGrpLoc@5025850 : Record 250;
+                                                              BEGIN
+                                                                IF xRec."Gen. Bus. Posting Group" <> "Gen. Bus. Posting Group" THEN BEGIN
+                                                                  IF GenBusPostingGrpLoc.ValidateVatBusPostingGroup(GenBusPostingGrpLoc,"Gen. Bus. Posting Group") THEN BEGIN
+                                                                    VALIDATE("VAT Bus. Posting Group",GenBusPostingGrpLoc."Def. VAT Bus. Posting Group");
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=GeschÑftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group];
+                                                   Description=CRK }
+    { 605 ;   ;No. Series Vendor   ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie Kreditor;
+                                                              ENU=No. Series Vendor];
+                                                   Description=CRK }
+    { 606 ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
+                                                   CaptionML=[DEU=MwSt.-GeschÑftsbuchungsgruppe;
+                                                              ENU=VAT Bus. Posting Group];
+                                                   Description=CRK }
+    { 630 ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
+                                                   CaptionML=[DEU=Produktbuchungsgruppe;
+                                                              ENU=Gen. Prod. Posting Group] }
+    { 700 ;   ;Working Hour Template;Code10       ;TableRelation="PSA Work-Hour Template";
+                                                   CaptionML=[DEU=Arbeitszeitvorlage;
+                                                              ENU=Working hour template] }
+    { 701 ;   ;Create Capacity     ;Boolean       ;OnValidate=BEGIN
+                                                                // START PSA021.stw
+                                                                IF "Create Capacity" THEN BEGIN
+                                                                  TESTFIELD("Working Hour Template");
+                                                                  TESTFIELD("Base Calendar Code");
+                                                                END;
+                                                                // STOP PSA021.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=Erzeuge KapazitÑt;
+                                                              ENU=Create Capacity] }
+    { 702 ;   ;Starting Date Capacity;Date        ;CaptionML=[DEU=Startdatum KapazitÑt;
+                                                              ENU=Starting Date Capacity] }
+    { 703 ;   ;Ending Date Capacity;Date          ;CaptionML=[DEU=Enddatum KapazitÑt;
+                                                              ENU=Ending Date Capacity] }
+    { 705 ;   ;Product Commission Code;Code10     ;TableRelation="Product Commission Group";
+                                                   CaptionML=[DEU=Produktprovisionsgruppe;
+                                                              ENU=Product Commission Code] }
+    { 800 ;   ;State No.           ;Option        ;CaptionML=[DEU=Region;
+                                                              ENU=State No.];
+                                                   OptionCaptionML=[DEU=" ,RLP,NRW,N-SAC,B-WöR,BAY,HES,SAAR,HAMB,BREM,S-HOL,BER,BRAND,SACHS,S-ANH,M-POM,THöR,INDIV1,INDIV2,INDIV3,INDIV4,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50";
+                                                                    ENU=" ,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50"];
+                                                   OptionString=[ ,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50];
+                                                   Description=TV }
+    { 801 ;   ;Group No. 1         ;Code30        ;TableRelation=Org-Form/T WHERE (Org-Form Type=CONST(Group 1));
+                                                   CaptionML=[DEU=Gruppennr. 1;
+                                                              ENU=Group No. 1];
+                                                   Description=TV }
+    { 802 ;   ;Time Object No.     ;Code10        ;TableRelation="Time Object/T";
+                                                   CaptionML=[DEU=Zeitobjektnr.;
+                                                              ENU=Time Object No.];
+                                                   Description=TV }
+    { 805 ;   ;Std. Vac. Entitlem. Days;Decimal   ;CaptionML=[DEU=Tarifurlaub Anspruch Tage;
+                                                              ENU=Std. Vac. Entitlem. Days];
+                                                   Description=TV }
+    { 806 ;   ;Vacation Expired Days;Decimal      ;OnValidate=BEGIN
+                                                                // HIS.DAKO++
+                                                                IF "Vacation Expired Days" > 0 THEN
+                                                                  "Vacation Expired Days" := "Vacation Expired Days" * (-1);
+                                                                // HIS.DAKO--
+                                                              END;
+
+                                                   CaptionML=[DEU=Urlaub verfallen Tage;
+                                                              ENU=Vacation Expired Days];
+                                                   Description=TV }
+    { 810 ;   ;Organization Value from 1;Code30   ;TableRelation=Org-Form/T;
+                                                   CaptionML=[DEU=Organisationswert von 1;
+                                                              ENU=Organization Value from 1];
+                                                   Description=TV }
+    { 811 ;   ;Organization Value to 1;Code30     ;TableRelation=Org-Form/T;
+                                                   CaptionML=[DEU=Organisationswert bis 1;
+                                                              ENU=Organization Value to 1];
+                                                   Description=TV }
+    { 820 ;   ;Superior No. 1      ;Code20        ;TableRelation=Employee/T;
+                                                   CaptionML=[DEU=Vorgesetztennr. 1;
+                                                              ENU=Superior No. 1];
+                                                   Description=TV }
+    { 830 ;   ;Superior No. 2      ;Code20        ;TableRelation=Employee/T;
+                                                   CaptionML=[DEU=Vorgesetztennr. 2;
+                                                              ENU=Superior No. 2];
+                                                   Description=TV }
+    { 900 ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnValidate=VAR
+                                                                UserMgt@5025850 : Codeunit 418;
+                                                              BEGIN
+                                                                UserMgt.ValidateUserID("User ID");
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              UserMgt@5025850 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID];
+                                                   NotBlank=Yes }
+    { 1000;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.];
+                                                   Description=CRK }
+    { 1001;   ;Resource No.        ;Code20        ;TableRelation=IF (Employee Type=CONST(Internal)) Resource WHERE (Type=FILTER(Person))
+                                                                 ELSE IF (Employee Type=CONST(External)) Resource WHERE (Type=FILTER(Extern));
+                                                   OnValidate=VAR
+                                                                ResLoc@5025850 : Record 156;
+                                                              BEGIN
+                                                                IF Type = Type::New THEN BEGIN
+                                                                  IF "Resource No." <> '' THEN BEGIN
+                                                                    IF NOT TestResName THEN BEGIN
+                                                                      "Resource No." := '';
+                                                                      "Create Resource" := TRUE;
+                                                                      EXIT;
+                                                                    END;
+                                                                    "Create Resource" := FALSE;
+                                                                    ResLoc.GET("Resource No.");
+                                                                    FillFieldsFromResource(ResLoc);
+                                                                  END ELSE BEGIN
+                                                                    "Create Resource" := TRUE;
+                                                                  END;
+                                                                END ELSE BEGIN
+                                                                  IF ("Resource No." = '') AND
+                                                                     (xRec."Resource No." <> '')
+                                                                  THEN BEGIN
+                                                                    IF NOT CONFIRM(C_PSA_ConnectionLossQst,FALSE) THEN BEGIN
+                                                                      "Resource No." := xRec."Resource No.";
+                                                                    END;
+                                                                  END ELSE BEGIN
+                                                                    IF "Resource No." <> '' THEN BEGIN
+                                                                      IF NOT TestResName THEN BEGIN
+                                                                        "Resource No." := xRec."Resource No.";
+                                                                      END;
+                                                                    END;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Ressourcennr.;
+                                                              ENU=Resource No.];
+                                                   Description=KVS: Changed Tablerelation }
+    { 1002;   ;TE Employee No.     ;Code20        ;TableRelation="CRK Employee";
+                                                   OnValidate=VAR
+                                                                CRKEmployeeLoc@5025850 : Record 5050250;
+                                                              BEGIN
+                                                                // START PSA029.stw
+                                                                IF ("TE Employee No." <> '') AND
+                                                                   NOT "Create TE-Employee"
+                                                                THEN BEGIN
+                                                                  CRKEmployeeLoc.GET("TE Employee No.");
+                                                                END;
+                                                                // STOP PSA029.stw
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=RK-Mitarbeiter Nr.;
+                                                              ENU=TE-Employee No.];
+                                                   Description=CRK }
+    { 1003;   ;TV Employee No.     ;Code20        ;TableRelation=Employee/T;
+                                                   CaptionML=[DEU=TempVision Mitarbeiter Nr.;
+                                                              ENU=TempVision Employee No.];
+                                                   Description=TV }
+    { 50000;  ;Create aWF Employee ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=AgWkfl. Mitarbeiter errichten;
+                                                              ENU=Create aWF Employee];
+                                                   Description=KVS001.stw }
+    { 50001;  ;aWF Employee No.    ;Code50        ;TableRelation="aWF - Employee";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=AgWkfl. Mitarbeiternr.;
+                                                              ENU=aWF Employee No.];
+                                                   Description=KVS001.stw }
+    { 50002;  ;Company Location Code;Code20       ;TableRelation="Company Location";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Firmenstandortcode;
+                                                              ENU=Company Location Code];
+                                                   Description=KVS001.stw }
+    { 50010;  ;Vendor Background Release;Boolean  ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Kreditor freigeben;
+                                                              ENU=Vendor Background Release];
+                                                   Description=HIS011.DAKO }
+    { 50100;  ;Employee Type       ;Option        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Mitarbeiter Typ;
+                                                              ENU=Employee Type];
+                                                   OptionCaptionML=[DEU=Intern,Extern;
+                                                                    ENU=Internal,External];
+                                                   OptionString=Internal,External;
+                                                   Description=HIS240.DAKO }
+    { 50110;  ;Administration Project No.;Code20  ;TableRelation=Job.No.;
+                                                   OnValidate=VAR
+                                                                rJob@50000 : Record 167;
+                                                                rRespCenter@50001 : Record 5714;
+                                                              BEGIN
+                                                                // HIS.DAKO++
+                                                                IF rJob.GET("Administration Project No.") THEN
+                                                                  IF rRespCenter.GET(rJob."Responsibility Center") THEN BEGIN
+                                                                    ValidateShortcutDimCode(1,rRespCenter."Global Dimension 1 Code");
+                                                                  END;
+                                                                // HIS.DAKO--
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Verwaltungsprojekt Nr.;
+                                                              ENU=Administration Project No.];
+                                                   Description=HIS.DAKO }
+    { 50111;  ;E-Mail Purchaser/Salespers.;Text100;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=E-Mail Ein-/VerkÑufer;
+                                                              ENU=E-Mail Purchaser/Salespers.];
+                                                   Description=HIS.DAKO }
+    { 50610;  ;Effort Type Code    ;Code20        ;TableRelation="Effort Type";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Leistungsartencode;
+                                                              ENU=Effort Type Code];
+                                                   Description=KVS001.stw }
+  }
+  KEYS
+  {
+    {    ;Employee No.                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      ResSetup@5025850 : Record 314;
+      HRSetup@5025851 : Record 5218;
+      CreateHRSetup@5025852 : Record 5025890;
+      GLSetup@5025908 : Record 98;
+      EmployeeResUpdate@5025856 : Codeunit 5200;
+      NoSeriesMgt@5025857 : Codeunit 396;
+      DimMgt@5025858 : Codeunit 408;
+      C_PSA_NoRenameErr@5025859 : TextConst 'DEU=Sie dÅrfen den Datensatz nicht unbenennen.;ENU=Renaming is not allowed.';
+      C_PSA_SetupMissingErr@5025860 : TextConst 'DEU=In %2 wurde noch kein Datensatz fÅr USER-ID "%1" angelegt. Es existiert auch kein allgemein gÅltiger Einrichtungssatz.;ENU=No Entry for USER-ID %1 in %2 existing. No general setting exists, too.';
+      C_PSA_DeleteRecordSuccessQst@5025861 : TextConst 'DEU=Daten fÅr Mitarbeiter "%1 %2" wurden erfolgreich Åbertragen. Mîchten Sie den Datensatz lîschen?;ENU=Data for Employee %1 %2 had been successfully processed. Do you want to delete this Record?';
+      C_PSA_RecExistsErr@5025866 : TextConst 'DEU=%1 existiert bereits in der Tabelle "%2".;ENU=%1 already exists in Table %2.';
+      C_PSA_TemplateMissingErr@5025868 : TextConst 'DEU=%1 wurde nicht definiert. Dies muss im Modul Projekte zuerst eingerichtet werden.;ENU=%1 isn''t defined. This has to be defined in the job module.';
+      C_PSA_NameChangeQst@5025878 : TextConst 'DEU=Der %1 weicht vom Name des Mitarbeiters ab. Der %1 wird mit dem Mitarbeitername Åberschrieben. Wollen Sie die Auswahl beibehalten?;ENU=%1 is different to the employee name. The employee name will be used as %1. Do you want to go on with your selection?';
+      C_PSA_SalesPersonNameQst@5025879 : TextConst 'DEU=VerkÑufername;ENU=Salesperson name';
+      C_PSA_ResourceNameQst@5025882 : TextConst 'DEU=Ressourcenname;ENU=Resource name';
+      C_PSA_ConnectionLossQst@5025884 : TextConst 'DEU=Durch das Lîschen des Feldes wird der referenzierte Datensatz nicht mehr aktualisiert. Mit dem Datenabgleich wird die Verbindung dauerhaft getrennt. Sind Sie sicher, dass Sie das so wollen?;ENU=If you delete this field the corresponding data will not be updated any more. The connection will be deleted with the data update function. Are you sure to do so?';
+      C_PSA_NoEmployeeDimErr@5025886 : TextConst '@@@=%1 Dimension Code;DEU=FÅr diesen Mitarbeiter wurde kein Dimensionswert der Dimension %1 definiert.;ENU=No Dimension Value defined for this employee in Dimension %1.';
+      C_PSA_UserSetupResNotConsistentErr@5025888 : TextConst 'DEU=In der Benutzereinrichtung zum Mitarbeiter ist eine falsche Ressource (%1) definiert.;ENU=Wrong resource (%1) defined in user setup to this employee.';
+      C_PSA_EnterFieldErr@5025889 : TextConst 'DEU=Bitte %1 angeben.;ENU=Enter %1.';
+      C_PSA_DimMissingEmpMsg@5025891 : TextConst 'DEU=Mitarbeiter;ENU=Employee';
+      C_PSA_DimMissingErr@5025869 : TextConst 'DEU=In der Standardimension-Tabelle existiert kein Datensatz fÅr %3, Nr. "%1", Dimensionscode "%2".;ENU=Missing Default Dimension for %3, No. %1, Dimensioncode %2.';
+      C_PSA_DimMustBeUniqueErr@5025894 : TextConst 'DEU=Dimension %1 wurde fÅr andere Mitarbeiter vergeben. Dies darf nicht vorkommen, bitte ÅberprÅfen Sie die Standarddimensionen (Tabellen-ID: %2, Dimensionswert: %3).;ENU=Dimension %1 has been defined for other Employees. This is not allowed. Please check the default dimensions (Table-ID: %2, Dimensionsvalue: %3).';
+      C_PSA_StartUpdateQst@5025895 : TextConst 'DEU=Mîchten Sie die Daten in den Tabellen abgleichen lassen?;ENU=Do you want to transfer the data into the tables?';
+      C_PSA_CancellationErr@5025896 : TextConst 'DEU=Abbruch durch User.;ENU=Stopped by User.';
+      C_PSA_FieldEmptyQst@5025897 : TextConst 'DEU=Sie haben das Feld: "%1" leer gelassen. Wollen Sie die Daten trotzdem abgleichen lassen?;ENU=Field %1 is empty. Update the Data anyway?';
+      C_PSA_UserSetupNotUniqueErr@5025898 : TextConst 'DEU=Es sind %1 Benutzereinrichtungen vorhanden. Bitte zuerst dafÅr sorgen dass genau 1 Benutzereinrichtung mit dem Mitarbeiter verknÅpft ist.;ENU=%1 User Setups are available. Please ensure that 1 User Setup is available to this Employee.';
+      PSADimMgt@5025854 : Codeunit 5025947;
+      ShowWarningArr@5025899 : ARRAY [4] OF Boolean;
+      C_PSA_JobTimeJournalMsg@5025900 : TextConst 'DEU=Hinweis: In %2 konnte kein oder mehr als 1 ZEIT-BuchBlatt fÅr Mitarbeiter "%1" gefunden werden. Bitte prÅfen und die Beschreibung Ñndern. Falls erforderlich  den Datensatz manuell anlegen.;ENU=Info: There is no or more then 1 Time Journal Batch Name in %2 for employee %1 existing. Please check manually. Please create a Time Journal Batch Name for the employee, if necessary.';
+      C_PSA_BatchNameUsedErr@5025901 : TextConst 'DEU=Es existiert bereits %1 %2 %3 fÅr %4 %5. Bitte prÅfen, ob %6 geÑndert werden muss, oder das Buchblatt umbenennen.;ENU=%1 %2 %3 already exists for %4 %5. Please change either %6 or rename the journal batch.';
+      C_PSA_JobJournalMsg@5025902 : TextConst 'DEU=Hinweis: In %2 konnte kein oder mehr als 1 PROJEKT-BuchBlatt fÅr Mitarbeiter "%1" gefunden werden. Bitte prÅfen und die Beschreibung Ñndern. Falls erforderlich den Datensatz manuell anlegen.;ENU=Info: No Batch Name existing for %1 in %2. Please check manually. Please create a Batch Name if necessary.';
+      C_PSA_SalesPersonWarningMsg@5025903 : TextConst 'DEU=Es wurde kein VerkÑufer-/EinkÑufer-Code auf dem Mitarbeiterstamm hinterlegt und deswegen kann kein Datensatz in %1 gefunden werden. Bitte manuell ÅberprÅfen und notfalls korrigieren.;ENU=There is no Salesperson defined for the employee (on the employee card), so no %1 can be found. Please check manually.';
+      C_PSA_MissingRecordMsg@5025904 : TextConst 'DEU=In %2 konnte kein Datensatz fÅr Code %1 gefunden werden. Bitte manuell ÅberprÅfen und notfalls korrigieren.;ENU=%1 can''t be found in %2. Please check manually.';
+      C_PSA_AbbreviationAlreadyUsedErr@5025905 : TextConst 'DEU=%1 wird bereits in %2 %3 verwendet.;ENU=%1 is already used in %2 %3.';
+      C_PSA_CreateUserQst@5025893 : TextConst 'DEU=Wollen Sie einen neuen Mitarbeiter anlegen?;ENU=Do you want to create a new employee?';
+      C_PSA_ChooseEmployee@5025906 : TextConst 'DEU=Bitte Mitarbeiter auswÑhlen.;ENU=Please choose Employee.';
+      HasGotSetups@5025853 : Boolean;
+      _KVS_@50000 : Boolean;
+      C_KVS_NotAllowedToInsertRec@50001 : TextConst 'DEU=Sie dÅrfen keine neuen DatensÑtze angelegen, da die SAP Schnittstelle aktiv ist.;ENU=You cannot insert records because the SAP interface is active.';
+
+    PROCEDURE AssistEdit@5025850(HRCockpitPar@5025850 : Record 5025891) : Boolean;
+    VAR
+      HRCockpitLoc@5025851 : Record 5025891;
+    BEGIN
+      GetSetups;
+      WITH HRCockpitLoc DO BEGIN
+        HRCockpitLoc := Rec;
+        // START KVS001.stw
+        CASE "Employee Type" OF
+          "Employee Type"::Internal:
+            BEGIN
+        // STOP KVS001.stw
+              HRSetup.TESTFIELD("Employee Nos.");
+              IF NoSeriesMgt.SelectSeries(HRSetup."Employee Nos.",HRCockpitPar."No. Series","No. Series") THEN BEGIN
+                HRSetup.TESTFIELD("Employee Nos.");
+                NoSeriesMgt.SetSeries("Employee No.");
+                Rec := HRCockpitLoc;
+                EXIT(TRUE);
+              END;
+        // START KVS001.stw
+            END;
+          "Employee Type"::External:
+            BEGIN
+              ResSetup.TESTFIELD("Resource Nos.");
+              IF NoSeriesMgt.SelectSeries(ResSetup."Resource Nos.",ResSetup."Resource Nos.","No. Series") THEN BEGIN
+                NoSeriesMgt.SetSeries("Employee No.");
+                Rec := HRCockpitLoc;
+                EXIT(TRUE);
+              END;
+            END;
+          ELSE BEGIN
+            FIELDERROR("Employee Type");
+          END;
+        END;
+        // STOP KVS001.stw
+      END;
+    END;
+
+    LOCAL PROCEDURE GetSetups@5025851();
+    BEGIN
+      IF HasGotSetups THEN BEGIN
+        EXIT;
+      END;
+      IF NOT CreateHRSetup.GET(USERID) THEN BEGIN
+        IF NOT CreateHRSetup.GET('') THEN BEGIN
+          ERROR(C_PSA_SetupMissingErr,USERID,CreateHRSetup.TABLECAPTION);
+        END;
+      END;
+      HRSetup.GET;
+      ResSetup.GET;
+      // START PSA018.stw
+      GLSetup.GET;
+      // STOP PSA018.stw
+      HasGotSetups := TRUE;
+    END;
+
+    [External]
+    PROCEDURE GetFullName@5025854(MaxLengthPar@5025850 : Integer) ret : Text;
+    BEGIN
+      GetSetups;
+      CASE CreateHRSetup."Name Format" OF
+        CreateHRSetup."Name Format"::"First Last Name":
+          BEGIN
+            ret := "First Name" + ' ' + "Last Name";
+            IF (MaxLengthPar <> 0) AND
+               (STRLEN(ret) > MaxLengthPar)
+            THEN BEGIN
+              ret := DELSTR("First Name",2) + '. ' + "Last Name";
+            END;
+          END;
+        CreateHRSetup."Name Format"::"Last First Name":
+          BEGIN
+            ret := "Last Name" + ', ' + "First Name";
+            IF (MaxLengthPar <> 0) AND
+               (STRLEN(ret) > MaxLengthPar)
+            THEN BEGIN
+              ret := "Last Name" + ', ' + DELSTR("First Name",2) + '.';
+            END;
+          END;
+        ELSE BEGIN
+          CreateHRSetup.FIELDERROR("Name Format");
+        END;
+      END;
+      IF MaxLengthPar <> 0 THEN BEGIN
+        ret := DELSTR(ret,MaxLengthPar + 1);
+      END;
+      EXIT(ret);
+    END;
+
+    LOCAL PROCEDURE _InitDataF_@5025855();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE InitNewEmployee@5025856();
+    BEGIN
+      "Gen. Prod. Posting Group" := CreateHRSetup."Gen. Prod. Posting Group";
+
+      // START PSA026.stw
+      OnInitNewEmployee(Rec,CreateHRSetup);
+      // STOP PSA026.stw
+    END;
+
+    PROCEDURE InitExistingEmployee@5025857();
+    VAR
+      EmployeeLoc@5025850 : Record 5200;
+      ResourceLoc@5025851 : Record 156;
+      UserSetupLoc@5025852 : Record 91;
+      OldRecLoc@5025854 : Record 5025891;
+      UserLoc@5025853 : Record 2000000120;
+      SalesPurchPersLoc@50000 : Record 13;
+    BEGIN
+      GetSetups;
+
+      IF "Employee No." = '' THEN BEGIN
+        ERROR(C_PSA_EnterFieldErr,FIELDCAPTION("Employee No."));
+      END;
+
+      IF HRSetup."Dimension Integration" <> '' THEN BEGIN
+        CheckEmployeeDimension;
+      END;
+
+      OldRecLoc := Rec;
+      INIT;
+      "Record Creation Date" := OldRecLoc."Record Creation Date";
+      "Record Creation UserID" := OldRecLoc."Record Creation UserID";
+      "Employee Creation Date" := OldRecLoc."Employee Creation Date";
+      "Employee Creation UserID" := OldRecLoc."Employee Creation UserID";
+      "Create Resource" := FALSE;
+      "Create SalesPerson" := FALSE;
+
+      // HIS240.DAKO++
+      "Employee Type" := OldRecLoc."Employee Type";
+
+      IF "Employee Type" = "Employee Type"::Internal THEN BEGIN
+      //HIS240.DAKO--
+        EmployeeLoc.GET("Employee No.");
+        Type := Type::Update;
+      //HIS240.DAKO++
+      // HIS.DAKO++
+        IF ResourceLoc.GET("Employee No.") THEN BEGIN
+          "Resource No." := ResourceLoc."No.";
+      // HIS.DAKO--
+          IF "Vendor No." = '' THEN
+            VALIDATE("Vendor No.", ResourceLoc."Vendor No.");
+        // HIS.DAKO++
+        END ELSE BEGIN
+          IF ResourceLoc.GET(EmployeeLoc."Resource No.") THEN
+            "Resource No." := EmployeeLoc."Resource No.";
+          IF "Vendor No." = '' THEN
+            VALIDATE("Vendor No.", ResourceLoc."Vendor No.");
+        END;
+        // HIS.DAKO--
+      END ELSE BEGIN
+        ResourceLoc.GET("Employee No.");
+        "Resource No." := ResourceLoc."No.";
+        IF ResourceLoc."Vendor No." <> '' THEN
+          VALIDATE("Vendor No.",ResourceLoc."Vendor No.");
+        IF "Vendor No." <> '' THEN
+          Type := Type::Update;
+      END;
+      // HIS240.DAKO--
+
+      UserSetupLoc.RESET;
+      // HIS240.DAKO++
+      CASE "Employee Type" OF
+        "Employee Type"::Internal:
+          BEGIN
+      // HIS240.DAKO--
+            UserSetupLoc.SETRANGE("Employee No.","Employee No.");
+      // HIS240.DAKO++
+          END;
+        "Employee Type"::External:
+          BEGIN
+            UserSetupLoc.SETRANGE("Resource No.","Employee No.");
+          END;
+        ELSE BEGIN
+          FIELDERROR("Employee Type");
+        END;
+      END;
+      // HIS240.DAKO--
+      IF UserSetupLoc.COUNT <> 1 THEN BEGIN
+        ERROR(C_PSA_UserSetupNotUniqueErr,UserSetupLoc.COUNT);
+      END;
+      UserSetupLoc.FINDFIRST;
+      "User ID" := UserSetupLoc."User ID";
+      //start psa012.mr
+      UserLoc.SETRANGE("User Name","User ID");
+      IF UserLoc.FINDFIRST THEN BEGIN
+        "Authentication Email O365" := UserLoc."Authentication Email";
+      END;
+      //stop psa012.mr
+
+      // Which Master Data Records exist?
+      // Resource
+      {
+      // HIS240.DAKO++
+      CASE "Employee Type" OF
+        "Employee Type"::Internal:
+          BEGIN
+      // HIS240.DAKO--
+            IF EmployeeLoc."Resource No." <> '' THEN BEGIN
+              ResourceLoc.GET(EmployeeLoc."Resource No.");
+              "Resource No." := ResourceLoc."No.";
+            END ELSE BEGIN
+              ResourceLoc.INIT;
+              "Resource No." := '';
+            END;
+      // HIS240.DAKO++
+          END;
+        "Employee Type"::External:
+          BEGIN
+            ResourceLoc.GET("Employee No.");
+            "Resource No." := ResourceLoc."No.";
+          END;
+        ELSE BEGIN
+          FIELDERROR("Employee Type");
+        END;
+      END;
+      // HIS240.DAKO--
+      }
+      // Salesperson
+      "Salesperson Code" := UserSetupLoc."Salespers./Purch. Code";
+      // HIS.DAKO++
+      IF SalesPurchPersLoc.GET("Salesperson Code") THEN
+        "E-Mail Purchaser/Salespers." := SalesPurchPersLoc."E-Mail";
+      // HIS240.DAKO++
+      IF "Employee Type" = "Employee Type"::Internal THEN
+      // HIS240.DAKO
+        IF "Salesperson Code" = '' THEN BEGIN
+          "Salesperson Code" := EmployeeLoc."Salespers./Purch. Code";
+        END;
+
+      IF (ResourceLoc."No." <> '') AND
+         (UserSetupLoc."Resource No." <> ResourceLoc."No.")
+      THEN BEGIN
+        ERROR(C_PSA_UserSetupResNotConsistentErr,UserSetupLoc."Resource No.");
+      END;
+
+      // HIS240.DAKO++
+      IF "Employee Type" = "Employee Type"::Internal THEN
+      // HIS240.DAKO--
+        FillFieldsFromEmployee;
+      FillFieldsFromResource(ResourceLoc);
+
+      "Last Collect User" := USERID;
+      "Last Collect Date" := TODAY;
+
+      // HIS240.DAKO++
+      IF "Employee Type" = "Employee Type"::Internal THEN
+      // HIS240.DAKO
+        CopyDefaultDim(DATABASE::Employee,"Employee No.",DATABASE::"HR Cockpit","Employee No.")
+      // HIS240.DAKO++
+      ELSE
+        CopyDefaultDim(DATABASE::Resource,"Resource No.",DATABASE::"HR Cockpit","Employee No.");
+      // HIS240.DAKO
+
+      "Project Manager" := ExistsJobJnlBatch;
+
+      // START PSA026.stw
+      OnInitExistingEmployee(Rec,CreateHRSetup);
+      // STOP PSA026.stw
+    END;
+
+    LOCAL PROCEDURE FillFieldsFromEmployee@5025858();
+    VAR
+      EmployeePar@5025850 : Record 5200;
+    BEGIN
+      EmployeePar.GET("Employee No.");
+      // START PSA024.stw
+      Abbreviation := COPYSTR(EmployeePar."Search Name",1,MAXSTRLEN(Abbreviation));
+      // STOP PSA024.stw
+      "Birth Date" := EmployeePar."Birth Date";
+      Sex := EmployeePar.Gender;
+      "First Name" := EmployeePar."First Name";
+      "Last Name" := EmployeePar."Last Name";
+      Address := EmployeePar.Address;
+      "Address 2" := EmployeePar."Address 2";
+      "Post Code" := EmployeePar."Post Code";
+      City := EmployeePar.City;
+      County := EmployeePar.County;
+      "Country/Region Code" := EmployeePar."Country/Region Code";
+      "E-Mail Business" := EmployeePar."Company E-Mail";
+      "E-Mail Privat" := EmployeePar."E-Mail";
+      "Phone No. Business" := EmployeePar.Extension;
+      "Phone No. Privat" := EmployeePar."Phone No.";
+      "Mobile Phone No." := EmployeePar."Mobile Phone No.";
+      "Job Title" := EmployeePar."Job Title";
+      Status := EmployeePar.Status;
+      "Employment Date" := EmployeePar."Employment Date";
+      "Inactive Date" := EmployeePar."Inactive Date";
+      "Cause of Inactivity Code" := EmployeePar."Cause of Inactivity Code";
+      "Termination Date" := EmployeePar."Termination Date";
+      "Grounds for Term. Code" := EmployeePar."Grounds for Term. Code";
+      "Social Security No." := EmployeePar."Social Security No.";
+      // START PSA018.stw
+      OnFillFieldsFromEmployee(Rec,EmployeePar);
+      // STOP PSA018.stw
+    END;
+
+    LOCAL PROCEDURE FillFieldsFromResource@5025859(ResourcePar@5025850 : Record 156);
+    BEGIN
+      Blocked := ResourcePar.Blocked;
+      "Show in Planning Board" := ResourcePar."Use in Resource Planning";
+      "Resource Group No." := ResourcePar."Resource Group No.";
+      "Gen. Prod. Posting Group" := ResourcePar."Gen. Prod. Posting Group";
+      "Base Calendar Code" := ResourcePar."Base Calendar Code";
+      "Useable in Sales" := ResourcePar."Useable in Sales";
+      "Product Commission Code" := ResourcePar."Product Comm. Grp. Code";
+      "Working Hour Template" := ResourcePar."Working Hour Template";
+      "Direct Unit Cost" := ResourcePar."Direct Unit Cost";
+      "Unit Price" := ResourcePar."Unit Price";
+      // START PSA025.stw
+      IF "E-Mail Business" = '' THEN BEGIN
+        "E-Mail Business" := ResourcePar."E-Mail";
+      END;
+      // STOP PSA025.stw
+      // START PSA018.stw
+      OnFillFieldsFromResource(Rec,ResourcePar);
+      // STOP PSA018.stw
+    END;
+
+    LOCAL PROCEDURE TestResName@5025860() : Boolean;
+    VAR
+      ResLoc@5025850 : Record 156;
+    BEGIN
+      ResLoc.GET("Resource No.");
+      IF ResLoc.Name <> GetFullName(MAXSTRLEN(ResLoc.Name)) THEN BEGIN
+        EXIT(CONFIRM(C_PSA_NameChangeQst,FALSE,C_PSA_ResourceNameQst));
+      END;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE TestSPName@5025861() : Boolean;
+    VAR
+      SPLoc@5025850 : Record 13;
+    BEGIN
+      SPLoc.GET("Salesperson Code");
+      IF SPLoc.Name <> GetFullName(MAXSTRLEN(SPLoc.Name)) THEN BEGIN
+        EXIT(CONFIRM(C_PSA_NameChangeQst,FALSE,C_PSA_SalesPersonNameQst));
+      END;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE _DimensionF_@5025862();
+    BEGIN
+    END;
+
+    [External]
+    PROCEDURE ShowDimensions@5025863();
+    VAR
+      DefDimLoc@5025850 : Record 352;
+    BEGIN
+      DefDimLoc.RESET;
+      DefDimLoc.SETRANGE("Table ID",DATABASE::"HR Cockpit");
+      DefDimLoc.SETRANGE("No.","Employee No.");
+      PAGE.RUNMODAL(PAGE::"Default Dimensions",DefDimLoc);
+    END;
+
+    [External]
+    PROCEDURE ValidateShortcutDimCode@5025864(FieldNumber@5025850 : Integer;VAR ShortcutDimCode@5025851 : Code[20]);
+    BEGIN
+      DimMgt.ValidateDimValueCode(FieldNumber,ShortcutDimCode);
+      DimMgt.SaveDefaultDim(DATABASE::"HR Cockpit","Employee No.",FieldNumber,ShortcutDimCode);
+      MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE LookupShortcutDimCode@5025865(FieldNumber@5025850 : Integer;VAR ShortcutDimCode@5025851 : Code[20]);
+    BEGIN
+      DimMgt.LookupDimValueCode(FieldNumber,ShortcutDimCode);
+      ValidateShortcutDimCode(FieldNumber,ShortcutDimCode);
+    END;
+
+    [External]
+    PROCEDURE ShowShortcutDimCode@5025866(VAR ShortcutDimCode@5025850 : ARRAY [8] OF Code[20]);
+    BEGIN
+      // START PSA030.stw
+      PSADimMgt.ShowAllDefaultDim(DATABASE::"HR Cockpit","Employee No.",ShortcutDimCode);
+      // STOP PSA030.stw
+    END;
+
+    LOCAL PROCEDURE InsertDimensionValueRecord@5025867();
+    VAR
+      DimensionValueLoc@5025850 : Record 349;
+      DefaultDimensionLoc@5025851 : Record 352;
+    BEGIN
+      // Create Automatic Dimensions
+      GetSetups;
+      IF HRSetup."Dimension Integration" = '' THEN BEGIN
+        EXIT;
+      END;
+
+      DimensionValueLoc.INIT;
+      DimensionValueLoc.VALIDATE("Dimension Code",HRSetup."Dimension Integration");
+      DimensionValueLoc.VALIDATE(Code,"Employee No.");
+      DimensionValueLoc.Name := GetFullName(MAXSTRLEN(DimensionValueLoc.Name));
+      DimensionValueLoc.INSERT(TRUE);
+
+      IF DefaultDimensionLoc.GET(DATABASE::"HR Cockpit","Employee No.",HRSetup."Dimension Integration") THEN BEGIN
+        DefaultDimensionLoc.DELETE(FALSE);
+      END;
+      DefaultDimensionLoc.INIT;
+      DefaultDimensionLoc."Table ID" := DATABASE::"HR Cockpit";
+      DefaultDimensionLoc."No." := "Employee No.";
+      DefaultDimensionLoc."Dimension Code" := HRSetup."Dimension Integration";
+      DefaultDimensionLoc."Dimension Value Code" := "Employee No.";
+      DefaultDimensionLoc."Value Posting" := DefaultDimensionLoc."Value Posting"::"Same Code";
+      DefaultDimensionLoc.INSERT(FALSE);
+    END;
+
+    LOCAL PROCEDURE ChangeNameInDim@5025868();
+    VAR
+      DimensionValueLoc@5025850 : Record 349;
+    BEGIN
+      GetSetups;
+      IF HRSetup."Dimension Integration" = '' THEN BEGIN
+        EXIT;
+      END;
+
+      IF DimensionValueLoc.GET(HRSetup."Dimension Integration","Employee No.") THEN BEGIN
+        DimensionValueLoc.Name := GetFullName(MAXSTRLEN(DimensionValueLoc.Name));
+        DimensionValueLoc.MODIFY(FALSE);
+      END;
+    END;
+
+    [External]
+    PROCEDURE CopyDefaultDim@5025869(SourceTablePar@5025850 : Integer;SourceNoPar@5025851 : Code[20];TargetTablePar@5025852 : Integer;TargetNoPar@5025853 : Code[20]);
+    VAR
+      SourceDefDimLoc@5025854 : Record 352;
+      TargetDefDimLoc@5025855 : Record 352;
+    BEGIN
+      SourceDefDimLoc.RESET;
+      SourceDefDimLoc.SETRANGE("Table ID",SourceTablePar);
+      SourceDefDimLoc.SETRANGE("No.",SourceNoPar);
+      IF NOT SourceDefDimLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        EXIT;
+      END;
+
+      REPEAT
+        IF TargetDefDimLoc.GET(TargetTablePar,TargetNoPar,SourceDefDimLoc."Dimension Code") THEN BEGIN
+          TargetDefDimLoc."Dimension Value Code" := SourceDefDimLoc."Dimension Value Code";
+          TargetDefDimLoc."Value Posting" := SourceDefDimLoc."Value Posting"; // ?
+          TargetDefDimLoc.MODIFY(FALSE);
+        END ELSE BEGIN
+          TargetDefDimLoc.INIT;
+          TargetDefDimLoc := SourceDefDimLoc;
+          TargetDefDimLoc."Table ID" := TargetTablePar;
+          TargetDefDimLoc."No." := TargetNoPar;
+          TargetDefDimLoc.INSERT(FALSE);
+        END;
+      UNTIL SourceDefDimLoc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CheckEmployeeDimension@5025870();
+    VAR
+      DefaultDimensionLoc@5025850 : Record 352;
+    BEGIN
+      GetSetups;
+      IF HRSetup."Dimension Integration" = '' THEN BEGIN
+        EXIT;
+      END;
+      IF NOT DefaultDimensionLoc.GET(DATABASE::Employee,"Employee No.",HRSetup."Dimension Integration") THEN BEGIN
+        ERROR(C_PSA_NoEmployeeDimErr,HRSetup."Dimension Integration");
+      END;
+
+      DefaultDimensionLoc.RESET;
+      DefaultDimensionLoc.SETRANGE("Table ID",DATABASE::Employee);
+      DefaultDimensionLoc.SETFILTER("No.",'<>%1',"Employee No.");
+      DefaultDimensionLoc.SETRANGE("Dimension Code",HRSetup."Dimension Integration");
+      DefaultDimensionLoc.SETRANGE("Dimension Value Code","Employee No.");
+      IF NOT DefaultDimensionLoc.ISEMPTY THEN BEGIN
+        ERROR(C_PSA_DimMustBeUniqueErr,HRSetup."Dimension Integration",DATABASE::Employee,"Employee No.");
+      END;
+      DefaultDimensionLoc.SETRANGE("No.");
+      IF DefaultDimensionLoc.ISEMPTY THEN BEGIN
+        ERROR(C_PSA_DimMissingErr,"Employee No.",HRSetup."Dimension Integration",C_PSA_DimMissingEmpMsg);
+      END;
+
+      OnCheckEmployeeDimension(Rec);
+    END;
+
+    [External]
+    PROCEDURE FillGlobalDims@5025914(VAR GlobDim1CodeVar@5025850 : Code[20];VAR GlobDim2CodeVar@5025851 : Code[20]);
+    BEGIN
+      // START PSA018.stw
+      FillGlobalDim(GLSetup."Global Dimension 1 Code",GlobDim1CodeVar);
+      FillGlobalDim(GLSetup."Global Dimension 2 Code",GlobDim2CodeVar);
+      // STOP PSA018.stw
+    END;
+
+    LOCAL PROCEDURE FillGlobalDim@5025915(DimCodePar@5025850 : Code[20];VAR GlobDimValueCodeVar@5025851 : Code[20]);
+    VAR
+      DefaultDimensionLoc@5025852 : Record 352;
+    BEGIN
+      // START PSA018.stw
+      GlobDimValueCodeVar := '';
+      IF DimCodePar <> '' THEN BEGIN
+        IF DefaultDimensionLoc.GET(DATABASE::"HR Cockpit","Employee No.",DimCodePar) THEN BEGIN
+          GlobDimValueCodeVar := DefaultDimensionLoc."Dimension Value Code";
+        END;
+      END;
+      // STOP PSA018.stw
+    END;
+
+    LOCAL PROCEDURE CheckEmptyField@5025872(ContentPar@5025850 : Text;FieldCaptionPar@5025851 : Text);
+    BEGIN
+      IF NOT (ContentPar IN ['','0']) THEN BEGIN
+        EXIT;
+      END;
+      // START KVS001.stw
+      IF NOT HideInsertConfirm THEN BEGIN
+      // STOP KVS001.stw
+        IF NOT CONFIRM(STRSUBSTNO(C_PSA_FieldEmptyQst,FieldCaptionPar),FALSE) THEN BEGIN
+          ERROR(C_PSA_CancellationErr);
+        END;
+      // START KVS001.stw
+      END;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE CheckNecessaryFields@5025873();
+    VAR
+      HandledLoc@5025850 : Boolean;
+    BEGIN
+      OnBeforeCheckNecessaryFields(Rec,HandledLoc);
+      IF HandledLoc THEN BEGIN
+        OnCheckNecessaryFields(Rec);
+        EXIT;
+      END;
+
+      // Register 1 General
+      TESTFIELD("Employee No.");
+      // HIS240.DAKO++
+      IF "Employee Type" = "Employee Type"::Internal THEN
+      // HIS240.DAKO--
+        TESTFIELD("User ID");
+      TESTFIELD(Abbreviation);
+      // HIS240.DAKO++
+      IF "Employee Type" = "Employee Type"::Internal THEN
+      // HIS240.DAKO--
+        TESTFIELD(Sex);
+      TESTFIELD("First Name");
+      TESTFIELD("Last Name");
+      TESTFIELD(Address);
+      TESTFIELD("Post Code");
+      TESTFIELD(City);
+
+      // Register 2 Communication
+      TESTFIELD("Phone No. Business");
+      // Entfernt aus DatenschutzgrÅnden
+      // HIS240.DAKO++
+      //IF "Employee Type" = "Employee Type"::Internal THEN BEGIN
+      // HIS240.DAKO--
+      //  CheckEmptyField(FORMAT("Phone No. Privat"),FIELDCAPTION("Phone No. Privat"));
+      // HIS240.DAKO++
+      //END;
+      // HIS240.DAKO--
+      CheckEmptyField(FORMAT("Mobile Phone No."),FIELDCAPTION("Mobile Phone No."));
+      TESTFIELD("E-Mail Business");
+      // HIS240.DAKO++
+      //IF "Employee Type" = "Employee Type"::Internal THEN BEGIN
+      // HIS240.DAKO--
+      //  CheckEmptyField(FORMAT("E-Mail Privat"),FIELDCAPTION("E-Mail Privat"));
+      // HIS240.DAKO++
+      //END;
+      // HIS240.DAKO--
+
+      // Register 3 Employee
+      // HIS240.DAKO++
+      IF "Employee Type" = "Employee Type"::Internal THEN BEGIN
+      // HIS240.DAKO--
+        CheckEmptyField(FORMAT("Job Title"),FIELDCAPTION("Job Title"));
+        TESTFIELD("Employment Date");
+      // HIS240.DAKO++
+      END;
+      // HIS240.DAKO--
+      // Register 4 Administration
+
+      // Register 5 Resource
+      //start psa028.mr
+      IF CreateHRSetup."Res. Prices Mandatory" THEN BEGIN
+        TESTFIELD("Direct Unit Cost");
+        TESTFIELD("Unit Price");
+      END;
+      //stop psa028.mr
+      TESTFIELD("Gen. Prod. Posting Group");
+
+      // START PSA021.stw
+      IF "Create Capacity" THEN BEGIN
+        TESTFIELD("Working Hour Template");
+        TESTFIELD("Base Calendar Code");
+        TESTFIELD("Starting Date Capacity");
+        TESTFIELD("Ending Date Capacity");
+      END;
+      // STOP PSA021.stw
+
+      // START PSA026.stw
+      OnCheckNecessaryFields(Rec);
+      // STOP PSA026.stw
+    END;
+
+    LOCAL PROCEDURE _Misc_@5025874();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CheckExistingEmployee@5025876();
+    VAR
+      EmployeeLoc@5025850 : Record 5200;
+    BEGIN
+      IF EmployeeLoc.GET("Employee No.") THEN BEGIN
+        ERROR(C_PSA_RecExistsErr,"Employee No.",EmployeeLoc.TABLECAPTION);
+      END;
+    END;
+
+    LOCAL PROCEDURE _Process_@5025877();
+    BEGIN
+    END;
+
+    PROCEDURE TransferData@5025878();
+    BEGIN
+      UpsertTables;
+    END;
+
+    LOCAL PROCEDURE UpsertTables@5025879();
+    VAR
+      EmployeeLoc@5025850 : Record 5200;
+      ConfirmedLoc@5025851 : Boolean;
+    BEGIN
+      GetSetups;
+
+      // START PSA033.stw
+      OnBeforeUpsertTables(Rec,CreateHRSetup);
+      // STOP PSA033.stw
+
+      CheckNecessaryFields;
+
+      IF Type = Type::New THEN BEGIN
+        CheckExistingEmployee;
+      END ELSE BEGIN
+        // START KVS001.stw
+        IF NOT HideInsertConfirm THEN BEGIN
+        // STOP KVS001.stw
+          IF NOT CONFIRM(STRSUBSTNO(C_PSA_StartUpdateQst),FALSE) THEN BEGIN
+            ERROR(C_PSA_CancellationErr);
+          END;
+        // START KVS001.stw
+        END;
+        // STOP KVS001.stw
+        CLEAR(ShowWarningArr);
+      END;
+
+      UpsertSalesPerson;
+      UpsertResource;
+      // HIS240.DAKO++
+      IF "Employee Type" = "Employee Type"::Internal THEN
+      // HIS240.DAKO--
+        UpsertEmployee(EmployeeLoc);
+      UpsertUserSetup;
+
+      UpsertJobTimeJnlBatch;
+      UpsertJobJnlBatch;
+
+      // START PSA026.stw
+      OnUpsertData(Rec,EmployeeLoc);
+      // STOP PSA026.stw
+      //UpsertResource;  // HIS.DAKO Moved
+      IF Type = Type::New THEN BEGIN
+        "Employee Creation Date" := TODAY;
+        "Employee Creation UserID" := USERID;
+      END ELSE BEGIN
+        "Last Update" := USERID;
+        "Last Update Date" := TODAY;
+      END;
+      MODIFY(FALSE);
+
+      IF Type = Type::Update THEN BEGIN
+        ShowWarnings(EmployeeLoc);
+      END;
+
+      COMMIT;
+
+      // START PSA026.stw
+      OnUpsertDataAfterCommit(Rec,EmployeeLoc);
+      // STOP PSA026.stw
+
+      // START PSA031.stw
+      ConfirmedLoc := HandleConfirm;
+
+      IF ConfirmedLoc THEN BEGIN
+      // STOP PSA031.stw
+        DELETE(TRUE);
+      END ELSE BEGIN
+        Type := Type::Update;
+        "Create Resource" := FALSE;
+        "Create SalesPerson" := FALSE;
+        // START PSA026.stw
+        OnAfterCreatedButNotDeletedRecords(Rec);
+        // STOP PSA026.stw
+      END;
+    END;
+
+    LOCAL PROCEDURE ShowWarnings@5025880(EmployeePar@5025850 : Record 5200);
+    VAR
+      SalespersonLoc@5025851 : Record 13;
+      JobJournalBatchLoc@5025852 : Record 237;
+      JobTimeJournalBatchLoc@5025853 : Record 5025851;
+    BEGIN
+      IF ShowWarningArr[1] THEN BEGIN
+        MESSAGE(C_PSA_MissingRecordMsg,EmployeePar."Salespers./Purch. Code",SalespersonLoc.TABLECAPTION);
+      END;
+      IF ShowWarningArr[2] THEN BEGIN
+        MESSAGE(C_PSA_SalesPersonWarningMsg,SalespersonLoc.TABLECAPTION);
+      END;
+      IF ShowWarningArr[3] THEN BEGIN
+        MESSAGE(C_PSA_JobJournalMsg,EmployeePar."No.",JobJournalBatchLoc.TABLECAPTION);
+      END;
+      IF ShowWarningArr[4] THEN BEGIN
+        MESSAGE(C_PSA_JobTimeJournalMsg,EmployeePar."No.",JobTimeJournalBatchLoc.TABLECAPTION);
+      END;
+    END;
+
+    LOCAL PROCEDURE HandleConfirm@5025853() : Boolean;
+    VAR
+      ConfirmedLoc@5025850 : Boolean;
+      HandledLoc@5025851 : Boolean;
+    BEGIN
+      // START PSA031.stw
+      OnBeforeHandleConfirm(Rec,ConfirmedLoc,HandledLoc);
+      IF HandledLoc THEN BEGIN
+        EXIT(ConfirmedLoc);
+      END;
+
+      // START KVS001.stw
+      IF HideInsertConfirm THEN BEGIN
+        EXIT(TRUE);
+      END;
+      //Stop KVS008.LUDU
+
+      EXIT(CONFIRM(C_PSA_DeleteRecordSuccessQst,FALSE,"Employee No.",GetFullName(0)));
+      // STOP PSA031.stw
+    END;
+
+    LOCAL PROCEDURE _JournalBatch_@5025881();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE UpsertJobTimeJnlBatch@5025882();
+    VAR
+      TimeJnlTemplateLoc@5025850 : Record 5025852;
+      JobTimeJournalBatchLoc@5025851 : Record 5025851;
+      ResLoc@5025852 : Record 156;
+    BEGIN
+      IF NOT TimeJnlTemplateLoc.FINDFIRST THEN BEGIN
+        ERROR(C_PSA_TemplateMissingErr,TimeJnlTemplateLoc.TABLECAPTION);
+      END;
+
+      JobTimeJournalBatchLoc.SETRANGE("Journal Template Name",TimeJnlTemplateLoc.Name);
+
+      IF Type = Type::New THEN BEGIN
+        JobTimeJournalBatchLoc.SETRANGE("Res.-No.","Resource No.");
+        IF JobTimeJournalBatchLoc.FINDFIRST THEN BEGIN
+          JobTimeJournalBatchLoc.Description := GetFullName(MAXSTRLEN(JobTimeJournalBatchLoc.Description));
+          JobTimeJournalBatchLoc.MODIFY;
+        END ELSE BEGIN
+          IF JobTimeJournalBatchLoc.GET(TimeJnlTemplateLoc.Name,Abbreviation) THEN BEGIN
+            IF JobTimeJournalBatchLoc."Res.-No." = '' THEN BEGIN
+              JobTimeJournalBatchLoc."Res.-No." := "Resource No.";
+              JobTimeJournalBatchLoc.MODIFY(FALSE);
+            END ELSE BEGIN
+              ERROR(C_PSA_BatchNameUsedErr,
+                JobTimeJournalBatchLoc.TABLECAPTION,TimeJnlTemplateLoc.Name,Abbreviation,
+                ResLoc.TABLECAPTION,JobTimeJournalBatchLoc."Res.-No.",FIELDCAPTION(Abbreviation));
+            END;
+          END ELSE BEGIN
+            JobTimeJournalBatchLoc.INIT;
+            JobTimeJournalBatchLoc.VALIDATE("Journal Template Name",TimeJnlTemplateLoc.Name);
+            JobTimeJournalBatchLoc.VALIDATE("Reason Code",TimeJnlTemplateLoc."Reason Code");
+            JobTimeJournalBatchLoc.Name := Abbreviation;
+            JobTimeJournalBatchLoc.Description := GetFullName(MAXSTRLEN(JobTimeJournalBatchLoc.Description));
+            JobTimeJournalBatchLoc."Res.-No." := "Resource No.";
+            JobTimeJournalBatchLoc.Recurring := FALSE;
+            JobTimeJournalBatchLoc.INSERT(TRUE);
+          END;
+        END;
+      END ELSE BEGIN
+        JobTimeJournalBatchLoc.SETRANGE("Res.-No.","Resource No.");
+        IF JobTimeJournalBatchLoc.COUNT <> 1 THEN BEGIN
+          ShowWarningArr[4] := TRUE;
+        END ELSE BEGIN
+          IF JobTimeJournalBatchLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+            JobTimeJournalBatchLoc.Description := GetFullName(MAXSTRLEN(JobTimeJournalBatchLoc.Description));
+            JobTimeJournalBatchLoc.MODIFY(TRUE);
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpsertJobJnlBatch@5025883();
+    VAR
+      JobJnlTemplateLoc@5025850 : Record 209;
+      JobJournalBatchLoc@5025851 : Record 237;
+      UserLoc@5025852 : Record 2000000120;
+    BEGIN
+      IF NOT "Project Manager" THEN BEGIN
+        EXIT;
+      END;
+      JobJnlTemplateLoc.SETRANGE(Recurring,FALSE);
+      IF NOT JobJnlTemplateLoc.FINDFIRST THEN BEGIN
+        ERROR(C_PSA_TemplateMissingErr,JobJnlTemplateLoc.TABLECAPTION);
+      END;
+      JobJournalBatchLoc.SETRANGE("Journal Template Name",JobJnlTemplateLoc.Name);
+
+      IF Type = Type::New THEN BEGIN
+        JobJournalBatchLoc.SETRANGE("User ID","User ID");
+        IF JobJournalBatchLoc.FINDFIRST THEN BEGIN
+          JobJournalBatchLoc.Description := GetFullName(MAXSTRLEN(JobJournalBatchLoc.Description));
+          JobJournalBatchLoc.MODIFY;
+        END ELSE BEGIN
+          IF JobJournalBatchLoc.GET(JobJnlTemplateLoc.Name,Abbreviation) THEN BEGIN
+            IF JobJournalBatchLoc."User ID" = '' THEN BEGIN
+              JobJournalBatchLoc."User ID" := "User ID";;
+              JobJournalBatchLoc.MODIFY(FALSE);
+            END ELSE BEGIN
+              ERROR(C_PSA_BatchNameUsedErr,
+                JobJournalBatchLoc.TABLECAPTION,JobJnlTemplateLoc.Name,Abbreviation,
+                UserLoc.TABLECAPTION,JobJournalBatchLoc."User ID",FIELDCAPTION(Abbreviation));
+            END;
+          END ELSE BEGIN
+            JobJournalBatchLoc.INIT;
+            JobJournalBatchLoc."Journal Template Name" := JobJnlTemplateLoc.Name;
+            JobJournalBatchLoc."Reason Code" := JobJnlTemplateLoc."Reason Code";
+            JobJournalBatchLoc."No. Series" := JobJnlTemplateLoc."No. Series";
+            JobJournalBatchLoc."Posting No. Series" := JobJnlTemplateLoc."Posting No. Series";
+            JobJournalBatchLoc.Name := Abbreviation;
+            JobJournalBatchLoc.Description := GetFullName(MAXSTRLEN(JobJournalBatchLoc.Description));
+            JobJournalBatchLoc."User ID" := "User ID";
+            JobJournalBatchLoc.INSERT(TRUE);
+          END;
+        END;
+      END ELSE BEGIN
+        JobJournalBatchLoc.SETRANGE("User ID","User ID");
+        IF JobJournalBatchLoc.COUNT <> 1 THEN BEGIN
+          ShowWarningArr[3] := TRUE;
+        END ELSE BEGIN
+          IF JobJournalBatchLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+            JobJournalBatchLoc.Description := GetFullName(MAXSTRLEN(JobJournalBatchLoc.Description));
+            JobJournalBatchLoc.MODIFY(TRUE);
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ExistsJobJnlBatch@5025912() : Boolean;
+    VAR
+      JobJnlTemplateLoc@5025851 : Record 209;
+      JobJournalBatchLoc@5025850 : Record 237;
+    BEGIN
+      JobJnlTemplateLoc.SETRANGE(Recurring,FALSE);
+      IF NOT JobJnlTemplateLoc.FINDFIRST THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      JobJournalBatchLoc.SETRANGE("Journal Template Name",JobJnlTemplateLoc.Name);
+      JobJournalBatchLoc.SETRANGE("User ID","User ID");
+      IF JobJournalBatchLoc.FINDFIRST THEN BEGIN
+        EXIT(TRUE);
+      END;
+      EXIT(JobJournalBatchLoc.GET(JobJnlTemplateLoc.Name,Abbreviation));
+    END;
+
+    LOCAL PROCEDURE _MasterData_@5025884();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE UpsertSalesPerson@5025885();
+    VAR
+      SalespersonLoc@5025850 : Record 13;
+    BEGIN
+      IF Type = Type::New THEN BEGIN
+        IF NOT "Create SalesPerson" AND
+           ("Salesperson Code" = '')
+        THEN BEGIN
+          EXIT;
+        END;
+      END ELSE BEGIN
+        IF "Salesperson Code" = '' THEN BEGIN
+          ShowWarningArr[2] := TRUE;
+          EXIT;
+        END;
+      END;
+
+      IF "Create SalesPerson" THEN BEGIN
+        IF "Salesperson Code" = '' THEN BEGIN
+          SalespersonLoc.INIT;
+          SalespersonLoc.Code := Abbreviation;
+          SalespersonLoc.INSERT(TRUE);
+          "Salesperson Code" := Abbreviation;
+        END ELSE BEGIN
+          SalespersonLoc.GET("Salesperson Code");
+        END;
+      END ELSE BEGIN
+        IF Type = Type::New THEN BEGIN
+          SalespersonLoc.GET("Salesperson Code");
+        END ELSE BEGIN
+          IF NOT SalespersonLoc.GET("Salesperson Code") THEN BEGIN
+            ShowWarningArr[1] := TRUE;
+            EXIT;
+          END;
+        END;
+      END;
+
+      SalespersonLoc.VALIDATE(Name,GetFullName(MAXSTRLEN(SalespersonLoc.Name)));
+      SalespersonLoc.VALIDATE("Job Title","Job Title");
+      SalespersonLoc.VALIDATE("E-Mail","E-Mail Business");
+      SalespersonLoc.VALIDATE("Phone No.","Phone No. Business");
+      SalespersonLoc.VALIDATE("Mobile No.","Mobile Phone No.");
+      // START PSA015.stw
+      // SalespersonLoc."User ID" := "User ID";
+      // STOP PSA015.stw
+      // START PSA018.stw + PSA023.stw
+      OnUpsertSalesPerson(Rec,SalespersonLoc);
+      // STOP PSA018.stw + PSA023.stw
+      SalespersonLoc.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpsertUserSetup@5025887();
+    VAR
+      UserSetupLoc@5025850 : Record 91;
+      UserLoc@5025851 : Record 2000000120;
+    BEGIN
+      // START PSA023.stw
+      IF NOT UserSetupLoc.GET("User ID") THEN BEGIN
+        UserSetupLoc.INIT;
+        UserSetupLoc.VALIDATE("User ID","User ID");
+        UserSetupLoc.INSERT(TRUE);
+      END;
+      UserSetupLoc."Resource No." := "Resource No.";
+      UserSetupLoc."Employee No." := "Employee No.";
+      UserSetupLoc."Salespers./Purch. Code" := "Salesperson Code";
+      // START PSA018.stw
+      OnUpsertUserSetup(Rec,UserSetupLoc);
+      // STOP PSA018.stw
+      UserSetupLoc.MODIFY(TRUE);
+      // STOP PSA023.stw
+
+      //start psa012.mr
+      UserLoc.SETRANGE("User Name","User ID");
+      IF UserLoc.FINDFIRST THEN BEGIN
+        UserLoc."Authentication Email" := "Authentication Email O365";
+        UserLoc.MODIFY;
+      END;
+      //stop psa012.mr
+    END;
+
+    LOCAL PROCEDURE UpsertResource@5025889();
+    VAR
+      ResourceLoc@5025850 : Record 156;
+    BEGIN
+      IF Type = Type::New THEN BEGIN
+        IF NOT "Create Resource" AND ("Resource No." = '') THEN BEGIN
+          EXIT;
+        END;
+      END ELSE BEGIN
+        IF "Resource No." = '' THEN BEGIN
+          EXIT;
+        END;
+      END;
+
+      IF Type = Type::New THEN BEGIN
+        GetSetups;
+
+        ResourceLoc.LOCKTABLE;
+        ResSetup.TESTFIELD("Resource Nos.");
+        ResSetup.TESTFIELD("Resources Base Unit of Measure");
+
+        // START KVS001.stw
+        // HIS240.DAKO++
+        IF CreateHRSetup."Use No. from Employee/Res." OR
+           ("Employee Type" = "Employee Type"::External)
+        THEN BEGIN
+        // HIS240.DAKO--
+          "Resource No." := "Employee No.";
+        END ELSE BEGIN
+        // STOP KVS001.stw
+          IF "Resource No." = '' THEN BEGIN
+            NoSeriesMgt.InitSeries(ResSetup."Resource Nos.",ResourceLoc."No. Series",0D,"Resource No.",ResourceLoc."No. Series");
+          END;
+        // START KVS001.stw
+        END;
+        // STOP KVS001.stw
+        IF "Create Resource" THEN BEGIN
+          ResourceLoc.INIT;
+          ResourceLoc."No." := "Resource No.";
+          // HIS240.DAKO++
+          IF "Employee Type" = "Employee Type"::External THEN
+            ResourceLoc.Type := ResourceLoc.Type::Extern;
+          // HIS240.DAKO--
+          ResourceLoc.INSERT(TRUE);  // incl. Base UnitofMeasure
+          "Resource No." := ResourceLoc."No.";  // HIS.DAKO++
+        END ELSE BEGIN
+          ResourceLoc.GET("Resource No.");
+        END;
+      END ELSE BEGIN
+        ResourceLoc.GET("Resource No.");
+      END;
+
+      ResourceLoc."Search Name" := Abbreviation;
+      ResourceLoc.Type := ResourceLoc.Type::Person;
+      ResourceLoc."Job Title" := "Job Title";
+      ResourceLoc.Address := Address;
+      ResourceLoc."Address 2" := "Address 2";
+      ResourceLoc."Post Code" := "Post Code";
+      ResourceLoc.City := City;
+      ResourceLoc.County := County;
+      ResourceLoc.VALIDATE("Country/Region Code","Country/Region Code");
+      ResourceLoc.Name := GetFullName(MAXSTRLEN(ResourceLoc.Name));
+      ResourceLoc.VALIDATE("Base Calendar Code","Base Calendar Code");
+
+      ResourceLoc."Useable in Sales" := "Useable in Sales";
+      ResourceLoc."Resource Group No." := "Resource Group No.";
+
+      ResourceLoc."Employment Date" := "Employment Date";
+      ResourceLoc.VALIDATE("Use in Resource Planning","Show in Planning Board");
+      ResourceLoc.VALIDATE("Product Comm. Grp. Code","Product Commission Code");
+      ResourceLoc.VALIDATE("Working Hour Template","Working Hour Template");
+      ResourceLoc.VALIDATE("Social Security No.","Social Security No.");
+      // START KVS001.stw
+      ResourceLoc.VALIDATE("Gen. Prod. Posting Group","Gen. Prod. Posting Group");
+      // STOP KVS001.stw
+      ResourceLoc."Price/Profit Calculation" := ResourceLoc."Price/Profit Calculation"::"Profit=Price-Cost";
+      ResourceLoc.VALIDATE("Direct Unit Cost","Direct Unit Cost");
+      ResourceLoc.VALIDATE("Unit Price","Unit Price");
+      // START KVS001.stw
+      // Moved position
+      // ResourceLoc.VALIDATE("Gen. Prod. Posting Group","Gen. Prod. Posting Group");
+      // STOP KVS001.stw
+      ResourceLoc.VALIDATE("Use Time Sheet",NOT Blocked);
+      ResourceLoc.Blocked := Blocked;
+      // START PSA025.stw
+      ResourceLoc."E-Mail" := "E-Mail Business";
+      // STOP PSA025.stw
+      // START PSA018.stw
+      FillGlobalDims(ResourceLoc."Global Dimension 1 Code",ResourceLoc."Global Dimension 2 Code");
+      // STOP PSA018.stw
+      // START PSA018.stw + PSA023.stw
+      OnUpsertResource(Rec,ResourceLoc);
+      // STOP PSA018.stw + PSA023.stw
+      ResourceLoc.MODIFY(TRUE);
+
+      CopyDefaultDim(DATABASE::"HR Cockpit","Employee No.",DATABASE::Resource,"Resource No.");
+
+      // START PSA021.stw
+      CreateCapacityEntry;
+      // STOP PSA021.stw
+    END;
+
+    LOCAL PROCEDURE UpsertEmployee@5025891(VAR EmployeeVar@5025850 : Record 5200);
+    VAR
+      OldEmployeeLoc@5025851 : Record 5200;
+    BEGIN
+      IF Type = Type::New THEN BEGIN
+        EmployeeVar.INIT;
+        EmployeeVar."No." := "Employee No.";
+        EmployeeVar.INSERT(FALSE);
+        OldEmployeeLoc.INIT;
+      END ELSE BEGIN
+        EmployeeVar.GET("Employee No.");
+        OldEmployeeLoc := EmployeeVar;
+      END;
+
+      EmployeeVar.VALIDATE(Gender,Sex);
+      EmployeeVar.VALIDATE("First Name",DELSTR("First Name",MAXSTRLEN(EmployeeVar."First Name") + 1));
+      EmployeeVar.VALIDATE("Last Name",DELSTR("Last Name",MAXSTRLEN(EmployeeVar."Last Name") + 1));
+      EmployeeVar."Search Name" := Abbreviation;
+      EmployeeVar.VALIDATE(Address,Address);
+      EmployeeVar.VALIDATE("Address 2","Address 2");
+      EmployeeVar."Post Code" := "Post Code";
+      EmployeeVar.City := City;
+      EmployeeVar.VALIDATE("Country/Region Code","Country/Region Code");
+      EmployeeVar.County := County;
+      EmployeeVar.Initials := Abbreviation;
+      EmployeeVar."Birth Date" := "Birth Date";
+      EmployeeVar.VALIDATE("Company E-Mail","E-Mail Business");
+      EmployeeVar.VALIDATE("E-Mail","E-Mail Privat");
+      EmployeeVar.VALIDATE(Extension,"Phone No. Business");
+      EmployeeVar.VALIDATE("Phone No.","Phone No. Privat");
+      EmployeeVar.VALIDATE("Mobile Phone No.","Mobile Phone No.");
+      EmployeeVar."Job Title" := "Job Title";
+      EmployeeVar.VALIDATE(Status,Status);
+      EmployeeVar."Employment Date" := "Employment Date";
+      EmployeeVar.VALIDATE("Inactive Date","Inactive Date");
+      EmployeeVar.VALIDATE("Cause of Inactivity Code","Cause of Inactivity Code");
+      EmployeeVar.VALIDATE("Termination Date","Termination Date");
+      EmployeeVar.VALIDATE("Grounds for Term. Code","Grounds for Term. Code");
+      EmployeeVar.VALIDATE("Salespers./Purch. Code","Salesperson Code");
+      EmployeeVar."Resource No." := "Resource No.";
+      EmployeeVar."Social Security No." := "Social Security No.";
+      // START PSA018.stw
+      FillGlobalDims(EmployeeVar."Global Dimension 1 Code",EmployeeVar."Global Dimension 2 Code");
+      // STOP PSA018.stw
+      // START PSA018.stw + PSA023.stw
+      OnUpsertEmployee(Rec,EmployeeVar);
+      // STOP PSA018.stw + PSA023.stw
+      EmployeeVar.MODIFY(TRUE);
+
+      EmployeeResUpdate.HumanResToRes(OldEmployeeLoc,EmployeeVar);
+
+      CopyDefaultDim(DATABASE::"HR Cockpit","Employee No.",DATABASE::Employee,"Employee No.");
+    END;
+
+    LOCAL PROCEDURE _Resource_@5025916();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CreateCapacityEntry@5025913();
+    VAR
+      CreateResCapacityLoc@5025850 : Report 5025981;
+    BEGIN
+      // START PSA021.stw
+      IF NOT "Create Capacity" THEN BEGIN
+        EXIT;
+      END;
+
+      CreateResCapacityLoc.SetParameters("Resource No.","Working Hour Template","Base Calendar Code","Starting Date Capacity","Ending Date Capacity");
+      CreateResCapacityLoc.USEREQUESTPAGE := FALSE;
+      CreateResCapacityLoc.RUNMODAL;
+      // STOP PSA021.stw
+    END;
+
+    LOCAL PROCEDURE ChooseEmployee@5025888() : Code[20];
+    VAR
+      EmployeeLoc@5025850 : Record 5200;
+    BEGIN
+      // START PSA003.stw
+      IF PAGE.RUNMODAL(0,EmployeeLoc) <> ACTION::LookupOK THEN BEGIN
+        ERROR(C_PSA_ChooseEmployee);
+      END;
+      EXIT(EmployeeLoc."No.");
+      // STOP PSA003.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFillFieldsFromEmployee@5025946(VAR HRCockpitVar@5025850 : Record 5025891;EmployeePar@5025851 : Record 5200);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFillFieldsFromResource@5025948(VAR HRCockpitVar@5025850 : Record 5025891;ResourcePar@5025851 : Record 156);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInitExistingEmployee@5025920(VAR HRCockpitVar@5025850 : Record 5025891;VAR HRCockpitSetupVar@5025851 : Record 5025890);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInitNewEmployee@5025921(VAR HRCockpitVar@5025850 : Record 5025891;VAR HRCockpitSetupVar@5025851 : Record 5025890);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpsertTables@5025871(VAR HRCockpitVar@5025850 : Record 5025891;HRCockpitSetupPar@5025851 : Record 5025890);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckNecessaryFields@5025852(VAR HRCockpitVar@5025850 : Record 5025891;VAR HandledVar@5025851 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckNecessaryFields@5025922(VAR HRCockpitVar@5025850 : Record 5025891);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpsertSalesPerson@5025941(VAR HRCockpitVar@5025852 : Record 5025891;VAR SalespersonPurchaserVar@5025853 : Record 13);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpsertUserSetup@5025942(VAR HRCockpitVar@5025851 : Record 5025891;VAR UserSetupVar@5025850 : Record 91);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpsertResource@5025940(VAR HRCockpitVar@5025852 : Record 5025891;VAR ResourceVar@5025853 : Record 156);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpsertEmployee@5025939(VAR HRCockpitVar@5025852 : Record 5025891;VAR EmployeeVar@5025853 : Record 5200);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpsertData@5025917(VAR HRCockpitVar@5025850 : Record 5025891;EmployeePar@5025851 : Record 5200);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpsertDataAfterCommit@5025923(VAR HRCockpitVar@5025850 : Record 5025891;EmployeePar@5025851 : Record 5200);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreatedButNotDeletedRecords@5025919(VAR HRCockpitVar@5025850 : Record 5025891);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckEmployeeDimension@5026000(VAR HRCockpitVar@5025850 : Record 5025891);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeHandleConfirm@5025875(VAR HRCockpitVar@5025850 : Record 5025891;VAR ConfirmedVar@5025851 : Boolean;VAR HandledVar@5025852 : Boolean);
+    BEGIN
+      // PSA31.stw
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50002();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE HideInsertConfirm@50000() : Boolean;
+    VAR
+      SAPSingleInstaceMgtLoc@50000 : Codeunit 50201;
+    BEGIN
+      // Start KVS008.LUDU
+      EXIT(SAPSingleInstaceMgtLoc.GetHideHRCockpitInsertConfirm);
+      // Stop KVS008.LUDU
+    END;
+
+    LOCAL PROCEDURE InsertWithoutConfirm@50001();
+    BEGIN
+      // Start KVS008.LUDU
+      HRSetup.TESTFIELD("Employee Nos.");
+      NoSeriesMgt.InitSeries(HRSetup."Employee Nos.",xRec."No. Series",0D,"Employee No.","No. Series");
+      InitNewEmployee;
+      InsertDimensionValueRecord;
+      // Stop KVS008.LUDU
+    END;
+
+    LOCAL PROCEDURE CheckSAPInterfaceActive@50004() : Boolean;
+    VAR
+      SAPInterfaceSetupLoc@50000 : Record 50200;
+    BEGIN
+      // Start KVS008.LUDU
+      IF NOT HideInsertConfirm THEN BEGIN
+        SAPInterfaceSetupLoc.GET;
+        IF SAPInterfaceSetupLoc."SAP Interface active" THEN BEGIN
+          ERROR(C_KVS_NotAllowedToInsertRec);
+        END;
+      END;
+      // Stop KVS008.LUDU
+    END;
+
+    BEGIN
+    {
+      -------------------------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      HR Cockpit
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      dm   David Maravic
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2016-01-18  stw  975          created (Combination of Create HR / Synchronisation HR)
+      001 2016-03-03  stw  975          TV - Integration: Log History on Emp/T Change
+      002 2016-03-08  mr                T-Account-Groups: Test+Validate Tabrelation to avoid wrong Groups
+      003 2016-03-24  stw  975          Small Adaptions to usibility
+      004 2016-04-22  mr                TV-Employe has not been inserted in time
+      005 2016-05-12  mr                Validate IBAN
+      006 2016-05-18  mr   1209         Use "PSA Workinghour Template" instead of "Workinghour Template"
+      007 2016-05-20  mr   1216         Test on Module-License
+      008 2016-03-03  stw  975          TV - Integration: FieldName instead of Caption, Field UserID as Text
+      009 2016-08-30  mr                TESTFIELD("Gen. Prod. Posting Group");
+      010 2017-05-09  tm   1556         New function "upsertAwfEmployee"
+      011 2017-07-26  mr   1578         New Field "Location Code" (Travel Cost)
+      012 2017-09-14  mr                New field "Authentication Email O365"
+      013 2017-11-23  tm                Change from "User ID" to "Salesperson Code" in function "upsertAwfEmployee"
+      014 2018-02-14  mr                Test on Module-License deactivated, Module is for free now
+      015 2018-03-16  stw  QA           Deleted Unused Field "User ID" from SalesPerson
+      016 2018-04-10  dm   1932         Enlarged fields: No. Series Vendor, VAT Bus. Posting Group,Gen. Prod. Posting Group to Code20 - Adapt to NAV2018
+      017 2018-05-08  mr                Upgrade NAV2018 CU4: Property DataClassification changed to EndUserIdentifiableInformation in UserID Fields
+      018 2018-05-30  stw  QA           Global Dimensions in Ressource, Employee, ... are not filled; Several New Publishers
+      019 2018-06-08  stw  QA           Set Dataclassification on USER ID Field
+      020 2018-06-15  stw  BF           Extend Field 10 to Code 20
+      021 2018-06-19  stw  1750         New Fields: Create Capacity, Starting/Ending Date Capacity
+      022 2018-07-24  stw  QA           Delete Unused Variable
+      023 2018-08-17  stw               Move Publishers before modify
+      024 2018-08-20  stw  2016         Apply Guidelines, corrected Fieldlength
+      025 2018-09-14  stw  2063         Fill New E-Mail Field in Ressource
+      026 2018-10-15  stw               New General Publishers
+      027 2018-10-29  stw               Code for external Modules moved to Codeunit 5026230ff (using the new events)
+      028 2018-12-18  mr                New Field "Res. Prices Mandatory"
+      029 2019-06-14  dm   2238         Increased field length for fields:
+                                        - Address: Text50 -> Text100
+                                        - Bank Name: Text50 -> Text100
+      030 2019-06-04  stw  2249         Moved Functions from CU 408 to PSA DimMgt.
+      031 2019-09-13  stw  2249         New Publisher
+      032 2019-11-18  stw  QA           Bugfix: Gelassen statt gelesen. (Fixed in BC15)
+      033 2019-12-09  stw  2287         New Publisher OnBeforeUpsertTables
+      034 2020-04-07  mr                More Table-Permissions
+
+
+      Handling TempVision Data: Codeunit 5026230
+      Agiles: Codeunit 5026231
+      Comsol Travel Costs: Codeunit 5026232
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-11  stw                  Extensions:
+                              59           Effort Type Inserted
+                              54           Moved Filling of Gen. Prod. Grp before Filling Direct Unit Cost
+                              Mail         Transfer Birthdate, Entry Date to TV
+                              131          Functions added:
+                                            - HideInsertConfirm
+                                            - InsertWithoutConfrim
+                                            - CheckSAPInterfaceActive
+                                            Code added in:
+                                            - OnInsert
+                                            - checkEmptyField
+                                            - upsertTables
+                                            - Employee No. - OnValidate()
+                              193          Fill both mail-address fields in TE-Employee
+                              208          create TV Employee
+                              529          new Fields:
+                                            - "Create aWF Employee"
+                                            - "aWF Employee No."
+                                            Code added to handle agiles workflow employee in base functionality
+                              711          Fill Shortcutdim. on upsert resource
+                              906          New Field: "Company Location Code"; upsert to user setup
+                              1400         Update Vendor Always, not only on creation
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS011  2019-10-04  DAKO                 New Field "Vendor Background Release"
+      002 HIS240  2021-04-22  DAKO    100060867    No TESTFIELD on Field "Superior No. 2"
+      003 HIS240  2021-04-22  DAKO    100061265    New prim. Key Field "Employee Type"
+      004 HIS     2022-11-16  DAKO                 Organization Values Table Relation Filter Removed
+      005 HIS     2022-11-16  DAKO                 New Fields "Administration Project No." + "E-Mail Purchaser/Salespers."
+    }
+    END.
+  }
+}
+

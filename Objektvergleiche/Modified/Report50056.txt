@@ -1,0 +1,262 @@
+OBJECT Report 50056 Create KWP Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 50026=rimd;
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  SkipAlreadyExported := FALSE;
+                END;
+
+    OnPostReport=VAR
+                   xmlPortKWP@50000 : XMLport 50026;
+                 BEGIN
+                   IF GUIALLOWED THEN
+                     f.CLOSE;
+                   xmlPortKWP.SetExportID(ExportNo);
+                   xmlPortKWP.RUN;
+                 END;
+
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Customer            ;
+               DataItemTable=Table18;
+               OnPreDataItem=BEGIN
+                               GetNextExportNo;
+                               IF GUIALLOWED THEN BEGIN
+                                 f.OPEN(TextDialog);
+                                 f.UPDATE(1,ExportNo);
+                               END;
+                             END;
+
+               ReqFilterFields=No. }
+
+    { 50001;1  ;DataItem;Cust. Ledger Entry  ;
+               DataItemTable=Table21;
+               DataItemTableView=SORTING(Customer No.,Document No.)
+                                 ORDER(Ascending)
+                                 WHERE(Document Type=FILTER(Invoice|Credit Memo|Payment|Refund));
+               OnAfterGetRecord=VAR
+                                  AlreadyExported@50000 : Boolean;
+                                BEGIN
+                                  IF GUIALLOWED THEN
+                                    f.UPDATE(2,"Cust. Ledger Entry"."Entry No.");
+                                  AlreadyExported := CheckAlreadyExported("Cust. Ledger Entry"."Entry No.");
+                                  IF (SkipAlreadyExported) AND (AlreadyExported) THEN
+                                    CurrReport.SKIP;
+
+                                  KWPExportLine.INIT;
+                                  KWPExportLine."Export No." := ExportNo;
+                                  KWPExportLine."Ledger Entry No." := "Cust. Ledger Entry"."Entry No.";
+                                  KWPExportLine."Account No." := "Cust. Ledger Entry"."Customer No.";
+                                  IF "Cust. Ledger Entry"."Document Type" <> "Cust. Ledger Entry"."Document Type"::Payment THEN BEGIN
+                                    KWPExportLine."Invoice No." := "Cust. Ledger Entry"."Document No.";
+                                  END ELSE BEGIN
+                                    KWPExportLine."Invoice No." := GetDocNoForPayment("Cust. Ledger Entry"."Entry No.","Cust. Ledger Entry"."Customer No.");
+                                    IF CheckOpenInvoice(KWPExportLine."Invoice No.") THEN
+                                      KWPExportLine."Balance Indicator" := 'O'
+                                    ELSE
+                                      KWPExportLine."Balance Indicator" := 'A';
+                                  END;
+                                  KWPExportLine."Invoice Date" := "Cust. Ledger Entry"."Posting Date";
+                                  KWPExportLine."Due Date" := "Cust. Ledger Entry"."Due Date";
+                                  KWPExportLine."Bal. Account No." := GetBalAccNo("Cust. Ledger Entry");
+
+                                  IF "Cust. Ledger Entry"."Amount (LCY)" > 0 THEN BEGIN
+                                    KWPExportLine."Debit Amount" := ABS("Cust. Ledger Entry"."Amount (LCY)");
+                                    KWPExportLine."Deb./Kred. Rem. Amount" := 'S';
+                                  END ELSE BEGIN
+                                    KWPExportLine."Credit Amount" := ABS("Cust. Ledger Entry"."Amount (LCY)");
+                                    KWPExportLine."Deb./Kred. Rem. Amount" := 'H';
+                                  END;
+                                  KWPExportLine."Remaining Amount" := "Cust. Ledger Entry"."Remaining Amt. (LCY)";
+                                  IF "Cust. Ledger Entry"."Due Date" - WORKDATE < 0 THEN
+                                    KWPExportLine."Days Overdue" := ("Cust. Ledger Entry"."Due Date" - WORKDATE) * (-1);
+                                  KWPExportLine."Document No." := "Cust. Ledger Entry"."Document No.";
+                                  KWPExportLine.Description := "Cust. Ledger Entry".Description;
+                                  IF "Cust. Ledger Entry".Description = '' THEN
+                                    KWPExportLine.Description := GetEntryDescr("Cust. Ledger Entry");
+
+                                  KWPExportLine."VAT Percent" := GetVatPrdGrp("Cust. Ledger Entry");
+                                  KWPExportLine."User ID" := USERID;
+                                  KWPExportLine."Export Date Time" := CURRENTDATETIME;
+                                  KWPExportLine.INSERT(TRUE);
+                                END;
+
+               ReqFilterFields=Posting Date;
+               CalcFields=Amount (LCY),Remaining Amt. (LCY);
+               DataItemLink=Customer No.=FIELD(No.) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      KWPExportLine@50000 : Record 50026;
+      ExportNo@50001 : Integer;
+      SkipAlreadyExported@50002 : Boolean;
+      Text001@50003 : TextConst 'DEU=Debitorenposten Nr. %1 wurde bereits exportiert. M”chten Sie bereits exportierte Posten berspringen?;ENU=Cust. Ledger Entry No. %1 was already exported. Do you want to skip already exportded Ledger Entries?';
+      DoNotAskAgain@50004 : Boolean;
+      f@50005 : Dialog;
+      TextDialog@50006 : TextConst 'ENU=Export ########1 ########2';
+
+    LOCAL PROCEDURE GetBalAccNo@50001(pCustLEntry@50000 : Record 21) : Code[20];
+    VAR
+      rGLEntry@50001 : Record 17;
+    BEGIN
+      IF pCustLEntry."Document Type" = pCustLEntry."Document Type"::Payment THEN
+        EXIT(pCustLEntry."Bal. Account No.");
+      rGLEntry.SETRANGE("Document No.",pCustLEntry."Document No.");
+      rGLEntry.SETRANGE("Document Type",pCustLEntry."Document Type");  //DAKO++
+      rGLEntry.SETRANGE("Posting Date",pCustLEntry."Posting Date");
+      IF rGLEntry.FINDFIRST THEN
+        EXIT(rGLEntry."G/L Account No.");
+      EXIT('');
+    END;
+
+    LOCAL PROCEDURE GetEntryDescr@50002(pCustLEntry@50000 : Record 21) : Text[50];
+    VAR
+      rGLEntry@50001 : Record 17;
+    BEGIN
+      rGLEntry.SETRANGE("Document No.",pCustLEntry."Document No.");
+      rGLEntry.SETRANGE("Posting Date",pCustLEntry."Posting Date");
+      rGLEntry.SETRANGE("Document Type",pCustLEntry."Document Type");
+      //rGLEntry.SETRANGE("Gen. Posting Type",rGLEntry."Gen. Posting Type"::Sale);
+      IF rGLEntry.FINDFIRST THEN
+        EXIT(rGLEntry.Description);
+      EXIT('');
+    END;
+
+    LOCAL PROCEDURE GetVatPrdGrp@50003(pCustLEntry@50000 : Record 21) : Decimal;
+    VAR
+      rGLEntry@50001 : Record 17;
+      rVATPostingSetup@50002 : Record 325;
+    BEGIN
+      rGLEntry.SETRANGE("Document No.",pCustLEntry."Document No.");
+      rGLEntry.SETRANGE("Posting Date",pCustLEntry."Posting Date");
+      rGLEntry.SETRANGE("Gen. Posting Type",rGLEntry."Gen. Posting Type"::Sale);
+      IF rGLEntry.FINDFIRST THEN BEGIN
+        rVATPostingSetup.GET(rGLEntry."VAT Bus. Posting Group",rGLEntry."VAT Prod. Posting Group");
+        EXIT(rVATPostingSetup."VAT %");
+      END;
+      EXIT(0);
+    END;
+
+    LOCAL PROCEDURE GetNextExportNo@50000();
+    VAR
+      ExportLine@50000 : Record 50026;
+    BEGIN
+      IF ExportLine.FINDLAST THEN
+        ExportNo := ExportLine."Export No." + 1
+      ELSE
+        ExportNo := 1;
+    END;
+
+    LOCAL PROCEDURE GetDocNoForPayment@50004(pEntryNo@50000 : Integer;pCustNo@50001 : Code[20]) : Code[20];
+    VAR
+      DetailedCustLedgEntry@50002 : Record 379;
+      CustLEntry@50003 : Record 21;
+    BEGIN
+      EXIT(FindApplnEntriesDtldtLedgEntry("Cust. Ledger Entry"));
+    END;
+
+    LOCAL PROCEDURE FindApplnEntriesDtldtLedgEntry@1(pCustLEntry@50000 : Record 21) : Code[20];
+    VAR
+      DtldCustLedgEntry1@1001 : Record 379;
+      DtldCustLedgEntry2@1000 : Record 379;
+    BEGIN
+      DtldCustLedgEntry1.SETCURRENTKEY("Cust. Ledger Entry No.");
+      DtldCustLedgEntry1.SETRANGE("Cust. Ledger Entry No.",pCustLEntry."Entry No.");
+      DtldCustLedgEntry1.SETRANGE(Unapplied,FALSE);
+      IF DtldCustLedgEntry1.FIND('-') THEN
+        REPEAT
+          IF DtldCustLedgEntry1."Cust. Ledger Entry No." =
+             DtldCustLedgEntry1."Applied Cust. Ledger Entry No."
+          THEN BEGIN
+            DtldCustLedgEntry2.RESET;
+            DtldCustLedgEntry2.SETCURRENTKEY("Applied Cust. Ledger Entry No.","Entry Type");
+            DtldCustLedgEntry2.SETRANGE(
+              "Applied Cust. Ledger Entry No.",DtldCustLedgEntry1."Applied Cust. Ledger Entry No.");
+            DtldCustLedgEntry2.SETRANGE("Entry Type",DtldCustLedgEntry2."Entry Type"::Application);
+            DtldCustLedgEntry2.SETRANGE(Unapplied,FALSE);
+            IF DtldCustLedgEntry2.FIND('-') THEN
+              REPEAT
+                IF DtldCustLedgEntry2."Cust. Ledger Entry No." <>
+                   DtldCustLedgEntry2."Applied Cust. Ledger Entry No."
+                THEN BEGIN
+                  pCustLEntry.SETCURRENTKEY("Entry No.");
+                  pCustLEntry.SETRANGE("Entry No.",DtldCustLedgEntry2."Cust. Ledger Entry No.");
+                  IF pCustLEntry.FIND('-') THEN
+                    EXIT(pCustLEntry."Document No.");
+                END;
+              UNTIL DtldCustLedgEntry2.NEXT = 0;
+          END ELSE BEGIN
+            pCustLEntry.SETCURRENTKEY("Entry No.");
+            pCustLEntry.SETRANGE("Entry No.",DtldCustLedgEntry1."Applied Cust. Ledger Entry No.");
+            IF pCustLEntry.FIND('-') THEN
+              EXIT(pCustLEntry."Document No.");
+          END;
+        UNTIL DtldCustLedgEntry1.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CheckAlreadyExported@50007(pEntryNo@50000 : Integer) : Boolean;
+    VAR
+      rExpKWP@50001 : Record 50026;
+      bFound@50002 : Boolean;
+    BEGIN
+      rExpKWP.SETCURRENTKEY("Ledger Entry No.");
+      rExpKWP.SETRANGE("Ledger Entry No.",pEntryNo);
+      rExpKWP.SETRANGE(Exported,TRUE);
+      bFound := FALSE;
+      IF rExpKWP.FINDFIRST THEN BEGIN
+        bFound := TRUE;
+        IF DoNotAskAgain = FALSE THEN BEGIN
+          IF CONFIRM(Text001,TRUE,pEntryNo) THEN
+            SkipAlreadyExported := TRUE;
+          DoNotAskAgain := TRUE;
+        END;
+      END;
+      EXIT(bFound);
+    END;
+
+    LOCAL PROCEDURE CheckOpenInvoice@50005(pInvNo@50000 : Code[20]) : Boolean;
+    VAR
+      CustLEntry@50001 : Record 21;
+    BEGIN
+      CustLEntry.SETCURRENTKEY("Document No.");
+      CustLEntry.SETRANGE("Document Type",CustLEntry."Document Type"::Invoice);
+      CustLEntry.SETRANGE("Document No.",pInvNo);
+      IF CustLEntry.FINDFIRST THEN
+        EXIT(CustLEntry.Open);
+      EXIT(FALSE);
+    END;
+
+    BEGIN
+    {
+      HIS!
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

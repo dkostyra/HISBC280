@@ -1,0 +1,107 @@
+OBJECT Codeunit 50119 Ext. ZDE-Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_KVS_NoCapaEntryAvailConfirm@50001 : TextConst 'DEU=Am %1 sind keine Netto-Sollstunden hinterlegt, dabei sind erfasste Abwesenheiten (%2 Std.) schon berÅcksichtigt . Wollen Sie trotzdem Zeiten erfassen?;ENU=No planned hours (with regard of absence entries (%2 hours)) are defined for %1. Do you want to record times nevertheless?';
+      C_KVS_CancelError@50000 : TextConst 'DEU=Abbruch durch Benutzer.';
+
+    [EventSubscriber(Table,5026244,OnAfterInsertEvent)]
+    LOCAL PROCEDURE CheckCapacityAfterInsertRecord@50001(VAR Rec@50000 : Record 5026244;RunTrigger@50001 : Boolean);
+    BEGIN
+      CheckWarningIfNoCapForRes(Rec);
+    END;
+
+    PROCEDURE PrintTVCard@50000(VAR ZDEHeaderVar@50003 : Record 5026244);
+    VAR
+      EmployeeTLoc@50002 : Record 5056260;
+      ResourceLoc@50001 : Record 156;
+      TimeCardTLoc@50000 : Report 5056300;
+    BEGIN
+      ZDEHeaderVar.TESTFIELD("Res.-No.");
+      ZDEHeaderVar.TESTFIELD(Date);
+
+      EmployeeTLoc.SETRANGE("Employee No. - Resource",ZDEHeaderVar."Res.-No.");
+      EmployeeTLoc.FINDFIRST;
+
+      TimeCardTLoc.SetEmployeeNo(EmployeeTLoc."No.");
+      TimeCardTLoc.SetDate(ZDEHeaderVar.Date);
+      TimeCardTLoc.SETTABLEVIEW(EmployeeTLoc);
+      TimeCardTLoc.RUNMODAL;
+    END;
+
+    PROCEDURE PrintJobTimeEntryPerEmployee@50002(VAR ZDEHeaderVar@50000 : Record 5026244);
+    VAR
+      JobTimeLedgerEntryLoc@50001 : Record 5025854;
+    BEGIN
+      ZDEHeaderVar.TESTFIELD("Res.-No.");
+      ZDEHeaderVar.TESTFIELD(Date);
+      JobTimeLedgerEntryLoc.RESET;
+      JobTimeLedgerEntryLoc.SETRANGE("Resource No.",ZDEHeaderVar."Res.-No.");
+      JobTimeLedgerEntryLoc.SETRANGE("Posting Date",CALCDATE('<-CM>',ZDEHeaderVar.Date),CALCDATE('<+CM>',ZDEHeaderVar.Date));
+      REPORT.RUN(REPORT::"Job-Time Entr. per Employee/J.",TRUE,TRUE,JobTimeLedgerEntryLoc);
+    END;
+
+    PROCEDURE PrintJobEntryPerEmployee@50004(VAR ZDEHeaderVar@50000 : Record 5026244);
+    VAR
+      JobLedgerEntryLoc@50001 : Record 169;
+    BEGIN
+      ZDEHeaderVar.TESTFIELD("Res.-No.");
+      ZDEHeaderVar.TESTFIELD(Date);
+      JobLedgerEntryLoc.RESET;
+      JobLedgerEntryLoc.SETRANGE(Type,JobLedgerEntryLoc.Type::Resource);
+      JobLedgerEntryLoc.SETRANGE("No.",ZDEHeaderVar."Res.-No.");
+      JobLedgerEntryLoc.SETRANGE("Posting Date",CALCDATE('<-CM>',ZDEHeaderVar.Date),CALCDATE('<+CM>',ZDEHeaderVar.Date));
+      JobLedgerEntryLoc.SETRANGE("Entry Type",JobLedgerEntryLoc."Entry Type"::Usage);
+      REPORT.RUN(REPORT::"Job-Entries per Employee/J.",TRUE,TRUE,JobLedgerEntryLoc);
+    END;
+
+    LOCAL PROCEDURE CheckWarningIfNoCapForRes@50003(VAR ZDEHeaderVar@50000 : Record 5026244);
+    VAR
+      TimeCheckSetupLoc@50001 : Record 50615;
+      ResourceLoc@50002 : Record 156;
+    BEGIN
+      TimeCheckSetupLoc.GET;
+      IF NOT TimeCheckSetupLoc."Warning On Days Without Cap." THEN BEGIN
+        EXIT;
+      END;
+
+      ZDEHeaderVar.TESTFIELD("Res.-No.");
+
+      ResourceLoc.RESET;
+      ResourceLoc.GET(ZDEHeaderVar."Res.-No.");
+      ResourceLoc.SETRANGE("Date Filter",ZDEHeaderVar.Date);
+      ResourceLoc.CALCFIELDS(Capacity,"Absence Qty.");
+      IF ResourceLoc.Capacity - ResourceLoc."Absence Qty." <= 0 THEN BEGIN
+        IF NOT CONFIRM(C_KVS_NoCapaEntryAvailConfirm,FALSE,ZDEHeaderVar.Date,ResourceLoc."Absence Qty.") THEN BEGIN
+          ERROR(C_KVS_CancelError);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-15  stw     79           New Functions: PrintTVCard, PrintJobTimeEntryPerEmployee, PrintJobEntryPerEmployee
+                              0138         New Function CheckWarningIfNoCapForRes
+    }
+    END.
+  }
+}
+

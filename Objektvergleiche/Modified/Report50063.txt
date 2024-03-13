@@ -1,0 +1,64 @@
+OBJECT Report 50063 Write Budget Change Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.23;
+    Time=11:19:33;
+    Version List=HIS14.00,KVS14.26;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Budget Žnderungsprotokoll schreiben;
+               ENU=Write Budget Change Log];
+    ProcessingOnly=Yes;
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Change Log Entry    ;
+               DataItemTable=Table405;
+               OnPreDataItem=BEGIN
+                               SETRANGE("Table No.",DATABASE::"PSA Job PSP Line");
+                               SETRANGE("Field No.",PSPLine.FIELDNO("Total Price (LCY)"));
+                               BudgetEntry.SETFILTER("Change Log Entry No.",'<>%1',0);
+
+                               IF BudgetEntry.FINDLAST THEN
+                                 SETFILTER("Entry No.",'>%1',BudgetEntry."Change Log Entry No.");
+                               BudgetEntry.RESET;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  BudgetEntry.InsertNewRecord("Change Log Entry");
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      BudgetEntry@50000 : Record 50033;
+      PSPLine@50001 : Record 5026264;
+
+    BEGIN
+    {
+      HIS?
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

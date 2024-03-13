@@ -1,0 +1,229 @@
+OBJECT Page 5048765 Document Text Translation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KFW10.00.20,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=BelegtextÅbersetzungen;
+               ENU=Document Text Translation];
+    SourceTable=Table5048765;
+    PageType=List;
+    CardPageID=Document Text Translation Card;
+  }
+  CONTROLS
+  {
+    { 5048750;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5048751;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5048752;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Language Code";
+                ImplicitType=Code10 }
+
+    { 5048753;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Default Language";
+                ImplicitType=Boolean }
+
+    { 5048761;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Left 1";
+                ImplicitType=Text100 }
+
+    { 5048762;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Left 2";
+                ImplicitType=Text100 }
+
+    { 5048763;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Left 3";
+                ImplicitType=Text100 }
+
+    { 5048764;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Left 4";
+                ImplicitType=Text100 }
+
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Footer Text Left 5";
+                ImplicitType=Text100 }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Footer Text Left 6";
+                ImplicitType=Text100 }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Footer Text Left 7";
+                ImplicitType=Text100 }
+
+    { 5048765;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                Description=KVS Visible FALSE;
+                SourceExpr="Footer Text Center-Left 1";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 5048766;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                Description=KVS Visible FALSE;
+                SourceExpr="Footer Text Center-Left 2";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 5048767;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                Description=KVS Visible FALSE;
+                SourceExpr="Footer Text Center-Left 3";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 5048768;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                Description=KVS Visible FALSE;
+                SourceExpr="Footer Text Center-Left 4";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 50008;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Footer Text Center 1";
+                ImplicitType=Text50 }
+
+    { 50009;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Footer Text Center 2";
+                ImplicitType=Text50 }
+
+    { 50010;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Footer Text Center 3";
+                ImplicitType=Text50 }
+
+    { 50003;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Footer Text Center 4";
+                ImplicitType=Text50 }
+
+    { 50004;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Footer Text Center 5";
+                ImplicitType=Text50 }
+
+    { 50005;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Footer Text Center 6";
+                ImplicitType=Text50 }
+
+    { 50006;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Footer Text Center 7";
+                ImplicitType=Text60 }
+
+    { 5048769;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                Description=KVS Visible FALSE;
+                SourceExpr="Footer Text Center-Right 1";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 5048770;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                Description=KVS Visible FALSE;
+                SourceExpr="Footer Text Center-Right 2";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 5048771;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                Description=KVS Visible FALSE;
+                SourceExpr="Footer Text Center-Right 3";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 5048772;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                Description=KVS Visible FALSE;
+                SourceExpr="Footer Text Center-Right 4";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 5048773;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Right 1";
+                ImplicitType=Text150 }
+
+    { 5048774;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Right 2";
+                ImplicitType=Text150 }
+
+    { 5048775;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Right 3";
+                ImplicitType=Text150 }
+
+    { 5048776;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Right 4";
+                ImplicitType=Text150 }
+
+    { 50007;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Footer Text Right 5";
+                ImplicitType=Text150 }
+
+    { 50011;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Footer Text Right 6";
+                ImplicitType=Text150 }
+
+    { 50012;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Footer Text Right 7";
+                ImplicitType=Text150 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MR   Michael Romano
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      00  2015-01-22  mr   674          created
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-23  stw     66           New Field added
+                                           - "Footer Text Left 5"- "Footer Text Left 7"
+                                           - "Footer Text Right 5" - "Footer Text Right 7"
+                                           - "Footer Center 1-7"
+                                           Fields Visible FALSE: "Footer Center Left 1"-"Footer Center Left 4","Footer Center Right 1"-"Footer Center Right 4"
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,352 @@
+OBJECT Codeunit 50011 KDC Multiline Recognition Mgt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE ComfortModeIsActive@1000000007() : Boolean;
+    VAR
+      DocumentCaptureSetupLoc@1000000000 : Record 6085573;
+    BEGIN
+      DocumentCaptureSetupLoc.GET;
+      EXIT(DocumentCaptureSetupLoc."Multi-Line Recognition Mode" = DocumentCaptureSetupLoc."Multi-Line Recognition Mode"::Comfort);
+    END;
+
+    PROCEDURE UpdateTemplateForMultilineRecognition@50002(TemplateCodePar@50000 : Code[20]);
+    VAR
+      TemplateLoc@50001 : Record 6085579;
+      ModifyTemplateLoc@50002 : Boolean;
+    BEGIN
+      TemplateLoc.GET(TemplateCodePar);
+      IF TemplateLoc."Codeunit ID: Line Capture" <> CODEUNIT::"KDC Def.&Multiline - Line Cap." THEN BEGIN
+        TemplateLoc.VALIDATE("Codeunit ID: Line Capture", CODEUNIT::"KDC Def.&Multiline - Line Cap.");
+        ModifyTemplateLoc := TRUE;
+      END;
+
+      IF TemplateLoc."Recognize Lines" = TemplateLoc."Recognize Lines"::No THEN BEGIN
+        TemplateLoc."Recognize Lines" := TemplateLoc."Recognize Lines"::Yes;
+        ModifyTemplateLoc := TRUE;
+      END;
+
+      IF ModifyTemplateLoc THEN BEGIN
+        TemplateLoc.MODIFY(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE FindDCDocWithDocValueForTemplateField@1000000000(TemplateCodePar@1000000001 : Code[20];FieldCodePar@50000 : Code[20];VAR DCDocCodeVar@1000000000 : Code[20]) : Boolean;
+    VAR
+      DCDocLoc@1000000003 : Record 6085590;
+      DocValueLoc@1000000002 : Record 6085593;
+    BEGIN
+      DocValueLoc.SETCURRENTKEY("Template No.","Is Value",Type,Code);
+      DocValueLoc.SETRANGE("Template No.",TemplateCodePar);
+      DocValueLoc.SETRANGE("Is Value",TRUE );
+      DocValueLoc.SETRANGE(Code,FieldCodePar);
+      DocValueLoc.SETFILTER("Line No.",'>%1', 0);
+
+      IF DocValueLoc.FINDLAST THEN BEGIN
+        DCDocCodeVar := DocValueLoc."Document No.";
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CalculateOffsetByReferenceField@1000000006(DocValueReferenceFieldPar@1000000001 : Record 6085593;DocValueMultilineFieldPar@1000000000 : Record 6085593;VAR MultilineFieldVar@1000000002 : Record 6085580);
+    VAR
+      DocValueMultilineCaptionLoc@50001 : Record 6085593;
+    BEGIN
+      IF MultilineFieldVar."Multiline has separate Caption" THEN BEGIN
+        IF NOT DocValueMultilineCaptionLoc.GET(DocValueMultilineFieldPar."Document No.",FALSE,DocValueMultilineFieldPar.Code,0) THEN
+          EXIT;
+        MultilineFieldVar."Multiline Caption Offset Left" := DocValueMultilineFieldPar.Left - DocValueMultilineCaptionLoc.Right; //Calc Offset by the bottom-right corner of the caption
+        MultilineFieldVar."Multiline Caption Offset Right" := DocValueMultilineFieldPar.Right - DocValueMultilineCaptionLoc.Right;
+        MultilineFieldVar."Multiline Caption Offset Top" := DocValueMultilineFieldPar.Top - DocValueMultilineCaptionLoc.Bottom;
+        MultilineFieldVar."Multiline Caption Offset Botm." := DocValueMultilineFieldPar.Bottom - DocValueMultilineCaptionLoc.Bottom;
+        DocValueMultilineFieldPar := DocValueMultilineCaptionLoc; //Update "regular" offset by the caption
+      END;
+
+      MultilineFieldVar."Multiline Offset Left" := DocValueMultilineFieldPar.Left - DocValueReferenceFieldPar.Left;
+      MultilineFieldVar."Multiline Offset Right" := DocValueMultilineFieldPar.Right - DocValueReferenceFieldPar.Left;
+      MultilineFieldVar."Multiline Offset Top" := DocValueMultilineFieldPar.Top - DocValueReferenceFieldPar.Top;
+      MultilineFieldVar."Multiline Offset Bottom" := DocValueMultilineFieldPar.Bottom- DocValueReferenceFieldPar.Top;
+      MultilineFieldVar.MODIFY(FALSE);
+    END;
+
+    PROCEDURE UpdateOffsetByReferenceField@1000000001(VAR MultilineFieldVar@1000000000 : Record 6085580;DCDocNoPar@1000000001 : Code[20]);
+    VAR
+      DocValueReferenceFieldLoc@1000000002 : Record 6085593;
+      DocValueMultilineFieldLoc@1000000003 : Record 6085593;
+    BEGIN
+      MultilineFieldVar.TESTFIELD("Multiline Field");
+      MultilineFieldVar.TESTFIELD("Multiline Reference Field");
+
+      IF DCDocNoPar = '' THEN BEGIN
+        IF NOT FindDCDocWithDocValueForTemplateField(MultilineFieldVar."Template No.",MultilineFieldVar.Code, DCDocNoPar) THEN
+          EXIT;
+      END;
+
+      DocValueMultilineFieldLoc.SETRANGE("Document No.", DCDocNoPar);
+      DocValueMultilineFieldLoc.SETRANGE("Is Value", TRUE);
+      DocValueMultilineFieldLoc.SETFILTER("Line No.", '>%1', 0);
+      DocValueMultilineFieldLoc.SETRANGE(Code, MultilineFieldVar.Code);
+
+      IF DocValueMultilineFieldLoc.FINDSET(FALSE, FALSE) THEN BEGIN
+        REPEAT
+          IF NOT ((DocValueMultilineFieldLoc.Top = 0) AND (DocValueMultilineFieldLoc.Bottom= 0) AND (DocValueMultilineFieldLoc.Left = 0) AND (DocValueMultilineFieldLoc.Right = 0)) THEN BEGIN
+            IF DocValueReferenceFieldLoc.GET(DCDocNoPar, TRUE, MultilineFieldVar."Multiline Reference Field", DocValueMultilineFieldLoc."Line No.") THEN BEGIN
+              CalculateOffsetByReferenceField(DocValueReferenceFieldLoc, DocValueMultilineFieldLoc, MultilineFieldVar);
+              EXIT;
+            END;
+          END;
+        UNTIL DocValueMultilineFieldLoc.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE ComfortMultilineRecognition@1000000002(DocValuePar@1000000001 : Record 6085593;VAR TemplateFieldVar@1000000000 : Record 6085580);
+    VAR
+      C_AskIsMultiLineLoc@1000000002 : TextConst 'DEU=Das ausgewÑhlte Feld scheint sich auf einer anderen Hîhe zu befinden, als die Åbrigen Felder der Zeile. Gehîrt es zu einer mehrzeiligen Position?;ENU=The captured field seems to be on a different height than the other fields of the line. Does is belong to a multi line position?';
+      C_AskIsNotMultiLineLoc@1000000003 : TextConst 'DEU=Das ausgewÑhlte Feld scheint sich auf derselben Hîhe zu befinden wie die Åbrigen Felder der Zeile, ist allerdings als mehrzeilige Position gekennzeichnet.\Soll die Kennzeichnung als mehrzeilige Position entfernt werden?;ENU=The captured field seems to be on the same height as the other fields of the line yet it is marked as a multiline position. Should the marker for mulitline position be removed?';
+      HeightDifferenceLoc@1000000006 : Integer;
+    BEGIN
+      HeightDifferenceLoc := JudgeIsMultilineFieldByHeight(DocValuePar, TemplateFieldVar."Template No.");
+      IF HeightDifferenceLoc <> 0 THEN BEGIN
+        IF NOT TemplateFieldVar."Multiline Field" THEN BEGIN
+          IF CONFIRM(C_AskIsMultiLineLoc,TRUE) THEN BEGIN
+            ShowMultiLineWizard(TemplateFieldVar,DocValuePar,HeightDifferenceLoc > 0);
+          END;
+        END;
+      END ELSE BEGIN
+        IF TemplateFieldVar."Multiline Field" THEN BEGIN
+          IF CONFIRM(C_AskIsNotMultiLineLoc, TRUE) THEN BEGIN
+            UnassignMultiLineField(TemplateFieldVar);
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE JudgeIsMultilineFieldByHeight@1000000003(DocValuePar@1000000000 : Record 6085593;TemplateCodePar@1000000002 : Code[20]) : Integer;
+    VAR
+      OtherDocValueLoc@1000000001 : Record 6085593;
+    BEGIN
+      WITH DocValuePar DO BEGIN
+        OtherDocValueLoc.SETRANGE("Document No.", "Document No.");
+        OtherDocValueLoc.SETRANGE("Is Value", TRUE);
+        OtherDocValueLoc.SETFILTER(Code, GetNonMultiLineFieldsOfTemplate(TemplateCodePar));
+        OtherDocValueLoc.FILTERGROUP(2);
+        OtherDocValueLoc.SETFILTER(Code,'<>%1',DocValuePar.Code);
+        OtherDocValueLoc.FILTERGROUP(0);
+        OtherDocValueLoc.SETRANGE("Line No.", "Line No.");
+        OtherDocValueLoc.SETFILTER(Top,'<>%1',0);
+        IF OtherDocValueLoc.FINDFIRST THEN BEGIN
+          EXIT(IsSignificantHeightDifference(DocValuePar, OtherDocValueLoc));
+        END;
+      END;
+      EXIT(0);
+    END;
+
+    LOCAL PROCEDURE GetNonMultiLineFieldsOfTemplate@1000000005(TemplateCodePar@1000000000 : Code[20]) FilterStringRet : Text;
+    VAR
+      TemplateFieldLoc@1000000002 : Record 6085580;
+    BEGIN
+      TemplateFieldLoc.SETRANGE("Template No.", TemplateCodePar);
+      TemplateFieldLoc.SETRANGE(Type, TemplateFieldLoc.Type::Line);
+      TemplateFieldLoc.SETRANGE("Multiline Field", FALSE);
+      IF TemplateFieldLoc.FINDSET(FALSE, FALSE) THEN BEGIN
+        REPEAT
+          FilterStringRet += TemplateFieldLoc.Code + '|';
+        UNTIL TemplateFieldLoc.NEXT = 0;
+        EXIT(COPYSTR(FilterStringRet, 1, STRLEN(FilterStringRet) - 1));
+      END;
+      EXIT(FilterStringRet);
+    END;
+
+    LOCAL PROCEDURE IsSignificantHeightDifference@1000000008(DocValuePar@1000000000 : Record 6085593;ReferenceDocValuePar@1000000001 : Record 6085593) : Integer;
+    BEGIN
+      IF (DocValuePar.Top > ReferenceDocValuePar.Top + 0.75 * (ReferenceDocValuePar.Bottom - ReferenceDocValuePar.Top)) THEN
+        EXIT(+1);// possibly below the reference field
+      IF (DocValuePar.Bottom < ReferenceDocValuePar.Bottom - 0.75 * (ReferenceDocValuePar.Bottom - ReferenceDocValuePar.Top)) THEN
+        EXIT(-1); //possibly above
+      EXIT(0);
+    END;
+
+    PROCEDURE AutoAssignReferenceFieldWithUnkownDocValue@50000(VAR TemplateFieldVar@50000 : Record 6085580;PrioritizedDocNoFilterPar@1000000000 : Code[20]);
+    VAR
+      DocValueLoc@50001 : Record 6085593;
+      CounterLoc@50002 : Integer;
+    BEGIN
+      //Try to work with latest document values
+      DocValueLoc.SETCURRENTKEY("Template No.","Is Value",Type,Code);
+      DocValueLoc.SETRANGE("Template No.",TemplateFieldVar."Template No.");
+      DocValueLoc.SETRANGE("Is Value",TRUE);
+      DocValueLoc.SETRANGE(Type,TemplateFieldVar.Type);
+      DocValueLoc.SETRANGE(Code,TemplateFieldVar.Code);
+      IF PrioritizedDocNoFilterPar <> '' THEN BEGIN
+        DocValueLoc.SETFILTER("Document No.",PrioritizedDocNoFilterPar);
+      END;
+
+      IF DocValueLoc.FIND('+') THEN BEGIN
+        REPEAT
+          IF AutoAssignReferenceFieldByDocValue(TemplateFieldVar,DocValueLoc,TRUE,FALSE) THEN
+            EXIT;
+          CounterLoc += 1; // We wouldn't want to go through all old documents so we'll limit it to 50 tries. Should never be relevant but hey, safety doesn't hurt.
+        UNTIL (CounterLoc > 50) OR (DocValueLoc.NEXT(-1) = 0);
+      END;
+
+      IF PrioritizedDocNoFilterPar <> '' THEN BEGIN
+        IF STRPOS(PrioritizedDocNoFilterPar,'<>') = 0 THEN BEGIN
+          AutoAssignReferenceFieldWithUnkownDocValue(TemplateFieldVar,STRSUBSTNO('<>%1',PrioritizedDocNoFilterPar));
+        END;
+      END;
+
+      //No fitting doc value found?
+      AutoAssignReferenceFieldByDocValue(TemplateFieldVar,DocValueLoc,FALSE,TRUE);
+    END;
+
+    PROCEDURE AutoAssignReferenceFieldByDocValue@1000000009(VAR TemplateFieldVar@1000000000 : Record 6085580;DocValuePar@50001 : Record 6085593;UseDocValuePar@50000 : Boolean;ShowErrorPar@50005 : Boolean) : Boolean;
+    VAR
+      ReferenceFieldLoc@50002 : Record 6085580;
+      C_NoNonMultiLineFieldExistsErrLoc@50003 : TextConst 'DEU=Alle Felder der Vorlage %1 vom Typ %2 sind als %3 gekennzeichnet.;ENU=All fields of the template %1 of the type %2 are marked as %3.';
+      C_NoNonMultilineFieldHasValueErrLoc@50004 : TextConst 'DEU=Im Beleg %1 muss mindestens ein nicht-mehrzeiliges Feld eingelesen werden, bevor mehrzeilige Felder festgelegt werden kînnen.;ENU=There must be at least one non-multiline field captured in the document %1 before defining multiline fields.';
+    BEGIN
+      ReferenceFieldLoc.SETRANGE("Template No.", TemplateFieldVar."Template No.");
+      ReferenceFieldLoc.SETRANGE(Type, TemplateFieldVar.Type::Line);
+      ReferenceFieldLoc.SETRANGE("Multiline Field",FALSE);
+      ReferenceFieldLoc.SETRANGE(Required, TRUE);
+      ReferenceFieldLoc.SETRANGE(Code, 'NO');
+      ReferenceFieldLoc.FILTERGROUP(2);
+      ReferenceFieldLoc.SETFILTER(Code,'<>%1',TemplateFieldVar.Code);
+      ReferenceFieldLoc.FILTERGROUP(0);
+
+      // Step 1: Check if NO is a valid reference field
+      IF NOT FindValidReferenceFieldWithinFilters(ReferenceFieldLoc,DocValuePar."Document No.",DocValuePar."Line No.",UseDocValuePar) THEN BEGIN
+        ReferenceFieldLoc.SETRANGE(Code);
+        // Step 2: Search for any required field which is not multiline
+        IF NOT FindValidReferenceFieldWithinFilters(ReferenceFieldLoc,DocValuePar."Document No.",DocValuePar."Line No.",UseDocValuePar) THEN BEGIN
+          ReferenceFieldLoc.SETRANGE(Required);
+          // Step 3: Search for any field which is not multiline
+          IF NOT FindValidReferenceFieldWithinFilters(ReferenceFieldLoc,DocValuePar."Document No.",DocValuePar."Line No.",UseDocValuePar) THEN BEGIN
+            IF NOT ShowErrorPar THEN
+              EXIT(FALSE);
+
+            IF ReferenceFieldLoc.Code = '' THEN BEGIN //Could'nt find a reference field at all
+              ERROR(C_NoNonMultiLineFieldExistsErrLoc,TemplateFieldVar."Template No.",TemplateFieldVar.Type::Line,TemplateFieldVar.FIELDCAPTION("Multiline Field"));
+            END ELSE BEGIN //found reference field but without a valid
+              ERROR(C_NoNonMultilineFieldHasValueErrLoc,DocValuePar."Document No.");
+            END;
+          END;
+        END;
+      END;
+
+      TemplateFieldVar.VALIDATE("Multiline Reference Field", ReferenceFieldLoc.Code);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CheckIfReferenceFieldIsValidAndUpdateIt@1000000004(VAR TemplateFieldVar@1000000001 : Record 6085580;DocNoPar@1000000000 : Code[20]);
+    VAR
+      ReferenceTemplateFieldLoc@1000000002 : Record 6085580;
+    BEGIN
+      // Check if Reference Field is valid
+      WITH TemplateFieldVar DO BEGIN
+        IF "Multiline Reference Field" <> '' THEN BEGIN
+          IF ReferenceTemplateFieldLoc.GET("Template No.",Type,"Multiline Reference Field") THEN BEGIN
+            IF (ReferenceTemplateFieldLoc.Formula = '') AND (ReferenceTemplateFieldLoc."Search for Value") AND (NOT ReferenceTemplateFieldLoc."Multiline Field") THEN
+              EXIT; // Reference Field is still valid
+          END;
+        END;
+
+        AutoAssignReferenceFieldWithUnkownDocValue(TemplateFieldVar,DocNoPar);
+      END;
+    END;
+
+    LOCAL PROCEDURE FindValidReferenceFieldWithinFilters@50009(VAR TemplateFieldVar@50002 : Record 6085580;DocNoPar@50003 : Code[20];DocLineNoPar@50001 : Integer;DocValueMustExistPar@50000 : Boolean) : Boolean;
+    VAR
+      DocValueLoc@50004 : Record 6085593;
+    BEGIN
+      // No Document Value necessary? Take first template field within filters
+      IF NOT DocValueMustExistPar THEN BEGIN
+        EXIT(TemplateFieldVar.FINDFIRST);
+      END;
+
+      // Document Value necessary? Take first template field within filters which has a doc value in the wanted document line
+      IF NOT TemplateFieldVar.FINDSET(FALSE,FALSE) THEN
+        EXIT(FALSE);
+
+      REPEAT
+        DocValueLoc.SETRANGE("Document No.",DocNoPar);
+        DocValueLoc.SETRANGE("Is Value",TRUE);
+        DocValueLoc.SETRANGE(Code,TemplateFieldVar.Code);
+        DocValueLoc.SETRANGE("Line No.",DocLineNoPar);
+        IF NOT DocValueLoc.ISEMPTY THEN BEGIN
+          EXIT(TRUE);
+        END;
+      UNTIL TemplateFieldVar.NEXT = 0;
+    END;
+
+    PROCEDURE ShowMultiLineWizard@1000000013(TemplateFieldPar@1000000001 : Record 6085580;DocValuePar@1000000002 : Record 6085593;BelowMainLinePar@50000 : Boolean);
+    VAR
+      MultilinevarHeightWizardLoc@1000000003 : Page 50045;
+    BEGIN
+      MultilinevarHeightWizardLoc.SetParameter(TemplateFieldPar, DocValuePar,BelowMainLinePar);
+      MultilinevarHeightWizardLoc.RUN;
+    END;
+
+    LOCAL PROCEDURE UnassignMultiLineField@1000000012(VAR TemplateFieldVar@1000000000 : Record 6085580);
+    BEGIN
+      TemplateFieldVar.VALIDATE("Multiline Field", FALSE);
+    END;
+
+    PROCEDURE TryGetSeparateCaptionDocValueForMultilineField@50001(DocValuePar@50000 : Record 6085593;VAR CaptionDocValueVar@50001 : Record 6085593) : Boolean;
+    VAR
+      IsHorizontalIntersectLoc@50002 : Boolean;
+    BEGIN
+      IF (DocValuePar.Type <> DocValuePar.Type::Line) OR (NOT DocValuePar."Is Value") THEN
+        EXIT(FALSE);
+
+      CaptionDocValueVar.RESET;
+      CaptionDocValueVar.SETCURRENTKEY("Document No.","Is Value",Type,"Page No.","Line No.",Code);
+      CaptionDocValueVar.SETRANGE("Document No.",DocValuePar."Document No.");
+      CaptionDocValueVar.SETRANGE("Is Value",FALSE);
+      CaptionDocValueVar.SETRANGE(Type,CaptionDocValueVar.Type::Line);
+      CaptionDocValueVar.SETRANGE("Line No.",0);
+      CaptionDocValueVar.SETRANGE(Code,DocValuePar.Code);
+      IF NOT CaptionDocValueVar.FINDFIRST THEN
+        EXIT(FALSE);
+
+      IF CaptionDocValueVar.Top + CaptionDocValueVar.Left = 0 THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw                  MultiLine Recognition:
+                                           Object created
+
+      ### WARNING ###
+      Within the function "UpdateTemplateForMultilineRecognition" the Codeunit "Default&Multiline - Line Capt." is referenced by a CODEUNIT:: call twice.
+      If you renumber that codeunit within the database (renumberbing within text files does not cause this issue)
+      you might need to change it manually here, as NAV/BC addresses the codeunit internally by ID and not by name.
+      Therefore it does neither change the reference to the codeunit by itself nor does the compiler give a warning.
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,153 @@
+OBJECT Page 14123585 ES Company Group Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mandantengruppenkarte;
+               ENU=Company Group Card];
+    ApplicationArea=#All;
+    SourceTable=Table14123530;
+    PageType=Card;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520014;1 ;ActionGroup;
+                      CaptionML=[DEU=&Mandant;
+                                 ENU=Co&mpany] }
+      { 1240520016;2 ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Mandantengruppenzeilen;
+                                 ENU=Company Group Lines];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123536;
+                      RunPageLink=Company Group ID=FIELD(Group ID);
+                      Promoted=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520017;2 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Verwendung in Anmeldungszugriffssteuerung;
+                                 ENU=Where-Used in Login Access Control];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123589;
+                      RunPageLink=Company Group ID=FIELD(Group ID);
+                      Promoted=Yes;
+                      Image=Where-Used;
+                      PromotedCategory=Process }
+      { 1240520018;2 ;Action    ;
+                      CaptionML=[DEU=Bemerkungen;
+                                 ENU=Comments];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=ViewComments;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Comment(2,'');
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520015;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1240520008;2 ;Action    ;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=Zugriffsrechte ver”ffentlichen;
+                                 ENU=Publish Permissions];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123568;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process }
+      { 1240520019;2 ;Action    ;
+                      CaptionML=[DEU=Neue Mandanten vom Live holen;
+                                 ENU=Get New Companies from Live];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GetEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetNewCompanies(TRUE);
+                               END;
+                                }
+      { 1240520020;2 ;Action    ;
+                      CaptionML=[DEU=Mandantengruppen pro Mandant erstellen;
+                                 ENU=Create Company Groups per Company];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateCompanyGroupPerCompany(FALSE,TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520001;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1240520002;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Group ID";
+                Importance=Promoted;
+                ImplicitType=Code30 }
+
+    { 1240520004;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Name;
+                Importance=Promoted;
+                ImplicitType=Text30 }
+
+    { 1240520006;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Login Access Controls";
+                ImplicitType=Integer }
+
+    { 1240520013;1;Part   ;
+                Name=Lines;
+                ApplicationArea=#ALL;
+                SubPageLink=Company Group ID=FIELD(Group ID);
+                PagePartID=Page14123586 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1901496507;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Table ID=CONST(14123530),
+                            Code=FIELD(Group ID);
+                PagePartID=Page14123526;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#ALL;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

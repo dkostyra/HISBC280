@@ -1,0 +1,89 @@
+OBJECT Codeunit 50080 Update Ending Purchase Prices
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.23;
+    Time=11:13:47;
+    Version List=KVS14.36;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            PurchPrice@50000 : Record 7012;
+            SalesPrice@50004 : Record 7002;
+            Vendor@50001 : Record 23;
+            Item@50002 : Record 27;
+            MyStartingDate@50003 : Date;
+          BEGIN
+            Item.SETRANGE(Blocked,FALSE);
+            Item.SETFILTER("Vendor No.",'<>%1','');
+            IF Item.FINDSET THEN REPEAT
+              IF Vendor.GET(Item."Vendor No.") THEN BEGIN
+                PurchPrice.RESET;
+                PurchPrice.SETRANGE("Item No.",Item."No.");
+                PurchPrice.SETRANGE("Vendor No.",Vendor."No.");
+                PurchPrice.SETFILTER("Starting Date",'<>%1',0D);
+                IF PurchPrice.FINDLAST THEN
+                  MyStartingDate := PurchPrice."Starting Date"
+                ELSE
+                  MyStartingDate := 0D;
+
+                IF MyStartingDate <> 0D THEN BEGIN
+                  PurchPrice.SETFILTER("Starting Date",'<%1|%2',MyStartingDate,0D);
+                  PurchPrice.SETFILTER("Ending Date",'%1',0D);
+                  IF PurchPrice.FINDLAST THEN REPEAT
+                    PurchPrice."Ending Date" := CALCDATE('<-1D>',MyStartingDate);
+                    PurchPrice.MODIFY;
+                  UNTIL PurchPrice.NEXT(-1) = 0;
+                END;
+              END;
+            UNTIL Item.NEXT = 0;
+            // Calculate Sales Price
+            PurchPrice.RESET;
+            PurchPrice.SETRANGE("Price Descended From Item",TRUE);
+            IF PurchPrice.FINDSET(TRUE) THEN BEGIN
+              IF CONFIRM('%1 Verkaufspreise berechnen?',TRUE,PurchPrice.COUNT) THEN BEGIN
+                REPEAT
+                  IF Item.GET(PurchPrice."Item No.") THEN BEGIN
+                    IF Item."Profit %" <> 0 THEN BEGIN
+                      SalesPrice.SETRANGE("Item No.",PurchPrice."Item No.");
+                      SalesPrice.SETRANGE("Variant Code",PurchPrice."Variant Code");
+                      SalesPrice.SETRANGE("Unit of Measure Code",PurchPrice."Unit of Measure Code");
+                      SalesPrice.SETRANGE("Currency Code",PurchPrice."Currency Code");
+                      IF SalesPrice.FINDSET(TRUE) THEN REPEAT
+                        SalesPrice."Ending Date" := CALCDATE('<-1D>',PurchPrice."Starting Date");
+                        SalesPrice.MODIFY;
+                      UNTIL SalesPrice.NEXT = 0;
+                      SalesPrice.RESET;
+                      SalesPrice.INIT;
+                      SalesPrice.VALIDATE("Item No.",PurchPrice."Item No.");
+                      SalesPrice."Sales Type" := SalesPrice."Sales Type"::"All Customers";
+                      SalesPrice."Starting Date" := PurchPrice."Starting Date";
+                      SalesPrice."Currency Code" := PurchPrice."Currency Code";
+                      SalesPrice."Variant Code" := PurchPrice."Variant Code";
+                      SalesPrice."Unit of Measure Code" := PurchPrice."Unit of Measure Code";
+                      SalesPrice.VALIDATE("Unit Price",PurchPrice."Direct Unit Cost" + ((PurchPrice."Direct Unit Cost"/100) * Item."Profit %"));
+                      IF NOT SalesPrice.INSERT THEN
+                        SalesPrice.MODIFY;
+
+                      Item."Latest Direct Unit Cost" := PurchPrice."Direct Unit Cost";
+                      Item."Latest Unit Price":= SalesPrice."Unit Price";
+                      Item.MODIFY;
+                    END;
+                  END;
+                  PurchPrice."Price Descended From Item" := FALSE;
+                  PurchPrice.MODIFY;
+                UNTIL PurchPrice.NEXT = 0;
+              END;
+            END;
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,278 @@
+OBJECT Page 5714 Responsibility Center Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.22,KFW10.00.20,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZustÑndigkeitseinheiten-Karte;
+               ENU=Responsibility Center Card];
+    SourceTable=Table5714;
+    PageType=Card;
+    OnInsertRecord=BEGIN
+                     // START KFW003.stw
+                     SetRecordIDInFactBoxes;
+                     // STOP KFW003.stw
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           // START KFW003.stw
+                           SetRecordIDInFactBoxes;
+                           // STOP KFW003.stw
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 34      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zst-Einh.;
+                                 ENU=&Resp. Ctr.];
+                      Image=Dimensions }
+      { 30      ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen kînnen, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(5714),
+                                  No.=FIELD(Code);
+                      Image=Dimensions }
+      { 50001   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Hîrmann;
+                                 ENU=Hîrmann];
+                      Description=KVS NEw;
+                      ActionContainerType=NewDocumentItems }
+      { 50000   ;2   ;Action    ;
+                      Name=JobAdditionRates;
+                      CaptionML=[DEU=ProjektzuschlagssÑtze;
+                                 ENU=Job Addition Rates];
+                      Description=KVS New;
+                      RunObject=Page 50502;
+                      RunPageView=SORTING(Responsibility Center,Job No.,Addition Code,Gen. Product Posting Group,Starting Date);
+                      RunPageLink=Responsibility Center=FIELD(Code);
+                      Image=LineDiscount;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code fÅr die ZustÑndigkeitseinheit an.;
+                           ENU=Specifies the responsibility center code.];
+                ApplicationArea=#Location;
+                SourceExpr=Code;
+                OnValidate=BEGIN
+                             // START KFW003.stw
+                             SetRecordIDInFactBoxes;
+                             // STOP KFW003.stw
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen an.;
+                           ENU=Specifies the name.];
+                ApplicationArea=#Location;
+                SourceExpr=Name;
+                ImplicitType=Text50 }
+
+    { 5048750;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Name 2";
+                ImplicitType=Text50 }
+
+    { 5048751;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Name 3";
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die mit der ZustÑndigkeitseinheit verbundene Adresse an.;
+                           ENU=Specifies the address associated with the responsibility center.];
+                ApplicationArea=#Location;
+                SourceExpr=Address;
+                ImplicitType=Text100 }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt zusÑtzliche Adressinformationen an.;
+                           ENU=Specifies additional address information.];
+                ApplicationArea=#Location;
+                SourceExpr="Address 2";
+                ImplicitType=Text50 }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Location;
+                SourceExpr="Post Code";
+                ImplicitType=Code20 }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort an, an dem sich die ZustÑndigkeitseinheit befindet.;
+                           ENU=Specifies the city where the responsibility center is located.];
+                ApplicationArea=#Location;
+                SourceExpr=City;
+                ImplicitType=Text30 }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Location;
+                SourceExpr="Country/Region Code";
+                ImplicitType=Code10 }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt den Namen der Person an, die Sie normalerweise kontaktieren. ";
+                           ENU="Specifies the name of the person you regularly contact. "];
+                ApplicationArea=#Location;
+                SourceExpr=Contact;
+                ImplicitType=Text100 }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code fÅr die globale Dimension an, die fÅr Analysezwecke mit dem Datensatz oder Posten verknÅpft ist. Zwei globale Dimensionen, in der Regel fÅr die wichtigsten AktivitÑten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfÅgbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Global Dimension 1 Code";
+                ImplicitType=Code20 }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code fÅr die globale Dimension an, die fÅr Analysezwecke mit dem Datensatz oder Posten verknÅpft ist. Zwei globale Dimensionen, in der Regel fÅr die wichtigsten AktivitÑten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfÅgbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Global Dimension 2 Code";
+                ImplicitType=Code20 }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Standort der ZustÑndigkeitseinheit an.;
+                           ENU=Specifies the location of the responsibility center.];
+                ApplicationArea=#Location;
+                SourceExpr="Location Code";
+                ImplicitType=Code10 }
+
+    { 1902768601;1;Group  ;
+                CaptionML=[DEU=Kommunikation;
+                           ENU=Communication] }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer der ZustÑndigkeitseinheit an.;
+                           ENU=Specifies the responsibility center's phone number.];
+                ApplicationArea=#Location;
+                SourceExpr="Phone No.";
+                ImplicitType=Text30 }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Faxnummer der ZustÑndigkeitseinheit an.;
+                           ENU=Specifies the fax number of the responsibility center.];
+                ApplicationArea=#Location;
+                SourceExpr="Fax No.";
+                ImplicitType=Text30 }
+
+    { 28  ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse der ZustÑndigkeitseinheit an.;
+                           ENU=Specifies the email address of the responsibility center.];
+                ApplicationArea=#Location;
+                SourceExpr="E-Mail";
+                ImplicitType=Text80 }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt der Website der ZustÑndigkeitseinheit an.;
+                           ENU=Specifies the responsibility center's web site.];
+                ApplicationArea=#Location;
+                SourceExpr="Home Page";
+                ImplicitType=Text90 }
+
+    { 5048755;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Letter Short Address";
+                ImplicitType=Text80 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 5048757;1;Part      ;
+                Name=RecLinkDropBox;
+                ApplicationArea=#KVSBasic;
+                Description=KFW;
+                PagePartID=Page5049005;
+                PartType=Page }
+
+    { 5048756;1;Part      ;
+                Name=RecLinkList;
+                ApplicationArea=#KVSBasic;
+                Description=KFW;
+                PagePartID=Page5049004;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE _KFWF_@5048750();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetRecordIDInFactBoxes@5048751();
+    BEGIN
+      // START KFW003.stw
+      CurrPage.RecLinkDropBox.PAGE.SetRecordID(RECORDID);
+      CurrPage.RecLinkList.PAGE.SetRecordID(RECORDID);
+      // STOP KFW003.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MKL  Michael Kahlert
+      STH  Sebastian Thies
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      001 2007-05-17  MKL  01-02        Added fields
+                                        - "Name 2", "Name 3"
+      002 2008-08-01  STH  01-12        Field added:
+                                        "Letter Short Address"
+      003 2016-12-08  stw  1337         RecordLink-KFW-Redesign
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-02  stw     156          Add Action for Addition Rates
+    }
+    END.
+  }
+}
+

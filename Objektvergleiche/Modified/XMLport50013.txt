@@ -1,0 +1,338 @@
+OBJECT XMLport 50013 Equipment Import 2 TempTab
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    TextEncoding=WINDOWS;
+    OnPostXMLport=BEGIN
+                    CreateEquipment;
+                  END;
+
+    Format=Variable Text;
+    FieldDelimiter=None;
+    FieldSeparator=[;];
+  }
+  ELEMENTS
+  {
+    { [{A1F39CB9-69B3-4940-B60C-63E6E55929B8}];  ;Root                ;Element ;Text     }
+
+    { [{2886D09F-78BA-41EC-A3D6-3E307127AFDB}];1 ;Equipment           ;Element ;Table   ;
+                                                  SourceTable=Table50015 }
+
+    { [{96B19B20-5A00-4F6D-83EF-F1BF96623893}];2 ;ID                  ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::ID }
+
+    { [{922D8FE8-E8BB-4513-8EE5-8ED21EDFD8F8}];2 ;PW                  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Equipment Import::P_W }
+
+    { [{60DF63AE-AB5A-4016-979C-0B75D3088F06}];2 ;WerzeugTyp          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::WerkzeugTyp }
+
+    { [{DFB5F52C-5DFB-4F37-AC42-4603DA2C9D33}];2 ;Hersteller          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Hersteller }
+
+    { [{040B4D09-583B-4685-8733-7296C132886C}];2 ;Herstellermodell    ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Herstellermodell }
+
+    { [{A79ABEA1-D6E3-40C2-9ADE-88D2D2BDC18B}];2 ;SerNr               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::SerNr }
+
+    { [{DF697321-95B4-4DA9-BA1A-D3AB7682E62D}];2 ;SerNrHersteller     ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::SerNr Hersteller }
+
+    { [{468D368B-8072-4AB0-A374-6DF06A8F7E28}];2 ;Nettopreis          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Nettopreis }
+
+    { [{E82B4897-562C-469B-BE91-F59753E05361}];2 ;Verantwortlich      ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Verantwortlich }
+
+    { [{039C70A2-732B-4901-B569-93AD9B104675}];2 ;Region              ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Region }
+
+    { [{F1456FBD-F249-44C8-8D9B-38CEE07B500D}];2 ;von                 ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::von }
+
+    { [{B44C8584-E7B2-4264-A095-AB134F7D4F10}];2 ;bis                 ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::bis }
+
+    { [{4BD1B617-C1BB-495E-A30F-D0631F2A26B9}];2 ;Kalibmodus          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Kalibmodus }
+
+    { [{C2EA4017-B4C6-4E6A-80F9-91F3060741AF}];2 ;VDEPrÅfung          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::VDE PrÅfung WZ }
+
+    { [{065EE1E1-4B3D-4F09-B0C3-14DD64EBE989}];2 ;NÑchsteVDEPrÅfung   ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::NÑchste VDE PrÅfung }
+
+    { [{1CD406C5-9CCF-464D-8AF7-81A4F29DCF2E}];2 ;LetztePSAPrÅfung    ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Letzte PSA PrÅfung }
+
+    { [{1DC181AC-CF60-468C-9929-6826BB4AE662}];2 ;NÑchstePSAPrÅfung   ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::NÑchste PSA PrÅfung }
+
+    { [{50624EF6-E708-40EF-8B78-BCC660F7FC12}];2 ;LetzteKalib         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Letzte Kalib }
+
+    { [{63E92429-80C9-4983-8697-1DA2FC52D4CB}];2 ;NÑchsteKalib        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::NÑchste Kalib }
+
+    { [{1F73DFC2-0389-4CD7-B671-DB6640007736}];2 ;PMStatusBerechnet   ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::PM Status berechnet }
+
+    { [{D6E9A0C7-6FEA-4064-9C0B-C8F2F0876DA5}];2 ;PMStatus            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::PM Status }
+
+    { [{04A04A83-C019-443D-9AE2-87D6F781451A}];2 ;Bemerkung           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Bemerkung }
+
+    { [{574C2BFA-98A2-4D2C-8AA8-DB574E4AD566}];2 ;Zubehîr             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Zubehîr }
+
+    { [{EA6E7D40-E48B-458A-91F2-A6C4847E2326}];2 ;Beleg               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Beleg }
+
+    { [{92066BA0-7564-4EF1-9158-B1B5DF26426B}];2 ;BelegPfad           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Beleg Pfad }
+
+    { [{FE9890BA-B34B-427A-8E10-E5D7A70D6187}];2 ;BildPfad            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Bild Pfad }
+
+    { [{9AA4CF4B-6080-4713-A213-39A342479D7C}];2 ;BildDatei           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Bild Datei }
+
+    { [{28BF154B-9B0F-4F7E-B09C-35BECD37F810}];2 ;Verliehen           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Verliehen }
+
+    { [{59A62C46-2771-411E-9941-0F315D5F9414}];2 ;Reparatur           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Reparatur }
+
+    { [{0898C302-A00C-491E-AD78-67D24C306212}];2 ;xBereich            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::xBereich }
+
+    { [{1F4E2E26-4BB3-4694-AB3F-C7D6C14B3B7F}];2 ;xArt                ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::xArt }
+
+    { [{786F54BB-B44B-44D8-9AFF-1B0593DB90A2}];2 ;xTyp                ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::xTyp }
+
+    { [{00F9A986-614E-4A6D-9B8F-8FFD7A3109A4}];2 ;xLfd                ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::xLfdNr }
+
+    { [{E59BD49C-668A-404E-B94B-5F6DFFD46F78}];2 ;xSerNoAuto          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::xSerNoAuto }
+
+    { [{E38494D4-7CC9-47C6-B09E-9DD3B0677C52}];2 ;Pfad2               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Pfad2 }
+
+    { [{5E180D04-19A5-4238-A8DE-E2120D978AFB}];2 ;Dateiname2          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Dateiname2 }
+
+    { [{2B59EAE8-CBEA-4532-A947-CE0E0AB339BF}];2 ;Pfad3               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Pfad3 }
+
+    { [{BF8B959B-4B57-409D-B947-8AB1B25815DA}];2 ;Dateiname3          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Dateiname3 }
+
+    { [{782D794F-D335-44D0-A8FB-A49C32CB9FDF}];2 ;Bereichsname        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Bereichsname }
+
+    { [{C48BE85E-2310-475E-96EF-7B9809CB2735}];2 ;BelegDateiname      ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Beleg Dateiname }
+
+    { [{8FFF78BA-E855-47E1-B2AB-A3186C0550B5}];2 ;Aufbewahrungsort    ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Aufbewahrungsort }
+
+    { [{796EA6A3-DEAB-47C4-AFB7-F9408216B3BD}];2 ;Angelegt            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Angelegt }
+
+    { [{431B45DC-C68F-4C08-BD37-F5C648F4461E}];2 ;NurInterneMessungen ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::NurInterneMessung }
+
+    { [{1B38AADD-9AF9-4151-84EC-649385A8E417}];2 ;Beleg2              ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Beleg2 }
+
+    { [{470B3B85-EB82-4CB7-A697-C71653FB829A}];2 ;BemerkungVDE        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Bemerkung VDE }
+
+    { [{1D32BC40-9777-4E49-8D13-B8A6AFEDBDAD}];2 ;BemerkungPSA        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Bemerkung PSA }
+
+    { [{C0B3AF0C-869A-436B-804C-0D13F8C920C5}];2 ;BemerkungKalib      ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Equipment Import::Bemerkung Kalib }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE CreateEquipment@50000();
+    VAR
+      rEq@50000 : Record 50012;
+      rEqEntry@50001 : Record 50013;
+      rImport@50002 : Record 50015;
+      tTestType@50003 : Text[20];
+      tDate@50004 : Text[20];
+      irResource@50005 : Record 156;
+      SearchStr@50006 : Text[50];
+    BEGIN
+      IF rImport.FINDSET THEN REPEAT
+        rEq.INIT;
+        EVALUATE(rEq.ID,rImport.ID);
+        rEq.Type := rEq.Type::Equipment;
+        rEq.Description := COPYSTR(rImport.WerkzeugTyp,1,50);
+        rEq.Manufacturer := COPYSTR(rImport.Hersteller,1,50);
+        rEq."Serial No." := COPYSTR(rImport.SerNr,1,30);
+        rEq."Serial No. Manufacturer" := COPYSTR(rImport."SerNr Hersteller",1,30);
+        rEq.Model := COPYSTR(rImport.Herstellermodell,1,30);
+        rEq."Tool Type" := COPYSTR(rImport.WerkzeugTyp,1,30);
+        rEq.Accessories := COPYSTR(rImport.Zubehîr,1,250);
+        IF rImport.NurInterneMessung <> 'FALSCH' THEN
+          rEq."Only internal use" := TRUE;
+        irResource.SETRANGE(Name,rImport.Verantwortlich);
+        IF irResource.FINDFIRST THEN
+          rEq.VALIDATE(Responsible,irResource."No.")
+        ELSE
+          rEq."Responsible Name" := COPYSTR(rImport.Verantwortlich,1,50);
+        rEq.Repository := COPYSTR(rImport.Aufbewahrungsort,1,50);
+        rEq.Region := COPYSTR(rImport.Region,1,30);
+        EVALUATE(rEq."Acquisition date",rImport.Angelegt);
+        CASE rImport."PM Status" OF
+          'verschrottet': rEq.Status_old := rEq.Status_old::scrapped;
+          'gesperrt': rEq.Status_old := rEq.Status_old::blocked;
+        ELSE
+          IF (rEq."Responsible Name" <> '') THEN
+            rEq.Status_old := rEq.Status_old::"loaned out";
+        END;
+        SearchStr := rImport.Nettopreis;
+        SearchStr := DELCHR(SearchStr,'=','ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";:#+?·!ı$%&/()=');
+        IF STRPOS(SearchStr,' ') <> 0 THEN
+          SearchStr := COPYSTR(SearchStr,1,STRPOS(SearchStr,' ')-1);
+        IF SearchStr <> '' THEN
+          EVALUATE(rEq."Purchase Price",SearchStr);
+
+        rEq."Path to Picture" := rImport."Bild Pfad" + rImport."Bild Datei";
+        rEq.INSERT;
+        tTestType := 'KALIB';
+        tDate := rImport."NÑchste Kalib";
+        IF rImport.Kalibmodus <> '' THEN BEGIN
+
+          IF STRPOS(rImport.Kalibmodus,'DGUV') <> 0 THEN BEGIN
+            tTestType := 'DGUV V3';
+            tDate := rImport."NÑchste VDE PrÅfung";
+          END;
+          IF STRPOS(rImport.Kalibmodus,'UVV') <> 0 THEN BEGIN
+            tTestType := 'UVV';
+            IF rImport."NÑchste VDE PrÅfung" <> '' THEN
+              tDate := rImport."NÑchste VDE PrÅfung";
+            IF rImport."NÑchste PSA PrÅfung" <> '' THEN
+              tDate := rImport."NÑchste PSA PrÅfung";
+          END;
+          IF STRPOS(rImport.Kalibmodus,'BGV A3') <> 0 THEN BEGIN
+            tTestType := 'BGV A3';
+            tDate := rImport."NÑchste VDE PrÅfung";
+          END;
+          IF STRPOS(rImport.Kalibmodus,'BGV D36') <> 0 THEN BEGIN
+            tTestType := 'BGV D36';
+            tDate := rImport."NÑchste VDE PrÅfung";
+          END;
+          IF STRPOS(rImport.Kalibmodus,'VDE') <> 0 THEN BEGIN
+            tTestType := 'VDE';
+            tDate := rImport."NÑchste VDE PrÅfung";
+          END;
+          IF STRPOS(rImport.Kalibmodus,'BGV D8') <> 0 THEN BEGIN
+            tTestType := 'BGV D8';
+            tDate := rImport."NÑchste VDE PrÅfung";
+          END;
+          IF STRPOS(rImport.Kalibmodus,'BGR 198') <> 0 THEN BEGIN
+            tTestType := 'BGR 198';
+            tDate := rImport."NÑchste PSA PrÅfung";
+          END;
+        END;
+        IF (tTestType <> '') AND (tDate <> '') THEN BEGIN
+          rEqEntry.INIT;
+          rEqEntry.ID := rEq.ID;
+          rEqEntry."Entry Type" := rEqEntry."Entry Type"::test;
+          rEqEntry.VALIDATE("Test Type",tTestType);
+          EVALUATE(rEqEntry.Date,tDate);
+          rEqEntry.Open := TRUE;
+          rEqEntry.INSERT(TRUE);
+        END;
+      UNTIL rImport.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

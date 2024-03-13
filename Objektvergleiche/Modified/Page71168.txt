@@ -1,0 +1,80 @@
+OBJECT Page 71168 Single Allowance Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.03.12;
+    Time=12:00:00;
+    Version List=GL6.00.10;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Einzelwertberichtigungsposten;
+               ENU=Single Allowance Entries];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table71161;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5270704;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5270705;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5270708;2;Field     ;
+                SourceExpr="Posting Date";
+                ImplicitType=Date }
+
+    { 5270709;2;Field     ;
+                SourceExpr=Amount;
+                ImplicitType=Decimal }
+
+    { 5270710;2;Field     ;
+                SourceExpr="Remaining Amount";
+                ImplicitType=Decimal }
+
+    { 5270711;2;Field     ;
+                SourceExpr="Query Code";
+                ImplicitType=Code10 }
+
+    { 5270707;2;Field     ;
+                SourceExpr="Customer Ledger Entry No.";
+                ImplicitType=Integer }
+
+    { 5270714;2;Field     ;
+                SourceExpr="Allowance %";
+                ImplicitType=Decimal }
+
+    { 5270706;2;Field     ;
+                SourceExpr="G/L Entry No.";
+                ImplicitType=Integer }
+
+    { 5270712;2;Field     ;
+                SourceExpr=Cancellation;
+                ImplicitType=Boolean }
+
+    { 5270713;2;Field     ;
+                SourceExpr=Cancelled;
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------
+      KUMAvision AG: G/L PRO-Module (GL)
+      ---------------------------------------------
+      Nr. Update Date     SS     Description
+      ---------------------------------------------
+      00         14.02.12 sk     created
+    }
+    END.
+  }
+}
+

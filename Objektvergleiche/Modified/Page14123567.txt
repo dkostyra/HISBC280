@@ -1,0 +1,492 @@
+OBJECT Page 14123567 ES Easy Security Menu
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Easy Security MenÅ;
+               ENU=Easy Security Menu];
+    ApplicationArea=#All;
+    PageType=Card;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520022;1 ;ActionGroup;
+                      CaptionML=[DEU=Details;
+                                 ENU=Details] }
+      { 1240520060;2 ;ActionGroup;
+                      CaptionML=[DEU=Anmeldungen und Zugriffsrechte;
+                                 ENU=Logins and Permissions] }
+      { 1240520027;3 ;Action    ;
+                      CaptionML=[DEU=Benutzer;
+                                 ENU=Users];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123503;
+                      Promoted=No;
+                      Image=TeamSales;
+                      PromotedCategory=Process }
+      { 1240520029;3 ;Action    ;
+                      CaptionML=[DEU=Objekte;
+                                 ENU=Objects];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123508;
+                      Promoted=No;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520030;3 ;Action    ;
+                      CaptionML=[DEU=Objektinformationen;
+                                 ENU=Object Informations];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123509;
+                      Promoted=No;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520031;3 ;Action    ;
+                      CaptionML=[DEU=Mandanten;
+                                 ENU=Companies];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123507;
+                      Promoted=No;
+                      Image=SwitchCompanies;
+                      PromotedCategory=Process }
+      { 1240520023;3 ;Action    ;
+                      CaptionML=[DEU=Zugriffsrechtsatzdetails;
+                                 ENU=Permission Set Details];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123654;
+                      Promoted=No;
+                      Image=Components;
+                      PromotedCategory=Process }
+      { 1240520047;3 ;Action    ;
+                      CaptionML=[DEU=Relationen;
+                                 ENU=Relations];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123601;
+                      Promoted=No;
+                      Image=Track;
+                      PromotedCategory=Process }
+      { 1240520048;3 ;Action    ;
+                      CaptionML=[DEU=Variablen;
+                                 ENU=Variables];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123605;
+                      Promoted=No;
+                      Image=Track;
+                      PromotedCategory=Process }
+      { 1240520020;3 ;Action    ;
+                      CaptionML=[DEU=Trace Events;
+                                 ENU=Trace Events];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123665;
+                      Promoted=No;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520033;3 ;Action    ;
+                      CaptionML=[DEU=Trace Clients;
+                                 ENU=Trace Clients];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123664 }
+      { 1240520052;3 ;Action    ;
+                      CaptionML=[DEU=SQL Objektnamen;
+                                 ENU=SQL Object Names];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123666 }
+      { 1240520061;2 ;ActionGroup;
+                      CaptionML=[DEU=Feldebene und Datensicherheit;
+                                 ENU=Field Level and Data Security] }
+      { 1240520062;3 ;Action    ;
+                      CaptionML=[DEU=Relationen;
+                                 ENU=Relations];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123810;
+                      Promoted=No;
+                      Image=Track;
+                      PromotedCategory=Process }
+      { 1240520063;3 ;Action    ;
+                      CaptionML=[DEU=Kontrollen;
+                                 ENU=Controls];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123811;
+                      Promoted=No;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520035;1 ;ActionGroup;
+                      CaptionML=[DEU=Live;
+                                 ENU=Live] }
+      { 1240520037;2 ;Action    ;
+                      CaptionML=[DEU=Live Benutzer;
+                                 ENU=Live Users];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123541;
+                      Promoted=No;
+                      Image=TeamSales;
+                      PromotedCategory=Process }
+      { 1240520038;2 ;Action    ;
+                      CaptionML=[DEU=Live ZugriffsrechtsÑtze;
+                                 ENU=Live Permission Sets];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123537;
+                      Promoted=No;
+                      Image=Components;
+                      PromotedCategory=Process }
+      { 1240520039;2 ;Action    ;
+                      CaptionML=[DEU=Live Objekte;
+                                 ENU=Live Objects];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123563;
+                      Promoted=No;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520040;2 ;Action    ;
+                      CaptionML=[DEU=Live Objektinformationen;
+                                 ENU=Live Object Informations];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123564;
+                      Promoted=No;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520041;2 ;Action    ;
+                      CaptionML=[DEU=Live Mandanten;
+                                 ENU=Live Companies];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123550;
+                      Promoted=No;
+                      Image=SwitchCompanies;
+                      PromotedCategory=Process }
+      { 1240520042;2 ;Action    ;
+                      CaptionML=[DEU=Live Relationen;
+                                 ENU=Live Relations];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123603;
+                      Promoted=No;
+                      Image=Track;
+                      PromotedCategory=Process }
+      { 1240520049;2 ;Action    ;
+                      CaptionML=[DEU=Live Variablen;
+                                 ENU=Live Variables];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123606;
+                      Promoted=No;
+                      Image=Track;
+                      PromotedCategory=Process }
+      { 1240520043;2 ;Action    ;
+                      CaptionML=[DEU=Sitzungen;
+                                 ENU=Sessions];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123551;
+                      Promoted=No;
+                      Image=TeamSales;
+                      PromotedCategory=Process }
+      { 1240520044;2 ;Action    ;
+                      CaptionML=[DEU=Datenbankdateien;
+                                 ENU=Database Files];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123553 }
+      { 1240520045;2 ;Action    ;
+                      CaptionML=[DEU=Lizenz Zugriffsrechte;
+                                 ENU=License Permissions];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123554;
+                      Promoted=No;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520005;2 ;Action    ;
+                      CaptionML=[DEU=Zugriffsrechtsbereich;
+                                 ENU=Permission Ranges];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123594;
+                      Promoted=No;
+                      Image=TeamSales;
+                      PromotedCategory=Process }
+      { 1240520024;2 ;Action    ;
+                      CaptionML=[DEU=Live Windows-Gruppenmitglieder;
+                                 ENU=Live Windows Group Members];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123570;
+                      Promoted=No;
+                      Image=TeamSales;
+                      PromotedCategory=Process }
+      { 1240520025;2 ;Action    ;
+                      CaptionML=[DEU=Live Windows-Objekte;
+                                 ENU=Live Windows Objects];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123572;
+                      Promoted=No;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520012;1 ;ActionGroup;
+                      CaptionML=[DEU=Verwendung;
+                                 ENU=Where-Used] }
+      { 1240520013;2 ;Action    ;
+                      CaptionML=[DEU=Objekt Verwendung;
+                                 ENU=Object Where-Used];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123562;
+                      Promoted=No;
+                      Image=Where-Used;
+                      PromotedCategory=Process }
+      { 1240520014;2 ;Action    ;
+                      CaptionML=[DEU=Zugriffsrechtsatzverwendung;
+                                 ENU=Permission Set Where-Used];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123565;
+                      Promoted=No;
+                      Image=Where-Used;
+                      PromotedCategory=Process }
+      { 1240520015;2 ;Action    ;
+                      CaptionML=[DEU=Mandant Verwendung;
+                                 ENU=Company Where-Used];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123566;
+                      Promoted=No;
+                      Image=Where-Used;
+                      PromotedCategory=Process }
+      { 21      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Periodische AktivitÑten;
+                                 ENU=Periodic Activities] }
+      { 1240520021;2 ;Action    ;
+                      CaptionML=[DEU=Zugriffsrechte verîffentlichen;
+                                 ENU=Publish Permissions];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123568;
+                      Promoted=No;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process }
+      { 1240520010;2 ;Action    ;
+                      CaptionML=[DEU=Summenzugriffsrechte aktualisieren;
+                                 ENU=Update Summary Permissions];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123573;
+                      Promoted=No;
+                      Image=Refresh;
+                      PromotedCategory=Process }
+      { 1240520050;2 ;Action    ;
+                      CaptionML=[DEU=Objekte starten;
+                                 ENU=Launch Objects];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123668;
+                      Promoted=No;
+                      Image=Start;
+                      PromotedCategory=Process }
+      { 1240520001;2 ;Separator  }
+      { 1240520002;2 ;Action    ;
+                      CaptionML=[DEU=Daten zwischen Mandanten kopieren;
+                                 ENU=Copy Data Between Companies];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123831;
+                      Promoted=No;
+                      Image=CopyLedgerToBudget;
+                      PromotedCategory=Process }
+      { 1240520003;2 ;Separator  }
+      { 1240520004;2 ;Action    ;
+                      CaptionML=[DEU=NAS ProzesseintrÑge;
+                                 ENU=NAS Process Entries];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123575;
+                      Promoted=No;
+                      Image=ExplodeBOM;
+                      PromotedCategory=Process }
+      { 15      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Einrichtung;
+                                 ENU=Setup] }
+      { 1240520046;2 ;Action    ;
+                      CaptionML=[DEU=Anmeldung Einrichtung;
+                                 ENU=Login Setup];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123574 }
+      { 1240520009;2 ;Action    ;
+                      CaptionML=[DEU=Objekteigenschaften;
+                                 ENU=Object Properties];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123522;
+                      Promoted=No;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520007;2 ;Action    ;
+                      CaptionML=[DEU=Windows Gruppenmitglieder;
+                                 ENU=Windows Group Members];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123571;
+                      Promoted=No;
+                      Image=TeamSales;
+                      PromotedCategory=Process }
+      { 1240520064;2 ;ActionGroup;
+                      CaptionML=[DEU=Anmeldungen und Zugriffsrechte;
+                                 ENU=Logins and Permissions] }
+      { 1240520008;3 ;Action    ;
+                      CaptionML=[DEU=Sicherheitseinrichtung;
+                                 ENU=Security Setup];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123521;
+                      Promoted=No;
+                      Image=Setup;
+                      PromotedCategory=Process }
+      { 1240520011;3 ;Action    ;
+                      CaptionML=[DEU=Benutzer Anmeldung Zuordnungen;
+                                 ENU=User Mapping];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123534;
+                      Promoted=No;
+                      Image=TeamSales;
+                      PromotedCategory=Process }
+      { 1240520065;2 ;ActionGroup;
+                      CaptionML=[DEU=Feldebene und Datensicherheit;
+                                 ENU=Field Level and Data Security] }
+      { 1240520053;3 ;Action    ;
+                      CaptionML=[DEU=Feldebene und Datensicherheitseinrichtung;
+                                 ENU=Field Level and Data Security Setup];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123801;
+                      Promoted=No;
+                      Image=Setup;
+                      PromotedCategory=Process }
+      { 1240520054;3 ;Action    ;
+                      CaptionML=[DEU=Quelltabelleneinrichtungen;
+                                 ENU=Source Table Setups];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123802;
+                      Promoted=No;
+                      Image=Worksheet;
+                      PromotedCategory=Process }
+      { 1240520028;3 ;Action    ;
+                      CaptionML=[DEU=Feldebene und Datensicherheitskopie Einrichtungen;
+                                 ENU=Field Level and Data Security Copy Setups];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123825;
+                      Promoted=No;
+                      Image=Components;
+                      PromotedCategory=Process }
+      { 1240520051;3 ;Action    ;
+                      CaptionML=[DEU=Dynamische Filter;
+                                 ENU=Dynamic Filters];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123832;
+                      Promoted=No;
+                      Image=ListPage;
+                      PromotedCategory=Process }
+      { 1240520034;2 ;Action    ;
+                      CaptionML=[DEU=Live Quellcode importieren;
+                                 ENU=Import Live Source Code];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123602;
+                      Promoted=No;
+                      Image=Import;
+                      PromotedCategory=Process }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 4       ;1   ;Action    ;
+                      Name=Resources;
+                      CaptionML=[DEU=Anmeldungen;
+                                 ENU=Logins];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123530;
+                      Promoted=No;
+                      Image=TeamSales;
+                      PromotedCategory=Process }
+      { 1240520016;1 ;Action    ;
+                      Name=Resources2;
+                      CaptionML=[DEU=Zugriffsrechtgruppen;
+                                 ENU=Permission Groups];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123532;
+                      Promoted=No;
+                      Image=Components;
+                      PromotedCategory=Process }
+      { 1240520017;1 ;Action    ;
+                      Name=Resources3;
+                      CaptionML=[DEU=Mandantengruppen;
+                                 ENU=Company Groups];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123535;
+                      Promoted=No;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520018;1 ;Action    ;
+                      Name=Resources4;
+                      CaptionML=[DEU=ZugriffsrechtsÑtze;
+                                 ENU=Permission Sets];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123505;
+                      Promoted=No;
+                      Image=Components;
+                      PromotedCategory=Process }
+      { 1240520019;1 ;Action    ;
+                      Name=Resources6;
+                      CaptionML=[DEU=Aufzeichnungen;
+                                 ENU=Recordings];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123652;
+                      Promoted=No;
+                      Image=TaskList;
+                      PromotedCategory=Process }
+      { 1240520055;1 ;Action    ;
+                      Name=Resources7;
+                      CaptionML=[DEU=Benutzersicherheitseinrichtung;
+                                 ENU=User Security Setup];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123805;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 1240520006;1 ;Action    ;
+                      Name=Resources11;
+                      CaptionML=[DEU=Gruppenmitglieder;
+                                 ENU=Group Members];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123826;
+                      Promoted=No;
+                      Image=TeamSales;
+                      PromotedCategory=Process }
+      { 1240520056;1 ;Action    ;
+                      Name=Resources8;
+                      CaptionML=[DEU=Feldebenensicherheitscodes;
+                                 ENU=Field Level Security Codes];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123803;
+                      Promoted=No;
+                      Image=ListPage;
+                      PromotedCategory=Process }
+      { 1240520058;1 ;Action    ;
+                      Name=Resources9;
+                      CaptionML=[DEU=Datensicherheitscodes;
+                                 ENU=Data Security Codes];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123804;
+                      Promoted=No;
+                      Image=ListPage;
+                      PromotedCategory=Process }
+      { 1240520032;1 ;Action    ;
+                      Name=Resources10;
+                      CaptionML=[DEU=Wiederherstellungspunkte;
+                                 ENU=Restore Points];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123523;
+                      Promoted=No;
+                      Image=History;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 40  ;1   ;Field     ;
+                ApplicationArea=#ALL;
+                CaptionClass=Text19059531 }
+
+  }
+  CODE
+  {
+    VAR
+      Text19059531@19027004 : TextConst 'DEU=Easy Security;ENU=Easy Security';
+
+    BEGIN
+    END.
+  }
+}
+

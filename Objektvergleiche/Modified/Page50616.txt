@@ -1,0 +1,53 @@
+OBJECT Page 50616 Time Check Stages Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SourceTable=Table50616;
+    PageType=ListPart;
+    ShowFilter=No;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="From Minimum Working Time (H.)";
+                ImplicitType=Decimal }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Minimum Break (H.)";
+                ImplicitType=Decimal }
+
+    { 50004;2  ;Field     ;
+                SourceExpr=Allowed;
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     73           Created
+    }
+    END.
+  }
+}
+

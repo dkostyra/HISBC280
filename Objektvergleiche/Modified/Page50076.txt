@@ -1,0 +1,1018 @@
+OBJECT Page 50076 Purch. Order Lines HLG
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.02.23;
+    Time=15:36:41;
+    Version List=KVS14.17;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bestellzeilen;
+               ENU=Purch. Order Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table39;
+    SourceTableView=SORTING(Document Type,Document No.,Line No.)
+                    WHERE(Document Type=CONST(Order));
+    PageType=List;
+    OnOpenPage=BEGIN
+                 DocNoFilter := GETFILTER("Document No.");
+
+
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       VendorName := GetVendorName;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 50062   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50103   ;1   ;Action    ;
+                      Name=Standardsortierung;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=Standardsortierung;
+                                 ENU=Standard Sorting];
+                      ToolTipML=DEU=Stellt die ursprÅngliche Standardsortierung der Daten wieder her.;
+                      Image=Worksheet;
+                      OnAction=BEGIN
+                                 SETCURRENTKEY("Document Type", "Document No.","Line No.");
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 50102   ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 50101   ;2   ;ActionGroup;
+                      CaptionML=[DEU=ArtikelverfÅgbarkeit nach;
+                                 ENU=Item Availability by];
+                      Image=ItemAvailability }
+      { 50100   ;3   ;Action    ;
+                      CaptionML=[DEU=Ereignis;
+                                 ENU=Event];
+                      Image=Event;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByEvent)
+                               END;
+                                }
+      { 50099   ;3   ;Action    ;
+                      CaptionML=[DEU=Periode;
+                                 ENU=Period];
+                      Image=Period;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByPeriod)
+                               END;
+                                }
+      { 50098   ;3   ;Action    ;
+                      CaptionML=[DEU=Variante;
+                                 ENU=Variant];
+                      Image=ItemVariant;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByVariant)
+                               END;
+                                }
+      { 50097   ;3   ;Action    ;
+                      AccessByPermission=TableData 14=R;
+                      CaptionML=[DEU=Lagerort;
+                                 ENU=Location];
+                      Image=Warehouse;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByLocation)
+                               END;
+                                }
+      { 50096   ;3   ;Action    ;
+                      CaptionML=[DEU=StÅcklistenebene;
+                                 ENU=BOM Level];
+                      Image=BOMLevel;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByBOM)
+                               END;
+                                }
+      { 50095   ;2   ;Action    ;
+                      AccessByPermission=TableData 27=R;
+                      CaptionML=[DEU=Reservierungsposten;
+                                 ENU=Reservation Entries];
+                      Image=ReservationLedger;
+                      OnAction=BEGIN
+                                 ShowReservationEntries(TRUE);
+                               END;
+                                }
+      { 50094   ;2   ;Action    ;
+                      Name=Item Tracking Lines;
+                      ShortCutKey=Shift+Ctrl+I;
+                      CaptionML=[DEU=Artikel&verfolgungszeilen;
+                                 ENU=Item &Tracking Lines];
+                      Image=ItemTrackingLines;
+                      OnAction=BEGIN
+                                 OpenItemTrackingLines;
+                               END;
+                                }
+      { 50093   ;2   ;Action    ;
+                      Name=Dimensions;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 50092   ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      Image=ViewComments;
+                      OnAction=BEGIN
+                                 ShowLineComments;
+                               END;
+                                }
+      { 50091   ;2   ;Action    ;
+                      Name=ItemChargeAssignment;
+                      AccessByPermission=TableData 5800=R;
+                      CaptionML=[DEU=Artikel &Zu-/Abschlagszuweisung;
+                                 ENU=Item Charge &Assignment];
+                      Image=ItemCosts;
+                      OnAction=BEGIN
+                                 ShowItemChargeAssgnt;
+                               END;
+                                }
+      { 50089   ;2   ;Action    ;
+                      Name=DeferralSchedule;
+                      CaptionML=[DEU=Rechnungsabgrenzungsplan;
+                                 ENU=Deferral Schedule];
+                      Enabled="Deferral Code" <> '';
+                      Image=PaymentPeriod;
+                      OnAction=BEGIN
+                                 PurchHeader.GET("Document Type","Document No.");
+                                 ShowDeferrals(PurchHeader."Posting Date",PurchHeader."Currency Code")
+                               END;
+                                }
+      { 50088   ;2   ;Action    ;
+                      CaptionML=[DEU=Navigate Dok.Proz. ID;
+                                 ENU=Navigate Doc. Proc. ID];
+                      Image=Navigate;
+                      OnAction=BEGIN
+                                 NavigateDocProcID;
+                               END;
+                                }
+      { 50087   ;2   ;Action    ;
+                      CaptionML=[DEU=Frem&darbeitenverfolgung;
+                                 ENU=S&ubcontracting Tracking];
+                      Visible=FALSE;
+                      Image=SubcontractingWorksheet;
+                      OnAction=BEGIN
+                                 // start kfw03.usc
+                                 ShowSubcontrTracking;
+                                 // stop kfw03.usc
+                               END;
+                                }
+      { 50086   ;2   ;Action    ;
+                      CaptionML=[DEU=Beste&llbestÑtigungen;
+                                 ENU=Order C&onfirmations];
+                      Image=Documents;
+                      OnAction=BEGIN
+                                 // start KFW14.MS
+                                 ShowPurchOrderConfirmations;
+                                 // stop KFW14.MS
+                               END;
+                                }
+      { 50085   ;2   ;Action    ;
+                      CaptionML=[DEU=V&ortext;
+                                 ENU=&Beginning Text];
+                      Image=BeginningText;
+                      OnAction=BEGIN
+                                 // start kfw06.MS
+                                 ShowPurchDocText(0);  // 0: Beginning Text
+                                 // stop Kfw06.MS
+                               END;
+                                }
+      { 50084   ;2   ;Action    ;
+                      CaptionML=[DEU=N&achtext;
+                                 ENU=&Ending Text];
+                      Image=EndingText;
+                      OnAction=BEGIN
+                                 // start kfw06.MS
+                                 ShowPurchDocText(1);  // 1: Ending Text
+                                 // stop Kfw06.MS
+                               END;
+                                }
+      { 50083   ;2   ;Action    ;
+                      Name=Equipment Card;
+                      CaptionML=[DEU=Inventarkarte;
+                                 ENU=Equipment Card];
+                      Image=MaintenanceRegistrations;
+                      OnAction=VAR
+                                 rEq@50000 : Record 50012;
+                                 fEq@50001 : Page 50027;
+                                 txtConfEqNew@50002 : TextConst 'DEU=Mîchten Sie eine neue Ausstattungskarte erstellen fÅr %1 %2?;ENU=Do you want to create a new Equipment Card for %1 %2?';
+                                 i@50003 : Integer;
+                               BEGIN
+                                 // HIS215.DAKO++
+                                 rEq.InsertFromPurchOrder(Rec);
+                                 // HIS215.DAKO--
+                               END;
+                                }
+      { 50082   ;2   ;ActionGroup;
+                      CaptionML=[DEU=Preis-/Rabattberec&hnung;
+                                 ENU=Price/Dis&count Calculation];
+                      Image=LineDiscount }
+      { 50081   ;3   ;Action    ;
+                      CaptionML=[DEU=&Preis;
+                                 ENU=&Price];
+                      Image=Price;
+                      OnAction=BEGIN
+                                 // start kfw10.MS
+                                 ShowPurchPriceDiscCalc(0);  // 0: LineType::Price
+                                 // stop kfw10.MS
+                               END;
+                                }
+      { 50080   ;3   ;Action    ;
+                      CaptionML=[DEU=&Zeilenrabatt;
+                                 ENU=&Line Discount];
+                      Image=Discount;
+                      OnAction=BEGIN
+                                 // start kfw10.MS
+                                 ShowPurchPriceDiscCalc(1);  // 1: LineType::Line Discount
+                                 // stop kfw10.MS
+                               END;
+                                }
+      { 50079   ;2   ;Action    ;
+                      CaptionML=[DEU=Eink. Abrechnungsposten;
+                                 ENU=Purch. Inv. Ledger Entries];
+                      Image=Entry;
+                      OnAction=BEGIN
+                                 ShowPurchInvLederEntries;
+                               END;
+                                }
+      { 50078   ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufszeile Projektaufteilung;
+                                 ENU=Purchase Line Job Split];
+                      Image=Splitlines;
+                      OnAction=BEGIN
+                                 // Start psa22.ms
+                                 ShowPurchLineJobSplit;
+                                 // Stop psa22.ms
+                               END;
+                                }
+      { 50077   ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 50076   ;2   ;Action    ;
+                      CaptionML=[DEU=Preise und Zeilenrabatte &neu berechnen;
+                                 ENU=&Update Direct Unit Costs and Line Discounts];
+                      Image=RefreshDiscount;
+                      OnAction=BEGIN
+                                 // start TKFW15.MS
+                                 NewCalcDUnitCostLineDisc();
+                                 // stop TKFW15.MS
+                               END;
+                                }
+      { 50075   ;2   ;Action    ;
+                      AccessByPermission=TableData 90=R;
+                      CaptionML=[DEU=St&Åckliste entfalten;
+                                 ENU=E&xplode BOM];
+                      Image=ExplodeBOM;
+                      OnAction=BEGIN
+                                 ExplodeBOM;
+                               END;
+                                }
+      { 50074   ;2   ;Action    ;
+                      Name=Insert Ext. Texts;
+                      AccessByPermission=TableData 279=R;
+                      CaptionML=[DEU=Textbausteine &einfÅgen;
+                                 ENU=Insert &Ext. Texts];
+                      Image=Text;
+                      OnAction=BEGIN
+                                 InsertExtendedText(TRUE);
+                               END;
+                                }
+      { 50073   ;2   ;Action    ;
+                      Name=Reserve;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Re&servieren;
+                                 ENU=&Reserve];
+                      Image=Reserve;
+                      OnAction=BEGIN
+                                 FIND;
+                                 ShowReservation;
+                               END;
+                                }
+      { 50072   ;2   ;Action    ;
+                      Name=OrderTracking;
+                      CaptionML=[DEU=&Bedarfsverursacher;
+                                 ENU=Order &Tracking];
+                      Image=OrderTracking;
+                      OnAction=BEGIN
+                                 ShowTracking;
+                               END;
+                                }
+      { 50071   ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Beste&llbestÑtigungen erstellen;
+                                 ENU=Create Purch. Order C&onfirmations];
+                      Image=CreateDocument;
+                      OnAction=BEGIN
+                                 // start KFW14.MS
+                                 CreatePurchOrderConfirmations;
+                                 // stop KFW14.MS
+                               END;
+                                }
+      { 50070   ;2   ;ActionGroup;
+                      CaptionML=[DEU=Arbeitspaket holen;
+                                 ENU=Get &Work Package];
+                      Image=TransferToLines }
+      { 50069   ;3   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=FÅr &aktuelle Zeile;
+                                 ENU=For &current Line];
+                      Image=TransferToLines;
+                      OnAction=BEGIN
+                                 GetActivity;
+                               END;
+                                }
+      { 50068   ;3   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=FÅr &markierte Zeilen;
+                                 ENU=For &marked Lines];
+                      Image=TransferToLines;
+                      OnAction=BEGIN
+                                 GetActivityForMarkedLines;
+                               END;
+                                }
+      { 50067   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bes&tellung;
+                                 ENU=O&rder];
+                      Image=Order }
+      { 50066   ;2   ;ActionGroup;
+                      CaptionML=[DEU=Dir&ektlieferung;
+                                 ENU=Dr&op Shipment];
+                      Image=Delivery }
+      { 50065   ;3   ;Action    ;
+                      AccessByPermission=TableData 110=R;
+                      CaptionML=[DEU=Verkaufs&auftrag;
+                                 ENU=Sales &Order];
+                      Image=Document;
+                      OnAction=BEGIN
+                                 OpenSalesOrderForm;
+                               END;
+                                }
+      { 50064   ;2   ;ActionGroup;
+                      CaptionML=[DEU=Spezi&alauftrag;
+                                 ENU=Speci&al Order];
+                      Image=SpecialOrder }
+      { 50063   ;3   ;Action    ;
+                      AccessByPermission=TableData 110=R;
+                      CaptionML=[DEU=Verkaufs&auftrag;
+                                 ENU=Sales &Order];
+                      Image=Document;
+                      OnAction=BEGIN
+                                 OpenSpecOrderSalesOrderForm;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50058;1  ;Group     ;
+                GroupType=Group }
+
+    { 50059;2  ;Field     ;
+                Name=DocNoFilter;
+                Lookup=Yes;
+                CaptionML=[DEU=Belegnr. Filter;
+                           ENU=Document No. Filter];
+                SourceExpr=DocNoFilter;
+                TableRelation="Purchase Header".No. WHERE (Document Type=CONST(Order));
+                OnValidate=BEGIN
+                             IF DocNoFilter = '' THEN
+                               SETRANGE("Document No.")
+                             ELSE
+                               SETRANGE("Document No.",DocNoFilter);
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Text250 }
+
+    { 50060;2  ;Field     ;
+                Name=JobNoFilter;
+                Lookup=Yes;
+                CaptionML=[DEU=Projektnr. Filter;
+                           ENU=Job No. Filter];
+                SourceExpr=JobNoFilter;
+                TableRelation=Job.No.;
+                OnValidate=BEGIN
+                             IF JobNoFilter = '' THEN
+                               SETRANGE("Job No.")
+                             ELSE
+                               SETRANGE("Job No.",JobNoFilter);
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Text250 }
+
+    { 50061;2  ;Field     ;
+                Name=VendNoFilter;
+                Lookup=Yes;
+                CaptionML=[DEU=Eink.-von Kreditornr. Filter;
+                           ENU=Buy-from Vendor No. Filter];
+                SourceExpr=VendNoFilter;
+                TableRelation=Vendor.No.;
+                OnValidate=BEGIN
+                             IF VendNoFilter = '' THEN
+                               SETRANGE("Buy-from Vendor No.")
+                             ELSE
+                               SETRANGE("Buy-from Vendor No.",VendNoFilter);
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Text250 }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Buy-from Vendor No.";
+                ImplicitType=Code20 }
+
+    { 50090;2  ;Field     ;
+                Name=Buy-from Vendor Name;
+                CaptionML=[DEU=Eink.-von Kreditor Name;
+                           ENU=Buy-from Vendor Name];
+                SourceExpr=VendorName;
+                ImplicitType=Text100 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Document No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Line No.";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 50005;2  ;Field     ;
+                SourceExpr=Type;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Location Code";
+                ImplicitType=Code10 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Expected Receipt Date";
+                ImplicitType=Date }
+
+    { 50009;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Description 2";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Unit of Measure";
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 50012;2  ;Field     ;
+                SourceExpr=Quantity;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Outstanding Quantity";
+                ImplicitType=Decimal }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Direct Unit Cost";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="Unit Cost (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50016;2  ;Field     ;
+                SourceExpr="VAT %";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50017;2  ;Field     ;
+                SourceExpr=Amount;
+                ImplicitType=Decimal }
+
+    { 50018;2  ;Field     ;
+                SourceExpr="Amount Including VAT";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50019;2  ;Field     ;
+                SourceExpr="Unit Price (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50020;2  ;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50021;2  ;Field     ;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50022;2  ;Field     ;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 50023;2  ;Field     ;
+                SourceExpr="Outstanding Amount";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50024;2  ;Field     ;
+                SourceExpr="Qty. Rcd. Not Invoiced";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50025;2  ;Field     ;
+                SourceExpr="Amt. Rcd. Not Invoiced";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50026;2  ;Field     ;
+                SourceExpr="Quantity Received";
+                ImplicitType=Decimal }
+
+    { 50027;2  ;Field     ;
+                SourceExpr="Quantity Invoiced";
+                ImplicitType=Decimal }
+
+    { 50028;2  ;Field     ;
+                SourceExpr="Pay-to Vendor No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50029;2  ;Field     ;
+                SourceExpr="Vendor Item No.";
+                ImplicitType=Text30 }
+
+    { 50030;2  ;Field     ;
+                SourceExpr="Gen. Bus. Posting Group";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50031;2  ;Field     ;
+                SourceExpr="Gen. Prod. Posting Group";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50032;2  ;Field     ;
+                SourceExpr="VAT Bus. Posting Group";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50033;2  ;Field     ;
+                SourceExpr="VAT Prod. Posting Group";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50034;2  ;Field     ;
+                SourceExpr="Currency Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50035;2  ;Field     ;
+                SourceExpr="Outstanding Amount (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50036;2  ;Field     ;
+                SourceExpr="Amt. Rcd. Not Invoiced (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50037;2  ;Field     ;
+                SourceExpr="Unit Cost";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50038;2  ;Field     ;
+                SourceExpr="Line Amount";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 50039;2  ;Field     ;
+                SourceExpr="Variant Code";
+                ImplicitType=Code10 }
+
+    { 50040;2  ;Field     ;
+                SourceExpr="Unit of Measure Code";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 50041;2  ;Field     ;
+                SourceExpr="Cross-Reference No.";
+                ImplicitType=Code20 }
+
+    { 50042;2  ;Field     ;
+                SourceExpr="Planned Receipt Date";
+                ImplicitType=Date }
+
+    { 50043;2  ;Field     ;
+                SourceExpr="Order Date";
+                ImplicitType=Date }
+
+    { 50104;2  ;Field     ;
+                SourceExpr="Requested Receipt Date";
+                ImplicitType=Date }
+
+    { 50106;2  ;Field     ;
+                SourceExpr="Promised Receipt Date";
+                ImplicitType=Date }
+
+    { 50105;2  ;Field     ;
+                SourceExpr="Receipt not later than";
+                ImplicitType=Date }
+
+    { 50044;2  ;Field     ;
+                SourceExpr="Guarantee Statement No.";
+                ImplicitType=Code20 }
+
+    { 50045;2  ;Field     ;
+                SourceExpr="Guarantee Statement Status";
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 50046;2  ;Field     ;
+                SourceExpr="Customer Reference";
+                ImplicitType=Code30 }
+
+    { 50047;2  ;Field     ;
+                SourceExpr="Work Package Code";
+                ImplicitType=Code20 }
+
+    { 50048;2  ;Field     ;
+                SourceExpr="Job Description";
+                ImplicitType=Text100 }
+
+    { 50049;2  ;Field     ;
+                SourceExpr="Job Account No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50050;2  ;Field     ;
+                SourceExpr="Budget Line No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 50051;2  ;Field     ;
+                SourceExpr="To-Do No.";
+                ImplicitType=Code10 }
+
+    { 50052;2  ;Field     ;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50053;2  ;Field     ;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50054;2  ;Field     ;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50055;2  ;Field     ;
+                SourceExpr="Work Type Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50056;0  ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 50057;1  ;Part      ;
+                SubPageLink=Document Type=FIELD(Document Type),
+                            Document No.=FIELD(Document No.);
+                PagePartID=Page54;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      DocNoFilter@50000 : Text[250];
+      JobNoFilter@50001 : Text[250];
+      VendNoFilter@50002 : Text[250];
+      TotalPurchaseHeader@50027 : Record 38;
+      TotalPurchaseLine@50026 : Record 39;
+      PurchHeader@50025 : Record 38;
+      TransferExtendedText@50024 : Codeunit 378;
+      ItemAvailFormsMgt@50023 : Codeunit 353;
+      PurchPriceCalcMgt@50022 : Codeunit 7010;
+      PurchCalcDiscByType@50020 : Codeunit 66;
+      DocumentTotals@50019 : Codeunit 57;
+      ShortcutDimCode@50018 : ARRAY [8] OF Code[20];
+      UpdateAllowedVar@50017 : Boolean;
+      VATAmount@50016 : Decimal;
+      InvDiscAmountEditable@50015 : Boolean;
+      TotalAmountStyle@50014 : Text;
+      RefreshMessageEnabled@50013 : Boolean;
+      RefreshMessageText@50012 : Text;
+      TypeChosen@50011 : Boolean;
+      _KFW_@50010 : Boolean;
+      PurchaseProc@50009 : Codeunit 5048883;
+      PurchasePrice@50021 : Codeunit 5048889;
+      SpecialNoteText@50008 : Text[50];
+      SpecialNoteBtnVisible@50007 : Boolean INDATASET;
+      DescriptionIndent@50006 : Integer INDATASET;
+      _PSA_@50005 : Boolean;
+      Job@50004 : Record 167;
+      PrintBold@50003 : Boolean INDATASET;
+      Text000@50030 : TextConst 'DEU=Diese Funktion kann im Ansichtsmodus nicht ausgefÅhrt werden.;ENU=Unable to run this function while in View mode.';
+      Text001@50029 : TextConst 'DEU=Die Funktion zum Entfalten von StÅcklisten kann nicht verwendet werden, da eine Vorauszahlung der Bestellung fakturiert wurde.;ENU=You cannot use the Explode BOM function because a prepayment of the purchase order has been invoiced.';
+      UpdateInvDiscountQst@50028 : TextConst 'DEU=Mindestens eine Zeile wurde fakturiert. Der auf fakturierte Zeilen verteilte Rabatt wird nicht berÅcksichtigt.\\Mîchten Sie den Rechnungsrabatt aktualisieren?;ENU=One or more lines have been invoiced. The discount distributed to invoiced lines will not be taken into account.\\Do you want to update the invoice discount?';
+      VendorName@50031 : Text[100];
+
+    PROCEDURE ApproveCalcInvDisc@7();
+    BEGIN
+      CODEUNIT.RUN(CODEUNIT::"Purch.-Disc. (Yes/No)",Rec);
+    END;
+
+    LOCAL PROCEDURE CalcInvDisc@1();
+    BEGIN
+      CODEUNIT.RUN(CODEUNIT::"Purch.-Calc.Discount",Rec);
+    END;
+
+    LOCAL PROCEDURE ExplodeBOM@3();
+    BEGIN
+      IF "Prepmt. Amt. Inv." <> 0 THEN
+        ERROR(Text001);
+      CODEUNIT.RUN(CODEUNIT::"Purch.-Explode BOM",Rec);
+    END;
+
+    LOCAL PROCEDURE OpenSalesOrderForm@5();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesOrder@1001 : Page 42;
+    BEGIN
+      TESTFIELD("Sales Order No.");
+      SalesHeader.SETRANGE("No.","Sales Order No.");
+      SalesOrder.SETTABLEVIEW(SalesHeader);
+      SalesOrder.EDITABLE := FALSE;
+      SalesOrder.RUN;
+    END;
+
+    LOCAL PROCEDURE InsertExtendedText@6(Unconditionally@1000 : Boolean);
+    BEGIN
+      IF TransferExtendedText.PurchCheckIfAnyExtText(Rec,Unconditionally) THEN BEGIN
+        CurrPage.SAVERECORD;
+        TransferExtendedText.InsertPurchExtText(Rec);
+      END;
+      IF TransferExtendedText.MakeUpdate THEN
+        UpdateForm(TRUE);
+    END;
+
+    PROCEDURE ShowTracking@10();
+    VAR
+      TrackingForm@1000 : Page 99000822;
+    BEGIN
+      TrackingForm.SetPurchLine(Rec);
+      TrackingForm.RUNMODAL;
+    END;
+
+    LOCAL PROCEDURE OpenSpecOrderSalesOrderForm@12();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesOrder@1001 : Page 42;
+    BEGIN
+      TESTFIELD("Special Order Sales No.");
+      SalesHeader.SETRANGE("No.","Special Order Sales No.");
+      SalesOrder.SETTABLEVIEW(SalesHeader);
+      SalesOrder.EDITABLE := FALSE;
+      SalesOrder.RUN;
+    END;
+
+    PROCEDURE UpdateForm@13(SetSaveRecord@1000 : Boolean);
+    BEGIN
+      CurrPage.UPDATE(SetSaveRecord);
+    END;
+
+    PROCEDURE SetUpdateAllowed@14(UpdateAllowed@1000 : Boolean);
+    BEGIN
+      UpdateAllowedVar := UpdateAllowed;
+    END;
+
+    LOCAL PROCEDURE UpdateAllowed@4() : Boolean;
+    BEGIN
+      IF UpdateAllowedVar = FALSE THEN BEGIN
+        MESSAGE(Text000);
+        EXIT(FALSE);
+      END;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE ShowPrices@17();
+    BEGIN
+      PurchHeader.GET("Document Type","Document No.");
+      CLEAR(PurchPriceCalcMgt);
+      PurchPriceCalcMgt.GetPurchLinePrice(PurchHeader,Rec);
+    END;
+
+    LOCAL PROCEDURE ShowLineDisc@16();
+    BEGIN
+      PurchHeader.GET("Document Type","Document No.");
+      CLEAR(PurchPriceCalcMgt);
+      PurchPriceCalcMgt.GetPurchLineLineDisc(PurchHeader,Rec);
+    END;
+
+    LOCAL PROCEDURE NoOnAfterValidate@19066594();
+    BEGIN
+      InsertExtendedText(FALSE);
+      IF (Type = Type::"Charge (Item)") AND ("No." <> xRec."No.") AND
+         (xRec."No." <> '')
+      THEN
+        CurrPage.SAVERECORD;
+    END;
+
+    LOCAL PROCEDURE CrossReferenceNoOnAfterValidat@19048248();
+    BEGIN
+      InsertExtendedText(FALSE);
+    END;
+
+    LOCAL PROCEDURE RedistributeTotalsOnAfterValidate@2();
+    BEGIN
+      CurrPage.SAVERECORD;
+
+      PurchHeader.GET("Document Type","Document No.");
+      IF DocumentTotals.PurchaseCheckNumberOfLinesLimit(PurchHeader) THEN
+        DocumentTotals.PurchaseRedistributeInvoiceDiscountAmounts(Rec,VATAmount,TotalPurchaseLine);
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE ValidateSaveShortcutDimCode@19(FieldNumber@1001 : Integer;VAR ShortcutDimCode@1000 : Code[20]);
+    BEGIN
+      ValidateShortcutDimCode(FieldNumber,ShortcutDimCode);
+      CurrPage.SAVERECORD;
+    END;
+
+    PROCEDURE _KFWF_@5048750();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ShowSubcontrTracking@5048788();
+    VAR
+      FormSubcontrTrackingLoc@5048750 : Page 5048820;
+    BEGIN
+      // start kfw02.usc, kfw08.MS
+      // displaying part providing tracking lines
+
+      CLEAR(FormSubcontrTrackingLoc);
+      FormSubcontrTrackingLoc.SetPurchLine(Rec);
+      FormSubcontrTrackingLoc.RUNMODAL;
+      // stop kfw02.usc, kfw08.MS
+    END;
+
+    LOCAL PROCEDURE ShowPurchDocText@5048790(positionPar@5048791 : 'Beginning,Ending');
+    BEGIN
+      // Start kfw05.MS
+      PurchaseProc.ShowPurchDocTextLines(
+        "Document Type", "Document No.", "Line No.",
+        positionPar)
+      // Stop kfw05.MS
+    END;
+
+    LOCAL PROCEDURE ShowPurchPriceDiscCalc@5048792(lineTypePar@5048793 : 'Price,Line Discount');
+    BEGIN
+      // start kfw09.MS
+      PurchasePrice.ShowPurchPriceDiscCalcLines(
+        Rec,
+        lineTypePar);
+      // stop kfw09.MS
+    END;
+
+    LOCAL PROCEDURE CreatePurchOrderConfirmations@5048794();
+    VAR
+      purchLineLoc@5048795 : Record 39;
+    BEGIN
+      // start KFW13.MS
+      CurrPage.SETSELECTIONFILTER(purchLineLoc);
+      PurchaseProc.CreatePurchOrderConfLines(
+        purchLineLoc);
+    END;
+
+    LOCAL PROCEDURE ShowPurchOrderConfirmations@5048796();
+    BEGIN
+      // stop KFW13.MS
+      PurchaseProc.ShowPurchOrderConfLines(
+        "Document Type", "Document No.", "Line No.");
+      // start KFW13.MS
+    END;
+
+    LOCAL PROCEDURE NewCalcDUnitCostLineDisc@5048797();
+    VAR
+      purchLineLoc@5048798 : Record 39;
+      purchPriceLibLoc@55048799 : Codeunit 5048889;
+      C_PSA001Loc@5048800 : TextConst 'DEU=Mîchten Sie die Preise und Zeilenrabatte in den markierten Zeilen neu berechnen?;ENU=Do you want to update the Unit Price and Line Discount of marked lines?';
+    BEGIN
+      // start TKFW15.MS
+      IF NOT CONFIRM(C_PSA001Loc, FALSE) THEN
+        EXIT;
+
+      CurrPage.SETSELECTIONFILTER(purchLineLoc);
+      purchPriceLibLoc.NewCalcDUCostLDiscPurchLines(purchLineLoc);
+
+      CurrPage.UPDATE;
+      // stop TKFW15.MS
+    END;
+
+    LOCAL PROCEDURE PreviousTextOnPush@5048801();
+    BEGIN
+      // start kfw12.sm
+      ShowPurchDocText(0);
+      CurrPage.UPDATE;
+      // stop kfw12.sm
+    END;
+
+    LOCAL PROCEDURE AfterTextOnPush@5048802();
+    BEGIN
+      // start kfw12.sm
+      ShowPurchDocText(1);
+      CurrPage.UPDATE;
+      // stop kfw12.sm
+    END;
+
+    LOCAL PROCEDURE DescriptionOnFormat@5048803();
+    BEGIN
+      // Start kfw04.MS
+      IF Indentation > 0 THEN BEGIN
+        DescriptionIndent := Indentation - 1;
+      END;
+      // Stop kfw04.MS
+    END;
+
+    PROCEDURE _PSAF_@5025850();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetActivity@5025872();
+    BEGIN
+      // START PSA031.stw
+      GetActivitySingleLine;
+      CurrPage.UPDATE;
+      // STOP PSA031.stw
+    END;
+
+    LOCAL PROCEDURE GetActivityForMarkedLines@5025873();
+    VAR
+      PurchLineLoc@5025850 : Record 39;
+    BEGIN
+      // Start psa14.ms
+      CurrPage.SETSELECTIONFILTER(PurchLineLoc);
+      GetActivityMultipleLines(PurchLineLoc);
+      CurrPage.UPDATE;
+      // Stop psa14.ms
+    END;
+
+    LOCAL PROCEDURE GetVendorName@50000() : Text[100];
+    VAR
+      irVend@50000 : Record 23;
+    BEGIN
+      IF irVend.GET("Buy-from Vendor No.") THEN
+        EXIT(irVend.Name)
+      ELSE
+        EXIT('');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

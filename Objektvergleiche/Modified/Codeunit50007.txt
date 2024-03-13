@@ -1,0 +1,70 @@
+OBJECT Codeunit 50007 Update Currency Ex. Rates File
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=472;
+    Permissions=TableData 1220=rimd;
+    OnRun=VAR
+            ImportXMLFile@60000 : File;
+            DataExchDef@60002 : Record 1222;
+            ResponseInStream@60001 : InStream;
+            DataExch@60003 : Record 1220;
+            SourceName@60004 : Text;
+            PosPipe@60007 : Integer;
+            CurrExRate@60008 : Record 330;
+          BEGIN
+            TESTFIELD("Parameter String");
+            // Parameter String Part 1 = Path
+            // Parameter String Part 2 = DataExchangeDef.Code
+
+            PosPipe := STRPOS("Parameter String",'|');
+            IF PosPipe = 0 THEN
+              ERROR('Wrong Parameter String');
+            FilePath := COPYSTR("Parameter String",1,PosPipe -1);
+            DataExDefCode := COPYSTR("Parameter String",PosPipe + 1,STRLEN(COPYSTR("Parameter String",PosPipe + 1,STRLEN("Parameter String"))));
+
+            ImportXMLFile.TEXTMODE(TRUE);
+            ImportXMLFile.OPEN(FilePath);
+            ImportXMLFile.CREATEINSTREAM(ResponseInStream);
+
+            DataExchDef.GET(DataExDefCode);
+            DataExch.InsertRec(SourceName,ResponseInStream,DataExchDef.Code);
+            CODEUNIT.RUN(DataExchDef."Reading/Writing Codeunit",DataExch);
+            DataExchDef.ProcessDataExchange(DataExch);
+            ImportXMLFile.CLOSE;
+            //dako++
+            COMMIT;
+
+            CurrExRate.SETFILTER("Fix Exchange Rate Amount",'<>%1',CurrExRate."Fix Exchange Rate Amount"::"Relational Currency");
+            IF CurrExRate.FINDSET(TRUE) THEN
+              CurrExRate.MODIFYALL("Fix Exchange Rate Amount",CurrExRate."Fix Exchange Rate Amount"::"Relational Currency");
+            //dako--
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      FilePath@60000 : Text[80];
+      DataExDefCode@60001 : Code[20];
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS037  2019-12-10  DAKO    KVS996       New Object.
+      002 HIS045  2020-01-17  DAKO                 Set all Exchange rates to "Fix Exchange Rate Amount"::"Relational Currency"
+    }
+    END.
+  }
+}
+

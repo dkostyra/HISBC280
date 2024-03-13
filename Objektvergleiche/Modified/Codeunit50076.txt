@@ -1,0 +1,120 @@
+OBJECT Codeunit 50076 Ext. Purch. Post
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.10.23;
+    Time=13:20:31;
+    Version List=KVS14.38;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Static-Automatic;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,90,OnBeforePostVendorEntry)]
+    LOCAL PROCEDURE FillRemaingPmtDiscPossibleBeforePostVendorEntry@50002(VAR GenJnlLine@50000 : Record 81;VAR PurchHeader@50001 : Record 38;VAR TotalPurchLine@50002 : Record 39;VAR TotalPurchLineLCY@50003 : Record 39;PreviewMode@50004 : Boolean;CommitIsSupressed@50005 : Boolean);
+    BEGIN
+      // HIS087.dako++
+      GenJnlLine."Remaining Pmt. Disc. Possible" := PurchHeader."Remaining Pmt. Disc. Possible";
+      // HIS087.dako--
+    END;
+
+    [EventSubscriber(Codeunit,91,OnBeforeRunPurchPost)]
+    LOCAL PROCEDURE CheckStatusOnBeforeConfirmPost@50000(VAR PurchaseHeader@50001 : Record 38);
+    VAR
+      PurchSetup@50000 : Record 312;
+      DimSetEntry@50002 : Record 480;
+      PurchLine@50003 : Record 39;
+      ErrDimNotExists@50004 : TextConst 'DEU=Dimension %1 %2  muss angegeben werden in Zeilennr. %3.;ENU=Please add Dimension %1 %2 to Line %3.';
+      DimValue@60000 : Code[20];
+      lPurchHeader@50005 : Record 38;
+      bHasIC@50006 : Boolean;
+      ErrDimExists@50007 : TextConst 'DEU=Dimension %1 %2 muss von Zeilennr. %3 entfernt werden.;ENU=Please remove Dimension %1 %2 from Line %3.';
+    ;
+    BEGIN
+      // HIS.DAKO++
+      PurchSetup.GET;
+      IF PurchSetup."Post released Documents only" THEN
+        PurchaseHeader.TESTFIELD(Status,PurchaseHeader.Status::Released);
+      IF PurchSetup."Check Dimension on Post" <> '' THEN BEGIN
+        IF PurchSetup."Check Dim. Gen. Post. G Filter" <> '' THEN BEGIN
+          lPurchHeader.SETRANGE("Document Type",PurchaseHeader."Document Type");
+          lPurchHeader.SETRANGE("No.",PurchaseHeader."No.");
+          IF PurchSetup."Check Dim. Gen. Post. G Filter" <> '' THEN
+            lPurchHeader.SETFILTER("Gen. Bus. Posting Group",PurchSetup."Check Dim. Gen. Post. G Filter");
+          IF NOT lPurchHeader.FINDFIRST THEN
+            EXIT;
+        END;
+
+        DimSetEntry.RESET;
+        DimSetEntry.SETRANGE("Dimension Set ID",PurchaseHeader."Dimension Set ID");
+        DimSetEntry.SETRANGE("Dimension Code",PurchSetup."Check Dimension on Post");
+        IF NOT DimSetEntry.FINDFIRST THEN BEGIN
+          bHasIC := FALSE;
+          DimValue := '';
+        END ELSE BEGIN
+          bHasIC := TRUE;
+          DimValue := DimSetEntry."Dimension Value Code";
+        END;
+
+        PurchLine.RESET;
+        PurchLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
+        PurchLine.SETRANGE("Document No.",PurchaseHeader."No.");
+        PurchLine.SETFILTER(Type,'<>%1',PurchLine.Type::" ");
+        IF PurchLine.FINDSET THEN BEGIN
+          REPEAT
+            DimSetEntry.RESET;
+            DimSetEntry.SETRANGE("Dimension Set ID",PurchLine."Dimension Set ID");
+            DimSetEntry.SETRANGE("Dimension Code",PurchSetup."Check Dimension on Post");
+            IF bHasIC THEN BEGIN
+              IF NOT DimSetEntry.FINDFIRST THEN BEGIN
+                ERROR(ErrDimNotExists,PurchSetup."Check Dimension on Post",DimValue,PurchLine."Line No.");
+                // Zeile besitzt keine IC Dimension
+              END ELSE BEGIN
+                DimSetEntry.SETRANGE("Dimension Value Code",DimValue);
+                IF NOT DimSetEntry.FINDFIRST THEN
+                  ERROR(ErrDimNotExists,PurchSetup."Check Dimension on Post",DimValue,PurchLine."Line No.");
+                // Zeile besitzt falsche IC Dimension
+              END;
+            END ELSE BEGIN
+              IF DimSetEntry.FINDFIRST THEN
+               ERROR(ErrDimExists,PurchSetup."Check Dimension on Post",DimValue,PurchLine."Line No.");
+              // Kopf besitzt keine IC Dimension, Zeile aber schon
+            END;
+          UNTIL PurchLine.NEXT = 0;
+        END;
+      END;
+      // HIS.DAKO--
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforePostPurchaseDoc)]
+    LOCAL PROCEDURE HIS_OnBeforePurchPost@50001(VAR Sender@50000 : Codeunit 90;VAR PurchaseHeader@50001 : Record 38;PreviewMode@50002 : Boolean;CommitIsSupressed@50003 : Boolean;VAR HideProgressWindow@50004 : Boolean);
+    VAR
+      AuditHeader@50005 : Record 50024;
+    BEGIN
+      AuditHeader.SETRANGE("Document Type",AuditHeader."Document Type"::"Purchase Invoice");
+      AuditHeader.SETRANGE("Document No.",PurchaseHeader."No.");
+      AuditHeader.SETRANGE(Mandatory,TRUE);
+      AuditHeader.SETRANGE(Status,AuditHeader.Status::Open);
+      IF AuditHeader.FINDLAST THEN
+        AuditHeader.TESTFIELD(Status,AuditHeader.Status::Released);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS087  2020-05-27  DAKO    100054960    Transfer "Remaining Pmt. Disc. possible"
+    }
+    END.
+  }
+}
+

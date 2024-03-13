@@ -1,0 +1,146 @@
+OBJECT Page 5056713 CompGoalPotAssTempSelect/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.16;
+    Time=21:28:38;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kompetenz/Ziel/Potenzial Bewertungsvorlagen Verteiler;
+               ENU=Competence/Goal/Potential Assessment-Templates Select];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5056403;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P50567131');
+
+                 GrSetupTM.GET('1');
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500040;  ;ActionContainer;
+                      Name=<Action1113500029>;
+                      ActionContainerType=RelatedInformation }
+      { 1113500039;1 ;ActionGroup;
+                      Name=<Action124>;
+                      CaptionML=[DEU=&Filter;
+                                 ENU=Filter] }
+      { 1113500006;2 ;Action    ;
+                      Name=<Action1113500229>;
+                      CaptionML=[DEU=&Kompetenzen;
+                                 ENU=Competences];
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfCGPAssTempList);
+                                 GfCGPAssTempList.CAPTION := TgText010;
+                                 GfCGPAssTempList.Def(GoRelatedInformation::Competence);
+                                 GfCGPAssTempList.RUN;
+                               END;
+                                }
+      { 1113500005;2 ;Action    ;
+                      Name=<Action1113500139>;
+                      CaptionML=[DEU=&Ziele;
+                                 ENU=Goals];
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfCGPAssTempList);
+                                 GfCGPAssTempList.CAPTION := TgText011;
+                                 GfCGPAssTempList.Def(GoRelatedInformation::Goal);
+                                 GfCGPAssTempList.RUN;
+                               END;
+                                }
+      { 1113500004;2 ;Action    ;
+                      Name=<Action1113500140>;
+                      CaptionML=[DEU=&Potenziale;
+                                 ENU=Potentials];
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfCGPAssTempList);
+                                 GfCGPAssTempList.CAPTION := TgText012;
+                                 GfCGPAssTempList.Def(GoRelatedInformation::Potential);
+                                 GfCGPAssTempList.RUN;
+                               END;
+                                }
+      { 1113500042;  ;ActionContainer;
+                      Name=<Action1113500001>;
+                      CaptionML=DEU=<Action1113500001>;
+                      ActionContainerType=ActionItems }
+      { 1113500041;1 ;ActionGroup;
+                      Name=<Action36>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1113500009;2 ;Action    ;
+                      Name=<Action11113500129>;
+                      CaptionML=[DEU=&Kompetenzen;
+                                 ENU=Competences];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CalculateRemainingUsage;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfCGPAssTempList);
+                                 GfCGPAssTempList.CAPTION := TgText010;
+                                 GfCGPAssTempList.Def(GoRelatedInformation::Competence);
+                                 GfCGPAssTempList.RUN;
+                               END;
+                                }
+      { 1113500008;2 ;Action    ;
+                      Name=<Action11113500139>;
+                      CaptionML=[DEU=&Ziele;
+                                 ENU=Goals];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=InsertStartingFee;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfCGPAssTempList);
+                                 GfCGPAssTempList.CAPTION := TgText011;
+                                 GfCGPAssTempList.Def(GoRelatedInformation::Goal);
+                                 GfCGPAssTempList.RUN;
+                               END;
+                                }
+      { 1113500007;2 ;Action    ;
+                      Name=<Action11113500140>;
+                      CaptionML=[DEU=&Potenziale;
+                                 ENU=Potentials];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Where-Used;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfCGPAssTempList);
+                                 GfCGPAssTempList.CAPTION := TgText012;
+                                 GfCGPAssTempList.Def(GoRelatedInformation::Potential);
+                                 GfCGPAssTempList.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+  }
+  CODE
+  {
+    VAR
+      GfCGPAssTempList@1113500000 : Page 5056714;
+      TgText010@1113500004 : TextConst 'DEU=Kompetenzen;ENU=Competences';
+      TgText011@1113500003 : TextConst 'DEU=Ziele;ENU=Goals';
+      TgText012@1113500002 : TextConst 'DEU=Potenziale;ENU=Potentials';
+      GuApplServices@1113500008 : Codeunit 5056255;
+      GrSetupTM@1113500012 : Record 5056275;
+      GoRelatedInformation@1113500005 : ' ,Competence,Goal,Potential';
+
+    BEGIN
+    END.
+  }
+}
+

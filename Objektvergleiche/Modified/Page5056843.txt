@@ -1,0 +1,81 @@
+OBJECT Page 5056843 Hire Employee/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.19;
+    Time=19:41:57;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Personal einstellen;
+               ENU=Hire Employee];
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                  IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 3   ;2   ;Field     ;
+                Name=GIDHIRE;
+                CaptionML=[DEU=Neue Personalnummer;
+                           ENU=New Employee No.];
+                ApplicationArea=#All;
+                SourceExpr=GcCode;
+                OnValidate=BEGIN
+                             NewEmployeeNo;
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1000000001 : Codeunit 5056250;
+      GuApplServices@1000000000 : Codeunit 5056255;
+      GoPermissionType@1000000003 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000002 : Boolean;
+      GcCode@1113500000 : Code[50];
+      GcCodeBack@1113500001 : Code[50];
+      TgError999@1000000004 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE NewEmployeeNo@1() RcCodeBack : Code[50];
+    BEGIN
+      IF GcCode <> '' THEN BEGIN
+        RcCodeBack := GcCode;
+        EXIT(RcCodeBack);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,276 @@
+OBJECT Table 5050274 CRK Travel Way
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.09.22;
+    Time=12:00:00;
+    Version List=CRK13.13.01.00,PSA13.00.10;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               TESetup.GET;
+               IF "No." = '' THEN BEGIN
+                 TESetup.TESTFIELD(TESetup."Routing Numbers");
+                 NoSerSetup.InitSeries(TESetup."Routing Numbers",xRec."No. Series",TODAY,"No.","No. Series");
+               END;
+               TEEmployee.RESET;
+               TEEmployee.SETRANGE("User ID",USERID);
+               IF TEEmployee.FIND ('-') THEN BEGIN
+                 "User Name" := TEEmployee."No.";
+                 Range := Range::User;
+               END;
+             END;
+
+    DataClassification=CustomerContent;
+    CaptionML=[DEU=RK-Reiseweg/ Entfernung;
+               ENU=TE-Travel Way];
+    LookupPageID=Page5050301;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;AltSearchField=Search Word;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Departure-Place     ;Text80        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Startort;
+                                                              ENU=Departure-Place];
+                                                   Editable=No }
+    { 3   ;   ;Destination         ;Text80        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zielort;
+                                                              ENU=Destination];
+                                                   Editable=No }
+    { 4   ;   ;Routing             ;Text80        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Reiseweg;
+                                                              ENU=Routing] }
+    { 5   ;   ;Kilometer           ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Kilometer;
+                                                              ENU=Kilometer] }
+    { 6   ;   ;Kilometers Balanced ;Option        ;InitValue=Bidirectional;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Abrechnung Kilometer;
+                                                              ENU=Kilometers Balanced];
+                                                   OptionCaptionML=[DEU=einmalig,Abf.-u.Ank.,tÑglich;
+                                                                    ENU=Single,Bidirectional,Daily];
+                                                   OptionString=Single,Bidirectional,Daily }
+    { 7   ;   ;Fixed Amount        ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Festbetrag;
+                                                              ENU=Fixed Amount] }
+    { 8   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 9   ;   ;Job/ Customer       ;Code20        ;TableRelation=IF (Job Integration=CONST(JOB)) Job
+                                                                 ELSE IF (Job Integration=CONST(Customer)) Customer;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Projekt/ Debitor;
+                                                              ENU=Job/ Customer] }
+    { 10  ;   ;Country Code        ;Code10        ;InitValue=DE;
+                                                   TableRelation="CRK Country";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=LÑndercode;
+                                                              ENU=Country Code] }
+    { 11  ;   ;Departure-Place Code;Code20        ;TableRelation="CRK Destination" WHERE (State=FILTER(Both|Place of Departure));
+                                                   OnValidate=BEGIN
+                                                                IF TEDestination.GET("Departure-Place Code") THEN
+                                                                  "Departure-Place" := TEDestination.Destination;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Startort Code;
+                                                              ENU=Departure-Place Code];
+                                                   NotBlank=No }
+    { 12  ;   ;Destination Code    ;Code20        ;TableRelation="CRK Destination" WHERE (State=FILTER(Both|Destination));
+                                                   OnValidate=BEGIN
+                                                                IF TEDestination.GET("Destination Code") THEN BEGIN
+                                                                  Destination := TEDestination.Destination;
+                                                                  "Search Word" := COPYSTR(TEDestination.Destination,1,30);
+                                                                  IF Description = '' THEN
+                                                                    Description := Text001 + ' ' + TEDestination.Destination;
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zielort Code;
+                                                              ENU=Destination Code];
+                                                   NotBlank=No }
+    { 13  ;   ;Purpose Code        ;Code20        ;TableRelation="CRK Travel Purpose";
+                                                   OnValidate=BEGIN
+                                                                IF TEPurpose.GET("Purpose Code") THEN
+                                                                  Purpose := TEPurpose.Purpose;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Reisezweck Code;
+                                                              ENU=Purpose Code] }
+    { 14  ;   ;Purpose             ;Text80        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Reisezweck;
+                                                              ENU=Purpose] }
+    { 15  ;   ;User Name           ;Code50        ;TableRelation=User."User Name";
+                                                   OnValidate=BEGIN
+                                                                IF ("User Name" <> '') AND (Range = Range::All) THEN
+                                                                  ERROR(Text002);
+                                                                IF ("User Name" = '') AND (Range = Range::User) THEN
+                                                                  ERROR(Text003);
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Benutzername;
+                                                              ENU=User Name] }
+    { 16  ;   ;Range               ;Option        ;OnValidate=BEGIN
+                                                                IF Range = Range::All  THEN
+                                                                  "User Name" := '';
+                                                                IF Range = Range::User THEN
+                                                                  "User Name" := USERID
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Bereich;
+                                                              ENU=Range];
+                                                   OptionCaptionML=[DEU=Alle,Benutzer;
+                                                                    ENU=All,User];
+                                                   OptionString=All,User }
+    { 17  ;   ;Description         ;Text80        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Bezeichnung;
+                                                              ENU=Description] }
+    { 18  ;   ;Search Word         ;Code30        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Suchbegriff;
+                                                              ENU=Search Word] }
+    { 19  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("CRK Comment Line" WHERE (Table ID=CONST(5050274),
+                                                                                               Account No.=FIELD(No.),
+                                                                                               Part Account No.=CONST(0),
+                                                                                               Part Account Line No.=CONST(0)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment] }
+    { 20  ;   ;Job Amount          ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Projekt-Betrag;
+                                                              ENU=Job Amount] }
+    { 21  ;   ;Job Amount Option   ;Option        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Projektbetrag;
+                                                              ENU=Job Amount Option];
+                                                   OptionCaptionML=[DEU=Fahrtkosten,Komplettbetrag,Tagespauschale;
+                                                                    ENU=Travel Expenses,Complete Amount,Daily Amount];
+                                                   OptionString=Travel Expenses,Complete Amount,Daily Amount }
+    { 22  ;   ;Voucher Type Daily Amount;Code20   ;TableRelation="CRK Voucher Type";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Belegart Tagespauschale;
+                                                              ENU=Voucher Type Daily Amount] }
+    { 23  ;   ;Voucher Type Fixed Amount;Code20   ;TableRelation="CRK Voucher Type";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Belegart Festbetrag;
+                                                              ENU=Voucher Type Fixed Amount] }
+    { 24  ;   ;Job Integration     ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Min("CRK Setup"."Job Integration");
+                                                   CaptionML=[DEU=Projektintegration;
+                                                              ENU=Job Integration];
+                                                   OptionCaptionML=[DEU=Projekt,Debitor,Arbeitsauftrag;
+                                                                    ENU=Job,Customer,Work Order];
+                                                   OptionString=JOB,Customer,Work Order }
+    { 25  ;   ;Phase Code          ;Code30        ;TableRelation=Phase;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=HauptaktivitÑt;
+                                                              ENU=Phase Code];
+                                                   Description=PSA Tablerelation }
+    { 26  ;   ;Task Code           ;Code10        ;TableRelation=Task;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=UnteraktivitÑt;
+                                                              ENU=Task Code];
+                                                   Description=PSA Tablerelation }
+    { 27  ;   ;Step Code           ;Code10        ;TableRelation=Step.Code WHERE (Job No.=FIELD(Job/ Customer));
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=TeilaktivitÑt;
+                                                              ENU=Step Code];
+                                                   Description=PSA Tablerelation }
+    { 28  ;   ;Job Task            ;Code20        ;TableRelation="Job Task"."Job Task No." WHERE (Job No.=FIELD(Job/ Customer));
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=AktivitÑt;
+                                                              ENU=Job Task] }
+    { 3000;   ;ISV Job No.         ;Code20        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   Description=fÅr Anbindung von Branchen-Projektlîsungen }
+    { 3010;   ;ISV Job Task        ;Code20        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Projekt Aufgabe;
+                                                              ENU=Job Task];
+                                                   Description=fÅr Anbindung von Branchen-Projektlîsungen }
+    { 3020;   ;ISV Job Task Line No.;Integer      ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Projekt Aufgabe Zeilennr.;
+                                                              ENU=Job Task Line No.];
+                                                   Description=fÅr Anbindung von Branchen-Projektlîsungen }
+    { 5025853;;Work Package Code   ;Code20        ;TableRelation="Work Package";
+                                                   CaptionML=[DEU=Arbeitspaketcode;
+                                                              ENU=Work Package Code];
+                                                   Description=PSA New }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Departure-Place,Destination              }
+    {    ;Search Word                              }
+    {    ;Departure-Place,Departure-Place Code     }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      TESetup@1113400005 : Record 5050253;
+      TERouting@1113400000 : Record 5050274;
+      TEEmployee@1113400001 : Record 5050250;
+      TEDestination@1113400003 : Record 5050272;
+      TEPurpose@1113400004 : Record 5050273;
+      NoSerSetup@1113400002 : Codeunit 396;
+      Text001@1113400006 : TextConst 'DEU=Reise nach;ENU=Travel to';
+      Text002@1113400007 : TextConst 'DEU=Wenn der Bereich Alle ist, darf keine Benutzer ID eingegeben werden;ENU=In case of Range All, the field USER ID has to be empty';
+      Text003@1113400008 : TextConst 'DEU=Wenn der Bereich Benutzer ist, muss eine Benutzer ID eingegeben werden;ENU=If Range is USER, a USER ID is necessary';
+
+    PROCEDURE AssistEdit@1113400000(OldRouting@1113400001 : Record 5050274) : Boolean;
+    VAR
+      NoSerSetup@1113400000 : Codeunit 396;
+    BEGIN
+      WITH TERouting DO BEGIN
+        TERouting := Rec;
+        TESetup.GET;
+        TESetup.TESTFIELD("Routing Numbers");
+        IF NoSerSetup.SelectSeries(TESetup."Routing Numbers",OldRouting."No. Series","No. Series") THEN BEGIN
+          NoSerSetup.SetSeries("No.");
+          Rec := TERouting;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      c/szi/12.09.2018
+      Feld 8No. Series auf 20 erweitert
+      Feld 15User Name Table Relation auf 50 und Tablerelation auf Username
+      Feld 24 Phase Code auf 30 erweitert
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      CRK Travel Way
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-05-28  stw  2237         Merge in new Version
+                                        - New Field 5025853 Work Package (Code20)
+                                        Changed TableRElations in
+                                         Phase, Task Step
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,551 @@
+OBJECT Table 5056428 JobDescrPropGroupLine/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.12.16;
+    Time=12:20:12;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::read) OR
+                      (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::read) OR
+                      (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnDelete=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::read) OR
+                      (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+             END;
+
+    OnRename=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::read) OR
+                      (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Stellenbeschreibung Eigenschaft Zeile;
+               ENU=Job Description Property Group Line];
+    Description=GrJobPropGroupLine;
+  }
+  FIELDS
+  {
+    { 1   ;   ;JobDescriptionNo    ;Code20        ;TableRelation=JobDescription/TM.No.;
+                                                   CaptionML=[DEU=Stellenbeschreibung Nr.;
+                                                              ENU=JobDescriptionNo];
+                                                   NotBlank=Yes }
+    { 2   ;   ;JobDescriptionLineNo;Integer       ;TableRelation=JobDescription/TM."Line No.";
+                                                   CaptionML=[DEU=Stellenbeschreibung Zeilennr.;
+                                                              ENU=JobDescriptionLineNo];
+                                                   NotBlank=Yes;
+                                                   BlankZero=Yes }
+    { 3   ;   ;PropertyGroupNo     ;Code20        ;TableRelation=PropertyGroup/TM.PropertyGroupNo;
+                                                   CaptionML=[DEU=Eigenschaft Gruppennr.;
+                                                              ENU=PropertyGroupNo];
+                                                   NotBlank=Yes }
+    { 4   ;   ;PropertyGroupLineNo ;Integer       ;CaptionML=[DEU=Eigenschaft Gruppe Zeilennr.;
+                                                              ENU=PropertyGroupLineNo];
+                                                   NotBlank=Yes }
+    { 5   ;   ;LineNo              ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes }
+    { 5000;   ;PropertyType        ;Option        ;CaptionML=[DEU=Eigenschaft Art;
+                                                              ENU=PropertyType];
+                                                   OptionCaptionML=[DEU=" ,Stelle,Position,Funktion,Titel,Beruf,Konfession,Besondere Kenntnis/Projekt,Ausstattung/Sachbezug,Individuelle Perspektive,Ausbildung,Qualifikation,Zertifikat,TÑtigkeit,Institut,Vertrag,Status Historie,Anhang,Vorlage,Bewertungsgrad,Aufgabe,Ort,Sprache,Berufserfahrung,Arbeitsplan,Favoriten,Mitgliedschaft,Auszeichnung,Allgemeine Info Art,Budget/VergÅtung,Grund,GesprÑch,Allgemeine Info";
+                                                                    ENU=" ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info"];
+                                                   OptionString=[ ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info] }
+    { 5010;   ;PropertyNo          ;Code20        ;TableRelation=Property/TM.No.;
+                                                   CaptionML=[DEU=Eigenschaft Nr.;
+                                                              ENU=PropertyNo] }
+    { 5020;   ;PropertyLineNo      ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(PropertyNo));
+                                                   CaptionML=[DEU=Eigenschaft Zeile Nr.;
+                                                              ENU=PropertyLineNo] }
+    { 5030;   ;PropertyDescription ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(PropertyNo),
+                                                                                                             Line No.=FIELD(PropertyLineNo)));
+                                                   CaptionML=[DEU=Eigenschaft Beschreibung;
+                                                              ENU=PropertyDescription];
+                                                   Editable=No }
+    { 5040;   ;PropertyDescription2;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription2 WHERE (No.=FIELD(PropertyNo),
+                                                                                                              Line No.=FIELD(PropertyLineNo)));
+                                                   CaptionML=[DEU=Eigenschaft Beschreibung 2;
+                                                              ENU=PropertyDescription2];
+                                                   Editable=No }
+    { 6200;   ;Points              ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.Points WHERE (No.=FIELD(PropertyNo),
+                                                                                                Line No.=FIELD(PropertyLineNo)));
+                                                   CaptionML=[DEU=Punkte;
+                                                              ENU=Points] }
+    { 6500;   ;AssessmentLevelNo   ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Assessment Level));
+                                                   CaptionML=[DEU=Bewertungsgrad Nr.;
+                                                              ENU=AssessmentLevelNo] }
+    { 6510;   ;AssessmentLevelLineNo;Integer      ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(AssessmentLevelNo));
+                                                   CaptionML=[DEU=Bewertungsgrad Zeile Nr.;
+                                                              ENU=AssessmentLevelLineNo];
+                                                   BlankZero=Yes }
+    { 6520;   ;AssessmentLevelDescr;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(AssessmentLevelNo),
+                                                                                                             Line No.=FIELD(AssessmentLevelLineNo)));
+                                                   CaptionML=[DEU=Bewertungsgrad Beschreibung;
+                                                              ENU=AssessmentLevelDescr];
+                                                   Editable=No }
+    { 6540;   ;AssessmentRequirementType;Option   ;CaptionML=[DEU=Anforderungsprofil Art;
+                                                              ENU=AssessmentRequirementType];
+                                                   OptionCaptionML=[DEU=" ,Must-have,Nice-to-have";
+                                                                    ENU=" ,Must-have,Nice-to-have"];
+                                                   OptionString=[ ,Must-have,Nice-to-have] }
+    { 6550;   ;AssessmentLevelSource;Option       ;CaptionML=[DEU=Bewertungsgrad Herkunft;
+                                                              ENU=AssessmentLevelSource];
+                                                   OptionCaptionML=[DEU=Standard,Stellenbeschreibung Bewertung Sollvorgabe,Qualifikation Bewertung Kompetenz,Qualifikation Umsetzung Erlerntes,Bewerbung Eignungsgrad,Bewerbung aktuelle Tendenz,Bewerbung unser Interesse,Leistungsbewertung,GesprÑch Eindruck,GesprÑch Auftreten,Benotung,Leistungsbewertung Kompetenz (Lookup),Leistungsbewertung Ziel (Lookup),Leistungsbewertung Potenzial (Lookup),Entgeltgruppe,Stellenbeschr. Bewertung Soll Eigenschaft (Alter),Stellenbeschr. Bewertung Soll KZP (Alter),Leistungsbewertung Eigenschaft (Alter),Leistungsbewertung KZP (Alter);
+                                                                    ENU=Standard,Job Description Evaluation Target,Qualification Evaluation Competence,Qualification Performing Skilled,Application Aptitude Degree,Application Current Tendency,Application Our Interest,Performance Assessment,Interview Impression,Interview Appearance,Marking,Perform Ass Competence (Lookup),Perform Ass Goal (Lookup),Perform Ass Potential (Lookup),Payment Group,Job Desc Eval Target Property (Alter),Job Descr Eval Target CGP (Alter),Perform Ass Property (Alter),Perform Ass CGP (Alter)];
+                                                   OptionString=Standard,Job Description Evaluation Target,Qualification Evaluation Competence,Qualification Performing Skilled,Application Aptitude Degree,Application Current Tendency,Application Our Interest,Performance Assessment,Interview Impression,Interview Appearance,Marking,Perform Ass Competence (Lookup),Perform Ass Goal (Lookup),Perform Ass Potential (Lookup),Payment Group,Job Desc Eval Target Property (Alter),Job Descr Eval Target CGP (Alter),Perform Ass Property (Alter),Perform Ass CGP (Alter) }
+    { 6590;   ;AssessmentComment   ;Text250       ;CaptionML=[DEU=Kommentar;
+                                                              ENU=AssessmentComment] }
+    { 6600;   ;AssessmentScale1    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale1 THEN BEGIN
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=1 Bewertungsskala;
+                                                              ENU=AssessmentScale1] }
+    { 6610;   ;AssessmentScale2    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale2 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=2 Bewertungsskala;
+                                                              ENU=AssessmentScale2] }
+    { 6620;   ;AssessmentScale3    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale3 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=3 Bewertungsskala;
+                                                              ENU=AssessmentScale3] }
+    { 6630;   ;AssessmentScale4    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale4 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=4 Bewertungsskala;
+                                                              ENU=AssessmentScale4] }
+    { 6640;   ;AssessmentScale5    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale5 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=5 Bewertungsskala;
+                                                              ENU=AssessmentScale5] }
+    { 6650;   ;AssessmentScale6    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale6 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=6 Bewertungsskala;
+                                                              ENU=AssessmentScale6] }
+    { 6660;   ;AssessmentScale7    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale7 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=7 Bewertungsskala;
+                                                              ENU=AssessmentScale7] }
+    { 6670;   ;AssessmentScale8    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale8 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=8 Bewertungsskala;
+                                                              ENU=AssessmentScale8] }
+    { 6680;   ;AssessmentScale9    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale9 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=9 Bewertungsskala;
+                                                              ENU=AssessmentScale9] }
+    { 6690;   ;AssessmentScale10   ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale10 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=10 Bewertungsskala;
+                                                              ENU=AssessmentScale10] }
+    { 7000;   ;MatchEmplNo         ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Matching Personal Nr.;
+                                                              ENU=MatchEmplNo] }
+    { 7001;   ;MatchEmplName       ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(MatchEmplNo)));
+                                                   CaptionML=[DEU=Matching Personal Name;
+                                                              ENU=MatchEmplNo];
+                                                   Editable=No }
+    { 7100;   ;AssessmentLevelNoMatch;Code20      ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Assessment Level));
+                                                   CaptionML=[DEU=Bewertungsgrad Nr. Matching;
+                                                              ENU=AssessmentLevelNoMatch] }
+    { 7110;   ;AssessmentLevelLineNoMatch;Integer ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(AssessmentLevelNoMatch));
+                                                   CaptionML=[DEU=Bewertungsgrad Zeile Nr. Matching;
+                                                              ENU=AssessmentLevelLineNoMatch];
+                                                   BlankZero=Yes }
+    { 7120;   ;AssessmentLevelDescrMatch;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(AssessmentLevelNoMatch),
+                                                                                                             Line No.=FIELD(AssessmentLevelLineNoMatch)));
+                                                   CaptionML=[DEU=Bewertungsgrad Beschreibung Matching;
+                                                              ENU=AssessmentLevelDescrMatch];
+                                                   Editable=No }
+    { 7200;   ;AssessmentScale1Match;Boolean      ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale1Match THEN BEGIN
+                                                                  Rec.AssessmentScale2Match := FALSE;
+                                                                  Rec.AssessmentScale3Match := FALSE;
+                                                                  Rec.AssessmentScale4Match := FALSE;
+                                                                  Rec.AssessmentScale5Match := FALSE;
+                                                                  Rec.AssessmentScale6Match := FALSE;
+                                                                  Rec.AssessmentScale7Match := FALSE;
+                                                                  Rec.AssessmentScale8Match := FALSE;
+                                                                  Rec.AssessmentScale9Match := FALSE;
+                                                                  Rec.AssessmentScale10Match := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=1 Bewertungsskala Matching;
+                                                              ENU=AssessmentScale1Match] }
+    { 7210;   ;AssessmentScale2Match;Boolean      ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale2Match THEN BEGIN
+                                                                  Rec.AssessmentScale1Match := FALSE;
+                                                                  Rec.AssessmentScale3Match := FALSE;
+                                                                  Rec.AssessmentScale4Match := FALSE;
+                                                                  Rec.AssessmentScale5Match := FALSE;
+                                                                  Rec.AssessmentScale6Match := FALSE;
+                                                                  Rec.AssessmentScale7Match := FALSE;
+                                                                  Rec.AssessmentScale8Match := FALSE;
+                                                                  Rec.AssessmentScale9Match := FALSE;
+                                                                  Rec.AssessmentScale10Match := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=2 Bewertungsskala Matching;
+                                                              ENU=AssessmentScale2Match] }
+    { 7220;   ;AssessmentScale3Match;Boolean      ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale3Match THEN BEGIN
+                                                                  Rec.AssessmentScale1Match := FALSE;
+                                                                  Rec.AssessmentScale2Match := FALSE;
+                                                                  Rec.AssessmentScale4Match := FALSE;
+                                                                  Rec.AssessmentScale5Match := FALSE;
+                                                                  Rec.AssessmentScale6Match := FALSE;
+                                                                  Rec.AssessmentScale7Match := FALSE;
+                                                                  Rec.AssessmentScale8Match := FALSE;
+                                                                  Rec.AssessmentScale9Match := FALSE;
+                                                                  Rec.AssessmentScale10Match := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=3 Bewertungsskala Matching;
+                                                              ENU=AssessmentScale3Match] }
+    { 7230;   ;AssessmentScale4Match;Boolean      ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale4Match THEN BEGIN
+                                                                  Rec.AssessmentScale1Match := FALSE;
+                                                                  Rec.AssessmentScale2Match := FALSE;
+                                                                  Rec.AssessmentScale3Match := FALSE;
+                                                                  Rec.AssessmentScale5Match := FALSE;
+                                                                  Rec.AssessmentScale6Match := FALSE;
+                                                                  Rec.AssessmentScale7Match := FALSE;
+                                                                  Rec.AssessmentScale8Match := FALSE;
+                                                                  Rec.AssessmentScale9Match := FALSE;
+                                                                  Rec.AssessmentScale10Match := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=4 Bewertungsskala Matching;
+                                                              ENU=AssessmentScale4Match] }
+    { 7240;   ;AssessmentScale5Match;Boolean      ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale5Match THEN BEGIN
+                                                                  Rec.AssessmentScale1Match := FALSE;
+                                                                  Rec.AssessmentScale2Match := FALSE;
+                                                                  Rec.AssessmentScale3Match := FALSE;
+                                                                  Rec.AssessmentScale4Match := FALSE;
+                                                                  Rec.AssessmentScale6Match := FALSE;
+                                                                  Rec.AssessmentScale7Match := FALSE;
+                                                                  Rec.AssessmentScale8Match := FALSE;
+                                                                  Rec.AssessmentScale9Match := FALSE;
+                                                                  Rec.AssessmentScale10Match := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=5 Bewertungsskala Matching;
+                                                              ENU=AssessmentScale5Match] }
+    { 7250;   ;AssessmentScale6Match;Boolean      ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale6Match THEN BEGIN
+                                                                  Rec.AssessmentScale1Match := FALSE;
+                                                                  Rec.AssessmentScale2Match := FALSE;
+                                                                  Rec.AssessmentScale3Match := FALSE;
+                                                                  Rec.AssessmentScale4Match := FALSE;
+                                                                  Rec.AssessmentScale5Match := FALSE;
+                                                                  Rec.AssessmentScale7Match := FALSE;
+                                                                  Rec.AssessmentScale8Match := FALSE;
+                                                                  Rec.AssessmentScale9Match := FALSE;
+                                                                  Rec.AssessmentScale10Match := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=6 Bewertungsskala Matching;
+                                                              ENU=AssessmentScale6Match] }
+    { 7260;   ;AssessmentScale7Match;Boolean      ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale7Match THEN BEGIN
+                                                                  Rec.AssessmentScale1Match := FALSE;
+                                                                  Rec.AssessmentScale2Match := FALSE;
+                                                                  Rec.AssessmentScale3Match := FALSE;
+                                                                  Rec.AssessmentScale4Match := FALSE;
+                                                                  Rec.AssessmentScale5Match := FALSE;
+                                                                  Rec.AssessmentScale6Match := FALSE;
+                                                                  Rec.AssessmentScale8Match := FALSE;
+                                                                  Rec.AssessmentScale9Match := FALSE;
+                                                                  Rec.AssessmentScale10Match := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=7 Bewertungsskala Matching;
+                                                              ENU=AssessmentScale7Match] }
+    { 7270;   ;AssessmentScale8Match;Boolean      ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale8Match THEN BEGIN
+                                                                  Rec.AssessmentScale1Match := FALSE;
+                                                                  Rec.AssessmentScale2Match := FALSE;
+                                                                  Rec.AssessmentScale3Match := FALSE;
+                                                                  Rec.AssessmentScale4Match := FALSE;
+                                                                  Rec.AssessmentScale5Match := FALSE;
+                                                                  Rec.AssessmentScale6Match := FALSE;
+                                                                  Rec.AssessmentScale7Match := FALSE;
+                                                                  Rec.AssessmentScale9Match := FALSE;
+                                                                  Rec.AssessmentScale10Match := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=8 Bewertungsskala Matching;
+                                                              ENU=AssessmentScale8Match] }
+    { 7280;   ;AssessmentScale9Match;Boolean      ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale9Match THEN BEGIN
+                                                                  Rec.AssessmentScale1Match := FALSE;
+                                                                  Rec.AssessmentScale2Match := FALSE;
+                                                                  Rec.AssessmentScale3Match := FALSE;
+                                                                  Rec.AssessmentScale4Match := FALSE;
+                                                                  Rec.AssessmentScale5Match := FALSE;
+                                                                  Rec.AssessmentScale6Match := FALSE;
+                                                                  Rec.AssessmentScale7Match := FALSE;
+                                                                  Rec.AssessmentScale8Match := FALSE;
+                                                                  Rec.AssessmentScale10Match := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=9 Bewertungsskala Matching;
+                                                              ENU=AssessmentScale9Match] }
+    { 7290;   ;AssessmentScale10Match;Boolean     ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale10Match THEN BEGIN
+                                                                  Rec.AssessmentScale1Match := FALSE;
+                                                                  Rec.AssessmentScale2Match := FALSE;
+                                                                  Rec.AssessmentScale3Match := FALSE;
+                                                                  Rec.AssessmentScale4Match := FALSE;
+                                                                  Rec.AssessmentScale5Match := FALSE;
+                                                                  Rec.AssessmentScale6Match := FALSE;
+                                                                  Rec.AssessmentScale7Match := FALSE;
+                                                                  Rec.AssessmentScale8Match := FALSE;
+                                                                  Rec.AssessmentScale9Match := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=10 Bewertungsskala Matching;
+                                                              ENU=AssessmentScale10Match] }
+    { 7400;   ;AssessmentDeviatingMinusMatch;Text20;
+                                                   CaptionML=[DEU=Abweichung Minus Matching;
+                                                              ENU=AssessmentDeviatingMinusMatch];
+                                                   Editable=No }
+    { 7410;   ;AssessmentNeutralMatch;Text20      ;CaptionML=[DEU=Neutral Matching;
+                                                              ENU=AssessmentNeutralMatch];
+                                                   Editable=No }
+    { 7420;   ;AssessmentDeviatingPlusMatch;Text20;CaptionML=[DEU=Abweichung Plus Matching;
+                                                              ENU=AssessmentDeviatingPlusMatch];
+                                                   Editable=No }
+    { 9100;   ;DimensionCode       ;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code;
+                                                              ENU=DimensionCode] }
+    { 9101;   ;DimensionValue      ;Code20        ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(DimensionCode),
+                                                                                                         DimensionValue=FIELD(DimensionValue));
+                                                   CaptionML=[DEU=Dimension Wert;
+                                                              ENU=DimensionValue] }
+    { 9103;   ;DimensionValueDescription;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(DimensionCode),
+                                                                                                                    DimensionValue=FIELD(DimensionValue)));
+                                                   CaptionML=[DEU=Dimension Wert Beschreibung;
+                                                              ENU=DimensionValueDescription];
+                                                   Editable=No }
+    { 9110;   ;DimensionFromDate   ;Date          ;CaptionML=[DEU=Dimension Von Datum;
+                                                              ENU=DimensionFromDate] }
+    { 9111;   ;DimensionToDate     ;Date          ;CaptionML=[DEU=Dimension Bis Datum;
+                                                              ENU=DimensionToDate] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte énderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;JobDescriptionNo,JobDescriptionLineNo,PropertyGroupNo,PropertyGroupLineNo,LineNo;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrUserLineTM@1000000000 : Record 5056261;
+      TgError999@1000000001 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

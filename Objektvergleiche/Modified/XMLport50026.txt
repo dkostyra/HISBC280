@@ -1,0 +1,250 @@
+OBJECT XMLport 50026 Export KWP Cust. Ledg. Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 50026=rm;
+    Direction=Export;
+    TextEncoding=WINDOWS;
+    Format=Variable Text;
+    FieldDelimiter=<None>;
+    FieldSeparator=[;];
+    UseRequestPage=No;
+  }
+  ELEMENTS
+  {
+    { [{6D6DD218-DEBF-4890-B3F2-8DC46510D04A}];  ;Root                ;Element ;Text     }
+
+    { [{3E054671-E18B-4CE5-B690-CC4274C91E93}];1 ;ExportKWP           ;Element ;Table   ;
+                                                  SourceTable=Table50026;
+                                                  SourceTableView=SORTING(Field50000,Field2)
+                                                                  ORDER(Ascending)
+                                                                  WHERE(Field50002=CONST(No));
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             ClearDummies;
+                                                                             "Export KWP".Exported := TRUE;
+                                                                             "Export KWP".MODIFY;
+                                                                           END;
+                                                                            }
+
+    { [{374478DA-9E3D-4DED-932E-254206D34C42}];2 ;Kontonummer         ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Export KWP::Account No. }
+
+    { [{91981663-68FC-4B66-B376-0EBA93519DB5}];2 ;Rechnungsnummer     ;Element ;Text    ;
+                                                  VariableName=InvNo;
+                                                  DataType=Code;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 InvNo := TextFormat(FORMAT("Export KWP"."Invoice No."));
+                                                                                 IF InvNo = '' THEN
+                                                                                   InvNo := EmptyText;
+                                                                               END;
+                                                                                }
+
+    { [{09611087-98AB-4298-91A1-D1B7C7037FA9}];2 ;Rechnungsdatum      ;Element ;Text    ;
+                                                  VariableName=InvDate;
+                                                  DataType=Date;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 InvDate := DateFormat("Export KWP"."Invoice Date");
+                                                                               END;
+                                                                                }
+
+    { [{BC5D8515-503F-40F6-96E3-C6308ECB88B3}];2 ;Faelligkeit         ;Element ;Text    ;
+                                                  VariableName=DueDate;
+                                                  DataType=Date;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 DueDate := DateFormat("Export KWP"."Due Date");
+                                                                               END;
+                                                                                }
+
+    { [{D3E6A99D-43A7-40B9-AE5F-C116D72BE6F6}];2 ;Gegenkonto          ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Export KWP::Bal. Account No. }
+
+    { [{98D89AB9-E61F-43EC-A80D-E717935CF998}];2 ;BetragSoll          ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=Export KWP::Debit Amount }
+
+    { [{B64B52AC-65F0-44D2-8A1E-8D6C917C9E66}];2 ;BetragHaben         ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=Export KWP::Credit Amount }
+
+    { [{3D95C39B-D218-4559-A05F-DAA500A5C3D1}];2 ;Saldo               ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=Export KWP::Remaining Amount }
+
+    { [{F4D5ACFD-9801-4616-8885-16D9A84C52D3}];2 ;SHSaldo             ;Element ;Text    ;
+                                                  VariableName=SHSaldo;
+                                                  DataType=Text;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 SHSaldo := TextFormat(FORMAT("Export KWP"."Deb./Kred. Rem. Amount"));
+                                                                                 IF SHSaldo = '' THEN
+                                                                                   SHSaldo := EmptyText;
+                                                                               END;
+                                                                                }
+
+    { [{CEB5992D-4571-4E67-B685-D67B913EC6F9}];2 ;WKZEingabebetrag    ;Element ;Text    ;
+                                                  VariableName=txtDummy1;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 txtDummy1 := TextFormat(txtDummy1);
+                                                                                 IF txtDummy1 = '' THEN
+                                                                                   txtDummy1 := EmptyText;
+                                                                               END;
+                                                                                }
+
+    { [{7E2E15C4-0AB2-4D04-B461-AF5250E6D309}];2 ;Eingabebetrag       ;Element ;Text    ;
+                                                  VariableName=txtDummy2;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 txtDummy2 := '0,00';
+                                                                               END;
+                                                                                }
+
+    { [{54A8B022-6A88-4086-9CB6-4CCD9F341511}];2 ;SHEingabebetrag     ;Element ;Text    ;
+                                                  VariableName=txtDummy3;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 txtDummy3 := TextFormat(txtDummy3);
+                                                                                 IF txtDummy3 = '' THEN
+                                                                                   txtDummy3 := EmptyText;
+                                                                               END;
+                                                                                }
+
+    { [{913424F8-8183-4597-B95F-220CFC10BD19}];2 ;Kurs                ;Element ;Text    ;
+                                                  VariableName=txtDummy4;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 txtDummy4 := '0,000000';
+                                                                               END;
+                                                                                }
+
+    { [{DB23BA11-4A61-4593-89BB-7003498CF4A3}];2 ;Raffung             ;Element ;Text    ;
+                                                  VariableName=txtDummy5;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 txtDummy5 := ' ';
+                                                                                 txtDummy5 := TextFormat(txtDummy5);
+                                                                               END;
+                                                                                }
+
+    { [{8A399A09-245E-4E97-A863-9163C20DD952}];2 ;Faellig             ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Export KWP::Days Overdue }
+
+    { [{52C171C7-5FC6-461E-A1DD-F495599DA523}];2 ;Belegnummer         ;Element ;Text    ;
+                                                  VariableName=DocNo;
+                                                  DataType=Code;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 DocNo := TextFormat("Export KWP"."Document No.");
+                                                                               END;
+                                                                                }
+
+    { [{2B1B86B9-77E3-4F03-82A9-3C2DD4A5DC2E}];2 ;KZ                  ;Element ;Text    ;
+                                                  VariableName=txtDummy6;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 txtDummy6 := TextFormat(txtDummy6);
+                                                                                 IF txtDummy6 = '' THEN
+                                                                                   txtDummy6 := EmptyText;
+                                                                               END;
+                                                                                }
+
+    { [{C29FEEFB-45B8-40BE-B8E1-AE39C4BBED87}];2 ;Buchungstext        ;Element ;Text    ;
+                                                  VariableName=Descr;
+                                                  DataType=Text;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 Descr := TextFormat("Export KWP".Description);
+                                                                                 IF Descr = '' THEN
+                                                                                   Descr := EmptyText;
+                                                                               END;
+                                                                                }
+
+    { [{2C10DA05-7458-4D99-AA15-DF8B3D0D7078}];2 ;UstSatz             ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=Export KWP::VAT Percent }
+
+    { [{E990C70D-08A0-44B1-B06E-1A07BFE81E06}];2 ;Vorlauf             ;Element ;Text    ;
+                                                  VariableName=txtDummy7;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 txtDummy7 := TextFormat(txtDummy7);
+                                                                                 IF txtDummy7 = '' THEN
+                                                                                   txtDummy7 := EmptyText;
+                                                                               END;
+                                                                                }
+
+    { [{31D9F0FF-7F50-47DC-BAF0-20C0C04D7B47}];2 ;BSNummer            ;Element ;Text    ;
+                                                  VariableName=txtDummy8 }
+
+    { [{CD9DADFB-364C-493B-A546-E80F3471DDD0}];2 ;AusgleichsKZ        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Export KWP::Balance Indicator }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      EmptyText@50000 : TextConst 'ENU=""""""';
+      GlobalExportID@50001 : Integer;
+
+    LOCAL PROCEDURE DateFormat@50004(pDate@50000 : Date) : Text[10];
+    BEGIN
+      EXIT(FORMAT(pDate,0,'<Closing><Day,2><Month,2><Year4>'));
+    END;
+
+    LOCAL PROCEDURE TextFormat@50001(pInput@50000 : Text[50]) : Text[50];
+    VAR
+      GF@50002 : TextConst 'ENU=""""';
+    BEGIN
+      IF pInput = '' THEN
+        EXIT('')
+      ELSE BEGIN
+        IF STRLEN(pInput) > 48 THEN
+          pInput := COPYSTR(pInput,1,48);
+        EXIT(GF + pInput + GF);
+      END;
+    END;
+
+    LOCAL PROCEDURE ClearDummies@50000();
+    BEGIN
+      txtDummy1 := '';
+      txtDummy2 := '';
+      txtDummy3 := '';
+      txtDummy4 := '';
+      txtDummy5 := '';
+      txtDummy6 := '';
+      txtDummy7 := '';
+      txtDummy8 := '';
+    END;
+
+    PROCEDURE SetExportID@50005(ExportID@50000 : Integer);
+    BEGIN
+      GlobalExportID := ExportID;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+
+      DAKO: Lenght of "" considered
+    }
+    END.
+  }
+}
+

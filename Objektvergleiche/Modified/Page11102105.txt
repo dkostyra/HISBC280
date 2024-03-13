@@ -1,0 +1,569 @@
+OBJECT Page 11102105 OM - Show Table Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.01.21;
+    Time=12:00:00;
+    Version List=OMA15.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Table Aufgabenwarteschlangen-Protokolleintrag;
+               ENU=Table Aufgabenwarteschlangen-Protokolleintrag;
+               NLD=Tabel Aufgabenwarteschlangen-Protokolleintrag];
+    ApplicationArea=#All;
+    SourceTable=Table474;
+    DataCaptionExpr='Job Queue Log Entry';
+    DelayedInsert=Yes;
+    PageType=List;
+    OnInit=BEGIN
+             Ctr1Visible := TRUE;
+             Ctr2Visible := TRUE;
+             Ctr3Visible := TRUE;
+             Ctr4Visible := TRUE;
+             Ctr5Visible := TRUE;
+             Ctr6Visible := TRUE;
+             Ctr7Visible := TRUE;
+             Ctr8Visible := TRUE;
+             Ctr9Visible := TRUE;
+             Ctr10Visible := TRUE;
+             Ctr11Visible := TRUE;
+             Ctr12Visible := TRUE;
+             Ctr13Visible := TRUE;
+             Ctr14Visible := TRUE;
+             Ctr16Visible := TRUE;
+             Ctr17Visible := TRUE;
+             Ctr18Visible := TRUE;
+             Ctr5000400Visible := TRUE;
+           END;
+
+    OnOpenPage=VAR
+                 TableFilterMgt@1000 : Codeunit 11102100;
+                 RecRef@1001 : RecordRef;
+               BEGIN
+                 gCompanyName := COMPANYNAME;
+
+                 IF FORMAT(TmpAction.Filter) <> '' THEN BEGIN
+                   RecRef.OPEN(474);
+                   TableFilterMgt.FilterRecRef(RecRef, FORMAT(TmpAction.Filter), 0);
+                   SETVIEW(RecRef.GETVIEW);
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 2       ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unctions;
+                                 ENU=F&unctions;
+                                 NLD=F&uncties] }
+      { 3       ;2   ;Action    ;
+                      CaptionML=[DEU=Edit Table &Data;
+                                 ENU=Edit Table &Data;
+                                 NLD=Tabelinhoud &wijzigen];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Table;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.EditTableData(474);
+                               END;
+                                }
+      { 4       ;2   ;Separator  }
+      { 5       ;2   ;ActionGroup;
+                      CaptionML=[DEU=Export;
+                                 ENU=Export;
+                                 NLD=Exporteren];
+                      Image=Export }
+      { 6       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &CSV;
+                                 ENU=Export as &CSV;
+                                 NLD=Exporteren in &CSV formaat];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsCsv;
+                               END;
+                                }
+      { 7       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &TAB Delimited;
+                                 ENU=Export as &TAB Delimited;
+                                 NLD=Tab gescheiden exporteren];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsTab;
+                               END;
+                                }
+      { 8       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &FAB;
+                                 ENU=Export as &FAB;
+                                 NLD=Exporteren in &FAB formaat];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsFab;
+                               END;
+                                }
+      { 9       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &XML;
+                                 ENU=Export as &XML;
+                                 NLD=Exporteren in &XML formaat];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsXml;
+                               END;
+                                }
+      { 18      ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &JSON;
+                                 ENU=Export as &JSON;
+                                 NLD=Exporteren in &JSON formaat];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsJson;
+                               END;
+                                }
+      { 10      ;2   ;Separator  }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=Hide all Columns;
+                                 ENU=Hide all Columns;
+                                 NLD=Alle kolommen &verbergen];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Column;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowColumns(FALSE);
+                                 CurrPage.ACTIVATE(TRUE);
+                               END;
+                                }
+      { 12      ;2   ;Action    ;
+                      CaptionML=[DEU=Show all Columns;
+                                 ENU=Show all Columns;
+                                 NLD=Alle kolommen &tonen];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AllLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowColumns(TRUE);
+                                 CurrPage.ACTIVATE(TRUE);
+                               END;
+                                }
+      { 13      ;2   ;Action    ;
+                      CaptionML=[DEU=Select &Columns;
+                                 ENU=Select &Columns;
+                                 NLD=Kolommen selecteren];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SetupColumns;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SelectColumns;
+                                 CurrPage.ACTIVATE(TRUE);
+                               END;
+                                }
+      { 1011    ;2   ;ActionGroup;
+                      CaptionML=[DEU=Error Call Stack;
+                                 ENU=Error Call Stack];
+                      Image=ImportExport }
+      { 1012    ;3   ;Action    ;
+                      CaptionML=[DEU=Import;
+                                 ENU=Import;
+                                 NLD=Importeren];
+                      ApplicationArea=#All;
+                      Image=Import;
+                      OnAction=VAR
+                                 ctReplace@1000 : TextConst 'DEU=Do you want to replace field %1?;ENU=Do you want to replace field %1?;NLD=Wilt u het veld %1 vervangen?';
+                                 FileHandler@1001 : Codeunit 11102097;
+                                 CommonDialog@1002 : Codeunit 11102059;
+                                 ClientFileName@1003 : Text;
+                                 ServerTempFileName@1004 : Text;
+                                 InStr@1005 : InStream;
+                                 OutStr@1006 : OutStream;
+                                 oFile@1007 : File;
+                               BEGIN
+                                 CALCFIELDS("Error Call Stack");
+                                 IF "Error Call Stack".HASVALUE THEN
+                                   IF NOT CONFIRM(ctReplace, TRUE, FIELDCAPTION("Error Call Stack")) THEN
+                                     EXIT;
+
+                                 CommonDialog.GetOpenFileName(ClientFileName, TRUE);
+                                 IF ClientFileName <> '' THEN BEGIN
+                                   ServerTempFileName := FileHandler.UploadToServer(ClientFileName, 'blob.blob');
+                                   oFile.OPEN(ServerTempFileName);
+                                   oFile.CREATEINSTREAM(InStr);
+                                   "Error Call Stack".CREATEOUTSTREAM(OutStr);
+                                   COPYSTREAM(OutStr, InStr);
+                                   oFile.CLOSE;
+
+                                   CurrPage.SAVERECORD;
+                                 END;
+                               END;
+                                }
+      { 1013    ;3   ;Action    ;
+                      CaptionML=[DEU=Export;
+                                 ENU=Export;
+                                 NLD=Exporteren];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 ctNoValue@1000 : TextConst 'DEU=%1 has no value.;ENU=%1 has no value.;NLD=%1 heeft geen waarde.';
+                                 FileHandler@1001 : Codeunit 11102097;
+                                 CommonDialog@1002 : Codeunit 11102059;
+                                 ClientFileName@1003 : Text;
+                                 ServerTempFileName@1004 : Text;
+                                 InStr@1005 : InStream;
+                                 OutStr@1006 : OutStream;
+                                 oFile@1007 : File;
+                               BEGIN
+                                 CALCFIELDS("Error Call Stack");
+                                 IF NOT "Error Call Stack".HASVALUE THEN
+                                   ERROR(ctNoValue, FIELDCAPTION("Error Call Stack"));
+
+                                 IF NOT CommonDialog.SaveFile(ClientFileName, ServerTempFileName, 'blob.blob') THEN
+                                   EXIT;
+
+                                 oFile.CREATE(ServerTempFileName);
+                                 oFile.CREATEOUTSTREAM(OutStr);
+                                 "Error Call Stack".CREATEINSTREAM(InStr);
+                                 COPYSTREAM(OutStr, InStr);
+                                 oFile.CLOSE;
+
+                                 FileHandler.DownloadToClient(ServerTempFileName, ClientFileName, 'blob.blob');
+                               END;
+                                }
+      { 1014    ;3   ;Action    ;
+                      CaptionML=[DEU=Delete;
+                                 ENU=Delete;
+                                 NLD=Verwijderen];
+                      ApplicationArea=#All;
+                      Image=Delete;
+                      OnAction=VAR
+                                 ctDelete@1000 : TextConst 'DEU=Do you want to empty field %1?;ENU=Do you want to empty field %1?;NLD=Wilt u de inhoud uit het veld %1 verwijderen?';
+                                 ctNoValue@1001 : TextConst 'DEU=%1 has no value.;ENU=%1 has no value.;NLD=%1 heeft geen waarde.';
+                               BEGIN
+                                 CALCFIELDS("Error Call Stack");
+                                 IF NOT "Error Call Stack".HASVALUE THEN
+                                   ERROR(ctNoValue, FIELDCAPTION("Error Call Stack"));
+                                 IF CONFIRM(ctDelete, FALSE, FIELDCAPTION("Error Call Stack")) THEN BEGIN
+                                   CLEAR("Error Call Stack");
+                                   CurrPage.SAVERECORD;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 14  ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 15  ;1   ;Group      }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Company Name;
+                           ENU=Company Name;
+                           NLD=Bedrijfsnaam];
+                ApplicationArea=#All;
+                SourceExpr=gCompanyName;
+                OnValidate=BEGIN
+                             CHANGECOMPANY(gCompanyName);
+                             CurrPage.UPDATE(FALSE);
+                           END;
+
+                OnLookup=VAR
+                           TableMgt@1000 : Codeunit 11102053;
+                         BEGIN
+                           EXIT(TableMgt.LookupCompanyName(Text, 474));
+                         END;
+
+                ImplicitType=Text }
+
+    { 17  ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 19  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Entry No.";
+                Visible=Ctr1Visible;
+                Editable=TRUE;
+                ImplicitType=Integer }
+
+    { 20  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=ID;
+                Visible=Ctr2Visible;
+                Editable=TRUE;
+                ImplicitType=GUID }
+
+    { 21  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="User ID";
+                Visible=Ctr3Visible;
+                Editable=TRUE;
+                ImplicitType=Text65 }
+
+    { 22  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Start Date/Time";
+                Visible=Ctr4Visible;
+                Editable=TRUE;
+                ImplicitType=DateTime }
+
+    { 23  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="End Date/Time";
+                Visible=Ctr5Visible;
+                Editable=TRUE;
+                ImplicitType=DateTime }
+
+    { 24  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Object Type to Run";
+                Visible=Ctr6Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 25  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Object ID to Run";
+                Visible=Ctr7Visible;
+                Editable=TRUE;
+                ImplicitType=Integer }
+
+    { 26  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Object Caption to Run";
+                Visible=Ctr8Visible;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 27  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Status;
+                Visible=Ctr9Visible;
+                Editable=TRUE;
+                ImplicitType=Option }
+
+    { 28  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                Visible=Ctr10Visible;
+                Editable=TRUE;
+                ImplicitType=Text250 }
+
+    { 29  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Error Message";
+                Visible=Ctr11Visible;
+                Editable=TRUE;
+                ImplicitType=Text250 }
+
+    { 30  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Error Message 2";
+                Visible=Ctr12Visible;
+                Editable=TRUE;
+                ImplicitType=Text250 }
+
+    { 31  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Error Message 3";
+                Visible=Ctr13Visible;
+                Editable=TRUE;
+                ImplicitType=Text250 }
+
+    { 32  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Error Message 4";
+                Visible=Ctr14Visible;
+                Editable=TRUE;
+                ImplicitType=Text250 }
+
+    { 33  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Processed by User ID";
+                Visible=Ctr16Visible;
+                Editable=TRUE;
+                ImplicitType=Text65 }
+
+    { 34  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Job Queue Category Code";
+                Visible=Ctr17Visible;
+                Editable=TRUE;
+                ImplicitType=Code10 }
+
+    { 35  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Error Call Stack";
+                Visible=Ctr18Visible;
+                Editable=FALSE;
+                ImplicitType=BLOB }
+
+    { 36  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reporting Manager";
+                Visible=Ctr5000400Visible;
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      gCompanyName@1000 : Text;
+      TmpAction@1001 : TEMPORARY Record 11102048;
+      Ctr1Visible@2001 : Boolean INDATASET;
+      Ctr2Visible@2002 : Boolean INDATASET;
+      Ctr3Visible@2003 : Boolean INDATASET;
+      Ctr4Visible@2004 : Boolean INDATASET;
+      Ctr5Visible@2005 : Boolean INDATASET;
+      Ctr6Visible@2006 : Boolean INDATASET;
+      Ctr7Visible@2007 : Boolean INDATASET;
+      Ctr8Visible@2008 : Boolean INDATASET;
+      Ctr9Visible@2009 : Boolean INDATASET;
+      Ctr10Visible@2010 : Boolean INDATASET;
+      Ctr11Visible@2011 : Boolean INDATASET;
+      Ctr12Visible@2012 : Boolean INDATASET;
+      Ctr13Visible@2013 : Boolean INDATASET;
+      Ctr14Visible@2014 : Boolean INDATASET;
+      Ctr16Visible@2016 : Boolean INDATASET;
+      Ctr17Visible@2017 : Boolean INDATASET;
+      Ctr18Visible@2018 : Boolean INDATASET;
+      Ctr5000400Visible@5002400 : Boolean INDATASET;
+
+    LOCAL PROCEDURE ShowColumns@1(AllVisible@1000 : Boolean);
+    VAR
+      Fld@1001 : Record 2000000041;
+    BEGIN
+      Fld.SETRANGE(TableNo, 474);
+      Fld.SETFILTER(Class, '<>%1', Fld.Class::FlowFilter);
+      IF Fld.FINDSET THEN
+        REPEAT
+          ShowColumn(Fld."No.", AllVisible);
+        UNTIL Fld.NEXT = 0;
+
+      Ctr1Visible := TRUE;
+    END;
+
+    LOCAL PROCEDURE ShowColumn@2(ColumnNo@1000 : Integer;Visible@1001 : Boolean);
+    BEGIN
+      CASE ColumnNo OF
+        1: Ctr1Visible := Visible;
+        2: Ctr2Visible := Visible;
+        3: Ctr3Visible := Visible;
+        4: Ctr4Visible := Visible;
+        5: Ctr5Visible := Visible;
+        6: Ctr6Visible := Visible;
+        7: Ctr7Visible := Visible;
+        8: Ctr8Visible := Visible;
+        9: Ctr9Visible := Visible;
+        10: Ctr10Visible := Visible;
+        11: Ctr11Visible := Visible;
+        12: Ctr12Visible := Visible;
+        13: Ctr13Visible := Visible;
+        14: Ctr14Visible := Visible;
+        16: Ctr16Visible := Visible;
+        17: Ctr17Visible := Visible;
+        18: Ctr18Visible := Visible;
+        5000400: Ctr5000400Visible := Visible;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetColumns@3(VAR TableMgt@1000 : Codeunit 11102053);
+    BEGIN
+      TableMgt.AddFieldToBuffer(1, Ctr1Visible);
+      TableMgt.AddFieldToBuffer(2, Ctr2Visible);
+      TableMgt.AddFieldToBuffer(3, Ctr3Visible);
+      TableMgt.AddFieldToBuffer(4, Ctr4Visible);
+      TableMgt.AddFieldToBuffer(5, Ctr5Visible);
+      TableMgt.AddFieldToBuffer(6, Ctr6Visible);
+      TableMgt.AddFieldToBuffer(7, Ctr7Visible);
+      TableMgt.AddFieldToBuffer(8, Ctr8Visible);
+      TableMgt.AddFieldToBuffer(9, Ctr9Visible);
+      TableMgt.AddFieldToBuffer(10, Ctr10Visible);
+      TableMgt.AddFieldToBuffer(11, Ctr11Visible);
+      TableMgt.AddFieldToBuffer(12, Ctr12Visible);
+      TableMgt.AddFieldToBuffer(13, Ctr13Visible);
+      TableMgt.AddFieldToBuffer(14, Ctr14Visible);
+      TableMgt.AddFieldToBuffer(16, Ctr16Visible);
+      TableMgt.AddFieldToBuffer(17, Ctr17Visible);
+      TableMgt.AddFieldToBuffer(18, Ctr18Visible);
+      TableMgt.AddFieldToBuffer(5000400, Ctr5000400Visible);
+    END;
+
+    LOCAL PROCEDURE SelectColumns@4();
+    VAR
+      Fld@1000 : Record 2000000041;
+      TmpSelectedField@1001 : TEMPORARY Record 2000000041;
+      TableMgt@1002 : Codeunit 11102053;
+      RecRef@1003 : RecordRef;
+    BEGIN
+      RecRef.GETTABLE(Rec);
+      TableMgt.SetRecRef(RecRef);
+      SetColumns(TableMgt);
+      TableMgt.SelectFields(TmpSelectedField, FALSE);
+
+      Fld.SETRANGE(TableNo, 474);
+      Fld.SETFILTER(Class, '<>%1', Fld.Class::FlowFilter);
+      IF Fld.FINDSET THEN
+        REPEAT
+          ShowColumn(Fld."No.", TmpSelectedField.GET(0, Fld."No."));
+        UNTIL Fld.NEXT = 0;
+    END;
+
+    PROCEDURE SetAction@5(VAR Actions@1000 : Record 11102048);
+    BEGIN
+      TmpAction := Actions;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

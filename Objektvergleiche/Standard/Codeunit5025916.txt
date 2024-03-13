@@ -1,0 +1,236 @@
+OBJECT Codeunit 5025916 PSA Company-Initialize
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.02.20;
+    Time=12:00:00;
+    Version List=PSA14.00.20;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 77=im,
+                TableData 79=im,
+                TableData 230=im,
+                TableData 242=im,
+                TableData 5025870=im,
+                TableData 2000000069=im;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text5025850@5025865 : TextConst 'DEU=ZDE;ENU=ZDE';
+      Text5025851@5025864 : TextConst 'DEU=ZDE Karte;ENU=ZDE Card';
+      Text5025852@5025863 : TextConst 'DEU=PROJLIEF;ENU=JOBSHIP';
+      Text5025853@5025862 : TextConst 'DEU=Projektlieferschein;ENU=Job Shipment';
+      Text5025854@5025861 : TextConst 'DEU=ZEITBUCH;ENU=TIMEJNL';
+      Text5025855@5025860 : TextConst 'DEU=Zeit-BuchBlatt;ENU=Time-Journal';
+      Text5025856@5025859 : TextConst 'DEU=INTPAUF;ENU=INTJOB';
+      Text5025857@5025858 : TextConst 'DEU=Interner Projektauftrag;ENU=Internal Job Order';
+      Text5025858@5025857 : TextConst 'DEU=PROJAKTIV;ENU=JOBEVAL';
+      Text5025859@5025856 : TextConst 'DEU=Projektaktivierung;ENU=Job Evaluation';
+      Text5025868@5025851 : TextConst 'DEU=ProjZahlT;ENU=JobPayDisc';
+      Text5025869@5025850 : TextConst 'DEU=Projektzahlungstoleranz;ENU=Job Paym. Disc.';
+      C_PSA_TimeSheetPostingCode@5025852 : TextConst 'DEU=TIMESHEET;ENU=TIMESHEET';
+      C_PSA_TimeSheetPostingText@5025853 : TextConst 'DEU=Arbeitszeittabellenbuchung;ENU=Time Sheet Posting';
+      Text67420@5025870 : TextConst 'DEU=ANZVERKAUF;ENU=ADVANCSALE';
+      Text67421@5025869 : TextConst 'DEU=Anzahlungen Verkauf;ENU=Advance Sales';
+      Text67422@5025868 : TextConst 'DEU=ANZEINKAUF;ENU=ADVANCPURC';
+      Text67423@5025866 : TextConst 'DEU=Anzahlungen Einkauf;ENU=Advance Purchase';
+
+    [EventSubscriber(Codeunit,2,OnCompanyInitialize)]
+    LOCAL PROCEDURE InitPSAOnCompanyInitialize@5025850();
+    BEGIN
+      InitSetupTables;
+      InitSourceCodeSetup;
+      InitReportSelection;
+
+      InsertClientAddIns;
+
+      // START PSA005.stw
+      InitCompanyInfoSystemStyle;
+      // STOP PSA005.stw
+    END;
+
+    LOCAL PROCEDURE InitSetupTables@3();
+    BEGIN
+      // not used actually...
+    END;
+
+    LOCAL PROCEDURE InitSourceCodeSetup@9();
+    VAR
+      SourceCodeSetup@1000 : Record 242;
+    BEGIN
+      WITH SourceCodeSetup DO BEGIN
+        GET;
+        IF "ZDE-Card" = '' THEN BEGIN
+          InsertSourceCode("ZDE-Card",Text5025850,Text5025851);
+        END;
+        IF "Job Shipment" = '' THEN BEGIN
+          InsertSourceCode("Job Shipment",Text5025852,Text5025853);
+        END;
+        IF "Job-Time Journal" = '' THEN BEGIN
+          InsertSourceCode("Job-Time Journal",Text5025854,Text5025855);
+        END;
+        IF "Internal Job Order" = '' THEN BEGIN
+          InsertSourceCode("Internal Job Order",Text5025856,Text5025857);
+        END;
+        IF "Job Evaluation Journal" = '' THEN BEGIN
+          InsertSourceCode("Job Evaluation Journal",Text5025858,Text5025859);
+        END;
+        IF "Job Payment Discount" = '' THEN BEGIN
+          InsertSourceCode("Job Payment Discount",Text5025868,Text5025869);
+        END;
+        // START PSA002.stw
+        IF "Time Sheet Posting" = '' THEN BEGIN
+          InsertSourceCode("Time Sheet Posting",C_PSA_TimeSheetPostingCode,C_PSA_TimeSheetPostingText);
+        END;
+        // STOP PSA002.stw
+        MODIFY(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE InitReportSelection@13();
+    VAR
+      ReportSelections@1000 : Record 77;
+      PSAReportSelectionsLoc@5025851 : Record 5025870;
+    BEGIN
+
+      WITH PSAReportSelectionsLoc DO BEGIN
+        IF NOT FINDFIRST THEN BEGIN
+          InsertPSARepSelection(Usage::"Job Ship.",'1',REPORT::"Unposted Job - Shipment");
+          InsertPSARepSelection(Usage::"Job V. Ship.",'1',REPORT::"Unposted Job - Shipment");
+          InsertPSARepSelection(Usage::"Post. Job Ship.",'1',REPORT::"Posted Job - Shipment");
+          InsertPSARepSelection(Usage::"Post. Job V. Ship. ",'1',REPORT::"Posted Job - Shipment");
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertSourceCode@1(VAR SourceCodeDefCode@1000 : Code[10];Code@1001 : Code[10];Description@1002 : Text[50]);
+    VAR
+      SourceCode@1003 : Record 230;
+    BEGIN
+      SourceCodeDefCode := Code;
+      // START PSA004.stw
+      IF SourceCode.GET(Code) THEN BEGIN
+        EXIT;
+      END;
+      // STOP PSA004.stw
+      SourceCode.INIT;
+      SourceCode.Code := Code;
+      SourceCode.Description := Description;
+      SourceCode.INSERT;
+    END;
+
+    LOCAL PROCEDURE InsertRepSelection@2(ReportUsage@1000 : Integer;Sequence@1001 : Code[10];ReportID@1002 : Integer);
+    VAR
+      ReportSelections@1003 : Record 77;
+    BEGIN
+      ReportSelections.INIT;
+      ReportSelections.Usage := ReportUsage;
+      ReportSelections.Sequence := Sequence;
+      ReportSelections."Report ID" := ReportID;
+      ReportSelections.INSERT;
+    END;
+
+    LOCAL PROCEDURE InsertClientAddIns@8();
+    VAR
+      ClientAddIn@1000 : Record 2000000069;
+    BEGIN
+      InsertClientAddIn(
+        'Kumavision.Rtc2013.Dropbox.AddIn','f996519860cf3ec1','1.1.0.0',
+        ClientAddIn.Category::"DotNet Control Add-in",
+        'KUMAVISION AddIn for Drag & Drop',
+          APPLICATIONPATH + 'Add-ins\KUMAVISION\Kumavision.Rtc2013.Dropbox.AddIn.zip');
+    END;
+
+    LOCAL PROCEDURE InsertClientAddIn@17(ControlAddInName@1000 : Text[220];PublicKeyToken@1001 : Text[20];Version@1002 : Text[25];Category@1006 : Option;Description@1003 : Text[250];ResourceFilePath@1005 : Text[250]);
+    VAR
+      ClientAddIn@1004 : Record 2000000069;
+    BEGIN
+      IF ClientAddIn.GET(ControlAddInName,PublicKeyToken,Version) THEN
+        EXIT;
+
+      ClientAddIn.INIT;
+      ClientAddIn."Add-in Name" := ControlAddInName;
+      ClientAddIn."Public Key Token" := PublicKeyToken;
+      ClientAddIn.Version := Version;
+      ClientAddIn.Category := Category;
+      ClientAddIn.Description := Description;
+      IF EXISTS(ResourceFilePath) THEN
+        ClientAddIn.Resource.IMPORT(ResourceFilePath);
+      IF ClientAddIn.INSERT THEN;
+    END;
+
+    LOCAL PROCEDURE InsertPSARepSelection@5025856(ReportUsage@1000 : Integer;Sequence@1001 : Code[10];ReportID@1002 : Integer);
+    VAR
+      ReportSelections@1003 : Record 5025870;
+    BEGIN
+      ReportSelections.INIT;
+      ReportSelections.Usage := ReportUsage;
+      ReportSelections.Sequence := Sequence;
+      ReportSelections."Report ID" := ReportID;
+      ReportSelections.INSERT;
+    END;
+
+    LOCAL PROCEDURE InitCompanyInfoSystemStyle@5025950();
+    VAR
+      CompanyInformation@5025950 : Record 79;
+    BEGIN
+      // START PSA005.stw
+      IF CompanyInformation.GET THEN BEGIN
+        IF CompanyInformation."System Indicator" = CompanyInformation."System Indicator"::None THEN BEGIN
+          CompanyInformation.VALIDATE("System Indicator",CompanyInformation."System Indicator"::"Company+Database");
+          CompanyInformation."System Indicator Style" := CompanyInformation."System Indicator Style"::Accent7; // Yellow
+          CompanyInformation.MODIFY(FALSE);
+        END;
+      END;
+      // STOP PSA005.stw
+    END;
+
+    [EventSubscriber(Codeunit,2,OnCompanyInitialize)]
+    LOCAL PROCEDURE ChangeJobJournalTemplateToStandardPage@5025851();
+    VAR
+      JobJournalTemplateLoc@5025850 : Record 209;
+    BEGIN
+      // START PSA009.stw
+      // Needed on a Upgrade from PSA BC13 or earlier, or the first BC14 version of PSA
+      JobJournalTemplateLoc.RESET;
+      JobJournalTemplateLoc.SETRANGE("Page ID",PAGE::P5025885); // Was Job Journal PSA
+      IF NOT JobJournalTemplateLoc.ISEMPTY THEN BEGIN
+        JobJournalTemplateLoc.MODIFYALL("Page ID",PAGE::"Job Journal");
+      END;
+      // STOP PSA009.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      PSA Company Initialize
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2017-10-02  stw  1717         Clean Codeunit 2, Adaptions to Repeatable Code
+      001 2018-02-14  stw  1884         Delete Initialization for Addins
+      002 2018-02-16  stw  1851         New Field in Source Code for Time Sheet Posting
+      003 2018-06-04  stw  BF           Sales Pro Forma Invoice
+      004 2018-10-16  stw  BF           Change Logic, if source code already exists
+      005 2018-10-18  stw  UX-Imp       Fill System Indicator on Creating New Company
+      006 2018-10-24  stw  BF           Add Permissions
+      007 2018-12-27  stw  2119         Delete Support Module (incl. Permissions)
+      008 2019-06-19  mr                ReportSelection: Sales ProFormaInvoice deleted
+      009 2019-10-07  stw  2321         Job Template: Change Page
+    }
+    END.
+  }
+}
+

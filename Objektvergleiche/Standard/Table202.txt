@@ -1,0 +1,163 @@
+OBJECT Table 202 Resource Cost
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.11.08;
+    Time=12:00:00;
+    Version List=NAVW16.00,PSA11.00.20;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ressourcen-EK-Preis;
+               ENU=Resource Cost];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Ressource,Ressourcengruppe,Alle;
+                                                                    ENU=Resource,Group(Resource),All];
+                                                   OptionString=Resource,Group(Resource),All }
+    { 2   ;   ;Code                ;Code20        ;TableRelation=IF (Type=CONST(Resource)) Resource
+                                                                 ELSE IF (Type=CONST("Group(Resource)")) "Resource Group";
+                                                   OnValidate=BEGIN
+                                                                IF (Code <> '') AND (Type = Type::All) THEN
+                                                                  FIELDERROR(Code,STRSUBSTNO(Text000,FIELDCAPTION(Type),FORMAT(Type)));
+                                                              END;
+
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 3   ;   ;Work Type Code      ;Code10        ;TableRelation="Work Type";
+                                                   CaptionML=[DEU=Arbeitstypencode;
+                                                              ENU=Work Type Code] }
+    { 4   ;   ;Cost Type           ;Option        ;OnValidate=BEGIN
+                                                                IF "Work Type Code" = '' THEN
+                                                                  TESTFIELD("Cost Type","Cost Type"::Fixed);
+                                                              END;
+
+                                                   CaptionML=[DEU=Einst.-Preisberechnung;
+                                                              ENU=Cost Type];
+                                                   OptionCaptionML=[DEU=Festpreis,Prozentzuschlag,MW-Zuschlag;
+                                                                    ENU=Fixed,% Extra,LCY Extra];
+                                                   OptionString=Fixed,% Extra,LCY Extra }
+    { 5   ;   ;Direct Unit Cost    ;Decimal       ;CaptionML=[DEU=EK-Preis (Basis);
+                                                              ENU=Direct Unit Cost (Base)];
+                                                   Description=PSA009: Caption changed;
+                                                   AutoFormatType=2 }
+    { 6   ;   ;Unit Cost           ;Decimal       ;CaptionML=[DEU=Einstandspreis (Basis);
+                                                              ENU=Unit Cost (Base)];
+                                                   Description=PSA009: Caption changed;
+                                                   AutoFormatType=2 }
+    { 5025985;;Personal Cost Rate  ;Decimal       ;OnValidate=VAR
+                                                                GLSetupLoc@5025850 : Record 98;
+                                                              BEGIN
+                                                                // Start PSA01.rd + PSA008.stw
+                                                                GLSetupLoc.GET;
+                                                                VALIDATE("Direct Unit Cost",ROUND("Personal Cost Rate" * (1 + "Personal Cost %" / 100),GLSetupLoc."Unit-Amount Rounding Precision") + "Personal Ovhd. Costs");
+                                                                // Stop PSA01.rd + PSA008.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=Personalkostensatz;
+                                                              ENU=Personal Cost Rate];
+                                                   AutoFormatType=2;
+                                                   AutoFormatExpr='' }
+    { 5025986;;Personal Cost %     ;Decimal       ;OnValidate=BEGIN
+                                                                // Start PSA01.rd
+                                                                VALIDATE("Personal Cost Rate");
+                                                                // Stop PSA01.rd
+                                                              END;
+
+                                                   CaptionML=[DEU=Personalkosten %;
+                                                              ENU=Personal Cost %];
+                                                   DecimalPlaces=0:2;
+                                                   MinValue=0 }
+    { 5025987;;Personal Ovhd. Costs;Decimal       ;OnValidate=BEGIN
+                                                                // Start PSA01.rd
+                                                                VALIDATE("Personal Cost Rate");
+                                                                // Stop PSA01.rd
+                                                              END;
+
+                                                   CaptionML=[DEU=Personalgemeinkosten;
+                                                              ENU=Personal Ovhd. Costs];
+                                                   AutoFormatType=2;
+                                                   AutoFormatExpr='' }
+    { 5025989;;Indirect Cost %     ;Decimal       ;OnValidate=VAR
+                                                                GLSetupLoc@5025850 : Record 98;
+                                                              BEGIN
+                                                                // Start PSA01.rd + PSA008.stw
+                                                                GLSetupLoc.GET;
+                                                                VALIDATE("Unit Cost",ROUND("Direct Unit Cost" * (1 + "Indirect Cost %" / 100),GLSetupLoc."Unit-Amount Rounding Precision"));
+                                                                // Stop PSA01.rd + PSA008.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=Indirekte Kosten %;
+                                                              ENU=Indirect Cost %];
+                                                   DecimalPlaces=2:2 }
+    { 5025990;;Starting Date       ;Date          ;OnValidate=BEGIN
+                                                                // START PSA004.mr
+                                                                IF ("Starting Date" > "Ending Date") AND ("Ending Date" <> 0D) THEN
+                                                                  ERROR(C_PSA000,FIELDCAPTION("Starting Date"),FIELDCAPTION("Ending Date"));
+                                                                // STOP PSA004.mr
+                                                              END;
+
+                                                   CaptionML=[DEU=Startdatum;
+                                                              ENU=Starting Date] }
+    { 5025991;;Ending Date         ;Date          ;OnValidate=BEGIN
+                                                                // START PSA004.mr
+                                                                VALIDATE("Starting Date");
+                                                                // STOP PSA004.mr
+                                                              END;
+
+                                                   CaptionML=[DEU=Enddatum;
+                                                              ENU=Ending Date] }
+  }
+  KEYS
+  {
+    {    ;Type,Code,Starting Date,Work Type Code  ;Clustered=Yes }
+    {    ;Cost Type,Code,Work Type Code            }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=darf nicht angegeben werden wenn %1 %2 ist;ENU=cannot be specified when %1 is %2';
+      C_PSA000@5025850 : TextConst 'DEU=Das %1 kann nicht nach dem %2 sein;ENU=%1 cannot be after %2';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      ms
+      rd
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  2009-09-18  rd   3238         New Fields "Personal Cost Rate","Personal Cost %","Personal Ovhd. Costs"
+      02  2012-02-01  ms   2            NAV-Standard field 5 "Direct Unit Cost" renamed to "Direct Unit Cost (Base)", also same in field 6
+                                        check of combination Code - "Work Type Code"
+                                        new fct. CalcUOMandUnitCosts (used in form / Page) of Rec
+      03  2012-10-24  stw  89           Merge 2013
+      04  2015-01-21  mr   669          New fields
+                                          5025990 Starting Date
+                                          5025991 Ending Date
+                                        PrimeKey enlarged by "Starting Date"
+      005 2016-03-15  mr   1142         PrimeKey Changed: Changing the position of Starting Date and Work Type Code
+      006 2016-05-15  mr   1286         new function TestUnitCostZero
+                                        AutoCloseFunction: jobLib.CloseResCosts
+      007 2018-02-12  dm   1885         Multiple lines of code moved to subscriber object (CU 5025977)
+      008 2018-06-01  stw  BF           Round by Price, not Amount-Precission
+      009 2018-09-13  mr                "Direct Unit Cost (Base)" + "Unit Cost (Base)" renamed back to Standard (without Base)
+                                        Only CaptionML changed
+      010 2018-10-30  stw  1851         Set Function To External
+    }
+    END.
+  }
+}
+

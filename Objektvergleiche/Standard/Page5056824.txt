@@ -1,0 +1,68 @@
+OBJECT Page 5056824 CockpitToDosSub/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.11.15;
+    Time=10:11:45;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Cockpit To-Do's Sub;
+               ENU=Cockpit To-Do's Sub];
+    SourceTable=Table5056440;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    CardPageID=CockpitToDosCard/TM;
+    AutoSplitKey=Yes;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056824');
+
+                 GrSetupTM.GET('1');
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1000000001;2;Field  ;
+                Name=Description;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Description;
+                OnValidate=BEGIN
+                             IF Rec.Description2 = '' THEN BEGIN
+                               IF (STRLEN(Rec.Description) > 0) AND  (STRLEN(Rec.Description) <= 30) THEN BEGIN
+                                 Rec.Description2 := PADSTR(Rec.Description,STRLEN(Rec.Description));
+                               END ELSE BEGIN
+                                 Rec.Description2 := PADSTR(Rec.Description,30);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Text250 }
+
+    { 1000000004;2;Field  ;
+                Name=Description2;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description2];
+                SourceExpr=Description2;
+                ImplicitType=Text30 }
+
+  }
+  CODE
+  {
+    VAR
+      GuApplServices@1113500002 : Codeunit 5056255;
+      GrSetupTM@1113500001 : Record 5056275;
+
+    BEGIN
+    END.
+  }
+}
+

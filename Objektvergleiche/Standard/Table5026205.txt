@@ -1,0 +1,58 @@
+OBJECT Table 5026205 Calendar Code Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.10.15;
+    Time=12:00:00;
+    Version List=PSA8.00.30;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kalender Code Einrichtung;
+               ENU=Calendar Code Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;TempVision Calendar Code;Option    ;CaptionML=[DEU=TempVision Kalender Code;
+                                                              ENU=TempVision Calendar Code];
+                                                   OptionCaptionML=[DEU=" ,RLP,NRW,N-SAC,B-WšR,BAY,HES,SAAR,HAMB,BREM,S-HOL,BER,BRAND,SACHS,S-ANH,M-POM,THšR,INDIV1,INDIV2,INDIV3,INDIV4,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50";
+                                                                    ENU=" ,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50"];
+                                                   OptionString=[ ,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50];
+                                                   NotBlank=Yes }
+    { 10  ;   ;Navision Calendar Code;Code10      ;TableRelation="Base Calendar";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Navision Kalender Code;
+                                                              ENU=Navision Calendar Code] }
+    { 11  ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;TempVision Calendar Code                ;Clustered=Yes }
+    {    ;Navision Calendar Code                   }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2015-10-12  stw  898          created
+    }
+    END.
+  }
+}
+

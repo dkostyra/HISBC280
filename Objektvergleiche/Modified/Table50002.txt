@@ -1,0 +1,134 @@
+OBJECT Table 50002 Customer Reference
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               // HIS198.DAKO++
+               OnInsertCustRef;
+               // HIS198.DAKO--
+               "User ID last modified" := USERID;
+               "Date last modified" := TODAY;
+             END;
+
+    OnModify=BEGIN
+               // HIS198.DAKO++
+               OnInsertCustRef;
+               // HIS198.DAKO--
+               "User ID last modified" := USERID;
+               "Date last modified" := TODAY;
+             END;
+
+    OnDelete=BEGIN
+               CheckCustomerReferenceExist;
+             END;
+
+    OnRename=BEGIN
+               // HIS198.DAKO++
+               OnInsertCustRef;
+               // HIS198.DAKO--
+               CheckCustomerReferenceExist;
+             END;
+
+    CaptionML=[DEU=Kundenreferenz;
+               ENU=Customer Reference];
+    LookupPageID=Page50016;
+    DrillDownPageID=Page50016;
+  }
+  FIELDS
+  {
+    { 2   ;   ;Customer Reference No.;Code30      ;CaptionML=[DEU=Kundenreferenznr.;
+                                                              ENU=Customer Reference No.] }
+    { 3   ;   ;Customer No.        ;Code20        ;TableRelation=Customer.No.;
+                                                   CaptionML=[DEU=Debitornr.;
+                                                              ENU=Customer No.] }
+    { 4   ;   ;Customer Name       ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Customer.Name WHERE (No.=FIELD(Customer No.)));
+                                                   CaptionML=[DEU=Debitor Name;
+                                                              ENU=Customer Name] }
+    { 5   ;   ;Treated             ;Boolean       ;CaptionML=[DEU=Erledigt;
+                                                              ENU=Treated] }
+    { 6   ;   ;User ID last modified;Code50       ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer ID letze énderung;
+                                                              ENU=User ID last modified] }
+    { 7   ;   ;Date last modified  ;Date          ;CaptionML=[DEU=letzes énderungsdatum;
+                                                              ENU=Date last modified] }
+    { 8   ;   ;Job No.             ;Code20        ;TableRelation=Job.No.;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+  }
+  KEYS
+  {
+    {    ;Customer No.,Customer Reference No.,Job No.;
+                                                   Clustered=Yes }
+    {    ;Customer No.,Treated                     }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Customer Reference No.,Customer No.,Customer Name }
+  }
+  CODE
+  {
+    VAR
+      Text001@50000 : TextConst 'DEU=Die Kombination aus %1 und %2 existiert bereits fÅr %3 %4.;ENU=The Combination of %1 %1 already exists for %3 %4';
+
+    LOCAL PROCEDURE CheckCustomerReferenceExist@50000() CustRefFound : Boolean;
+    VAR
+      SalesHeader@50003 : Record 36;
+      PSPLine@50002 : Record 5026264;
+      AdvLine@50001 : Record 67420;
+      BudgetLine@50000 : Record 5026261;
+      ErrText001@50004 : TextConst 'DEU=Kundenreferenz wird bereits benutzt in %1 %2.;ENU=Customer Reference is already used in %1 %2.';
+    BEGIN
+      PSPLine.SETRANGE("Customer Reference",xRec."Customer Reference No.");
+      // HIS198.DAKO++
+      PSPLine.SETRANGE("Job No.","Job No.");
+      // HIS198.DAKO--
+      IF PSPLine.FINDFIRST THEN
+        ERROR(ErrText001,PSPLine.TABLECAPTION,PSPLine.GETPOSITION);
+      AdvLine.SETRANGE("Customer Reference No.",xRec."Customer Reference No.");
+      // HIS198.DAKO++
+      AdvLine.SETRANGE("Job No.","Job No.");
+      // HIS198.DAKO--
+      IF AdvLine.FINDFIRST THEN
+        ERROR(ErrText001,AdvLine.TABLECAPTION,AdvLine.GETPOSITION);
+      BudgetLine.SETRANGE("Customer Reference",xRec."Customer Reference No.");
+      // HIS198.DAKO++
+      BudgetLine.SETRANGE("Job No.","Job No.");
+      // HIS198.DAKO
+      IF BudgetLine.FINDFIRST THEN
+        ERROR(ErrText001,BudgetLine.TABLECAPTION,BudgetLine.GETPOSITION);
+      CustRefFound := FALSE;
+    END;
+
+    LOCAL PROCEDURE OnInsertCustRef@50004();
+    VAR
+      irCustRef@50000 : Record 50002;
+    BEGIN
+      // HIS198.dako++
+      TESTFIELD("Job No.");
+      irCustRef.SETRANGE("Customer Reference No.","Customer Reference No.");
+      irCustRef.SETRANGE("Job No.","Job No.");
+      irCustRef.SETFILTER("Customer No.",'<>%1',"Customer No.");
+      IF irCustRef.FINDFIRST THEN
+        ERROR(Text001,"Customer Reference No.","Job No.",FIELDCAPTION("Customer No."),"Customer No.");
+      // HIS198.DAKO--
+    END;
+
+    BEGIN
+    {
+      001 HIS198 DAKO 2021-02-02 Job No. required
+      002 KT1477 DAKO 2021-03-08 Job No. added to Primary Key
+    }
+    END.
+  }
+}
+

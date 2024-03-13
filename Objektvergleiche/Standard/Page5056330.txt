@@ -1,0 +1,1896 @@
+OBJECT Page 5056330 Time Type Card/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.03.17;
+    Time=08:46:40;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeitartenkarte;
+               ENU=Time Type Card];
+    SourceTable=Table5056296;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserAccessCheck('F5056330');
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000000;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 11      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeitart;
+                                 ENU=T&ime Type] }
+      { 77      ;2   ;Action    ;
+                      CaptionML=[DEU=&Organisationsgruppen;
+                                 ENU=&Organization Groups];
+                      RunObject=Page 5056306;
+                      Image=Delegate }
+      { 78      ;2   ;Action    ;
+                      CaptionML=[DEU=&Zeitkontengruppen;
+                                 ENU=&Time Account Groups];
+                      RunObject=Page 5056322;
+                      Image=Delegate }
+      { 1113500000;  ;ActionContainer;
+                      Name=<Action1113500000>;
+                      CaptionML=DEU=<Action1113500000>;
+                      ActionContainerType=ActionItems }
+      { 1113500001;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      ActionContainerType=NewDocumentItems }
+      { 81      ;2   ;Action    ;
+                      Name=<Action81>;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=&Kopieren nach;
+                                 ENU=&Copy to];
+                      Promoted=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "No." <> '' THEN BEGIN
+                                   CLEAR(GfCopyTo);
+                                   IF GfCopyTo.RUNMODAL = ACTION::OK THEN BEGIN
+                                     IF GfCopyTo.CopyBack <> '' THEN BEGIN
+                                       IF GrTimeType1.GET(GfCopyTo.CopyBack) THEN
+                                         ERROR(TgText001);
+                                       GrTimeType1.COPY(Rec);
+                                       GrTimeType1."No." := GfCopyTo.CopyBack;
+                                       GrTimeType1.INSERT;
+                                       Rec.RESET;
+                                       Rec.SETRANGE(Rec."No.",GfCopyTo.CopyBack);
+                                       IF Rec.FIND('-') THEN;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000009;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                ImplicitType=Code10 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Satzart;
+                           ENU=Record Type];
+                SourceExpr="Record Type";
+                ImplicitType=Option }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Organisationsform 1;
+                           ENU=Organization Form 1];
+                SourceExpr="Org-Form 1";
+                ImplicitType=Option }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Organisationswert von 1;
+                           ENU=Organization Value from 1];
+                SourceExpr="Org-Value from 1";
+                OnValidate=BEGIN
+                             IF "Org-Value from 1" <> '' THEN BEGIN
+                               "Org-Value to 1" := "Org-Value from 1";
+                             END;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Organisationswert bis 1;
+                           ENU=Organization Value to 1];
+                SourceExpr="Org-Value to 1";
+                ImplicitType=Code20 }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Organisationsgruppennr. 1;
+                           ENU=Organization Group No. 1];
+                SourceExpr="Org-Group No. 1";
+                ImplicitType=Code20 }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Organisationsform NOT 1;
+                           ENU=Organization Form NOT 1];
+                SourceExpr="Org-Form NOT 1";
+                ImplicitType=Boolean }
+
+    { 256 ;2   ;Field     ;
+                CaptionML=[DEU=Organisationsform 2;
+                           ENU=Organization Form 2];
+                SourceExpr="Org-Form 2";
+                ImplicitType=Option }
+
+    { 258 ;2   ;Field     ;
+                CaptionML=[DEU=Organisationswert von 2;
+                           ENU=Organization Value from 2];
+                SourceExpr="Org-Value from 2";
+                OnValidate=BEGIN
+                             IF "Org-Value from 2" <> '' THEN BEGIN
+                               "Org-Value to 2" := "Org-Value from 2";
+                             END;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 260 ;2   ;Field     ;
+                CaptionML=[DEU=Organisationswert bis 2;
+                           ENU=Organization Value to 2];
+                SourceExpr="Org-Value to 2";
+                ImplicitType=Code20 }
+
+    { 262 ;2   ;Field     ;
+                CaptionML=[DEU=Organisationsgruppennr. 2;
+                           ENU=Organization Group No. 2];
+                SourceExpr="Org-Group No. 2";
+                ImplicitType=Code20 }
+
+    { 264 ;2   ;Field     ;
+                CaptionML=[DEU=Organisationsform NOT 2;
+                           ENU=Organization Form NOT 2];
+                SourceExpr="Org-Form NOT 2";
+                ImplicitType=Boolean }
+
+    { 76  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Zeitkontennr.;
+                           ENU=If Time Account No.];
+                SourceExpr="If Time Account No.";
+                ImplicitType=Code10 }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Dann Lohnart;
+                           ENU=Then Pay Type];
+                SourceExpr="Then Pay Type";
+                ImplicitType=Code10 }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Dann Zeitkontennr. Vortrag;
+                           ENU=Then TA No.Value Car. Fwd.];
+                SourceExpr="Then TA No.Value Car. Fwd.";
+                ImplicitType=Code10 }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Kostenstellennr.;
+                           ENU=If Department No.];
+                SourceExpr="If Department No.";
+                ImplicitType=Code10 }
+
+    { 82  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Auftragsnr.;
+                           ENU=If Order No.];
+                SourceExpr="If Order No.";
+                ImplicitType=Code20 }
+
+    { 84  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Arbeitsgangnr.;
+                           ENU=If Task No.];
+                SourceExpr="If Task No.";
+                ImplicitType=Code20 }
+
+    { 86  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Dimension 1;
+                           ENU=If Dimension 1];
+                SourceExpr="If Dimension 1";
+                ImplicitType=Code20 }
+
+    { 88  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Dimension 2;
+                           ENU=If Dimension 2];
+                SourceExpr="If Dimension 2";
+                ImplicitType=Code20 }
+
+    { 90  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Dimension 3;
+                           ENU=If Dimension 3];
+                SourceExpr="If Dimension 3";
+                ImplicitType=Code20 }
+
+    { 92  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Dimension 4;
+                           ENU=If Dimension 4];
+                SourceExpr="If Dimension 4";
+                ImplicitType=Code20 }
+
+    { 1000000000;2;Field  ;
+                CaptionML=[DEU=Filter ZK-Gruppennr. Fei;
+                           ENU=TA Gr. No. Pub. Holiday Filter];
+                SourceExpr="TA Gr. No. Pub. Holiday Filter";
+                ImplicitType=Code10 }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag Montag;
+                           ENU=Absent Day - Monday];
+                SourceExpr="Absent Day - Monday";
+                ImplicitType=Boolean }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag Dienstag;
+                           ENU=Absent Day - Tuesday];
+                SourceExpr="Absent Day - Tuesday";
+                ImplicitType=Boolean }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag Mittwoch;
+                           ENU=Absent Day - Wednesday];
+                SourceExpr="Absent Day - Wednesday";
+                ImplicitType=Boolean }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag Donnerstag;
+                           ENU=Absent Day - Thursday];
+                SourceExpr="Absent Day - Thursday";
+                ImplicitType=Boolean }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag Freitag;
+                           ENU=Absent Day - Friday];
+                SourceExpr="Absent Day - Friday";
+                ImplicitType=Boolean }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag Samstag;
+                           ENU=Absent Day - Saturday];
+                SourceExpr="Absent Day - Saturday";
+                ImplicitType=Boolean }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag Sonntag;
+                           ENU=Absent Day - Sunday];
+                SourceExpr="Absent Day - Sunday";
+                ImplicitType=Boolean }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag bei Sollzeit;
+                           ENU=Absent Day at Target Time];
+                SourceExpr="Absent Day at Target Time";
+                ImplicitType=Boolean }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=Verarbeitung Montag;
+                           ENU=Processing - Monday];
+                SourceExpr="Processing - Monday";
+                ImplicitType=Boolean }
+
+    { 44  ;2   ;Field     ;
+                CaptionML=[DEU=Verarbeitung Dienstag;
+                           ENU=Processing - Tuesday];
+                SourceExpr="Processing - Tuesday";
+                ImplicitType=Boolean }
+
+    { 46  ;2   ;Field     ;
+                CaptionML=[DEU=Verarbeitung Mittwoch;
+                           ENU=Processing - Wednesday];
+                SourceExpr="Processing - Wednesday";
+                ImplicitType=Boolean }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=Verarbeitung Donnerstag;
+                           ENU=Processing - Thursday];
+                SourceExpr="Processing - Thursday";
+                ImplicitType=Boolean }
+
+    { 50  ;2   ;Field     ;
+                CaptionML=[DEU=Verarbeitung Freitag;
+                           ENU=Processing - Friday];
+                SourceExpr="Processing - Friday";
+                ImplicitType=Boolean }
+
+    { 52  ;2   ;Field     ;
+                CaptionML=[DEU=Verarbeitung Samstag;
+                           ENU=Processing - Saturday];
+                SourceExpr="Processing - Saturday";
+                ImplicitType=Boolean }
+
+    { 54  ;2   ;Field     ;
+                CaptionML=[DEU=Verarbeitung Sonntag;
+                           ENU=Processing - Sunday];
+                SourceExpr="Processing - Sunday";
+                ImplicitType=Boolean }
+
+    { 56  ;2   ;Field     ;
+                CaptionML=[DEU=Verarbeitung bei Sollzeit;
+                           ENU=Processing on Target Time];
+                SourceExpr="Processing on Target Time";
+                ImplicitType=Boolean }
+
+    { 60  ;2   ;Field     ;
+                CaptionML=[DEU=Sondertag Montag;
+                           ENU=Special Day - Monday];
+                SourceExpr="Special Day - Monday";
+                ImplicitType=Boolean }
+
+    { 62  ;2   ;Field     ;
+                CaptionML=[DEU=Sondertag Dienstag;
+                           ENU=Special Day - Tuesday];
+                SourceExpr="Special Day - Tuesday";
+                ImplicitType=Boolean }
+
+    { 64  ;2   ;Field     ;
+                CaptionML=[DEU=Sondertag Mittwoch;
+                           ENU=Special Day - Wednesday];
+                SourceExpr="Special Day - Wednesday";
+                ImplicitType=Boolean }
+
+    { 66  ;2   ;Field     ;
+                CaptionML=[DEU=Sondertag Donnerstag;
+                           ENU=Special Day - Thursday];
+                SourceExpr="Special Day - Thursday";
+                ImplicitType=Boolean }
+
+    { 68  ;2   ;Field     ;
+                CaptionML=[DEU=Sondertag Freitag;
+                           ENU=Special Day - Friday];
+                SourceExpr="Special Day - Friday";
+                ImplicitType=Boolean }
+
+    { 70  ;2   ;Field     ;
+                CaptionML=[DEU=Sondertag Samstag;
+                           ENU=Special Day - Saturday];
+                SourceExpr="Special Day - Saturday";
+                ImplicitType=Boolean }
+
+    { 72  ;2   ;Field     ;
+                CaptionML=[DEU=Sondertag Sonntag;
+                           ENU=Special Day - Sunday];
+                SourceExpr="Special Day - Sunday";
+                ImplicitType=Boolean }
+
+    { 1900000001;1;Group  ;
+                CaptionML=[DEU=Abweichend;
+                           ENU=Deviating] }
+
+    { 1113500002;2;Field  ;
+                CaptionML=[DEU=Abweichend Montag 1;
+                           ENU=Deviation Monday 1];
+                SourceExpr="Deviation Monday 1";
+                ImplicitType=Boolean }
+
+    { 1113500003;2;Field  ;
+                CaptionML=[DEU=Abweichend Dienstag 1;
+                           ENU=Deviation Tuesday 1];
+                SourceExpr="Deviation Tuesday 1";
+                ImplicitType=Boolean }
+
+    { 1113500004;2;Field  ;
+                CaptionML=[DEU=Abweichend Mittwoch 1;
+                           ENU=Deviation Wednesday 1];
+                SourceExpr="Deviation Wednesday 1";
+                ImplicitType=Boolean }
+
+    { 1113500005;2;Field  ;
+                CaptionML=[DEU=Abweichend Donnerstag 1;
+                           ENU=Deviation Thursday 1];
+                SourceExpr="Deviation Thursday 1";
+                ImplicitType=Boolean }
+
+    { 1113500006;2;Field  ;
+                CaptionML=[DEU=Abweichend Freitag 1;
+                           ENU=Deviation Friday 1];
+                SourceExpr="Deviation Friday 1";
+                ImplicitType=Boolean }
+
+    { 1113500007;2;Field  ;
+                CaptionML=[DEU=Abweichend Samstag 1;
+                           ENU=Deviation Saturday 1];
+                SourceExpr="Deviation Saturday 1";
+                ImplicitType=Boolean }
+
+    { 1113500008;2;Field  ;
+                CaptionML=[DEU=Abweichend Sonntag 1;
+                           ENU=Deviation Sunday 1];
+                SourceExpr="Deviation Sunday 1";
+                ImplicitType=Boolean }
+
+    { 1113500009;2;Field  ;
+                CaptionML=[DEU=Abw-Schwellwert Minuten 1;
+                           ENU=Deviation Threshold Minutes 1];
+                SourceExpr="Deviation Threshold Minutes 1";
+                ImplicitType=Integer }
+
+    { 1113500010;2;Field  ;
+                CaptionML=[DEU=Abweichend Montag 2;
+                           ENU=Deviation Monday 2];
+                SourceExpr="Deviation Monday 2";
+                ImplicitType=Boolean }
+
+    { 1113500011;2;Field  ;
+                CaptionML=[DEU=Abweichend Dienstag 2;
+                           ENU=Deviation Tuesday 2];
+                SourceExpr="Deviation Tuesday 2";
+                ImplicitType=Boolean }
+
+    { 1113500012;2;Field  ;
+                CaptionML=[DEU=Abweichend Mittwoch 2;
+                           ENU=Deviation Wednesday 2];
+                SourceExpr="Deviation Wednesday 2";
+                ImplicitType=Boolean }
+
+    { 1113500013;2;Field  ;
+                CaptionML=[DEU=Abweichend Donnerstag 2;
+                           ENU=Deviation Thursday 2];
+                SourceExpr="Deviation Thursday 2";
+                ImplicitType=Boolean }
+
+    { 1113500014;2;Field  ;
+                CaptionML=[DEU=Abweichend Freitag 2;
+                           ENU=Deviation Friday 2];
+                SourceExpr="Deviation Friday 2";
+                ImplicitType=Boolean }
+
+    { 1113500015;2;Field  ;
+                CaptionML=[DEU=Abweichend Samstag 2;
+                           ENU=Deviation Saturday 2];
+                SourceExpr="Deviation Saturday 2";
+                ImplicitType=Boolean }
+
+    { 1113500016;2;Field  ;
+                CaptionML=[DEU=Abweichend Sonntag 2;
+                           ENU=Deviation Sunday 2];
+                SourceExpr="Deviation Sunday 2";
+                ImplicitType=Boolean }
+
+    { 1113500017;2;Field  ;
+                CaptionML=[DEU=Abw-Schwellwert Minuten 2;
+                           ENU=Deviation Threshold Minutes 2];
+                SourceExpr="Deviation Threshold Minutes 2";
+                ImplicitType=Integer }
+
+    { 1900000002;1;Group  ;
+                CaptionML=[DEU=Einsatz.Datum/Mon.;
+                           ENU=Duty Date/Mon.] }
+
+    { 428 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Personal Montag;
+                           ENU=Num. Employee Monday];
+                SourceExpr="Num. Employee Monday";
+                ImplicitType=Decimal }
+
+    { 430 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 1 Montag;
+                           ENU=Num. Qual.Level 1 Monday];
+                SourceExpr="Num. Qual.Level 1 Monday";
+                ImplicitType=Decimal }
+
+    { 432 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 2 Montag;
+                           ENU=Num. Qual.Level 2 Monday];
+                SourceExpr="Num. Qual.Level 2 Monday";
+                ImplicitType=Decimal }
+
+    { 434 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 3 Montag;
+                           ENU=Num. Qual.Level 3 Monday];
+                SourceExpr="Num. Qual.Level 3 Monday";
+                ImplicitType=Decimal }
+
+    { 436 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 4 Montag;
+                           ENU=Num. Qual.Level 4 Monday];
+                SourceExpr="Num. Qual.Level 4 Monday";
+                ImplicitType=Decimal }
+
+    { 438 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 5 Montag;
+                           ENU=Num. Qual.Level 5 Monday];
+                SourceExpr="Num. Qual.Level 5 Monday";
+                ImplicitType=Decimal }
+
+    { 440 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 6 Montag;
+                           ENU=Num. Qual.Level 6 Monday];
+                SourceExpr="Num. Qual.Level 6 Monday";
+                ImplicitType=Decimal }
+
+    { 442 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 7 Montag;
+                           ENU=Num. Qual.Level 7 Monday];
+                SourceExpr="Num. Qual.Level 7 Monday";
+                ImplicitType=Decimal }
+
+    { 444 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 8 Montag;
+                           ENU=Num. Qual.Level 8 Monday];
+                SourceExpr="Num. Qual.Level 8 Monday";
+                ImplicitType=Decimal }
+
+    { 446 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 9 Montag;
+                           ENU=Num. Qual.Level 9 Monday];
+                SourceExpr="Num. Qual.Level 9 Monday";
+                ImplicitType=Decimal }
+
+    { 448 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 10 Montag;
+                           ENU=Num. Qual.Level 10 Monday];
+                SourceExpr="Num. Qual.Level 10 Monday";
+                ImplicitType=Decimal }
+
+    { 58  ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 11 Montag;
+                           ENU=Num. Qual.Level 11 Monday];
+                SourceExpr="Num. Qual.Level 11 Monday";
+                ImplicitType=Decimal }
+
+    { 94  ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 12 Montag;
+                           ENU=Num. Qual.Level 12 Monday];
+                SourceExpr="Num. Qual.Level 12 Monday";
+                ImplicitType=Decimal }
+
+    { 96  ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 13 Montag;
+                           ENU=Num. Qual.Level 13 Monday];
+                SourceExpr="Num. Qual.Level 13 Monday";
+                ImplicitType=Decimal }
+
+    { 98  ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 14 Montag;
+                           ENU=Num. Qual.Level 14 Monday];
+                SourceExpr="Num. Qual.Level 14 Monday";
+                ImplicitType=Decimal }
+
+    { 100 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 15 Montag;
+                           ENU=Num. Qual.Level 15 Monday];
+                SourceExpr="Num. Qual.Level 15 Monday";
+                ImplicitType=Decimal }
+
+    { 102 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 16 Montag;
+                           ENU=Num. Qual.Level 16 Monday];
+                SourceExpr="Num. Qual.Level 16 Monday";
+                ImplicitType=Decimal }
+
+    { 104 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 17 Montag;
+                           ENU=Num. Qual.Level 17 Monday];
+                SourceExpr="Num. Qual.Level 17 Monday";
+                ImplicitType=Decimal }
+
+    { 106 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 18 Montag;
+                           ENU=Num. Qual.Level 18 Monday];
+                SourceExpr="Num. Qual.Level 18 Monday";
+                ImplicitType=Decimal }
+
+    { 108 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 19 Montag;
+                           ENU=Num. Qual.Level 19 Monday];
+                SourceExpr="Num. Qual.Level 19 Monday";
+                ImplicitType=Decimal }
+
+    { 110 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 20 Montag;
+                           ENU=Num. Qual.Level 20 Monday];
+                SourceExpr="Num. Qual.Level 20 Monday";
+                ImplicitType=Decimal }
+
+    { 452 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. FrÅhschicht Montag;
+                           ENU=Num. Early Shift Monday];
+                SourceExpr="Num. Early Shift Monday";
+                ImplicitType=Decimal }
+
+    { 454 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. SpÑtschicht Montag;
+                           ENU=Num. Late Shift Monday];
+                SourceExpr="Num. Late Shift Monday";
+                ImplicitType=Decimal }
+
+    { 456 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Nachtschicht Montag;
+                           ENU=Num. Night Shift Monday];
+                SourceExpr="Num. Night Shift Monday";
+                ImplicitType=Decimal }
+
+    { 458 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Normalschicht Montag;
+                           ENU=Num. Normal Shift Monday];
+                SourceExpr="Num. Normal Shift Monday";
+                ImplicitType=Decimal }
+
+    { 460 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Sonderschicht Montag;
+                           ENU=Num. Special Shift Monday];
+                SourceExpr="Num. Special Shift Monday";
+                ImplicitType=Decimal }
+
+    { 462 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Kostenstelle Montag;
+                           ENU=Num. Department Monday];
+                SourceExpr="Num. Department Monday";
+                ImplicitType=Decimal }
+
+    { 464 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Auftrag Montag;
+                           ENU=Num. Order Monday];
+                SourceExpr="Num. Order Monday";
+                ImplicitType=Decimal }
+
+    { 466 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Arbeitsgang Montag;
+                           ENU=Num. Task Monday];
+                SourceExpr="Num. Task Monday";
+                ImplicitType=Decimal }
+
+    { 468 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 1 Montag;
+                           ENU=Num. Dimension 1 Monday];
+                SourceExpr="Num. Dimension 1 Monday";
+                ImplicitType=Decimal }
+
+    { 470 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 2 Montag;
+                           ENU=Num. Dimension 2 Monday];
+                SourceExpr="Num. Dimension 2 Monday";
+                ImplicitType=Decimal }
+
+    { 472 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 3 Montag;
+                           ENU=Num. Dimension 3 Monday];
+                SourceExpr="Num. Dimension 3 Monday";
+                ImplicitType=Decimal }
+
+    { 474 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 4 Montag;
+                           ENU=Num. Dimension 4 Monday];
+                SourceExpr="Num. Dimension 4 Monday";
+                ImplicitType=Decimal }
+
+    { 1900000003;1;Group  ;
+                CaptionML=[DEU=Einsatz.Die.;
+                           ENU=Duty Tue.] }
+
+    { 476 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Personal Dienstag;
+                           ENU=Num. Employee Tuesday];
+                SourceExpr="Num. Employee Tuesday";
+                ImplicitType=Decimal }
+
+    { 478 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 1 Dienstag;
+                           ENU=Num. Qual.Level 1 Tuesday];
+                SourceExpr="Num. Qual.Level 1 Tuesday";
+                ImplicitType=Decimal }
+
+    { 480 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 2 Dienstag;
+                           ENU=Num. Qual.Level 2 Tuesday];
+                SourceExpr="Num. Qual.Level 2 Tuesday";
+                ImplicitType=Decimal }
+
+    { 482 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 3 Dienstag;
+                           ENU=Num. Qual.Level 3 Tuesday];
+                SourceExpr="Num. Qual.Level 3 Tuesday";
+                ImplicitType=Decimal }
+
+    { 484 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 4 Dienstag;
+                           ENU=Num. Qual.Level 4 Tuesday];
+                SourceExpr="Num. Qual.Level 4 Tuesday";
+                ImplicitType=Decimal }
+
+    { 486 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 5 Dienstag;
+                           ENU=Num. Qual.Level 5 Tuesday];
+                SourceExpr="Num. Qual.Level 5 Tuesday";
+                ImplicitType=Decimal }
+
+    { 488 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 6 Dienstag;
+                           ENU=Num. Qual.Level 6 Tuesday];
+                SourceExpr="Num. Qual.Level 6 Tuesday";
+                ImplicitType=Decimal }
+
+    { 490 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 7 Dienstag;
+                           ENU=Num. Qual.Level 7 Tuesday];
+                SourceExpr="Num. Qual.Level 7 Tuesday";
+                ImplicitType=Decimal }
+
+    { 492 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 8 Dienstag;
+                           ENU=Num. Qual.Level 8 Tuesday];
+                SourceExpr="Num. Qual.Level 8 Tuesday";
+                ImplicitType=Decimal }
+
+    { 494 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 9 Dienstag;
+                           ENU=Num. Qual.Level 9 Tuesday];
+                SourceExpr="Num. Qual.Level 9 Tuesday";
+                ImplicitType=Decimal }
+
+    { 496 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 10 Dienstag;
+                           ENU=Num. Qual.Level 10 Tuesday];
+                SourceExpr="Num. Qual.Level 10 Tuesday";
+                ImplicitType=Decimal }
+
+    { 112 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 11 Dienstag;
+                           ENU=Num. Qual.Level 11 Tuesday];
+                SourceExpr="Num. Qual.Level 11 Tuesday";
+                ImplicitType=Decimal }
+
+    { 114 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 12 Dienstag;
+                           ENU=Num. Qual.Level 12 Tuesday];
+                SourceExpr="Num. Qual.Level 12 Tuesday";
+                ImplicitType=Decimal }
+
+    { 116 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 13 Dienstag;
+                           ENU=Num. Qual.Level 13 Tuesday];
+                SourceExpr="Num. Qual.Level 13 Tuesday";
+                ImplicitType=Decimal }
+
+    { 118 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 14 Dienstag;
+                           ENU=Num. Qual.Level 14 Tuesday];
+                SourceExpr="Num. Qual.Level 14 Tuesday";
+                ImplicitType=Decimal }
+
+    { 120 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 15 Dienstag;
+                           ENU=Num. Qual.Level 15 Tuesday];
+                SourceExpr="Num. Qual.Level 15 Tuesday";
+                ImplicitType=Decimal }
+
+    { 122 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 16 Dienstag;
+                           ENU=Num. Qual.Level 16 Tuesday];
+                SourceExpr="Num. Qual.Level 16 Tuesday";
+                ImplicitType=Decimal }
+
+    { 124 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 17 Dienstag;
+                           ENU=Num. Qual.Level 17 Tuesday];
+                SourceExpr="Num. Qual.Level 17 Tuesday";
+                ImplicitType=Decimal }
+
+    { 126 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 18 Dienstag;
+                           ENU=Num. Qual.Level 18 Tuesday];
+                SourceExpr="Num. Qual.Level 18 Tuesday";
+                ImplicitType=Decimal }
+
+    { 128 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 19 Dienstag;
+                           ENU=Num. Qual.Level 19 Tuesday];
+                SourceExpr="Num. Qual.Level 19 Tuesday";
+                ImplicitType=Decimal }
+
+    { 130 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 20 Dienstag;
+                           ENU=Num. Qual.Level 20 Tuesday];
+                SourceExpr="Num. Qual.Level 20 Tuesday";
+                ImplicitType=Decimal }
+
+    { 500 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. FrÅhschicht Dienstag;
+                           ENU=Num. Early Shift Tuesday];
+                SourceExpr="Num. Early Shift Tuesday";
+                ImplicitType=Decimal }
+
+    { 502 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. SpÑtschicht Dienstag;
+                           ENU=Num. Late Shift Tuesday];
+                SourceExpr="Num. Late Shift Tuesday";
+                ImplicitType=Decimal }
+
+    { 504 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Nachtschicht Dienstag;
+                           ENU=Num. Night Shift Tuesday];
+                SourceExpr="Num. Night Shift Tuesday";
+                ImplicitType=Decimal }
+
+    { 506 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Normalschicht Dienstag;
+                           ENU=Num. Normal Shift Tuesday];
+                SourceExpr="Num. Normal Shift Tuesday";
+                ImplicitType=Decimal }
+
+    { 508 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Sonderschicht Dienstag;
+                           ENU=Num. Special Shift Tuesday];
+                SourceExpr="Num. Special Shift Tuesday";
+                ImplicitType=Decimal }
+
+    { 510 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Kostenstelle Dienstag;
+                           ENU=Num. Department Tuesday];
+                SourceExpr="Num. Department Tuesday";
+                ImplicitType=Decimal }
+
+    { 512 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Auftrag Dienstag;
+                           ENU=Num. Order Tuesday];
+                SourceExpr="Num. Order Tuesday";
+                ImplicitType=Decimal }
+
+    { 514 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Arbeitsgang Dienstag;
+                           ENU=Num. Task Tuesday];
+                SourceExpr="Num. Task Tuesday";
+                ImplicitType=Decimal }
+
+    { 516 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 1 Dienstag;
+                           ENU=Num. Dimension 1 Tuesday];
+                SourceExpr="Num. Dimension 1 Tuesday";
+                ImplicitType=Decimal }
+
+    { 518 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 2 Dienstag;
+                           ENU=Num. Dimension 2 Tuesday];
+                SourceExpr="Num. Dimension 2 Tuesday";
+                ImplicitType=Decimal }
+
+    { 520 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 3 Dienstag;
+                           ENU=Num. Dimension 3 Tuesday];
+                SourceExpr="Num. Dimension 3 Tuesday";
+                ImplicitType=Decimal }
+
+    { 522 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 4 Dienstag;
+                           ENU=Num. Dimension 4 Tuesday];
+                SourceExpr="Num. Dimension 4 Tuesday";
+                ImplicitType=Decimal }
+
+    { 1900000004;1;Group  ;
+                CaptionML=[DEU=Einsatz.Mit.;
+                           ENU=Duty Wed.] }
+
+    { 524 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Personal Mittwoch;
+                           ENU=Num. Employee Wednesday];
+                SourceExpr="Num. Employee Wednesday";
+                ImplicitType=Decimal }
+
+    { 526 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 1 Mittwoch;
+                           ENU=Num. Qual.Level 1 Wednesday];
+                SourceExpr="Num. Qual.Level 1 Wednesday";
+                ImplicitType=Decimal }
+
+    { 528 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 2 Mittwoch;
+                           ENU=Num. Qual.Level 2 Wednesday];
+                SourceExpr="Num. Qual.Level 2 Wednesday";
+                ImplicitType=Decimal }
+
+    { 530 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 3 Mittwoch;
+                           ENU=Num. Qual.Level 3 Wednesday];
+                SourceExpr="Num. Qual.Level 3 Wednesday";
+                ImplicitType=Decimal }
+
+    { 532 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 4 Mittwoch;
+                           ENU=Num. Qual.Level 4 Wednesday];
+                SourceExpr="Num. Qual.Level 4 Wednesday";
+                ImplicitType=Decimal }
+
+    { 534 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 5 Mittwoch;
+                           ENU=Num. Qual.Level 5 Wednesday];
+                SourceExpr="Num. Qual.Level 5 Wednesday";
+                ImplicitType=Decimal }
+
+    { 536 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 6 Mittwoch;
+                           ENU=Num. Qual.Level 6 Wednesday];
+                SourceExpr="Num. Qual.Level 6 Wednesday";
+                ImplicitType=Decimal }
+
+    { 538 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 7 Mittwoch;
+                           ENU=Num. Qual.Level 7 Wednesday];
+                SourceExpr="Num. Qual.Level 7 Wednesday";
+                ImplicitType=Decimal }
+
+    { 540 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 8 Mittwoch;
+                           ENU=Num. Qual.Level 8 Wednesday];
+                SourceExpr="Num. Qual.Level 8 Wednesday";
+                ImplicitType=Decimal }
+
+    { 542 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 9 Mittwoch;
+                           ENU=Num. Qual.Level 9 Wednesday];
+                SourceExpr="Num. Qual.Level 9 Wednesday";
+                ImplicitType=Decimal }
+
+    { 544 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 10 Mittwoch;
+                           ENU=Num. Qual.Level 10 Wednesday];
+                SourceExpr="Num. Qual.Level 10 Wednesday";
+                ImplicitType=Decimal }
+
+    { 132 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 11 Mittwoch;
+                           ENU=Num. Qual.Level 11 Wednesday];
+                SourceExpr="Num. Qual.Level 11 Wednesday";
+                ImplicitType=Decimal }
+
+    { 134 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 12 Mittwoch;
+                           ENU=Num. Qual.Level 12 Wednesday];
+                SourceExpr="Num. Qual.Level 12 Wednesday";
+                ImplicitType=Decimal }
+
+    { 136 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 13 Mittwoch;
+                           ENU=Num. Qual.Level 13 Wednesday];
+                SourceExpr="Num. Qual.Level 13 Wednesday";
+                ImplicitType=Decimal }
+
+    { 138 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 14 Mittwoch;
+                           ENU=Num. Qual.Level 14 Wednesday];
+                SourceExpr="Num. Qual.Level 14 Wednesday";
+                ImplicitType=Decimal }
+
+    { 140 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 15 Mittwoch;
+                           ENU=Num. Qual.Level 15 Wednesday];
+                SourceExpr="Num. Qual.Level 15 Wednesday";
+                ImplicitType=Decimal }
+
+    { 142 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 16 Mittwoch;
+                           ENU=Num. Qual.Level 16 Wednesday];
+                SourceExpr="Num. Qual.Level 16 Wednesday";
+                ImplicitType=Decimal }
+
+    { 144 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 17 Mittwoch;
+                           ENU=Num. Qual.Level 17 Wednesday];
+                SourceExpr="Num. Qual.Level 17 Wednesday";
+                ImplicitType=Decimal }
+
+    { 146 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 18 Mittwoch;
+                           ENU=Num. Qual.Level 18 Wednesday];
+                SourceExpr="Num. Qual.Level 18 Wednesday";
+                ImplicitType=Decimal }
+
+    { 148 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 19 Mittwoch;
+                           ENU=Num. Qual.Level 19 Wednesday];
+                SourceExpr="Num. Qual.Level 19 Wednesday";
+                ImplicitType=Decimal }
+
+    { 150 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 20 Mittwoch;
+                           ENU=Num. Qual.Level 20 Wednesday];
+                SourceExpr="Num. Qual.Level 20 Wednesday";
+                ImplicitType=Decimal }
+
+    { 548 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. FrÅhschicht Mittwoch;
+                           ENU=Num. Early Shift Wednesday];
+                SourceExpr="Num. Early Shift Wednesday";
+                ImplicitType=Decimal }
+
+    { 550 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. SpÑtschicht Mittwoch;
+                           ENU=Num. Late Shift Wednesday];
+                SourceExpr="Num. Late Shift Wednesday";
+                ImplicitType=Decimal }
+
+    { 552 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Nachtschicht Mittwoch;
+                           ENU=Num. Night Shift Wednesday];
+                SourceExpr="Num. Night Shift Wednesday";
+                ImplicitType=Decimal }
+
+    { 554 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Normalschicht Mittwoch;
+                           ENU=Num. Normal Shift Wednesday];
+                SourceExpr="Num. Normal Shift Wednesday";
+                ImplicitType=Decimal }
+
+    { 556 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Sonderschicht Mittwoch;
+                           ENU=Num. Special Shift Wednesday];
+                SourceExpr="Num. Special Shift Wednesday";
+                ImplicitType=Decimal }
+
+    { 558 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Kostenstelle Mittwoch;
+                           ENU=Num. Department Wednesday];
+                SourceExpr="Num. Department Wednesday";
+                ImplicitType=Decimal }
+
+    { 560 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Auftrag Mittwoch;
+                           ENU=Num. Order Wednesday];
+                SourceExpr="Num. Order Wednesday";
+                ImplicitType=Decimal }
+
+    { 562 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Arbeitsgang Mittwoch;
+                           ENU=Num. Task Wednesday];
+                SourceExpr="Num. Task Wednesday";
+                ImplicitType=Decimal }
+
+    { 564 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 1 Mittwoch;
+                           ENU=Num. Dimension 1 Wednesday];
+                SourceExpr="Num. Dimension 1 Wednesday";
+                ImplicitType=Decimal }
+
+    { 566 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 2 Mittwoch;
+                           ENU=Num. Dimension 2 Wednesday];
+                SourceExpr="Num. Dimension 2 Wednesday";
+                ImplicitType=Decimal }
+
+    { 568 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 3 Mittwoch;
+                           ENU=Num. Dimension 3 Wednesday];
+                SourceExpr="Num. Dimension 3 Wednesday";
+                ImplicitType=Decimal }
+
+    { 570 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 4 Mittwoch;
+                           ENU=Num. Dimension 4 Wednesday];
+                SourceExpr="Num. Dimension 4 Wednesday";
+                ImplicitType=Decimal }
+
+    { 1900000005;1;Group  ;
+                CaptionML=[DEU=Einsatz.Don.;
+                           ENU=Duty Thu.] }
+
+    { 572 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Personal Donnerstag;
+                           ENU=Num. Employee Thursday];
+                SourceExpr="Num. Employee Thursday";
+                ImplicitType=Decimal }
+
+    { 574 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 1 Donnerstag;
+                           ENU=Num. Qual.Level 1 Thursday];
+                SourceExpr="Num. Qual.Level 1 Thursday";
+                ImplicitType=Decimal }
+
+    { 576 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 2 Donnerstag;
+                           ENU=Num. Qual.Level 2 Thursday];
+                SourceExpr="Num. Qual.Level 2 Thursday";
+                ImplicitType=Decimal }
+
+    { 578 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 3 Donnerstag;
+                           ENU=Num. Qual.Level 3 Thursday];
+                SourceExpr="Num. Qual.Level 3 Thursday";
+                ImplicitType=Decimal }
+
+    { 580 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 4 Donnerstag;
+                           ENU=Num. Qual.Level 4 Thursday];
+                SourceExpr="Num. Qual.Level 4 Thursday";
+                ImplicitType=Decimal }
+
+    { 582 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 5 Donnerstag;
+                           ENU=Num. Qual.Level 5 Thursday];
+                SourceExpr="Num. Qual.Level 5 Thursday";
+                ImplicitType=Decimal }
+
+    { 584 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 6 Donnerstag;
+                           ENU=Num. Qual.Level 6 Thursday];
+                SourceExpr="Num. Qual.Level 6 Thursday";
+                ImplicitType=Decimal }
+
+    { 586 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 7 Donnerstag;
+                           ENU=Num. Qual.Level 7 Thursday];
+                SourceExpr="Num. Qual.Level 7 Thursday";
+                ImplicitType=Decimal }
+
+    { 588 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 8 Donnerstag;
+                           ENU=Num. Qual.Level 8 Thursday];
+                SourceExpr="Num. Qual.Level 8 Thursday";
+                ImplicitType=Decimal }
+
+    { 590 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 9 Donnerstag;
+                           ENU=Num. Qual.Level 9 Thursday];
+                SourceExpr="Num. Qual.Level 9 Thursday";
+                ImplicitType=Decimal }
+
+    { 592 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 10 Donnerstag;
+                           ENU=Num. Qual.Level 10 Thursday];
+                SourceExpr="Num. Qual.Level 10 Thursday";
+                ImplicitType=Decimal }
+
+    { 152 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 11 Donnerstag;
+                           ENU=Num. Qual.Level 11 Thursday];
+                SourceExpr="Num. Qual.Level 11 Thursday";
+                ImplicitType=Decimal }
+
+    { 154 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 12 Donnerstag;
+                           ENU=Num. Qual.Level 12 Thursday];
+                SourceExpr="Num. Qual.Level 12 Thursday";
+                ImplicitType=Decimal }
+
+    { 156 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 13 Donnerstag;
+                           ENU=Num. Qual.Level 13 Thursday];
+                SourceExpr="Num. Qual.Level 13 Thursday";
+                ImplicitType=Decimal }
+
+    { 158 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 14 Donnerstag;
+                           ENU=Num. Qual.Level 14 Thursday];
+                SourceExpr="Num. Qual.Level 14 Thursday";
+                ImplicitType=Decimal }
+
+    { 160 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 15 Donnerstag;
+                           ENU=Num. Qual.Level 15 Thursday];
+                SourceExpr="Num. Qual.Level 15 Thursday";
+                ImplicitType=Decimal }
+
+    { 162 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 16 Donnerstag;
+                           ENU=Num. Qual.Level 16 Thursday];
+                SourceExpr="Num. Qual.Level 16 Thursday";
+                ImplicitType=Decimal }
+
+    { 164 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 17 Donnerstag;
+                           ENU=Num. Qual.Level 17 Thursday];
+                SourceExpr="Num. Qual.Level 17 Thursday";
+                ImplicitType=Decimal }
+
+    { 166 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 18 Donnerstag;
+                           ENU=Num. Qual.Level 18 Thursday];
+                SourceExpr="Num. Qual.Level 18 Thursday";
+                ImplicitType=Decimal }
+
+    { 168 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 19 Donnerstag;
+                           ENU=Num. Qual.Level 19 Thursday];
+                SourceExpr="Num. Qual.Level 19 Thursday";
+                ImplicitType=Decimal }
+
+    { 170 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 20 Donnerstag;
+                           ENU=Num. Qual.Level 20 Thursday];
+                SourceExpr="Num. Qual.Level 20 Thursday";
+                ImplicitType=Decimal }
+
+    { 596 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. FrÅhschicht Donnerstag;
+                           ENU=Num. Early Shift Thursday];
+                SourceExpr="Num. Early Shift Thursday";
+                ImplicitType=Decimal }
+
+    { 598 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. SpÑtschicht Donnerstag;
+                           ENU=Num. Late Shift Thursday];
+                SourceExpr="Num. Late Shift Thursday";
+                ImplicitType=Decimal }
+
+    { 600 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Nachtschicht Donnerstag;
+                           ENU=Num. Night Shift Thursday];
+                SourceExpr="Num. Night Shift Thursday";
+                ImplicitType=Decimal }
+
+    { 602 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Normalschicht Donnerstag;
+                           ENU=Num. Normal Shift Thursday];
+                SourceExpr="Num. Normal Shift Thursday";
+                ImplicitType=Decimal }
+
+    { 604 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Sonderschicht Donnerstag;
+                           ENU=Num. Special Shift Thursday];
+                SourceExpr="Num. Special Shift Thursday";
+                ImplicitType=Decimal }
+
+    { 606 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Kostenstelle Donnerstag;
+                           ENU=Num. Department Thursday];
+                SourceExpr="Num. Department Thursday";
+                ImplicitType=Decimal }
+
+    { 608 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Auftrag Donnerstag;
+                           ENU=Num. Order Thursday];
+                SourceExpr="Num. Order Thursday";
+                ImplicitType=Decimal }
+
+    { 610 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Arbeitsgang Donnerstag;
+                           ENU=Num. Task Thursday];
+                SourceExpr="Num. Task Thursday";
+                ImplicitType=Decimal }
+
+    { 612 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 1 Donnerstag;
+                           ENU=Num. Dimension 1 Thursday];
+                SourceExpr="Num. Dimension 1 Thursday";
+                ImplicitType=Decimal }
+
+    { 614 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 2 Donnerstag;
+                           ENU=Num. Dimension 2 Thursday];
+                SourceExpr="Num. Dimension 2 Thursday";
+                ImplicitType=Decimal }
+
+    { 616 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 3 Donnerstag;
+                           ENU=Num. Dimension 3 Thursday];
+                SourceExpr="Num. Dimension 3 Thursday";
+                ImplicitType=Decimal }
+
+    { 618 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 4 Donnerstag;
+                           ENU=Num. Dimension 4 Thursday];
+                SourceExpr="Num. Dimension 4 Thursday";
+                ImplicitType=Decimal }
+
+    { 1900000006;1;Group  ;
+                CaptionML=[DEU=Einsatz.Fre.;
+                           ENU=Duty Fri.] }
+
+    { 620 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Personal Freitag;
+                           ENU=Num. Employee Friday];
+                SourceExpr="Num. Employee Friday";
+                ImplicitType=Decimal }
+
+    { 622 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 1 Freitag;
+                           ENU=Num. Qual.Level 1 Friday];
+                SourceExpr="Num. Qual.Level 1 Friday";
+                ImplicitType=Decimal }
+
+    { 624 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 2 Freitag;
+                           ENU=Num. Qual.Level 2 Friday];
+                SourceExpr="Num. Qual.Level 2 Friday";
+                ImplicitType=Decimal }
+
+    { 626 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 3 Freitag;
+                           ENU=Num. Qual.Level 3 Friday];
+                SourceExpr="Num. Qual.Level 3 Friday";
+                ImplicitType=Decimal }
+
+    { 628 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 4 Freitag;
+                           ENU=Num. Qual.Level 4 Friday];
+                SourceExpr="Num. Qual.Level 4 Friday";
+                ImplicitType=Decimal }
+
+    { 630 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 5 Freitag;
+                           ENU=Num. Qual.Level 5 Friday];
+                SourceExpr="Num. Qual.Level 5 Friday";
+                ImplicitType=Decimal }
+
+    { 632 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 6 Freitag;
+                           ENU=Num. Qual.Level 6 Friday];
+                SourceExpr="Num. Qual.Level 6 Friday";
+                ImplicitType=Decimal }
+
+    { 634 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 7 Freitag;
+                           ENU=Num. Qual.Level 7 Friday];
+                SourceExpr="Num. Qual.Level 7 Friday";
+                ImplicitType=Decimal }
+
+    { 636 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 8 Freitag;
+                           ENU=Num. Qual.Level 8 Friday];
+                SourceExpr="Num. Qual.Level 8 Friday";
+                ImplicitType=Decimal }
+
+    { 638 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 9 Freitag;
+                           ENU=Num. Qual.Level 9 Friday];
+                SourceExpr="Num. Qual.Level 9 Friday";
+                ImplicitType=Decimal }
+
+    { 640 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 10 Freitag;
+                           ENU=Num. Qual.Level 10 Friday];
+                SourceExpr="Num. Qual.Level 10 Friday";
+                ImplicitType=Decimal }
+
+    { 172 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 11 Freitag;
+                           ENU=Num. Qual.Level 11 Friday];
+                SourceExpr="Num. Qual.Level 11 Friday";
+                ImplicitType=Decimal }
+
+    { 174 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 12 Freitag;
+                           ENU=Num. Qual.Level 12 Friday];
+                SourceExpr="Num. Qual.Level 12 Friday";
+                ImplicitType=Decimal }
+
+    { 176 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 13 Freitag;
+                           ENU=Num. Qual.Level 13 Friday];
+                SourceExpr="Num. Qual.Level 13 Friday";
+                ImplicitType=Decimal }
+
+    { 178 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 14 Freitag;
+                           ENU=Num. Qual.Level 14 Friday];
+                SourceExpr="Num. Qual.Level 14 Friday";
+                ImplicitType=Decimal }
+
+    { 180 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 15 Freitag;
+                           ENU=Num. Qual.Level 15 Friday];
+                SourceExpr="Num. Qual.Level 15 Friday";
+                ImplicitType=Decimal }
+
+    { 182 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 16 Freitag;
+                           ENU=Num. Qual.Level 16 Friday];
+                SourceExpr="Num. Qual.Level 16 Friday";
+                ImplicitType=Decimal }
+
+    { 184 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 17 Freitag;
+                           ENU=Num. Qual.Level 17 Friday];
+                SourceExpr="Num. Qual.Level 17 Friday";
+                ImplicitType=Decimal }
+
+    { 186 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 18 Freitag;
+                           ENU=Num. Qual.Level 18 Friday];
+                SourceExpr="Num. Qual.Level 18 Friday";
+                ImplicitType=Decimal }
+
+    { 188 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 19 Freitag;
+                           ENU=Num. Qual.Level 19 Friday];
+                SourceExpr="Num. Qual.Level 19 Friday";
+                ImplicitType=Decimal }
+
+    { 190 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 20 Freitag;
+                           ENU=Num. Qual.Level 20 Friday];
+                SourceExpr="Num. Qual.Level 20 Friday";
+                ImplicitType=Decimal }
+
+    { 644 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. FrÅhschicht Freitag;
+                           ENU=Num. Early Shift Friday];
+                SourceExpr="Num. Early Shift Friday";
+                ImplicitType=Decimal }
+
+    { 646 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. SpÑtschicht Freitag;
+                           ENU=Num. Late Shift Friday];
+                SourceExpr="Num. Late Shift Friday";
+                ImplicitType=Decimal }
+
+    { 648 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Nachtschicht Freitag;
+                           ENU=Num. Night Shift Friday];
+                SourceExpr="Num. Night Shift Friday";
+                ImplicitType=Decimal }
+
+    { 650 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Normalschicht Freitag;
+                           ENU=Num. Normal Shift Friday];
+                SourceExpr="Num. Normal Shift Friday";
+                ImplicitType=Decimal }
+
+    { 652 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Sonderschicht Freitag;
+                           ENU=Num. Special Shift Friday];
+                SourceExpr="Num. Special Shift Friday";
+                ImplicitType=Decimal }
+
+    { 654 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Kostenstelle Freitag;
+                           ENU=Num. Department Friday];
+                SourceExpr="Num. Department Friday";
+                ImplicitType=Decimal }
+
+    { 656 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Auftrag Freitag;
+                           ENU=Num. Order Friday];
+                SourceExpr="Num. Order Friday";
+                ImplicitType=Decimal }
+
+    { 658 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Arbeitsgang Freitag;
+                           ENU=Num. Task Friday];
+                SourceExpr="Num. Task Friday";
+                ImplicitType=Decimal }
+
+    { 660 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 1 Freitag;
+                           ENU=Num. Dimension 1 Friday];
+                SourceExpr="Num. Dimension 1 Friday";
+                ImplicitType=Decimal }
+
+    { 662 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 2 Freitag;
+                           ENU=Num. Dimension 2 Friday];
+                SourceExpr="Num. Dimension 2 Friday";
+                ImplicitType=Decimal }
+
+    { 664 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 3 Freitag;
+                           ENU=Num. Dimension 3 Friday];
+                SourceExpr="Num. Dimension 3 Friday";
+                ImplicitType=Decimal }
+
+    { 666 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 4 Freitag;
+                           ENU=Num. Dimension 4 Friday];
+                SourceExpr="Num. Dimension 4 Friday";
+                ImplicitType=Decimal }
+
+    { 1900000007;1;Group  ;
+                CaptionML=[DEU=Einsatz.Sam.;
+                           ENU=Duty Sat.] }
+
+    { 668 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Personal Samstag;
+                           ENU=Num. Employee Saturday];
+                SourceExpr="Num. Employee Saturday";
+                ImplicitType=Decimal }
+
+    { 670 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 1 Samstag;
+                           ENU=Num. Qual.Level 1 Saturday];
+                SourceExpr="Num. Qual.Level 1 Saturday";
+                ImplicitType=Decimal }
+
+    { 672 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 2 Samstag;
+                           ENU=Num. Qual.Level 2 Saturday];
+                SourceExpr="Num. Qual.Level 2 Saturday";
+                ImplicitType=Decimal }
+
+    { 674 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 3 Samstag;
+                           ENU=Num. Qual.Level 3 Saturday];
+                SourceExpr="Num. Qual.Level 3 Saturday";
+                ImplicitType=Decimal }
+
+    { 676 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 4 Samstag;
+                           ENU=Num. Qual.Level 4 Saturday];
+                SourceExpr="Num. Qual.Level 4 Saturday";
+                ImplicitType=Decimal }
+
+    { 678 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 5 Samstag;
+                           ENU=Num. Qual.Level 5 Saturday];
+                SourceExpr="Num. Qual.Level 5 Saturday";
+                ImplicitType=Decimal }
+
+    { 680 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 6 Samstag;
+                           ENU=Num. Qual.Level 6 Saturday];
+                SourceExpr="Num. Qual.Level 6 Saturday";
+                ImplicitType=Decimal }
+
+    { 682 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 7 Samstag;
+                           ENU=Num. Qual.Level 7 Saturday];
+                SourceExpr="Num. Qual.Level 7 Saturday";
+                ImplicitType=Decimal }
+
+    { 684 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 8 Samstag;
+                           ENU=Num. Qual.Level 8 Saturday];
+                SourceExpr="Num. Qual.Level 8 Saturday";
+                ImplicitType=Decimal }
+
+    { 686 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 9 Samstag;
+                           ENU=Num. Qual.Level 9 Saturday];
+                SourceExpr="Num. Qual.Level 9 Saturday";
+                ImplicitType=Decimal }
+
+    { 688 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 10 Samstag;
+                           ENU=Num. Qual.Level 10 Saturday];
+                SourceExpr="Num. Qual.Level 10 Saturday";
+                ImplicitType=Decimal }
+
+    { 192 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 11 Samstag;
+                           ENU=Num. Qual.Level 11 Saturday];
+                SourceExpr="Num. Qual.Level 11 Saturday";
+                ImplicitType=Decimal }
+
+    { 194 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 12 Samstag;
+                           ENU=Num. Qual.Level 12 Saturday];
+                SourceExpr="Num. Qual.Level 12 Saturday";
+                ImplicitType=Decimal }
+
+    { 196 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 13 Samstag;
+                           ENU=Num. Qual.Level 13 Saturday];
+                SourceExpr="Num. Qual.Level 13 Saturday";
+                ImplicitType=Decimal }
+
+    { 198 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 14 Samstag;
+                           ENU=Num. Qual.Level 14 Saturday];
+                SourceExpr="Num. Qual.Level 14 Saturday";
+                ImplicitType=Decimal }
+
+    { 200 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 15 Samstag;
+                           ENU=Num. Qual.Level 15 Saturday];
+                SourceExpr="Num. Qual.Level 15 Saturday";
+                ImplicitType=Decimal }
+
+    { 202 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 16 Samstag;
+                           ENU=Num. Qual.Level 16 Saturday];
+                SourceExpr="Num. Qual.Level 16 Saturday";
+                ImplicitType=Decimal }
+
+    { 204 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 17 Samstag;
+                           ENU=Num. Qual.Level 17 Saturday];
+                SourceExpr="Num. Qual.Level 17 Saturday";
+                ImplicitType=Decimal }
+
+    { 206 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 18 Samstag;
+                           ENU=Num. Qual.Level 18 Saturday];
+                SourceExpr="Num. Qual.Level 18 Saturday";
+                ImplicitType=Decimal }
+
+    { 208 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 19 Samstag;
+                           ENU=Num. Qual.Level 19 Saturday];
+                SourceExpr="Num. Qual.Level 19 Saturday";
+                ImplicitType=Decimal }
+
+    { 210 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 20 Samstag;
+                           ENU=Num. Qual.Level 20 Saturday];
+                SourceExpr="Num. Qual.Level 20 Saturday";
+                ImplicitType=Decimal }
+
+    { 692 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. FrÅhschicht Samstag;
+                           ENU=Num. Early Shift Saturday];
+                SourceExpr="Num. Early Shift Saturday";
+                ImplicitType=Decimal }
+
+    { 694 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. SpÑtschicht Samstag;
+                           ENU=Num. Late Shift Saturday];
+                SourceExpr="Num. Late Shift Saturday";
+                ImplicitType=Decimal }
+
+    { 696 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Nachtschicht Samstag;
+                           ENU=Num. Night Shift Saturday];
+                SourceExpr="Num. Night Shift Saturday";
+                ImplicitType=Decimal }
+
+    { 698 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Normalschicht Samstag;
+                           ENU=Num. Normal Shift Saturday];
+                SourceExpr="Num. Normal Shift Saturday";
+                ImplicitType=Decimal }
+
+    { 700 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Sonderschicht Samstag;
+                           ENU=Num. Special Shift Saturday];
+                SourceExpr="Num. Special Shift Saturday";
+                ImplicitType=Decimal }
+
+    { 702 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Kostenstelle Samstag;
+                           ENU=Num. Department Saturday];
+                SourceExpr="Num. Department Saturday";
+                ImplicitType=Decimal }
+
+    { 704 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Auftrag Samstag;
+                           ENU=Num. Order Saturday];
+                SourceExpr="Num. Order Saturday";
+                ImplicitType=Decimal }
+
+    { 706 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Arbeitsgang Samstag;
+                           ENU=Num. Task Saturday];
+                SourceExpr="Num. Task Saturday";
+                ImplicitType=Decimal }
+
+    { 708 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 1 Samstag;
+                           ENU=Num. Dimension 1 Saturday];
+                SourceExpr="Num. Dimension 1 Saturday";
+                ImplicitType=Decimal }
+
+    { 710 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 2 Samstag;
+                           ENU=Num. Dimension 2 Saturday];
+                SourceExpr="Num. Dimension 2 Saturday";
+                ImplicitType=Decimal }
+
+    { 712 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 3 Samstag;
+                           ENU=Num. Dimension 3 Saturday];
+                SourceExpr="Num. Dimension 3 Saturday";
+                ImplicitType=Decimal }
+
+    { 714 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 4 Samstag;
+                           ENU=Num. Dimension 4 Saturday];
+                SourceExpr="Num. Dimension 4 Saturday";
+                ImplicitType=Decimal }
+
+    { 1900000008;1;Group  ;
+                CaptionML=[DEU=Einsatz.Son.;
+                           ENU=Duty Sun.] }
+
+    { 716 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Personal Sonntag;
+                           ENU=Num. Employee Sunday];
+                SourceExpr="Num. Employee Sunday";
+                ImplicitType=Decimal }
+
+    { 718 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 1 Sonntag;
+                           ENU=Num. Qual.Level 1 Sunday];
+                SourceExpr="Num. Qual.Level 1 Sunday";
+                ImplicitType=Decimal }
+
+    { 720 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 2 Sonntag;
+                           ENU=Num. Qual.Level 2 Sunday];
+                SourceExpr="Num. Qual.Level 2 Sunday";
+                ImplicitType=Decimal }
+
+    { 722 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 3 Sonntag;
+                           ENU=Num. Qual.Level 3 Sunday];
+                SourceExpr="Num. Qual.Level 3 Sunday";
+                ImplicitType=Decimal }
+
+    { 724 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 4 Sonntag;
+                           ENU=Num. Qual.Level 4 Sunday];
+                SourceExpr="Num. Qual.Level 4 Sunday";
+                ImplicitType=Decimal }
+
+    { 726 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 5 Sonntag;
+                           ENU=Num. Qual.Level 5 Sunday];
+                SourceExpr="Num. Qual.Level 5 Sunday";
+                ImplicitType=Decimal }
+
+    { 728 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 6 Sonntag;
+                           ENU=Num. Qual.Level 6 Sunday];
+                SourceExpr="Num. Qual.Level 6 Sunday";
+                ImplicitType=Decimal }
+
+    { 730 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 7 Sonntag;
+                           ENU=Num. Qual.Level 7 Sunday];
+                SourceExpr="Num. Qual.Level 7 Sunday";
+                ImplicitType=Decimal }
+
+    { 732 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 8 Sonntag;
+                           ENU=Num. Qual.Level 8 Sunday];
+                SourceExpr="Num. Qual.Level 8 Sunday";
+                ImplicitType=Decimal }
+
+    { 734 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 9 Sonntag;
+                           ENU=Num. Qual.Level 9 Sunday];
+                SourceExpr="Num. Qual.Level 9 Sunday";
+                ImplicitType=Decimal }
+
+    { 736 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 10 Sonntag;
+                           ENU=Num. Qual.Level 10 Sunday];
+                SourceExpr="Num. Qual.Level 10 Sunday";
+                ImplicitType=Decimal }
+
+    { 212 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 11 Sonntag;
+                           ENU=Num. Qual.Level 11 Sunday];
+                SourceExpr="Num. Qual.Level 11 Sunday";
+                ImplicitType=Decimal }
+
+    { 214 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 12 Sonntag;
+                           ENU=Num. Qual.Level 12 Sunday];
+                SourceExpr="Num. Qual.Level 12 Sunday";
+                ImplicitType=Decimal }
+
+    { 216 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 13 Sonntag;
+                           ENU=Num. Qual.Level 13 Sunday];
+                SourceExpr="Num. Qual.Level 13 Sunday";
+                ImplicitType=Decimal }
+
+    { 218 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 14 Sonntag;
+                           ENU=Num. Qual.Level 14 Sunday];
+                SourceExpr="Num. Qual.Level 14 Sunday";
+                ImplicitType=Decimal }
+
+    { 220 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 15 Sonntag;
+                           ENU=Num. Qual.Level 15 Sunday];
+                SourceExpr="Num. Qual.Level 15 Sunday";
+                ImplicitType=Decimal }
+
+    { 222 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 16 Sonntag;
+                           ENU=Num. Qual.Level 16 Sunday];
+                SourceExpr="Num. Qual.Level 16 Sunday";
+                ImplicitType=Decimal }
+
+    { 224 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 17 Sonntag;
+                           ENU=Num. Qual.Level 17 Sunday];
+                SourceExpr="Num. Qual.Level 17 Sunday";
+                ImplicitType=Decimal }
+
+    { 226 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 18 Sonntag;
+                           ENU=Num. Qual.Level 18 Sunday];
+                SourceExpr="Num. Qual.Level 18 Sunday";
+                ImplicitType=Decimal }
+
+    { 228 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 19 Sonntag;
+                           ENU=Num. Qual.Level 19 Sunday];
+                SourceExpr="Num. Qual.Level 19 Sunday";
+                ImplicitType=Decimal }
+
+    { 230 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Qual.Level 20 Sonntag;
+                           ENU=Num. Qual.Level 20 Sunday];
+                SourceExpr="Num. Qual.Level 20 Sunday";
+                ImplicitType=Decimal }
+
+    { 740 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. FrÅhschicht Sonntag;
+                           ENU=Num. Early Shift Sunday];
+                SourceExpr="Num. Early Shift Sunday";
+                ImplicitType=Decimal }
+
+    { 742 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. SpÑtschicht Sonntag;
+                           ENU=Num. Late Shift Sunday];
+                SourceExpr="Num. Late Shift Sunday";
+                ImplicitType=Decimal }
+
+    { 744 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Nachtschicht Sonntag;
+                           ENU=Num. Night Shift Sunday];
+                SourceExpr="Num. Night Shift Sunday";
+                ImplicitType=Decimal }
+
+    { 746 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Normalschicht Sonntag;
+                           ENU=Num. Normal Shift Sunday];
+                SourceExpr="Num. Normal Shift Sunday";
+                ImplicitType=Decimal }
+
+    { 748 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Sonderschicht Sonntag;
+                           ENU=Num. Special Shift Sunday];
+                SourceExpr="Num. Special Shift Sunday";
+                ImplicitType=Decimal }
+
+    { 750 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Kostenstelle Sonntag;
+                           ENU=Num. Department Sunday];
+                SourceExpr="Num. Department Sunday";
+                ImplicitType=Decimal }
+
+    { 752 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Auftrag Sonntag;
+                           ENU=Num. Order Sunday];
+                SourceExpr="Num. Order Sunday";
+                ImplicitType=Decimal }
+
+    { 754 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Arbeitsgang Sonntag;
+                           ENU=Num. Task Sunday];
+                SourceExpr="Num. Task Sunday";
+                ImplicitType=Decimal }
+
+    { 756 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 1 Sonntag;
+                           ENU=Num. Dimension 1 Sunday];
+                SourceExpr="Num. Dimension 1 Sunday";
+                ImplicitType=Decimal }
+
+    { 758 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 2 Sonntag;
+                           ENU=Num. Dimension 2 Sunday];
+                SourceExpr="Num. Dimension 2 Sunday";
+                ImplicitType=Decimal }
+
+    { 760 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 3 Sonntag;
+                           ENU=Num. Dimension 3 Sunday];
+                SourceExpr="Num. Dimension 3 Sunday";
+                ImplicitType=Decimal }
+
+    { 762 ;2   ;Field     ;
+                CaptionML=[DEU=Anz. Dimension 4 Sonntag;
+                           ENU=Num. Dimension 4 Sunday];
+                SourceExpr="Num. Dimension 4 Sunday";
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      GfCopyTo@1113500000 : Page 5056503;
+      GuStdServices@1113500001 : Codeunit 5056250;
+      GrTimeType1@1113500002 : Record 5056296;
+      TgText001@1113500003 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+
+    BEGIN
+    END.
+  }
+}
+

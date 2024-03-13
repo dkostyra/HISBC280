@@ -1,0 +1,96 @@
+OBJECT Table 50400 Job Shipment Pallet Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               GetJobDocumentHeader;
+             END;
+
+    CaptionML=[DEU=Projektlieferschein Palettenzeile;
+               ENU=Job Shipment Pallet Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Interner Projektauftrag,Projekt Lieferung;
+                                                                    ENU=Internal Job Order,Job Shipment];
+                                                   OptionString=Internal Job Order,Job Shipment }
+    { 2   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 10  ;   ;Position            ;Text10        ;CaptionML=[DEU=Position;
+                                                              ENU=Position] }
+    { 11  ;   ;Quantity            ;Integer       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity] }
+    { 12  ;   ;Unit of Measure Code;Code10        ;TableRelation="Unit of Measure";
+                                                   OnValidate=BEGIN
+                                                                IF "Unit of Measure Code" = '' THEN
+                                                                  "Unit of Measure" := ''
+                                                                ELSE BEGIN
+                                                                  IF NOT UnitofMeasure.GET("Unit of Measure Code") THEN
+                                                                    UnitofMeasure.INIT;
+                                                                  "Unit of Measure" := UnitofMeasure.Description;
+                                                                  IF JobDocumentHeader."Language Code" <> '' THEN BEGIN
+                                                                    UnitOfMeasureTranslation.SETRANGE(Code,"Unit of Measure Code");
+                                                                    UnitOfMeasureTranslation.SETRANGE("Language Code",JobDocumentHeader."Language Code");
+                                                                    IF UnitOfMeasureTranslation.FINDFIRST THEN
+                                                                      "Unit of Measure" := UnitOfMeasureTranslation.Description;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Einheitencode;
+                                                              ENU=Unit of Measure Code] }
+    { 13  ;   ;Unit of Measure     ;Text10        ;CaptionML=[DEU=Einheit;
+                                                              ENU=Unit of Measure];
+                                                   Editable=No }
+    { 14  ;   ;Measures            ;Text30        ;CaptionML=[DEU=Maáe;
+                                                              ENU=Measures] }
+    { 15  ;   ;Weight              ;Decimal       ;CaptionML=[DEU=Gewicht;
+                                                              ENU=Weight];
+                                                   DecimalPlaces=2:2 }
+    { 16  ;   ;Description         ;Text200       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Document Type,Document No.,Line No.     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      UnitofMeasure@50000 : Record 204;
+      JobDocumentHeader@50001 : Record 5025920;
+      UnitOfMeasureTranslation@50002 : Record 5402;
+
+    LOCAL PROCEDURE GetJobDocumentHeader@5025865();
+    BEGIN
+      TESTFIELD("Document No.");
+      JobDocumentHeader.GET("Document Type","Document No.");
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     932          Created
+    }
+    END.
+  }
+}
+

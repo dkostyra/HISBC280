@@ -1,0 +1,894 @@
+OBJECT Table 5025920 Job Document Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.07.19;
+    Time=12:00:00;
+    Version List=PSA14.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Name 2;
+    OnInsert=BEGIN
+               JobSetup.GET;
+               IF "No." = '' THEN BEGIN
+                 TestNoSeries;
+                 NoSeriesMgt.InitSeries(GetNoSeriesCode,xRec."No. Series","Posting Date","No.","No. Series");
+               END;
+               InitRecord;
+               IF GETFILTER("Sell-to Customer No.") <> '' THEN
+                 IF GETRANGEMIN("Sell-to Customer No.") = GETRANGEMAX("Sell-to Customer No.") THEN
+                   VALIDATE("Sell-to Customer No.",GETRANGEMIN("Sell-to Customer No."));
+
+               IF "Document Type" = "Document Type"::"Internal Job Order" THEN
+                 "Comment DocType" := "Comment DocType"::"Int. Job Order"
+               ELSE
+                 "Comment DocType" := "Comment DocType"::"Job Shipment";
+             END;
+
+    OnDelete=VAR
+               JobDocumentText@5025850 : Record 5026293;
+             BEGIN
+               WhseRequest.SETRANGE("Source Type",DATABASE::"Job Document Line");
+               WhseRequest.SETRANGE("Source Subtype","Document Type");
+               WhseRequest.SETRANGE("Source No.","No.");
+               WhseRequest.DELETEALL(TRUE);
+
+               JobDocumentLine.LOCKTABLE;
+
+               JobDocumentLine.SETRANGE("Document Type","Document Type");
+               JobDocumentLine.SETRANGE("Document No.","No.");
+               JobDocumentLine.DELETEALL(TRUE);
+
+               JobCommentLine.SETRANGE(JobCommentLine."Document Type","Comment DocType");
+               JobCommentLine.SETRANGE("No.","No.");
+               JobCommentLine.DELETEALL;
+
+               JobDocumentText.RESET;
+               JobDocumentText.SETRANGE("Document Type","Document Type");
+               JobDocumentText.SETRANGE("No.","No.");
+               JobDocumentText.DELETEALL;
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text000,TABLECAPTION);
+             END;
+
+    CaptionML=[DEU=Projektbelegkopf;
+               ENU=Job Document Header];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Interner Projektauftrag,Projekt Lieferung;
+                                                                    ENU=Internal Job Order,Job Shipment];
+                                                   OptionString=Internal Job Order,Job Shipment }
+    { 2   ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   OnValidate=BEGIN
+                                                                IF ("Sell-to Customer No." <> xRec."Sell-to Customer No.") AND
+                                                                   (xRec."Sell-to Customer No." <> '')
+                                                                THEN BEGIN
+                                                                  IF CONFIRM(Text001,FALSE,FIELDCAPTION("Sell-to Customer No.")) THEN BEGIN
+                                                                    JobDocumentLine.SETRANGE("Document Type","Document Type");
+                                                                    JobDocumentLine.SETRANGE("Document No.","No.");
+                                                                    IF "Sell-to Customer No." = '' THEN BEGIN
+                                                                      IF JobDocumentLine.FINDFIRST THEN
+                                                                        ERROR(
+                                                                          Text002,
+                                                                          FIELDCAPTION("Sell-to Customer No."));
+                                                                      INIT;
+                                                                      JobSetup.GET;
+                                                                      InitRecord;
+                                                                      "No. Series" := xRec."No. Series";
+                                                                      IF xRec."Shipment No." <> '' THEN BEGIN
+                                                                        "Shipping No. Series" := xRec."Shipping No. Series";
+                                                                        "Shipment No." := xRec."Shipment No.";
+                                                                      END;
+                                                                      EXIT;
+                                                                    END ELSE BEGIN
+                                                                      GetCust("Sell-to Customer No.");
+                                                                      "Language Code" := Cust."Language Code";
+                                                                    END;
+                                                                  END ELSE BEGIN
+                                                                    Rec := xRec;
+                                                                    EXIT;
+                                                                  END;
+                                                                END;
+
+                                                                CreateDim(DATABASE::Customer,"Sell-to Customer No.",
+                                                                          DATABASE::Job,"Job No.");
+                                                              END;
+
+                                                   CaptionML=[DEU=Verk. an Deb.-Nr.;
+                                                              ENU=Sell-to Customer No.];
+                                                   Editable=No }
+    { 3   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                TESTFIELD(Status,Status::Open);
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  JobSetup.GET;
+                                                                  NoSeriesMgt.TestManual(GetNoSeriesCode);
+                                                                  "No. Series" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 11  ;   ;Your Reference      ;Text30        ;CaptionML=[DEU=Ihre Referenz;
+                                                              ENU=Your Reference] }
+    { 13  ;   ;Name                ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Customer.Name WHERE (No.=FIELD(Sell-to Customer No.)));
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Editable=No }
+    { 14  ;   ;Name 2              ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Customer."Name 2" WHERE (No.=FIELD(Sell-to Customer No.)));
+                                                   CaptionML=[DEU=Name 2;
+                                                              ENU=Name 2];
+                                                   Editable=No }
+    { 15  ;   ;Address             ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Customer.Address WHERE (No.=FIELD(Sell-to Customer No.)));
+                                                   CaptionML=[DEU=Adresse;
+                                                              ENU=Address];
+                                                   Editable=No }
+    { 16  ;   ;Address 2           ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Customer."Address 2" WHERE (No.=FIELD(Sell-to Customer No.)));
+                                                   CaptionML=[DEU=Adresse 2;
+                                                              ENU=Address 2];
+                                                   Editable=No }
+    { 17  ;   ;City                ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Customer.City WHERE (No.=FIELD(Sell-to Customer No.)));
+                                                   CaptionML=[DEU=Ort;
+                                                              ENU=City];
+                                                   Editable=No }
+    { 18  ;   ;Contact             ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Customer.Contact WHERE (No.=FIELD(Sell-to Customer No.)));
+                                                   CaptionML=[DEU=Kontaktperson;
+                                                              ENU=Contact];
+                                                   Editable=No }
+    { 19  ;   ;Order Date          ;Date          ;CaptionML=[DEU=Auftragsdatum;
+                                                              ENU=Order Date] }
+    { 20  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 21  ;   ;Shipment Date       ;Date          ;CaptionML=[DEU=Lieferdatum;
+                                                              ENU=Shipment Date] }
+    { 22  ;   ;Posting Description ;Text50        ;CaptionML=[DEU=Buchungsbeschreibung;
+                                                              ENU=Posting Description] }
+    { 23  ;   ;Name 3              ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Customer."Name 3" WHERE (No.=FIELD(Sell-to Customer No.)));
+                                                   CaptionML=[DEU=Name 3;
+                                                              ENU=Name 3];
+                                                   Editable=No }
+    { 27  ;   ;Shipment Method Code;Code10        ;TableRelation="Shipment Method";
+                                                   CaptionML=[DEU=Lieferbedingungscode;
+                                                              ENU=Shipment Method Code] }
+    { 28  ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 29  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(1,"Shortcut Dimension 1 Code");
+                                                                MODIFY;
+                                                              END;
+
+                                                   CaptionML=[DEU=Shortcutdimensionscode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 30  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(2,"Shortcut Dimension 2 Code");
+                                                                MODIFY;
+                                                              END;
+
+                                                   CaptionML=[DEU=Shortcutdimensionscode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   CaptionClass='1,2,2' }
+    { 31  ;   ;Customer Posting Group;Code20      ;TableRelation="Customer Posting Group";
+                                                   CaptionML=[DEU=Debitorenbuchungsgruppe;
+                                                              ENU=Customer Posting Group];
+                                                   Editable=No }
+    { 32  ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnValidate=BEGIN
+                                                                // START PSA035.stw
+                                                                DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+                                                                // STOP PSA035.stw
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              ShowDimensions;
+                                                            END;
+
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Description=PSA029;
+                                                   Editable=No }
+    { 41  ;   ;Language Code       ;Code10        ;TableRelation=Language;
+                                                   CaptionML=[DEU=Sprachcode;
+                                                              ENU=Language Code] }
+    { 43  ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=VerkÑufercode;
+                                                              ENU=Salesperson Code];
+                                                   Description=PSA037 }
+    { 45  ;   ;Order Class         ;Code10        ;CaptionML=[DEU=Auftragsgruppe;
+                                                              ENU=Order Class] }
+    { 46  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Job-Int.-Comm.-Line" WHERE (Document Type=FIELD(Comment DocType),
+                                                                                                  No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 47  ;   ;No. Printed         ;Integer       ;CaptionML=[DEU=Anzahl gedruckt;
+                                                              ENU=No. Printed];
+                                                   Editable=No }
+    { 48  ;   ;Comment DocType     ;Option        ;CaptionML=[DEU=Bemerkungsbelegart;
+                                                              ENU=Comment DocType];
+                                                   OptionCaptionML=[DEU=Int. Projektauftrag,,Projektlieferschein;
+                                                                    ENU=Int. Job Order,,Job Shipment];
+                                                   OptionString=Int. Job Order,,Job Shipment }
+    { 56  ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   OnValidate=VAR
+                                                                JobDoctextLoc@5025850 : Record 5026293;
+                                                              BEGIN
+                                                                TESTFIELD(Status,Status::Open);
+                                                                IF "Job No." = '' THEN
+                                                                  EXIT;
+
+                                                                Job.GET("Job No.");
+                                                                IF Job.Blocked = Job.Blocked::All THEN
+                                                                  Job.TestBlocked;
+
+                                                                Job.TESTFIELD(Status,Job.Status::Open);
+
+                                                                "Sell-to Customer No." := Job."Sell-to Customer No.";
+                                                                IF Cust.GET(Job."Sell-to Customer No.") THEN BEGIN
+                                                                  "Gen. Bus. Posting Group" := Cust."Gen. Bus. Posting Group";
+                                                                  "Language Code" := Cust."Language Code";
+                                                                END;
+                                                                VALIDATE("Ship-to Code",'');
+
+                                                                IF "Receive Type" = "Receive Type"::Customer THEN BEGIN
+                                                                  "Ship-to Code" := Job."Ship-to Code";
+                                                                  "Ship-to Name" := Job."Ship-to Name";
+                                                                  "Ship-to Name 2" := Job."Ship-to Name 2";
+                                                                  "Ship-to Name 3" := Job."Ship-to Name 3";
+                                                                  "Ship-to Address" := Job."Ship-to Address";
+                                                                  "Ship-to Address 2" := Job."Ship-to Address 2";
+                                                                  "Ship-to City" := Job."Ship-to City";
+                                                                  "Ship-to Post Code" := Job."Ship-to Post Code";
+                                                                  "Ship-to County" := Job."Ship-to County";
+                                                                  "Ship-to Country/Region Code" := Job."Ship-to Country/Region Code";
+                                                                  "Ship-to Contact" := Job."Ship-to Contact";
+                                                                  IF ShipToAddr.GET("Sell-to Customer No.","Ship-to Code") THEN BEGIN
+                                                                    "Shipment Method Code" := ShipToAddr."Shipment Method Code";
+                                                                    "Shipping Agent Code" := ShipToAddr."Shipping Agent Code";
+                                                                  END;
+                                                                END;
+
+                                                                IF "Document Type" = "Document Type"::"Internal Job Order" THEN
+                                                                  CreateDim(
+                                                                    DATABASE::Job,"Job No.",
+                                                                    0,'')
+                                                                ELSE BEGIN
+                                                                  CreateDim(
+                                                                    DATABASE::Job,"Job No.",
+                                                                    DATABASE::Customer,Job."Bill-to Customer No.");
+                                                                END;
+
+                                                                JobDoctextLoc.RESET;
+                                                                JobDoctextLoc.SETRANGE("Document Type","Document Type");
+                                                                JobDoctextLoc.SETRANGE("No.","No.");
+                                                                JobDoctextLoc.SETRANGE("Document Line No.",0);
+                                                                JobDoctextLoc.DELETEALL(FALSE);
+                                                                InsertJobDocumentText;
+                                                              END;
+
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+    { 60  ;   ;Ship-to Code        ;Code10        ;TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(Sell-to Customer No.));
+                                                   OnValidate=BEGIN
+                                                                IF "Ship-to Code" <> '' THEN BEGIN
+                                                                  ShipToAddr.GET("Sell-to Customer No.","Ship-to Code");
+                                                                  "Ship-to Name" := ShipToAddr.Name;
+                                                                  "Ship-to Name 2" := ShipToAddr."Name 2";
+                                                                  "Ship-to Name 3" := ShipToAddr."Name 3";
+                                                                  "Ship-to Address" := ShipToAddr.Address;
+                                                                  "Ship-to Address 2" := ShipToAddr."Address 2";
+                                                                  "Ship-to City" := ShipToAddr.City;
+                                                                  "Ship-to Post Code" := ShipToAddr."Post Code";
+                                                                  "Ship-to County" := ShipToAddr.County;
+                                                                  "Ship-to Country/Region Code" := ShipToAddr."Country/Region Code";
+                                                                  "Ship-to Contact" := ShipToAddr.Contact;
+                                                                  "Shipment Method Code" := ShipToAddr."Shipment Method Code";
+                                                                  IF ShipToAddr."Location Code" <> '' THEN
+                                                                    VALIDATE("Location Code",ShipToAddr."Location Code");
+                                                                  "Shipping Agent Code" := ShipToAddr."Shipping Agent Code";
+                                                                END ELSE BEGIN
+                                                                  IF "Sell-to Customer No." <> '' THEN
+                                                                    GetCust("Sell-to Customer No.")
+                                                                  ELSE
+                                                                    CLEAR(Cust);
+
+                                                                  IF "Receive Type" = "Receive Type"::Customer THEN BEGIN
+                                                                    "Ship-to Name" := Cust.Name;
+                                                                    "Ship-to Name 2" := Cust."Name 2";
+                                                                    "Ship-to Name 3" := Cust."Name 3";
+                                                                    "Ship-to Address" := Cust.Address;
+                                                                    "Ship-to Address 2" := Cust."Address 2";
+                                                                    "Ship-to City" := Cust.City;
+                                                                    "Ship-to Post Code" := Cust."Post Code";
+                                                                    "Ship-to County" := Cust.County;
+                                                                    "Ship-to Country/Region Code" := Cust."Country/Region Code";
+                                                                    "Ship-to Contact" := Cust.Contact;
+                                                                    "Shipment Method Code" := Cust."Shipment Method Code";
+                                                                  END;
+
+                                                                  VALIDATE("Location Code",Cust."Location Code");
+                                                                  "Shipping Agent Code" := Cust."Shipping Agent Code";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Lief. an Code;
+                                                              ENU=Ship-to Code] }
+    { 61  ;   ;Ship-to Name        ;Text100       ;CaptionML=[DEU=Lief. an Name;
+                                                              ENU=Ship-to Name] }
+    { 62  ;   ;Ship-to Name 2      ;Text50        ;CaptionML=[DEU=Lief. an Name 2;
+                                                              ENU=Ship-to Name 2] }
+    { 63  ;   ;Ship-to Address     ;Text100       ;CaptionML=[DEU=Lief. an Adresse;
+                                                              ENU=Ship-to Address] }
+    { 64  ;   ;Ship-to Address 2   ;Text50        ;CaptionML=[DEU=Lief. an Adresse 2;
+                                                              ENU=Ship-to Address 2] }
+    { 65  ;   ;Ship-to City        ;Text50        ;CaptionML=[DEU=Lief. an Ort;
+                                                              ENU=Ship-to City] }
+    { 66  ;   ;Ship-to Contact     ;Text100       ;CaptionML=[DEU=Lief. an Kontakt;
+                                                              ENU=Ship-to Contact] }
+    { 67  ;   ;Ship-to Post Code   ;Code20        ;TableRelation="Post Code";
+                                                   OnValidate=BEGIN
+                                                                PostCode.ValidatePostCode("Ship-to City","Ship-to Post Code","Ship-to County","Ship-to Country/Region Code",TRUE);
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Lief. an PLZ Code;
+                                                              ENU=Ship-to Post Code] }
+    { 68  ;   ;Ship-to County      ;Text30        ;CaptionML=[DEU=Lief. an Bundesregion;
+                                                              ENU=Ship-to County] }
+    { 69  ;   ;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Lief. an LÑnder-/Regionscode;
+                                                              ENU=Ship-to Country/Region Code] }
+    { 70  ;   ;Ship-to Name 3      ;Text50        ;CaptionML=[DEU=Lief. an Name 3;
+                                                              ENU=Ship-to Name 3] }
+    { 73  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code] }
+    { 74  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
+                                                   CaptionML=[DEU=GeschÑftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group] }
+    { 91  ;   ;Post Code           ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Customer."Post Code" WHERE (No.=FIELD(Sell-to Customer No.)));
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=PLZ Code;
+                                                              ENU=Post Code];
+                                                   Editable=No }
+    { 92  ;   ;County              ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Customer.County WHERE (No.=FIELD(Sell-to Customer No.)));
+                                                   CaptionML=[DEU=Bundesregion;
+                                                              ENU=County];
+                                                   Editable=No }
+    { 93  ;   ;Country/Region Code ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Customer."Country/Region Code" WHERE (No.=FIELD(Sell-to Customer No.)));
+                                                   TableRelation=Country/Region;
+                                                   CaptionML=[DEU=LÑnder-/Regionscode;
+                                                              ENU=Country/Region Code];
+                                                   Editable=No }
+    { 97  ;   ;Exit Point          ;Code10        ;TableRelation="Entry/Exit Point";
+                                                   CaptionML=[DEU=Einladehafen;
+                                                              ENU=Exit Point] }
+    { 99  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 101 ;   ;Area                ;Code10        ;TableRelation=Area;
+                                                   CaptionML=[DEU=Ursprungsregion;
+                                                              ENU=Area] }
+    { 102 ;   ;Transaction Specification;Code10   ;TableRelation="Transaction Specification";
+                                                   CaptionML=[DEU=Verfahren;
+                                                              ENU=Transaction Specification] }
+    { 104 ;   ;Payment Method Code ;Code10        ;TableRelation="Payment Method";
+                                                   CaptionML=[DEU=Zahlungsformcode;
+                                                              ENU=Payment Method Code] }
+    { 105 ;   ;Shipping Agent Code ;Code10        ;TableRelation="Shipping Agent";
+                                                   CaptionML=[DEU=Spediteurcode;
+                                                              ENU=Shipping Agent Code] }
+    { 106 ;   ;Package Tracking No.;Text30        ;CaptionML=[DEU=Paket Verfolgungsnr.;
+                                                              ENU=Package Tracking No.] }
+    { 107 ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 109 ;   ;Shipping No. Series ;Code20        ;TableRelation="No. Series";
+                                                   OnValidate=BEGIN
+                                                                IF "Shipping No. Series" <> '' THEN BEGIN
+                                                                  JobSetup.GET;
+                                                                  JobSetup.TESTFIELD("Post. Int. Order Nos.");
+                                                                  NoSeriesMgt.TestSeries(JobSetup."Post. Int. Order Nos.","Shipping No. Series");
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              WITH JobDocumentHeader DO BEGIN
+                                                                JobDocumentHeader := Rec;
+                                                                JobSetup.GET;
+                                                                JobSetup.TESTFIELD("Post. Int. Order Nos.");
+                                                                IF NoSeriesMgt.LookupSeries(JobSetup."Post. Int. Order Nos.","Shipping No. Series") THEN
+                                                                  VALIDATE("Shipping No. Series");
+                                                                Rec := JobDocumentHeader;
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Lieferungsnr. Serie;
+                                                              ENU=Shipping No. Series] }
+    { 110 ;   ;Shipment No.        ;Code20        ;CaptionML=[DEU=Lieferungsnr.;
+                                                              ENU=Shipment No.] }
+    { 152 ;   ;Job Description     ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Job.Description WHERE (No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektbezeichnung;
+                                                              ENU=Job Description];
+                                                   Editable=No }
+    { 153 ;   ;DepartmentCode Contractor;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Kostenstelle Auftragnehmer;
+                                                              ENU=Department Code Contractor] }
+    { 160 ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben;
+                                                                    ENU=Open,Released];
+                                                   OptionString=Open,Released;
+                                                   Editable=No }
+    { 161 ;   ;Receive Type        ;Option        ;CaptionML=[DEU=EmpfÑngerart;
+                                                              ENU=Receive Type];
+                                                   OptionCaptionML=[DEU=Debitor,Kreditor;
+                                                                    ENU=Customer,Vendor];
+                                                   OptionString=Customer,Vendor }
+    { 162 ;   ;Ship-to Vendor No.  ;Code20        ;TableRelation=Vendor;
+                                                   OnValidate=VAR
+                                                                Vendor@5025850 : Record 23;
+                                                              BEGIN
+                                                                TESTFIELD(Status,Status::Open);
+
+                                                                IF ("Ship-to Vendor No." <> xRec."Ship-to Vendor No.") AND (CurrFieldNo <> 169) THEN
+                                                                  "Purchase Order No." := '';
+
+                                                                IF Vendor.GET("Ship-to Vendor No.") THEN BEGIN
+                                                                  "Language Code" := Vendor."Language Code";
+                                                                  "Ship-to Name" := Vendor.Name;
+                                                                  "Ship-to Name 2" := Vendor."Name 2";
+                                                                  "Ship-to Name 3" := Vendor."Name 3";
+                                                                  "Ship-to Address" := Vendor.Address;
+                                                                  "Ship-to Address 2" := Vendor."Address 2";
+                                                                  "Ship-to City" := Vendor.City;
+                                                                  "Ship-to Post Code" := Vendor."Post Code";
+                                                                  "Ship-to Contact" := Vendor.Contact;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Lief. an Kreditor Nr.;
+                                                              ENU=Ship-to Vendor No.] }
+    { 169 ;   ;Purchase Order No.  ;Code20        ;TableRelation="Purchase Header".No. WHERE (Document Type=CONST(Order),
+                                                                                              Buy-from Vendor No.=FIELD(Ship-to Vendor No.));
+                                                   OnLookup=BEGIN
+                                                              TESTFIELD(Status,Status::Open);
+
+                                                              IF "Ship-to Vendor No." <> '' THEN BEGIN
+                                                                PurchaseHeader.SETRANGE("Document Type",PurchaseHeader."Document Type"::Order);
+                                                                PurchaseHeader.SETRANGE("Buy-from Vendor No.","Ship-to Vendor No.");
+                                                                IF PAGE.RUNMODAL(PAGE::"Purchase List",PurchaseHeader) = ACTION::LookupOK THEN BEGIN
+                                                                  "Purchase Order No." := PurchaseHeader."No.";
+                                                                  IF "Ship-to Vendor No." <> PurchaseHeader."Buy-from Vendor No." THEN
+                                                                    VALIDATE("Ship-to Vendor No.",PurchaseHeader."Buy-from Vendor No.");
+                                                                END;
+                                                              END ELSE BEGIN
+                                                                 PurchaseHeader.SETRANGE("Document Type",PurchaseHeader."Document Type"::Order);
+                                                                 IF PAGE.RUNMODAL(PAGE::"Purchase List",PurchaseHeader) = ACTION::LookupOK THEN BEGIN
+                                                                   "Purchase Order No." := PurchaseHeader."No.";
+                                                                   VALIDATE("Ship-to Vendor No.",PurchaseHeader."Buy-from Vendor No.");
+                                                                 END;
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Einkauf Bestell Nr.;
+                                                              ENU=Purchase Order No.] }
+    { 172 ;   ;Completely Shipped  ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Min("Job Document Line"."Completely Shipped" WHERE (Document Type=FIELD(Document Type),
+                                                                                                                   Document No.=FIELD(No.),
+                                                                                                                   Location Code=FIELD(Location Filter)));
+                                                   CaptionML=[DEU=Komplett geliefert;
+                                                              ENU=Completely Shipped];
+                                                   Editable=No }
+    { 173 ;   ;Location Filter     ;Code20        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Lagerortfilter;
+                                                              ENU=Location Filter] }
+  }
+  KEYS
+  {
+    {    ;Document Type,No.                       ;Clustered=Yes }
+    {    ;Job No.                                  }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000@5025865 : TextConst 'DEU=Sie kînnen einen %1 nicht umbenennen.;ENU=You cannot rename a %1.';
+      Text001@5025866 : TextConst 'DEU=Wollen Sie %1 Ñndern?;ENU=Do you want to change %1?';
+      Text002@5025867 : TextConst 'DEU=Sie kînnen %1 nicht zurÅcksetzen, da der Beleg eine oder mehrere Zeilen enthÑlt.;ENU=You cannot reset %1 because the document still has one or more lines.';
+      Text003@5025868 : TextConst 'DEU=Projektbeleg;ENU=Job Document';
+      JobSetup@5025856 : Record 315;
+      JobDocumentHeader@5025857 : Record 5025920;
+      JobDocumentLine@5025858 : Record 5025921;
+      Cust@5025859 : Record 18;
+      JobCommentLine@5025860 : Record 5025922;
+      ShipToAddr@5025861 : Record 222;
+      PostCode@5025862 : Record 225;
+      Job@5025863 : Record 167;
+      PurchaseHeader@5025850 : Record 38;
+      JobDocumentText@5025851 : Record 5026293;
+      WhseRequest@5025853 : Record 5765;
+      NoSeriesMgt@5025864 : Codeunit 396;
+      DimMgt@5025869 : Codeunit 408;
+      C_PSA003@5025854 : TextConst 'DEU=Die Projektlieferzeile %1 (%2 %3) hat keine gÅlte PSP-Zeile.;ENU=The Job Shipment Line %1 (%2 %3) does not have a valid PSP relation';
+      C_PSA004@5025855 : TextConst 'DEU=Sie haben unter UmstÑnden eine Dimension geÑndert.\\Mîchten Sie die Zeilen aktualisieren?;ENU=You may have changed a dimension.\\Do you want to update the lines?';
+      DocumentPrint@5025852 : Codeunit 229;
+
+    LOCAL PROCEDURE InitRecord@5025856();
+    BEGIN
+      IF "Document Type" = "Document Type"::"Internal Job Order" THEN BEGIN
+        NoSeriesMgt.SetDefaultSeries("No. Series",JobSetup."Int. Order Nos.");
+        NoSeriesMgt.SetDefaultSeries("Shipping No. Series",JobSetup."Post. Int. Order Nos.");
+      END ELSE BEGIN
+        NoSeriesMgt.SetDefaultSeries("No. Series",JobSetup."Job Shipment Nos.");
+        NoSeriesMgt.SetDefaultSeries("Shipping No. Series",JobSetup."Post. Job Shipment Nos.");
+      END;
+
+      "Shipment Date" := WORKDATE;
+      "Order Date" := WORKDATE;
+      "Posting Date" := WORKDATE;
+      "Document Date" := WORKDATE;
+
+      "Posting Description" := Text003 + ' ' + "No.";
+    END;
+
+    PROCEDURE AssistEdit@5025852(OldJobDocumentHeaderPar@5025850 : Record 5025920) : Boolean;
+    BEGIN
+      WITH JobDocumentHeader DO BEGIN
+        JobDocumentHeader := Rec;
+        JobSetup.GET;
+        TestNoSeries;
+        IF NoSeriesMgt.SelectSeries(GetNoSeriesCode,OldJobDocumentHeaderPar."No. Series","No. Series") THEN BEGIN
+          JobSetup.GET;
+          TestNoSeries;
+          NoSeriesMgt.SetSeries("No.");
+          Rec := JobDocumentHeader;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE TestNoSeries@5025854();
+    BEGIN
+      IF "Document Type" = "Document Type"::"Internal Job Order" THEN BEGIN
+        JobSetup.TESTFIELD("Int. Order Nos.");
+        JobSetup.TESTFIELD("Post. Int. Order Nos.");
+      END ELSE BEGIN
+        JobSetup.TESTFIELD("Job Shipment Nos.");
+        JobSetup.TESTFIELD("Post. Job Shipment Nos.");
+      END;
+    END;
+
+    LOCAL PROCEDURE GetNoSeriesCode@5025855() : Code[10];
+    BEGIN
+      IF "Document Type" = "Document Type"::"Internal Job Order" THEN
+        EXIT(JobSetup."Int. Order Nos.")
+      ELSE
+        EXIT(JobSetup."Job Shipment Nos.");
+    END;
+
+    LOCAL PROCEDURE GetCust@5025853(CustNo@5025850 : Code[20]);
+    BEGIN
+      IF CustNo <> Cust."No." THEN
+        Cust.GET(CustNo);
+    END;
+
+    LOCAL PROCEDURE CreateDim@5025864(Type1Par@5025850 : Integer;No1Par@5025851 : Code[20];Type2Par@5025852 : Integer;No2Par@5025853 : Code[20]);
+    VAR
+      SourceCodeSetupLoc@5025854 : Record 242;
+      TableIDLoc@5025855 : ARRAY [10] OF Integer;
+      NumberLoc@5025856 : ARRAY [10] OF Code[20];
+      OldDimSetIDLoc@5025857 : Integer;
+    BEGIN
+      SourceCodeSetupLoc.GET;
+      TableIDLoc[1] := Type1Par;
+      NumberLoc[1] := No1Par;
+      TableIDLoc[2] := Type2Par;
+      NumberLoc[2] := No2Par;
+      "Shortcut Dimension 1 Code" := '';
+      "Shortcut Dimension 2 Code" := '';
+
+      // START PSA039.stw
+      OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableIDLoc,NumberLoc);
+      // STOP PSA039.stw
+
+      OldDimSetIDLoc := "Dimension Set ID";
+      IF "Document Type" = "Document Type"::"Internal Job Order" THEN BEGIN
+        "Dimension Set ID" :=
+          DimMgt.GetDefaultDimID(TableIDLoc,NumberLoc,SourceCodeSetupLoc."Internal Job Order","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
+      END ELSE BEGIN
+        "Dimension Set ID" :=
+          DimMgt.GetDefaultDimID(TableIDLoc,NumberLoc,SourceCodeSetupLoc."Job Shipment","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
+      END;
+
+      IF (OldDimSetIDLoc <> "Dimension Set ID") AND
+         JobDocumentLinesExist
+      THEN BEGIN
+        MODIFY(FALSE);
+        UpdateAllLineDim("Dimension Set ID",OldDimSetIDLoc);
+      END;
+
+      // START PSA039.stw
+      OnAfterCreatedDimensionSet(Rec,CurrFieldNo);
+      // STOP PSA039.stw
+    END;
+
+    LOCAL PROCEDURE ValidateShortcutDimCode@5025863(FieldNumberPar@5025850 : Integer;VAR ShortcutDimCodeVar@5025851 : Code[20]);
+    VAR
+      OldDimSetIDLoc@5025852 : Integer;
+    BEGIN
+      OldDimSetIDLoc := "Dimension Set ID";
+      DimMgt.ValidateShortcutDimValues(FieldNumberPar,ShortcutDimCodeVar,"Dimension Set ID");
+      IF "No." <> '' THEN BEGIN
+        MODIFY(FALSE);
+      END;
+      IF OldDimSetIDLoc <> "Dimension Set ID" THEN BEGIN
+        MODIFY(FALSE);
+        IF JobDocumentLinesExist THEN BEGIN
+          UpdateAllLineDim("Dimension Set ID",OldDimSetIDLoc);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE JobDocumentLinesExist@5025862() : Boolean;
+    VAR
+      JobDocumentLineLoc@5025850 : Record 5025921;
+    BEGIN
+      JobDocumentLineLoc.RESET;
+      JobDocumentLineLoc.SETRANGE("Document Type","Document Type");
+      JobDocumentLineLoc.SETRANGE("Document No.","No.");
+      EXIT(JobDocumentLineLoc.FINDFIRST);
+    END;
+
+    LOCAL PROCEDURE UpdateAllLineDim@5025859(NewParentDimSetIDPar@5025850 : Integer;OldParentDimSetIDPar@5025851 : Integer);
+    VAR
+      JobDocumentLineLoc@5025853 : Record 5025921;
+      NewDimSetIDLoc@5025852 : Integer;
+    BEGIN
+      // Update all lines with changed dimensions.
+      IF NewParentDimSetIDPar = OldParentDimSetIDPar THEN
+        EXIT;
+      IF NOT CONFIRM(C_PSA004) THEN
+        EXIT;
+
+      JobDocumentLineLoc.RESET;
+      JobDocumentLineLoc.SETRANGE("Document Type","Document Type");
+      JobDocumentLineLoc.SETRANGE("Document No.","No.");
+      JobDocumentLineLoc.LOCKTABLE;
+      IF JobDocumentLineLoc.FINDSET THEN BEGIN
+        REPEAT
+          NewDimSetIDLoc := DimMgt.GetDeltaDimSetID(JobDocumentLineLoc."Dimension Set ID",NewParentDimSetIDPar,OldParentDimSetIDPar);
+          IF JobDocumentLineLoc."Dimension Set ID" <> NewDimSetIDLoc THEN BEGIN
+            JobDocumentLineLoc."Dimension Set ID" := NewDimSetIDLoc;
+            DimMgt.UpdateGlobalDimFromDimSetID(
+              JobDocumentLineLoc."Dimension Set ID",JobDocumentLineLoc."Shortcut Dimension 1 Code",JobDocumentLineLoc."Shortcut Dimension 2 Code");
+            JobDocumentLineLoc.MODIFY(FALSE);
+          END;
+        UNTIL JobDocumentLineLoc.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE ShowDimensions@5025857();
+    VAR
+      OldDimSetIDLoc@5025850 : Integer;
+    BEGIN
+      OldDimSetIDLoc := "Dimension Set ID";
+      "Dimension Set ID" :=
+        DimMgt.EditDimensionSet2(
+          "Dimension Set ID",STRSUBSTNO('%1 %2',"Document Type","No."),
+          "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+      IF OldDimSetIDLoc <> "Dimension Set ID" THEN BEGIN
+        MODIFY(FALSE);
+        IF JobDocumentLinesExist THEN BEGIN
+          UpdateAllLineDim("Dimension Set ID",OldDimSetIDLoc);
+        END;
+      END;
+    END;
+
+    PROCEDURE TestJobNo@5025860();
+    VAR
+      IntJobOrderLineLoc@5025850 : Record 5025921;
+    BEGIN
+      IntJobOrderLineLoc.SETRANGE("Document Type","Document Type"::"Job Shipment");
+      IntJobOrderLineLoc.SETRANGE("Document No.","No.");
+      IF IntJobOrderLineLoc.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          IntJobOrderLineLoc.TESTFIELD("Job No.");
+        UNTIL IntJobOrderLineLoc.NEXT = 0;
+    END;
+
+    PROCEDURE TestPspLine@5025861();
+    VAR
+      IntJobOrderLinePsp@5025850 : Record 5025921;
+      PSAJobPSPLineLoc@5025851 : Record 5026264;
+    BEGIN
+      IntJobOrderLinePsp.RESET;
+      IntJobOrderLinePsp.SETRANGE("Document Type",IntJobOrderLinePsp."Document Type"::"Job Shipment");
+      IntJobOrderLinePsp.SETRANGE("Document No.","No.");
+      IntJobOrderLinePsp.SETRANGE(Type,IntJobOrderLinePsp.Type::Resource,IntJobOrderLinePsp.Type::"Account (G/L)");
+      IF IntJobOrderLinePsp.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          PSAJobPSPLineLoc.SETCURRENTKEY(Active,"Job No.",Type,"No.","Phase Code","Task Code","Step Code");
+          PSAJobPSPLineLoc.SETRANGE(Active,TRUE);
+          PSAJobPSPLineLoc.SETRANGE("Job No.",IntJobOrderLinePsp."Job No.");
+          PSAJobPSPLineLoc.SETRANGE(Type,PSAJobPSPLineLoc.Type::"Work Package");
+          PSAJobPSPLineLoc.SETRANGE("No.",IntJobOrderLinePsp."Work Package Code");
+          PSAJobPSPLineLoc.SETRANGE("Phase Code",IntJobOrderLinePsp."Phase Code");
+          PSAJobPSPLineLoc.SETRANGE("Task Code",IntJobOrderLinePsp."Task Code");
+          PSAJobPSPLineLoc.SETRANGE("Step Code",IntJobOrderLinePsp."Step Code");
+          IF NOT PSAJobPSPLineLoc.FINDFIRST THEN
+            ERROR(C_PSA003,IntJobOrderLinePsp."Line No.",FORMAT(IntJobOrderLinePsp.Type),IntJobOrderLinePsp."No.");
+        UNTIL IntJobOrderLinePsp.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE ShowJOBDocumentTextLines@5025858(MType@5025850 : 'HeaderText,ExtText';JobDocumentLineNo@5025852 : Integer);
+    VAR
+      JobDocumentText@5025851 : Record 5026293;
+    BEGIN
+      CASE MType OF
+        MType::HeaderText:
+          BEGIN
+            JobDocumentText.RESET;
+            JobDocumentText.FILTERGROUP(2);
+            JobDocumentText.SETRANGE("Document Type","Document Type");
+            JobDocumentText.SETRANGE("No.","No.");
+            JobDocumentText.SETRANGE("Document Line No.",JobDocumentLineNo);
+            JobDocumentText.SETRANGE(Position,MType);
+            PAGE.RUNMODAL(5026097,JobDocumentText);
+            JobDocumentText.FILTERGROUP(0);
+          END;
+        MType::ExtText:
+          BEGIN
+            JobDocumentText.RESET;
+            JobDocumentText.FILTERGROUP(2);
+            JobDocumentText.SETRANGE("Document Type","Document Type");
+            JobDocumentText.SETRANGE("No.","No.");
+            JobDocumentText.SETRANGE("Document Line No.",JobDocumentLineNo);
+            JobDocumentText.SETRANGE(Position,MType);
+            PAGE.RUNMODAL(5026097,JobDocumentText);
+            JobDocumentText.FILTERGROUP(0);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertJobDocumentText@5025850();
+    VAR
+      PSPJobTextLine@5025850 : Record 5026260;
+      NextLineNo@5025851 : Integer;
+      i@5025852 : Integer;
+    BEGIN
+      TESTFIELD("Job No.");
+      Job.GET("Job No.");
+
+      // START PSA033.stw
+      FOR i := 0 TO 1 DO BEGIN // Both Positions...
+      // STOP PSA033.stw
+        PSPJobTextLine.RESET;
+        PSPJobTextLine.SETRANGE("Table Name",PSPJobTextLine."Table Name"::Job);
+        PSPJobTextLine.SETRANGE("Job No.","Job No.");
+        PSPJobTextLine.SETRANGE("Table Line",0);
+        PSPJobTextLine.SETRANGE("Budget Line No.",0);
+        // START PSA033.stw
+        PSPJobTextLine.SETRANGE(Position,i);
+        // STOP PSA033.stw
+        // START PSA033.stw
+        PSPJobTextLine.SETAUTOCALCFIELDS("Formatted Text");
+        // STOP PSA033.stw
+        IF PSPJobTextLine.FINDSET(FALSE,FALSE) THEN BEGIN
+          JobDocumentText.RESET;
+          IF "Document Type" = 0 THEN
+            JobDocumentText.SETRANGE("Document Type",JobDocumentText."Document Type"::"Internal Job Order")
+          ELSE
+            JobDocumentText.SETRANGE("Document Type",JobDocumentText."Document Type"::"Job Shipment");
+          JobDocumentText.SETRANGE("No.","No.");
+          JobDocumentText.SETRANGE("Document Line No.",0);
+          // START PSA033.stw
+          JobDocumentText.SETRANGE(Position,i);
+          // STOP PSA033.stw
+          IF JobDocumentText.FINDLAST THEN BEGIN
+            NextLineNo := JobDocumentText."Line No." + 10000
+          END ELSE BEGIN
+            NextLineNo := 10000;
+          END;
+
+          REPEAT
+            JobDocumentText.INIT;
+            JobDocumentText."Document Type" := "Document Type";
+            JobDocumentText."No." := "No.";
+            JobDocumentText."Document Line No." := 0;
+            JobDocumentText.Position := PSPJobTextLine.Position;
+            JobDocumentText."Line No." := NextLineNo;
+            JobDocumentText.Text := PSPJobTextLine.Text;
+            JobDocumentText."Job Document" := PSPJobTextLine."Job Document Print";
+            // START PSA033.stw
+            JobDocumentText."Formatted Text" := PSPJobTextLine."Formatted Text";
+            // STOP PSA033.stw
+            JobDocumentText.INSERT;
+            NextLineNo += 10000;
+          UNTIL PSPJobTextLine.NEXT = 0;
+        END;
+      // START PSA033.stw
+      END;
+      // STOP PSA033.stw
+    END;
+
+    PROCEDURE PrintDocument@5025851();
+    BEGIN
+      DocumentPrint.PrintJobDocuments(Rec);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@164(VAR JobDocumentHeaderVar@1000 : Record 5025920;FieldNoPar@1001 : Integer;VAR TableIDVar@1003 : ARRAY [10] OF Integer;VAR NoVar@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
+      // PSA039.stw: New Event
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreatedDimensionSet@5025870(VAR JobDocumentHeaderVar@5025850 : Record 5025920;CurrfieldNoPar@5025851 : Integer);
+    BEGIN
+      // PSA039.stw: New Event
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      dm   David Maravic
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      ...  Old Descriptions deleted
+      028 2011-11-03  stw               Add Missing Option Caption, Delete unused functions
+      029 2012-07-17  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet, No Valid PSPLine necessary for new Line Types
+      030 2015-02-12  stw               Harmonize Country -> Country/Region
+      031 2015-08-19  stw  868          Delete Name4 Fields and Decrease Addr Array from 11 to 10 (Several Lines with Name 4 deleted)
+      032 2016-02-24  stw  QA           Delete Unused VariablesNo. Date        Dev  ToDo         Description
+      033 2017-01-23  stw  1413         Formatted Text
+      034 2017-09-06  dm   1694         OMA Tool suggestions applied
+      035 2017-10-17  stw  QA           OnValidate Of DimensionSetID
+      036 2018-04-10  dm   1932         Enlarged fields: No. Series, Shipping No. Series to Code20 - Adapt to NAV2018
+      037 2018-06-15  stw  BF           Extend Field 43 to Code 20
+      038 2018-08-31  stw  2016         Extended Field Gen Prod Posting grp to 20
+      039 2018-09-25  stw  2079         New Publisher in CreateDim
+      040 2019-06-14  dm   2238         Increased field length for fields:
+                                        - Ship-to Name: Text50 -> Text100
+                                        - Ship-to Address: Text50 -> Text100
+                                        - Ship-to Contact: Text50 -> Text100
+                                        - Name: Text50 -> Text100
+                                        - Address: Text50 -> Text100
+                                        - Contact: Text50 -> Text100
+                                        - Job Description: Text50 -> Text100
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,53 @@
+OBJECT Table 5026123 UPG Job PSA
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.06.18;
+    Time=12:00:00;
+    Version List=UPG PSA11.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 5025985;;Bill-to Name 3      ;Text50        ;CaptionML=[DEU=Rech. an Name 3;
+                                                              ENU=Bill-to Name 3];
+                                                   Editable=No }
+    { 5048750;;Last UserID Modified;Code50        ;CaptionML=[DEU=Korrigiert von;
+                                                              ENU=Last UserID Modified];
+                                                   Editable=No }
+    { 5048751;;Creation UserID     ;Code50        ;CaptionML=[DEU=Erstellt von;
+                                                              ENU=Creation UserID];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------------------------------------
+      DM   David Maravic
+      ---------------------------------------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------------------------------------
+      001 2018-02-06  dm   1840         Created
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,180 @@
+OBJECT Page 14123658 ES Role Builder Perm. FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Builder Zugriffsrechte;
+               ENU=Builder Permissions];
+    ApplicationArea=#All;
+    SourceTable=Table14123655;
+    PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       UpdateObjectCaption;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520052;1 ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Offen;
+                                 ENU=Open];
+                      ApplicationArea=#ALL;
+                      Image=View;
+                      OnAction=BEGIN
+                                 OpenForm;
+                               END;
+                                }
+      { 1240520053;1 ;Action    ;
+                      CaptionML=[DEU=&Objekt Verwendung;
+                                 ENU=&Object Where-Used];
+                      ApplicationArea=#ALL;
+                      Image=Where-Used;
+                      OnAction=BEGIN
+                                 ObjectWhereUsed;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role ID";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role Name";
+                Visible=FALSE;
+                ImplicitType=Text30 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Type";
+                ImplicitType=Option }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object ID";
+                ImplicitType=Integer }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Caption";
+                ImplicitType=Text249 }
+
+    { 1240520003;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="To Object ID";
+                ImplicitType=Integer }
+
+    { 1240520005;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="To Object Caption";
+                ImplicitType=Text249 }
+
+    { 1240520037;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Origin;
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1240520050;2;Field  ;
+                CaptionML=[DEU=Zugriffsrechte;
+                           ENU=Permissions];
+                ApplicationArea=#ALL;
+                SourceExpr=FormatPermissionString;
+                ImplicitType=Text30 }
+
+    { 1240520019;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Read Permission";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1240520021;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Insert Permission";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1240520023;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Modify Permission";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1240520025;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Delete Permission";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1240520027;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Execute Permission";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1240520029;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Security Filter";
+                Visible=FALSE;
+                ImplicitType=TableFilter }
+
+    { 1240520031;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Extend Insert Permissions";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1240520033;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Add Related Permissions";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1240520039;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Do not include Additional";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1240520001;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Override Permission";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+
+    PROCEDURE OpenForm@1240520008();
+    VAR
+      ESRoleBuilderPermission@1240520008 : Record 14123655;
+    BEGIN
+      ESRoleBuilderPermission := Rec;
+      ESRoleBuilderPermission.COPYFILTERS(Rec);
+      PAGE.RUN(0,ESRoleBuilderPermission);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

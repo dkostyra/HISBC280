@@ -1,0 +1,298 @@
+OBJECT Page 67428 Purch. Advance Planning Entr.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.10.23;
+    Time=17:26:33;
+    Version List=AZ11.00,KVS14.37_1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Eink.Anzahlungsplanposten;
+               ENU=Purchase Advance Planning Entries];
+    ApplicationArea=#All;
+    SourceTable=Table67420;
+    DataCaptionFields=Source No.;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       // START KVS001.stw
+                       CalcStyleExpr;
+                       // STOP KVS001.stw
+                     END;
+
+    OnQueryClosePage=BEGIN
+                       // START KVS001.stw
+                       // IF CloseAction = ACTION::LookupOK THEN
+                       IF NOT IgnoreClosingAction AND
+                         (CloseAction = ACTION::LookupOK)
+                       THEN
+                       // STOP KVS001.stw
+                         LookupOKOnPush;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 67420;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50000;1  ;Group     ;
+                CaptionML=[DEU=Eingelesene Werte aus Document Capture;
+                           ENU=Captured Values from Document Capture];
+                Enabled=EnableDCFields;
+                GroupType=Group }
+
+    { 50001;2  ;Field     ;
+                CaptionML=[DEU=Betrag;
+                           ENU=Amount];
+                SourceExpr=DCAmount;
+                ImplicitType=Decimal }
+
+    { 50002;2  ;Field     ;
+                CaptionML=[DEU=Datum;
+                           ENU=Date];
+                SourceExpr=DCDate;
+                ImplicitType=Date }
+
+    { 50003;1  ;Group     ;
+                Visible=ShowCreateNewAdvPlanEntries;
+                Enabled=ShowCreateNewAdvPlanEntries;
+                GroupType=Group;
+                ShowCaption=No }
+
+    { 50004;2  ;Field     ;
+                SourceExpr=CreateNewEntryLbl;
+                Visible=EnableDCFields;
+                Enabled=EnableDCFields;
+                OnDrillDown=BEGIN
+                              // START KVS001.stw
+                              DrilldownCreateNewEntry;
+                              // STOP KVS001.stw
+                            END;
+
+                ShowCaption=No;
+                ImplicitType=TextConst }
+
+    { 67421;1  ;Group     ;
+                GroupType=Repeater }
+
+    { 67422;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Entry No.";
+                ImplicitType=Integer }
+
+    { 67423;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Date of Invoice";
+                StyleExpr=StyleExprDate;
+                ImplicitType=Date }
+
+    { 67424;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Description 2";
+                ImplicitType=Text50 }
+
+    { 67425;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Adv. Amount";
+                StyleExpr=StyleExprAmount;
+                ImplicitType=Decimal }
+
+    { 67426;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Cumulative Advance";
+                ImplicitType=Boolean }
+
+    { 67427;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 67428;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Refer to Purchase";
+                ImplicitType=Boolean }
+
+    { 67429;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Advance Invoice No.";
+                ImplicitType=Code20 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Work Package Code";
+                ImplicitType=Code20 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Source Work Package Code";
+                ImplicitType=Code20 }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Source Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Source Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Source Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Guarantee Statement No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="Guarantee Statement Status";
+                ImplicitType=Option }
+
+  }
+  CODE
+  {
+    VAR
+      PurchHeader@67420 : Record 38;
+      _KVSV_@50000 : Boolean;
+      DCDocument@50001 : Record 6085590;
+      EnableDCFields@50002 : Boolean;
+      ShowCreateNewAdvPlanEntries@50003 : Boolean;
+      DCAmount@50004 : Decimal;
+      DCDate@50005 : Date;
+      DCOrderNo@50006 : Code[20];
+      DCVEndorNo@50007 : Code[20];
+      StyleExprDate@50008 : Text;
+      StyleExprAmount@50009 : Text;
+      CreateNewEntryLbl@50010 : TextConst 'DEU=WÑhlen Sie die gewÅnschte(n) Zeile(n) in der untenstehenden Liste aus - oder klicken Sie hier, um stattdessen eine neue Zeile zu erstellen.;ENU=Select the desired line(s) below - or click here to create a new Advance Planning Entry.';
+      IgnoreClosingAction@50011 : Boolean;
+
+    PROCEDURE DefPurchHeader@67420(PurchHeaderPar@67420 : Record 38);
+    BEGIN
+      PurchHeader := PurchHeaderPar;
+    END;
+
+    LOCAL PROCEDURE LookupOKOnPush@67421();
+    VAR
+      AdvMgtLoc@67420 : Codeunit 67420;
+      InvCounterLoc@67423 : Integer;
+    BEGIN
+      // start az002.mz
+      CurrPage.SETSELECTIONFILTER(Rec);
+      CLEAR(AdvMgtLoc);
+
+      AdvMgtLoc.CreatePurchInvoicesForAdvPlan(Rec,PurchHeader."No.",InvCounterLoc);
+      // stop az002.mz
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50000();
+    BEGIN
+    END;
+
+    PROCEDURE GetSelectedRecords@50001(VAR SelectedAdvancePlanningEntryVar@50000 : Record 67420);
+    BEGIN
+      // START KVS001.stw
+      CurrPage.SETSELECTIONFILTER(SelectedAdvancePlanningEntryVar);
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE CalcStyleExpr@50002();
+    BEGIN
+      // START KVS001.stw
+      IF "Adv. Amount" = DCAmount THEN BEGIN
+        StyleExprAmount := 'Favorable';
+      END ELSE BEGIN
+        StyleExprAmount := 'Attention';
+      END;
+      IF "Date of Invoice" = DCDate THEN BEGIN
+        StyleExprDate := 'Favorable';
+      END ELSE BEGIN
+        StyleExprDate := 'Attention';
+      END;
+      // STOP KVS001.stw
+    END;
+
+    PROCEDURE SetParameter@50003(NewDCDocument@50000 : Record 6085590;NewAmount@50001 : Decimal;NewDate@50002 : Date;NewOrderNo@50003 : Code[20];NewVendorNo@50004 : Code[20]);
+    VAR
+      CDCTemplateLoc@50005 : Record 6085579;
+    BEGIN
+      // START KVS001.stw
+      DCDocument := NewDCDocument;
+      DCAmount := NewAmount;
+      DCDate := NewDate;
+      DCVEndorNo := NewVendorNo;
+      DCOrderNo := NewOrderNo;
+      EnableDCFields := TRUE;
+
+      DCDocument.TESTFIELD("Template No.");
+
+      CDCTemplateLoc.GET(DCDocument."Template No.");
+      ShowCreateNewAdvPlanEntries := CDCTemplateLoc."Allow Create Adv. Entry";
+
+      IgnoreClosingAction := TRUE;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE DrilldownCreateNewEntry@50004();
+    VAR
+      AdvancePlanningEntryLoc@50000 : Record 67420;
+      AZDCBridgeLib@50001 : Codeunit 50032;
+    BEGIN
+      // STOP KVS001.stw
+      IF AZDCBridgeLib.CreateNewAdvancePlanningEntry(DCDocument,DCVEndorNo,DCOrderNo,FALSE,AdvancePlanningEntryLoc) THEN BEGIN
+        Rec := AdvancePlanningEntryLoc;
+        CurrPage.UPDATE(FALSE);
+      END;
+      // STOP KVS001.stw
+    END;
+
+    BEGIN
+    {
+      --------------------------------------------------------
+      KUMAvision AG: Modul Advance (Anzahlungen)
+      --------------------------------------------------------
+      Nr.   Date       Sign      Description
+      --------------------------------------------------------
+      00    28.04.03   KVS.mr    Created
+      01    30.11.10   mr        Selection for RTC
+                                           new functions
+                                              DefPurchHeader
+                                              LookupOKOnPush
+                                              TransferAdvanceToPurchLine
+      002   2018-03-26 mz        changed LookupOKOnPush
+                                 delete TransferAdvanceToPurchLine
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2023-10-06  stw  HOER99-1763  Add Document Capture Informations, Skip Creation on Click
+      002 2023-10-19  stw  HOER99-1763  Add Description 2
+      003 2023-10-24  stw  HOER99-1763  Add "Guarantee Statement No. And Status"
+    }
+    END.
+  }
+}
+

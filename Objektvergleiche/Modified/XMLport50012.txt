@@ -1,0 +1,93 @@
+OBJECT XMLport 50012 EPLAN BOM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    Direction=Export;
+    Encoding=UTF-8;
+    Format/Evaluate=XML Format/Evaluate;
+  }
+  ELEMENTS
+  {
+    { [{7D4AEC66-B228-4121-89F8-F2531591DF2D}];  ;Bom                 ;Element ;Text     }
+
+    { [{20A900A8-CFA6-4981-B103-629A7A6766DE}];1 ;ExternalMainName    ;Element ;Text     }
+
+    { [{A83FE6FF-508A-48F7-9846-040511BE5F60}];2 ;ExternalGroupName   ;Element ;Text     }
+
+    { [{4830F40B-A89E-4960-AD4D-A5966F224F6E}];3 ;Part                ;Element ;Text     }
+
+    { [{2B8ED84D-50F0-4447-BED1-4AFD4024CCB1}];4 ;OtherProperties     ;Element ;Text     }
+
+    { [{D446F0B8-A250-4320-BD6A-1D85477022A5}];5 ;property            ;Element ;Text     }
+
+    { [{7D72597A-0720-4EEC-8003-91CF013A39F7}];6 ;EplanPropertyDescriptor;Attribute;Text }
+
+    { [{A8107953-AC3B-4FC5-99FC-F9594BCE8C25}];6 ;UserPropertyName    ;Attribute;Text    }
+
+    { [{954A033B-5385-48BC-A946-EA9F77C22DBB}];6 ;PropertyType        ;Attribute;Text    }
+
+    { [{1AF26F53-EAE3-4569-8F24-43F7EB1466B6}];6 ;EplanPropertyValue  ;Attribute;Text    }
+
+    { [{EBF1913B-0D1B-401A-883F-12B4F549A9AD}];4 ;DTs                 ;Element ;Text     }
+
+    { [{969F2767-D825-4C39-BB6F-C3FB8EC914DB}];5 ;DT                  ;Element ;Text     }
+
+    { [{4F8DB5EC-9353-4BD3-B789-5FD35D5C7AC4}];6 ;DeviceName          ;Attribute;Text    }
+
+    { [{CA90E539-C6F5-4E6C-AC42-BC12A34F73CE}];6 ;PartNumber          ;Attribute;Text    }
+
+    { [{52F0E9F0-0BA0-4925-A208-F14C4AAE5879}];6 ;ErpNumber           ;Attribute;Text    }
+
+    { [{FE30EC4C-7AF4-4C94-99ED-32F1743BD1C4}];6 ;Amount              ;Attribute;Text   ;
+                                                  VariableName=Amount2 }
+
+    { [{CFDE98BD-4008-41DA-8484-88A2C8871846}];6 ;Length              ;Attribute;Text    }
+
+    { [{343DA8FC-14B7-47EC-9D50-1D6B9E08197B}];6 ;DeviceName          ;Attribute;Text   ;
+                                                  VariableName=DeviceName2 }
+
+    { [{F3199E80-22DC-44AB-8853-E33ADDE9220F}];3 ;Group               ;Element ;Text     }
+
+    { [{F4E719BF-1718-4032-BE88-43A738935564}];4 ;amount              ;Attribute;Text    }
+
+    { [{D198BE4A-2731-4186-9C5E-7D219DB0F976}];4 ;value               ;Attribute;Text   ;
+                                                  VariableName=value2 }
+
+    { [{85503D66-8B4B-407A-BB3E-682D7946C3C1}];4 ;value               ;Attribute;Text   ;
+                                                  VariableName=value4 }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

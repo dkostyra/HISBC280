@@ -1,0 +1,397 @@
+OBJECT Table 6086359 CEM Attachment
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.07.21;
+    Time=01:00:00;
+    Version List=EMW16.00.10.8.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 6086320=rimd,
+                TableData 6086323=rimd;
+    DataCaptionFields=Entry No.,File Name;
+    OnInsert=VAR
+               EMAttachment@1160040001 : Record 6086359;
+             BEGIN
+               EMAttachment.SETRANGE("Table ID","Table ID");
+               EMAttachment.SETRANGE("Document Type","Document Type");
+               EMAttachment.SETRANGE("Document No.","Document No.");
+               EMAttachment.SETRANGE("Doc. Ref. No.","Doc. Ref. No.");
+               EMAttachment.SETRANGE("File Name","File Name");
+               IF NOT EMAttachment.ISEMPTY THEN
+                 ERROR(FileAlreadyExistErr,"File Name");
+
+               EMAttachment.RESET;
+               EMAttachment.SETRANGE("Table ID","Table ID");
+               EMAttachment.SETRANGE("Document Type","Document Type");
+               EMAttachment.SETRANGE("Document No.","Document No.");
+               EMAttachment.SETRANGE("Doc. Ref. No.","Doc. Ref. No.");
+               IF EMAttachment.FINDLAST THEN
+                 "Entry No." := EMAttachment."Entry No." + 1
+               ELSE
+                 "Entry No." := 1;
+
+               "Attachment GUID" := CREATEGUID;
+             END;
+
+    OnDelete=BEGIN
+               EMDocFileInterface.ClearAttachment(Rec,HideUI);
+               EMDocFileInterface.ClearPDF(Rec,HideUI);
+               ClearPages;
+             END;
+
+    CaptionML=[DEU=Anhang;
+               ENU=Attachment];
+    LookupPageID=Page6086333;
+    DrillDownPageID=Page6086333;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table ID            ;Integer       ;CaptionML=[DEU=Tabellennumer;
+                                                              ENU=Table ID] }
+    { 2   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Budget,Abrechnung;
+                                                                    ENU=Budget,Settlement];
+                                                   OptionString=Budget,Settlement }
+    { 3   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnummer;
+                                                              ENU=Document No.] }
+    { 4   ;   ;Doc. Ref. No.       ;Integer       ;TableRelation=IF (Table ID=CONST(6086320)) "CEM Expense"
+                                                                 ELSE IF (Table ID=CONST(6086338)) "CEM Mileage";
+                                                   CaptionML=[DEU=Referenz Belegenummer;
+                                                              ENU=Doc. Ref. No.] }
+    { 10  ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 11  ;   ;Attachment GUID     ;GUID          ;CaptionML=[DEU=Anhang GUID;
+                                                              ENU=Attachment GUID] }
+    { 12  ;   ;File Name           ;Text250       ;CaptionML=[DEU=Dateiname;
+                                                              ENU=File Name] }
+    { 13  ;   ;Attachment          ;BLOB          ;CaptionML=[DEU=Anhang;
+                                                              ENU=Attachment] }
+    { 15  ;   ;Attachment Signed   ;BLOB          ;CaptionML=[DEU=Signierter Anhang;
+                                                              ENU=Attachment Signed] }
+    { 20  ;   ;Changeable          ;Boolean       ;CaptionML=[DEU=Ver„nderbar;
+                                                              ENU=Changeable] }
+  }
+  KEYS
+  {
+    {    ;Table ID,Document Type,Document No.,Doc. Ref. No.,Entry No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      EMSetup@1160040002 : Record 6086300;
+      ContCompSetup@1000 : Record 6192773;
+      EMDocFileInterface@1160040003 : Codeunit 6086396;
+      GotCompSetup@1160040004 : Boolean;
+      GotEMSetup@1160040001 : Boolean;
+      HideUI@1160040000 : Boolean;
+      FileAlreadyExistErr@1160040006 : TextConst 'DEU=Die Datei ''%1'' fr dieses Dokument existiert bereits und kann daher nicht importiert werden.\\ Bitte benennen Sie sie vor dem Import um.;ENU=The file name ''%1'' already exists for this document and cannot be imported.\\Please rename it before importing.';
+      LengthTooLongErr@1160040005 : TextConst 'DEU=Die L„nge des Dateinamens betr„gt %1, darf aber maximal %2 Zeichen betragen. Wert: %3;ENU=The length of the filename is %1, but it must be less or equal to %2 characters. Value: %3';
+      FileStorageErr@1160040007 : TextConst 'DEU=Die Datei kann nicht im angegebenen Speicher gespeichert werden. Bitte berprfen Sie die Speichereinstellungen oder berprfen Sie die Dateikonsistenz.;ENU=The file cannot be saved in the specified storage. Please review the storage settings or check the file consistency.';
+
+    PROCEDURE OpenFile@1000000014(Type@1000 : 'Original,Signed');
+    VAR
+      TempFile@1001 : TEMPORARY Record 6085614;
+    BEGIN
+      IF Type = Type::Original THEN
+        GetAttachment(TempFile)
+      ELSE
+        GetPDF(TempFile);
+
+      TempFile.Open;
+    END;
+
+    PROCEDURE GetCreatedDate@1160040000() : Date;
+    VAR
+      Expense@1160040001 : Record 6086320;
+      Mileage@1160040000 : Record 6086338;
+    BEGIN
+      CASE "Table ID" OF
+        DATABASE::"CEM Expense":
+          IF Expense.GET("Doc. Ref. No.") THEN
+            EXIT(Expense."Date Created");
+        DATABASE::"CEM Mileage":
+          IF Mileage.GET("Doc. Ref. No.") THEN
+            EXIT(Mileage."Date Created");
+      END;
+
+      EXIT(TODAY);
+    END;
+
+    PROCEDURE SetHideUI@1160040002();
+    BEGIN
+      HideUI := TRUE;
+    END;
+
+    PROCEDURE SetSetup@1160040006(VAR NewEMSetup@1160040000 : Record 6086300;VAR NewContCompSetup@1160040001 : Record 6192773);
+    BEGIN
+      EMSetup := NewEMSetup;
+      GotEMSetup := TRUE;
+
+      ContCompSetup := NewContCompSetup;
+      GotCompSetup := TRUE;
+
+      EMDocFileInterface.SetSetup(NewEMSetup,NewContCompSetup);
+    END;
+
+    PROCEDURE HasAttachment@13() : Boolean;
+    BEGIN
+      EXIT(EMDocFileInterface.HasAttachment(Rec));
+    END;
+
+    PROCEDURE HasPDF@1() : Boolean;
+    BEGIN
+      EXIT(EMDocFileInterface.HasPDF(Rec));
+    END;
+
+    PROCEDURE SetAttachment@6(VAR TempFile@1001 : TEMPORARY Record 6085614;ShowError@1000 : Boolean) : Boolean;
+    BEGIN
+      IF NOT EMDocFileInterface.SetAttachmentFile(Rec,TempFile) THEN
+        IF ShowError THEN
+          ERROR(FileStorageErr)
+        ELSE
+          EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE SetPDF@2(VAR TempFile@1001 : TEMPORARY Record 6085614;ShowError@1000 : Boolean) : Boolean;
+    BEGIN
+      IF NOT EMDocFileInterface.SetPDFFile(Rec,TempFile) THEN
+        IF ShowError THEN
+          ERROR(FileStorageErr)
+        ELSE
+          EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetAttachmentClientFilename@1160040004() : Text[1024];
+    VAR
+      TempFile@1000 : TEMPORARY Record 6085614;
+    BEGIN
+      IF GetAttachment(TempFile) THEN
+        EXIT(TempFile.GetClientFilePath);
+    END;
+
+    PROCEDURE GetAttachment@10(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      EXIT(EMDocFileInterface.GetAttachmentFile(Rec,TempFile));
+    END;
+
+    PROCEDURE GetPDF@3(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      EXIT(EMDocFileInterface.GetPDFFile(Rec,TempFile));
+    END;
+
+    PROCEDURE ClearAttachment@14() : Boolean;
+    BEGIN
+      EXIT(EMDocFileInterface.ClearAttachment(Rec,HideUI));
+    END;
+
+    PROCEDURE ClearPDF@4() : Boolean;
+    BEGIN
+      EXIT(EMDocFileInterface.ClearPDF(Rec,HideUI));
+    END;
+
+    PROCEDURE CheckFileNameLen@1160040001(FileName@1160040000 : Text[200]);
+    VAR
+      TempFile@1160040001 : TEMPORARY Record 6085614;
+      EmptyGUID@1160040002 : GUID;
+      GuidPrefix@1160040003 : Text[50];
+    BEGIN
+      // Temporary solution until the table is redesigned to hold only the maximul allowed number of chars.
+      // Later in the process a GUID prefix will be added to the file name.
+      GuidPrefix := STRSUBSTNO('%1 - ',FORMAT(EmptyGUID));
+
+      IF STRLEN(GuidPrefix + FileName) > MAXSTRLEN(TempFile.Name) THEN
+        ERROR(LengthTooLongErr,STRLEN(FileName),MAXSTRLEN(TempFile.Name) - STRLEN(GuidPrefix),FileName);
+    END;
+
+    PROCEDURE ConvertToPdfAndSign@5();
+    VAR
+      TempFile@1000 : TEMPORARY Record 6085614;
+      ExpenseOnlineMgt@1002 : Codeunit 6086516;
+      FileInformation@1001 : Codeunit 6085666;
+    BEGIN
+      EMSetup.GET;
+      IF (NOT EMSetup."Digital Sign Attachments") OR (LOWERCASE(FileInformation.GetFileExtension(Rec."File Name")) = 'pdf') OR (HasPDF) THEN
+        EXIT;
+
+      TempFile.Name := Rec."File Name";
+
+      IF ExpenseOnlineMgt.ConvertAttachmentToPdfAndSign(Rec,TempFile,IsPdfFormat) THEN BEGIN
+        SetPDF(TempFile,TRUE);
+      END;
+    END;
+
+    PROCEDURE ConvertToPagesAndStore@11();
+    VAR
+      TempFile@1003 : TEMPORARY Record 6085614;
+      PlatformTargetManagement@1000 : Codeunit 6085680;
+      ExpenseOnlineMgt@1005 : Codeunit 6086516;
+    BEGIN
+      IF (PlatformTargetManagement.IsOnPremInstalled) OR (NOT IsPdfFormat) THEN
+        EXIT;
+
+      IF NOT GetAttachment(TempFile) THEN
+        EXIT;
+
+      ExpenseOnlineMgt.ConvertAttachToPngsAndStore(Rec);
+    END;
+
+    PROCEDURE GetFileExtension@7() : Text[20];
+    VAR
+      i@1001 : Integer;
+    BEGIN
+      FOR i := STRLEN("File Name") DOWNTO 1 DO
+        BEGIN
+          IF "File Name"[i] = '.' THEN
+            EXIT(COPYSTR("File Name",i+1,STRLEN("File Name")));
+        END;
+    END;
+
+    PROCEDURE IsPdfFormat@12() : Boolean;
+    BEGIN
+      EXIT(LOWERCASE(GetFileExtension) = 'pdf');
+    END;
+
+    PROCEDURE ClearPages@8();
+    VAR
+      AttachmentPages@1000 : Record 6086401;
+    BEGIN
+      AttachmentPages.SETRANGE("Table ID",Rec."Table ID");
+      AttachmentPages.SETRANGE("Document Type",Rec."Document Type");
+      AttachmentPages.SETRANGE("Document No.",Rec."Document No.");
+      AttachmentPages.SETRANGE("Doc. Ref. No.",Rec."Doc. Ref. No.");
+      AttachmentPages.SETRANGE("Entry No.",Rec."Entry No.");
+
+      IF NOT AttachmentPages.ISEMPTY THEN
+        AttachmentPages.DELETEALL(TRUE);
+    END;
+
+    PROCEDURE HasPages@9() : Boolean;
+    VAR
+      AttachmentPages@1000 : Record 6086401;
+    BEGIN
+      AttachmentPages.SETRANGE("Table ID",Rec."Table ID");
+      AttachmentPages.SETRANGE("Document Type",Rec."Document Type");
+      AttachmentPages.SETRANGE("Document No.",Rec."Document No.");
+      AttachmentPages.SETRANGE("Doc. Ref. No.",Rec."Doc. Ref. No.");
+      AttachmentPages.SETRANGE("Entry No.",Rec."Entry No.");
+
+      EXIT(NOT AttachmentPages.ISEMPTY);
+    END;
+
+    PROCEDURE GetPageByNo@17(VAR TempFile@1000 : TEMPORARY Record 6085614;PageNo@1001 : Integer) : Boolean;
+    VAR
+      AttachmentPages@1002 : Record 6086401;
+      DocumentFileInterface@1003 : Codeunit 6086396;
+    BEGIN
+      IF NOT Rec.HasPages THEN
+        EXIT;
+
+      IF NOT AttachmentPages.GET(Rec."Table ID", Rec."Document Type", Rec."Document No.", Rec."Doc. Ref. No.", Rec."Entry No.", PageNo) THEN
+        EXIT;
+
+      EXIT(DocumentFileInterface.GetPage(AttachmentPages,TempFile));
+    END;
+
+    PROCEDURE GetNoOfPages@23() : Integer;
+    VAR
+      AttachmentPages@1000 : Record 6086401;
+      TempFile@1003 : TEMPORARY Record 6085614;
+      DocFileInterface@1004 : Codeunit 6086396;
+      PDFManagement@1002 : Codeunit 6085608;
+      SaaSMgt@1001 : Codeunit 6085672;
+    BEGIN
+      IF SaaSMgt.SoftwareAsAService THEN BEGIN
+        AttachmentPages.SETRANGE("Table ID", Rec."Table ID");
+        AttachmentPages.SETRANGE("Document Type", Rec."Document Type");
+        AttachmentPages.SETRANGE("Document No.", Rec."Document No.");
+        AttachmentPages.SETRANGE("Doc. Ref. No.", Rec."Doc. Ref. No.");
+        AttachmentPages.SETRANGE("Entry No.", Rec."Entry No.");
+        EXIT(AttachmentPages.COUNT);
+      END ELSE BEGIN
+        IF DocFileInterface.GetAttachmentFile(Rec,TempFile) THEN
+          EXIT(PDFManagement.GetPageCount(TempFile));
+      END;
+    END;
+
+    PROCEDURE LoadPages@18(VAR PageList@1000 : TEMPORARY Record 6085614;NoOfPages@1001 : Integer);
+    VAR
+      PdfFile@1002 : TEMPORARY Record 6085614;
+      PngFile@1011 : TEMPORARY Record 6085614;
+      AttachmentPages@1003 : Record 6086401;
+      DocFileInterface@1004 : Codeunit 6086396;
+      PdfMgt@1005 : Codeunit 6085608;
+      ConvertBase64@1006 : Codeunit 6085679;
+      SaaSMgt@1010 : Codeunit 6085672;
+      PlatformTargetManagement@1012 : Codeunit 6085680;
+      PngStream@1007 : InStream;
+      DataUrlStream@1008 : OutStream;
+      i@1009 : Integer;
+      PagesExist@1013 : Boolean;
+    BEGIN
+      IF (NOT Rec.IsPdfFormat) THEN
+        EXIT;
+
+      IF (NOT PlatformTargetManagement.IsOnPremInstalled) THEN
+        IF Rec.HasPages THEN
+          PagesExist := TRUE
+        ELSE
+          EXIT
+      ELSE
+        IF NOT DocFileInterface.GetAttachmentFile(Rec,PdfFile) THEN
+          EXIT;
+
+      PageList.DELETEALL;
+
+      FOR i := 1 TO min(NoOfPages,Rec.GetNoOfPages) DO BEGIN
+        PageList.INIT;
+        PageList.Name := FORMAT(i) + '.png';
+        PageList.Data.CREATEOUTSTREAM(DataUrlStream);
+
+        IF PagesExist THEN BEGIN
+          Rec.GetPageByNo(PngFile,i);
+          DataUrlStream.WRITETEXT(PngFile.GetContentAsDataUrl);
+        END ELSE
+          DataUrlStream.WRITETEXT(PdfMgt.GetPageAsDataUrl(PdfFile,i,FALSE));
+
+        PageList.INSERT;
+      END;
+    END;
+
+    PROCEDURE GetAzureBlobFilename@15() : Text[1024];
+    VAR
+      CDCOnlineMgt@1000 : Codeunit 6192772;
+    BEGIN
+      EXIT(CDCOnlineMgt.GetGUIDAsText("Attachment GUID") + '.'+ GetFileExtension);
+    END;
+
+    PROCEDURE GetAzureBlobFilenameSignedPDF@16() : Text[1024];
+    VAR
+      CDCOnlineMgt@1000 : Codeunit 6192772;
+    BEGIN
+      EXIT(CDCOnlineMgt.GetGUIDAsText("Attachment GUID") + '-SIGNED_PDF.pdf');
+    END;
+
+    LOCAL PROCEDURE min@25(a@1000 : Integer;b@1001 : Integer) : Integer;
+    BEGIN
+      IF a <= b THEN
+        EXIT(a)
+      ELSE
+        EXIT(b);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

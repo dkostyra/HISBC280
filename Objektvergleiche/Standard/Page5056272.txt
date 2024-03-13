@@ -1,0 +1,806 @@
+OBJECT Page 5056272 Time Clockings Sub/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.07.16;
+    Time=15:10:50;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeitbuchungen Subform;
+               ENU=Time Clocking Subform];
+    SourceTable=Table5056323;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 GrSetup.GET('1');
+                 GrSetup2.GET('1');
+                 ComOrigVisible := TRUE;
+                 ComOrigBezVisible := TRUE;
+                 ComActVisible := TRUE;
+                 ComActBezVisible := TRUE;
+                 ComTarVisible := TRUE;
+                 ComTarBezVisible := TRUE;
+                 ComSourVisible := TRUE;
+                 ComTermVisible := TRUE;
+                 LeaOrigVisible := TRUE;
+                 LeaOrigBezVisible := TRUE;
+                 LeaActVisible := TRUE;
+                 LeaActBezVisible := TRUE;
+                 LeaTarVisible := TRUE;
+                 LeaTarBezVisible := TRUE;
+                 LeaSourVisible := TRUE;
+                 LeaTermVisible := TRUE;
+                 ErrOrigVisible := TRUE;
+                 DieOrigBezVisible := TRUE;
+                 ErrActVisible := TRUE;
+                 DieIstBezVisible := TRUE;
+                 DieHerkVisible := TRUE;
+                 DieTermVisible := TRUE;
+                 DeptOrigVisible := TRUE;
+                 DeptOrigBezVisible := TRUE;
+                 DeptActVisible := TRUE;
+                 DeptActBezVisible := TRUE;
+                 DeptSourVisible := TRUE;
+                 DeptTermVisible := TRUE;
+                 DeptInpVisible := TRUE;
+                 BreOrigVisible := TRUE;
+                 BreOrigBezVisible := TRUE;
+                 BreActVisible := TRUE;
+                 BreActBezVisible := TRUE;
+                 BreSourVisible := TRUE;
+                 BreTermVisible := TRUE;
+                 AccOrigVisible := TRUE;
+                 AccOrigBezVisible := TRUE;
+                 AccActVisible := TRUE;
+                 AccActBezVisible := TRUE;
+                 AccSourVisible := TRUE;
+                 AccTermVisible := TRUE;
+                 IF GrSetup2."GE/EmplInfo ComeOrig Inactive" THEN BEGIN
+                   ComOrigVisible := FALSE;
+                   ComOrigBezVisible := FALSE;
+                 END;
+                 IF GrSetup2."GE/EmplInfo ComeAct Inactive" THEN BEGIN
+                   ComActVisible := FALSE;
+                   ComActBezVisible := FALSE;
+                   ComTarVisible := FALSE;
+                   ComTarBezVisible := FALSE;
+                 END;
+                 IF GrSetup2."GE/EmplInfo ComeRef Inactive" THEN BEGIN
+                   ComSourVisible := FALSE;
+                   ComTermVisible := FALSE;
+                 END;
+                 IF GrSetup2."GE/EmplInfo LeaveOrig Inactive" THEN BEGIN
+                   LeaOrigVisible := FALSE;
+                   LeaOrigBezVisible := FALSE;
+                 END;
+                 IF GrSetup2."GE/EmplInfo LeaveAct Inactive" THEN BEGIN
+                   LeaActVisible := FALSE;
+                   LeaActBezVisible := FALSE;
+                   LeaTarVisible := FALSE;
+                   LeaTarBezVisible := FALSE;
+                 END;
+                 IF GrSetup2."GE/EmplInfo LeaveRef Inactive" THEN BEGIN
+                   LeaSourVisible := FALSE;
+                   LeaTermVisible := FALSE;
+                 END;
+                 IF GrSetup2."GE/EmplInfo ErrOrig Inactive" THEN BEGIN
+                   ErrOrigVisible := FALSE;
+                   DieOrigBezVisible := FALSE;
+                 END;
+                 IF GrSetup2."GE/EmplInfo ErrRef Inactive" THEN BEGIN
+                   ErrActVisible := FALSE;
+                   DieIstBezVisible := FALSE;
+                   DieHerkVisible := FALSE;
+                   DieTermVisible := FALSE;
+                 END;
+                 IF GrSetup2."GE/EmplInfo DeptOrig Inactive" THEN BEGIN
+                   DeptOrigVisible := FALSE;
+                   DeptOrigBezVisible := FALSE;
+                 END;
+                 IF GrSetup2."GE/EmplInfo DeptRef Inactive" THEN BEGIN
+                   DeptActVisible := FALSE;
+                   DeptActBezVisible := FALSE;
+                   DeptSourVisible := FALSE;
+                   DeptTermVisible := FALSE;
+                 END;
+                 IF GrSetup2."GE/EmplInfo DeptEntry Inactive" THEN BEGIN
+                   DeptInpVisible := FALSE;
+                 END;
+                 IF GrSetup2."GE/EmplInfo BreOrig Inactive" THEN BEGIN
+                   BreOrigVisible := FALSE;
+                   BreOrigBezVisible := FALSE;
+                 END;
+                 IF GrSetup2."GE/EmplInfo BreRef Inactive" THEN BEGIN
+                   BreActVisible := FALSE;
+                   BreActBezVisible := FALSE;
+                   BreSourVisible := FALSE;
+                   BreTermVisible := FALSE;
+                 END;
+                 IF GrSetup2."GE/EmplInfo AccOrig Inactive" THEN BEGIN
+                   AccOrigVisible := FALSE;
+                   AccOrigBezVisible := FALSE;
+                 END;
+                 IF GrSetup2."GE/EmplInfo AccRef Inactive" THEN BEGIN
+                   AccActVisible := FALSE;
+                   AccActBezVisible := FALSE;
+                   AccSourVisible := FALSE;
+                   AccTermVisible := FALSE;
+                 END;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       "Absent DayHideValue" := FALSE;
+                       BalanceHideValue := FALSE;
+                       "Value Car. Fwd.HideValue" := FALSE;
+                       "Absent TimeHideValue" := FALSE;
+                       OvertimeHideValue := FALSE;
+                       PresentHideValue := FALSE;
+                       TargetTimeHideValue := FALSE;
+                       CurrentDateOnFormat;
+                       WeekdayOnFormat;
+                       TargetTimeOnFormat;
+                       PresentOnFormat;
+                       OvertimeOnFormat;
+                       AbsentTimeOnFormat;
+                       ValueCarFwdOnFormat;
+                       BalanceOnFormat;
+                       AbsentDayOnFormat;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Tagesdatum;
+                           ENU=Current Date];
+                SourceExpr="Current Date";
+                ImplicitType=Date }
+
+    { 70  ;2   ;Field     ;
+                CaptionML=[DEU=Wochentag;
+                           ENU=Weekday];
+                SourceExpr=Weekday;
+                ImplicitType=Text30 }
+
+    { 4   ;2   ;Field     ;
+                Name=KomOrig;
+                CaptionML=[DEU=KomOrig.;
+                           ENU=Coming Clocking Original];
+                SourceExpr="Coming Clocking Original";
+                Visible=ComOrigVisible;
+                ImplicitType=Time }
+
+    { 6   ;2   ;Field     ;
+                Name=KomOrigBez;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Coming Ref. Original";
+                Visible=ComOrigBezVisible;
+                ImplicitType=Code1 }
+
+    { 8   ;2   ;Field     ;
+                Name=KomIst;
+                CaptionML=[DEU=KomIst;
+                           ENU=Coming Clocking Actual];
+                SourceExpr="Coming Clocking Actual";
+                Visible=ComActVisible;
+                ImplicitType=Time }
+
+    { 10  ;2   ;Field     ;
+                Name=KomIstBez;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Coming Ref. Actual";
+                Visible=ComActBezVisible;
+                ImplicitType=Code1 }
+
+    { 12  ;2   ;Field     ;
+                Name=KomSoll;
+                CaptionML=[DEU=KomSoll;
+                           ENU=Coming Clocking Target];
+                SourceExpr="Coming Clocking Target";
+                Visible=ComTarVisible;
+                ImplicitType=Time }
+
+    { 14  ;2   ;Field     ;
+                Name=KomSollBez;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Coming Ref. Target";
+                Visible=ComTarBezVisible;
+                ImplicitType=Code1 }
+
+    { 16  ;2   ;Field     ;
+                Name=KomHerk;
+                CaptionML=[DEU=Herkunft;
+                           ENU=Source];
+                SourceExpr="Coming Source";
+                Visible=ComSourVisible;
+                ImplicitType=Option }
+
+    { 18  ;2   ;Field     ;
+                Name=KomTerm;
+                CaptionML=[DEU=Terminal;
+                           ENU=Terminal];
+                SourceExpr="Coming Terminal No.";
+                Visible=ComTermVisible;
+                ImplicitType=Code10 }
+
+    { 20  ;2   ;Field     ;
+                Name=GehOrig;
+                CaptionML=[DEU=GehOrig;
+                           ENU=Leaving Clocking Original];
+                SourceExpr="Leaving Clocking Original";
+                Visible=LeaOrigVisible;
+                ImplicitType=Time }
+
+    { 22  ;2   ;Field     ;
+                Name=GehOrigBez;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Leaving Ref. Original";
+                Visible=LeaOrigBezVisible;
+                ImplicitType=Code1 }
+
+    { 24  ;2   ;Field     ;
+                Name=GehIst;
+                CaptionML=[DEU=GehIst;
+                           ENU=Leaving Clocking Actual];
+                SourceExpr="Leaving Clocking Actual";
+                Visible=LeaActVisible;
+                ImplicitType=Time }
+
+    { 26  ;2   ;Field     ;
+                Name=GehIstBez;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Leaving Ref. Actual";
+                Visible=LeaActBezVisible;
+                ImplicitType=Code1 }
+
+    { 28  ;2   ;Field     ;
+                Name=GehSoll;
+                CaptionML=[DEU=GehSoll;
+                           ENU=Leaving Clocking Target];
+                SourceExpr="Leaving Clocking Target";
+                Visible=LeaTarVisible;
+                ImplicitType=Time }
+
+    { 30  ;2   ;Field     ;
+                Name=GehSollBez;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Leaving Ref. Target";
+                Visible=LeaTarBezVisible;
+                ImplicitType=Code1 }
+
+    { 32  ;2   ;Field     ;
+                Name=GehHerk;
+                CaptionML=[DEU=Herkunft;
+                           ENU=Source];
+                SourceExpr="Leaving Source";
+                Visible=LeaSourVisible;
+                ImplicitType=Option }
+
+    { 34  ;2   ;Field     ;
+                Name=GehTerm;
+                CaptionML=[DEU=Terminal;
+                           ENU=Terminal];
+                SourceExpr="Leaving Terminal No.";
+                Visible=LeaTermVisible;
+                ImplicitType=Code10 }
+
+    { 36  ;2   ;Field     ;
+                Name=DieOrig;
+                CaptionML=[DEU=DieOrig.;
+                           ENU=Errand Clocking Original];
+                SourceExpr="Errand Clocking Original";
+                Visible=ErrOrigVisible;
+                ImplicitType=Time }
+
+    { 38  ;2   ;Field     ;
+                Name=DieOrigBez;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Errand Ref. Original";
+                Visible=DieOrigBezVisible;
+                ImplicitType=Code1 }
+
+    { 40  ;2   ;Field     ;
+                Name=DieIst;
+                CaptionML=[DEU=DieIst;
+                           ENU=Errand Clocking Actual];
+                SourceExpr="Errand Clocking Actual";
+                Visible=ErrActVisible;
+                ImplicitType=Time }
+
+    { 42  ;2   ;Field     ;
+                Name=DieIstBez;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Errand Ref. Actual";
+                Visible=DieIstBezVisible;
+                ImplicitType=Code1 }
+
+    { 44  ;2   ;Field     ;
+                Name=DieHerk;
+                CaptionML=[DEU=Herkunft;
+                           ENU=Source];
+                SourceExpr="Errand Source";
+                Visible=DieHerkVisible;
+                ImplicitType=Option }
+
+    { 46  ;2   ;Field     ;
+                Name=DieTerm;
+                CaptionML=[DEU=Terminal;
+                           ENU=Terminal];
+                SourceExpr="Errand Terminal No.";
+                Visible=DieTermVisible;
+                ImplicitType=Code10 }
+
+    { 48  ;2   ;Field     ;
+                Name=KostOrig;
+                CaptionML=[DEU=Kost-Buchung;
+                           ENU=Department Clocking Original];
+                SourceExpr="Department Clocking Original";
+                Visible=DeptOrigVisible;
+                ImplicitType=Time }
+
+    { 50  ;2   ;Field     ;
+                Name=KostOrigBez;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Department Ref. Original";
+                Visible=DeptOrigBezVisible;
+                ImplicitType=Code1 }
+
+    { 52  ;2   ;Field     ;
+                Name=KostIst;
+                CaptionML=[DEU=KostIst;
+                           ENU=Department Clocking Actual];
+                SourceExpr="Department Clocking Actual";
+                Visible=DeptActVisible;
+                ImplicitType=Time }
+
+    { 54  ;2   ;Field     ;
+                Name=KostIstBez;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Department Ref. Actual";
+                Visible=DeptActBezVisible;
+                ImplicitType=Code1 }
+
+    { 56  ;2   ;Field     ;
+                Name=KostHerk;
+                CaptionML=[DEU=Herkunft;
+                           ENU=Source];
+                SourceExpr="Department Source";
+                Visible=DeptSourVisible;
+                ImplicitType=Option }
+
+    { 58  ;2   ;Field     ;
+                Name=KostTerm;
+                CaptionML=[DEU=Terminal;
+                           ENU=Terminal];
+                SourceExpr="Department Terminal No.";
+                Visible=DeptTermVisible;
+                ImplicitType=Code10 }
+
+    { 60  ;2   ;Field     ;
+                Name=KostEing;
+                CaptionML=[DEU=KostEing;
+                           ENU=Department Entry];
+                SourceExpr="Department Entry";
+                Visible=DeptInpVisible;
+                ImplicitType=Code10 }
+
+    { 62  ;2   ;Field     ;
+                Name=PauOrig;
+                CaptionML=[DEU=PauOrig.;
+                           ENU=Break Clocking Original];
+                SourceExpr="Break Clocking Original";
+                Visible=BreOrigVisible;
+                ImplicitType=Time }
+
+    { 64  ;2   ;Field     ;
+                Name=PauOrigBez;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Break Ref. Original";
+                Visible=BreOrigBezVisible;
+                ImplicitType=Code1 }
+
+    { 66  ;2   ;Field     ;
+                Name=PauIst;
+                CaptionML=[DEU=PauIst;
+                           ENU=Break Clocking Actual];
+                SourceExpr="Break Clocking Actual";
+                Visible=BreActVisible;
+                ImplicitType=Time }
+
+    { 68  ;2   ;Field     ;
+                Name=PauIstBez;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Break Ref. Actual";
+                Visible=BreActBezVisible;
+                ImplicitType=Code1 }
+
+    { 74  ;2   ;Field     ;
+                Name=PauHerk;
+                CaptionML=[DEU=Herkunft;
+                           ENU=Source];
+                SourceExpr="Break Source";
+                Visible=BreSourVisible;
+                ImplicitType=Option }
+
+    { 76  ;2   ;Field     ;
+                Name=PauTerm;
+                CaptionML=[DEU=Terminal;
+                           ENU=Terminal];
+                SourceExpr="Break Terminal No.";
+                Visible=BreTermVisible;
+                ImplicitType=Code10 }
+
+    { 78  ;2   ;Field     ;
+                Name=ZugOrig;
+                CaptionML=[DEU=ZugOrig.;
+                           ENU=Access Clocking Original];
+                SourceExpr="Access Clocking Original";
+                Visible=AccOrigVisible;
+                ImplicitType=Time }
+
+    { 80  ;2   ;Field     ;
+                Name=ZugOrigBez;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Access Ref. Original";
+                Visible=AccOrigBezVisible;
+                ImplicitType=Code1 }
+
+    { 82  ;2   ;Field     ;
+                Name=ZugIst;
+                CaptionML=[DEU=ZugIst;
+                           ENU=Access Clocking Actual];
+                SourceExpr="Access Clocking Actual";
+                Visible=AccActVisible;
+                ImplicitType=Time }
+
+    { 84  ;2   ;Field     ;
+                Name=ZugIstBez;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Access Ref. Actual";
+                Visible=AccActBezVisible;
+                ImplicitType=Code1 }
+
+    { 86  ;2   ;Field     ;
+                Name=ZugHerk;
+                CaptionML=[DEU=Herkunft;
+                           ENU=Source];
+                SourceExpr="Access Source";
+                Visible=AccSourVisible;
+                ImplicitType=Option }
+
+    { 88  ;2   ;Field     ;
+                Name=ZugTerm;
+                CaptionML=[DEU=Terminal;
+                           ENU=Terminal];
+                SourceExpr="Access Terminal No.";
+                Visible=AccTermVisible;
+                ImplicitType=Code10 }
+
+    { 90  ;2   ;Field     ;
+                CaptionML=[DEU=Sollzeit;
+                           ENU=Target Time];
+                BlankZero=Yes;
+                SourceExpr="Target Time";
+                HideValue="TargetTimeHideValue";
+                ImplicitType=Decimal }
+
+    { 92  ;2   ;Field     ;
+                CaptionML=[DEU=Anwesend;
+                           ENU=Present];
+                BlankZero=Yes;
+                SourceExpr=Present;
+                HideValue=PresentHideValue;
+                ImplicitType=Decimal }
+
+    { 94  ;2   ;Field     ;
+                CaptionML=[DEU=Mehrarbeit;
+                           ENU=Overtime];
+                BlankZero=Yes;
+                SourceExpr=Overtime;
+                HideValue=OvertimeHideValue;
+                ImplicitType=Decimal }
+
+    { 96  ;2   ;Field     ;
+                CaptionML=[DEU=Fehlzeit;
+                           ENU=Absent Time];
+                BlankZero=Yes;
+                SourceExpr="Absent Time";
+                HideValue="Absent TimeHideValue";
+                ImplicitType=Decimal }
+
+    { 98  ;2   ;Field     ;
+                CaptionML=[DEU=Vortrag;
+                           ENU=Value Car. Fwd.];
+                BlankZero=Yes;
+                SourceExpr="Value Car. Fwd.";
+                HideValue="Value Car. Fwd.HideValue";
+                ImplicitType=Decimal }
+
+    { 100 ;2   ;Field     ;
+                CaptionML=[DEU=Saldo;
+                           ENU=Balance];
+                BlankZero=Yes;
+                SourceExpr=Balance;
+                HideValue=BalanceHideValue;
+                ImplicitType=Decimal }
+
+    { 102 ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag;
+                           ENU=Absent Day];
+                SourceExpr="Absent Day";
+                HideValue="Absent DayHideValue";
+                ImplicitType=Text10 }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500000 : Codeunit 5056250;
+      GrSetup@1113500001 : Record 5056250;
+      GrSetup2@1113500002 : Record 5056318;
+      GrTimeAcc@1113500003 : Record 5056290;
+      GrCalendar@1113500004 : Record 5056322;
+      GtFilterTarTime@1113500005 : Code[10];
+      GtFilterPresent@1113500006 : Code[10];
+      GtFilterOvertime@1113500007 : Code[10];
+      GtFilterMissTime@1113500008 : Code[10];
+      GtFilterCarFwd@1113500009 : Code[10];
+      GtFilterBal@1113500010 : Code[10];
+      GtFilterAbsDay@1113500011 : Code[10];
+      ComOrigVisible@1113500012 : Boolean INDATASET;
+      ComOrigBezVisible@1113500013 : Boolean INDATASET;
+      ComActVisible@1113500014 : Boolean INDATASET;
+      ComActBezVisible@1113500015 : Boolean INDATASET;
+      ComTarVisible@1113500016 : Boolean INDATASET;
+      ComTarBezVisible@1113500017 : Boolean INDATASET;
+      ComSourVisible@1113500018 : Boolean INDATASET;
+      ComTermVisible@1113500019 : Boolean INDATASET;
+      LeaOrigVisible@1113500020 : Boolean INDATASET;
+      LeaOrigBezVisible@1113500021 : Boolean INDATASET;
+      LeaActVisible@1113500022 : Boolean INDATASET;
+      LeaActBezVisible@1113500023 : Boolean INDATASET;
+      LeaTarVisible@1113500024 : Boolean INDATASET;
+      LeaTarBezVisible@1113500025 : Boolean INDATASET;
+      LeaSourVisible@1113500026 : Boolean INDATASET;
+      LeaTermVisible@1113500027 : Boolean INDATASET;
+      ErrOrigVisible@1113500028 : Boolean INDATASET;
+      DieOrigBezVisible@1113500029 : Boolean INDATASET;
+      ErrActVisible@1113500030 : Boolean INDATASET;
+      DieIstBezVisible@1113500031 : Boolean INDATASET;
+      DieHerkVisible@1113500032 : Boolean INDATASET;
+      DieTermVisible@1113500033 : Boolean INDATASET;
+      DeptOrigVisible@1113500034 : Boolean INDATASET;
+      DeptOrigBezVisible@1113500035 : Boolean INDATASET;
+      DeptActVisible@1113500036 : Boolean INDATASET;
+      DeptActBezVisible@1113500037 : Boolean INDATASET;
+      DeptSourVisible@1113500038 : Boolean INDATASET;
+      DeptTermVisible@1113500039 : Boolean INDATASET;
+      DeptInpVisible@1113500040 : Boolean INDATASET;
+      BreOrigVisible@1113500041 : Boolean INDATASET;
+      BreOrigBezVisible@1113500042 : Boolean INDATASET;
+      BreActVisible@1113500043 : Boolean INDATASET;
+      BreActBezVisible@1113500044 : Boolean INDATASET;
+      BreSourVisible@1113500045 : Boolean INDATASET;
+      BreTermVisible@1113500046 : Boolean INDATASET;
+      AccOrigVisible@1113500047 : Boolean INDATASET;
+      AccOrigBezVisible@1113500048 : Boolean INDATASET;
+      AccActVisible@1113500049 : Boolean INDATASET;
+      AccActBezVisible@1113500050 : Boolean INDATASET;
+      AccSourVisible@1113500051 : Boolean INDATASET;
+      AccTermVisible@1113500052 : Boolean INDATASET;
+      TargetTimeHideValue@1113500054 : Boolean INDATASET;
+      PresentHideValue@1113500055 : Boolean INDATASET;
+      OvertimeHideValue@1113500056 : Boolean INDATASET;
+      "Absent TimeHideValue"@1113500057 : Boolean INDATASET;
+      "Value Car. Fwd.HideValue"@1113500058 : Boolean INDATASET;
+      BalanceHideValue@1113500059 : Boolean INDATASET;
+      "Absent DayHideValue"@1113500060 : Boolean INDATASET;
+
+    LOCAL PROCEDURE CurrentDateOnFormat@1113500013();
+    BEGIN
+      IF Weekday <> '' THEN BEGIN
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 1 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Monday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 2 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Tuesday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 3 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Wednesday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 4 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Thursday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 5 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Friday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 6 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Saturday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 7 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Sunday Working Day" THEN;
+          END;
+        END;
+        GrCalendar.RESET;
+        GrCalendar.SETRANGE(GrCalendar."State No.",GrSetup."GE/State No.");
+        GrCalendar.SETRANGE(GrCalendar."Current Date","Current Date");
+        IF GrCalendar.FIND('-') THEN BEGIN
+          IF GrCalendar."TA No. Public Holiday" <> '' THEN BEGIN
+            IF GrTimeAcc.GET(GrCalendar."TA No. Public Holiday") THEN BEGIN
+              IF (GrTimeAcc."Class (General)" = GrTimeAcc."Class (General)"::"Public Holiday") AND
+                 (GrTimeAcc."Pre-Pub. Holiday no Output EP" = FALSE) THEN;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE WeekdayOnFormat@1113500014();
+    BEGIN
+      IF Weekday <> '' THEN BEGIN
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 1 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Monday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 2 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Tuesday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 3 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Wednesday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 4 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Thursday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 5 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Friday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 6 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Saturday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 7 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Sunday Working Day" THEN;
+          END;
+        END;
+        GrCalendar.RESET;
+        GrCalendar.SETRANGE(GrCalendar."State No.",GrSetup."GE/State No.");
+        GrCalendar.SETRANGE(GrCalendar."Current Date","Current Date");
+        IF GrCalendar.FIND('-') THEN BEGIN
+          IF GrCalendar."TA No. Public Holiday" <> '' THEN BEGIN
+            IF GrTimeAcc.GET(GrCalendar."TA No. Public Holiday") THEN BEGIN
+              IF (GrTimeAcc."Class (General)" = GrTimeAcc."Class (General)"::"Public Holiday") AND
+                 (GrTimeAcc."Pre-Pub. Holiday no Output EP" = FALSE) THEN;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE TargetTimeOnFormat@1113500015();
+    BEGIN
+      IF "Line No." > 1 THEN BEGIN
+        TargetTimeHideValue := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE PresentOnFormat@1113500016();
+    BEGIN
+      IF "Line No." > 1 THEN BEGIN
+        PresentHideValue := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE OvertimeOnFormat@1113500017();
+    BEGIN
+      IF "Line No." > 1 THEN BEGIN
+        OvertimeHideValue := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE AbsentTimeOnFormat@1113500018();
+    BEGIN
+      IF "Line No." > 1 THEN BEGIN
+        "Absent TimeHideValue" := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE ValueCarFwdOnFormat@1113500019();
+    BEGIN
+      IF "Line No." > 1 THEN BEGIN
+        "Value Car. Fwd.HideValue" := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE BalanceOnFormat@1113500020();
+    BEGIN
+      IF "Line No." > 1 THEN BEGIN
+        BalanceHideValue := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE AbsentDayOnFormat@1113500021();
+    BEGIN
+      IF "Line No." > 1 THEN BEGIN
+        "Absent DayHideValue" := TRUE;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

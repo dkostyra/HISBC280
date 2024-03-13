@@ -1,0 +1,1637 @@
+OBJECT MenuSuite 1062 ES Dept - Easy Security
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.02.17;
+    Time=12:00:00;
+    Version List=ES1.41.29;
+  }
+  PROPERTIES
+  {
+  }
+  MENUNODES
+  {
+    { Menu           ;[{3F05AB72-7514-478E-B144-55CA089892D0}] ;Name=Easy Security;
+                                                                CaptionML=[DEU=Easy Security;
+                                                                           ENU=Easy Security];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                ParentNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                Image=8;
+                                                                IsShortcut=No;
+                                                                Visible=Yes;
+                                                                Enabled=Yes;
+                                                                NextNodeID=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                FirstChild=[{151E1AB2-4638-4854-95B7-8A13A43C5B08}] }
+    { MenuGroup      ;[{151E1AB2-4638-4854-95B7-8A13A43C5B08}] ;Name=Roles and Logins;
+                                                                CaptionML=[DEU=Anmeldungen und Zugriffsrechte;
+                                                                           ENU=Logins and Permissions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                ParentNodeID=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{704F041C-5038-4840-A67E-E08E882D2DF4}];
+                                                                FirstChild=[{1E2A0261-2776-4F53-A139-98C6F6D3E6F5}] }
+    { MenuItem       ;[{16BDA14F-9C1E-4DCF-95D3-14ABC1F0F571}] ;Name=Role Details;
+                                                                CaptionML=[DEU=Zugriffsrechts„tze;
+                                                                           ENU=Permission Sets];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123505;
+                                                                ParentNodeID=[{151E1AB2-4638-4854-95B7-8A13A43C5B08}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{741CDBC6-3171-41C7-9AEE-A046D99FF00A}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{DB4D54CF-D82B-443B-8CA0-3D860096A5AB}] ;Name=Recordings;
+                                                                CaptionML=[DEU=Aufzeichnungen;
+                                                                           ENU=Recordings];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123652;
+                                                                ParentNodeID=[{151E1AB2-4638-4854-95B7-8A13A43C5B08}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{072DDBC3-0E17-4427-BA02-5ECEB11884B9}];
+                                                                DepartmentCategory=Lists }
+    { MenuGroup      ;[{314A63D6-71DD-4A1C-996F-2A9FE74E17B7}] ;Name=Setup;
+                                                                CaptionML=[DEU=Einrichtung;
+                                                                           ENU=Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                ParentNodeID=[{151E1AB2-4638-4854-95B7-8A13A43C5B08}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                FirstChild=[{1905290B-7634-44E4-AC02-9A0D585A910F}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{1905290B-7634-44E4-AC02-9A0D585A910F}] ;Name=Security Setup;
+                                                                CaptionML=[DEU=Sicherheitseinrichtung;
+                                                                           ENU=Security Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123521;
+                                                                ParentNodeID=[{314A63D6-71DD-4A1C-996F-2A9FE74E17B7}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{540F05A0-6CA1-419D-BB9A-A8480D74FDBB}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{1E2A0261-2776-4F53-A139-98C6F6D3E6F5}] ;Name=Logins;
+                                                                CaptionML=[DEU=Anmeldungen;
+                                                                           ENU=Logins];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123530;
+                                                                ParentNodeID=[{151E1AB2-4638-4854-95B7-8A13A43C5B08}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{16BDA14F-9C1E-4DCF-95D3-14ABC1F0F571}];
+                                                                DepartmentCategory=Lists }
+    { MenuGroup      ;[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}] ;Name=Live;
+                                                                CaptionML=[DEU=Live;
+                                                                           ENU=Live];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                ParentNodeID=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                FirstChild=[{2D6842F8-2F15-4C11-958D-38A85BBC80C2}] }
+    { MenuItem       ;[{FAF80BFB-3B9E-4BCD-BA61-64B90D2F4321}] ;Name=Live Roles;
+                                                                CaptionML=[DEU=Live Zugriffsrechts„tze;
+                                                                           ENU=Live Permission Sets];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123537;
+                                                                ParentNodeID=[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{48AED709-5787-45FB-B7CB-7AF8AF37E34C}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{2D6842F8-2F15-4C11-958D-38A85BBC80C2}] ;Name=Live Windows Logins;
+                                                                CaptionML=[DEU=Live Benutzer;
+                                                                           ENU=Live Users];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123541;
+                                                                ParentNodeID=[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{FAF80BFB-3B9E-4BCD-BA61-64B90D2F4321}];
+                                                                DepartmentCategory=Lists }
+    { MenuGroup      ;[{C598A81B-F302-4EC7-841A-CA87E160048A}] ;Name=Details;
+                                                                CaptionML=[DEU=Details;
+                                                                           ENU=Details];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                ParentNodeID=[{151E1AB2-4638-4854-95B7-8A13A43C5B08}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{2FCBF790-DEEB-43B7-8EBF-5E2F9B9389A1}];
+                                                                FirstChild=[{E5639918-033E-4637-9A15-1F0BCD1E0064}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{E5639918-033E-4637-9A15-1F0BCD1E0064}] ;Name=Users;
+                                                                CaptionML=[DEU=Benutzer;
+                                                                           ENU=Users];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123503;
+                                                                ParentNodeID=[{C598A81B-F302-4EC7-841A-CA87E160048A}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{3D067973-CF21-4938-912C-4DE4D3F8BA45}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{741CDBC6-3171-41C7-9AEE-A046D99FF00A}] ;Name=Role Groups;
+                                                                CaptionML=[DEU=Zugriffsrechtgruppen;
+                                                                           ENU=Permission Groups];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123532;
+                                                                ParentNodeID=[{151E1AB2-4638-4854-95B7-8A13A43C5B08}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{1C07DA28-E055-4698-A1D7-DCACA38BFF9A}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{1C07DA28-E055-4698-A1D7-DCACA38BFF9A}] ;Name=Company Groups;
+                                                                CaptionML=[DEU=Mandantengruppen;
+                                                                           ENU=Company Groups];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123535;
+                                                                ParentNodeID=[{151E1AB2-4638-4854-95B7-8A13A43C5B08}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{A253AEEF-A98B-43AB-BFD5-CBDD60197A34}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{BEFFAC12-4C61-4322-B25C-B36A87EC002B}] ;Name=Limited Access Objects;
+                                                                CaptionML=[DEU=Objekteigenschaften;
+                                                                           ENU=Object Properties];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123522;
+                                                                ParentNodeID=[{314A63D6-71DD-4A1C-996F-2A9FE74E17B7}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{9B98A15F-28D7-48C9-A490-A8E2DD538895}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{C6D5A9F2-793A-4EDC-9DD4-1F541E8B8A5F}] ;Name=Windows Login Mapping;
+                                                                CaptionML=[DEU=Benutzer Anmeldung Zuordnungen;
+                                                                           ENU=User Mapping];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123534;
+                                                                ParentNodeID=[{314A63D6-71DD-4A1C-996F-2A9FE74E17B7}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{D26A3861-647E-4C04-AB4D-767613AC2684}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{DD2CB00C-CDFF-423F-AF6F-2BA4D2D82869}] ;Name=Live Companies;
+                                                                CaptionML=[DEU=Live Mandanten;
+                                                                           ENU=Live Companies];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123550;
+                                                                ParentNodeID=[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{68263950-571E-48C7-97B3-6DAA46EE84C5}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{48C3BADC-BAC9-4988-A749-6220162D866E}] ;Name=Sessions;
+                                                                CaptionML=[DEU=Sitzungen;
+                                                                           ENU=Sessions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123551;
+                                                                ParentNodeID=[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{07439047-342F-4BEC-99B8-A738330C580D}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{0D9430AD-F70A-45E5-86A9-5B7FE8605610}] ;Name=License Permissions;
+                                                                CaptionML=[DEU=Lizenz Zugriffsrechte;
+                                                                           ENU=License Permissions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123554;
+                                                                ParentNodeID=[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{7D27845D-978F-4EE4-BC7C-A004C7950D9B}];
+                                                                DepartmentCategory=Lists }
+    {                ;[{3F1D5EE3-5D38-4692-AC2F-E43C299726CF}] ;NextNodeID=[{3F05AB72-7514-478E-B144-55CA089892D0}] }
+    { MenuItem       ;[{3D067973-CF21-4938-912C-4DE4D3F8BA45}] ;Name=Objects;
+                                                                CaptionML=[DEU=Objekte;
+                                                                           ENU=Objects];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123508;
+                                                                ParentNodeID=[{C598A81B-F302-4EC7-841A-CA87E160048A}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{987D8268-5B8A-4E66-8FDA-AC98BFCEAFE3}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{987D8268-5B8A-4E66-8FDA-AC98BFCEAFE3}] ;Name=ObjectInfos;
+                                                                CaptionML=[DEU=Objektinformationen;
+                                                                           ENU=Object Informations];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123509;
+                                                                ParentNodeID=[{C598A81B-F302-4EC7-841A-CA87E160048A}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{F1BC36CB-728D-435B-B9B7-5CF8C90D05F8}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{CE212D82-0CEE-492F-999C-D2466C458AA7}] ;Name=Live Objects;
+                                                                CaptionML=[DEU=Live Objekte;
+                                                                           ENU=Live Objects];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123563;
+                                                                ParentNodeID=[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{6A3C31EB-DB45-4B91-B008-C059C16C44D4}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{6A3C31EB-DB45-4B91-B008-C059C16C44D4}] ;Name=Live Object Informations;
+                                                                CaptionML=[DEU=Live Objektinformationen;
+                                                                           ENU=Live Object Informations];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123564;
+                                                                ParentNodeID=[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{DD2CB00C-CDFF-423F-AF6F-2BA4D2D82869}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{F1BC36CB-728D-435B-B9B7-5CF8C90D05F8}] ;Name=Companies;
+                                                                CaptionML=[DEU=Mandanten;
+                                                                           ENU=Companies];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123507;
+                                                                ParentNodeID=[{C598A81B-F302-4EC7-841A-CA87E160048A}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{0E1CDE67-D430-4182-936B-C76D999515F2}];
+                                                                DepartmentCategory=Lists }
+    { MenuGroup      ;[{2FCBF790-DEEB-43B7-8EBF-5E2F9B9389A1}] ;Name=Where-used;
+                                                                CaptionML=[DEU=Verwendung;
+                                                                           ENU=Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                ParentNodeID=[{151E1AB2-4638-4854-95B7-8A13A43C5B08}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{314A63D6-71DD-4A1C-996F-2A9FE74E17B7}];
+                                                                FirstChild=[{8F0AB7AD-BE5B-4A22-9A9C-BACB4DE02207}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{FCCA7CA9-245E-4C07-9ECC-A3E5EB676B35}] ;Name=Restore Points;
+                                                                CaptionML=[DEU=Wiederherstellungspunkte;
+                                                                           ENU=Restore Points];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123523;
+                                                                ParentNodeID=[{151E1AB2-4638-4854-95B7-8A13A43C5B08}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{C598A81B-F302-4EC7-841A-CA87E160048A}];
+                                                                DepartmentCategory=History }
+    { MenuItem       ;[{8F0AB7AD-BE5B-4A22-9A9C-BACB4DE02207}] ;Name=Object Where-used;
+                                                                CaptionML=[DEU=Objekt Verwendung;
+                                                                           ENU=Object Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123562;
+                                                                ParentNodeID=[{2FCBF790-DEEB-43B7-8EBF-5E2F9B9389A1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{80A412A9-57FE-4F18-8336-98A4A1082DDE}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{80A412A9-57FE-4F18-8336-98A4A1082DDE}] ;Name=Role Where-used;
+                                                                CaptionML=[DEU=Zugriffsrechtsatzverwendung;
+                                                                           ENU=Permission Set Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123565;
+                                                                ParentNodeID=[{2FCBF790-DEEB-43B7-8EBF-5E2F9B9389A1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{BB603AEF-2801-47B5-BF41-9EF7CF51DFEC}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{BB603AEF-2801-47B5-BF41-9EF7CF51DFEC}] ;Name=Company Where-used;
+                                                                CaptionML=[DEU=Mandant Verwendung;
+                                                                           ENU=Company Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123566;
+                                                                ParentNodeID=[{2FCBF790-DEEB-43B7-8EBF-5E2F9B9389A1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{63F8C743-D948-4037-8733-01C556510B5B}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{68263950-571E-48C7-97B3-6DAA46EE84C5}] ;Name=Live Relations;
+                                                                CaptionML=[DEU=Live Relationen;
+                                                                           ENU=Live Relations];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123603;
+                                                                ParentNodeID=[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{3651D449-AE72-4C64-AE02-E6096FFBCAC0}];
+                                                                DepartmentCategory=Lists }
+    { MenuGroup      ;[{9C97DF54-9F48-40FA-809D-78CB1CC5634F}] ;Name=Setup;
+                                                                CaptionML=[DEU=Einrichtung;
+                                                                           ENU=Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                ParentNodeID=[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{CDE4AFE3-FF9B-4AE6-85A1-5716776817A1}];
+                                                                FirstChild=[{7853A08A-5320-4B9A-8456-FF91BAB001EA}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{7853A08A-5320-4B9A-8456-FF91BAB001EA}] ;Name=Import Live Source Code;
+                                                                CaptionML=[DEU=Live Quellcode importieren;
+                                                                           ENU=Import Live Source Code];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123602;
+                                                                ParentNodeID=[{9C97DF54-9F48-40FA-809D-78CB1CC5634F}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{0E1CDE67-D430-4182-936B-C76D999515F2}] ;Name=Role Details;
+                                                                CaptionML=[DEU=Zugriffsrechtsatzdetails;
+                                                                           ENU=Permission Set Details];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123654;
+                                                                ParentNodeID=[{C598A81B-F302-4EC7-841A-CA87E160048A}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{B4E1195C-2E31-491E-BCD6-817234F4C791}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{072DDBC3-0E17-4427-BA02-5ECEB11884B9}] ;Name=Publish Permissions;
+                                                                CaptionML=[DEU=Zugriffsrechte ver”ffentlichen;
+                                                                           ENU=Publish Permissions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123568;
+                                                                ParentNodeID=[{151E1AB2-4638-4854-95B7-8A13A43C5B08}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{4692D6F0-57CD-45B0-AB9F-600FDB04870C}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{4692D6F0-57CD-45B0-AB9F-600FDB04870C}] ;Name=Update Summary Permissions;
+                                                                CaptionML=[DEU=Summenzugriffsrechte aktualisieren;
+                                                                           ENU=Update Summary Permissions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123573;
+                                                                ParentNodeID=[{151E1AB2-4638-4854-95B7-8A13A43C5B08}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{86D11441-AB67-4753-98C1-843A3AF8FC44}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{540F05A0-6CA1-419D-BB9A-A8480D74FDBB}] ;Name=Login Setup;
+                                                                CaptionML=[DEU=Anmeldung Einrichtung;
+                                                                           ENU=Login Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123574;
+                                                                ParentNodeID=[{314A63D6-71DD-4A1C-996F-2A9FE74E17B7}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{BEFFAC12-4C61-4322-B25C-B36A87EC002B}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{B4E1195C-2E31-491E-BCD6-817234F4C791}] ;Name=Relations;
+                                                                CaptionML=[DEU=Relationen;
+                                                                           ENU=Relations];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123601;
+                                                                ParentNodeID=[{C598A81B-F302-4EC7-841A-CA87E160048A}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{751722C6-B6A3-44A5-B346-8D70C66A71E1}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{751722C6-B6A3-44A5-B346-8D70C66A71E1}] ;Name=Variables;
+                                                                CaptionML=[DEU=Variablen;
+                                                                           ENU=Variables];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123605;
+                                                                ParentNodeID=[{C598A81B-F302-4EC7-841A-CA87E160048A}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{ED10699A-DF8F-4CA4-801E-A37BFAF5B221}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{3651D449-AE72-4C64-AE02-E6096FFBCAC0}] ;Name=Live Variables;
+                                                                CaptionML=[DEU=Live Variablen;
+                                                                           ENU=Live Variables];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123606;
+                                                                ParentNodeID=[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{48C3BADC-BAC9-4988-A749-6220162D866E}];
+                                                                DepartmentCategory=Lists }
+    { MenuGroup      ;[{704F041C-5038-4840-A67E-E08E882D2DF4}] ;Name=Field Level and Data Security;
+                                                                CaptionML=[DEU=Feldebene und Datensicherheit;
+                                                                           ENU=Field Level and Data Security];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                ParentNodeID=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}];
+                                                                FirstChild=[{1925C526-2236-40A9-AF2D-DB14D71F8216}] }
+    { MenuItem       ;[{1925C526-2236-40A9-AF2D-DB14D71F8216}] ;Name=User Security Setup;
+                                                                CaptionML=[DEU=Benutzersicherheitseinrichtung;
+                                                                           ENU=User Security Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123805;
+                                                                ParentNodeID=[{704F041C-5038-4840-A67E-E08E882D2DF4}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{5D5D6805-93FB-4104-A3BA-91E97B7F2E85}];
+                                                                DepartmentCategory=Lists }
+    { MenuGroup      ;[{3465CBC0-C07F-4F5F-8D92-5F298B82EAC3}] ;Name=Setup;
+                                                                CaptionML=[DEU=Einrichtung;
+                                                                           ENU=Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                ParentNodeID=[{704F041C-5038-4840-A67E-E08E882D2DF4}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{819329E9-1C0D-4660-927B-3D1B7144AE1D}];
+                                                                FirstChild=[{5F06005D-69F1-48AD-8B93-F4F5CF998339}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{5F06005D-69F1-48AD-8B93-F4F5CF998339}] ;Name=Field Level and Data Security Setup;
+                                                                CaptionML=[DEU=Feldebene und Datensicherheitseinrichtung;
+                                                                           ENU=Field Level and Data Security Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123801;
+                                                                ParentNodeID=[{3465CBC0-C07F-4F5F-8D92-5F298B82EAC3}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{53EF00FC-F5FC-45C4-A49E-5C3FC0A6B458}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{53EF00FC-F5FC-45C4-A49E-5C3FC0A6B458}] ;Name=Source Table Setups;
+                                                                CaptionML=[DEU=Quelltabelleneinrichtungen;
+                                                                           ENU=Source Table Setups];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123802;
+                                                                ParentNodeID=[{3465CBC0-C07F-4F5F-8D92-5F298B82EAC3}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{5886C6DB-697D-4C26-90CD-B7EFD48028A5}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{A9C0BBF1-A008-4DF0-981F-5493D721539D}] ;Name=Object Properties;
+                                                                CaptionML=[DEU=Objekteigenschaften;
+                                                                           ENU=Object Properties];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123522;
+                                                                ParentNodeID=[{3465CBC0-C07F-4F5F-8D92-5F298B82EAC3}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{24FC1BF0-283C-4899-8088-AA7505F192AD}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{DFA16E08-FC32-41EB-8F94-E6992A81CB80}] ;Name=Field Level Security Codes;
+                                                                CaptionML=[DEU=Feldebenensicherheitscodes;
+                                                                           ENU=Field Level Security Codes];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123803;
+                                                                ParentNodeID=[{704F041C-5038-4840-A67E-E08E882D2DF4}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{1749E7A7-EDE1-44F0-AFE0-D29FD3E800A9}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{1749E7A7-EDE1-44F0-AFE0-D29FD3E800A9}] ;Name=Data Security Codes;
+                                                                CaptionML=[DEU=Datensicherheitscodes;
+                                                                           ENU=Data Security Codes];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123804;
+                                                                ParentNodeID=[{704F041C-5038-4840-A67E-E08E882D2DF4}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{89333269-FB54-4B03-A7B8-517C05E6BD6D}];
+                                                                DepartmentCategory=Lists }
+    { MenuGroup      ;[{819329E9-1C0D-4660-927B-3D1B7144AE1D}] ;Name=Details;
+                                                                CaptionML=[DEU=Details;
+                                                                           ENU=Details];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                ParentNodeID=[{704F041C-5038-4840-A67E-E08E882D2DF4}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{EC996DC6-916D-4C09-BEBD-ABA46CBA4ADF}];
+                                                                FirstChild=[{0F3496B2-66EC-4759-BFAE-CD1DBA005628}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{0F3496B2-66EC-4759-BFAE-CD1DBA005628}] ;Name=Relations;
+                                                                CaptionML=[DEU=Relationen;
+                                                                           ENU=Relations];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123810;
+                                                                ParentNodeID=[{819329E9-1C0D-4660-927B-3D1B7144AE1D}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{C6868398-E2D9-4885-B791-BF743F4A4194}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{C6868398-E2D9-4885-B791-BF743F4A4194}] ;Name=Controls;
+                                                                CaptionML=[DEU=Kontrollen;
+                                                                           ENU=Controls];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123811;
+                                                                ParentNodeID=[{819329E9-1C0D-4660-927B-3D1B7144AE1D}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{0F3496B2-66EC-4759-BFAE-CD1DBA005628}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{D26A3861-647E-4C04-AB4D-767613AC2684}] ;Name=NAS Process Entries;
+                                                                CaptionML=[DEU=NAS Prozesseintr„ge;
+                                                                           ENU=NAS Process Entries];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123575;
+                                                                ParentNodeID=[{314A63D6-71DD-4A1C-996F-2A9FE74E17B7}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{ED10699A-DF8F-4CA4-801E-A37BFAF5B221}] ;Name=Trace Events;
+                                                                CaptionML=[DEU=Trace Events;
+                                                                           ENU=Trace Events];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123665;
+                                                                ParentNodeID=[{C598A81B-F302-4EC7-841A-CA87E160048A}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{72657299-66EE-4C72-87C6-DC95C0755ABD}];
+                                                                DepartmentCategory=History }
+    { MenuItem       ;[{72657299-66EE-4C72-87C6-DC95C0755ABD}] ;Name=ES Trace Clients;
+                                                                CaptionML=[DEU=Trace Clients;
+                                                                           ENU=Trace Clients];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123664;
+                                                                ParentNodeID=[{C598A81B-F302-4EC7-841A-CA87E160048A}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=History }
+    { MenuItem       ;[{A2AF30D4-66DD-474A-B801-5404DC55868A}] ;Name=NAS Process Entries;
+                                                                CaptionML=[DEU=NAS Prozesseintr„ge;
+                                                                           ENU=NAS Process Entries];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123575;
+                                                                ParentNodeID=[{3465CBC0-C07F-4F5F-8D92-5F298B82EAC3}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{5F06005D-69F1-48AD-8B93-F4F5CF998339}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{24FC1BF0-283C-4899-8088-AA7505F192AD}] ;Name=Copy Setups;
+                                                                CaptionML=[DEU=Einrichtungen kopieren;
+                                                                           ENU=Copy Setups];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123825;
+                                                                ParentNodeID=[{3465CBC0-C07F-4F5F-8D92-5F298B82EAC3}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{A2AF30D4-66DD-474A-B801-5404DC55868A}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{DDC81163-9A02-4C95-969F-366BE7F20FAF}] ;Name=Copy Data Between Companies;
+                                                                CaptionML=[DEU=Daten zwischen Mandanten kopieren;
+                                                                           ENU=Copy Data Between Companies];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123831;
+                                                                ParentNodeID=[{704F041C-5038-4840-A67E-E08E882D2DF4}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{30D75583-7D8B-4F7A-B1D7-90E6082EEE90}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{1A5FF0E4-FC31-4B4D-A661-A65579425D08}] ;Name=Dynamic Filters;
+                                                                CaptionML=[DEU=Dynamische Filter;
+                                                                           ENU=Dynamic Filters];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123832;
+                                                                ParentNodeID=[{3465CBC0-C07F-4F5F-8D92-5F298B82EAC3}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{A9C0BBF1-A008-4DF0-981F-5493D721539D}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{5D5D6805-93FB-4104-A3BA-91E97B7F2E85}] ;Name=Group Members;
+                                                                CaptionML=[DEU=Gruppenmitglieder;
+                                                                           ENU=Group Members];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123826;
+                                                                ParentNodeID=[{704F041C-5038-4840-A67E-E08E882D2DF4}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{DFA16E08-FC32-41EB-8F94-E6992A81CB80}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{5886C6DB-697D-4C26-90CD-B7EFD48028A5}] ;Name=Login Setup;
+                                                                CaptionML=[DEU=Anmeldung Einrichtung;
+                                                                           ENU=Login Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123574;
+                                                                ParentNodeID=[{3465CBC0-C07F-4F5F-8D92-5F298B82EAC3}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{1A5FF0E4-FC31-4B4D-A661-A65579425D08}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{63F8C743-D948-4037-8733-01C556510B5B}] ;Name=Object Explorer;
+                                                                CaptionML=[DEU=Objekt Explorer;
+                                                                           ENU=Object Explorer];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123901;
+                                                                ParentNodeID=[{2FCBF790-DEEB-43B7-8EBF-5E2F9B9389A1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=Tasks }
+    { MenuGroup      ;[{30D75583-7D8B-4F7A-B1D7-90E6082EEE90}] ;Name=Where-used;
+                                                                CaptionML=[DEU=Verwendung;
+                                                                           ENU=Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                ParentNodeID=[{704F041C-5038-4840-A67E-E08E882D2DF4}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{3465CBC0-C07F-4F5F-8D92-5F298B82EAC3}];
+                                                                FirstChild=[{B7B22300-8074-4086-9F8E-C80BB7521A08}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{B7B22300-8074-4086-9F8E-C80BB7521A08}] ;Name=Object Where-used;
+                                                                CaptionML=[DEU=Objekt Verwendung;
+                                                                           ENU=Object Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123562;
+                                                                ParentNodeID=[{30D75583-7D8B-4F7A-B1D7-90E6082EEE90}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{99769947-0149-4748-A57E-AFD8F6C063C3}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{99769947-0149-4748-A57E-AFD8F6C063C3}] ;Name=Object Explorer;
+                                                                CaptionML=[DEU=Objekt Explorer;
+                                                                           ENU=Object Explorer];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123901;
+                                                                ParentNodeID=[{30D75583-7D8B-4F7A-B1D7-90E6082EEE90}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{B7B22300-8074-4086-9F8E-C80BB7521A08}];
+                                                                DepartmentCategory=Tasks }
+    { MenuGroup      ;[{CDE4AFE3-FF9B-4AE6-85A1-5716776817A1}] ;Name=Where-used;
+                                                                CaptionML=[DEU=Verwendung;
+                                                                           ENU=Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                ParentNodeID=[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                FirstChild=[{5C774A42-23F7-4FF9-B3C0-C04A2268FF96}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{5C774A42-23F7-4FF9-B3C0-C04A2268FF96}] ;Name=Object Where-used;
+                                                                CaptionML=[DEU=Objekt Verwendung;
+                                                                           ENU=Object Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123562;
+                                                                ParentNodeID=[{CDE4AFE3-FF9B-4AE6-85A1-5716776817A1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{D6A738B9-0E79-4EFA-9219-571F6DEBF390}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{D6A738B9-0E79-4EFA-9219-571F6DEBF390}] ;Name=Object Explorer;
+                                                                CaptionML=[DEU=Objekt Explorer;
+                                                                           ENU=Object Explorer];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123901;
+                                                                ParentNodeID=[{CDE4AFE3-FF9B-4AE6-85A1-5716776817A1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{5C774A42-23F7-4FF9-B3C0-C04A2268FF96}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{86D11441-AB67-4753-98C1-843A3AF8FC44}] ;Name=Launch Objects;
+                                                                CaptionML=[DEU=Objekte starten;
+                                                                           ENU=Launch Objects];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123668;
+                                                                ParentNodeID=[{151E1AB2-4638-4854-95B7-8A13A43C5B08}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{FCCA7CA9-245E-4C07-9ECC-A3E5EB676B35}];
+                                                                DepartmentCategory=Tasks }
+    { MenuGroup      ;[{5B17C22E-7452-4950-A2F3-C90BD1D1EB80}] ;Name=Easy Security;
+                                                                CaptionML=[DEU=Easy Security;
+                                                                           ENU=Easy Security];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                ParentNodeID=[{F92B71B3-1719-40AA-B896-ACFA2FA993F8}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{2CCAB851-35AA-4183-B3E0-8AE6966A7868}];
+                                                                FirstChild=[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}] }
+    { MenuGroup      ;[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}] ;Name=Roles and Logins;
+                                                                CaptionML=[DEU=Anmeldungen und Zugriffsrechte;
+                                                                           ENU=Logins and Permissions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                ParentNodeID=[{5B17C22E-7452-4950-A2F3-C90BD1D1EB80}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{10114336-B7B9-44CE-9F8E-3BA39DF7FBC5}];
+                                                                FirstChild=[{96D496B5-9777-4687-A539-0E0FA73AE1B0}] }
+    { MenuItem       ;[{96D496B5-9777-4687-A539-0E0FA73AE1B0}] ;Name=Logins;
+                                                                CaptionML=[DEU=Anmeldungen;
+                                                                           ENU=Logins];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123530;
+                                                                ParentNodeID=[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{9B20ADD2-3CE2-4478-89BC-87A4E43B2106}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{00CF3166-C702-4CEA-87FC-8746D763C584}] ;Name=Role Groups;
+                                                                CaptionML=[DEU=Zugriffsrechtgruppen;
+                                                                           ENU=Permission Groups];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123532;
+                                                                ParentNodeID=[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{6D212E11-2823-4065-A7EB-685D903E435D}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{6D212E11-2823-4065-A7EB-685D903E435D}] ;Name=Company Groups;
+                                                                CaptionML=[DEU=Mandantengruppen;
+                                                                           ENU=Company Groups];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123535;
+                                                                ParentNodeID=[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{A70B5712-F241-4712-86B2-6F955C1AA2F9}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{9B20ADD2-3CE2-4478-89BC-87A4E43B2106}] ;Name=Role Details;
+                                                                CaptionML=[DEU=Zugriffsrechts„tze;
+                                                                           ENU=Permission Sets];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123505;
+                                                                ParentNodeID=[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00CF3166-C702-4CEA-87FC-8746D763C584}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{C56688AB-659B-49F9-813C-D9F6FBE7FF4C}] ;Name=Recordings;
+                                                                CaptionML=[DEU=Aufzeichnungen;
+                                                                           ENU=Recordings];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123652;
+                                                                ParentNodeID=[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{2B0E10DB-575D-4117-B6A9-9F570889B1AB}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{2B0E10DB-575D-4117-B6A9-9F570889B1AB}] ;Name=Publish Permissions;
+                                                                CaptionML=[DEU=Zugriffsrechte ver”ffentlichen;
+                                                                           ENU=Publish Permissions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123568;
+                                                                ParentNodeID=[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{DA8C3ACA-FCE9-4A94-A4D3-156C174826E9}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{DA8C3ACA-FCE9-4A94-A4D3-156C174826E9}] ;Name=Update Summary Permissions;
+                                                                CaptionML=[DEU=Summenzugriffsrechte aktualisieren;
+                                                                           ENU=Update Summary Permissions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123573;
+                                                                ParentNodeID=[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{475341F0-462B-4655-BCB7-ECE2BA129B04}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{475341F0-462B-4655-BCB7-ECE2BA129B04}] ;Name=Launch Objects;
+                                                                CaptionML=[DEU=Objekte starten;
+                                                                           ENU=Launch Objects];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123668;
+                                                                ParentNodeID=[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{1FA50201-6AD6-4597-8ED8-709D1F1934FD}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{1FA50201-6AD6-4597-8ED8-709D1F1934FD}] ;Name=Restore Points;
+                                                                CaptionML=[DEU=Wiederherstellungspunkte;
+                                                                           ENU=Restore Points];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123523;
+                                                                ParentNodeID=[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{65681EF3-6A89-4AB2-973F-871C7CB8DE5F}];
+                                                                DepartmentCategory=History }
+    { MenuGroup      ;[{65681EF3-6A89-4AB2-973F-871C7CB8DE5F}] ;Name=Details;
+                                                                CaptionML=[DEU=Details;
+                                                                           ENU=Details];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                ParentNodeID=[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{569B317E-F193-46FC-9E60-6550AD604FC3}];
+                                                                FirstChild=[{35DB96CE-F9B2-4DCA-B842-B20524FE8504}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{35DB96CE-F9B2-4DCA-B842-B20524FE8504}] ;Name=Users;
+                                                                CaptionML=[DEU=Benutzer;
+                                                                           ENU=Users];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123503;
+                                                                ParentNodeID=[{65681EF3-6A89-4AB2-973F-871C7CB8DE5F}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{8E9FBB56-6DD0-4574-A04A-CB1284E035F5}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{8E9FBB56-6DD0-4574-A04A-CB1284E035F5}] ;Name=Objects;
+                                                                CaptionML=[DEU=Objekte;
+                                                                           ENU=Objects];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123508;
+                                                                ParentNodeID=[{65681EF3-6A89-4AB2-973F-871C7CB8DE5F}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{82AC3632-9653-417D-ADA7-B2CE5D3C9EF3}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{82AC3632-9653-417D-ADA7-B2CE5D3C9EF3}] ;Name=ObjectInfos;
+                                                                CaptionML=[DEU=Objektinformationen;
+                                                                           ENU=Object Informations];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123509;
+                                                                ParentNodeID=[{65681EF3-6A89-4AB2-973F-871C7CB8DE5F}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{EF86276B-DCEA-454E-989E-9241546268AA}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{EF86276B-DCEA-454E-989E-9241546268AA}] ;Name=Companies;
+                                                                CaptionML=[DEU=Mandanten;
+                                                                           ENU=Companies];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123507;
+                                                                ParentNodeID=[{65681EF3-6A89-4AB2-973F-871C7CB8DE5F}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{A484D7A7-66DE-49BE-96A2-0E133FFDAE84}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{A484D7A7-66DE-49BE-96A2-0E133FFDAE84}] ;Name=Role Details;
+                                                                CaptionML=[DEU=Zugriffsrechtsatzdetails;
+                                                                           ENU=Permission Set Details];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123654;
+                                                                ParentNodeID=[{65681EF3-6A89-4AB2-973F-871C7CB8DE5F}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{69C77CFF-D226-4DBC-859B-86577508106B}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{69C77CFF-D226-4DBC-859B-86577508106B}] ;Name=Relations;
+                                                                CaptionML=[DEU=Relationen;
+                                                                           ENU=Relations];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123601;
+                                                                ParentNodeID=[{65681EF3-6A89-4AB2-973F-871C7CB8DE5F}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{A9698AAA-4852-42CD-879C-6FF12B67FF95}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{A9698AAA-4852-42CD-879C-6FF12B67FF95}] ;Name=Variables;
+                                                                CaptionML=[DEU=Variablen;
+                                                                           ENU=Variables];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123605;
+                                                                ParentNodeID=[{65681EF3-6A89-4AB2-973F-871C7CB8DE5F}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{6F497C93-20B6-4FD3-8474-581320D3F439}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{6F497C93-20B6-4FD3-8474-581320D3F439}] ;Name=Trace Events;
+                                                                CaptionML=[DEU=Trace Events;
+                                                                           ENU=Trace Events];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123665;
+                                                                ParentNodeID=[{65681EF3-6A89-4AB2-973F-871C7CB8DE5F}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{FD459C40-4BD1-44D6-B1B0-0D9DB82206EF}];
+                                                                DepartmentCategory=History }
+    { MenuItem       ;[{FD459C40-4BD1-44D6-B1B0-0D9DB82206EF}] ;Name=ES Trace Clients;
+                                                                CaptionML=[DEU=Trace Clients;
+                                                                           ENU=Trace Clients];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123664;
+                                                                ParentNodeID=[{65681EF3-6A89-4AB2-973F-871C7CB8DE5F}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=History }
+    { MenuGroup      ;[{569B317E-F193-46FC-9E60-6550AD604FC3}] ;Name=Where-used;
+                                                                CaptionML=[DEU=Verwendung;
+                                                                           ENU=Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                ParentNodeID=[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{B0DD6A0E-2798-4D6D-87B6-657156C20A21}];
+                                                                FirstChild=[{FEDC6DFC-0296-4A0B-A4D8-41967E181B2C}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{FEDC6DFC-0296-4A0B-A4D8-41967E181B2C}] ;Name=Object Where-used;
+                                                                CaptionML=[DEU=Objekt Verwendung;
+                                                                           ENU=Object Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123562;
+                                                                ParentNodeID=[{569B317E-F193-46FC-9E60-6550AD604FC3}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{B77CEA21-7D99-4BE2-A91A-BD1B21D8CD01}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{B77CEA21-7D99-4BE2-A91A-BD1B21D8CD01}] ;Name=Role Where-used;
+                                                                CaptionML=[DEU=Zugriffsrechtsatzverwendung;
+                                                                           ENU=Permission Set Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123565;
+                                                                ParentNodeID=[{569B317E-F193-46FC-9E60-6550AD604FC3}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{C5EAAA4E-6478-45B0-8C3E-EB76B6C90264}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{C5EAAA4E-6478-45B0-8C3E-EB76B6C90264}] ;Name=Company Where-used;
+                                                                CaptionML=[DEU=Mandant Verwendung;
+                                                                           ENU=Company Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123566;
+                                                                ParentNodeID=[{569B317E-F193-46FC-9E60-6550AD604FC3}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{FE99DC97-71C0-43FE-BAC1-02ECFB5E5BF0}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{FE99DC97-71C0-43FE-BAC1-02ECFB5E5BF0}] ;Name=Object Explorer;
+                                                                CaptionML=[DEU=Objekt Explorer;
+                                                                           ENU=Object Explorer];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123901;
+                                                                ParentNodeID=[{569B317E-F193-46FC-9E60-6550AD604FC3}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=Tasks }
+    { MenuGroup      ;[{B0DD6A0E-2798-4D6D-87B6-657156C20A21}] ;Name=Setup;
+                                                                CaptionML=[DEU=Einrichtung;
+                                                                           ENU=Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                ParentNodeID=[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                FirstChild=[{CE226954-7A1C-4ADB-9808-BC08E3C3C39E}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{CE226954-7A1C-4ADB-9808-BC08E3C3C39E}] ;Name=Security Setup;
+                                                                CaptionML=[DEU=Sicherheitseinrichtung;
+                                                                           ENU=Security Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123521;
+                                                                ParentNodeID=[{B0DD6A0E-2798-4D6D-87B6-657156C20A21}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{7D257672-470F-44C2-8DAC-0EAA57CE17E5}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{7D257672-470F-44C2-8DAC-0EAA57CE17E5}] ;Name=Login Setup;
+                                                                CaptionML=[DEU=Anmeldung Einrichtung;
+                                                                           ENU=Login Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123574;
+                                                                ParentNodeID=[{B0DD6A0E-2798-4D6D-87B6-657156C20A21}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{8BC5F288-4171-4CA2-821A-63CB2BE7657A}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{8BC5F288-4171-4CA2-821A-63CB2BE7657A}] ;Name=Limited Access Objects;
+                                                                CaptionML=[DEU=Objekteigenschaften;
+                                                                           ENU=Object Properties];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123522;
+                                                                ParentNodeID=[{B0DD6A0E-2798-4D6D-87B6-657156C20A21}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{CE49F5E9-6E3E-40EF-801A-E925414A7680}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{ECC42CDA-DADF-48D2-9EBD-A219BF3F8493}] ;Name=Windows Login Mapping;
+                                                                CaptionML=[DEU=Benutzer Anmeldung Zuordnungen;
+                                                                           ENU=User Mapping];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123534;
+                                                                ParentNodeID=[{B0DD6A0E-2798-4D6D-87B6-657156C20A21}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{99815C75-8521-435B-8EA7-2AF658245F70}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{99815C75-8521-435B-8EA7-2AF658245F70}] ;Name=NAS Process Entries;
+                                                                CaptionML=[DEU=NAS Prozesseintr„ge;
+                                                                           ENU=NAS Process Entries];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123575;
+                                                                ParentNodeID=[{B0DD6A0E-2798-4D6D-87B6-657156C20A21}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=Administration }
+    { MenuGroup      ;[{10114336-B7B9-44CE-9F8E-3BA39DF7FBC5}] ;Name=Field Level and Data Security;
+                                                                CaptionML=[DEU=Feldebene und Datensicherheit;
+                                                                           ENU=Field Level and Data Security];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                ParentNodeID=[{5B17C22E-7452-4950-A2F3-C90BD1D1EB80}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}];
+                                                                FirstChild=[{346E657F-58D6-45BC-98F4-6A9C34F08AA3}] }
+    { MenuItem       ;[{346E657F-58D6-45BC-98F4-6A9C34F08AA3}] ;Name=User Security Setup;
+                                                                CaptionML=[DEU=Benutzersicherheitseinrichtung;
+                                                                           ENU=User Security Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123805;
+                                                                ParentNodeID=[{10114336-B7B9-44CE-9F8E-3BA39DF7FBC5}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{0F397085-20B5-414B-A21E-9301C8BC7927}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{0F397085-20B5-414B-A21E-9301C8BC7927}] ;Name=Group Members;
+                                                                CaptionML=[DEU=Gruppenmitglieder;
+                                                                           ENU=Group Members];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123826;
+                                                                ParentNodeID=[{10114336-B7B9-44CE-9F8E-3BA39DF7FBC5}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{35F1C3F7-81AC-43F8-8071-BBCB9236E5FE}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{35F1C3F7-81AC-43F8-8071-BBCB9236E5FE}] ;Name=Field Level Security Codes;
+                                                                CaptionML=[DEU=Feldebenensicherheitscodes;
+                                                                           ENU=Field Level Security Codes];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123803;
+                                                                ParentNodeID=[{10114336-B7B9-44CE-9F8E-3BA39DF7FBC5}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{ADD7EDD9-AE6E-4689-A39A-78A73B1BD44D}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{ADD7EDD9-AE6E-4689-A39A-78A73B1BD44D}] ;Name=Data Security Codes;
+                                                                CaptionML=[DEU=Datensicherheitscodes;
+                                                                           ENU=Data Security Codes];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123804;
+                                                                ParentNodeID=[{10114336-B7B9-44CE-9F8E-3BA39DF7FBC5}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{F0A344A2-633D-4C8C-B33A-266CC798ABA7}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{52B13CFB-624B-400B-A636-A737105BF927}] ;Name=Copy Data Between Companies;
+                                                                CaptionML=[DEU=Daten zwischen Mandanten kopieren;
+                                                                           ENU=Copy Data Between Companies];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123831;
+                                                                ParentNodeID=[{10114336-B7B9-44CE-9F8E-3BA39DF7FBC5}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{2881CE80-B827-47EC-87BB-B0B859AA4F4E}];
+                                                                DepartmentCategory=Tasks }
+    { MenuGroup      ;[{2881CE80-B827-47EC-87BB-B0B859AA4F4E}] ;Name=Details;
+                                                                CaptionML=[DEU=Details;
+                                                                           ENU=Details];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                ParentNodeID=[{10114336-B7B9-44CE-9F8E-3BA39DF7FBC5}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{40787572-CA0F-4845-A498-310C21E36181}];
+                                                                FirstChild=[{90BEBDE7-5443-4C7E-AB7B-BE18FCD7CE3C}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{90BEBDE7-5443-4C7E-AB7B-BE18FCD7CE3C}] ;Name=Relations;
+                                                                CaptionML=[DEU=Relationen;
+                                                                           ENU=Relations];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123810;
+                                                                ParentNodeID=[{2881CE80-B827-47EC-87BB-B0B859AA4F4E}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{78FD0FFE-2F27-4FE4-94C5-83CB55B2CA4D}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{78FD0FFE-2F27-4FE4-94C5-83CB55B2CA4D}] ;Name=Controls;
+                                                                CaptionML=[DEU=Kontrollen;
+                                                                           ENU=Controls];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123811;
+                                                                ParentNodeID=[{2881CE80-B827-47EC-87BB-B0B859AA4F4E}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=Lists }
+    { MenuGroup      ;[{40787572-CA0F-4845-A498-310C21E36181}] ;Name=Where-used;
+                                                                CaptionML=[DEU=Verwendung;
+                                                                           ENU=Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                ParentNodeID=[{10114336-B7B9-44CE-9F8E-3BA39DF7FBC5}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{E6BED5B3-FAB4-45FE-928D-33C9DA0A53A1}];
+                                                                FirstChild=[{E05B9F44-FE9A-43C9-936C-A710C1972C7C}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{E05B9F44-FE9A-43C9-936C-A710C1972C7C}] ;Name=Object Where-used;
+                                                                CaptionML=[DEU=Objekt Verwendung;
+                                                                           ENU=Object Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123562;
+                                                                ParentNodeID=[{40787572-CA0F-4845-A498-310C21E36181}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{EE69ECDF-3EBB-4BA8-BCFB-1C0A4BAA6ACB}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{EE69ECDF-3EBB-4BA8-BCFB-1C0A4BAA6ACB}] ;Name=Object Explorer;
+                                                                CaptionML=[DEU=Objekt Explorer;
+                                                                           ENU=Object Explorer];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123901;
+                                                                ParentNodeID=[{40787572-CA0F-4845-A498-310C21E36181}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=Tasks }
+    { MenuGroup      ;[{E6BED5B3-FAB4-45FE-928D-33C9DA0A53A1}] ;Name=Setup;
+                                                                CaptionML=[DEU=Einrichtung;
+                                                                           ENU=Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                ParentNodeID=[{10114336-B7B9-44CE-9F8E-3BA39DF7FBC5}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                FirstChild=[{E27FB683-269D-47DB-A2FC-0AE34818A110}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{E27FB683-269D-47DB-A2FC-0AE34818A110}] ;Name=Field Level and Data Security Setup;
+                                                                CaptionML=[DEU=Feldebene und Datensicherheitseinrichtung;
+                                                                           ENU=Field Level and Data Security Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123801;
+                                                                ParentNodeID=[{E6BED5B3-FAB4-45FE-928D-33C9DA0A53A1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{016AD184-A3DF-492D-AD10-01D371956088}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{016AD184-A3DF-492D-AD10-01D371956088}] ;Name=Source Table Setups;
+                                                                CaptionML=[DEU=Quelltabelleneinrichtungen;
+                                                                           ENU=Source Table Setups];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123802;
+                                                                ParentNodeID=[{E6BED5B3-FAB4-45FE-928D-33C9DA0A53A1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{A485383B-B358-4BCE-8F6E-339F9B37A756}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{A485383B-B358-4BCE-8F6E-339F9B37A756}] ;Name=Login Setup;
+                                                                CaptionML=[DEU=Anmeldung Einrichtung;
+                                                                           ENU=Login Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123574;
+                                                                ParentNodeID=[{E6BED5B3-FAB4-45FE-928D-33C9DA0A53A1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{7D96BFDF-76EF-4969-B91D-2DDE58910B08}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{7D96BFDF-76EF-4969-B91D-2DDE58910B08}] ;Name=Dynamic Filters;
+                                                                CaptionML=[DEU=Dynamische Filter;
+                                                                           ENU=Dynamic Filters];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123832;
+                                                                ParentNodeID=[{E6BED5B3-FAB4-45FE-928D-33C9DA0A53A1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{D97DD82B-B663-4FB6-982B-DAB168A20150}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{D97DD82B-B663-4FB6-982B-DAB168A20150}] ;Name=Object Properties;
+                                                                CaptionML=[DEU=Objekteigenschaften;
+                                                                           ENU=Object Properties];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123522;
+                                                                ParentNodeID=[{E6BED5B3-FAB4-45FE-928D-33C9DA0A53A1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{790B2903-0948-41CD-8A51-C76CBB13782F}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{790B2903-0948-41CD-8A51-C76CBB13782F}] ;Name=[Field Level and Data Security ];
+                                                                CaptionML=[DEU=Einrichtungen kopieren;
+                                                                           ENU=Copy Setups];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123825;
+                                                                ParentNodeID=[{E6BED5B3-FAB4-45FE-928D-33C9DA0A53A1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{F8EC159E-668F-426F-921C-D2F601A5B496}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{F8EC159E-668F-426F-921C-D2F601A5B496}] ;Name=NAS Process Entries;
+                                                                CaptionML=[DEU=NAS Prozesseintr„ge;
+                                                                           ENU=NAS Process Entries];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123575;
+                                                                ParentNodeID=[{E6BED5B3-FAB4-45FE-928D-33C9DA0A53A1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=Administration }
+    { MenuGroup      ;[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}] ;Name=Live;
+                                                                CaptionML=[DEU=Live;
+                                                                           ENU=Live];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                ParentNodeID=[{5B17C22E-7452-4950-A2F3-C90BD1D1EB80}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                FirstChild=[{2B907EA2-C663-4FE3-8CB2-9ADF0F8935F2}] }
+    { MenuItem       ;[{2B907EA2-C663-4FE3-8CB2-9ADF0F8935F2}] ;Name=Live Windows Logins;
+                                                                CaptionML=[DEU=Live Benutzer;
+                                                                           ENU=Live Users];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123541;
+                                                                ParentNodeID=[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{BF9669F4-AC27-4F1D-8129-41AD4523EB2D}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{BF9669F4-AC27-4F1D-8129-41AD4523EB2D}] ;Name=Live Roles;
+                                                                CaptionML=[DEU=Live Zugriffsrechts„tze;
+                                                                           ENU=Live Permission Sets];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123537;
+                                                                ParentNodeID=[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{10ECF4C1-DCBC-44C2-AA73-7D0F54457EE2}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{35C6850C-E87A-46C7-A573-9F25971E4C4A}] ;Name=Live Objects;
+                                                                CaptionML=[DEU=Live Objekte;
+                                                                           ENU=Live Objects];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123563;
+                                                                ParentNodeID=[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{2AABCD74-6080-48EE-8BD2-E6833CAA299D}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{2AABCD74-6080-48EE-8BD2-E6833CAA299D}] ;Name=Live Object Informations;
+                                                                CaptionML=[DEU=Live Objektinformationen;
+                                                                           ENU=Live Object Informations];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123564;
+                                                                ParentNodeID=[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{5005D58D-7B81-470A-90B7-2F72FFAA40AE}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{5005D58D-7B81-470A-90B7-2F72FFAA40AE}] ;Name=Live Companies;
+                                                                CaptionML=[DEU=Live Mandanten;
+                                                                           ENU=Live Companies];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123550;
+                                                                ParentNodeID=[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{558B90CC-847B-494C-9591-99761C9ADB2E}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{558B90CC-847B-494C-9591-99761C9ADB2E}] ;Name=Live Relations;
+                                                                CaptionML=[DEU=Live Relationen;
+                                                                           ENU=Live Relations];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123603;
+                                                                ParentNodeID=[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{54C62893-D645-413C-8D34-95A56192D9D7}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{54C62893-D645-413C-8D34-95A56192D9D7}] ;Name=Live Variables;
+                                                                CaptionML=[DEU=Live Variablen;
+                                                                           ENU=Live Variables];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123606;
+                                                                ParentNodeID=[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{51A71E30-D57F-4B5F-B14D-1388DCD01C63}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{51A71E30-D57F-4B5F-B14D-1388DCD01C63}] ;Name=Sessions;
+                                                                CaptionML=[DEU=Sitzungen;
+                                                                           ENU=Sessions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123551;
+                                                                ParentNodeID=[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{E4D9B4B7-DD6A-46DF-97E7-19A949E94665}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{799DDDC6-4B23-4867-862B-BE7CC14F17B5}] ;Name=License Permissions;
+                                                                CaptionML=[DEU=Lizenz Zugriffsrechte;
+                                                                           ENU=License Permissions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123554;
+                                                                ParentNodeID=[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{81775262-FB48-468B-95F6-22959B715903}];
+                                                                DepartmentCategory=Lists }
+    { MenuGroup      ;[{7992E0C6-F5B3-44CC-990C-117E2AA2CF65}] ;Name=Setup;
+                                                                CaptionML=[DEU=Einrichtung;
+                                                                           ENU=Setup];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                ParentNodeID=[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{5B98AED2-A3D1-4499-B506-4E250DE452EC}];
+                                                                FirstChild=[{C33E041A-C48D-4ABA-A1E6-BA795436E9BD}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{C33E041A-C48D-4ABA-A1E6-BA795436E9BD}] ;Name=Import Live Source Code;
+                                                                CaptionML=[DEU=Live Quellcode importieren;
+                                                                           ENU=Import Live Source Code];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123602;
+                                                                ParentNodeID=[{7992E0C6-F5B3-44CC-990C-117E2AA2CF65}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=Administration }
+    { MenuGroup      ;[{5B98AED2-A3D1-4499-B506-4E250DE452EC}] ;Name=Where-used;
+                                                                CaptionML=[DEU=Verwendung;
+                                                                           ENU=Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                ParentNodeID=[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                FirstChild=[{84DC67D8-2621-4A58-9E04-286653A0F224}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{84DC67D8-2621-4A58-9E04-286653A0F224}] ;Name=Object Where-used;
+                                                                CaptionML=[DEU=Objekt Verwendung;
+                                                                           ENU=Object Where-Used];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123562;
+                                                                ParentNodeID=[{5B98AED2-A3D1-4499-B506-4E250DE452EC}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{96178C3A-6ED1-464A-A363-9D6888490BFF}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{96178C3A-6ED1-464A-A363-9D6888490BFF}] ;Name=Object Explorer;
+                                                                CaptionML=[DEU=Objekt Explorer;
+                                                                           ENU=Object Explorer];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123901;
+                                                                ParentNodeID=[{5B98AED2-A3D1-4499-B506-4E250DE452EC}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{07439047-342F-4BEC-99B8-A738330C580D}] ;Name=ES Active Sessions;
+                                                                CaptionML=[DEU=Aktive Sitzungen;
+                                                                           ENU=Active Sessions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123592;
+                                                                ParentNodeID=[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{0D9430AD-F70A-45E5-86A9-5B7FE8605610}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{E4D9B4B7-DD6A-46DF-97E7-19A949E94665}] ;Name=Active Sessions;
+                                                                CaptionML=[DEU=Aktive Sitzungen;
+                                                                           ENU=Active Sessions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123592;
+                                                                ParentNodeID=[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{799DDDC6-4B23-4867-862B-BE7CC14F17B5}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{F0A344A2-633D-4C8C-B33A-266CC798ABA7}] ;Name=User Filters;
+                                                                CaptionML=[DEU=Benutzerfilter;
+                                                                           ENU=User Filters];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123841;
+                                                                ParentNodeID=[{10114336-B7B9-44CE-9F8E-3BA39DF7FBC5}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{52B13CFB-624B-400B-A636-A737105BF927}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{89333269-FB54-4B03-A7B8-517C05E6BD6D}] ;Name=User Filters;
+                                                                CaptionML=[DEU=Benutzerfilter;
+                                                                           ENU=User Filters];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123841;
+                                                                ParentNodeID=[{704F041C-5038-4840-A67E-E08E882D2DF4}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{DDC81163-9A02-4C95-969F-366BE7F20FAF}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{BC436A57-B3FE-4F35-93CD-A06E32ACE23C}] ;Name=SQL Object Names;
+                                                                CaptionML=[DEU=SQL Objektnamen;
+                                                                           ENU=SQL Object Names];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123666;
+                                                                ParentNodeID=[{314A63D6-71DD-4A1C-996F-2A9FE74E17B7}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{C6D5A9F2-793A-4EDC-9DD4-1F541E8B8A5F}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{4D37EC38-B650-4E7F-A6DA-FB502D41AF94}] ;Name=SQL Object Names;
+                                                                CaptionML=[DEU=SQL Objektnamen;
+                                                                           ENU=SQL Object Names];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123666;
+                                                                ParentNodeID=[{B0DD6A0E-2798-4D6D-87B6-657156C20A21}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{ECC42CDA-DADF-48D2-9EBD-A219BF3F8493}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{7D27845D-978F-4EE4-BC7C-A004C7950D9B}] ;Name=License Permission Ranges;
+                                                                CaptionML=[DEU=Lizenz Zugriffsrecht Bereiche;
+                                                                           ENU=License Permission Ranges];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123594;
+                                                                ParentNodeID=[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{9C97DF54-9F48-40FA-809D-78CB1CC5634F}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{81775262-FB48-468B-95F6-22959B715903}] ;Name=License Permission Ranges;
+                                                                CaptionML=[DEU=Lizenz Zugriffsrecht Bereiche;
+                                                                           ENU=License Permission Ranges];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123594;
+                                                                ParentNodeID=[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{7992E0C6-F5B3-44CC-990C-117E2AA2CF65}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{A253AEEF-A98B-43AB-BFD5-CBDD60197A34}] ;Name=Summary Permissions;
+                                                                CaptionML=[DEU=Summenzugriffsrechte;
+                                                                           ENU=Summary Permissions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123569;
+                                                                ParentNodeID=[{151E1AB2-4638-4854-95B7-8A13A43C5B08}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{9DAED71A-1CD3-46BB-968A-1EEBAF2E733F}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{48AED709-5787-45FB-B7CB-7AF8AF37E34C}] ;Name=Summary Permissions;
+                                                                CaptionML=[DEU=Summenzugriffsrechte;
+                                                                           ENU=Summary Permissions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123569;
+                                                                ParentNodeID=[{4DA8C03E-B944-4EB2-BD9C-DF92AB95C34B}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{CE212D82-0CEE-492F-999C-D2466C458AA7}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{A70B5712-F241-4712-86B2-6F955C1AA2F9}] ;Name=Summary Permissions;
+                                                                CaptionML=[DEU=Summenzugriffsrechte;
+                                                                           ENU=Summary Permissions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123569;
+                                                                ParentNodeID=[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{5A045504-C5BD-45A3-8D5F-50FEDBEE758F}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{10ECF4C1-DCBC-44C2-AA73-7D0F54457EE2}] ;Name=Summary Permissions;
+                                                                CaptionML=[DEU=Summenzugriffsrechte;
+                                                                           ENU=Summary Permissions];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123569;
+                                                                ParentNodeID=[{803F7B7D-BE2F-48C3-AA83-D1AB72CE8162}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{35C6850C-E87A-46C7-A573-9F25971E4C4A}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{5A045504-C5BD-45A3-8D5F-50FEDBEE758F}] ;Name=Summary Results;
+                                                                CaptionML=[DEU=Summenergebnisse;
+                                                                           ENU=Summary Results];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123704;
+                                                                ParentNodeID=[{1353BFCD-4A7C-4A6E-B78B-C647DB99D781}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{C56688AB-659B-49F9-813C-D9F6FBE7FF4C}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{CE49F5E9-6E3E-40EF-801A-E925414A7680}] ;Name=Summary Calculations;
+                                                                CaptionML=[DEU=Summenberechnungen;
+                                                                           ENU=Summary Calculations];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123701;
+                                                                ParentNodeID=[{B0DD6A0E-2798-4D6D-87B6-657156C20A21}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{4D37EC38-B650-4E7F-A6DA-FB502D41AF94}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{9DAED71A-1CD3-46BB-968A-1EEBAF2E733F}] ;Name=Summary Results;
+                                                                CaptionML=[DEU=Summenergebnisse;
+                                                                           ENU=Summary Results];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123704;
+                                                                ParentNodeID=[{151E1AB2-4638-4854-95B7-8A13A43C5B08}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{DB4D54CF-D82B-443B-8CA0-3D860096A5AB}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{9B98A15F-28D7-48C9-A490-A8E2DD538895}] ;Name=Summary Calculations;
+                                                                CaptionML=[DEU=Summenberechnungen;
+                                                                           ENU=Summary Calculations];
+                                                                ApplicationArea=#ALL;
+                                                                MemberOfMenu=[{3F05AB72-7514-478E-B144-55CA089892D0}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=14123701;
+                                                                ParentNodeID=[{314A63D6-71DD-4A1C-996F-2A9FE74E17B7}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{BC436A57-B3FE-4F35-93CD-A06E32ACE23C}];
+                                                                DepartmentCategory=Administration }
+  }
+}

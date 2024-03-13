@@ -1,0 +1,40 @@
+OBJECT Codeunit 50065 Ext. Calculate Depreciation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Report,5692,OnBeforeGenJnlLineInsert)]
+    LOCAL PROCEDURE AssignFAPostingDimBeforeGenJnlLineInsert@50000(VAR TempGenJournalLine@50000 : TEMPORARY Record 81;VAR GenJournalLine@50001 : Record 81);
+    VAR
+      FAPostingTypeDimensions@50002 : Record 50001;
+      DimensionManagement@50003 : Codeunit 408;
+    BEGIN
+      FAPostingTypeDimensions.AssignFAPostingDim(GenJournalLine."FA Posting Type",FALSE,GenJournalLine."Dimension Set ID");
+      DimensionManagement.UpdateGlobalDimFromDimSetID(GenJournalLine."Dimension Set ID",GenJournalLine."Shortcut Dimension 1 Code",GenJournalLine."Shortcut Dimension 2 Code");
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-19  stw     272          get FA Posting Type Dimension
+    }
+    END.
+  }
+}
+

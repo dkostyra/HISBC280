@@ -1,0 +1,76 @@
+OBJECT Table 6086347 CEM Lookup Value
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=EMW16.00.10.8.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Field Type Code;
+    OnInsert=VAR
+               FieldType@1160040000 : Record 6086345;
+             BEGIN
+               IF Manual THEN BEGIN
+                 FieldType.GET("Field Type Code");
+                 FieldType."Last Update Date/Time" := CURRENTDATETIME;
+                 FieldType.MODIFY;
+               END;
+             END;
+
+    OnDelete=VAR
+               FieldType@1160040002 : Record 6086345;
+             BEGIN
+               IF Manual THEN BEGIN
+                 FieldType.GET("Field Type Code");
+                 FieldType."Last Update Date/Time" := CURRENTDATETIME;
+                 FieldType.MODIFY;
+               END;
+             END;
+
+    CaptionML=[DEU=Lookup Wert (CEM);
+               ENU=Lookup Value (CEM)];
+    Description=KVS Table Caption Unique;
+    LookupPageID=Page6086337;
+    DrillDownPageID=Page6086337;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Field Type Code     ;Code20        ;TableRelation="CEM Field Type";
+                                                   CaptionML=[DEU=Feld Typ Code;
+                                                              ENU=Field Type Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Code                ;Code50        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 3   ;   ;Parent Field Type Code;Code50      ;CaptionML=[DEU=Eltern Feld Typ Code;
+                                                              ENU=Parent Field Type Code] }
+    { 4   ;   ;Manual              ;Boolean       ;CaptionML=[DEU=Manuell;
+                                                              ENU=Manual] }
+    { 10  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Field Type Code,Parent Field Type Code,Code;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
+    END.
+  }
+}
+

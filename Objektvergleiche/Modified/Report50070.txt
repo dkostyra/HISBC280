@@ -1,0 +1,61 @@
+OBJECT Report 50070 Create BudgetViewLines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Budgetansichtzeilen anlegen;
+               ENU=Create BudgetViewLines];
+    ProcessingOnly=Yes;
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;PSA Job Budget Line ;
+               DataItemTable=Table5026261;
+               OnAfterGetRecord=VAR
+                                  BudgetSalesView@50000 : Record 50032;
+                                BEGIN
+                                  IF NOT BudgetSalesView.GET("PSA Job Budget Line"."Job No.","Job Budget Name","Version No.","PSP Line No.","Line No.") THEN BEGIN
+                                    BudgetSalesView.INIT;
+                                    BudgetSalesView."Job No." := "PSA Job Budget Line"."Job No.";
+                                    BudgetSalesView."Job Budget Name" := "PSA Job Budget Line"."Job Budget Name";
+                                    BudgetSalesView."Version No." := "PSA Job Budget Line"."Version No.";
+                                    BudgetSalesView."PSP Line No." := "PSA Job Budget Line"."PSP Line No.";
+                                    BudgetSalesView."Line No." := "PSA Job Budget Line"."Line No.";
+                                    BudgetSalesView.INSERT(FALSE);
+                                  END;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      HIS?
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

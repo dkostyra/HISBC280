@@ -1,0 +1,263 @@
+OBJECT Page 50048 HLG Budget View
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table50032;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Starting Date";
+                ImplicitType=Date }
+
+    { 50006;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="Description 2";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Direct Unit Cost (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Unit Cost (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Total Cost (LCY)";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Unit Price (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Work Package Code";
+                ImplicitType=Code20 }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Qty. in Requ.-Lines (Base)";
+                ImplicitType=Decimal }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="Unit of Measure Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50016;2  ;Field     ;
+                SourceExpr="Invoicing Quantity (Base)";
+                ImplicitType=Decimal }
+
+    { 50018;2  ;Field     ;
+                SourceExpr="Purchase By Vendor";
+                ImplicitType=Code20 }
+
+    { 50019;2  ;Field     ;
+                SourceExpr="To-Do No.";
+                ImplicitType=Code10 }
+
+    { 50020;2  ;Field     ;
+                SourceExpr="Estimated Amt to Compl. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50021;2  ;Field     ;
+                SourceExpr="Unit Price (ICY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50022;2  ;Field     ;
+                SourceExpr="Vendor Item No.";
+                Visible=FALSE;
+                ImplicitType=Text30 }
+
+    { 50023;2  ;Field     ;
+                SourceExpr="Purch. Quote No.";
+                ImplicitType=Code20 }
+
+    { 50024;2  ;Field     ;
+                SourceExpr="Requested Receipt Date";
+                ImplicitType=Date }
+
+    { 50025;2  ;Field     ;
+                SourceExpr="Ship-to Vendor Addr. Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50026;2  ;Field     ;
+                SourceExpr="Ship-to Customer Addr. Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50027;2  ;Field     ;
+                SourceExpr="Ship-to Job Address";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50028;2  ;Field     ;
+                SourceExpr="Lead Time";
+                ImplicitType=DateFormula }
+
+    { 50029;2  ;Field     ;
+                SourceExpr="Delivery offer valid until";
+                ImplicitType=Date }
+
+    { 50030;2  ;Field     ;
+                SourceExpr="Purch. Order No.";
+                ImplicitType=Code10 }
+
+    { 50031;2  ;Field     ;
+                SourceExpr="Remain. Order Quantity (Base)";
+                ImplicitType=Decimal }
+
+    { 50032;2  ;Field     ;
+                SourceExpr="Vendor Order No.";
+                ImplicitType=Text30 }
+
+    { 50033;2  ;Field     ;
+                SourceExpr="Promised Receipt Date";
+                ImplicitType=Date }
+
+    { 50034;2  ;Field     ;
+                SourceExpr="Purch. Invoice No.";
+                ImplicitType=Code20 }
+
+    { 50035;2  ;Field     ;
+                SourceExpr="Invoiced Quantity (Base)";
+                ImplicitType=Decimal }
+
+    { 50036;2  ;Field     ;
+                SourceExpr="Purchase Amount (LCY)";
+                ImplicitType=Decimal }
+
+    { 50037;2  ;Field     ;
+                SourceExpr="Sales Amount (LCY)";
+                ImplicitType=Decimal }
+
+    { 50038;2  ;Field     ;
+                SourceExpr="Receipt No.";
+                ImplicitType=Code20 }
+
+    { 50039;2  ;Field     ;
+                SourceExpr="Qty. Received";
+                ImplicitType=Decimal }
+
+    { 50040;2  ;Field     ;
+                SourceExpr="Serial No.";
+                ImplicitType=Text50 }
+
+    { 50041;2  ;Field     ;
+                SourceExpr="Receipt Date";
+                ImplicitType=Date }
+
+    { 50042;2  ;Field     ;
+                SourceExpr="Sales Quote No.";
+                ImplicitType=Code20 }
+
+    { 50043;2  ;Field     ;
+                SourceExpr="Shipment Offer valid until";
+                ImplicitType=Date }
+
+    { 50044;2  ;Field     ;
+                SourceExpr="Lead Time Sales";
+                ImplicitType=DateFormula }
+
+    { 50045;2  ;Field     ;
+                SourceExpr="Quote Printed after Mod.";
+                ImplicitType=Boolean }
+
+    { 50046;2  ;Field     ;
+                SourceExpr="Sales Order No.";
+                ImplicitType=Code20 }
+
+    { 50047;2  ;Field     ;
+                SourceExpr="Customer Reference";
+                ImplicitType=Text50 }
+
+    { 50048;2  ;Field     ;
+                SourceExpr="Promised Shipment Date";
+                ImplicitType=Date }
+
+    { 50049;2  ;Field     ;
+                SourceExpr="Order Printed after Mod.";
+                ImplicitType=Boolean }
+
+    { 50050;2  ;Field     ;
+                SourceExpr="Sales Invoice No.";
+                ImplicitType=Code20 }
+
+    { 50051;2  ;Field     ;
+                SourceExpr="Open Balance";
+                ImplicitType=Decimal }
+
+    { 50052;2  ;Field     ;
+                SourceExpr="Shipment Date";
+                ImplicitType=Date }
+
+    { 50053;2  ;Field     ;
+                SourceExpr="Sales Shipment No.";
+                ImplicitType=Code20 }
+
+    { 50054;2  ;Field     ;
+                SourceExpr="No. Printed Sales Shpt.";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

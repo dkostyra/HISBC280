@@ -1,0 +1,142 @@
+OBJECT Table 6086402 CEM Attachment Pages Inbox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=EMW16.00.10.7.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 6086320=rimd,
+                TableData 6086323=rimd;
+    OnInsert=VAR
+               AttachmentPagesInbox@1160040001 : Record 6086402;
+             BEGIN
+               AttachmentPagesInbox.SETRANGE("Table ID",Rec."Table ID");
+               AttachmentPagesInbox.SETRANGE("Document Type",Rec."Document Type");
+               AttachmentPagesInbox.SETRANGE("Document No.",Rec."Document No.");
+               AttachmentPagesInbox.SETRANGE("Doc. Ref. No.",Rec."Doc. Ref. No.");
+               AttachmentPagesInbox.SETRANGE("Entry No.",Rec."Entry No.");
+               IF AttachmentPagesInbox.FINDLAST THEN
+                 "Page No." := AttachmentPagesInbox."Page No." + 1
+               ELSE
+                 "Page No." := 1;
+             END;
+
+    OnDelete=BEGIN
+               EMDocFileInterface.ClearInboxPage(Rec);
+             END;
+
+    CaptionML=[DEU=Anhang Inbox (CEM);
+               ENU=Attachment Pages Inbox (CEM)];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table ID            ;Integer       ;CaptionML=[DEU=Tabellennumer;
+                                                              ENU=Table ID] }
+    { 2   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Budget,Abrechnung;
+                                                                    ENU=Budget,Settlement];
+                                                   OptionString=Budget,Settlement }
+    { 3   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnummer;
+                                                              ENU=Document No.] }
+    { 4   ;   ;Doc. Ref. No.       ;Integer       ;CaptionML=[DEU=Referenz Belegenummer;
+                                                              ENU=Doc. Ref. No.] }
+    { 6   ;   ;Page No.            ;Integer       ;CaptionML=[DEU=Seitennr.;
+                                                              ENU=Page No.] }
+    { 10  ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 12  ;   ;Attachment GUID     ;GUID          ;CaptionML=[DEU=Anhang GUID;
+                                                              ENU=Attachment GUID] }
+    { 13  ;   ;File Name           ;Text250       ;CaptionML=[DEU=Dateiname;
+                                                              ENU=File Name] }
+    { 14  ;   ;Attachment          ;BLOB          ;CaptionML=[DEU=Anhang;
+                                                              ENU=Attachment] }
+  }
+  KEYS
+  {
+    {    ;Table ID,Document Type,Document No.,Doc. Ref. No.,Entry No.,Page No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      EMDocFileInterface@1002 : Codeunit 6086396;
+
+    PROCEDURE GetCreatedDate@1160040000() : Date;
+    VAR
+      ExpenseInbox@1160040002 : Record 6086323;
+      MileageInbox@1160040000 : Record 6086353;
+    BEGIN
+      CASE "Table ID" OF
+        DATABASE::"CEM Expense Inbox":
+          IF ExpenseInbox.GET("Doc. Ref. No.") THEN
+            EXIT(DT2DATE(ExpenseInbox."Imported Date/Time"));
+        DATABASE::"CEM Mileage Inbox":
+          IF MileageInbox.GET("Doc. Ref. No.") THEN
+            EXIT(MileageInbox."Date Created");
+      END;
+
+      EXIT(TODAY);
+    END;
+
+    PROCEDURE SetPage@7(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      EXIT(EMDocFileInterface.SetInboxPage(Rec,TempFile));
+    END;
+
+    PROCEDURE GetPageServerFile@10(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      EXIT(EMDocFileInterface.GetInboxPage(Rec,TempFile));
+    END;
+
+    PROCEDURE GetAzureBlobFilename@15() "1024" : Text;
+    VAR
+      CDCOnlineMgt@1000 : Codeunit 6192772;
+    BEGIN
+      EXIT(CDCOnlineMgt.GetGUIDAsText("Attachment GUID") + '.' + GetFileExtension);
+    END;
+
+    PROCEDURE InboxAccepted@4() : Boolean;
+    VAR
+      ExpenseInbox@1001 : Record 6086323;
+      MileageInbox@1000 : Record 6086353;
+    BEGIN
+      CASE "Table ID" OF
+        DATABASE::"CEM Expense Inbox":
+          BEGIN
+            ExpenseInbox.GET("Doc. Ref. No.");
+            EXIT(ExpenseInbox.Status = ExpenseInbox.Status::Accepted);
+          END;
+
+        DATABASE::"CEM Mileage Inbox":
+          BEGIN
+            MileageInbox.GET("Doc. Ref. No.");
+            EXIT(MileageInbox.Status = MileageInbox.Status::Accepted);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFileExtension@1() : Text[3];
+    BEGIN
+      EXIT('png'); // Pages are always PNG.
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-20  stw     1594         Make Caption Unique
+    }
+    END.
+  }
+}
+

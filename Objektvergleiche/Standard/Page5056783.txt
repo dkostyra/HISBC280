@@ -1,0 +1,2350 @@
+OBJECT Page 5056783 EmployeePropGroupSub/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.17;
+    Time=15:41:12;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Eigenschaft Gruppe Sub;
+               ENU=Property Group Sub];
+    SourceTable=Table5056434;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnOpenPage=VAR
+                 LiCount@1000000000 : Integer;
+               BEGIN
+                 GrSetupTM.GET('1');
+
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLineTM.RESET;
+                   GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                   IF GrUserLineTM.FIND('-') THEN BEGIN
+                     GrEmployee.RESET;
+                     GrEmployee.SETRANGE(GrEmployee."Employee User ID",GrUserLineTM."User No.");
+                     IF GrEmployee.FIND('-') THEN BEGIN
+                       GcEmplNoUser := GrEmployee."No.";
+                     END;
+                   END;
+                 END;
+
+                 GbPropertyDescr := TRUE;
+                 GbPropertyDescr2 := TRUE;
+
+                 GbAssessmentScale1Def := TRUE;
+                 GbAssessmentScale2Def := TRUE;
+                 GbAssessmentScale3Def := TRUE;
+                 GbAssessmentScale4Def := TRUE;
+                 GbAssessmentScale5Def := TRUE;
+                 GbAssessmentScale6Def := TRUE;
+                 GbAssessmentScale7Def := TRUE;
+                 GbAssessmentScale8Def := TRUE;
+                 GbAssessmentScale9Def := TRUE;
+                 GbAssessmentScale10Def := TRUE;
+                 GbAssessmentLevelNoDef := TRUE;
+                 GbAssessmentLevelLineNoDef := TRUE;
+                 GbAssessmentLevelDescrDef := TRUE;
+
+                 GbAssessmentScale1Ass := TRUE;
+                 GbAssessmentScale2Ass := TRUE;
+                 GbAssessmentScale3Ass := TRUE;
+                 GbAssessmentScale4Ass := TRUE;
+                 GbAssessmentScale5Ass := TRUE;
+                 GbAssessmentScale6Ass := TRUE;
+                 GbAssessmentScale7Ass := TRUE;
+                 GbAssessmentScale8Ass := TRUE;
+                 GbAssessmentScale9Ass := TRUE;
+                 GbAssessmentScale10Ass := TRUE;
+                 GbAssessmentLevelNoAss := TRUE;
+                 GbAssessmentLevelLineNoAss := TRUE;
+                 GbAssessmentLevelDescrAss := TRUE;
+
+                 IF GrSetupTM.PropertyEmplDescrInactive THEN BEGIN
+                   GbPropertyDescr := FALSE;
+                 END;
+                 IF GrSetupTM.PropertyEmplDescr2Inactive THEN BEGIN
+                   GbPropertyDescr2 := FALSE;
+                 END;
+
+                 GrProperty.RESET;
+                 GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+                 GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Perform Ass Property (Alter)");
+                 LiCount := GrProperty.COUNT;
+                 IF LiCount = 0 THEN BEGIN
+                   GrProperty.RESET;
+                   GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+                   GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+                   LiCount := GrProperty.COUNT;
+                   IF LiCount = 0 THEN BEGIN
+                     GrProperty.RESET;
+                     GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+                     GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+                     LiCount := GrProperty.COUNT;
+                   END;
+                 END;
+                 IF LiCount > 0 THEN BEGIN
+                   CASE LiCount OF
+                     1:
+                       BEGIN
+                         GbAssessmentScale2Def := FALSE;
+                         GbAssessmentScale3Def := FALSE;
+                         GbAssessmentScale4Def := FALSE;
+                         GbAssessmentScale5Def := FALSE;
+                         GbAssessmentScale6Def := FALSE;
+                         GbAssessmentScale7Def := FALSE;
+                         GbAssessmentScale8Def := FALSE;
+                         GbAssessmentScale9Def := FALSE;
+                         GbAssessmentScale10Def := FALSE;
+
+                         GbAssessmentScale2Ass := FALSE;
+                         GbAssessmentScale3Ass := FALSE;
+                         GbAssessmentScale4Ass := FALSE;
+                         GbAssessmentScale5Ass := FALSE;
+                         GbAssessmentScale6Ass := FALSE;
+                         GbAssessmentScale7Ass := FALSE;
+                         GbAssessmentScale8Ass := FALSE;
+                         GbAssessmentScale9Ass := FALSE;
+                         GbAssessmentScale10Ass := FALSE;
+                       END;
+                     2:
+                       BEGIN
+                         GbAssessmentScale3Def := FALSE;
+                         GbAssessmentScale4Def := FALSE;
+                         GbAssessmentScale5Def := FALSE;
+                         GbAssessmentScale6Def := FALSE;
+                         GbAssessmentScale7Def := FALSE;
+                         GbAssessmentScale8Def := FALSE;
+                         GbAssessmentScale9Def := FALSE;
+                         GbAssessmentScale10Def := FALSE;
+
+                         GbAssessmentScale3Ass := FALSE;
+                         GbAssessmentScale4Ass := FALSE;
+                         GbAssessmentScale5Ass := FALSE;
+                         GbAssessmentScale6Ass := FALSE;
+                         GbAssessmentScale7Ass := FALSE;
+                         GbAssessmentScale8Ass := FALSE;
+                         GbAssessmentScale9Ass := FALSE;
+                         GbAssessmentScale10Ass := FALSE;
+                       END;
+                     3:
+                       BEGIN
+                         GbAssessmentScale4Def := FALSE;
+                         GbAssessmentScale5Def := FALSE;
+                         GbAssessmentScale6Def := FALSE;
+                         GbAssessmentScale7Def := FALSE;
+                         GbAssessmentScale8Def := FALSE;
+                         GbAssessmentScale9Def := FALSE;
+                         GbAssessmentScale10Def := FALSE;
+
+                         GbAssessmentScale4Ass := FALSE;
+                         GbAssessmentScale5Ass := FALSE;
+                         GbAssessmentScale6Ass := FALSE;
+                         GbAssessmentScale7Ass := FALSE;
+                         GbAssessmentScale8Ass := FALSE;
+                         GbAssessmentScale9Ass := FALSE;
+                         GbAssessmentScale10Ass := FALSE;
+                       END;
+                     4:
+                       BEGIN
+                         GbAssessmentScale5Def := FALSE;
+                         GbAssessmentScale6Def := FALSE;
+                         GbAssessmentScale7Def := FALSE;
+                         GbAssessmentScale8Def := FALSE;
+                         GbAssessmentScale9Def := FALSE;
+                         GbAssessmentScale10Def := FALSE;
+
+                         GbAssessmentScale5Ass := FALSE;
+                         GbAssessmentScale6Ass := FALSE;
+                         GbAssessmentScale7Ass := FALSE;
+                         GbAssessmentScale8Ass := FALSE;
+                         GbAssessmentScale9Ass := FALSE;
+                         GbAssessmentScale10Ass := FALSE;
+                       END;
+                     5:
+                       BEGIN
+                         GbAssessmentScale6Def := FALSE;
+                         GbAssessmentScale7Def := FALSE;
+                         GbAssessmentScale8Def := FALSE;
+                         GbAssessmentScale9Def := FALSE;
+                         GbAssessmentScale10Def := FALSE;
+
+                         GbAssessmentScale6Ass := FALSE;
+                         GbAssessmentScale7Ass := FALSE;
+                         GbAssessmentScale8Ass := FALSE;
+                         GbAssessmentScale9Ass := FALSE;
+                         GbAssessmentScale10Ass := FALSE;
+                       END;
+                     6:
+                       BEGIN
+                         GbAssessmentScale7Def := FALSE;
+                         GbAssessmentScale8Def := FALSE;
+                         GbAssessmentScale9Def := FALSE;
+                         GbAssessmentScale10Def := FALSE;
+
+                         GbAssessmentScale7Ass := FALSE;
+                         GbAssessmentScale8Ass := FALSE;
+                         GbAssessmentScale9Ass := FALSE;
+                         GbAssessmentScale10Ass := FALSE;
+                       END;
+                     7:
+                       BEGIN
+                         GbAssessmentScale8Def := FALSE;
+                         GbAssessmentScale9Def := FALSE;
+                         GbAssessmentScale10Def := FALSE;
+
+                         GbAssessmentScale8Ass := FALSE;
+                         GbAssessmentScale9Ass := FALSE;
+                         GbAssessmentScale10Ass := FALSE;
+                       END;
+                     8:
+                       BEGIN
+                         GbAssessmentScale9Def := FALSE;
+                         GbAssessmentScale10Def := FALSE;
+
+                         GbAssessmentScale9Ass := FALSE;
+                         GbAssessmentScale10Ass := FALSE;
+                       END;
+                     9:
+                       BEGIN
+                         GbAssessmentScale10Def := FALSE;
+
+                         GbAssessmentScale10Ass := FALSE;
+                       END;
+                   END;
+                 END;
+
+                 IF GrSetupTM.InputAssessScaleJobEmpl = GrSetupTM.InputAssessScaleJobEmpl::"only Assessment Level" THEN BEGIN
+                   GbAssessmentScale1Def := FALSE;
+                   GbAssessmentScale2Def := FALSE;
+                   GbAssessmentScale3Def := FALSE;
+                   GbAssessmentScale4Def := FALSE;
+                   GbAssessmentScale5Def := FALSE;
+                   GbAssessmentScale6Def := FALSE;
+                   GbAssessmentScale7Def := FALSE;
+                   GbAssessmentScale8Def := FALSE;
+                   GbAssessmentScale9Def := FALSE;
+                   GbAssessmentScale10Def := FALSE;
+
+                   GbAssessmentScale1Ass := FALSE;
+                   GbAssessmentScale2Ass := FALSE;
+                   GbAssessmentScale3Ass := FALSE;
+                   GbAssessmentScale4Ass := FALSE;
+                   GbAssessmentScale5Ass := FALSE;
+                   GbAssessmentScale6Ass := FALSE;
+                   GbAssessmentScale7Ass := FALSE;
+                   GbAssessmentScale8Ass := FALSE;
+                   GbAssessmentScale9Ass := FALSE;
+                   GbAssessmentScale10Ass := FALSE;
+                 END;
+
+                 IF GrSetupTM.InputAssessScaleJobEmpl = GrSetupTM.InputAssessScaleJobEmpl::"only Assessment Scale" THEN BEGIN
+                   GbAssessmentLevelNoDef := FALSE;
+                   GbAssessmentLevelLineNoDef := FALSE;
+
+                   GbAssessmentLevelNoAss := FALSE;
+                   GbAssessmentLevelLineNoAss := FALSE;
+                 END;
+
+                 IF GrSetupTM.AssessmentLevelDescrInactive THEN BEGIN
+                   GbAssessmentLevelDescrDef := FALSE;
+
+                   GbAssessmentLevelDescrAss := FALSE;
+                 END;
+
+                 IF GrSetupTM.AssessmentDefaultInactive THEN BEGIN
+                   GbAssessmentScale1Def := FALSE;
+                   GbAssessmentScale2Def := FALSE;
+                   GbAssessmentScale3Def := FALSE;
+                   GbAssessmentScale4Def := FALSE;
+                   GbAssessmentScale5Def := FALSE;
+                   GbAssessmentScale6Def := FALSE;
+                   GbAssessmentScale7Def := FALSE;
+                   GbAssessmentScale8Def := FALSE;
+                   GbAssessmentScale9Def := FALSE;
+                   GbAssessmentScale10Def := FALSE;
+                   GbAssessmentLevelNoDef := FALSE;
+                   GbAssessmentLevelLineNoDef := FALSE;
+                   GbAssessmentLevelDescrDef := FALSE;
+                 END;
+
+                 GbAssessorType := TRUE;
+                 GbAssessorEmplNo := TRUE;
+                 GbAssessorEmplName := TRUE;
+                 GbAssessorDate := TRUE;
+                 GbAssessmentDeviatingMinus := TRUE;
+                 GbAssessmentNeutral := TRUE;
+                 GbAssessmentDeviatingPlus := TRUE;
+                 GbAssessmentDefinition := TRUE;
+                 GbAssessmentFactor := TRUE;
+                 GbAssessmentPercentage := TRUE;
+                 GbAssessmentResult := TRUE;
+                 GbAssessmentMarking := TRUE;
+                 GbAssessmentComplete := TRUE;
+                 GbAssessmentRequirementType := TRUE;
+                 GbAssessmentLevelSource := TRUE;
+                 GbAssessmentComment := TRUE;
+                 GbDimensionFromDate := TRUE;
+                 GbDimensionToDate := TRUE;
+                 GbDimensionCode := TRUE;
+                 GbDimensionValue := TRUE;
+                 GbDimensionValueDescription := TRUE;
+
+                 IF GrSetupTM.AssessorTypeInactive THEN BEGIN
+                   GbAssessorType := FALSE;
+                 END;
+                 IF GrSetupTM.AssessorEmplNoInactive THEN BEGIN
+                   GbAssessorEmplNo := FALSE;
+                 END;
+                 IF GrSetupTM.AssessorEmplNameInactive THEN BEGIN
+                   GbAssessorEmplName := FALSE;
+                 END;
+                 IF GrSetupTM.AssessorDateInactive THEN BEGIN
+                   GbAssessorDate := FALSE;
+                 END;
+                 IF GrSetupTM.AssessDeviatingMinusInactive THEN BEGIN
+                   GbAssessmentDeviatingMinus := FALSE;
+                 END;
+                 IF GrSetupTM.AssessNeutralInactive THEN BEGIN
+                   GbAssessmentNeutral := FALSE;
+                 END;
+                 IF GrSetupTM.AssessDeviatingPlusInactive THEN BEGIN
+                   GbAssessmentDeviatingPlus := FALSE;
+                 END;
+                 IF GrSetupTM.AssessDefinitionInactive THEN BEGIN
+                   GbAssessmentDefinition := FALSE;
+                 END;
+                 IF GrSetupTM.AssessFactorInactive THEN BEGIN
+                   GbAssessmentFactor := FALSE;
+                 END;
+                 IF GrSetupTM.AssessPercentageInactive THEN BEGIN
+                   GbAssessmentPercentage := FALSE;
+                 END;
+                 IF GrSetupTM.AssessResultInactive THEN BEGIN
+                   GbAssessmentResult := FALSE;
+                 END;
+                 IF GrSetupTM.AssessMarkingInactive THEN BEGIN
+                   GbAssessmentMarking := FALSE;
+                 END;
+                 IF GrSetupTM.AssessCompleteInactive THEN BEGIN
+                   GbAssessmentComplete := FALSE;
+                 END;
+                 IF GrSetupTM.AssessRequirementTypeInactive THEN BEGIN
+                   GbAssessmentRequirementType := FALSE;
+                 END;
+                 IF GrSetupTM.AssessLevelSourceInactive THEN BEGIN
+                   GbAssessmentLevelSource := FALSE;
+                 END;
+                 IF GrSetupTM.AssessCommentInactive THEN BEGIN
+                   GbAssessmentComment := FALSE;
+                 END;
+                 IF GrSetupTM.DimensionFromDateInactive THEN BEGIN
+                   GbDimensionFromDate := FALSE;
+                 END;
+                 IF GrSetupTM.DimensionToDateInactive THEN BEGIN
+                   GbDimensionToDate := FALSE;
+                 END;
+                 IF GrSetupTM.DimensionCodeInactive THEN BEGIN
+                   GbDimensionCode := FALSE;
+                 END;
+                 IF GrSetupTM.DimensionValueInactive THEN BEGIN
+                   GbDimensionValue := FALSE;
+                 END;
+                 IF GrSetupTM.DimensionValueDescrInactive THEN BEGIN
+                   GbDimensionValueDescription := FALSE;
+                 END;
+
+                 GtAssessmentDeviating := '||||||||||';
+               END;
+
+    OnInsertRecord=VAR
+                     LdFromDate@1000000001 : Date;
+                     LdToDate@1000000000 : Date;
+                   BEGIN
+                     Rec.AssessmentLevelSource := Rec.AssessmentLevelSource::"Performance Assessment";
+
+                     LdFromDate := 0D;
+                     LdToDate := 0D;
+                     GrEmplPropGroupLine.RESET;
+                     GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine."Employee No.",Rec."Employee No.");
+                     GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine.PropertyGroupNo,Rec.PropertyGroupNo);
+                     GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine.PropertyGroupLineNo,Rec.PropertyGroupLineNo);
+                     IF GrEmplPropGroupLine.FIND('-') THEN BEGIN
+                       REPEAT
+                         IF (GrEmplPropGroupLine.DimensionFromDate <> 0D) AND (GrEmplPropGroupLine.DimensionToDate <> 0D) THEN BEGIN
+                           LdFromDate := GrEmplPropGroupLine.DimensionFromDate;
+                           LdToDate := GrEmplPropGroupLine.DimensionToDate;
+                         END;
+                       UNTIL GrEmplPropGroupLine.NEXT = 0;
+                     END;
+                     Rec.DimensionFromDate := LdFromDate;
+                     Rec.DimensionToDate := LdToDate;
+                   END;
+
+    OnModifyRecord=VAR
+                     LdFromDate@1000000001 : Date;
+                     LdToDate@1000000000 : Date;
+                   BEGIN
+                     Rec.AssessmentLevelSource := Rec.AssessmentLevelSource::"Performance Assessment";
+
+                     LdFromDate := 0D;
+                     LdToDate := 0D;
+                     GrEmplPropGroupLine.RESET;
+                     GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine."Employee No.",Rec."Employee No.");
+                     GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine.PropertyGroupNo,Rec.PropertyGroupNo);
+                     GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine.PropertyGroupLineNo,Rec.PropertyGroupLineNo);
+                     IF GrEmplPropGroupLine.FIND('-') THEN BEGIN
+                       REPEAT
+                         IF (GrEmplPropGroupLine.DimensionFromDate <> 0D) AND (GrEmplPropGroupLine.DimensionToDate <> 0D) THEN BEGIN
+                           LdFromDate := GrEmplPropGroupLine.DimensionFromDate;
+                           LdToDate := GrEmplPropGroupLine.DimensionToDate;
+                         END;
+                       UNTIL GrEmplPropGroupLine.NEXT = 0;
+                     END;
+                     Rec.DimensionFromDate := LdFromDate;
+                     Rec.DimensionToDate := LdToDate;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1000000000;2;Field  ;
+                Name=PropertyGroupNo;
+                CaptionML=[DEU=Gruppennr.;
+                           ENU=Group No];
+                SourceExpr=PropertyGroupNo;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 1000000001;2;Field  ;
+                Name=PropertyGroupLineNo;
+                CaptionML=[DEU=Zeilennr.;
+                           ENU=LineNo];
+                SourceExpr=PropertyGroupLineNo;
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 1000000002;2;Field  ;
+                Name=PropertyType;
+                CaptionML=[DEU=Eigenschaft Art;
+                           ENU=Property Type];
+                SourceExpr=PropertyType;
+                OnValidate=BEGIN
+                             IF Rec.PropertyGroupNo = '' THEN BEGIN
+                               ERROR(TgError002);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           IF Rec.PropertyGroupNo = '' THEN BEGIN
+                             ERROR(TgError002);
+                           END;
+                         END;
+
+                ImplicitType=Option }
+
+    { 1000000003;2;Field  ;
+                Name=PropertyNo;
+                CaptionML=[DEU=Eigenschaft Nr.;
+                           ENU=Property No];
+                SourceExpr=PropertyNo;
+                OnValidate=BEGIN
+                             IF Rec.PropertyGroupNo = '' THEN BEGIN
+                               ERROR(TgError002);
+                             END;
+                             IF Rec.PropertyNo = '' THEN BEGIN
+                               Rec.PropertyLineNo := 0;
+                               Rec.PropertyType := 0;
+                               Rec.CALCFIELDS(Rec.PropertyDescription);
+                               Rec.CALCFIELDS(Rec.PropertyDescription2);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           IF PropertyGroupNo = '' THEN BEGIN
+                             ERROR(TgError002);
+                           END;
+
+                           GoRelatedInformation1 := Rec.PropertyType;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PropertyNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.PropertyNo := GrProperty."No.";
+                             Rec.PropertyLineNo := GrProperty."Line No.";
+                             Rec.PropertyType := GrProperty.PropertyType;
+                             Rec.CALCFIELDS(Rec.PropertyDescription);
+                             Rec.CALCFIELDS(Rec.PropertyDescription2);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000004;2;Field  ;
+                Name=PropertyLineNo;
+                CaptionML=[DEU=Eigenschaft Zeile Nr.;
+                           ENU=Property LineNo];
+                SourceExpr=PropertyLineNo;
+                OnValidate=BEGIN
+                             IF Rec.PropertyGroupNo = '' THEN BEGIN
+                               ERROR(TgError002);
+                             END;
+                             IF GrProperty.GET(Rec.PropertyNo,Rec.PropertyLineNo) THEN BEGIN
+                               Rec.PropertyType := GrProperty.PropertyType;
+                               Rec.CALCFIELDS(Rec.PropertyDescription);
+                               Rec.CALCFIELDS(Rec.PropertyDescription2);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           IF Rec.PropertyGroupNo = '' THEN BEGIN
+                             ERROR(TgError002);
+                           END;
+
+                           GoRelatedInformation1 := Rec.PropertyType;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PropertyNo',Rec.PropertyNo,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.PropertyNo := GrProperty."No.";
+                             Rec.PropertyLineNo := GrProperty."Line No.";
+                             Rec.PropertyType := GrProperty.PropertyType;
+                             Rec.CALCFIELDS(Rec.PropertyDescription);
+                             Rec.CALCFIELDS(Rec.PropertyDescription2);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000005;2;Field  ;
+                Name=PropertyDescription;
+                CaptionML=[DEU=Eigenschaft Beschreibung;
+                           ENU=Property Description];
+                SourceExpr=PropertyDescription;
+                Visible=GbPropertyDescr;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000006;2;Field  ;
+                Name=PropertyDescription2;
+                CaptionML=[DEU=Eigenschaft Beschreibung 2;
+                           ENU=Property Description2];
+                SourceExpr=PropertyDescription2;
+                Visible=GbPropertyDescr2;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text30 }
+
+    { 1000000041;2;Field  ;
+                Name=AssessmentResult;
+                CaptionML=[DEU=Ergebnis;
+                           ENU=Result];
+                SourceExpr=AssessmentResult;
+                Visible=GbAssessmentResult;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1000000008;2;Field  ;
+                Name=AssessmentMarking;
+                CaptionML=[DEU=Benotung;
+                           ENU=Marking];
+                SourceExpr=AssessmentMarking;
+                Visible=GbAssessmentMarking;
+                Editable=FALSE;
+                ImplicitType=Text30 }
+
+    { 1000000031;2;Field  ;
+                Name=AssessmentComplete;
+                CaptionML=[DEU=vollstÑndig;
+                           ENU=Complete];
+                SourceExpr=AssessmentComplete;
+                Visible=GbAssessmentComplete;
+                ImplicitType=Boolean }
+
+    { 1000000057;2;Field  ;
+                Name=AssessmentScale1Def;
+                CaptionML=[DEU=1;
+                           ENU=1];
+                SourceExpr=AssessmentScale1Def;
+                Visible=GbAssessmentScale1Def;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale1Def THEN BEGIN
+                               FillAssessmentLevelDef(1);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoDef := '';
+                               Rec.AssessmentLevelLineNoDef := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000056;2;Field  ;
+                Name=AssessmentScale2Def;
+                CaptionML=[DEU=2;
+                           ENU=2];
+                SourceExpr=AssessmentScale2Def;
+                Visible=GbAssessmentScale2Def;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale2Def THEN BEGIN
+                               FillAssessmentLevelDef(2);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoDef := '';
+                               Rec.AssessmentLevelLineNoDef := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000055;2;Field  ;
+                Name=AssessmentScale3Def;
+                CaptionML=[DEU=3;
+                           ENU=3];
+                SourceExpr=AssessmentScale3Def;
+                Visible=GbAssessmentScale3Def;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale3Def THEN BEGIN
+                               FillAssessmentLevelDef(3);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoDef := '';
+                               Rec.AssessmentLevelLineNoDef := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000054;2;Field  ;
+                Name=AssessmentScale4Def;
+                CaptionML=[DEU=4;
+                           ENU=4];
+                SourceExpr=AssessmentScale4Def;
+                Visible=GbAssessmentScale4Def;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale4Def THEN BEGIN
+                               FillAssessmentLevelDef(4);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoDef := '';
+                               Rec.AssessmentLevelLineNoDef := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000053;2;Field  ;
+                Name=AssessmentScale5Def;
+                CaptionML=[DEU=5;
+                           ENU=5];
+                SourceExpr=AssessmentScale5Def;
+                Visible=GbAssessmentScale5Def;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale5Def THEN BEGIN
+                               FillAssessmentLevelDef(5);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoDef := '';
+                               Rec.AssessmentLevelLineNoDef := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000052;2;Field  ;
+                Name=AssessmentScale6Def;
+                CaptionML=[DEU=6;
+                           ENU=6];
+                SourceExpr=AssessmentScale6Def;
+                Visible=GbAssessmentScale6Def;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale6Def THEN BEGIN
+                               FillAssessmentLevelDef(6);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoDef := '';
+                               Rec.AssessmentLevelLineNoDef := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000048;2;Field  ;
+                Name=AssessmentScale7Def;
+                CaptionML=[DEU=7;
+                           ENU=7];
+                SourceExpr=AssessmentScale7Def;
+                Visible=GbAssessmentScale7Def;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale7Def THEN BEGIN
+                               FillAssessmentLevelDef(7);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoDef := '';
+                               Rec.AssessmentLevelLineNoDef := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000047;2;Field  ;
+                Name=AssessmentScale8Def;
+                CaptionML=[DEU=8;
+                           ENU=8];
+                SourceExpr=AssessmentScale8Def;
+                Visible=GbAssessmentScale8Def;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale8Def THEN BEGIN
+                               FillAssessmentLevelDef(8);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoDef := '';
+                               Rec.AssessmentLevelLineNoDef := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000046;2;Field  ;
+                Name=AssessmentScale9Def;
+                CaptionML=[DEU=9;
+                           ENU=9];
+                SourceExpr=AssessmentScale9Def;
+                Visible=GbAssessmentScale9Def;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale9Def THEN BEGIN
+                               FillAssessmentLevelDef(9);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoDef := '';
+                               Rec.AssessmentLevelLineNoDef := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000045;2;Field  ;
+                Name=AssessmentScale10Def;
+                CaptionML=[DEU=10;
+                           ENU=10];
+                SourceExpr=AssessmentScale10Def;
+                Visible=GbAssessmentScale10Def;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale10Def THEN BEGIN
+                               FillAssessmentLevelDef(10);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoDef := '';
+                               Rec.AssessmentLevelLineNoDef := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000034;2;Field  ;
+                Name=AssessmentLevelNoDef;
+                CaptionML=[DEU=Bew-Grad Nr.;
+                           ENU=Ass Level No];
+                SourceExpr=AssessmentLevelNoDef;
+                Visible=GbAssessmentLevelNoDef;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentLevelNoDef = '' THEN BEGIN
+                               Rec.AssessmentLevelLineNoDef := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                             END;
+
+                             FillAssessmentScaleDef;
+                             FillAssessmentDeviating;
+                           END;
+
+                OnLookup=VAR
+                           LbFlag@1000000002 : Boolean;
+                         BEGIN
+                           IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                             ERROR(TgError001);
+                           END;
+
+                           GoRelatedInformation1 := GoRelatedInformation1::"Assessment Level";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'AssessmentLevelNoDef','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.AssessmentLevelNoDef := GrProperty."No.";
+                             Rec.AssessmentLevelLineNoDef := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                             FillAssessmentScaleDef;
+                             FillAssessmentDeviating;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000033;2;Field  ;
+                Name=AssessmentLevelLineNoDef;
+                CaptionML=[DEU=Bew-Grad Zeile Nr.;
+                           ENU=Ass Level LineNo];
+                SourceExpr=AssessmentLevelLineNoDef;
+                Visible=GbAssessmentLevelLineNoDef;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                             FillAssessmentScaleDef;
+                             FillAssessmentDeviating;
+                           END;
+
+                OnLookup=VAR
+                           LbFlag@1000000002 : Boolean;
+                         BEGIN
+                           IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                             ERROR(TgError001);
+                           END;
+
+                           GoRelatedInformation1 := GoRelatedInformation1::"Assessment Level";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'AssessmentLevelNoDef',Rec.AssessmentLevelNoDef,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.AssessmentLevelNoDef := GrProperty."No.";
+                             Rec.AssessmentLevelLineNoDef := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                             FillAssessmentScaleDef;
+                             FillAssessmentDeviating;
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000032;2;Field  ;
+                Name=AssessmentLevelDescrDef;
+                CaptionML=[DEU=Bew-Grad Beschreibung;
+                           ENU=Ass Level Descr];
+                SourceExpr=AssessmentLevelDescrDef;
+                Visible=GbAssessmentLevelDescrDef;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000028;2;Field  ;
+                Name=AssessmentScale1Ass;
+                CaptionML=[DEU=1;
+                           ENU=1];
+                SourceExpr=AssessmentScale1Ass;
+                Visible=GbAssessmentScale1Ass;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale1Ass THEN BEGIN
+                               FillAssessmentLevelAss(1);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoAss := '';
+                               Rec.AssessmentLevelLineNoAss := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000027;2;Field  ;
+                Name=AssessmentScale2Ass;
+                CaptionML=[DEU=2;
+                           ENU=2];
+                SourceExpr=AssessmentScale2Ass;
+                Visible=GbAssessmentScale2Ass;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale2Ass THEN BEGIN
+                               FillAssessmentLevelAss(2);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoAss := '';
+                               Rec.AssessmentLevelLineNoAss := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000026;2;Field  ;
+                Name=AssessmentScale3Ass;
+                CaptionML=[DEU=3;
+                           ENU=3];
+                SourceExpr=AssessmentScale3Ass;
+                Visible=GbAssessmentScale3Ass;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale3Ass THEN BEGIN
+                               FillAssessmentLevelAss(3);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoAss := '';
+                               Rec.AssessmentLevelLineNoAss := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000025;2;Field  ;
+                Name=AssessmentScale4Ass;
+                CaptionML=[DEU=4;
+                           ENU=4];
+                SourceExpr=AssessmentScale4Ass;
+                Visible=GbAssessmentScale4Ass;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale4Ass THEN BEGIN
+                               FillAssessmentLevelAss(4);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoAss := '';
+                               Rec.AssessmentLevelLineNoAss := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000024;2;Field  ;
+                Name=AssessmentScale5Ass;
+                CaptionML=[DEU=5;
+                           ENU=5];
+                SourceExpr=AssessmentScale5Ass;
+                Visible=GbAssessmentScale5Ass;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale5Ass THEN BEGIN
+                               FillAssessmentLevelAss(5);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoAss := '';
+                               Rec.AssessmentLevelLineNoAss := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000023;2;Field  ;
+                Name=AssessmentScale6Ass;
+                CaptionML=[DEU=6;
+                           ENU=6];
+                SourceExpr=AssessmentScale6Ass;
+                Visible=GbAssessmentScale6Ass;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale6Ass THEN BEGIN
+                               FillAssessmentLevelAss(6);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoAss := '';
+                               Rec.AssessmentLevelLineNoAss := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000022;2;Field  ;
+                Name=AssessmentScale7Ass;
+                CaptionML=[DEU=7;
+                           ENU=7];
+                SourceExpr=AssessmentScale7Ass;
+                Visible=GbAssessmentScale7Ass;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale7Ass THEN BEGIN
+                               FillAssessmentLevelAss(7);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoAss := '';
+                               Rec.AssessmentLevelLineNoAss := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000021;2;Field  ;
+                Name=AssessmentScale8Ass;
+                CaptionML=[DEU=8;
+                           ENU=8];
+                SourceExpr=AssessmentScale8Ass;
+                Visible=GbAssessmentScale8Ass;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale8Ass THEN BEGIN
+                               FillAssessmentLevelAss(8);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoAss := '';
+                               Rec.AssessmentLevelLineNoAss := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000020;2;Field  ;
+                Name=AssessmentScale9Ass;
+                CaptionML=[DEU=9;
+                           ENU=9];
+                SourceExpr=AssessmentScale9Ass;
+                Visible=GbAssessmentScale9Ass;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale9Ass THEN BEGIN
+                               FillAssessmentLevelAss(9);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoAss := '';
+                               Rec.AssessmentLevelLineNoAss := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000019;2;Field  ;
+                Name=AssessmentScale10Ass;
+                CaptionML=[DEU=10;
+                           ENU=10];
+                SourceExpr=AssessmentScale10Ass;
+                Visible=GbAssessmentScale10Ass;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentScale10Ass THEN BEGIN
+                               FillAssessmentLevelAss(10);
+                             END ELSE BEGIN
+                               Rec.AssessmentLevelNoAss := '';
+                               Rec.AssessmentLevelLineNoAss := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                             END;
+                             FillAssessmentDeviating;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000018;2;Field  ;
+                Name=AssessmentLevelNoAss;
+                CaptionML=[DEU=Bew-Grad Nr.;
+                           ENU=Ass Level No];
+                SourceExpr=AssessmentLevelNoAss;
+                Visible=GbAssessmentLevelNoAss;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF Rec.AssessmentLevelNoAss = '' THEN BEGIN
+                               Rec.AssessmentLevelLineNoAss := 0;
+                               Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                             END;
+
+                             FillAssessmentScaleAss;
+                             FillAssessmentDeviating;
+                           END;
+
+                OnLookup=VAR
+                           LbFlag@1000000002 : Boolean;
+                         BEGIN
+                           IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                             ERROR(TgError001);
+                           END;
+
+                           GoRelatedInformation1 := GoRelatedInformation1::"Assessment Level";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'AssessmentLevelNoAss','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.AssessmentLevelNoAss := GrProperty."No.";
+                             Rec.AssessmentLevelLineNoAss := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                             FillAssessmentScaleAss;
+                             FillAssessmentDeviating;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000017;2;Field  ;
+                Name=AssessmentLevelLineNoAss;
+                CaptionML=[DEU=Bew-Grad Zeile Nr.;
+                           ENU=Ass Level LineNo];
+                SourceExpr=AssessmentLevelLineNoAss;
+                Visible=GbAssessmentLevelLineNoAss;
+                OnValidate=BEGIN
+                             IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                             FillAssessmentScaleAss;
+                             FillAssessmentDeviating;
+                           END;
+
+                OnLookup=VAR
+                           LbFlag@1000000002 : Boolean;
+                         BEGIN
+                           IF (Rec.PropertyNo = '') OR (Rec.PropertyLineNo = 0) THEN BEGIN
+                             ERROR(TgError001);
+                           END;
+
+                           GoRelatedInformation1 := GoRelatedInformation1::"Assessment Level";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'AssessmentLevelNoAss',Rec.AssessmentLevelNoAss,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.AssessmentLevelNoAss := GrProperty."No.";
+                             Rec.AssessmentLevelLineNoAss := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                             FillAssessmentScaleAss;
+                             FillAssessmentDeviating;
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000016;2;Field  ;
+                Name=AssessmentLevelDescrAss;
+                CaptionML=[DEU=Bew-Grad Beschreibung;
+                           ENU=Ass Level Descr];
+                SourceExpr=AssessmentLevelDescrAss;
+                Visible=GbAssessmentLevelDescrAss;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000036;2;Field  ;
+                Name=AssessmentDeviatingMinus;
+                CaptionML=[DEU=Minus;
+                           ENU=Minus];
+                SourceExpr=AssessmentDeviatingMinus;
+                Visible=GbAssessmentDeviatingMinus;
+                Style=Unfavorable;
+                StyleExpr=TRUE;
+                ImplicitType=Text20 }
+
+    { 1000000037;2;Field  ;
+                Name=AssessmentNeutral;
+                CaptionML=[DEU=Neutral;
+                           ENU=Neutral];
+                SourceExpr=AssessmentNeutral;
+                Visible=GbAssessmentNeutral;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ImplicitType=Text20 }
+
+    { 1000000035;2;Field  ;
+                Name=AssessmentDeviatingPlus;
+                CaptionML=[DEU=Plus;
+                           ENU=Plus];
+                SourceExpr=AssessmentDeviatingPlus;
+                Visible=GbAssessmentDeviatingPlus;
+                Style=Favorable;
+                StyleExpr=TRUE;
+                ImplicitType=Text20 }
+
+    { 1000000039;2;Field  ;
+                Name=AssessmentFactor;
+                CaptionML=[DEU=Faktor;
+                           ENU=Factor];
+                SourceExpr=AssessmentResult;
+                Visible=GbAssessmentFactor;
+                OnValidate=BEGIN
+                             FillDuplicate;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 1000000009;2;Field  ;
+                Name=AssessmentPercentage;
+                CaptionML=[DEU=Proz.Anteil;
+                           ENU=Percent];
+                SourceExpr=AssessmentPercentage;
+                Visible=GbAssessmentPercentage;
+                ImplicitType=Decimal }
+
+    { 1000000038;2;Field  ;
+                Name=AssessmentDefinition;
+                CaptionML=[DEU=Definition;
+                           ENU=Definition];
+                SourceExpr=AssessmentDefinition;
+                Visible=GbAssessmentDefinition;
+                ImplicitType=Text250 }
+
+    { 1000000030;2;Field  ;
+                Name=AssessmentComment;
+                CaptionML=[DEU=Kommentar;
+                           ENU=Comment];
+                SourceExpr=AssessmentComment;
+                Visible=GbAssessmentComment;
+                OnValidate=BEGIN
+                             FillDuplicate;
+                           END;
+
+                ImplicitType=Text250 }
+
+    { 1000000044;2;Field  ;
+                Name=AssessorType;
+                CaptionML=[DEU=Bew-Art;
+                           ENU=Ass Type];
+                SourceExpr=AssessorType;
+                Visible=GbAssessorType;
+                OnValidate=BEGIN
+                             FillDuplicate;
+                           END;
+
+                ImplicitType=Option }
+
+    { 1000000043;2;Field  ;
+                Name=AssessorEmplNo;
+                CaptionML=[DEU=Bew-Pers.Nr.;
+                           ENU=Ass EmplNo];
+                SourceExpr=AssessorEmplNo;
+                Visible=GbAssessorEmplNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.AssessorEmplName);
+                             FillDuplicate;
+                           END;
+
+                OnLookup=BEGIN
+                           CLEAR(GfEmployeeList1TM);
+                           GfEmployeeList1TM.Def(TRUE,TRUE,FALSE,FALSE);
+                           GfEmployeeList1TM.LOOKUPMODE(TRUE);
+                           IF GfEmployeeList1TM.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfEmployeeList1TM.GETRECORD(GrEmployee);
+                             Rec.AssessorEmplNo := GrEmployee."No.";
+                             Rec.CALCFIELDS(Rec.AssessorEmplName);
+                             FillDuplicate;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000042;2;Field  ;
+                Name=AssessorEmplName;
+                CaptionML=[DEU=Bew-Name;
+                           ENU=Ass Name];
+                SourceExpr=AssessorEmplName;
+                Visible=GbAssessorEmplName;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1000000029;2;Field  ;
+                Name=AssessorDate;
+                CaptionML=[DEU=Bew-Datum;
+                           ENU=Ass Date];
+                SourceExpr=AssessorDate;
+                Visible=GbAssessorDate;
+                ImplicitType=Date }
+
+    { 1000000010;2;Field  ;
+                Name=AssessmentRequirementType;
+                CaptionML=[DEU=Art;
+                           ENU=Type];
+                SourceExpr=AssessmentRequirementType;
+                Visible=GbAssessmentRequirementType;
+                OnValidate=BEGIN
+                             FillDuplicate;
+                           END;
+
+                ImplicitType=Option }
+
+    { 1000000007;2;Field  ;
+                Name=AssessmentLevelSource;
+                CaptionML=[DEU=Bew-Grad Herkunft;
+                           ENU=Ass Level Source];
+                SourceExpr=AssessmentLevelSource;
+                Visible=GbAssessmentLevelSource;
+                ImplicitType=Option }
+
+    { 1000000011;2;Field  ;
+                Name=DimensionFromDate;
+                CaptionML=[DEU=Von Datum;
+                           ENU=From Date];
+                SourceExpr=DimensionFromDate;
+                Visible=GbDimensionFromDate;
+                OnValidate=BEGIN
+                             FillDuplicate;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000012;2;Field  ;
+                Name=DimensionToDate;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=To Date];
+                SourceExpr=DimensionToDate;
+                Visible=GbDimensionToDate;
+                OnValidate=BEGIN
+                             FillDuplicate;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000015;2;Field  ;
+                Name=DimensionCode;
+                CaptionML=[DEU=Dim.Code;
+                           ENU=Dimension Code];
+                SourceExpr=DimensionCode;
+                Visible=GbDimensionCode;
+                OnValidate=BEGIN
+                             IF Rec.DimensionCode <> xRec.DimensionCode THEN BEGIN
+                               Rec.DimensionValue := '';
+                               Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrDimCode.RESET;
+                           CLEAR(GfDimCodeList);
+                           GfDimCodeList.SETTABLEVIEW(GrDimCode);
+                           GfDimCodeList.LOOKUPMODE(TRUE);
+                           IF GfDimCodeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimCodeList.GETRECORD(GrDimCode);
+                             Rec.DimensionCode := GrDimCode."No.";
+                             Rec.DimensionValue := '';
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000014;2;Field  ;
+                Name=DimensionValue;
+                CaptionML=[DEU=Dim.Wert;
+                           ENU=Dimension Value];
+                SourceExpr=DimensionValue;
+                Visible=GbDimensionValue;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+
+                OnLookup=BEGIN
+                           GrDimValue.RESET;
+                           IF Rec.DimensionCode <> '' THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionCode,Rec.DimensionCode);
+                           END;
+                           IF NOT GrSetupTM.LookupInclDimensionBlocked THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionBlocked,FALSE);
+                           END;
+                           CLEAR(GfDimValueList);
+                           GfDimValueList.SETTABLEVIEW(GrDimValue);
+                           GfDimValueList.LOOKUPMODE(TRUE);
+                           IF GfDimValueList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimValueList.GETRECORD(GrDimValue);
+                             Rec.DimensionCode := GrDimValue.DimensionCode;
+                             Rec.DimensionValue := GrDimValue.DimensionValue;
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000013;2;Field  ;
+                Name=DimensionValueDescription;
+                CaptionML=[DEU=Beschreibung (Dim);
+                           ENU=Dimension Value Description];
+                SourceExpr=DimensionValueDescription;
+                Visible=GbDimensionValueDescription;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList1TM@1000000058 : Page 5056800;
+      GfDimCodeList@1000000057 : Page 5056394;
+      GfDimValueList@1000000056 : Page 5056250;
+      GfCGPStructTreeList@1113500009 : Page 5056511;
+      GfCGPGroupList@1113500005 : Page 5056392;
+      GfPropertyList@1113500001 : Page 5056361;
+      GrEmployee@1000000011 : Record 5056260;
+      GrSetupTM@1000000000 : Record 5056275;
+      GrUserLineTM@1000000010 : Record 5056261;
+      GrDimCode@1000000055 : Record 5056270;
+      GrDimValue@1000000054 : Record 5056315;
+      GrCGPStructTree@1113500007 : Record 5056402;
+      GrCGPGroup@1113500008 : Record 5056273;
+      GrProperty@1113500000 : Record 5056400;
+      GrEmplControlAdditive@1000000008 : Record 5056276;
+      GrEmplPropGroupLine@1000000001 : Record 5056434;
+      GcEmplNoUser@1000000009 : Code[20];
+      GbPropertyDescr@1000000006 : Boolean INDATASET;
+      GbPropertyDescr2@1000000005 : Boolean INDATASET;
+      TgError001@1000000002 : TextConst 'DEU=Die Felder <Eigenschaft-Nr.> und <Zeilen-Nr.> mÅssen gefÅllt sein;ENU=The fields <Property-No.> and <Line-No.> must be filled';
+      GbAssessmentScale1Def@1000000053 : Boolean INDATASET;
+      GbAssessmentScale2Def@1000000052 : Boolean INDATASET;
+      GbAssessmentScale3Def@1000000051 : Boolean INDATASET;
+      GbAssessmentScale4Def@1000000050 : Boolean INDATASET;
+      GbAssessmentScale5Def@1000000049 : Boolean INDATASET;
+      GbAssessmentScale6Def@1000000048 : Boolean INDATASET;
+      GbAssessmentScale7Def@1000000047 : Boolean INDATASET;
+      GbAssessmentScale8Def@1000000046 : Boolean INDATASET;
+      GbAssessmentScale9Def@1000000045 : Boolean INDATASET;
+      GbAssessmentScale10Def@1000000044 : Boolean INDATASET;
+      GbAssessmentLevelNoDef@1000000043 : Boolean INDATASET;
+      GbAssessmentLevelLineNoDef@1000000042 : Boolean INDATASET;
+      GbAssessmentLevelDescrDef@1000000041 : Boolean INDATASET;
+      GbAssessorType@1000000040 : Boolean INDATASET;
+      GbAssessorEmplNo@1000000039 : Boolean INDATASET;
+      GbAssessorEmplName@1000000038 : Boolean INDATASET;
+      GbAssessorDate@1000000062 : Boolean INDATASET;
+      GbAssessmentScale1Ass@1000000037 : Boolean INDATASET;
+      GbAssessmentScale2Ass@1000000036 : Boolean INDATASET;
+      GbAssessmentScale3Ass@1000000035 : Boolean INDATASET;
+      GbAssessmentScale4Ass@1000000034 : Boolean INDATASET;
+      GbAssessmentScale5Ass@1000000033 : Boolean INDATASET;
+      GbAssessmentScale6Ass@1000000032 : Boolean INDATASET;
+      GbAssessmentScale7Ass@1000000031 : Boolean INDATASET;
+      GbAssessmentScale8Ass@1000000030 : Boolean INDATASET;
+      GbAssessmentScale9Ass@1000000029 : Boolean INDATASET;
+      GbAssessmentScale10Ass@1000000028 : Boolean INDATASET;
+      GbAssessmentLevelNoAss@1000000027 : Boolean INDATASET;
+      GbAssessmentLevelLineNoAss@1000000026 : Boolean INDATASET;
+      GbAssessmentLevelDescrAss@1000000025 : Boolean INDATASET;
+      GbAssessmentDeviatingMinus@1000000024 : Boolean INDATASET;
+      GbAssessmentNeutral@1000000023 : Boolean INDATASET;
+      GbAssessmentDeviatingPlus@1000000022 : Boolean INDATASET;
+      GbAssessmentDefinition@1000000021 : Boolean INDATASET;
+      GbAssessmentFactor@1000000020 : Boolean INDATASET;
+      GbAssessmentPercentage@1000000059 : Boolean INDATASET;
+      GbAssessmentResult@1000000060 : Boolean INDATASET;
+      GbAssessmentMarking@1000000061 : Boolean INDATASET;
+      GbAssessmentComplete@1000000063 : Boolean INDATASET;
+      GbAssessmentRequirementType@1000000019 : Boolean INDATASET;
+      GbAssessmentLevelSource@1000000018 : Boolean INDATASET;
+      GbAssessmentComment@1000000017 : Boolean INDATASET;
+      GbDimensionFromDate@1000000016 : Boolean INDATASET;
+      GbDimensionToDate@1000000015 : Boolean INDATASET;
+      GbDimensionCode@1000000014 : Boolean INDATASET;
+      GbDimensionValue@1000000013 : Boolean INDATASET;
+      GbDimensionValueDescription@1000000012 : Boolean INDATASET;
+      GtAssessmentDeviating@1000000003 : Text[20];
+      TgError002@1000000004 : TextConst 'DEU=An dieser Stelle kînnen keine einzelnen Zeilen hinzugefÅgt werden;ENU=At this position it is not possible to add lines';
+      GoRelatedInformation1@1000000007 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,All,Job Matrix';
+
+    PROCEDURE FillAssessmentLevelDef@1000000001(PiI@1000000000 : Integer);
+    VAR
+      LiI@1000000001 : Integer;
+      LiCount@1000000003 : Integer;
+      LbExit@1000000002 : Boolean;
+    BEGIN
+      LiI := 0;
+      LbExit := FALSE;
+      GrProperty.RESET;
+      GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+      GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Perform Ass Property (Alter)");
+      LiCount := GrProperty.COUNT;
+      IF LiCount > 0 THEN BEGIN
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Perform Ass Property (Alter)");
+        IF GrProperty.FIND('-') THEN BEGIN
+          REPEAT
+            LiI := LiI + 1;
+            IF LiI = PiI THEN BEGIN
+              Rec.AssessmentLevelNoDef := GrProperty."No.";
+              Rec.AssessmentLevelLineNoDef := GrProperty."Line No.";
+              Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+              LbExit := TRUE;
+            END;
+          UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+        END;
+      END ELSE BEGIN
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+        LiCount := GrProperty.COUNT;
+        IF LiCount > 0 THEN BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+          IF GrProperty.FIND('-') THEN BEGIN
+            REPEAT
+              LiI := LiI + 1;
+              IF LiI = PiI THEN BEGIN
+                Rec.AssessmentLevelNoDef := GrProperty."No.";
+                Rec.AssessmentLevelLineNoDef := GrProperty."Line No.";
+                Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                LbExit := TRUE;
+              END;
+            UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+          END;
+        END ELSE BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+          LiCount := GrProperty.COUNT;
+          IF LiCount > 0 THEN BEGIN
+            GrProperty.RESET;
+            GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+            GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+            IF GrProperty.FIND('-') THEN BEGIN
+              REPEAT
+                LiI := LiI + 1;
+                IF LiI = PiI THEN BEGIN
+                  Rec.AssessmentLevelNoDef := GrProperty."No.";
+                  Rec.AssessmentLevelLineNoDef := GrProperty."Line No.";
+                  Rec.CALCFIELDS(Rec.AssessmentLevelDescrDef);
+                  LbExit := TRUE;
+                END;
+              UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillAssessmentScaleDef@1000000000();
+    VAR
+      LiI@1000000001 : Integer;
+      LiCount@1000000003 : Integer;
+      LiPos@1000000004 : Integer;
+      LbExit@1000000002 : Boolean;
+    BEGIN
+      IF (Rec.AssessmentLevelNoDef <> '') AND (Rec.AssessmentLevelLineNoDef > 0) THEN BEGIN
+        LiI := 0;
+        LiPos := 0;
+        LbExit := FALSE;
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Perform Ass Property (Alter)");
+        LiCount := GrProperty.COUNT;
+        IF LiCount > 0 THEN BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Perform Ass Property (Alter)");
+          IF GrProperty.FIND('-') THEN BEGIN
+            REPEAT
+              LiI := LiI + 1;
+              IF (GrProperty."No." = Rec.AssessmentLevelNoDef) AND (GrProperty."Line No." = Rec.AssessmentLevelLineNoDef) THEN BEGIN
+                LiPos := LiI;
+                LbExit := TRUE;
+              END;
+            UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+          END;
+        END ELSE BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+          LiCount := GrProperty.COUNT;
+          IF LiCount > 0 THEN BEGIN
+            GrProperty.RESET;
+            GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+            GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+            IF GrProperty.FIND('-') THEN BEGIN
+              REPEAT
+                LiI := LiI + 1;
+                IF (GrProperty."No." = Rec.AssessmentLevelNoDef) AND (GrProperty."Line No." = Rec.AssessmentLevelLineNoDef) THEN BEGIN
+                  LiPos := LiI;
+                  LbExit := TRUE;
+                END;
+              UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+            END;
+          END ELSE BEGIN
+            GrProperty.RESET;
+            GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+            GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+            LiCount := GrProperty.COUNT;
+            IF LiCount > 0 THEN BEGIN
+              GrProperty.RESET;
+              GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+              GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+              IF GrProperty.FIND('-') THEN BEGIN
+                REPEAT
+                  LiI := LiI + 1;
+                  IF (GrProperty."No." = Rec.AssessmentLevelNoDef) AND (GrProperty."Line No." = Rec.AssessmentLevelLineNoDef) THEN BEGIN
+                    LiPos := LiI;
+                    LbExit := TRUE;
+                  END;
+                UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+              END;
+            END;
+          END;
+        END;
+        IF LiPos > 0 THEN BEGIN
+          CASE LiPos OF
+            1:
+              BEGIN
+                Rec.AssessmentScale1Def := TRUE;
+                Rec.AssessmentScale2Def := FALSE;
+                Rec.AssessmentScale3Def := FALSE;
+                Rec.AssessmentScale4Def := FALSE;
+                Rec.AssessmentScale5Def := FALSE;
+                Rec.AssessmentScale6Def := FALSE;
+                Rec.AssessmentScale7Def := FALSE;
+                Rec.AssessmentScale8Def := FALSE;
+                Rec.AssessmentScale9Def := FALSE;
+                Rec.AssessmentScale10Def := FALSE;
+              END;
+            2:
+              BEGIN
+                Rec.AssessmentScale1Def := FALSE;
+                Rec.AssessmentScale2Def := TRUE;
+                Rec.AssessmentScale3Def := FALSE;
+                Rec.AssessmentScale4Def := FALSE;
+                Rec.AssessmentScale5Def := FALSE;
+                Rec.AssessmentScale6Def := FALSE;
+                Rec.AssessmentScale7Def := FALSE;
+                Rec.AssessmentScale8Def := FALSE;
+                Rec.AssessmentScale9Def := FALSE;
+                Rec.AssessmentScale10Def := FALSE;
+              END;
+            3:
+              BEGIN
+                Rec.AssessmentScale1Def := FALSE;
+                Rec.AssessmentScale2Def := FALSE;
+                Rec.AssessmentScale3Def := TRUE;
+                Rec.AssessmentScale4Def := FALSE;
+                Rec.AssessmentScale5Def := FALSE;
+                Rec.AssessmentScale6Def := FALSE;
+                Rec.AssessmentScale7Def := FALSE;
+                Rec.AssessmentScale8Def := FALSE;
+                Rec.AssessmentScale9Def := FALSE;
+                Rec.AssessmentScale10Def := FALSE;
+              END;
+            4:
+              BEGIN
+                Rec.AssessmentScale1Def := FALSE;
+                Rec.AssessmentScale2Def := FALSE;
+                Rec.AssessmentScale3Def := FALSE;
+                Rec.AssessmentScale4Def := TRUE;
+                Rec.AssessmentScale5Def := FALSE;
+                Rec.AssessmentScale6Def := FALSE;
+                Rec.AssessmentScale7Def := FALSE;
+                Rec.AssessmentScale8Def := FALSE;
+                Rec.AssessmentScale9Def := FALSE;
+                Rec.AssessmentScale10Def := FALSE;
+              END;
+            5:
+              BEGIN
+                Rec.AssessmentScale1Def := FALSE;
+                Rec.AssessmentScale2Def := FALSE;
+                Rec.AssessmentScale3Def := FALSE;
+                Rec.AssessmentScale4Def := FALSE;
+                Rec.AssessmentScale5Def := TRUE;
+                Rec.AssessmentScale6Def := FALSE;
+                Rec.AssessmentScale7Def := FALSE;
+                Rec.AssessmentScale8Def := FALSE;
+                Rec.AssessmentScale9Def := FALSE;
+                Rec.AssessmentScale10Def := FALSE;
+              END;
+            6:
+              BEGIN
+                Rec.AssessmentScale1Def := FALSE;
+                Rec.AssessmentScale2Def := FALSE;
+                Rec.AssessmentScale3Def := FALSE;
+                Rec.AssessmentScale4Def := FALSE;
+                Rec.AssessmentScale5Def := FALSE;
+                Rec.AssessmentScale6Def := TRUE;
+                Rec.AssessmentScale7Def := FALSE;
+                Rec.AssessmentScale8Def := FALSE;
+                Rec.AssessmentScale9Def := FALSE;
+                Rec.AssessmentScale10Def := FALSE;
+              END;
+            7:
+              BEGIN
+                Rec.AssessmentScale1Def := FALSE;
+                Rec.AssessmentScale2Def := FALSE;
+                Rec.AssessmentScale3Def := FALSE;
+                Rec.AssessmentScale4Def := FALSE;
+                Rec.AssessmentScale5Def := FALSE;
+                Rec.AssessmentScale6Def := FALSE;
+                Rec.AssessmentScale7Def := TRUE;
+                Rec.AssessmentScale8Def := FALSE;
+                Rec.AssessmentScale9Def := FALSE;
+                Rec.AssessmentScale10Def := FALSE;
+              END;
+            8:
+              BEGIN
+                Rec.AssessmentScale1Def := FALSE;
+                Rec.AssessmentScale2Def := FALSE;
+                Rec.AssessmentScale3Def := FALSE;
+                Rec.AssessmentScale4Def := FALSE;
+                Rec.AssessmentScale5Def := FALSE;
+                Rec.AssessmentScale6Def := FALSE;
+                Rec.AssessmentScale7Def := FALSE;
+                Rec.AssessmentScale8Def := TRUE;
+                Rec.AssessmentScale9Def := FALSE;
+                Rec.AssessmentScale10Def := FALSE;
+              END;
+            9:
+              BEGIN
+                Rec.AssessmentScale1Def := FALSE;
+                Rec.AssessmentScale2Def := FALSE;
+                Rec.AssessmentScale3Def := FALSE;
+                Rec.AssessmentScale4Def := FALSE;
+                Rec.AssessmentScale5Def := FALSE;
+                Rec.AssessmentScale6Def := FALSE;
+                Rec.AssessmentScale7Def := FALSE;
+                Rec.AssessmentScale8Def := FALSE;
+                Rec.AssessmentScale9Def := TRUE;
+                Rec.AssessmentScale10Def := FALSE;
+              END;
+            10:
+              BEGIN
+                Rec.AssessmentScale1Def := FALSE;
+                Rec.AssessmentScale2Def := FALSE;
+                Rec.AssessmentScale3Def := FALSE;
+                Rec.AssessmentScale4Def := FALSE;
+                Rec.AssessmentScale5Def := FALSE;
+                Rec.AssessmentScale6Def := FALSE;
+                Rec.AssessmentScale7Def := FALSE;
+                Rec.AssessmentScale8Def := FALSE;
+                Rec.AssessmentScale9Def := FALSE;
+                Rec.AssessmentScale10Def := TRUE;
+              END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillAssessmentLevelAss@1000000003(PiI@1000000000 : Integer);
+    VAR
+      LiI@1000000001 : Integer;
+      LiCount@1000000003 : Integer;
+      LbExit@1000000002 : Boolean;
+    BEGIN
+      LiI := 0;
+      LbExit := FALSE;
+      GrProperty.RESET;
+      GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+      GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Perform Ass Property (Alter)");
+      LiCount := GrProperty.COUNT;
+      IF LiCount > 0 THEN BEGIN
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Perform Ass Property (Alter)");
+        IF GrProperty.FIND('-') THEN BEGIN
+          REPEAT
+            LiI := LiI + 1;
+            IF LiI = PiI THEN BEGIN
+              Rec.AssessmentLevelNoAss := GrProperty."No.";
+              Rec.AssessmentLevelLineNoAss := GrProperty."Line No.";
+              Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+              LbExit := TRUE;
+            END;
+          UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+        END;
+      END ELSE BEGIN
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+        LiCount := GrProperty.COUNT;
+        IF LiCount > 0 THEN BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+          IF GrProperty.FIND('-') THEN BEGIN
+            REPEAT
+              LiI := LiI + 1;
+              IF LiI = PiI THEN BEGIN
+                Rec.AssessmentLevelNoAss := GrProperty."No.";
+                Rec.AssessmentLevelLineNoAss := GrProperty."Line No.";
+                Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                LbExit := TRUE;
+              END;
+            UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+          END;
+        END ELSE BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+          LiCount := GrProperty.COUNT;
+          IF LiCount > 0 THEN BEGIN
+            GrProperty.RESET;
+            GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+            GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+            IF GrProperty.FIND('-') THEN BEGIN
+              REPEAT
+                LiI := LiI + 1;
+                IF LiI = PiI THEN BEGIN
+                  Rec.AssessmentLevelNoAss := GrProperty."No.";
+                  Rec.AssessmentLevelLineNoAss := GrProperty."Line No.";
+                  Rec.CALCFIELDS(Rec.AssessmentLevelDescrAss);
+                  LbExit := TRUE;
+                END;
+              UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+            END;
+          END;
+        END;
+      END;
+
+      Rec.AssessorDate := TODAY;
+    END;
+
+    PROCEDURE FillAssessmentScaleAss@1000000002();
+    VAR
+      LiI@1000000001 : Integer;
+      LiCount@1000000003 : Integer;
+      LiPos@1000000004 : Integer;
+      LbExit@1000000002 : Boolean;
+    BEGIN
+      IF (Rec.AssessmentLevelNoAss <> '') AND (Rec.AssessmentLevelLineNoAss > 0) THEN BEGIN
+        LiI := 0;
+        LiPos := 0;
+        LbExit := FALSE;
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Perform Ass Property (Alter)");
+        LiCount := GrProperty.COUNT;
+        IF LiCount > 0 THEN BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Perform Ass Property (Alter)");
+          IF GrProperty.FIND('-') THEN BEGIN
+            REPEAT
+              LiI := LiI + 1;
+              IF (GrProperty."No." = Rec.AssessmentLevelNoAss) AND (GrProperty."Line No." = Rec.AssessmentLevelLineNoAss) THEN BEGIN
+                LiPos := LiI;
+                LbExit := TRUE;
+              END;
+            UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+          END;
+        END ELSE BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+          LiCount := GrProperty.COUNT;
+          IF LiCount > 0 THEN BEGIN
+            GrProperty.RESET;
+            GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+            GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+            IF GrProperty.FIND('-') THEN BEGIN
+              REPEAT
+                LiI := LiI + 1;
+                IF (GrProperty."No." = Rec.AssessmentLevelNoAss) AND (GrProperty."Line No." = Rec.AssessmentLevelLineNoAss) THEN BEGIN
+                  LiPos := LiI;
+                  LbExit := TRUE;
+                END;
+              UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+            END;
+          END ELSE BEGIN
+            GrProperty.RESET;
+            GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+            GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+            LiCount := GrProperty.COUNT;
+            IF LiCount > 0 THEN BEGIN
+              GrProperty.RESET;
+              GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+              GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+              IF GrProperty.FIND('-') THEN BEGIN
+                REPEAT
+                  LiI := LiI + 1;
+                  IF (GrProperty."No." = Rec.AssessmentLevelNoAss) AND (GrProperty."Line No." = Rec.AssessmentLevelLineNoAss) THEN BEGIN
+                    LiPos := LiI;
+                    LbExit := TRUE;
+                  END;
+                UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+              END;
+            END;
+          END;
+        END;
+        IF LiPos > 0 THEN BEGIN
+          CASE LiPos OF
+            1:
+              BEGIN
+                Rec.AssessmentScale1Ass := TRUE;
+                Rec.AssessmentScale2Ass := FALSE;
+                Rec.AssessmentScale3Ass := FALSE;
+                Rec.AssessmentScale4Ass := FALSE;
+                Rec.AssessmentScale5Ass := FALSE;
+                Rec.AssessmentScale6Ass := FALSE;
+                Rec.AssessmentScale7Ass := FALSE;
+                Rec.AssessmentScale8Ass := FALSE;
+                Rec.AssessmentScale9Ass := FALSE;
+                Rec.AssessmentScale10Ass := FALSE;
+              END;
+            2:
+              BEGIN
+                Rec.AssessmentScale1Ass := FALSE;
+                Rec.AssessmentScale2Ass := TRUE;
+                Rec.AssessmentScale3Ass := FALSE;
+                Rec.AssessmentScale4Ass := FALSE;
+                Rec.AssessmentScale5Ass := FALSE;
+                Rec.AssessmentScale6Ass := FALSE;
+                Rec.AssessmentScale7Ass := FALSE;
+                Rec.AssessmentScale8Ass := FALSE;
+                Rec.AssessmentScale9Ass := FALSE;
+                Rec.AssessmentScale10Ass := FALSE;
+              END;
+            3:
+              BEGIN
+                Rec.AssessmentScale1Ass := FALSE;
+                Rec.AssessmentScale2Ass := FALSE;
+                Rec.AssessmentScale3Ass := TRUE;
+                Rec.AssessmentScale4Ass := FALSE;
+                Rec.AssessmentScale5Ass := FALSE;
+                Rec.AssessmentScale6Ass := FALSE;
+                Rec.AssessmentScale7Ass := FALSE;
+                Rec.AssessmentScale8Ass := FALSE;
+                Rec.AssessmentScale9Ass := FALSE;
+                Rec.AssessmentScale10Ass := FALSE;
+              END;
+            4:
+              BEGIN
+                Rec.AssessmentScale1Ass := FALSE;
+                Rec.AssessmentScale2Ass := FALSE;
+                Rec.AssessmentScale3Ass := FALSE;
+                Rec.AssessmentScale4Ass := TRUE;
+                Rec.AssessmentScale5Ass := FALSE;
+                Rec.AssessmentScale6Ass := FALSE;
+                Rec.AssessmentScale7Ass := FALSE;
+                Rec.AssessmentScale8Ass := FALSE;
+                Rec.AssessmentScale9Ass := FALSE;
+                Rec.AssessmentScale10Ass := FALSE;
+              END;
+            5:
+              BEGIN
+                Rec.AssessmentScale1Ass := FALSE;
+                Rec.AssessmentScale2Ass := FALSE;
+                Rec.AssessmentScale3Ass := FALSE;
+                Rec.AssessmentScale4Ass := FALSE;
+                Rec.AssessmentScale5Ass := TRUE;
+                Rec.AssessmentScale6Ass := FALSE;
+                Rec.AssessmentScale7Ass := FALSE;
+                Rec.AssessmentScale8Ass := FALSE;
+                Rec.AssessmentScale9Ass := FALSE;
+                Rec.AssessmentScale10Ass := FALSE;
+              END;
+            6:
+              BEGIN
+                Rec.AssessmentScale1Ass := FALSE;
+                Rec.AssessmentScale2Ass := FALSE;
+                Rec.AssessmentScale3Ass := FALSE;
+                Rec.AssessmentScale4Ass := FALSE;
+                Rec.AssessmentScale5Ass := FALSE;
+                Rec.AssessmentScale6Ass := TRUE;
+                Rec.AssessmentScale7Ass := FALSE;
+                Rec.AssessmentScale8Ass := FALSE;
+                Rec.AssessmentScale9Ass := FALSE;
+                Rec.AssessmentScale10Ass := FALSE;
+              END;
+            7:
+              BEGIN
+                Rec.AssessmentScale1Ass := FALSE;
+                Rec.AssessmentScale2Ass := FALSE;
+                Rec.AssessmentScale3Ass := FALSE;
+                Rec.AssessmentScale4Ass := FALSE;
+                Rec.AssessmentScale5Ass := FALSE;
+                Rec.AssessmentScale6Ass := FALSE;
+                Rec.AssessmentScale7Ass := TRUE;
+                Rec.AssessmentScale8Ass := FALSE;
+                Rec.AssessmentScale9Ass := FALSE;
+                Rec.AssessmentScale10Ass := FALSE;
+              END;
+            8:
+              BEGIN
+                Rec.AssessmentScale1Ass := FALSE;
+                Rec.AssessmentScale2Ass := FALSE;
+                Rec.AssessmentScale3Ass := FALSE;
+                Rec.AssessmentScale4Ass := FALSE;
+                Rec.AssessmentScale5Ass := FALSE;
+                Rec.AssessmentScale6Ass := FALSE;
+                Rec.AssessmentScale7Ass := FALSE;
+                Rec.AssessmentScale8Ass := TRUE;
+                Rec.AssessmentScale9Ass := FALSE;
+                Rec.AssessmentScale10Ass := FALSE;
+              END;
+            9:
+              BEGIN
+                Rec.AssessmentScale1Ass := FALSE;
+                Rec.AssessmentScale2Ass := FALSE;
+                Rec.AssessmentScale3Ass := FALSE;
+                Rec.AssessmentScale4Ass := FALSE;
+                Rec.AssessmentScale5Ass := FALSE;
+                Rec.AssessmentScale6Ass := FALSE;
+                Rec.AssessmentScale7Ass := FALSE;
+                Rec.AssessmentScale8Ass := FALSE;
+                Rec.AssessmentScale9Ass := TRUE;
+                Rec.AssessmentScale10Ass := FALSE;
+              END;
+            10:
+              BEGIN
+                Rec.AssessmentScale1Ass := FALSE;
+                Rec.AssessmentScale2Ass := FALSE;
+                Rec.AssessmentScale3Ass := FALSE;
+                Rec.AssessmentScale4Ass := FALSE;
+                Rec.AssessmentScale5Ass := FALSE;
+                Rec.AssessmentScale6Ass := FALSE;
+                Rec.AssessmentScale7Ass := FALSE;
+                Rec.AssessmentScale8Ass := FALSE;
+                Rec.AssessmentScale9Ass := FALSE;
+                Rec.AssessmentScale10Ass := TRUE;
+              END;
+          END;
+        END;
+      END;
+
+      Rec.AssessorDate := TODAY;
+    END;
+
+    PROCEDURE FillAssessmentDeviating@1000000004();
+    VAR
+      LiScaleDef@1000000000 : Integer;
+      LiScaleAss@1000000001 : Integer;
+      LcEmplNoRec@1000000003 : Code[20];
+      LcEmplNoUser@1000000002 : Code[20];
+    BEGIN
+      Rec.AssessmentDeviatingMinus := '';
+      Rec.AssessmentNeutral := '';
+      Rec.AssessmentDeviatingPlus := '';
+
+      LiScaleDef := 0;
+      IF Rec.AssessmentScale1Def THEN BEGIN
+        LiScaleDef := 1;
+      END;
+      IF Rec.AssessmentScale2Def THEN BEGIN
+        LiScaleDef := 2;
+      END;
+      IF Rec.AssessmentScale3Def THEN BEGIN
+        LiScaleDef := 3;
+      END;
+      IF Rec.AssessmentScale4Def THEN BEGIN
+        LiScaleDef := 4;
+      END;
+      IF Rec.AssessmentScale5Def THEN BEGIN
+        LiScaleDef := 5;
+      END;
+      IF Rec.AssessmentScale6Def THEN BEGIN
+        LiScaleDef := 6;
+      END;
+      IF Rec.AssessmentScale7Def THEN BEGIN
+        LiScaleDef := 7;
+      END;
+      IF Rec.AssessmentScale8Def THEN BEGIN
+        LiScaleDef := 8;
+      END;
+      IF Rec.AssessmentScale9Def THEN BEGIN
+        LiScaleDef := 9;
+      END;
+      IF Rec.AssessmentScale10Def THEN BEGIN
+        LiScaleDef := 10;
+      END;
+
+      LiScaleAss := 0;
+      IF Rec.AssessmentScale1Ass THEN BEGIN
+        LiScaleAss := 1;
+      END;
+      IF Rec.AssessmentScale2Ass THEN BEGIN
+        LiScaleAss := 2;
+      END;
+      IF Rec.AssessmentScale3Ass THEN BEGIN
+        LiScaleAss := 3;
+      END;
+      IF Rec.AssessmentScale4Ass THEN BEGIN
+        LiScaleAss := 4;
+      END;
+      IF Rec.AssessmentScale5Ass THEN BEGIN
+        LiScaleAss := 5;
+      END;
+      IF Rec.AssessmentScale6Ass THEN BEGIN
+        LiScaleAss := 6;
+      END;
+      IF Rec.AssessmentScale7Ass THEN BEGIN
+        LiScaleAss := 7;
+      END;
+      IF Rec.AssessmentScale8Ass THEN BEGIN
+        LiScaleAss := 8;
+      END;
+      IF Rec.AssessmentScale9Ass THEN BEGIN
+        LiScaleAss := 9;
+      END;
+      IF Rec.AssessmentScale10Ass THEN BEGIN
+        LiScaleAss := 10;
+      END;
+
+      IF (LiScaleDef > 0) AND (LiScaleAss > 0) THEN BEGIN
+        IF (LiScaleDef > LiScaleAss) THEN BEGIN
+          Rec.AssessmentDeviatingMinus := GtAssessmentDeviating;
+        END;
+        IF (LiScaleDef = LiScaleAss) THEN BEGIN
+          Rec.AssessmentNeutral := GtAssessmentDeviating;
+        END;
+        IF (LiScaleDef < LiScaleAss) THEN BEGIN
+          Rec.AssessmentDeviatingPlus := GtAssessmentDeviating;
+        END;
+      END;
+
+      IF GrSetupTM.AutoFillUserToAssessor THEN BEGIN
+        Rec.AssessorType := 0;
+        Rec.AssessorEmplNo := GcEmplNoUser;
+        Rec.CALCFIELDS(Rec.AssessorEmplName);
+
+        LcEmplNoRec := Rec."Employee No.";
+        LcEmplNoUser := GcEmplNoUser;
+        GrEmplControlAdditive.RESET;
+        GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",LcEmplNoRec);
+        GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.ProcessingType,
+          GrEmplControlAdditive.ProcessingType::"Employee Relation Matrix");
+        GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.EmployeeNoRelated,LcEmplNoUser);
+        IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+          IF GrEmplControlAdditive.EmployeeStructureType = GrEmplControlAdditive.EmployeeStructureType::"Supervisor of" THEN BEGIN
+            Rec.AssessorType := Rec.AssessorType::Subordinate;
+          END;
+          IF GrEmplControlAdditive.EmployeeStructureType = GrEmplControlAdditive.EmployeeStructureType::"Subordinate of" THEN BEGIN
+            Rec.AssessorType := Rec.AssessorType::Supervisor;
+          END;
+        END ELSE BEGIN
+          GrEmplControlAdditive.RESET;
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",LcEmplNoUser);
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.ProcessingType,
+            GrEmplControlAdditive.ProcessingType::"Employee Relation Matrix");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.EmployeeNoRelated,LcEmplNoRec);
+          IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+            IF GrEmplControlAdditive.EmployeeStructureType = GrEmplControlAdditive.EmployeeStructureType::"Supervisor of" THEN BEGIN
+              Rec.AssessorType := Rec.AssessorType::Supervisor;
+            END;
+            IF GrEmplControlAdditive.EmployeeStructureType = GrEmplControlAdditive.EmployeeStructureType::"Subordinate of" THEN BEGIN
+              Rec.AssessorType := Rec.AssessorType::Subordinate;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillDuplicate@1000000005();
+    BEGIN
+      IF (GrSetupTM.AssessorDuplicate = TRUE) OR (GrSetupTM.AssessFactorDuplicate = TRUE) OR
+         (GrSetupTM.AssessRequirementTypeDuplicate = TRUE) OR (GrSetupTM.DimensionFromDateDuplicate = TRUE) OR
+         (GrSetupTM.DimensionToDateDuplicate = TRUE) OR (GrSetupTM.DimensionDuplicate = TRUE) OR
+         (GrSetupTM.DimensionDuplicate = TRUE) THEN BEGIN
+        IF (Rec."Employee No." <> '') AND (Rec.PropertyGroupNo <> '') AND
+           (Rec.PropertyGroupLineNo > 0) AND (Rec.LineNo > 0) THEN BEGIN
+          FillPropGroupLine;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillPropGroupLine@1000000007();
+    VAR
+      LiI@1000000001 : Integer;
+      LiCount@1000000003 : Integer;
+      LbExit@1000000002 : Boolean;
+    BEGIN
+      GrEmplPropGroupLine.RESET;
+      GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine."Employee No.",Rec."Employee No.");
+      GrEmplPropGroupLine.SETFILTER(GrEmplPropGroupLine.LineNo,'<>%1',Rec.LineNo);
+      IF NOT GrSetupTM.AllCGPPGroupsDuplicate THEN BEGIN
+        GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine.PropertyGroupNo,Rec.PropertyGroupNo);
+        GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine.PropertyGroupLineNo,Rec.PropertyGroupLineNo);
+      END;
+      IF GrEmplPropGroupLine.FIND('-') THEN BEGIN
+        REPEAT
+          IF (GrEmplPropGroupLine."Employee No." <> '') AND (GrEmplPropGroupLine.PropertyGroupNo <> '') AND
+             (GrEmplPropGroupLine.PropertyGroupLineNo > 0) AND (GrEmplPropGroupLine.LineNo > 0) THEN BEGIN
+            IF GrSetupTM.AssessorDuplicate THEN BEGIN
+              IF Rec.AssessorType <> 0 THEN BEGIN
+                IF GrEmplPropGroupLine.AssessorType = 0 THEN BEGIN
+                  GrEmplPropGroupLine.AssessorType := Rec.AssessorType;
+                  GrEmplPropGroupLine.MODIFY;
+                END;
+              END;
+              IF Rec.AssessorEmplNo <> '' THEN BEGIN
+                IF GrEmplPropGroupLine.AssessorEmplNo = '' THEN BEGIN
+                  GrEmplPropGroupLine.AssessorEmplNo := Rec.AssessorEmplNo;
+                  GrEmplPropGroupLine.MODIFY;
+                END;
+              END;
+            END;
+            IF GrSetupTM.AssessFactorDuplicate THEN BEGIN
+              IF Rec.AssessmentFactor > 0 THEN BEGIN
+                IF GrEmplPropGroupLine.AssessmentFactor = 0 THEN BEGIN
+                  GrEmplPropGroupLine.AssessmentFactor := Rec.AssessmentFactor;
+                  GrEmplPropGroupLine.MODIFY;
+                END;
+              END;
+            END;
+            IF GrSetupTM.AssessRequirementTypeDuplicate THEN BEGIN
+              IF Rec.AssessmentRequirementType > 0 THEN BEGIN
+                IF GrEmplPropGroupLine.AssessmentRequirementType = 0 THEN BEGIN
+                  GrEmplPropGroupLine.AssessmentRequirementType := Rec.AssessmentRequirementType;
+                  GrEmplPropGroupLine.MODIFY;
+                END;
+              END;
+            END;
+            IF GrSetupTM.AssessCommentDuplicate THEN BEGIN
+              IF Rec.AssessmentComment <> '' THEN BEGIN
+                IF GrEmplPropGroupLine.AssessmentComment = '' THEN BEGIN
+                  GrEmplPropGroupLine.AssessmentComment := Rec.AssessmentComment;
+                  GrEmplPropGroupLine.MODIFY;
+                END;
+              END;
+            END;
+            IF GrSetupTM.DimensionFromDateDuplicate THEN BEGIN
+              IF Rec.DimensionFromDate <> 0D THEN BEGIN
+                IF GrEmplPropGroupLine.DimensionFromDate = 0D THEN BEGIN
+                  GrEmplPropGroupLine.DimensionFromDate := Rec.DimensionFromDate;
+                  GrEmplPropGroupLine.MODIFY;
+                END;
+              END;
+            END;
+            IF GrSetupTM.DimensionToDateDuplicate THEN BEGIN
+              IF Rec.DimensionToDate <> 0D THEN BEGIN
+                IF GrEmplPropGroupLine.DimensionToDate = 0D THEN BEGIN
+                  GrEmplPropGroupLine.DimensionToDate := Rec.DimensionToDate;
+                  GrEmplPropGroupLine.MODIFY;
+                END;
+              END;
+            END;
+            IF GrSetupTM.DimensionDuplicate THEN BEGIN
+              IF (Rec.DimensionCode <> '') AND (Rec.DimensionValue <> '') THEN BEGIN
+                IF (GrEmplPropGroupLine.DimensionCode = '') AND (GrEmplPropGroupLine.DimensionValue = '') THEN BEGIN
+                  GrEmplPropGroupLine.DimensionCode := Rec.DimensionCode;
+                  GrEmplPropGroupLine.DimensionValue := Rec.DimensionValue;
+                  GrEmplPropGroupLine.MODIFY;
+                END;
+              END;
+            END;
+          END;
+        UNTIL GrEmplPropGroupLine.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

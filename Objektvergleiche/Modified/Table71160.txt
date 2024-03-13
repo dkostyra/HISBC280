@@ -1,0 +1,62 @@
+OBJECT Table 71160 General Allowance Receiv.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=GL6.00.10,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Pauschalwertberichtigung Ford.;
+               ENU=General Allowance Receiv.];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Customer Posting Group;Code20      ;TableRelation="Customer Posting Group";
+                                                   CaptionML=[DEU=Debitorenbuchungsgruppe;
+                                                              ENU=Customer Posting Group] }
+    { 2   ;   ;Report Period       ;Code10        ;TableRelation="Report Period"."Report Period";
+                                                   CaptionML=[DEU=Berichtsperiode;
+                                                              ENU=Report Period] }
+    { 3   ;   ;Use for report      ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Report));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=FÅr Bericht;
+                                                              ENU=Use for report] }
+    { 4   ;   ;Allowance %         ;Decimal       ;CaptionML=[DEU=Abwertung %;
+                                                              ENU=Allowance %];
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+  }
+  KEYS
+  {
+    {    ;Customer Posting Group,Report Period,Use for report;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------
+      KUMAvision AG: G/L PRO-Module (GL)
+      ---------------------------------------------
+      Nr. Update Date     SS     Description
+      ---------------------------------------------
+      00         10.02.12 sk     created
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-10-26  stw     1593         Fixes for BC14 (Posting Group Length)
+    }
+    END.
+  }
+}
+

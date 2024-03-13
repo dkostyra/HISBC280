@@ -1,0 +1,127 @@
+OBJECT Page 50114 Equipment Missing Resources
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.07.23;
+    Time=09:58:20;
+    Version List=KVS14.35;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Inventar fehlende Arbeitssicherheit;
+               ENU=Equipment missing Occ. Safety];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table156;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 SearchMissingResources;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 50009   ;    ;ActionContainer;
+                      Name=Action;
+                      CaptionML=[DEU=Aktion;
+                                 ENU=Action];
+                      ActionContainerType=NewDocumentItems }
+      { 50010   ;1   ;Action    ;
+                      Name=Create Equipment;
+                      CaptionML=[DEU=Arbeitssicherheitseintrag erstellen;
+                                 ENU=Create Equipment];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateForm;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 rRes@50000 : Record 156;
+                                 rEq@50001 : Record 50012;
+                                 i@50002 : Integer;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(rRes);
+                                 IF rRes.FINDSET THEN REPEAT
+                                   rEq.INIT;
+                                   rEq.Type := rEq.Type::"Occupational safety";
+                                   rEq.VALIDATE("No.",rRes."No.");
+                                   rEq."Equipment No." := '';
+                                   rEq.INSERT(TRUE);
+                                   i+=1;
+                                   GET(rRes."No.");
+                                   DELETE;
+                                 UNTIL rRes.NEXT = 0;
+                                 MESSAGE(Text001,i);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 50004;2  ;Field     ;
+                SourceExpr=Name;
+                ImplicitType=Text100 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Job Title";
+                ImplicitType=Text30 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Employment Date";
+                ImplicitType=Date }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Vendor No.";
+                ImplicitType=Code20 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr=Blocked;
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      Text001@50000 : TextConst 'DEU=%1 Inventarkarten wurden erstellt.;ENU=%1 Equipment Cards created.';
+
+    LOCAL PROCEDURE SearchMissingResources@50002();
+    VAR
+      rEq@50000 : Record 50012;
+      rRes@50001 : Record 156;
+    BEGIN
+      DELETEALL;
+      rRes.SETRANGE(Blocked,FALSE);
+      rRes.SETFILTER("Resource Group No.",'<>%1','');
+      IF rRes.FINDSET THEN REPEAT
+        rEq.SETRANGE(Type,rEq.Type::"Occupational safety");
+        rEq.SETRANGE("No.",rRes."No.");
+        IF NOT rEq.FINDFIRST THEN BEGIN
+          INIT;
+          TRANSFERFIELDS(rRes);
+          INSERT;
+        END;
+      UNTIL rRes.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

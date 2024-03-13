@@ -1,0 +1,50 @@
+OBJECT Report 50061 Create Mandantory Audit
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.01.23;
+    Time=11:06:00;
+    Version List=KVS14.15;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Audit Type          ;
+               DataItemTable=Table50022;
+               DataItemTableView=SORTING(Code)
+                                 WHERE(Mandatory=CONST(Yes),
+                                       Job Queue Processing=CONST(Yes));
+               OnAfterGetRecord=VAR
+                                  AuditMgt@50000 : Codeunit 50055;
+                                BEGIN
+                                  AuditMgt.CreateMandatoryAuditToDo("Audit Type".Code);
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

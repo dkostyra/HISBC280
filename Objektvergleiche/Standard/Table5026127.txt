@@ -1,0 +1,78 @@
+OBJECT Table 5026127 UPG List Open Task
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.06.18;
+    Time=12:00:00;
+    Version List=UPG PSA11.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 4   ;   ;Resource No.        ;Code20        ;TableRelation=Resource;
+                                                   CaptionML=[DEU=Ressourcennr.;
+                                                              ENU=Resource No.] }
+    { 5   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+    { 6   ;   ;Job Person Responsible;Code20      ;TableRelation=Resource;
+                                                   CaptionML=[DEU=Projektverantwortlicher;
+                                                              ENU=Job Person Responsible];
+                                                   Editable=No }
+    { 7   ;   ;Budget-To-Do-No.    ;Code10        ;CaptionML=[DEU=Budgetaufgabennummer;
+                                                              ENU=Budget-To-Do-No.];
+                                                   Editable=No }
+    { 8   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Nicht begonnen,In Bearbeitung,Erledigt,Warten,ZurÅckgestellt,Gelesen;
+                                                                    ENU=Not Started,In Progress,Completed,Waiting,Postponed,Read];
+                                                   OptionString=Not Started,In Progress,Completed,Waiting,Postponed,Read }
+    { 9   ;   ;Created By          ;Code20        ;TableRelation=Resource;
+                                                   CaptionML=[DEU=Erstellt von;
+                                                              ENU=Created By];
+                                                   Editable=No }
+    { 10  ;   ;Created On          ;Date          ;CaptionML=[DEU=Erstellt am;
+                                                              ENU=Created On];
+                                                   Editable=No }
+    { 11  ;   ;To Finish Until     ;Date          ;CaptionML=[DEU=Zu erledigen bis;
+                                                              ENU=To Finish Until] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      UPG List Open Task
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2018-04-03  stw  1910         Upgrade Table for Deleted Table
+    }
+    END.
+  }
+}
+

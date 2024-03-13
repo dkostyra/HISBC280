@@ -1,0 +1,1304 @@
+OBJECT Report 5025903 Control of Time Bookings
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.02.19;
+    Time=12:00:00;
+    Version List=PSA13.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontrolle von Zeitbuchungen;
+               ENU=Control of Time Bookings];
+    ApplicationArea=#KVSPSABasic;
+    OnPreReport=BEGIN
+                  IF (StartDate = 0D) OR (EndDate = 0D) THEN BEGIN
+                    ERROR(C_PSA_DateFilledErr);
+                  END;
+                  IF EndDate < StartDate THEN BEGIN
+                    ERROR(C_PSA_EndingDateErr);
+                  END;
+                END;
+
+    UsageCategory=ReportsAndAnalysis;
+  }
+  DATASET
+  {
+    { 5025850; ;DataItem;Resource            ;
+               DataItemTable=Table156;
+               DataItemTableView=SORTING(No.)
+                                 WHERE(Type=FILTER(Person|Extern));
+               OnPreDataItem=VAR
+                               ResCapEntryLoc@5025850 : Record 160;
+                             BEGIN
+                               ResCapEntryLoc.SETRANGE(Date,StartDate,EndDate);
+                               OptionText := FORMAT(ResCapEntryLoc.GETFILTERS);
+                               IF TimeSource = TimeSource::"Time Entries" THEN BEGIN
+                                 OptionText += '; ' + C_PSA_TimeEntriesCaption;
+                               END ELSE BEGIN
+                                 OptionText += '; ' + C_PSA_JobTimeEntriesCaption;
+                               END;
+                               IF ShowUndercapacity THEN BEGIN
+                                 OptionText += '; ' + C_PSA_OnlyUnderCapaTxt;
+                               END;
+                               ResFilterText := GETFILTERS;
+                             END;
+
+               ReqFilterFields=No. }
+
+    { 5025851;1;Column  ;COMPANYNAME         ;
+               SourceExpr=COMPANYNAME }
+
+    { 5025854;1;Column  ;OptionText          ;
+               SourceExpr=OptionText }
+
+    { 5025856;1;Column  ;ResFilterText       ;
+               SourceExpr=ResFilterText }
+
+    { 5025864;1;Column  ;No_Res              ;
+               SourceExpr="No." }
+
+    { 5025868;1;Column  ;Ress_Name           ;
+               SourceExpr=Name }
+
+    { 5025875;1;Column  ;TotalSum            ;
+               SourceExpr=STRSUBSTNO(C_PSA_TotalFor,"No.") }
+
+    { 5025858;1;DataItem;Date                ;
+               DataItemTable=Table2000000007;
+               DataItemTableView=SORTING(Period Type,Period Start)
+                                 WHERE(Period Type=CONST(Date));
+               OnPreDataItem=BEGIN
+                               SETRANGE("Period Start",StartDate,EndDate);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  Resource.SETRANGE("Date Filter","Period Start");
+                                  Resource.CALCFIELDS(Capacity);
+                                  IF Resource.Capacity <= 0 THEN BEGIN
+                                    CurrReport.SKIP;
+                                  END;
+
+                                  // ### Posted ###
+                                  PostedTime := GetPostedTime("Period Start");
+                                  // Skip if Posted time is more or equal to capacity
+                                  IF ShowUndercapacity THEN BEGIN
+                                    IF PostedTime >= Resource.Capacity THEN BEGIN
+                                      CurrReport.SKIP;
+                                    END;
+                                  END;
+
+                                  NotPostedTime := GetUnpostedTime("Period Start");
+
+                                  // #### Employee Absence ###
+                                  AwayReason := GetAwayReason("Period Start");
+                                END;
+                                 }
+
+    { 5025861;2;Column  ;Date                ;
+               SourceExpr="Period Start" }
+
+    { 5025859;2;Column  ;Capacity            ;
+               SourceExpr=Resource.Capacity }
+
+    { 5025880;2;Column  ;PostedTime          ;
+               SourceExpr=PostedTime }
+
+    { 5025881;2;Column  ;NotPostedTime       ;
+               SourceExpr=NotPostedTime }
+
+    { 5025882;2;Column  ;AwayReason          ;
+               SourceExpr=AwayReason }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 5025850; ;Container ;
+                  ContainerType=ContentArea }
+
+      { 5025851;1;Field     ;
+                  CaptionML=[DEU=nur Unter-Kapa;
+                             ENU=only Undercapacity];
+                  ToolTipML=[DEU=Gibt an, ob nur die Tage, bei denen die Sollzeit nicht erreicht wurde, angedruckt werden soll.;
+                             ENU=Specifies if only the days, where the planned quantity is not reached, should be printed.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=ShowUndercapacity }
+
+      { 5025852;1;Field     ;
+                  CaptionML=[DEU=Quelle Ist-Zeiten;
+                             ENU=Source Time];
+                  ToolTipML=[DEU=Gibt die Art der Quellmenge an. Dies kînnen die Zeitposten oder die Projektposten sein.;
+                             ENU=Specifies the type of the source quantity. This may be the time ledger entries or the job ledger entries.];
+                  OptionCaptionML=[DEU=Zeitposten,Projektposten;
+                                   ENU=Time Entries,Project Entries];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=TimeSource }
+
+      { 5025853;1;Field     ;
+                  CaptionML=[DEU=Startdatum;
+                             ENU=Start Date];
+                  ToolTipML=[DEU=Gibt das Startdatum an. Nur Posten, die an oder nach diesem Datum erstellt wurden, werden berÅcksichtigt.;
+                             ENU=Specifies the starting date. Only ledger entries created on or after this date are taken into account.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=StartDate }
+
+      { 5025854;1;Field     ;
+                  CaptionML=[DEU=Enddatum;
+                             ENU=End Date];
+                  ToolTipML=[DEU=Gibt das Enddatum an. Nur Posten, die an oder vor diesem Datum erstellt wurden, werden berÅcksichtigt.;
+                             ENU=Specifies the ending date. Only ledger entries created on or before this date are taken into account.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=EndDate }
+
+    }
+  }
+  LABELS
+  {
+    { 5025852;ReportCaptionLbl ;CaptionML=[DEU=Ress./ZDE PrÅfung Fehlzeiten;
+                                           ENU=Res./ZDE Check of Time absent] }
+    { 5025855;PageCaptionLbl   ;CaptionML=[DEU=Seite;
+                                           ENU=Page] }
+    { 5025853;QtyEnteredLbl    ;CaptionML=[DEU=Erfasste Zeit;
+                                           ENU=Inserted Time] }
+    { 5025857;QtyPostedLbl     ;CaptionML=[DEU=Gebuchte Zeit;
+                                           ENU=Posted Time] }
+    { 5025860;AbsenceCaptionLbl;CaptionML=[DEU=Abwesenheitszeit und Grund;
+                                           ENU=Absence time and reason] }
+    { 5025862;DateCaptionLbl   ;CaptionML=[DEU=Datum;
+                                           ENU=Date] }
+    { 5025863;CapacityCaptionLbl;
+                                CaptionML=[DEU=KapazitÑt;
+                                           ENU=Capacity] }
+  }
+  CODE
+  {
+    VAR
+      C_PSA_EndingDateErr@5025875 : TextConst 'DEU=Enddatum muss spÑter als Startdatum sein.;ENU=Enddate musst be later than startdate';
+      C_PSA_DateFilledErr@5025876 : TextConst 'DEU=Startdatum und Enddatum mÅssen gefÅllt sein.;ENU=Start date and End date must have a value';
+      C_PSA_TotalFor@5025853 : TextConst 'DEU=Gesamt fÅr Ressourcennr. %1;ENU=Total for Resource No. %1';
+      C_PSA_OnlyUnderCapaTxt@5025852 : TextConst 'DEU=nur Unter-Kapa;ENU=only Undercapacity';
+      OptionText@5025857 : Text;
+      ResFilterText@5025850 : Text;
+      ShowUndercapacity@5025860 : Boolean;
+      TimeSource@5025866 : 'Time Entries,Project Entries';
+      StartDate@5025867 : Date;
+      EndDate@5025868 : Date;
+      PostedTime@5025871 : Decimal;
+      NotPostedTime@5025872 : Decimal;
+      AwayReason@5025874 : Text;
+      C_PSA_TimeEntriesCaption@5025884 : TextConst 'DEU=Zeitposten;ENU=Time entries';
+      C_PSA_JobTimeEntriesCaption@5025885 : TextConst 'DEU=Projektposten;ENU=Job time entries';
+
+    LOCAL PROCEDURE GetUnpostedTime@5025885(DatePar@5025851 : Date) retVal : Decimal;
+    VAR
+      JobTimeJnlLineLoc@5025852 : Record 5025850;
+      ZDELineLoc@5025853 : Record 5026243;
+      TimeSheetDetailLoc@5025854 : Record 952;
+    BEGIN
+      // ### Open Entries ####
+      retVal := 0;
+      // Job Time Journal Line
+      WITH JobTimeJnlLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Posting Date",DatePar);
+        SETRANGE("Resource No.",Resource."No.");
+        CALCSUMS(Quantity);
+        retVal := Quantity;
+      END;
+
+      // ZDELine
+      WITH ZDELineLoc DO BEGIN
+        RESET;
+        SETRANGE(Date,DatePar);
+        SETRANGE("Res.-No.",Resource."No.");
+        CALCSUMS(Quantity);
+        retVal := retVal + Quantity;
+      END;
+
+      // TimeSheetLine
+      WITH TimeSheetDetailLoc DO BEGIN
+        RESET;
+        SETRANGE("Resource No.",Resource."No.");
+        SETRANGE(Status,Status::Open,Status::Submitted);
+        SETRANGE(Date,DatePar);
+        CALCSUMS(Quantity);
+        retVal := retVal + Quantity;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetPostedTime@5025886(DatePar@5025852 : Date) retVal : Decimal;
+    VAR
+      JobTimeLedgerEntryLoc@5025851 : Record 5025854;
+      JobLedgerEntryLoc@5025850 : Record 169;
+    BEGIN
+      retVal := 0;
+      IF TimeSource = TimeSource::"Time Entries" THEN BEGIN
+        WITH JobTimeLedgerEntryLoc DO BEGIN
+          // Get Time Entries
+          RESET;
+          SETCURRENTKEY("Resource No.","Posting Date");
+          SETRANGE("Resource No.",Resource."No.");
+          SETRANGE("Posting Date",DatePar);
+          CALCSUMS("Quantity (Base)");
+          retVal := "Quantity (Base)";
+        END;
+      END ELSE BEGIN
+        WITH JobLedgerEntryLoc DO BEGIN
+          // Get Job Entries
+          SETCURRENTKEY("Entry Type",Type,"No.","Posting Date");
+          SETRANGE(Type,Type::Resource);
+          SETRANGE("Entry Type","Entry Type"::Usage);
+          SETRANGE("No.",Resource."No.");
+          SETRANGE("Posting Date",DatePar);
+          CALCSUMS("Quantity (Base)");
+          retVal := "Quantity (Base)";
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetAwayReason@5025888(DatePar@5025850 : Date) RetVal : Text;
+    VAR
+      EmployeeAbsenceLoc@5025852 : Record 5207;
+    BEGIN
+      WITH EmployeeAbsenceLoc DO BEGIN
+        RESET;
+        SETRANGE("Resource No.",Resource."No.");
+        SETRANGE("From Date",DatePar);
+        IF NOT FINDSET(FALSE,FALSE) THEN BEGIN
+          EXIT('');
+        END;
+
+        REPEAT
+          IF RetVal <> '' THEN BEGIN
+            RetVal += '; ';
+          END;
+          RetVal += FORMAT(Quantity) + 'h - ' + "Cause of Absence Code";
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Control of Time Bookings
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mfs  Michael Florian Schmid
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2015-10-02  MFS  358          created (Copy from 5026250)
+      001 2016-02-24  stw  QA           Delete Unused Variables
+      002 2016-09-14  stw  1122         Code Review, RDLC Layout
+    }
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="COMPANYNAME">
+          <DataField>COMPANYNAME</DataField>
+        </Field>
+        <Field Name="OptionText">
+          <DataField>OptionText</DataField>
+        </Field>
+        <Field Name="ResFilterText">
+          <DataField>ResFilterText</DataField>
+        </Field>
+        <Field Name="No_Res">
+          <DataField>No_Res</DataField>
+        </Field>
+        <Field Name="Ress_Name">
+          <DataField>Ress_Name</DataField>
+        </Field>
+        <Field Name="TotalSum">
+          <DataField>TotalSum</DataField>
+        </Field>
+        <Field Name="Date">
+          <DataField>Date</DataField>
+        </Field>
+        <Field Name="Capacity">
+          <DataField>Capacity</DataField>
+        </Field>
+        <Field Name="CapacityFormat">
+          <DataField>CapacityFormat</DataField>
+        </Field>
+        <Field Name="PostedTime">
+          <DataField>PostedTime</DataField>
+        </Field>
+        <Field Name="PostedTimeFormat">
+          <DataField>PostedTimeFormat</DataField>
+        </Field>
+        <Field Name="NotPostedTime">
+          <DataField>NotPostedTime</DataField>
+        </Field>
+        <Field Name="NotPostedTimeFormat">
+          <DataField>NotPostedTimeFormat</DataField>
+        </Field>
+        <Field Name="AwayReason">
+          <DataField>AwayReason</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="Table1">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>2.94124cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>3.48698cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>3.33834cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.6746cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.82698cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>3.62073cm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.846cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="DateCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!DateCaptionLbl.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>43</ZIndex>
+                          <Style>
+                            <BottomBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.675cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="CapacityCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!CapacityCaptionLbl.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>42</ZIndex>
+                          <Style>
+                            <BottomBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.675cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="QtyPostedCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!QtyPostedLbl.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.675cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="QtyEnteredCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!QtyEnteredLbl.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="AbsenceCaption">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Parameters!AbsenceCaptionLbl.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>2</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.423cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="ResNo">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!No_Res.Value)</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>35</ZIndex>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <TopBorder>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </TopBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Ress_Name">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!Ress_Name.Value)</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>33</ZIndex>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <TopBorder>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </TopBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.675cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Empty001">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <TopBorder>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </TopBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.675cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>4</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.423cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Date">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Date.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>dd.MM.yy</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>16</ZIndex>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.675cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Capacity">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Capacity.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!CapacityFormat.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <ZIndex>15</ZIndex>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.675cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                            <Direction>RTL</Direction>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="QtyPosted">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!PostedTime.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!PostedTimeFormat.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.675cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                            <Direction>RTL</Direction>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="QtyEntered">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!NotPostedTime.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!NotPostedTimeFormat.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                            <Direction>RTL</Direction>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="AwayReason">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!AwayReason.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>AwayReason</rd:DefaultName>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>2</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
+                  <KeepTogether>true</KeepTogether>
+                </TablixMember>
+                <TablixMember>
+                  <Group Name="Table1_Group">
+                    <GroupExpressions>
+                      <GroupExpression>=Fields!No_Res.Value</GroupExpression>
+                    </GroupExpressions>
+                  </Group>
+                  <TablixMembers>
+                    <TablixMember>
+                      <Visibility>
+                        <Hidden>=IIF(Fields!No_Res.Value&lt;&gt;"",FALSE,TRUE)</Hidden>
+                      </Visibility>
+                      <KeepWithGroup>After</KeepWithGroup>
+                      <KeepTogether>true</KeepTogether>
+                    </TablixMember>
+                    <TablixMember>
+                      <Group Name="Table1_Details_Group">
+                        <DataElementName>Detail</DataElementName>
+                      </Group>
+                      <TablixMembers>
+                        <TablixMember>
+                          <Visibility>
+                            <Hidden>=IIF(Fields!No_Res.Value&lt;&gt;"",FALSE,TRUE)</Hidden>
+                          </Visibility>
+                        </TablixMember>
+                      </TablixMembers>
+                      <DataElementName>Detail_Collection</DataElementName>
+                      <DataElementOutput>Output</DataElementOutput>
+                      <KeepTogether>true</KeepTogether>
+                    </TablixMember>
+                  </TablixMembers>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>DataSet_Result</DataSetName>
+            <Height>1.692cm</Height>
+            <Width>18.88887cm</Width>
+            <Style />
+          </Tablix>
+        </ReportItems>
+        <Height>1.692cm</Height>
+        <Style />
+      </Body>
+      <Width>19.49762cm</Width>
+      <Page>
+        <PageHeader>
+          <Height>2.22222cm</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="RepCaption">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Parameters!ReportCaptionLbl.Value</Value>
+                      <Style>
+                        <FontSize>8pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Height>0.423cm</Height>
+              <Width>7.5cm</Width>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="PageNoCap">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Parameters!PageCaptionLbl.Value</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.423cm</Top>
+              <Left>18.29762cm</Left>
+              <Height>0.423cm</Height>
+              <Width>0.75cm</Width>
+              <ZIndex>1</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="ResFilters">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=First(Fields!ResFilterText.Value, "DataSet_Result")</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>1.269cm</Top>
+              <Height>0.423cm</Height>
+              <Width>7.5cm</Width>
+              <ZIndex>2</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="Options">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=First(Fields!OptionText.Value, "DataSet_Result")</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.423cm</Top>
+              <Height>0.423cm</Height>
+              <Width>7.5cm</Width>
+              <ZIndex>3</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="CompanyName">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=First(Fields!COMPANYNAME.Value, "DataSet_Result")</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.846cm</Top>
+              <Height>0.423cm</Height>
+              <Width>7.5cm</Width>
+              <ZIndex>4</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="ExecDate">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Globals!ExecutionTime</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                        <Format>dd.MM.yy</Format>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Left>16.34762cm</Left>
+              <Height>0.423cm</Height>
+              <Width>3.15cm</Width>
+              <ZIndex>5</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="User">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=User!UserID</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.846cm</Top>
+              <Left>16.24762cm</Left>
+              <Height>0.423cm</Height>
+              <Width>3.25cm</Width>
+              <ZIndex>6</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="PageNo">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Globals!PageNumber</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.423cm</Top>
+              <Left>19.04762cm</Left>
+              <Height>0.423cm</Height>
+              <Width>0.45cm</Width>
+              <ZIndex>7</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+          </ReportItems>
+          <Style />
+        </PageHeader>
+        <PageHeight>29.7cm</PageHeight>
+        <PageWidth>21cm</PageWidth>
+        <InteractiveHeight>11in</InteractiveHeight>
+        <InteractiveWidth>8.5in</InteractiveWidth>
+        <LeftMargin>1cm</LeftMargin>
+        <TopMargin>2cm</TopMargin>
+        <BottomMargin>2cm</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="ReportCaptionLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>ReportCaptionLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>ReportCaptionLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PageCaptionLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PageCaptionLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PageCaptionLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="QtyEnteredLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>QtyEnteredLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>QtyEnteredLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="QtyPostedLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>QtyPostedLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>QtyPostedLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="AbsenceCaptionLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>AbsenceCaptionLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>AbsenceCaptionLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="DateCaptionLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>DateCaptionLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>DateCaptionLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="CapacityCaptionLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>CapacityCaptionLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>CapacityCaptionLbl</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>7</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>ReportCaptionLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>PageCaptionLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>QtyEnteredLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>QtyPostedLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>AbsenceCaptionLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>5</RowIndex>
+          <ParameterName>DateCaptionLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>6</RowIndex>
+          <ParameterName>CapacityCaptionLbl</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

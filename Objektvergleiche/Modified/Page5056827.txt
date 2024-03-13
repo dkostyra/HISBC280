@@ -1,0 +1,91 @@
+OBJECT Page 5056827 Access Group Line List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.01.20;
+    Time=20:42:54;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zutrittsgruppe Zeile Liste;
+               ENU=Access Group Line List];
+    SourceTable=Table5056441;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 SETRANGE("Access Group No.",GcAccessGroupNo);
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1000000000;;Container;
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Group  ;
+                GroupType=Repeater }
+
+    { 1000000002;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Access Group No.";
+                ImplicitType=Code10 }
+
+    { 1000000003;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Terminal No.";
+                OnValidate=BEGIN
+                             CALCFIELDS("Terminal Description");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 1000000004;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Terminal Description";
+                ImplicitType=Text80 }
+
+    { 1000000005;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Time Profile No.";
+                ImplicitType=Text2 }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1000000001 : Codeunit 5056250;
+      GoPermissionType@1000000003 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000002 : Boolean;
+      GcAccessGroupNo@1000000000 : Code[10];
+      TgError999@1000000004 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE Def@2(PcAccessGroupNo@1113500002 : Code[10]);
+    BEGIN
+      GcAccessGroupNo := PcAccessGroupNo;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

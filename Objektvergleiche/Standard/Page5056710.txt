@@ -1,0 +1,2825 @@
+OBJECT Page 5056710 Soft-Terminal Clockings/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.01.17;
+    Time=16:48:29;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Soft-Terminal Buchungen;
+               ENU=Soft-Terminal Clockings];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    DelayedInsert=No;
+    PageType=Card;
+    OnOpenPage=VAR
+                 LbFlag@1113500000 : Boolean;
+               BEGIN
+                 GrSetup.GET('1');
+                 GrSetup2.GET('1');
+
+                 GbGidDateInputEditable := FALSE;
+                 GbGidTimeInputEditable := FALSE;
+                 GbGIDPASSINPEditable := TRUE;
+                 GbGIDPASSEMPLINPVisible := TRUE;
+                 GbGIDPASSINPVisible := TRUE;
+                 GbGIDEMPLINPVisible := TRUE;
+                 GbGIDEMPLTEXTINPVisible := TRUE;
+                 GbGIDSEARCHINPVisible := TRUE;
+                 GbGIDSEARCHTEXTINPVisible := TRUE;
+
+                 GoNumberBlockActiv := GrSetup2."CC/ST FDC Number-Block active";
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     GoLicenseType := GrUserLine."CC/Soft-Term. License Type";
+                     IF GrUserLine."CC/Soft-Term. Control" THEN BEGIN
+                       GoNumberBlockActiv := GrUserLine."CC/ST FDC Number-Block active";
+                     END;
+                   END;
+                 END;
+                 GdDate := TODAY;
+                 GzTime := TIME;
+                 IF GrSetup."CC/Soft Term. Time/Date Entry" THEN BEGIN
+                   GbGidDateInputEditable := TRUE;
+                   GbGidTimeInputEditable := TRUE;
+                 END;
+                 GbGIDPASSEMPLINPVisible := FALSE;
+                 GbGIDPASSINPVisible := TRUE;
+                 GbGIDEMPLINPVisible := FALSE;
+                 GbGIDEMPLTEXTINPVisible := FALSE;
+                 GbGIDSEARCHINPVisible := FALSE;
+                 GbGIDSEARCHTEXTINPVisible := FALSE;
+                 IF GrSetup2."CC/Soft-Term. with Empl-No." THEN BEGIN
+                   GbGIDPASSEMPLINPVisible := TRUE;
+                   GbGIDPASSINPVisible := FALSE;
+                   GbGIDEMPLINPVisible := TRUE;
+                   GbGIDEMPLTEXTINPVisible := TRUE;
+                 END;
+                 IF GrSetup2."CC/Soft-Term. with Search Item" THEN BEGIN
+                   GbGIDPASSEMPLINPVisible := TRUE;
+                   GbGIDPASSINPVisible := FALSE;
+                   GbGIDEMPLINPVisible := TRUE;
+                   GbGIDEMPLTEXTINPVisible := TRUE;
+                 END;
+                 IF GcEmplNo <> '' THEN BEGIN
+                   GrEmployee.GET(GcEmplNo);
+                   GrEmplFieldLine.RESET;
+                   GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",GrEmployee."No.");
+                   GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",'MESSAGE');
+                   IF GrEmplFieldLine.FIND('-') THEN BEGIN
+                     IF GrEmplFieldLine."Soft-Terminal Message" <> '' THEN BEGIN
+                       MESSAGE(GrEmplFieldLine."Soft-Terminal Message");
+                       GrEmplFieldLine."Soft-Terminal Message" := '';
+                       GrEmplFieldLine.MODIFY;
+                     END;
+                   END;
+                   LbFlag := TRUE;
+                   IF GrEmployee."All Modules Inactive" THEN BEGIN
+                     MESSAGE(TgError007);
+                     LbFlag := FALSE;
+                   END;
+                   IF (GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > TODAY) THEN BEGIN
+                     MESSAGE(TgError008);
+                     LbFlag := FALSE;
+                   END;
+                   IF (GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < TODAY) THEN BEGIN
+                     MESSAGE(TgError009);
+                     LbFlag := FALSE;
+                   END;
+                   IF LbFlag THEN BEGIN
+                     GtName := GrEmployee.Name;
+                     IF NOT GrSetup2."CC/Soft Term. Password+User ID" THEN BEGIN
+                       GbGIDPASSINPEditable := FALSE;
+                     END;
+                   END ELSE BEGIN
+                     CurrPage.CLOSE;
+                     EXIT;
+                   END;
+                 END;
+               END;
+
+    OnAfterGetRecord=VAR
+                       LdBegActYear@1113500000 : Date;
+                       LdEndActYear@1113500001 : Date;
+                       LiI@1113500002 : Integer;
+                       LtByte@1113500003 : Text[1];
+                       LbPreName@1113500004 : Boolean;
+                       LiNumPreName@1113500005 : Integer;
+                       LiNumPastName@1113500006 : Integer;
+                       LtPreName@1113500007 : Text[30];
+                       LtPastName@1113500008 : Text[30];
+                     BEGIN
+                     END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction = ACTION::LookupOK THEN BEGIN
+                         ClockSave;
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500002;  ;ActionContainer;
+                      Name=<Action1113500001>;
+                      CaptionML=DEU=<Action1113500001>;
+                      ActionContainerType=ActionItems }
+      { 1113500001;1 ;ActionGroup;
+                      Name=<Action36>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1113500000;2 ;Action    ;
+                      Name=BtnOK;
+                      CaptionML=[DEU=OK;
+                                 ENU=OK];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdFrDate@1113500002 : Date;
+                                 LdToDate@1113500001 : Date;
+                               BEGIN
+                                 ClockSave;
+                               END;
+                                }
+      { 1113500003;2 ;Action    ;
+                      Name=BtnCancel;
+                      CaptionML=[DEU=Abbrechen;
+                                 ENU=Cancel];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Cancel;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdFrDate@1113500002 : Date;
+                                 LdToDate@1113500001 : Date;
+                               BEGIN
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000010;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Passwort;
+                           ENU=Password] }
+
+    { 2   ;2   ;Field     ;
+                Name=GtClockText;
+                CaptionML=[DEU=Ausgew„hlte Buchung;
+                           ENU=Selected Clocking];
+                SourceExpr=GtClockText;
+                Editable=FALSE }
+
+    { 1113500004;2;Field  ;
+                Name=GIDSEARCHINP;
+                CaptionML=[DEU=Suchbegriff;
+                           ENU=Search Item];
+                SourceExpr=GcMatchcodeInp;
+                Visible=GbGIDSEARCHINPVisible;
+                OnValidate=BEGIN
+                             GtName := '';
+                             GcEmplNoEmplNoInp := '';
+                             IF GcMatchcodeInp <> '' THEN BEGIN
+                               GrEmployee.RESET;
+                               GrEmployee.SETCURRENTKEY(GrEmployee."Search Item");
+                               GrEmployee.SETRANGE(GrEmployee."Search Item",GcMatchcodeInp);
+                               IF GrEmployee.FIND('-') THEN BEGIN
+                                 GrEmplFieldLine.RESET;
+                                 GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",GrEmployee."No.");
+                                 GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",'MESSAGE');
+                                 IF GrEmplFieldLine.FIND('-') THEN BEGIN
+                                   IF GrEmplFieldLine."Soft-Terminal Message" <> '' THEN BEGIN
+                                     MESSAGE(GrEmplFieldLine."Soft-Terminal Message");
+                                     GrEmplFieldLine."Soft-Terminal Message" := '';
+                                     GrEmplFieldLine.MODIFY;
+                                   END;
+                                 END;
+                                 GtName := GrEmployee.Name;
+                                 GcEmplNoEmplNoInp := GrEmployee."No.";
+                               END ELSE BEGIN
+                                 GcEmplNoInp := '';
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 1113500005;2;Field  ;
+                Name=GIDEMPLINP;
+                CaptionML=[DEU=Pers-Nr;
+                           ENU=Empl-No];
+                SourceExpr=GcEmplNoInp;
+                Visible=GbGIDEMPLINPVisible;
+                OnValidate=BEGIN
+                             GtName := '';
+                             GcEmplNoEmplNoInp := '';
+                             IF GcEmplNoInp <> '' THEN BEGIN
+                               IF GrEmployee.GET(GcEmplNoInp) THEN BEGIN
+                                 GrEmplFieldLine.RESET;
+                                 GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",GrEmployee."No.");
+                                 GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",'MESSAGE');
+                                 IF GrEmplFieldLine.FIND('-') THEN BEGIN
+                                   IF GrEmplFieldLine."Soft-Terminal Message" <> '' THEN BEGIN
+                                     MESSAGE(GrEmplFieldLine."Soft-Terminal Message");
+                                     GrEmplFieldLine."Soft-Terminal Message" := '';
+                                     GrEmplFieldLine.MODIFY;
+                                   END;
+                                 END;
+                                 GtName := GrEmployee.Name;
+                                 GcEmplNoEmplNoInp := GrEmployee."No.";
+                               END ELSE BEGIN
+                                 GcEmplNoInp := '';
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 1113500006;2;Field  ;
+                Name=GIDPASSINP;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Passwort;
+                           ENU=Password];
+                SourceExpr=GtPassword;
+                Visible=GbGIDPASSINPVisible;
+                Editable=GbGIDPASSINPEditable;
+                OnValidate=VAR
+                             LbFlag@1113500000 : Boolean;
+                           BEGIN
+                             GtName := '';
+                             IF GtPassword <> '' THEN BEGIN
+                               IF VerifyPassword(GtPassword) THEN BEGIN
+                                 GrEmployee.RESET;
+                                 GrEmployee.SETCURRENTKEY(GrEmployee."Soft Terminal Password");
+                                 GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",GtPassword);
+                                 IF GrEmployee.FIND('-') THEN BEGIN
+                                   GrEmplFieldLine.RESET;
+                                   GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",GrEmployee."No.");
+                                   GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",'MESSAGE');
+                                   IF GrEmplFieldLine.FIND('-') THEN BEGIN
+                                     IF GrEmplFieldLine."Soft-Terminal Message" <> '' THEN BEGIN
+                                       MESSAGE(GrEmplFieldLine."Soft-Terminal Message");
+                                       GrEmplFieldLine."Soft-Terminal Message" := '';
+                                       GrEmplFieldLine.MODIFY;
+                                     END;
+                                   END;
+                                   LbFlag := TRUE;
+                                   IF GrEmployee."All Modules Inactive" THEN BEGIN
+                                     MESSAGE(TgError007);
+                                     LbFlag := FALSE;
+                                   END;
+                                   IF (GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > TODAY) THEN BEGIN
+                                     MESSAGE(TgError008);
+                                     LbFlag := FALSE;
+                                   END;
+                                   IF (GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < TODAY) THEN BEGIN
+                                     MESSAGE(TgError009);
+                                     LbFlag := FALSE;
+                                   END;
+                                   IF LbFlag THEN BEGIN
+                                     GtName := GrEmployee.Name;
+                                     IF GrSetup2."CC/Soft-Term. Direct-Save" THEN BEGIN
+                                       ClockSave;
+                                     END;
+                                   END ELSE BEGIN
+                                     GtPassword := '';
+                                   END;
+                                 END ELSE BEGIN
+                                   GtPassword := '';
+                                 END;
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 1113500012;2;Field  ;
+                Name=GIDPASSEMPLINP;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Passwort;
+                           ENU=Password];
+                SourceExpr=GtPassword;
+                Visible=GbGIDPASSEMPLINPVisible;
+                OnValidate=VAR
+                             LbFlag@1113500000 : Boolean;
+                           BEGIN
+                             GtName := '';
+                             GcPasswordEmplNoInp := '';
+                             IF GtPassword <> '' THEN BEGIN
+                               IF VerifyPassword(GtPassword) THEN BEGIN
+                                 GrEmployee.RESET;
+                                 GrEmployee.SETRANGE(GrEmployee."No.",GcEmplNoEmplNoInp);
+                                 GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",GtPassword);
+                                 IF GrEmployee.FIND('-') THEN BEGIN
+                                   GcPasswordEmplNoInp := GrEmployee."No.";
+                                   IF GcEmplNoEmplNoInp = GcPasswordEmplNoInp THEN BEGIN
+                                     GrEmplFieldLine.RESET;
+                                     GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",GrEmployee."No.");
+                                     GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",'MESSAGE');
+                                     IF GrEmplFieldLine.FIND('-') THEN BEGIN
+                                       IF GrEmplFieldLine."Soft-Terminal Message" <> '' THEN BEGIN
+                                         MESSAGE(GrEmplFieldLine."Soft-Terminal Message");
+                                         GrEmplFieldLine."Soft-Terminal Message" := '';
+                                         GrEmplFieldLine.MODIFY;
+                                       END;
+                                     END;
+                                     LbFlag := TRUE;
+                                     IF GrEmployee."All Modules Inactive" THEN BEGIN
+                                       MESSAGE(TgError007);
+                                       LbFlag := FALSE;
+                                     END;
+                                     IF (GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > TODAY) THEN BEGIN
+                                       MESSAGE(TgError008);
+                                       LbFlag := FALSE;
+                                     END;
+                                     IF (GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < TODAY) THEN BEGIN
+                                       MESSAGE(TgError009);
+                                       LbFlag := FALSE;
+                                     END;
+                                     IF LbFlag THEN BEGIN
+                                       GtName := GrEmployee.Name;
+                                       IF GrSetup2."CC/Soft-Term. Direct-Save" THEN BEGIN
+                                         ClockSave;
+                                       END;
+                                     END ELSE BEGIN
+                                       GtPassword := '';
+                                     END;
+                                   END;
+                                 END ELSE BEGIN
+                                   GtPassword := '';
+                                 END;
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 1113500015;2;Field  ;
+                Name=GtName;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=GtName;
+                Editable=FALSE }
+
+    { 1113500016;2;Field  ;
+                Name=GidDateInput;
+                CaptionML=[DEU=Datum;
+                           ENU=Date];
+                SourceExpr=GdDate;
+                Editable=GbGidDateInputEditable }
+
+    { 1113500020;2;Field  ;
+                Name=GidTimeInput;
+                CaptionML=[DEU=Uhrzeit;
+                           ENU=Time];
+                SourceExpr=GzTime;
+                Editable=GbGidTimeInputEditable }
+
+  }
+  CODE
+  {
+    VAR
+      GfSoftTermList@1113500038 : Page 5056711;
+      GfEmployeeFile@1113500078 : Page 5056366;
+      GfADApplMake@1113500037 : Page 5056701;
+      GfADApplMakeList@1113500075 : Page 5056700;
+      GfADApplApprove@1113500036 : Page 5056703;
+      GfADApplApproveList@1113500076 : Page 5056702;
+      GfTCApplMake@1000000005 : Page 5056829;
+      GfTCApplMakeList@1000000004 : Page 5056828;
+      GfTCApplApprove@1000000003 : Page 5056831;
+      GfTCApplApproveList@1000000002 : Page 5056830;
+      GfTimeProcessing@1113500035 : Page 5056400;
+      GuStdServices@1113500032 : Codeunit 5056250;
+      GuTermServices@1113500031 : Codeunit 5056253;
+      GuSoftTermServices@1000000007 : Codeunit 5056400;
+      GrSetup@1113500030 : Record 5056250;
+      GrSetup2@1113500029 : Record 5056318;
+      GrUserLine@1113500028 : Record 5056251;
+      GrUser@1113500027 : Record 5056252;
+      GrEmployee@1113500026 : Record 5056260;
+      GrEmplFieldLine@1113500025 : Record 5056262;
+      GrAlternative@1113500024 : Record 5056302;
+      GrAlterLine@1113500023 : Record 5056303;
+      GrDayObj@1113500022 : Record 5056304;
+      GrTargetObj@1113500021 : Record 5056305;
+      GrServerDateTime@1113500020 : Record 5056252;
+      GrTimePlan@1113500019 : Record 5056320;
+      GrTimeClock@1113500018 : Record 5056323;
+      GrKeyRef@1113500017 : Record 5056316;
+      GrATAppl@1113500065 : Record 5056321;
+      GwWindowSoftTerm@1113500016 : Dialog;
+      GcEmplNo@1113500015 : Code[20];
+      GoLicenseType@1000000006 : 'Full User,Limited User';
+      GoClock@1113500014 : 'Kom,Geh,Die,Pau,Kost,Auftrag,P.Info,P.Akte,Antr.stellen,Antr.genehmigen,Pass.„ndern,ZV,Korr,Abw,BDE-Auftrag,BDE-A.Beginn,BDE-A.Ende,BDE-Arb.Vorrat,BDE-Menge,BDE-Beendet,BDE-Sammel-Beg.,BDE-Sammel-Ende,ZK.beantragen,Zk.genehmigen';
+      GcRecType@1113500013 : Code[2];
+      GiKey@1113500012 : Integer;
+      GtClockText@1113500011 : Text[20];
+      GtPassword@1113500010 : Text[20];
+      GtName@1113500009 : Text[50];
+      GdDate@1113500008 : Date;
+      GzTime@1113500007 : Time;
+      GcInput@1113500006 : Code[10];
+      GcEmplNoInp@1113500005 : Code[20];
+      GcMatchcodeInp@1113500004 : Code[30];
+      GcPasswordEmplNoInp@1113500003 : Code[20];
+      GcEmplNoEmplNoInp@1113500002 : Code[20];
+      GcInputField@1113500001 : Code[20];
+      GoNumberBlockActiv@1113500000 : ' ,Zeitwirtschaft,BDE,Zeitwirtschaft/BDE';
+      TgText001@1113500064 : TextConst 'DEU=Passwort ungltig ! Bitte wiederholen;ENU=Password incorrect! Please repeat entry.';
+      TgText002@1113500063 : TextConst 'DEU=Kommen;ENU=Coming';
+      TgText003@1113500062 : TextConst 'DEU=Gehen;ENU=Leaving';
+      TgText004@1113500061 : TextConst 'DEU=Dienstgang;ENU=Errand';
+      TgText005@1113500060 : TextConst 'DEU=Pause;ENU=Break';
+      TgText006@1113500059 : TextConst 'DEU=Personalinfo;ENU=Employee Info';
+      TgText007@1113500058 : TextConst 'DEU=Antr„ge stellen;ENU=Make Applications';
+      TgText008@1113500057 : TextConst 'DEU=Antr„ge genehmigen;ENU=Approve Applications';
+      TgText009@1113500056 : TextConst 'DEU="HINWEIS: Buchungen am %1 fehlerhaft - Bitte prfen Sie den %1! ";ENU=MESSAGE: Clockings at %1 invalid - Please check the %1';
+      TgText010@1113500055 : TextConst 'DEU=Zeitverarbeitung;ENU=Time Processing';
+      TgText011@1113500054 : TextConst 'DEU=Zeitkorrektur;ENU=Time Corrections';
+      TgText012@1113500053 : TextConst 'DEU=Weitere offene Antr„ge vorhanden - m”chten Sie fortfahren?;ENU=There are further open applications - do you want to continue?';
+      TgText013@1113500077 : TextConst 'DEU=Personalakte;ENU=Employee File';
+      TgText014@1000000001 : TextConst 'DEU=Zeitkorr. beantragen;ENU=Make Time Correction';
+      TgText015@1000000000 : TextConst 'DEU=Zeitkorr. genehmigen;ENU=Appr. Time Corr.';
+      TgField001@1113500052 : TextConst 'DEU=Pers-Nr:     ##############1#\;ENU=Empl.No.:     ##############1#\';
+      TgField002@1113500051 : TextConst 'DEU=Name:        ##############2#\;ENU=Name:        ##############2#\';
+      TgField003@1113500050 : TextConst 'DEU=Datum:       ##############3#\;ENU=Date:       ##############3#\';
+      TgField004@1113500049 : TextConst 'DEU=Zeit:        ##############4#\;ENU=Time:        ##############4#\';
+      TgError001@1113500048 : TextConst 'DEU=Soft-Terminal-Funktion nicht freigegeben;ENU=Soft-Terminal-Function not available';
+      TgError002@1113500047 : TextConst 'DEU=Fehlerhafte Buchung -> Kommen Stempelung fehlt;ENU=Clocking not correct -> Coming Clocking missing';
+      TgError003@1113500046 : TextConst 'DEU=Fehlerhafte Buchung -> bitte wiederholen;ENU=Clocking not correct -> please try it again';
+      TgError004@1113500045 : TextConst 'DEU=Fehlerhafte Buchung -> Sie haben bereits "Kommen" gestempelt.;ENU=Clocking not correct -> You already booked "Coming"';
+      TgError005@1113500044 : TextConst 'DEU=Fehlerhafte Buchung -> Sie mssen den Dienstgang beenden.;ENU=Clocking not correct -> You have to finish the Errand';
+      TgError006@1113500043 : TextConst 'DEU=Fehlerhafte Buchung -> Sie mssen die Pause beenden.;ENU=Clocking not correct -> You have to finish the Break';
+      TgError007@1113500042 : TextConst 'DEU=Fehlerhafte Buchung -> Mitarbeiter ist inaktiv;ENU=Clocking not correct -> Employee is inactive';
+      TgError008@1113500041 : TextConst 'DEU=Fehlerhafte Buchung -> Buchungsdatum kleiner Eintrittsdatum;ENU=Clocking not correct -> Clocking Status smaller than Date of Employment';
+      TgError009@1113500040 : TextConst 'DEU=Fehlerhafte Buchung -> Buchungsdatum gr”áer Austrittsdatum;ENU=Clocking not correct -> Clocking Status greater than Leaving Date';
+      TgError010@1113500039 : TextConst 'DEU=Ein bereits angemeldeter Sammelauftrag wurde noch nicht abgemeldet;ENU=An already started Collected Order has not been finished yet';
+      GbGidDateInputEditable@1113500066 : Boolean INDATASET;
+      GbGidTimeInputEditable@1113500067 : Boolean INDATASET;
+      GbGIDPASSINPEditable@1113500074 : Boolean INDATASET;
+      GbGIDPASSEMPLINPVisible@1113500068 : Boolean INDATASET;
+      GbGIDPASSINPVisible@1113500069 : Boolean INDATASET;
+      GbGIDEMPLINPVisible@1113500070 : Boolean INDATASET;
+      GbGIDEMPLTEXTINPVisible@1113500071 : Boolean INDATASET;
+      GbGIDSEARCHINPVisible@1113500072 : Boolean INDATASET;
+      GbGIDSEARCHTEXTINPVisible@1113500073 : Boolean INDATASET;
+      GbError@1000000008 : Boolean;
+      GtError@1000000009 : Text[100];
+
+    PROCEDURE Parameter@2(PcEmplNo@1113500000 : Code[20];PoClock@1113500001 : 'Kom,Geh,Die,Pau,Kost,Auftrag,P.Info,P.Akte,Antr.stellen,Antr.genehmigen,Pass.„ndern,ZV,Korr,Abw,BDE-Auftrag,BDE-A.Beginn,BDE-A.Ende,BDE-Arb.platz,BDE-Menge,BDE-Beendet,ZK.beantragen,Zk.genehmigen');
+    BEGIN
+      GcEmplNo := PcEmplNo;
+      GoClock := PoClock;
+      CASE GoClock OF
+        GoClock::Kom:
+          BEGIN
+            GtClockText := TgText002;
+            GcRecType := 'B1';
+            GiKey := 1;
+          END;
+        GoClock::Geh:
+          BEGIN
+            GtClockText := TgText003;
+            GcRecType := 'B2';
+            GiKey := 2;
+          END;
+        GoClock::Die:
+          BEGIN
+            GtClockText := TgText004;
+            GcRecType := 'B3';
+            GiKey := 3;
+          END;
+        GoClock::Pau:
+          BEGIN
+            GtClockText := TgText005;
+            GcRecType := 'B5';
+            GiKey := 5;
+          END;
+        GoClock::"P.Info":
+          BEGIN
+            GtClockText := TgText006;
+            GcRecType := '';
+            GiKey := 0;
+          END;
+        GoClock::"P.Akte":
+          BEGIN
+            GtClockText := TgText013;
+            GcRecType := '';
+            GiKey := 0;
+          END;
+        GoClock::"Antr.stellen":
+          BEGIN
+            GtClockText := TgText007;
+            GcRecType := '';
+            GiKey := 0;
+          END;
+        GoClock::"Antr.genehmigen":
+          BEGIN
+            GtClockText := TgText008;
+            GcRecType := '';
+            GiKey := 0;
+          END;
+        GoClock::ZV:
+          BEGIN
+            GtClockText := TgText010;
+            GcRecType := '';
+            GiKey := 0;
+          END;
+        GoClock::Korr:
+          BEGIN
+            GtClockText := TgText011;
+            GcRecType := '';
+            GiKey := 0;
+          END;
+        GoClock::"ZK.beantragen":
+          BEGIN
+            GtClockText := TgText014;
+            GcRecType := '';
+            GiKey := 0;
+          END;
+        GoClock::"Zk.genehmigen":
+          BEGIN
+            GtClockText := TgText015;
+            GcRecType := '';
+            GiKey := 0;
+          END;
+      END;
+    END;
+
+    PROCEDURE ClockSave@3();
+    VAR
+      LbFlag@1113500000 : Boolean;
+      LbFlag1@1113500001 : Boolean;
+      LbWork@1113500002 : Boolean;
+      LbQuit@1113500004 : Boolean;
+      LiLastKey@1113500005 : Integer;
+      LiLastKeyPreDay@1113500006 : Integer;
+      LiLastKeyFollDay@1113500007 : Integer;
+      LiI@1113500008 : Integer;
+      LiJ@1113500009 : Integer;
+      LtOSVersion@1113500010 : Text[30];
+      LtRoot@1113500011 : Text[30];
+      LtCommand@1113500012 : Text[30];
+      LcmAddOn@1113500013 : ARRAY [3] OF Code[20];
+      LnmAddOn@1113500014 : ARRAY [2] OF Decimal;
+      LcOrder@1113500015 : Code[20];
+      LcTask@1113500016 : Code[20];
+      LiOrdBegNumPAR@1113500017 : Integer;
+      LzmOrdBegClockPAR@1113500018 : ARRAY [160] OF Time;
+      LcmOrdBegRefPAR@1113500019 : ARRAY [160] OF Code[1];
+      LcmOrdBegInputPAR@1113500020 : ARRAY [160] OF Code[20];
+      LcmTaskBegInputPAR@1113500021 : ARRAY [160] OF Code[20];
+      LcmDim1BegInputPAR@1113500022 : ARRAY [160] OF Code[20];
+      LcmDim2BegInputPAR@1113500023 : ARRAY [160] OF Code[20];
+      LcmDim3BegInputPAR@1113500024 : ARRAY [160] OF Code[20];
+      LcmDim4BegInputPAR@1113500025 : ARRAY [160] OF Code[20];
+      LiOrdEndNumPAR@1113500026 : Integer;
+      LzmOrdEndClockPAR@1113500027 : ARRAY [160] OF Time;
+      LcmOrdEndRefPAR@1113500028 : ARRAY [160] OF Code[1];
+      LcmOrdEndInputPAR@1113500029 : ARRAY [160] OF Code[20];
+      LcmTaskEndInputPAR@1113500030 : ARRAY [160] OF Code[20];
+      LcmDim1EndInputPAR@1113500031 : ARRAY [160] OF Code[20];
+      LcmDim2EndInputPAR@1113500032 : ARRAY [160] OF Code[20];
+      LcmDim3EndInputPAR@1113500033 : ARRAY [160] OF Code[20];
+      LcmDim4EndInputPAR@1113500034 : ARRAY [160] OF Code[20];
+      LbFollDay@1113500035 : Boolean;
+    BEGIN
+      IF GrSetup2."CC/ST FDC Number-Block active" > 0 THEN BEGIN
+        IF GbGIDPASSINPVisible THEN BEGIN
+          GtName := '';
+          IF GtPassword <> '' THEN BEGIN
+            GrEmployee.RESET;
+            GrEmployee.SETCURRENTKEY(GrEmployee."Soft Terminal Password");
+            GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",GtPassword);
+            IF GrEmployee.FIND('-') THEN BEGIN
+              GtName := GrEmployee.Name;
+            END ELSE BEGIN
+              GtPassword := '';
+            END;
+          END;
+        END ELSE BEGIN
+          GtName := '';
+          GcPasswordEmplNoInp := '';
+          IF GtPassword <> '' THEN BEGIN
+            GrEmployee.RESET;
+            GrEmployee.SETRANGE(GrEmployee."No.",GcEmplNoEmplNoInp);
+            GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",GtPassword);
+            IF GrEmployee.FIND('-') THEN BEGIN
+              GcPasswordEmplNoInp := GrEmployee."No.";
+              IF GcEmplNoEmplNoInp = GcPasswordEmplNoInp THEN BEGIN
+                GtName := GrEmployee.Name;
+              END;
+            END ELSE BEGIN
+              GtPassword := '';
+            END;
+          END;
+        END;
+      END;
+
+      LbWork := FALSE;
+      IF (GtPassword <> '') OR (GcEmplNo <> '') THEN BEGIN
+        IF (GrSetup2."CC/Soft-Term. with Empl-No." = TRUE) OR (GrSetup2."CC/Soft-Term. with Search Item" = TRUE) THEN BEGIN
+          IF (GcEmplNoEmplNoInp <> '') AND (GcPasswordEmplNoInp <> '') THEN BEGIN
+            IF GcEmplNoEmplNoInp = GcPasswordEmplNoInp THEN BEGIN
+              LbWork := TRUE;
+            END;
+          END;
+        END ELSE BEGIN
+          LbWork := TRUE;
+        END;
+      END;
+      IF LbWork THEN BEGIN
+        CASE GoClock OF
+          GoClock::"P.Info":
+            BEGIN
+              IF GrEmployee."Soft-Term. Empl-Info Inactive" THEN BEGIN
+                MESSAGE(TgError001);
+              END ELSE BEGIN
+                CLEAR(GfSoftTermList);
+                IF NOT GrSetup2."CC/Soft Term. Password+User ID" THEN BEGIN
+                  GfSoftTermList.SETTABLEVIEW(GrEmployee);
+                END ELSE BEGIN
+                  GfSoftTermList.Def1(GrEmployee."No.");
+                END;
+                GfSoftTermList.RUNMODAL;
+              END;
+            END;
+          GoClock::"P.Akte":
+            BEGIN
+              IF GrEmployee."Soft-Term. Empl-File Inactive" THEN BEGIN
+                MESSAGE(TgError001);
+              END ELSE BEGIN
+                CLEAR(GfEmployeeFile);
+                GfEmployeeFile.Def(GrEmployee."No.",TRUE);
+                GfEmployeeFile.RUNMODAL;
+              END;
+            END;
+          GoClock::"Antr.stellen":
+            BEGIN
+              IF GrEmployee."Soft-Term. Make Vac. Inactive" THEN BEGIN
+                MESSAGE(TgError001);
+              END ELSE BEGIN
+                CLEAR(GfADApplMakeList);
+                GfADApplMakeList.Def(GrEmployee."No.");
+                GfADApplMakeList.RUNMODAL;
+              END;
+            END;
+          GoClock::"Antr.genehmigen":
+            BEGIN
+              IF GrEmployee."Soft-Term. Appr. Vac. Inactive" THEN BEGIN
+                MESSAGE(TgError001);
+              END ELSE BEGIN
+                CLEAR(GfADApplApproveList);
+                GfADApplApproveList.Def(GrEmployee."No.");
+                GfADApplApproveList.RUNMODAL;
+              END;
+            END;
+          GoClock::ZV:
+            BEGIN
+              IF GrEmployee."ST Appr. TC Inactive" THEN BEGIN
+                MESSAGE(TgError001);
+              END ELSE BEGIN
+                IF (GrSetup."GE/Customer Parameter" = 'UELZEN') OR
+                   (GrSetup."GE/Customer Parameter" = 'EFKON') THEN BEGIN
+      //XXX            CLEAR(GfOrderInput);
+      //XXX            GfOrderInput.Def(GrEmployee."Nr.");
+      //XXX            GfOrderInput.RUNMODAL;
+                END ELSE BEGIN
+                  CLEAR(GfTimeProcessing);
+                  CASE GrSetup2."CC/ST TP Transfer Date" OF
+                    GrSetup2."CC/ST TP Transfer Date"::Today:
+                      BEGIN
+                        GfTimeProcessing.Def(GrEmployee."No.",GdDate,TRUE,FALSE);
+                      END;
+                    GrSetup2."CC/ST TP Transfer Date"::"Day before":
+                      BEGIN
+                        GfTimeProcessing.Def(GrEmployee."No.",GdDate - 1,TRUE,FALSE);
+                      END;
+                    GrSetup2."CC/ST TP Transfer Date"::"Begin of Period":
+                      BEGIN
+                        GfTimeProcessing.Def(GrEmployee."No.",GrSetup."GE/Begin of Current Period",TRUE,FALSE);
+                      END;
+                  END;
+                  GfTimeProcessing.RUNMODAL;
+                END;
+              END;
+            END;
+          GoClock::Korr:
+            BEGIN
+              IF GrEmployee."ST Make Corr. Inactive" THEN BEGIN
+                MESSAGE(TgError001);
+              END ELSE BEGIN
+      //XXX          CLEAR(GfTimeCorrection);
+      //XXX          GfTimeCorrection.Def(GrEmployee."No.");
+      //XXX          GfTimeCorrection.RUNMODAL;
+              END;
+            END;
+          GoClock::"ZK.beantragen":
+            BEGIN
+              IF GrEmployee."ST Make Corr. Inactive" THEN BEGIN
+                MESSAGE(TgError001);
+              END ELSE BEGIN
+                CLEAR(GfTCApplMakeList);
+                GfTCApplMakeList.Def(GrEmployee."No.");
+                GfTCApplMakeList.RUNMODAL;
+              END;
+            END;
+          GoClock::"Zk.genehmigen":
+            BEGIN
+              IF GrEmployee."ST Appr. TC Inactive" THEN BEGIN
+                MESSAGE(TgError001);
+              END ELSE BEGIN
+                CLEAR(GfTCApplApproveList);
+                GfTCApplApproveList.Def(GrEmployee."No.");
+                GfTCApplApproveList.RUNMODAL;
+              END;
+            END;
+          ELSE
+            BEGIN
+              IF GiKey <> 0 THEN BEGIN
+                LbFlag := TRUE;
+                IF (GiKey = 1) AND (GrEmployee."Soft-Term. Coming Inactive" = TRUE) THEN BEGIN
+                  LbFlag := FALSE;
+                END;
+                IF (GiKey = 2) AND (GrEmployee."Soft-Term. Leaving Inactive" = TRUE) THEN BEGIN
+                  LbFlag := FALSE;
+                END;
+                IF (GiKey = 3) AND (GrEmployee."Soft-Term. Errand Inactive" = TRUE) THEN BEGIN
+                  LbFlag := FALSE;
+                END;
+                IF (GiKey = 5) AND (GrEmployee."Soft-Term. Break Inactive" = TRUE) THEN BEGIN
+                  LbFlag := FALSE;
+                END;
+                IF NOT LbFlag THEN BEGIN
+                  MESSAGE(TgError001);
+                END ELSE BEGIN
+                  LbFlag := TRUE;
+                  IF GrSetup2."CC/Soft-Term. Clocking-Check" THEN BEGIN
+                    LiLastKey := GuStdServices.StatusLastClock(GrEmployee,GdDate);
+                    LiLastKeyFollDay := GuStdServices.StatusLastClock(GrEmployee,GdDate+1);
+                    IF LiLastKeyFollDay = 0 THEN BEGIN
+                      IF GiKey = 1 THEN BEGIN
+                        IF (LiLastKey = 1) THEN BEGIN
+                          MESSAGE(TgError004);
+                          LbFlag := FALSE;
+                        END;
+                        IF (LiLastKey = 3) THEN BEGIN
+                          MESSAGE(TgError005);
+                          LbFlag := FALSE
+                        END;
+                        IF (LiLastKey = 5) THEN BEGIN
+                          MESSAGE(TgError006);
+                          LbFlag := FALSE
+                        END;
+                      END;
+                      IF GiKey = 2 THEN BEGIN
+                        IF (LiLastKey = 2) THEN BEGIN
+                          MESSAGE(TgError002);
+                          LbFlag := FALSE
+                        END;
+                        IF (LiLastKey = 3) THEN BEGIN
+                          MESSAGE(TgError005);
+                          LbFlag := FALSE
+                        END;
+                        IF (LiLastKey = 5) THEN BEGIN
+                          MESSAGE(TgError006);
+                          LbFlag := FALSE
+                        END;
+                      END;
+                      IF GiKey = 3 THEN BEGIN
+                        IF (LiLastKey = 2) THEN BEGIN
+                          MESSAGE(TgError002);
+                          LbFlag := FALSE
+                        END;
+                        IF (LiLastKey = 5) THEN BEGIN
+                          MESSAGE(TgError006);
+                          LbFlag := FALSE
+                        END;
+                      END;
+                      IF GiKey = 5 THEN BEGIN
+                        IF (LiLastKey = 2) THEN BEGIN
+                          MESSAGE(TgError002);
+                          LbFlag := FALSE
+                        END;
+                        IF (LiLastKey = 3) THEN BEGIN
+                          MESSAGE(TgError005);
+                          LbFlag := FALSE
+                        END;
+                      END;
+                    END ELSE BEGIN
+                      IF GiKey = 1 THEN BEGIN
+                        IF (LiLastKeyFollDay = 1) THEN BEGIN
+                          MESSAGE(TgError004);
+                          LbFlag := FALSE;
+                        END;
+                        IF (LiLastKeyFollDay = 3) THEN BEGIN
+                          MESSAGE(TgError005);
+                          LbFlag := FALSE
+                        END;
+                        IF (LiLastKeyFollDay = 5) THEN BEGIN
+                          MESSAGE(TgError006);
+                          LbFlag := FALSE
+                        END;
+                      END;
+                      IF GiKey = 2 THEN BEGIN
+                        IF (LiLastKeyFollDay = 0) THEN BEGIN
+                          MESSAGE(TgError002);
+                          LbFlag := FALSE;
+                        END;
+                        IF (LiLastKeyFollDay = 2) THEN BEGIN
+                          MESSAGE(TgError002);
+                          LbFlag := FALSE
+                        END;
+                        IF (LiLastKeyFollDay = 3) THEN BEGIN
+                          MESSAGE(TgError005);
+                          LbFlag := FALSE
+                        END;
+                        IF (LiLastKeyFollDay = 5) THEN BEGIN
+                          MESSAGE(TgError006);
+                          LbFlag := FALSE
+                        END;
+                      END;
+                      IF GiKey = 3 THEN BEGIN
+                        IF (LiLastKeyFollDay = 0) THEN BEGIN
+                          MESSAGE(TgError002);
+                          LbFlag := FALSE;
+                        END;
+                        IF (LiLastKeyFollDay = 2) THEN BEGIN
+                          MESSAGE(TgError002);
+                          LbFlag := FALSE
+                        END;
+                        IF (LiLastKeyFollDay = 5) THEN BEGIN
+                          MESSAGE(TgError006);
+                          LbFlag := FALSE
+                        END;
+                      END;
+                      IF GiKey = 5 THEN BEGIN
+                        IF (LiLastKeyFollDay = 0) THEN BEGIN
+                          MESSAGE(TgError002);
+                          LbFlag := FALSE;
+                        END;
+                        IF (LiLastKeyFollDay = 2) THEN BEGIN
+                          MESSAGE(TgError002);
+                          LbFlag := FALSE
+                        END;
+                        IF (LiLastKeyFollDay = 3) THEN BEGIN
+                          MESSAGE(TgError005);
+                          LbFlag := FALSE
+                        END;
+                      END;
+                    END;
+                  END;
+                  IF NOT LbFlag THEN BEGIN
+                    MESSAGE(TgError003);
+                  END ELSE BEGIN
+                    LbFlag := TRUE;
+                    IF (LiLastKey = 0) THEN BEGIN
+                      IF GrSetup2."CC/Soft-Term. Clocking-Check" THEN BEGIN
+                        LiI := 0;
+                        REPEAT
+                          LiI := LiI + 1;
+                          LiLastKeyPreDay := GuStdServices.StatusLastClock(GrEmployee,GdDate-LiI);
+                        UNTIL (LiI = 365) OR (LiLastKeyPreDay <> 0);
+                        IF GiKey = 1 THEN BEGIN
+                          IF (LiLastKeyPreDay = 1) THEN BEGIN
+                            MESSAGE(TgError004);
+                            LbFlag := FALSE;
+                          END;
+                          IF (LiLastKeyPreDay = 3) THEN BEGIN
+                            MESSAGE(TgError005);
+                            LbFlag := FALSE
+                          END;
+                          IF (LiLastKeyPreDay = 5) THEN BEGIN
+                            MESSAGE(TgError006);
+                            LbFlag := FALSE
+                          END;
+                        END;
+                        IF GiKey = 2 THEN BEGIN
+                          IF (LiLastKeyPreDay = 0) THEN BEGIN
+                            MESSAGE(TgError002);
+                            LbFlag := FALSE;
+                          END;
+                          IF (LiLastKeyPreDay = 2) THEN BEGIN
+                            MESSAGE(TgError002);
+                            LbFlag := FALSE
+                          END;
+                          IF (LiLastKeyPreDay = 3) THEN BEGIN
+                            MESSAGE(TgError005);
+                            LbFlag := FALSE
+                          END;
+                          IF (LiLastKeyPreDay = 5) THEN BEGIN
+                            MESSAGE(TgError006);
+                            LbFlag := FALSE
+                          END;
+                        END;
+                        IF GiKey = 3 THEN BEGIN
+                          IF (LiLastKeyPreDay = 0) THEN BEGIN
+                            MESSAGE(TgError002);
+                            LbFlag := FALSE;
+                          END;
+                          IF (LiLastKeyPreDay = 2) THEN BEGIN
+                            MESSAGE(TgError002);
+                            LbFlag := FALSE
+                          END;
+                          IF (LiLastKeyPreDay = 5) THEN BEGIN
+                            MESSAGE(TgError006);
+                            LbFlag := FALSE
+                          END;
+                        END;
+                        IF GiKey = 5 THEN BEGIN
+                          IF (LiLastKeyPreDay = 0) THEN BEGIN
+                            MESSAGE(TgError002);
+                            LbFlag := FALSE;
+                          END;
+                          IF (LiLastKeyPreDay = 2) THEN BEGIN
+                            MESSAGE(TgError002);
+                            LbFlag := FALSE
+                          END;
+                          IF (LiLastKeyPreDay = 3) THEN BEGIN
+                            MESSAGE(TgError005);
+                            LbFlag := FALSE
+                          END;
+                        END;
+                      END;
+                    END;
+                    IF NOT LbFlag THEN BEGIN
+                      MESSAGE(TgText009,FORMAT(GdDate - LiI));
+                    END;
+                    IF NOT GrSetup."CC/Soft Term. Time/Date Entry" THEN BEGIN
+                      GdDate := TODAY;
+                      GzTime := TIME;
+                    END;
+                    GwWindowSoftTerm.OPEN(TgField001 + TgField002 + TgField003 + TgField004);
+                    GwWindowSoftTerm.UPDATE(1,GrEmployee."No.");
+                    GwWindowSoftTerm.UPDATE(2,GrEmployee.Name);
+                    GwWindowSoftTerm.UPDATE(3,GdDate);
+                    GwWindowSoftTerm.UPDATE(4,GzTime);
+                    IF NOT GrSetup."CC/Soft Term. Time/Date Entry" THEN BEGIN
+                      GdDate := TODAY;
+                      GzTime := TIME;
+                    END;
+                    LbFlag := TRUE;
+                    IF (GrSetup."CC/Errand B3 as A2-Record" = TRUE) AND (GiKey = 3) THEN BEGIN
+                      IF GoLicenseType = GoLicenseType::"Full User" THEN BEGIN
+                        IF GuTermServices.TimeClockInsertEmplNo(GrEmployee."No.",'A2',8,
+                           GdDate,GzTime,' ',0,'9999','B3','','','','','','',LcmAddOn,LnmAddOn) THEN BEGIN
+                          GuTermServices.TimePlanInsertEmplNo(GrEmployee."No.",GdDate);
+                        END;
+                      END ELSE BEGIN
+                        GuSoftTermServices.BuchungSpeichernPZE(GrEmployee."No.",8,'A2',GdDate,GzTime,'9999','B3',
+                          GbError,GtError);
+
+                        IF GtError <> '' THEN BEGIN
+                          IF GbError THEN BEGIN
+                            ERROR(GtError);
+                          END ELSE BEGIN
+                            MESSAGE(GtError);
+                          END;
+                        END;
+                      END;
+                    END ELSE BEGIN
+                      IF GrSetup."CC/FDC-Collect later" THEN BEGIN
+                        IF GrSetup."CC/Check Col-End at Leaving" THEN BEGIN
+                          LbFlag := FDCLastCollectBegin(GdDate);
+                        END;
+                      END;
+                      IF LbFlag THEN BEGIN
+                        IF GrSetup2."CC/Coming creates Department" THEN BEGIN
+                          IF (GiKey = 1) AND (GrEmployee."Department No." <> '') THEN BEGIN
+                            LbFlag1 := TRUE;
+                            LbFollDay := FALSE;
+                            IF GrEmployee."Key Reference No." <> '' THEN BEGIN
+                              IF KeyRefCheck(GrEmployee."Key Reference No.",1,GdDate,GzTime,LcOrder) = 'F' THEN BEGIN
+                                LbFollDay := TRUE;
+                              END;
+                            END ELSE BEGIN
+                              IF GrSetup."TP/Def. Key Reference No." <> '' THEN BEGIN
+                                IF KeyRefCheck(GrSetup."TP/Def. Key Reference No.",1,GdDate,
+                                   GzTime,LcOrder) = 'F' THEN BEGIN
+                                  LbFollDay := TRUE;
+                                END;
+                              END;
+                            END;
+                            IF NOT LbFollDay THEN BEGIN
+                              GrTimeClock.RESET;
+                              GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+                              GrTimeClock.SETRANGE(GrTimeClock."Current Date",GdDate);
+                              IF GrTimeClock.FIND('-') THEN BEGIN
+                                REPEAT
+                                  IF (GrTimeClock."Coming Clocking Original" <> 0T) AND
+                                     (GrTimeClock."Coming Ref. Original" <> 'V') THEN BEGIN
+                                    LbFlag1 := FALSE;
+                                  END;
+                                UNTIL (GrTimeClock.NEXT = 0) OR NOT LbFlag;
+                              END;
+                            END ELSE BEGIN
+                              GrTimeClock.RESET;
+                              GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+                              GrTimeClock.SETRANGE(GrTimeClock."Current Date",GdDate + 1);
+                              IF GrTimeClock.FIND('-') THEN BEGIN
+                                REPEAT
+                                  IF (GrTimeClock."Coming Clocking Original" <> 0T) THEN BEGIN
+                                    LbFlag1 := FALSE;
+                                  END;
+                                UNTIL (GrTimeClock.NEXT = 0) OR NOT LbFlag1;
+                              END;
+                            END;
+                          END;
+                          IF LbFlag1 THEN BEGIN
+                            IF GoLicenseType = GoLicenseType::"Full User" THEN BEGIN
+                              IF GuTermServices.TimeClockInsertEmplNo(
+                                 GrEmployee."No.",'B4',4,GdDate,GzTime,' ',0,'9999',GrEmployee."Department No.",
+                                 '','','','','','',LcmAddOn,LnmAddOn) THEN BEGIN
+                                GuTermServices.TimePlanInsertEmplNo(GrEmployee."No.",GdDate);
+                              END;
+                            END ELSE BEGIN
+                              GuSoftTermServices.BuchungSpeichernPZE(GrEmployee."No.",4,'B4',GdDate,GzTime,'9999',
+                                GrEmployee."Department No.",GbError,GtError);
+
+                              IF GtError <> '' THEN BEGIN
+                                IF GbError THEN BEGIN
+                                  ERROR(GtError);
+                                END ELSE BEGIN
+                                  MESSAGE(GtError);
+                                END;
+                              END;
+                            END;
+                          END;
+                        END;
+                        IF GoLicenseType = GoLicenseType::"Full User" THEN BEGIN
+                          IF GuTermServices.TimeClockInsertEmplNo(
+                             GrEmployee."No.",GcRecType,GiKey,GdDate,GzTime,' ',0,'9999',GcInput,'','','','','','',
+                               LcmAddOn,LnmAddOn) THEN BEGIN
+                            GuTermServices.TimePlanInsertEmplNo(GrEmployee."No.",GdDate);
+                          END;
+                        END ELSE BEGIN
+                          GuSoftTermServices.BuchungSpeichernPZE(GrEmployee."No.",GiKey,GcRecType,GdDate,GzTime,'9999',
+                            GcInput,GbError,GtError);
+
+                          IF GtError <> '' THEN BEGIN
+                            IF GbError THEN BEGIN
+                              ERROR(GtError);
+                            END ELSE BEGIN
+                              MESSAGE(GtError);
+                            END;
+                          END;
+                        END;
+                      END;
+                    END;
+                    IF GrSetup."CC/Coming -> Dept./Activity" THEN BEGIN
+                      IF (GiKey = 1) AND (GrEmployee."Department No." <> '') AND (GrEmployee."Activity No." <> '') THEN BEGIN
+                        GrTimeClock.RESET;
+                        GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+                        GrTimeClock.SETRANGE(GrTimeClock."Current Date",GdDate);
+                        IF GrTimeClock.FIND('-') THEN BEGIN
+                          IF GrTimeClock."Order Begin Clock. Orig." = 0T THEN BEGIN
+                            LcOrder := GrEmployee."Department No.";
+                            LcTask := GrEmployee."Activity No.";
+                            IF GoLicenseType = GoLicenseType::"Full User" THEN BEGIN
+                              IF GuTermServices.TimeClockInsertEmplNo(GrEmployee."No.",'FC',9,GdDate,GzTime,' ',0,'9999','',
+                                 LcOrder,LcTask,'','','','',LcmAddOn,LnmAddOn) THEN BEGIN
+                                GuTermServices.TimePlanInsertEmplNo(GrEmployee."No.",GdDate);
+                              END;
+                            END ELSE BEGIN
+                              GuSoftTermServices.BuchungSpeichernBDE(GrEmployee."No.",9,'FC',GdDate,GzTime,'9999',
+                                LcOrder,LcTask,'','','','',0,0,'',FALSE,GbError,GtError);
+
+                              IF GtError <> '' THEN BEGIN
+                                IF GbError THEN BEGIN
+                                  ERROR(GtError);
+                                END ELSE BEGIN
+                                  MESSAGE(GtError);
+                                END;
+                              END;
+                            END;
+                          END;
+                        END;
+                      END;
+                    END;
+                    IF (LbFlag = TRUE) AND (GrSetup."CC/FDC/Leaving stops Parallel" = TRUE) AND (GiKey = 2) THEN BEGIN
+                      LiOrdBegNumPAR := 0;
+                      LiOrdEndNumPAR := 0;
+                      FOR LiI := 1 TO 160 DO BEGIN
+                        LzmOrdBegClockPAR[LiI] := 0T;
+                        LcmOrdBegRefPAR[LiI] := '';
+                        LcmOrdBegInputPAR[LiI] := '';
+                        LcmTaskBegInputPAR[LiI] := '';
+                        LcmDim1BegInputPAR[LiI] := '';
+                        LcmDim2BegInputPAR[LiI] := '';
+                        LcmDim3BegInputPAR[LiI] := '';
+                        LcmDim4BegInputPAR[LiI] := '';
+                        LzmOrdEndClockPAR[LiI] := 0T;
+                        LcmOrdEndRefPAR[LiI] := '';
+                        LcmOrdEndInputPAR[LiI] := '';
+                        LcmTaskEndInputPAR[LiI] := '';
+                        LcmDim1EndInputPAR[LiI] := '';
+                        LcmDim2EndInputPAR[LiI] := '';
+                        LcmDim3EndInputPAR[LiI] := '';
+                        LcmDim4EndInputPAR[LiI] := '';
+                      END;
+                      GrTimeClock.RESET;
+                      GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+                      GrTimeClock.SETRANGE(GrTimeClock."Current Date",GdDate);
+                      IF GrTimeClock.FIND('-') THEN BEGIN
+                        REPEAT
+                          IF GrTimeClock."Order Begin Clock. Orig. PAR" <> 0T THEN BEGIN
+                            IF LiOrdBegNumPAR < 160 THEN BEGIN
+                              LiOrdBegNumPAR := LiOrdBegNumPAR + 1;
+                              LzmOrdBegClockPAR[LiOrdBegNumPAR] := GrTimeClock."Order Begin Clock. Orig. PAR";
+                              LcmOrdBegRefPAR[LiOrdBegNumPAR] := GrTimeClock."Order Begin Ref. Orig. PAR";
+                              LcmOrdBegInputPAR[LiOrdBegNumPAR] := GrTimeClock."Order Begin Entry PAR";
+                              LcmTaskBegInputPAR[LiOrdBegNumPAR] := GrTimeClock."Task Begin Entry PAR";
+                              LcmDim1BegInputPAR[LiOrdBegNumPAR] := GrTimeClock."Dimension 1 Begin Entry PAR";
+                              LcmDim2BegInputPAR[LiOrdBegNumPAR] := GrTimeClock."Dimension 2 Begin Entry PAR";
+                              LcmDim3BegInputPAR[LiOrdBegNumPAR] := GrTimeClock."Dimension 3 Begin Entry PAR";
+                              LcmDim4BegInputPAR[LiOrdBegNumPAR] := GrTimeClock."Dimension 4 Begin Entry PAR";
+                            END;
+                          END;
+                          IF GrTimeClock."Order End Clock. Orig. PAR" <> 0T THEN BEGIN
+                            IF LiOrdEndNumPAR < 160 THEN BEGIN
+                              LiOrdEndNumPAR := LiOrdEndNumPAR + 1;
+                              LzmOrdEndClockPAR[LiOrdEndNumPAR] := GrTimeClock."Order End Clock. Orig. PAR";
+                              LcmOrdEndRefPAR[LiOrdEndNumPAR] := GrTimeClock."Order End Ref. Orig. PAR";
+                              LcmOrdEndInputPAR[LiOrdEndNumPAR] := GrTimeClock."Order End Entry PAR";
+                              LcmTaskEndInputPAR[LiOrdEndNumPAR] := GrTimeClock."Task End Entry PAR";
+                              LcmDim1EndInputPAR[LiOrdEndNumPAR] := GrTimeClock."Dimension 1 End Entry PAR";
+                              LcmDim2EndInputPAR[LiOrdEndNumPAR] := GrTimeClock."Dimension 2 End Entry PAR";
+                              LcmDim3EndInputPAR[LiOrdEndNumPAR] := GrTimeClock."Dimension 3 End Entry PAR";
+                              LcmDim4EndInputPAR[LiOrdEndNumPAR] := GrTimeClock."Dimension 4 End Entry PAR";
+                            END;
+                          END;
+                        UNTIL GrTimeClock.NEXT = 0;
+                      END;
+                      FOR LiI := 1 TO LiOrdBegNumPAR DO BEGIN
+                        FOR LiJ := 1 TO LiOrdEndNumPAR DO BEGIN
+                          IF (LzmOrdBegClockPAR[LiI] <> 0T) AND (LzmOrdEndClockPAR[LiJ] <> 0T) THEN BEGIN
+                            IF GuStdServices.TvTimeDiff(LzmOrdBegClockPAR[LiI],LcmOrdBegRefPAR[LiI],
+                               LzmOrdEndClockPAR[LiJ],LcmOrdEndRefPAR[LiJ]) >= 0 THEN BEGIN
+                              IF (LcmOrdBegInputPAR[LiI] = LcmOrdEndInputPAR[LiJ]) AND
+                                 (LcmTaskBegInputPAR[LiI] = LcmTaskEndInputPAR[LiJ]) AND
+                                 (LcmDim1BegInputPAR[LiI] = LcmDim1EndInputPAR[LiJ]) AND
+                                 (LcmDim2BegInputPAR[LiI] = LcmDim2EndInputPAR[LiJ]) AND
+                                 (LcmDim3BegInputPAR[LiI] = LcmDim3EndInputPAR[LiJ]) AND
+                                 (LcmDim4BegInputPAR[LiI] = LcmDim4EndInputPAR[LiJ]) THEN BEGIN
+                                LzmOrdBegClockPAR[LiI] := 0T;
+                                LcmOrdBegRefPAR[LiI] := '';
+                                LcmOrdBegInputPAR[LiI] := '';
+                                LcmTaskBegInputPAR[LiI] := '';
+                                LcmDim1BegInputPAR[LiI] := '';
+                                LcmDim2BegInputPAR[LiI] := '';
+                                LcmDim3BegInputPAR[LiI] := '';
+                                LcmDim4BegInputPAR[LiI] := '';
+                                LzmOrdEndClockPAR[LiJ] := 0T;
+                                LcmOrdEndRefPAR[LiJ] := '';
+                                LcmOrdEndInputPAR[LiJ] := '';
+                                LcmTaskEndInputPAR[LiJ] := '';
+                                LcmDim1EndInputPAR[LiJ] := '';
+                                LcmDim2EndInputPAR[LiJ] := '';
+                                LcmDim3EndInputPAR[LiJ] := '';
+                                LcmDim4EndInputPAR[LiJ] := '';
+                                LiJ := LiOrdEndNumPAR;
+                              END;
+                            END;
+                          END;
+                        END;
+                      END;
+                      LiI := 1;
+                      REPEAT
+                        IF (LzmOrdBegClockPAR[LiI] <> 0T) AND (LcmOrdBegInputPAR[LiI] <> '') THEN BEGIN
+                          IF GoLicenseType = GoLicenseType::"Full User" THEN BEGIN
+                            IF GuTermServices.TimeClockInsertEmplNo(GrEmployee."No.",'QC',12,GdDate,GzTime,' ',0,'9999','',
+                               LcmOrdBegInputPAR[LiI],LcmTaskBegInputPAR[LiI],LcmDim1BegInputPAR[LiI],
+                               LcmDim2BegInputPAR[LiI],LcmDim3BegInputPAR[LiI],LcmDim4BegInputPAR[LiI],
+                               LcmAddOn,LnmAddOn) THEN BEGIN
+                              GuTermServices.TimePlanInsertEmplNo(GrEmployee."No.",GdDate);
+                            END;
+                          END ELSE BEGIN
+                            GuSoftTermServices.BuchungSpeichernBDE(GrEmployee."No.",12,'QC',GdDate,GzTime,'9999',
+                              LcmOrdBegInputPAR[LiI],LcmTaskBegInputPAR[LiI],LcmDim1BegInputPAR[LiI],
+                              LcmDim2BegInputPAR[LiI],LcmDim3BegInputPAR[LiI],LcmDim4BegInputPAR[LiI],
+                              0,0,'',FALSE,GbError,GtError);
+
+                            IF GtError <> '' THEN BEGIN
+                              IF GbError THEN BEGIN
+                                ERROR(GtError);
+                              END ELSE BEGIN
+                                MESSAGE(GtError);
+                              END;
+                            END;
+                          END;
+                        END;
+                        LiI := LiI + 1;
+                      UNTIL LiI > LiOrdBegNumPAR;
+                    END;
+                    GwWindowSoftTerm.CLOSE();
+                  END;
+                END;
+              END;
+            END;
+        END;
+      END ELSE BEGIN
+        MESSAGE(TgText001);
+      END;
+      CurrPage.CLOSE;
+    END;
+
+    PROCEDURE InputNumberBlock@4(PtInput@1113500000 : Text[1]);
+    VAR
+      LiInput@1113500001 : Integer;
+    BEGIN
+      IF PtInput = 'E' THEN BEGIN
+        CASE GcInputField OF
+          'EMPL':
+            BEGIN
+              GtName := '';
+              GcEmplNoEmplNoInp := '';
+              IF GcEmplNoInp <> '' THEN BEGIN
+                IF GrEmployee.GET(GcEmplNoInp) THEN BEGIN
+                  GtName := GrEmployee.Name;
+                  GcEmplNoEmplNoInp := GrEmployee."No.";
+                END ELSE BEGIN
+                  GcEmplNoInp := '';
+                END;
+              END;
+              IF GbGIDPASSINPVisible THEN BEGIN
+              //CurrPage.GIDPASSINP.ACTIVATE;
+              END ELSE BEGIN
+              //CurrPage.GIDPASSEMPLINP.ACTIVATE;
+              END;
+            END;
+          'PASS':
+            BEGIN
+              IF GbGIDPASSINPVisible THEN BEGIN
+                GtName := '';
+                IF GtPassword <> '' THEN BEGIN
+                  GrEmployee.RESET;
+                  GrEmployee.SETCURRENTKEY(GrEmployee."Soft Terminal Password");
+                  GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",GtPassword);
+                  IF GrEmployee.FIND('-') THEN BEGIN
+                    GtName := GrEmployee.Name;
+                    IF GrSetup2."CC/Soft-Term. Direct-Save" THEN BEGIN
+                      ClockSave;
+                    END;
+                  END ELSE BEGIN
+                    GtPassword := '';
+                  END;
+                END;
+              END ELSE BEGIN
+                GtName := '';
+                GcPasswordEmplNoInp := '';
+                IF GtPassword <> '' THEN BEGIN
+                  GrEmployee.RESET;
+                  GrEmployee.SETRANGE(GrEmployee."No.",GcEmplNoEmplNoInp);
+                  GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",GtPassword);
+                  IF GrEmployee.FIND('-') THEN BEGIN
+                    GcPasswordEmplNoInp := GrEmployee."No.";
+                    IF GcEmplNoEmplNoInp = GcPasswordEmplNoInp THEN BEGIN
+                      GtName := GrEmployee.Name;
+                      IF GrSetup2."CC/Soft-Term. Direct-Save" THEN BEGIN
+                        ClockSave;
+                      END;
+                    END;
+                  END ELSE BEGIN
+                    GtPassword := '';
+                  END;
+                END;
+              END;
+              //CurrPage.GIDOK.ACTIVATE;
+            END;
+        END;
+        EXIT;
+      END;
+
+      IF PtInput = 'd' THEN BEGIN
+        CASE GcInputField OF
+          'EMPL':
+            BEGIN
+              IF STRLEN(GcEmplNoInp) > 0 THEN BEGIN
+                GcEmplNoInp := PADSTR(GcEmplNoInp,STRLEN(GcEmplNoInp) - 1);
+              END;
+            END;
+          'PASS':
+            BEGIN
+              IF STRLEN(GtPassword) > 0 THEN BEGIN
+                GtPassword := PADSTR(GtPassword,STRLEN(GtPassword) - 1);
+              END;
+            END;
+        END;
+        EXIT;
+      END;
+
+      IF PtInput = 'D' THEN BEGIN
+        CASE GcInputField OF
+          'EMPL':
+            BEGIN
+              GcEmplNoInp := '';
+            END;
+          'PASS':
+            BEGIN
+              GtPassword := '';
+            END;
+        END;
+        EXIT;
+      END;
+
+      IF (PtInput = '1') OR (PtInput = '2') OR (PtInput = '3') OR (PtInput = '4') OR (PtInput = '5') OR
+         (PtInput = '6') OR (PtInput = '7') OR (PtInput = '8') OR (PtInput = '9') OR (PtInput = '0') THEN BEGIN
+        EVALUATE(LiInput,PtInput);
+        CASE GcInputField OF
+          'EMPL':
+            BEGIN
+              IF STRLEN(GcEmplNoInp) < 20 THEN BEGIN
+                GcEmplNoInp := GcEmplNoInp + PtInput;
+              END;
+            END;
+          'PASS':
+            BEGIN
+              IF STRLEN(GtPassword) < 20 THEN BEGIN
+                GtPassword := GtPassword + PtInput;
+              END;
+            END;
+        END;
+      END;
+    END;
+
+    PROCEDURE FDCLastCollectBegin@26(PdDate@1113500000 : Date) : Boolean;
+    VAR
+      LzClockLastCollectBegin@1113500001 : Time;
+      LcRefLastCollectBegin@1113500002 : Code[1];
+      LzClockLastCollectEnd@1113500003 : Time;
+      LcRefLastCollectEnd@1113500004 : Code[1];
+    BEGIN
+      //FDCLastCollectBegin
+
+      LzClockLastCollectBegin := 0T;
+      LcRefLastCollectBegin := '';
+      LzClockLastCollectEnd := 0T;
+      LcRefLastCollectEnd := '';
+
+      GrTimeClock.RESET;
+      GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+      GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate);
+      IF GrTimeClock.FIND('-') THEN BEGIN
+        REPEAT
+          IF GrTimeClock."Order Begin Clock. Orig. COL" <> 0T THEN BEGIN
+            IF GrTimeClock."Order Begin Entry COL" = 'CS' THEN BEGIN
+              LzClockLastCollectBegin := GrTimeClock."Order Begin Clock. Orig. COL";
+              LcRefLastCollectBegin := GrTimeClock."Order Begin Ref. Orig. COL";
+            END;
+          END;
+          IF GrTimeClock."Order End Clock. Orig. COL" <> 0T THEN BEGIN
+            LzClockLastCollectEnd := GrTimeClock."Order End Clock. Orig. COL";
+            LcRefLastCollectEnd := GrTimeClock."Order End Ref. Orig. COL";
+          END;
+        UNTIL GrTimeClock.NEXT = 0;
+      END;
+      IF LzClockLastCollectBegin <> 0T THEN BEGIN
+        IF LzClockLastCollectEnd <> 0T THEN BEGIN
+          IF GuStdServices.TvTimeDiff(LzClockLastCollectBegin,
+             LcRefLastCollectBegin,LzClockLastCollectEnd,
+             LcRefLastCollectEnd) < 0 THEN BEGIN
+            MESSAGE(TgError010);
+            IF GrSetup."CC/Error Col-End Rejection" THEN BEGIN
+              EXIT(FALSE);
+            END;
+          END;
+        END ELSE BEGIN
+          MESSAGE(TgError010);
+          IF GrSetup."CC/Error Col-End Rejection" THEN BEGIN
+            EXIT(FALSE);
+          END;
+        END;
+      END;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE VerifyPassword@5(VAR Password@1113500000 : Text[20]) : Boolean;
+    BEGIN
+      EXIT(TRUE);
+
+      {XXX NAV2013
+      IF GrSetup2."GE/ST Password-Encryption" THEN BEGIN
+        GrUser.INIT;
+        GrUser."User ID" := 'TEMPRAS';
+        GrUser.VALIDATE(GrUser.Password,Password);
+        Password := GrUser.Password;
+        IF GrUser.Password = Password THEN BEGIN
+          EXIT(TRUE);
+        END;
+        EXIT(FALSE);
+      END ELSE BEGIN
+        EXIT(TRUE);
+      END;
+      }
+    END;
+
+    PROCEDURE KeyRefCheck@7(PcKeyRef@1113500001 : Code[10];PiKey@1113500002 : Integer;PdDate@1113500000 : Date;PzClock@1113500003 : Time;PcOrder@1113500004 : Code[20]) RcStatus : Code[1];
+    VAR
+      LbOrderEnd@1113500005 : Boolean;
+      LbFlag@1113500006 : Boolean;
+      LzComeClock@1113500007 : Time;
+      LcComeRef@1113500008 : Code[1];
+      LzLeaveClock@1113500009 : Time;
+      LcLeaveRef@1113500010 : Code[1];
+    BEGIN
+      //KeyRefCheck
+
+      GrKeyRef.RESET;
+      IF NOT GrKeyRef.GET(PcKeyRef,9) THEN BEGIN
+        EXIT;
+      END;
+
+      LbOrderEnd := FALSE;
+      IF (GrSetup."TP/Def. Order No. prod. End" <> '') AND
+         (GrSetup."TP/Def. Order No. prod. End" = PcOrder) THEN BEGIN
+        LbOrderEnd := TRUE;
+      END;
+
+      RcStatus := '';
+      IF GrKeyRef."Ref. auto. by Day Object" THEN BEGIN
+        IF (PiKey = 1) OR (PiKey = 2) THEN BEGIN
+          RcStatus := KeyRefCheckTarTime(GrKeyRef,PiKey,PdDate,PzClock);
+          EXIT;
+        END;
+        IF (PiKey <> 1) AND (PiKey <> 2) THEN BEGIN
+          RcStatus := KeyRefCheckTarTime1(GrKeyRef,PiKey,PdDate,PzClock);
+          EXIT;
+        END;
+      END;
+      IF (PiKey = 1) OR (PiKey = 2) THEN BEGIN
+        IF GrKeyRef."Ref. auto.Com/L.prev./follow." THEN BEGIN
+          RcStatus := KeyRefCheckComLea(PiKey,PdDate,PzClock);
+          EXIT;
+        END;
+      END;
+      IF PiKey = 4 THEN BEGIN
+        IF GrKeyRef."Ref. auto.Dept/L.prev./follow." THEN BEGIN
+          RcStatus := KeyRefCheckDept(PiKey,PdDate,PzClock);
+          EXIT;
+        END;
+      END;
+      IF PiKey = 5 THEN BEGIN
+        IF GrKeyRef."Ref. auto. Break Bef./Follow." THEN BEGIN
+          RcStatus := KeyRefCheckBreakAccess(PiKey,PdDate,PzClock);
+          EXIT;
+        END;
+      END;
+      IF PiKey = 6 THEN BEGIN
+        IF GrKeyRef."Ref. auto. Access Bef./Follow." THEN BEGIN
+          RcStatus := KeyRefCheckBreakAccess(PiKey,PdDate,PzClock);
+          EXIT;
+        END;
+      END;
+      IF (PiKey = 9) OR (PiKey = 11) OR (PiKey = 12) THEN BEGIN
+        IF GrKeyRef."Ref. auto.Dept/L.prev./follow." THEN BEGIN
+          RcStatus := KeyRefCheckDept(PiKey,PdDate,PzClock);
+          EXIT;
+        END;
+      END;
+      CASE GrKeyRef."Comp. Operator 1" OF
+        GrKeyRef."Comp. Operator 1"::smaller:
+          BEGIN
+            IF GrKeyRef."If Terminal Key 1" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 1",' ') > 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 1";
+                IF NOT KeyRefCheck1(PiKey,PdDate,PzClock,PcOrder) THEN BEGIN
+                  RcStatus := '';
+                END;
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 1" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 1",' ') > 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 1";
+                END;
+              END;
+            END;
+          END;
+        GrKeyRef."Comp. Operator 1"::"smaller/equal":
+          BEGIN
+            IF GrKeyRef."If Terminal Key 1" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 1",' ') >= 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 1";
+                IF NOT KeyRefCheck1(PiKey,PdDate,PzClock,PcOrder) THEN BEGIN
+                  RcStatus := '';
+                END;
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 1" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 1",' ') >= 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 1";
+                END;
+              END;
+            END;
+          END;
+        GrKeyRef."Comp. Operator 1"::greater:
+          BEGIN
+            IF GrKeyRef."If Terminal Key 1" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 1",' ') < 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 1";
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 1" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 1",' ') < 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 1";
+                END;
+              END;
+            END;
+          END;
+        GrKeyRef."Comp. Operator 1"::"greater/equal":
+          BEGIN
+            IF GrKeyRef."If Terminal Key 1" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 1",' ') <= 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 1";
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 1" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 1",' ') <= 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 1";
+                END;
+              END;
+            END;
+          END;
+      END;
+      CASE GrKeyRef."Comp. Operator 2" OF
+        GrKeyRef."Comp. Operator 2"::smaller:
+          BEGIN
+            IF GrKeyRef."If Terminal Key 2" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 2",' ') > 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 2";
+                IF NOT KeyRefCheck1(PiKey,PdDate,PzClock,PcOrder) THEN BEGIN
+                  RcStatus := '';
+                END;
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 2" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 2",' ') > 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 2";
+                END;
+              END;
+            END;
+          END;
+        GrKeyRef."Comp. Operator 2"::"smaller/equal":
+          BEGIN
+            IF GrKeyRef."If Terminal Key 2" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 2",' ') >= 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 2";
+                IF NOT KeyRefCheck1(PiKey,PdDate,PzClock,PcOrder) THEN BEGIN
+                  RcStatus := '';
+                END;
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 2" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 2",' ') >= 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 2";
+                END;
+              END;
+            END;
+          END;
+        GrKeyRef."Comp. Operator 2"::greater:
+          BEGIN
+            IF GrKeyRef."If Terminal Key 2" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 2",' ') < 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 2";
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 2" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 2",' ') < 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 2";
+                END;
+              END;
+            END;
+          END;
+        GrKeyRef."Comp. Operator 2"::"greater/equal":
+          BEGIN
+            IF GrKeyRef."If Terminal Key 2" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 2",' ') <= 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 2";
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 2" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 2",' ') <= 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 2";
+                END;
+              END;
+            END;
+          END;
+      END;
+      CASE GrKeyRef."Comp. Operator 3" OF
+        GrKeyRef."Comp. Operator 3"::smaller:
+          BEGIN
+            IF GrKeyRef."If Terminal Key 3" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 3",' ') > 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 3";
+                IF NOT KeyRefCheck1(PiKey,PdDate,PzClock,PcOrder) THEN BEGIN
+                  RcStatus := '';
+                END;
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 3" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 3",' ') > 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 3";
+                END;
+              END;
+            END;
+          END;
+        GrKeyRef."Comp. Operator 3"::"smaller/equal":
+          BEGIN
+            IF GrKeyRef."If Terminal Key 3" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 3",' ') >= 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 3";
+                IF NOT KeyRefCheck1(PiKey,PdDate,PzClock,PcOrder) THEN BEGIN
+                  RcStatus := '';
+                END;
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 3" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 3",' ') >= 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 3";
+                END;
+              END;
+            END;
+          END;
+        GrKeyRef."Comp. Operator 3"::greater:
+          BEGIN
+            IF GrKeyRef."If Terminal Key 3" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 3",' ') < 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 3";
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 3" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 3",' ') < 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 3";
+                END;
+              END;
+            END;
+          END;
+        GrKeyRef."Comp. Operator 3"::"greater/equal":
+          BEGIN
+            IF GrKeyRef."If Terminal Key 3" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 3",' ') <= 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 3";
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 3" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 3",' ') <= 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 3";
+                END;
+              END;
+            END;
+          END;
+      END;
+      CASE GrKeyRef."Comp. Operator 4" OF
+        GrKeyRef."Comp. Operator 4"::smaller:
+          BEGIN
+            IF GrKeyRef."If Terminal Key 4" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 4",' ') > 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 4";
+                IF NOT KeyRefCheck1(PiKey,PdDate,PzClock,PcOrder) THEN BEGIN
+                  RcStatus := '';
+                END;
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 4" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 4",' ') > 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 4";
+                END;
+              END;
+            END;
+          END;
+        GrKeyRef."Comp. Operator 4"::"smaller/equal":
+          BEGIN
+            IF GrKeyRef."If Terminal Key 4" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 4",' ') >= 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 4";
+                IF NOT KeyRefCheck1(PiKey,PdDate,PzClock,PcOrder) THEN BEGIN
+                  RcStatus := '';
+                END;
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 4" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 4",' ') >= 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 4";
+                END;
+              END;
+            END;
+          END;
+        GrKeyRef."Comp. Operator 4"::greater:
+          BEGIN
+            IF GrKeyRef."If Terminal Key 4" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 4",' ') < 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 4";
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 4" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 4",' ') < 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 4";
+                END;
+              END;
+            END;
+          END;
+        GrKeyRef."Comp. Operator 4"::"greater/equal":
+          BEGIN
+            IF GrKeyRef."If Terminal Key 4" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 4",' ') <= 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 4";
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 4" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 4",' ') <= 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 4";
+                END;
+              END;
+            END;
+          END;
+      END;
+      CASE GrKeyRef."Comp. Operator 5" OF
+        GrKeyRef."Comp. Operator 5"::smaller:
+          BEGIN
+            IF GrKeyRef."If Terminal Key 5" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 5",' ') > 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 5";
+                IF NOT KeyRefCheck1(PiKey,PdDate,PzClock,PcOrder) THEN BEGIN
+                  RcStatus := '';
+                END;
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 5" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 5",' ') > 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 5";
+                END;
+              END;
+            END;
+          END;
+        GrKeyRef."Comp. Operator 5"::"smaller/equal":
+          BEGIN
+            IF GrKeyRef."If Terminal Key 5" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 5",' ') >= 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 5";
+                IF NOT KeyRefCheck1(PiKey,PdDate,PzClock,PcOrder) THEN BEGIN
+                  RcStatus := '';
+                END;
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 5" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 5",' ') >= 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 5";
+                END;
+              END;
+            END;
+          END;
+        GrKeyRef."Comp. Operator 5"::greater:
+          BEGIN
+            IF GrKeyRef."If Terminal Key 5" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 5",' ') < 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 5";
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 5" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 5",' ') < 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 5";
+                END;
+              END;
+            END;
+          END;
+        GrKeyRef."Comp. Operator 5"::"greater/equal":
+          BEGIN
+            IF GrKeyRef."If Terminal Key 5" = PiKey THEN BEGIN
+              IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 5",' ') <= 0 THEN BEGIN
+                RcStatus := GrKeyRef."Then Reference 5";
+              END;
+            END;
+            IF LbOrderEnd THEN BEGIN
+              IF GrKeyRef."If Terminal Key 5" = 10 THEN BEGIN
+                IF GuStdServices.TvTimeDiff(PzClock,' ',GrKeyRef."Comp. Clocking 5",' ') <= 0 THEN BEGIN
+                  RcStatus := GrKeyRef."Then Reference 5";
+                END;
+              END;
+            END;
+          END;
+      END;
+    END;
+
+    PROCEDURE KeyRefCheck1@34(PiKey@1113500002 : Integer;PdDate@1113500000 : Date;PzClock@1113500003 : Time;PcOrder@1113500001 : Code[20]) : Boolean;
+    VAR
+      LbFlag@1113500004 : Boolean;
+      LzComeClock@1113500005 : Time;
+      LcComeRef@1113500006 : Code[1];
+      LzLeaveClock@1113500007 : Time;
+      LcLeaveRef@1113500008 : Code[1];
+      LiBreakDistance@1113500009 : Integer;
+    BEGIN
+      //KeyRefCheck1
+
+      LiBreakDistance := GrKeyRef."Com/Leave auto.Break Distance";
+      IF LiBreakDistance = 0 THEN BEGIN
+        LiBreakDistance := 120;
+      END;
+
+      LbFlag := TRUE;
+      CASE PiKey OF
+        1:
+          BEGIN
+            IF GrKeyRef."Com/L.auto.if Com/prev.greater" <> 0T THEN BEGIN
+              LbFlag := FALSE;
+              LzComeClock := 0T;
+              LcComeRef := '';
+              LzLeaveClock := 0T;
+              LcLeaveRef := '';
+              GrTimeClock.RESET;
+              GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+              GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate - 1);
+              IF GrTimeClock.FIND('-') THEN BEGIN
+                IF GrTimeClock."Coming Clocking Original" <> 0T THEN BEGIN
+                  IF GuStdServices.TvTimeInner(GrTimeClock."Coming Clocking Original",
+                     GrTimeClock."Coming Ref. Original",GrKeyRef."Com/L.auto.if Com/prev.greater",'',000000T,'F') THEN BEGIN
+                    LbFlag := TRUE;
+                  END;
+                END;
+                REPEAT
+                  IF GrTimeClock."Coming Clocking Original" <> 0T THEN BEGIN
+                    LzComeClock := GrTimeClock."Coming Clocking Original";
+                    LcComeRef := GrTimeClock."Coming Ref. Original";
+                  END;
+                  IF GrTimeClock."Leaving Clocking Original" <> 0T THEN BEGIN
+                    LzLeaveClock := GrTimeClock."Leaving Clocking Original";
+                    LcLeaveRef := GrTimeClock."Leaving Ref. Original";
+                  END;
+                UNTIL GrTimeClock.NEXT = 0;
+              END;
+              IF LbFlag THEN BEGIN
+                LbFlag := FALSE;
+                IF (LzComeClock <> 0T) AND (LzLeaveClock <> 0T) THEN BEGIN
+                  IF GuStdServices.TvTimeDiff(LzComeClock,LcComeRef,LzLeaveClock,LcLeaveRef) > 0 THEN BEGIN
+                    IF GuStdServices.TvTimeDiff(LzLeaveClock,LcLeaveRef,PzClock,'F') < LiBreakDistance THEN BEGIN
+                      LbFlag := TRUE;
+                    END;
+                  END;
+                END;
+              END ELSE BEGIN
+                LbFlag := FALSE;
+              END;
+            END;
+          END;
+        2:
+          BEGIN
+            IF GrKeyRef."Com/L.auto.if Com/prev.greater" <> 0T THEN BEGIN
+              LbFlag := FALSE;
+              LzComeClock := 0T;
+              LcComeRef := '';
+              LzLeaveClock := 0T;
+              LcLeaveRef := '';
+              GrTimeClock.RESET;
+              GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+              GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate - 1);
+              IF GrTimeClock.FIND('-') THEN BEGIN
+                IF GrTimeClock."Coming Clocking Original" <> 0T THEN BEGIN
+                  IF GuStdServices.TvTimeInner(GrTimeClock."Coming Clocking Original",
+                     GrTimeClock."Coming Ref. Original",GrKeyRef."Com/L.auto.if Com/prev.greater",'',000000T,'F') THEN BEGIN
+                    LbFlag := TRUE;
+                  END;
+                END;
+                REPEAT
+                  IF GrTimeClock."Coming Clocking Original" <> 0T THEN BEGIN
+                    LzComeClock := GrTimeClock."Coming Clocking Original";
+                    LcComeRef := GrTimeClock."Coming Ref. Original";
+                  END;
+                  IF GrTimeClock."Leaving Clocking Original" <> 0T THEN BEGIN
+                    LzLeaveClock := GrTimeClock."Leaving Clocking Original";
+                    LcLeaveRef := GrTimeClock."Leaving Ref. Original";
+                  END;
+                UNTIL GrTimeClock.NEXT = 0;
+              END;
+              IF LbFlag THEN BEGIN
+                LbFlag := FALSE;
+                IF (LzComeClock <> 0T) AND (LzLeaveClock <> 0T) THEN BEGIN
+                  IF GuStdServices.TvTimeDiff(LzLeaveClock,LcLeaveRef,LzComeClock,LcComeRef) > 0 THEN BEGIN
+                    LbFlag := TRUE;
+                  END;
+                END ELSE BEGIN
+                  IF (LzComeClock <> 0T) AND (LzLeaveClock = 0T) THEN BEGIN
+                    LbFlag := TRUE;
+                  END;
+                END;
+              END ELSE BEGIN
+                LbFlag := FALSE;
+              END;
+            END ELSE BEGIN
+              IF GrKeyRef."Le.to Prev.if Com/prev.greater" <> 0T THEN BEGIN
+                LbFlag := FALSE;
+                GrTimeClock.RESET;
+                GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+                GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate - 1);
+                IF GrTimeClock.FIND('-') THEN BEGIN
+                  REPEAT
+                    IF GrTimeClock."Coming Clocking Original" <> 0T THEN BEGIN
+                      IF GuStdServices.TvTimeInner(GrTimeClock."Coming Clocking Original",
+                         GrTimeClock."Coming Ref. Original",GrKeyRef."Le.to Prev.if Com/prev.greater",'',000000T,'F') THEN BEGIN
+                        LbFlag := TRUE;
+                      END;
+                    END;
+                  UNTIL GrTimeClock.NEXT = 0;
+                END;
+              END;
+            END;
+          END;
+        5:
+          BEGIN
+            GrTimeClock.RESET;
+            GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+            GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate);
+            IF GrTimeClock.FIND('-') THEN BEGIN
+              REPEAT
+                IF GrTimeClock."Coming Clocking Original" <> 0T THEN BEGIN
+                  IF GuStdServices.TvTimeDiff(GrTimeClock."Coming Clocking Original",
+                     GrTimeClock."Coming Ref. Original",PzClock,'') > 0 THEN BEGIN
+                    LbFlag := FALSE;
+                  END;
+                END;
+              UNTIL GrTimeClock.NEXT = 0;
+            END;
+          END;
+      END;
+      EXIT(LbFlag);
+    END;
+
+    PROCEDURE KeyRefCheckTarTime@67(PrKeyRef@1113500006 : Record 5056316;PiKey@1113500000 : Integer;PdDate@1113500001 : Date;PzClock@1113500002 : Time) RcStatus : Code[1];
+    VAR
+      LcDayObj@1113500003 : Code[10];
+      LiVal@1113500004 : Integer;
+      LiDiff@1113500005 : Integer;
+      LbPreDay@1113500007 : Boolean;
+      LbFollDay@1113500008 : Boolean;
+    BEGIN
+      //KeyRefCheckTarTime
+
+      LbPreDay := TRUE;
+      LbFollDay := TRUE;
+      RcStatus := '';
+      LiVal := 9999;
+      IF GrTimePlan.GET(GrEmployee."No.",PdDate) THEN BEGIN
+        IF GrTimePlan."Alternative No." <> '' THEN BEGIN
+          IF GrAlternative.GET(GrTimePlan."Alternative No.") THEN BEGIN
+            GrAlterLine.RESET;
+            GrAlterLine.SETRANGE(GrAlterLine."Alternative No.",GrAlternative."No.");
+            IF GrAlterLine.FIND('-') THEN BEGIN
+              REPEAT
+                IF GrDayObj.GET(GrAlterLine."Day Object No.") THEN BEGIN
+                  IF GrTargetObj.GET(GrDayObj."Target Object No. 1") THEN BEGIN
+                    IF (GrTargetObj."Target Begin Clocking" <> 0T) AND (GrTargetObj."Target End Clocking" <> 0T) THEN BEGIN
+                      IF PiKey = 1 THEN BEGIN
+                        LiDiff := GuStdServices.TvTimeDiff(
+                          GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",PzClock,'V');
+                        IF LiDiff >= 0 THEN BEGIN
+                          LbPreDay := FALSE;
+                        END;
+                        LiDiff := GuStdServices.TvTimeDiff(
+                          GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference",PzClock,'F');
+                        IF LiDiff <= 0 THEN BEGIN
+                          LbFollDay := FALSE;
+                        END;
+                        LiDiff := ABS(GuStdServices.TvTimeDiff(
+                          GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",PzClock,' '));
+                        IF LiDiff < LiVal THEN BEGIN
+                          LiVal := LiDiff;
+                          RcStatus := ' ';
+                        END;
+                      END;
+                      IF PiKey = 2 THEN BEGIN
+                        LiDiff := GuStdServices.TvTimeDiff(
+                          GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",PzClock,'V');
+                        IF LiDiff >= 0 THEN BEGIN
+                          LbPreDay := FALSE;
+                        END;
+                        LiDiff := GuStdServices.TvTimeDiff(
+                          GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference",PzClock,'F');
+                        IF LiDiff <= 0 THEN BEGIN
+                          LbFollDay := FALSE;
+                        END;
+                        LiDiff := ABS(GuStdServices.TvTimeDiff(
+                          GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference",PzClock,' '));
+                        IF LiDiff < LiVal THEN BEGIN
+                          LiVal := LiDiff;
+                          RcStatus := ' ';
+                        END;
+                      END;
+                    END;
+                  END;
+                END;
+              UNTIL GrAlterLine.NEXT = 0;
+            END;
+          END;
+        END ELSE BEGIN
+          LcDayObj := '';
+          IF GrTimePlan."Day Object No. - Planned" <> '' THEN BEGIN
+            LcDayObj := GrTimePlan."Day Object No. - Planned";
+          END;
+          IF GrTimePlan."Day Object No. - Processed" <> '' THEN BEGIN
+            LcDayObj := GrTimePlan."Day Object No. - Processed";
+          END;
+          IF LcDayObj <> '' THEN BEGIN
+            IF GrDayObj.GET(LcDayObj) THEN BEGIN
+              IF GrTargetObj.GET(GrDayObj."Target Object No. 1") THEN BEGIN
+                IF (GrTargetObj."Target Begin Clocking" <> 0T) AND (GrTargetObj."Target End Clocking" <> 0T) THEN BEGIN
+                  IF PiKey = 1 THEN BEGIN
+                    LiDiff := GuStdServices.TvTimeDiff(
+                      GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",PzClock,'V');
+                    IF LiDiff >= 0 THEN BEGIN
+                      LbPreDay := FALSE;
+                    END;
+                    LiDiff := GuStdServices.TvTimeDiff(
+                      GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference",PzClock,'F');
+                    IF LiDiff <= 0 THEN BEGIN
+                      LbFollDay := FALSE;
+                    END;
+                    LiDiff := ABS(GuStdServices.TvTimeDiff(
+                      GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",PzClock,' '));
+                    IF LiDiff < LiVal THEN BEGIN
+                      LiVal := LiDiff;
+                      RcStatus := ' ';
+                    END;
+                  END;
+                  IF PiKey = 2 THEN BEGIN
+                    LiDiff := GuStdServices.TvTimeDiff(
+                      GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",PzClock,'V');
+                    IF LiDiff >= 0 THEN BEGIN
+                      LbPreDay := FALSE;
+                    END;
+                    LiDiff := GuStdServices.TvTimeDiff(
+                      GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference",PzClock,'F');
+                    IF LiDiff <= 0 THEN BEGIN
+                      LbFollDay := FALSE;
+                    END;
+                    LiDiff := ABS(GuStdServices.TvTimeDiff(
+                      GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference",PzClock,' '));
+                    IF LiDiff < LiVal THEN BEGIN
+                      LiVal := LiDiff;
+                      RcStatus := ' ';
+                    END;
+                  END;
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      IF LbPreDay THEN BEGIN
+        IF GrTimePlan.GET(GrEmployee."No.",PdDate - 1) THEN BEGIN
+          IF GrTimePlan."Alternative No." <> '' THEN BEGIN
+            IF GrAlternative.GET(GrTimePlan."Alternative No.") THEN BEGIN
+              GrAlterLine.RESET;
+              GrAlterLine.SETRANGE(GrAlterLine."Alternative No.",GrAlternative."No.");
+              IF GrAlterLine.FIND('-') THEN BEGIN
+                REPEAT
+                  IF GrDayObj.GET(GrAlterLine."Day Object No.") THEN BEGIN
+                    IF GrTargetObj.GET(GrDayObj."Target Object No. 1") THEN BEGIN
+                      IF (GrTargetObj."Target Begin Clocking" <> 0T) AND (GrTargetObj."Target End Clocking" <> 0T) THEN BEGIN
+                        IF PiKey = 1 THEN BEGIN
+                          LiDiff := ABS(GuStdServices.TvTimeDiff(
+                            GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",PzClock,'F'));
+                          IF (PrKeyRef."DObj. Com/Day bef.Tolerance" = 0) OR
+                             (PrKeyRef."DObj. Com/Day bef.Tolerance" >= LiDiff) THEN BEGIN
+                            IF LiDiff < LiVal THEN BEGIN
+                              LiVal := LiDiff;
+                              RcStatus := 'V';
+                            END;
+                          END;
+                        END;
+                        IF PiKey = 2 THEN BEGIN
+                          LiDiff := GuStdServices.TvTimeDiff(
+                            GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference",PzClock,'F');
+                          IF LiDiff <= 0 THEN BEGIN
+                            LiVal := LiDiff;
+                            RcStatus := 'V';
+                          END ELSE BEGIN
+                            LiDiff := ABS(GuStdServices.TvTimeDiff(
+                              GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference",PzClock,'F'));
+                            IF (PrKeyRef."DObj. Leave/Day bef.Tolerance" = 0) OR
+                               (PrKeyRef."DObj. Leave/Day bef.Tolerance" >= LiDiff) THEN BEGIN
+                              IF LiDiff < LiVal THEN BEGIN
+                                LiVal := LiDiff;
+                                RcStatus := 'V';
+                              END;
+                            END;
+                          END;
+                        END;
+                      END;
+                    END;
+                  END;
+                UNTIL GrAlterLine.NEXT = 0;
+              END;
+            END;
+          END ELSE BEGIN
+            LcDayObj := '';
+            IF GrTimePlan."Day Object No. - Planned" <> '' THEN BEGIN
+              LcDayObj := GrTimePlan."Day Object No. - Planned";
+            END;
+            IF GrTimePlan."Day Object No. - Processed" <> '' THEN BEGIN
+              LcDayObj := GrTimePlan."Day Object No. - Processed";
+            END;
+            IF LcDayObj <> '' THEN BEGIN
+              IF GrDayObj.GET(LcDayObj) THEN BEGIN
+                IF GrTargetObj.GET(GrDayObj."Target Object No. 1") THEN BEGIN
+                  IF (GrTargetObj."Target Begin Clocking" <> 0T) AND (GrTargetObj."Target End Clocking" <> 0T) THEN BEGIN
+                    IF PiKey = 1 THEN BEGIN
+                      LiDiff := ABS(GuStdServices.TvTimeDiff(
+                        GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",PzClock,'F'));
+                      IF (PrKeyRef."DObj. Com/Day bef.Tolerance" = 0) OR
+                         (PrKeyRef."DObj. Com/Day bef.Tolerance" >= LiDiff) THEN BEGIN
+                        IF LiDiff < LiVal THEN BEGIN
+                          LiVal := LiDiff;
+                          RcStatus := 'V';
+                        END;
+                      END;
+                    END;
+                    IF PiKey = 2 THEN BEGIN
+                      LiDiff := GuStdServices.TvTimeDiff(
+                        GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference",PzClock,'F');
+                      IF LiDiff <= 0 THEN BEGIN
+                        LiVal := LiDiff;
+                        RcStatus := 'V';
+                      END ELSE BEGIN
+                        LiDiff := ABS(GuStdServices.TvTimeDiff(
+                          GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference",PzClock,'F'));
+                        IF (PrKeyRef."DObj. Leave/Day bef.Tolerance" = 0) OR
+                           (PrKeyRef."DObj. Leave/Day bef.Tolerance" >= LiDiff) THEN BEGIN
+                          IF LiDiff < LiVal THEN BEGIN
+                            LiVal := LiDiff;
+                            RcStatus := 'V';
+                          END;
+                        END;
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      IF LbFollDay THEN BEGIN
+        IF GrTimePlan.GET(GrEmployee."No.",PdDate + 1) THEN BEGIN
+          IF GrTimePlan."Alternative No." <> '' THEN BEGIN
+            IF GrAlternative.GET(GrTimePlan."Alternative No.") THEN BEGIN
+              GrAlterLine.RESET;
+              GrAlterLine.SETRANGE(GrAlterLine."Alternative No.",GrAlternative."No.");
+              IF GrAlterLine.FIND('-') THEN BEGIN
+                REPEAT
+                  IF GrDayObj.GET(GrAlterLine."Day Object No.") THEN BEGIN
+                    IF GrTargetObj.GET(GrDayObj."Target Object No. 1") THEN BEGIN
+                      IF (GrTargetObj."Target Begin Clocking" <> 0T) AND (GrTargetObj."Target End Clocking" <> 0T) THEN BEGIN
+                        IF PiKey = 1 THEN BEGIN
+                          LiDiff := GuStdServices.TvTimeDiff(
+                            GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",PzClock,'V');
+                          IF LiDiff > 0 THEN BEGIN
+                            LiVal := LiDiff;
+                            RcStatus := 'F';
+                          END ELSE BEGIN
+                            LiDiff := ABS(GuStdServices.TvTimeDiff(
+                              GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",PzClock,'V'));
+                            IF (PrKeyRef."DObj. Com/Day foll.Tolerance" = 0) OR
+                               (PrKeyRef."DObj. Com/Day foll.Tolerance" >= LiDiff) THEN BEGIN
+                              IF LiDiff < LiVal THEN BEGIN
+                                LiVal := LiDiff;
+                                RcStatus := 'F';
+                              END;
+                            END;
+                          END;
+                        END;
+                        IF PiKey = 2 THEN BEGIN
+                          LiDiff := GuStdServices.TvTimeDiff(
+                            GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",PzClock,'V');
+                          IF LiDiff >= 0 THEN BEGIN
+                            LiVal := LiDiff;
+                            RcStatus := 'F';
+                          END ELSE BEGIN
+                            LiDiff := ABS(GuStdServices.TvTimeDiff(
+                              GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference",PzClock,'V'));
+                            IF (PrKeyRef."DObj. Leave/Day foll.Tolerance" = 0) OR
+                               (PrKeyRef."DObj. Leave/Day foll.Tolerance" >= LiDiff) THEN BEGIN
+                              IF LiDiff < LiVal THEN BEGIN
+                                LiVal := LiDiff;
+                                RcStatus := 'F';
+                              END;
+                            END;
+                          END;
+                        END;
+                      END;
+                    END;
+                  END;
+                UNTIL GrAlterLine.NEXT = 0;
+              END;
+            END;
+          END ELSE BEGIN
+            LcDayObj := '';
+            IF GrTimePlan."Day Object No. - Planned" <> '' THEN BEGIN
+              LcDayObj := GrTimePlan."Day Object No. - Planned";
+            END;
+            IF GrTimePlan."Day Object No. - Processed" <> '' THEN BEGIN
+              LcDayObj := GrTimePlan."Day Object No. - Processed";
+            END;
+            IF LcDayObj <> '' THEN BEGIN
+              IF GrDayObj.GET(LcDayObj) THEN BEGIN
+                IF GrTargetObj.GET(GrDayObj."Target Object No. 1") THEN BEGIN
+                  IF (GrTargetObj."Target Begin Clocking" <> 0T) AND (GrTargetObj."Target End Clocking" <> 0T) THEN BEGIN
+                    IF PiKey = 1 THEN BEGIN
+                      LiDiff := GuStdServices.TvTimeDiff(
+                        GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",PzClock,'V');
+                      IF LiDiff > 0 THEN BEGIN
+                        LiVal := LiDiff;
+                        RcStatus := 'F';
+                      END ELSE BEGIN
+                        LiDiff := ABS(GuStdServices.TvTimeDiff(
+                          GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",PzClock,'V'));
+                        IF (PrKeyRef."DObj. Com/Day foll.Tolerance" = 0) OR
+                           (PrKeyRef."DObj. Com/Day foll.Tolerance" >= LiDiff) THEN BEGIN
+                          IF LiDiff < LiVal THEN BEGIN
+                            LiVal := LiDiff;
+                            RcStatus := 'F';
+                          END;
+                        END;
+                      END;
+                    END;
+                    IF PiKey = 2 THEN BEGIN
+                      LiDiff := GuStdServices.TvTimeDiff(
+                        GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",PzClock,'V');
+                      IF LiDiff >= 0 THEN BEGIN
+                        LiVal := LiDiff;
+                        RcStatus := 'F';
+                      END ELSE BEGIN
+                        LiDiff := ABS(GuStdServices.TvTimeDiff(
+                          GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference",PzClock,'V'));
+                        IF (PrKeyRef."DObj. Leave/Day foll.Tolerance" = 0) OR
+                           (PrKeyRef."DObj. Leave/Day foll.Tolerance" >= LiDiff) THEN BEGIN
+                          IF LiDiff < LiVal THEN BEGIN
+                            LiVal := LiDiff;
+                            RcStatus := 'F';
+                          END;
+                        END;
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      EXIT(RcStatus);
+    END;
+
+    PROCEDURE KeyRefCheckTarTime1@52(PrKeyRef@1113500000 : Record 5056316;PiKey@1113500001 : Integer;PdDate@1113500002 : Date;PzClock@1113500003 : Time) RcStatus : Code[1];
+    VAR
+      LcDayObj@1113500004 : Code[10];
+      LiDiff@1113500005 : Integer;
+    BEGIN
+      //KeyRefCheckTarTime1
+
+      RcStatus := '';
+      IF GrTimePlan.GET(GrEmployee."No.",PdDate - 1) THEN BEGIN
+        IF GrTimePlan."Alternative No." <> '' THEN BEGIN
+          IF GrAlternative.GET(GrTimePlan."Alternative No.") THEN BEGIN
+            GrAlterLine.RESET;
+            GrAlterLine.SETRANGE(GrAlterLine."Alternative No.",GrAlternative."No.");
+            IF GrAlterLine.FIND('-') THEN BEGIN
+              REPEAT
+                IF GrDayObj.GET(GrAlterLine."Day Object No.") THEN BEGIN
+                  IF GrTargetObj.GET(GrDayObj."Target Object No. 1") THEN BEGIN
+                    IF (GrTargetObj."Target End Clocking" <> 0T) AND (GrTargetObj."Target End Reference" = 'F') THEN BEGIN
+                      LiDiff := GuStdServices.TvTimeDiff(PzClock,' ',GrTargetObj."Target End Clocking",' ');
+                      IF LiDiff >= 0 THEN BEGIN
+                        RcStatus := 'V';
+                      END;
+                    END;
+                  END;
+                END;
+              UNTIL GrAlterLine.NEXT = 0;
+            END;
+          END;
+        END ELSE BEGIN
+          LcDayObj := '';
+          IF GrTimePlan."Day Object No. - Planned" <> '' THEN BEGIN
+            LcDayObj := GrTimePlan."Day Object No. - Planned";
+          END;
+          IF GrTimePlan."Day Object No. - Processed" <> '' THEN BEGIN
+            LcDayObj := GrTimePlan."Day Object No. - Processed";
+          END;
+          IF LcDayObj <> '' THEN BEGIN
+            IF GrDayObj.GET(LcDayObj) THEN BEGIN
+              IF GrTargetObj.GET(GrDayObj."Target Object No. 1") THEN BEGIN
+                IF (GrTargetObj."Target End Clocking" <> 0T) AND (GrTargetObj."Target End Reference" = 'F') THEN BEGIN
+                  LiDiff := GuStdServices.TvTimeDiff(PzClock,' ',GrTargetObj."Target End Clocking",' ');
+                  IF LiDiff >= 0 THEN BEGIN
+                    RcStatus := 'V';
+                  END;
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      IF GrTimePlan.GET(GrEmployee."No.",PdDate + 1) THEN BEGIN
+        IF GrTimePlan."Alternative No." <> '' THEN BEGIN
+          IF GrAlternative.GET(GrTimePlan."Alternative No.") THEN BEGIN
+            GrAlterLine.RESET;
+            GrAlterLine.SETRANGE(GrAlterLine."Alternative No.",GrAlternative."No.");
+            IF GrAlterLine.FIND('-') THEN BEGIN
+              REPEAT
+                IF GrDayObj.GET(GrAlterLine."Day Object No.") THEN BEGIN
+                  IF GrTargetObj.GET(GrDayObj."Target Object No. 1") THEN BEGIN
+                    IF (GrTargetObj."Target Begin Clocking" <> 0T) AND (GrTargetObj."Target Begin Reference" = 'V') THEN BEGIN
+                      LiDiff := GuStdServices.TvTimeDiff(GrTargetObj."Target Begin Clocking",' ',PzClock,' ');
+                      IF LiDiff >= 0 THEN BEGIN
+                        RcStatus := 'F';
+                      END;
+                    END;
+                  END;
+                END;
+              UNTIL GrAlterLine.NEXT = 0;
+            END;
+          END;
+        END ELSE BEGIN
+          LcDayObj := '';
+          IF GrTimePlan."Day Object No. - Planned" <> '' THEN BEGIN
+            LcDayObj := GrTimePlan."Day Object No. - Planned";
+          END;
+          IF GrTimePlan."Day Object No. - Processed" <> '' THEN BEGIN
+            LcDayObj := GrTimePlan."Day Object No. - Processed";
+          END;
+          IF LcDayObj <> '' THEN BEGIN
+            IF GrDayObj.GET(LcDayObj) THEN BEGIN
+              IF GrTargetObj.GET(GrDayObj."Target Object No. 1") THEN BEGIN
+                IF (GrTargetObj."Target Begin Clocking" <> 0T) AND (GrTargetObj."Target Begin Reference" = 'V') THEN BEGIN
+                  LiDiff := GuStdServices.TvTimeDiff(GrTargetObj."Target Begin Clocking",' ',PzClock,' ');
+                  IF LiDiff >= 0 THEN BEGIN
+                    RcStatus := 'F';
+                  END;
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      EXIT(RcStatus);
+    END;
+
+    PROCEDURE KeyRefCheckComLea@35(PiKey@1113500000 : Integer;PdDate@1113500001 : Date;PzClock@1113500002 : Time) RcStatus : Code[1];
+    VAR
+      LbPreDay@1113500003 : Boolean;
+      LbFollDay@1113500004 : Boolean;
+      LzComLeaLimitPreDay@1113500005 : Time;
+      LzComLeaLimitFollDay@1113500006 : Time;
+      LzComeClock@1113500007 : Time;
+      LcComeRef@1113500008 : Code[1];
+      LzLeaveClock@1113500009 : Time;
+      LcLeaveRef@1113500010 : Code[1];
+    BEGIN
+      //KeyRefCheckComLea
+
+      RcStatus := '';
+      LbPreDay := FALSE;
+      LbFollDay := FALSE;
+
+      LzComLeaLimitPreDay := GrKeyRef."Ref. Com/Leav.Prev.Day Limit";
+      IF LzComLeaLimitPreDay = 0T THEN BEGIN
+        LzComLeaLimitPreDay := 180000T;
+      END;
+      LzComLeaLimitFollDay := GrKeyRef."Ref. Com/Leav.Follow.Day Limit";
+      IF LzComLeaLimitFollDay = 0T THEN BEGIN
+        LzComLeaLimitFollDay := 060000T;
+      END;
+
+      IF PiKey = 1 THEN BEGIN
+        IF GuStdServices.TvTimeDiff(230000T,' ',PzClock,' ') >= 0 THEN BEGIN
+          RcStatus := 'F';
+          EXIT(RcStatus);
+        END ELSE BEGIN
+          IF GuStdServices.TvTimeDiff(LzComLeaLimitPreDay,' ',PzClock,' ') >= 0 THEN BEGIN
+            LzComeClock := 0T;
+            LcComeRef := '';
+            GrTimeClock.RESET;
+            GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+            GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate);
+            IF GrTimeClock.FIND('-') THEN BEGIN
+              REPEAT
+                IF GrTimeClock."Coming Clocking Original" <> 0T THEN BEGIN
+                  LzComeClock := GrTimeClock."Coming Clocking Original";
+                  LcComeRef := GrTimeClock."Coming Ref. Original";
+                END;
+              UNTIL GrTimeClock.NEXT = 0;
+            END;
+            IF (LzComeClock <> 0T) AND (LcComeRef <> 'V') THEN BEGIN
+              EXIT(RcStatus);
+            END ELSE BEGIN
+              RcStatus := 'F';
+              EXIT(RcStatus);
+            END;
+          END;
+        END;
+      END;
+      IF PiKey = 2 THEN BEGIN
+        IF GuStdServices.TvTimeDiff(PzClock,' ',LzComLeaLimitFollDay,' ') >= 0 THEN BEGIN
+          LzComeClock := 0T;
+          LcComeRef := '';
+          GrTimeClock.RESET;
+          GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+          GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate);
+          IF GrTimeClock.FIND('-') THEN BEGIN
+            REPEAT
+              IF GrTimeClock."Coming Clocking Original" <> 0T THEN BEGIN
+                LzComeClock := GrTimeClock."Coming Clocking Original";
+                LcComeRef := GrTimeClock."Coming Ref. Original";
+              END;
+            UNTIL GrTimeClock.NEXT = 0;
+          END;
+          IF (LzComeClock <> 0T) AND (LcComeRef <> 'V') THEN BEGIN
+            EXIT(RcStatus);
+          END;
+          LzComeClock := 0T;
+          LcComeRef := '';
+          LzLeaveClock := 0T;
+          LcLeaveRef := '';
+          GrTimeClock.RESET;
+          GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+          GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate - 1);
+          IF GrTimeClock.FIND('-') THEN BEGIN
+            REPEAT
+              IF GrTimeClock."Coming Clocking Original" <> 0T THEN BEGIN
+                LzComeClock := GrTimeClock."Coming Clocking Original";
+                LcComeRef := GrTimeClock."Coming Ref. Original";
+              END;
+              IF GrTimeClock."Leaving Clocking Original" <> 0T THEN BEGIN
+                LzLeaveClock := GrTimeClock."Leaving Clocking Original";
+                LcLeaveRef := GrTimeClock."Leaving Ref. Original";
+              END;
+            UNTIL GrTimeClock.NEXT = 0;
+          END;
+          IF (LzComeClock <> 0T) AND (LzLeaveClock = 0T) THEN BEGIN
+            RcStatus := 'V';
+            EXIT(RcStatus);
+          END;
+          IF (LzComeClock <> 0T) AND (LzLeaveClock <> 0T) THEN BEGIN
+            IF GuStdServices.TvTimeDiff(LzComeClock,LcComeRef,LzLeaveClock,LcLeaveRef) < 0 THEN BEGIN
+              RcStatus := 'V';
+              EXIT(RcStatus);
+            END;
+          END;
+        END ELSE BEGIN
+          GrTimeClock.RESET;
+          GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+          GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate + 1);
+          IF GrTimeClock.FIND('-') THEN BEGIN
+            IF GrTimeClock."Coming Clocking Original" <> 0T THEN BEGIN
+              IF GuStdServices.TvTimeDiff(GrTimeClock."Coming Clocking Original",
+                 GrTimeClock."Coming Ref. Original",PzClock,'V') >= 0 THEN BEGIN
+                RcStatus := 'F';
+                EXIT(RcStatus);
+              END;
+            END;
+          END;
+        END;
+      END;
+
+      EXIT(RcStatus);
+    END;
+
+    PROCEDURE KeyRefCheckDept@58(PiKey@1113500000 : Integer;PdDate@1113500001 : Date;PzClock@1113500002 : Time) RcStatus : Code[1];
+    VAR
+      LbPreDay@1113500003 : Boolean;
+      LbFollDay@1113500004 : Boolean;
+      LzDeptLimitPreDay@1113500005 : Time;
+      LzDeptLimitFollDay@1113500006 : Time;
+      LzComeClock@1113500007 : Time;
+      LcComeRef@1113500008 : Code[1];
+      LzLeaveClock@1113500009 : Time;
+      LcLeaveRef@1113500010 : Code[1];
+    BEGIN
+      //KeyRefCheckDept
+
+      RcStatus := '';
+      LbPreDay := FALSE;
+      LbFollDay := FALSE;
+
+      LzDeptLimitPreDay := GrKeyRef."Ref. Dept.Prev.Day Limit";
+      IF LzDeptLimitPreDay = 0T THEN BEGIN
+        LzDeptLimitPreDay := 200000T;
+      END;
+      LzDeptLimitFollDay := GrKeyRef."Ref. Dept.Follow.Day Limit";
+      IF LzDeptLimitFollDay = 0T THEN BEGIN
+        LzDeptLimitFollDay := 060000T;
+      END;
+
+      IF GuStdServices.TvTimeDiff(PzClock,' ',LzDeptLimitFollDay,' ') >= 0 THEN BEGIN
+        LzComeClock := 0T;
+        LcComeRef := '';
+        LzLeaveClock := 0T;
+        LcLeaveRef := '';
+        GrTimeClock.RESET;
+        GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+        GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate - 1);
+        IF GrTimeClock.FIND('-') THEN BEGIN
+          REPEAT
+            IF GrTimeClock."Coming Clocking Original" <> 0T THEN BEGIN
+              LzComeClock := GrTimeClock."Coming Clocking Original";
+              LcComeRef := GrTimeClock."Coming Ref. Original";
+            END;
+            IF GrTimeClock."Leaving Clocking Original" <> 0T THEN BEGIN
+              LzLeaveClock := GrTimeClock."Leaving Clocking Original";
+              LcLeaveRef := GrTimeClock."Leaving Ref. Original";
+            END;
+          UNTIL GrTimeClock.NEXT = 0;
+        END;
+        IF LzComeClock <> 0T THEN BEGIN
+          IF GuStdServices.TvTimeDiff(LzComeClock,LcComeRef,PzClock,'F') < 0 THEN BEGIN
+            LbFollDay := TRUE;
+          END;
+        END;
+        IF LzLeaveClock <> 0T THEN BEGIN
+          IF GuStdServices.TvTimeDiff(LzLeaveClock,LcLeaveRef,PzClock,'F') < 0 THEN BEGIN
+            LbFollDay := TRUE;
+          END;
+        END;
+        IF (LzComeClock <> 0T) AND (LzLeaveClock = 0T) THEN BEGIN
+          LbFollDay := TRUE;
+        END;
+        IF (LzComeClock <> 0T) AND (LzLeaveClock <> 0T) THEN BEGIN
+          IF GuStdServices.TvTimeDiff(LzComeClock,LcComeRef,LzLeaveClock,LcLeaveRef) < 0 THEN BEGIN
+            LbFollDay := TRUE;
+          END;
+        END;
+        IF LbFollDay THEN BEGIN
+          LzComeClock := 0T;
+          LcComeRef := '';
+          LzLeaveClock := 0T;
+          LcLeaveRef := '';
+          GrTimeClock.RESET;
+          GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+          GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate);
+          IF GrTimeClock.FIND('-') THEN BEGIN
+            IF GrTimeClock."Coming Clocking Original" <> 0T THEN BEGIN
+              LzComeClock := GrTimeClock."Coming Clocking Original";
+              LcComeRef := GrTimeClock."Coming Ref. Original";
+            END;
+            IF GrTimeClock."Leaving Clocking Original" <> 0T THEN BEGIN
+              LzLeaveClock := GrTimeClock."Leaving Clocking Original";
+              LcLeaveRef := GrTimeClock."Leaving Ref. Original";
+            END;
+          END;
+          IF LzComeClock <> 0T THEN BEGIN
+            IF GuStdServices.TvTimeDiff(LzComeClock,LcComeRef,PzClock,' ') >= 0 THEN BEGIN
+              LbFollDay := FALSE;
+            END;
+          END;
+          IF LzLeaveClock <> 0T THEN BEGIN
+            IF GuStdServices.TvTimeDiff(LzLeaveClock,LcLeaveRef,PzClock,' ') >= 0 THEN BEGIN
+              LbFollDay := FALSE;
+            END;
+          END;
+        END;
+        IF LbFollDay THEN BEGIN
+          RcStatus := 'V';
+        END;
+      END;
+
+      IF NOT LbFollDay THEN BEGIN
+        IF GuStdServices.TvTimeDiff(LzDeptLimitPreDay,' ',PzClock,' ') >= 0 THEN BEGIN
+          LzComeClock := 0T;
+          LcComeRef := '';
+          LzLeaveClock := 0T;
+          LcLeaveRef := '';
+          GrTimeClock.RESET;
+          GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+          GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate + 1);
+          IF GrTimeClock.FIND('-') THEN BEGIN
+            IF GrTimeClock."Coming Clocking Original" <> 0T THEN BEGIN
+              LzComeClock := GrTimeClock."Coming Clocking Original";
+              LcComeRef := GrTimeClock."Coming Ref. Original";
+            END;
+            IF GrTimeClock."Leaving Clocking Original" <> 0T THEN BEGIN
+              LzLeaveClock := GrTimeClock."Leaving Clocking Original";
+              LcLeaveRef := GrTimeClock."Leaving Ref. Original";
+            END;
+          END;
+          IF LzComeClock <> 0T THEN BEGIN
+            IF GuStdServices.TvTimeDiff(LzComeClock,LcComeRef,PzClock,'V') >= 0 THEN BEGIN
+              LbPreDay := TRUE;
+            END;
+          END;
+          IF LzLeaveClock <> 0T THEN BEGIN
+            IF GuStdServices.TvTimeDiff(LzLeaveClock,LcLeaveRef,PzClock,'V') >= 0 THEN BEGIN
+              LbPreDay := TRUE;
+            END;
+          END;
+          IF LbPreDay THEN BEGIN
+            RcStatus := 'F';
+          END;
+        END;
+      END;
+
+      EXIT(RcStatus);
+    END;
+
+    PROCEDURE KeyRefCheckBreakAccess@25(PiKey@1113500000 : Integer;PdDate@1113500001 : Date;PzClock@1113500002 : Time) RcStatus : Code[1];
+    VAR
+      LiDiff@1113500003 : Integer;
+      LbPreDay@1113500004 : Boolean;
+      LbFollDay@1113500005 : Boolean;
+      LbFollDayPrio@1113500006 : Boolean;
+      LzBreakLimitPreDay@1113500007 : Time;
+      LzBreakLimitFollDay@1113500008 : Time;
+      LzComeClock@1113500009 : Time;
+      LcComeRef@1113500010 : Code[1];
+      LzLeaveClock@1113500011 : Time;
+      LcLeaveRef@1113500012 : Code[1];
+    BEGIN
+      //KeyRefCheckBreakAccess
+
+      RcStatus := '';
+      LbPreDay := FALSE;
+      LbFollDay := FALSE;
+      LbFollDayPrio := FALSE;
+
+      LzBreakLimitPreDay := GrKeyRef."Ref. Break Prev. Day Limit";
+      IF LzBreakLimitPreDay = 0T THEN BEGIN
+        LzBreakLimitPreDay := 200000T;
+      END;
+      LzBreakLimitFollDay := GrKeyRef."Ref. Break Follow. Day Limit";
+      IF LzBreakLimitFollDay = 0T THEN BEGIN
+        LzBreakLimitFollDay := 060000T;
+      END;
+
+      IF GuStdServices.TvTimeDiff(PzClock,' ',LzBreakLimitFollDay,' ') >= 0 THEN BEGIN
+        LzComeClock := 0T;
+        LcComeRef := '';
+        LzLeaveClock := 0T;
+        LcLeaveRef := '';
+        GrTimeClock.RESET;
+        GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+        GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate - 1);
+        IF GrTimeClock.FIND('-') THEN BEGIN
+          REPEAT
+            IF (GrTimeClock."Coming Clocking Original" <> 0T) AND
+               (GrTimeClock."Coming Source" <> GrTimeClock."Coming Source"::"Deleted Clocking") THEN BEGIN
+              LzComeClock := GrTimeClock."Coming Clocking Original";
+              LcComeRef := GrTimeClock."Coming Ref. Original";
+            END;
+            IF (GrTimeClock."Leaving Clocking Original" <> 0T) AND
+               (GrTimeClock."Leaving Source" <> GrTimeClock."Leaving Source"::"Deleted Clocking") THEN BEGIN
+              LzLeaveClock := GrTimeClock."Leaving Clocking Original";
+              LcLeaveRef := GrTimeClock."Leaving Ref. Original";
+            END;
+          UNTIL GrTimeClock.NEXT = 0;
+        END;
+        IF (LzComeClock <> 0T) AND (LzLeaveClock = 0T) THEN BEGIN
+          LbFollDay := TRUE;
+        END;
+        IF (LzComeClock <> 0T) AND (LzLeaveClock <> 0T) THEN BEGIN
+          IF GuStdServices.TvTimeDiff(LzComeClock,LcComeRef,LzLeaveClock,LcLeaveRef) < 0 THEN BEGIN
+            LbFollDay := TRUE;
+          END;
+        END;
+        IF LzComeClock <> 0T THEN BEGIN
+          LiDiff := GuStdServices.TvTimeDiff(PzClock,'F',LzComeClock,LcComeRef);
+          IF LiDiff >= (GrKeyRef."Ref. Break Follow. Round/Min" * (-1)) THEN BEGIN
+            LbFollDay := TRUE;
+          END;
+        END;
+        IF LzLeaveClock <> 0T THEN BEGIN
+          LiDiff := GuStdServices.TvTimeDiff(PzClock,'F',LzLeaveClock,LcLeaveRef);
+          IF LiDiff >= (GrKeyRef."Ref. Break Follow. Round/Min" * (-1)) THEN BEGIN
+            LbFollDayPrio := TRUE;
+          END;
+        END;
+        IF (LbFollDay = TRUE) AND (LbFollDayPrio = FALSE) THEN BEGIN
+          LzComeClock := 0T;
+          LcComeRef := '';
+          LzLeaveClock := 0T;
+          LcLeaveRef := '';
+          GrTimeClock.RESET;
+          GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+          GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate);
+          IF GrTimeClock.FIND('-') THEN BEGIN
+            IF (GrTimeClock."Coming Clocking Original" <> 0T) AND
+               (GrTimeClock."Coming Source" <> GrTimeClock."Coming Source"::"Deleted Clocking") THEN BEGIN
+              LzComeClock := GrTimeClock."Coming Clocking Original";
+              LcComeRef := GrTimeClock."Coming Ref. Original";
+            END;
+            IF (GrTimeClock."Leaving Clocking Original" <> 0T) AND
+               (GrTimeClock."Leaving Source" <> GrTimeClock."Leaving Source"::"Deleted Clocking") THEN BEGIN
+              LzLeaveClock := GrTimeClock."Leaving Clocking Original";
+              LcLeaveRef := GrTimeClock."Leaving Ref. Original";
+            END;
+          END;
+          IF LzComeClock <> 0T THEN BEGIN
+            IF GuStdServices.TvTimeDiff(LzComeClock,LcComeRef,PzClock,' ') >= 0 THEN BEGIN
+              LbFollDay := FALSE;
+            END;
+          END;
+          IF LzLeaveClock <> 0T THEN BEGIN
+            IF GuStdServices.TvTimeDiff(LzLeaveClock,LcLeaveRef,PzClock,' ') >= 0 THEN BEGIN
+              LbFollDay := FALSE;
+            END;
+          END;
+        END;
+        IF (LbFollDay = TRUE) OR (LbFollDayPrio = TRUE) THEN BEGIN
+          RcStatus := 'V';
+        END;
+      END;
+
+      IF NOT LbFollDay THEN BEGIN
+        IF GuStdServices.TvTimeDiff(LzBreakLimitPreDay,' ',PzClock,' ') >= 0 THEN BEGIN
+          LzComeClock := 0T;
+          LcComeRef := '';
+          LzLeaveClock := 0T;
+          LcLeaveRef := '';
+          GrTimeClock.RESET;
+          GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+          GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate + 1);
+          IF GrTimeClock.FIND('-') THEN BEGIN
+            IF (GrTimeClock."Coming Clocking Original" <> 0T) AND
+               (GrTimeClock."Coming Source" <> GrTimeClock."Coming Source"::"Deleted Clocking") THEN BEGIN
+              LzComeClock := GrTimeClock."Coming Clocking Original";
+              LcComeRef := GrTimeClock."Coming Ref. Original";
+            END;
+            IF (GrTimeClock."Leaving Clocking Original" <> 0T) AND
+               (GrTimeClock."Leaving Source" <> GrTimeClock."Leaving Source"::"Deleted Clocking") THEN BEGIN
+              LzLeaveClock := GrTimeClock."Leaving Clocking Original";
+              LcLeaveRef := GrTimeClock."Leaving Ref. Original";
+            END;
+          END;
+          IF LzComeClock <> 0T THEN BEGIN
+            IF GuStdServices.TvTimeDiff(LzComeClock,LcComeRef,PzClock,'V') >= 0 THEN BEGIN
+              LbPreDay := TRUE;
+            END;
+          END;
+          IF LzLeaveClock <> 0T THEN BEGIN
+            IF GuStdServices.TvTimeDiff(LzLeaveClock,LcLeaveRef,PzClock,'V') >= 0 THEN BEGIN
+              LbPreDay := TRUE;
+            END;
+          END;
+          IF LbPreDay THEN BEGIN
+            RcStatus := 'F';
+          END;
+        END;
+      END;
+
+      EXIT(RcStatus);
+    END;
+
+    PROCEDURE KeyRefNightshift@59(PbKeyRefCheck@1113500000 : Boolean;PdDate@1113500001 : Date) : Boolean;
+    BEGIN
+      //KeyRefNightshift
+
+      IF GrKeyRef."Coming-Limit for Nightshift" = 0T THEN BEGIN
+        IF PbKeyRefCheck THEN BEGIN
+          EXIT(TRUE);
+        END ELSE BEGIN
+          EXIT(FALSE);
+        END;
+      END;
+
+      GrTimeClock.RESET;
+      GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+      GrTimeClock.SETRANGE(GrTimeClock."Current Date",PdDate - 1);
+      IF GrTimeClock.FIND('-') THEN BEGIN
+        IF (GrTimeClock."Coming Clocking Original" <> 0T) AND
+           (GrTimeClock."Coming Source" <> GrTimeClock."Coming Source"::"Deleted Clocking") THEN BEGIN
+          IF GuStdServices.TvTimeDiff(GrKeyRef."Coming-Limit for Nightshift",'',
+             GrTimeClock."Coming Clocking Original",GrTimeClock."Coming Ref. Original") >= 0 THEN BEGIN
+            EXIT(TRUE);
+          END;
+        END;
+      END;
+      EXIT(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,220 @@
+OBJECT Page 193 Incoming Doc. Attach. FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.06.23;
+    Time=15:43:02;
+    Version List=NAVW114.22,KVS14.35;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Eingehende Belegdateien;
+               ENU=Incoming Document Files];
+    SourceTable=Table137;
+    PageType=ListPart;
+    SourceTableTemporary=Yes;
+    OnAfterGetRecord=BEGIN
+                       StyleExpressionTxt := GetStyleTxt;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 7       ;    ;ActionContainer;
+                      CaptionML=[DEU=Aktionen;
+                                 ENU=Actions];
+                      ActionContainerType=ActionItems }
+      { 6       ;1   ;Action    ;
+                      Name=Export;
+                      CaptionML=[DEU=Datei anzeigen;
+                                 ENU=View File];
+                      ToolTipML=[DEU=Zeigen Sie die Datei an, die dem eingehenden Belegdatensatz angefÅgt ist.;
+                                 ENU=View the file that is attached to the incoming document record.];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=FALSE;
+                      Image=Document;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 NameDrillDown;
+                               END;
+                                }
+      { 8       ;1   ;Action    ;
+                      Name=ImportNew;
+                      CaptionML=[DEU=Datei anhÑngen;
+                                 ENU=Attach File];
+                      ToolTipML=[DEU=Ordnen Sie eine Datei einem eingehenden Beleg zu.;
+                                 ENU=Attach a file to the incoming document record.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Attach;
+                      OnAction=VAR
+                                 IncomingDocumentAttachment@1000 : Record 133;
+                                 IncomingDocument@1001 : Record 130;
+                               BEGIN
+                                 IncomingDocumentAttachment.SETRANGE("Incoming Document Entry No.","Incoming Document Entry No.");
+                                 IF GlobalRecordID.TABLENO <> 0 THEN
+                                   MainRecordRef := GlobalRecordID.GETRECORD;
+                                 IncomingDocumentAttachment.SetFiltersFromMainRecord(MainRecordRef,IncomingDocumentAttachment);
+
+                                 // check MainRecordRef is initialized
+                                 IF MainRecordRef.NUMBER <> 0 THEN
+                                   IF NOT MainRecordRef.GET(MainRecordRef.RECORDID) THEN
+                                     ERROR(CreateMainDocumentFirstErr);
+
+                                 IF IncomingDocumentAttachment.Import THEN
+                                   IF IncomingDocument.GET(IncomingDocumentAttachment."Incoming Document Entry No.") THEN
+                                     LoadDataFromIncomingDocument(IncomingDocument);
+                               END;
+                                }
+      { 10      ;1   ;Action    ;
+                      Name=IncomingDoc;
+                      CaptionML=[DEU=Eingehender Beleg;
+                                 ENU=Incoming Document];
+                      ToolTipML=[DEU=Zeigt den eingehenden Belegdatensatz an, der mit dem Posten oder Beleg verknÅpft ist, oder ermîglicht dessen Erstellung.;
+                                 ENU=View or create an incoming document record that is linked to the entry or document.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Document;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 IncomingDocument@1000 : Record 130;
+                               BEGIN
+                                 IF NOT IncomingDocument.GET("Incoming Document Entry No.") THEN
+                                   EXIT;
+                                 PAGE.RUNMODAL(PAGE::"Incoming Document",IncomingDocument);
+
+                                 IF IncomingDocument.GET(IncomingDocument."Entry No.") THEN
+                                   LoadDataFromIncomingDocument(IncomingDocument);
+                               END;
+                                }
+      { 60000   ;1   ;Action    ;
+                      Name=KWP Import;
+                      CaptionML=DEU=KWP Import;
+                      Image=Import;
+                      OnAction=VAR
+                                 KWPImp@60000 : Codeunit 50081;
+                               BEGIN
+                                 KWPImp.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                IndentationColumnName=Indentation;
+                IndentationControls=Name;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der angehÑngten Datei an.;
+                           ENU=Specifies the name of the attached file.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name;
+                StyleExpr=StyleExpressionTxt;
+                OnDrillDown=BEGIN
+                              NameDrillDown;
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der angehÑngten Datei an.;
+                           ENU=Specifies the type of the attached file.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die eingehende Belegzeile erstellt wurde.;
+                           ENU=Specifies when the incoming document line was created.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Created Date-Time";
+                Visible=FALSE;
+                ImplicitType=DateTime }
+
+  }
+  CODE
+  {
+    VAR
+      MainRecordRef@1000 : RecordRef;
+      GlobalRecordID@1003 : RecordID;
+      StyleExpressionTxt@1001 : Text;
+      CreateMainDocumentFirstErr@1002 : TextConst 'DEU=Sie mÅssen ein beliebiges Feld ausfÅllen, um einen Hauptdatensatz zu erstellen, bevor Sie versuchen, ein Dokument anzufÅgen. Aktualisieren Sie die Seite, und versuchen Sie es erneut.;ENU=You must fill in any field to create a main record before you try to attach a document. Refresh the page and try again.';
+
+    [External]
+    PROCEDURE LoadDataFromRecord@3(MainRecordVariant@1003 : Variant);
+    VAR
+      IncomingDocument@1000 : Record 130;
+      DataTypeManagement@1002 : Codeunit 701;
+    BEGIN
+      IF NOT DataTypeManagement.GetRecordRef(MainRecordVariant,MainRecordRef) THEN
+        EXIT;
+
+      DELETEALL;
+
+      IF NOT MainRecordRef.GET(MainRecordRef.RECORDID) THEN
+        EXIT;
+
+      IF GetIncomingDocumentRecord(MainRecordVariant,IncomingDocument) THEN
+        InsertFromIncomingDocument(IncomingDocument,Rec);
+
+      OnAfterLoadDataFromRecord(MainRecordRef);
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    [External]
+    PROCEDURE SetCurrentRecordID@6(NewRecordID@1003 : RecordID);
+    BEGIN
+      IF GlobalRecordID = NewRecordID THEN
+        EXIT;
+
+      GlobalRecordID := NewRecordID;
+    END;
+
+    [External]
+    PROCEDURE LoadDataFromIncomingDocument@38(IncomingDocument@1000 : Record 130);
+    BEGIN
+      DELETEALL;
+      InsertFromIncomingDocument(IncomingDocument,Rec);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    [External]
+    PROCEDURE GetIncomingDocumentRecord@10(MainRecordVariant@1000 : Variant;VAR IncomingDocument@1001 : Record 130) : Boolean;
+    VAR
+      DataTypeManagement@1003 : Codeunit 701;
+    BEGIN
+      IF NOT DataTypeManagement.GetRecordRef(MainRecordVariant,MainRecordRef) THEN
+        EXIT(FALSE);
+
+      IF MainRecordRef.NUMBER = DATABASE::"Incoming Document" THEN BEGIN
+        IncomingDocument.COPY(MainRecordVariant);
+        EXIT(TRUE);
+      END;
+
+      EXIT(GetIncomingDocumentRecordFromRecordRef(IncomingDocument,MainRecordRef));
+    END;
+
+    LOCAL PROCEDURE GetIncomingDocumentRecordFromRecordRef@2(VAR IncomingDocument@1001 : Record 130;MainRecordRef@1000 : RecordRef) : Boolean;
+    BEGIN
+      IF IncomingDocument.FindFromIncomingDocumentEntryNo(MainRecordRef,IncomingDocument) THEN
+        EXIT(TRUE);
+      IF IncomingDocument.FindByDocumentNoAndPostingDate(MainRecordRef,IncomingDocument) THEN
+        EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterLoadDataFromRecord@1(VAR MainRecordRef@1000 : RecordRef);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

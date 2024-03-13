@@ -1,0 +1,151 @@
+OBJECT XMLport 50006 Datev Job Time Import
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    Direction=Import;
+    OnPreXMLport=BEGIN
+                   rJobTimeJnlLine.SETRANGE("Journal Template Name",TemplateName);
+                   rJobTimeJnlLine.SETRANGE("Journal Batch Name",BatchName);
+                   IF rJobTimeJnlLine.FINDLAST THEN
+                     iNextLineNo := rJobTimeJnlLine."Line No." + 10000
+                   ELSE
+                     iNextLineNo := 10000;
+                 END;
+
+    OnPostXMLport=BEGIN
+                    MESSAGE(SuccessNoOfLinesImportedMsg,i);
+                  END;
+
+    Format=Variable Text;
+    FieldDelimiter=none;
+    FieldSeparator=[;];
+    UseRequestPage=No;
+  }
+  ELEMENTS
+  {
+    { [{7EFEC365-98C1-4F69-B4BD-E0EF5679F830}];  ;Root                ;Element ;Text     }
+
+    { [{B5E6A369-121A-4107-BB69-628FE77E8CDE}];1 ;JobTimeJnlLine      ;Element ;Table   ;
+                                                  SourceTable=Table5025850;
+                                                  Import::OnAfterInitRecord=BEGIN
+                                                                              i := i + 1;
+                                                                              IF i <= 5 THEN
+                                                                                currXMLport.SKIP;
+                                                                            END;
+
+                                                  Import::OnBeforeInsertRecord=BEGIN
+                                                                                 "Job-Time Journal Line"."Journal Template Name" := TemplateName;
+                                                                                 "Job-Time Journal Line"."Journal Batch Name" := BatchName;
+                                                                                 "Job-Time Journal Line"."Line No." := iNextLineNo;
+                                                                                 iNextLineNo += 10000;
+                                                                               END;
+                                                                                }
+
+    { [{239C134B-DD95-4133-B1AA-44A8FE0C96A2}];2 ;tResource           ;Element ;Text    ;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  "Job-Time Journal Line".VALIDATE("Resource No.",tResource);
+                                                                                END;
+                                                                                 }
+
+    { [{92D016E2-F5D9-49A5-83E1-64DA165F8A00}];2 ;tPostingDate        ;Element ;Text    ;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  EVALUATE("Job-Time Journal Line"."Posting Date",tPostingDate);
+                                                                                  "Job-Time Journal Line".VALIDATE("Posting Date");
+                                                                                END;
+                                                                                 }
+
+    { [{624CACFE-96C0-4301-B646-9747654671E6}];2 ;tWorkPackage        ;Element ;Text    ;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  "Job-Time Journal Line".VALIDATE("Work Package Code",MapWorkPackage(tWorkPackage));
+                                                                                END;
+                                                                                 }
+
+    { [{4166840A-A80E-4D62-A491-1A344679D2A4}];2 ;tDim1               ;Element ;Text    ;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF tDim1 <> '' THEN
+                                                                                    "Job-Time Journal Line".VALIDATE("Shortcut Dimension 1 Code",tDim1);
+                                                                                END;
+                                                                                 }
+
+    { [{F7ED6D63-5E72-4F75-A58B-0DA89DDB794D}];2 ;tDim2               ;Element ;Text    ;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  "Job-Time Journal Line".VALIDATE("Shortcut Dimension 2 Code",tDim2);
+                                                                                END;
+                                                                                 }
+
+    { [{EC9E7DEE-14AF-402E-A7ED-45A1AD39D5D8}];2 ;tJobNo              ;Element ;Text    ;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  "Job-Time Journal Line".VALIDATE("Job No.",tJobNo);
+                                                                                  IF tDim1 <> '' THEN
+                                                                                    "Job-Time Journal Line".VALIDATE("Shortcut Dimension 1 Code",tDim1);
+                                                                                END;
+                                                                                 }
+
+    { [{AF6FDB33-433C-47C6-9F47-97D6DD17BF2A}];2 ;tQty                ;Element ;Text    ;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  EVALUATE("Job-Time Journal Line".Quantity,tQty);
+                                                                                  "Job-Time Journal Line".VALIDATE(Quantity);
+                                                                                END;
+                                                                                 }
+
+    { [{4258646B-9A83-4377-8AD6-5F427F369248}];2 ;tAmt                ;Element ;Text     }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      rJobTimeJnlLine@60000 : Record 5025850;
+      iNextLineNo@60009 : Integer;
+      TemplateName@60010 : Code[20];
+      BatchName@60011 : Code[20];
+      i@60001 : Integer;
+      SuccessNoOfLinesImportedMsg@60002 : TextConst 'DEU=Es wurden %1 Zeilen importiert.;ENU=%1 Lines imported.';
+
+    LOCAL PROCEDURE MapWorkPackage@60001(Code2Map@60000 : Code[20]) : Code[20];
+    VAR
+      AssAttrib@60001 : Record 50006;
+    BEGIN
+      AssAttrib.SETRANGE("Table No.",DATABASE::"Work Package");
+      AssAttrib.SETRANGE(Code,Code2Map);
+      IF AssAttrib.FINDFIRST THEN
+        EXIT(AssAttrib.Reference);
+      EXIT(Code2Map);
+    END;
+
+    PROCEDURE SetJournal@60000(pTemplateName@60000 : Code[20];pBatchName@60001 : Code[20]);
+    BEGIN
+      TemplateName := pTemplateName;
+      BatchName := pBatchName;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS101  2020-07-29  DAKO    HWS1112      New Object.
+    }
+    END.
+  }
+}
+

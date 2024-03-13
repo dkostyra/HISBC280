@@ -1,0 +1,35 @@
+OBJECT Codeunit 50053 ECM Single Instance
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVSECM14.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SuppressECM@50000 : Boolean;
+
+    PROCEDURE SetSuppressECM@50000(SuppressECMPar@50000 : Boolean);
+    BEGIN
+      SuppressECM := SuppressECMPar;
+    END;
+
+    PROCEDURE GetSuppressECM@50001() : Boolean;
+    BEGIN
+      EXIT(SuppressECM);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

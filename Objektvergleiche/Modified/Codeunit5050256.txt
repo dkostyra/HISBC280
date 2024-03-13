@@ -1,0 +1,939 @@
+OBJECT Codeunit 5050256 CRK Job Posting
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.21;
+    Time=12:00:00;
+    Version List=CRK13.13.03.03,PSA14.00.10;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TESetup@1113400000 : Record 5050253;
+      Items@1113400003 : Record 27;
+      Job@1113400001 : Record 167;
+      DimBufMgt@1113400005 : Codeunit 411;
+      DimMgt@1113400006 : Codeunit 408;
+      C_PSA_SummaryUnsupportedErr@5025850 : TextConst 'DEU=Projektverdichtung wird in Verbindung mit der KUMAVISION project nicht unterstÅtzt.;ENU=Job Summary is not suported in combination with KUMAVISION project.';
+      _PSA_@5025853 : Boolean;
+      TEEmployee@5025858 : Record 5050250;
+      C_PSA_JobTypeUnsuppErr@5025851 : TextConst 'DEU="""Projektbuchungsgruppe'''' wird nicht unterstÅtzt. Bitte andere %1 in %2 einrichten (lassen).";ENU=%1 ''''Job Post Type'''' is not supported. Please change %1 in %2.';
+      PSPLineTemplateTEMP@5025852 : TEMPORARY Record 5025878;
+      SalesPriceCalcMgt@5025855 : Codeunit 7000;
+
+    PROCEDURE JobPostCondensed@4(GenJnlLine@1000 : Record 81;TEAccount@1113400000 : Record 5050254;PostBuffer@1113400001 : Record 5050259;TELine@1113400003 : Record 5050256;AccountSource@1113400005 : 'Account,CRMemo';VAR TempDimBuf@1113400006 : Record 360;SetID@1113400008 : Integer);
+    VAR
+      JobLE@1113400004 : Record 169;
+      TEBuffer@1113400002 : Record 5050259;
+      TempDimBuf2@1113400007 : TEMPORARY Record 360;
+      JobJnlLine@1113400009 : Record 210;
+      JobPostGr@1113400010 : Record 208;
+    BEGIN
+      // START PSA001.stw
+      ERROR(C_PSA_SummaryUnsupportedErr);
+      // STOPT PSA001.stw
+
+      TESetup.GET;
+
+      IF (TESetup."Job Posting" <> TESetup."Job Posting"::"Posting Job-Postline") AND
+         (TESetup."Job Posting" <> TESetup."Job Posting"::"only Unit Cost")  THEN
+        EXIT;
+      IF TempDimBuf.FINDFIRST THEN
+        REPEAT
+          TempDimBuf2 := TempDimBuf;
+          TempDimBuf2."Table ID" := 210;
+          TempDimBuf2.INSERT;
+        UNTIL TempDimBuf.NEXT = 0;
+
+      WITH GenJnlLine DO BEGIN
+        Job.GET("Job No.");
+        JobJnlLine.INIT;
+        JobJnlLine."Posting Date" := "Posting Date";
+        JobJnlLine."Document Date" := "Document Date";
+        JobJnlLine."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
+        JobJnlLine."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
+        JobJnlLine."Reason Code" := "Reason Code";
+        JobJnlLine.VALIDATE("Job No.","Job No.");
+        JobJnlLine."Job Task No." := "Job Task No.";
+
+        CASE TESetup."Job Post Type" OF
+          TESetup."Job Post Type"::Item :
+            BEGIN
+              JobJnlLine.Type := JobJnlLine.Type::Item;
+              JobJnlLine."No." := TESetup."Job-Item";
+              TESetup.TESTFIELD ("Job-Item");
+              Items.GET(TESetup."Job-Item");
+            END;
+          TESetup."Job Post Type"::"Job Post Type" :
+            BEGIN
+              JobJnlLine.Type := JobJnlLine.Type::"G/L Account";
+              JobPostGr.GET(Job."Job Posting Group");
+              JobPostGr.TESTFIELD("G/L Expense Acc. (Contract)");
+              JobJnlLine."No." := JobPostGr."G/L Expense Acc. (Contract)";
+            END;
+          TESetup."Job Post Type"::"G/L Account" :
+            BEGIN
+              JobJnlLine.Type := JobJnlLine.Type::"G/L Account";
+              JobJnlLine."No." := "Account No.";
+            END;
+          TESetup."Job Post Type"::Resource :
+            BEGIN
+              JobJnlLine.Type := JobJnlLine.Type::Resource;
+              JobJnlLine.VALIDATE("No.",TELine."Resource No.");
+              JobJnlLine.VALIDATE("Work Type Code",'');
+              JobJnlLine. VALIDATE("Unit of Measure Code",'');    //oder Einheit aus RK-Setup??
+            END;
+        END;
+        JobJnlLine.Description := Description;
+        JobJnlLine."Posting Group" := Job."Job Posting Group";
+        JobJnlLine."Gen. Bus. Posting Group" := "Gen. Bus. Posting Group";
+        JobJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
+        IF Quantity = 0 THEN
+          Quantity := 1;
+        JobJnlLine.Quantity := Quantity;
+        JobJnlLine."Total Cost (LCY)" := "VAT Base Amount (LCY)";
+        JobJnlLine.VALIDATE("Unit Price (LCY)","Sales/Purch. (LCY)");
+        JobJnlLine."Direct Unit Cost (LCY)" := ROUND("VAT Base Amount (LCY)" / Quantity);
+        JobJnlLine."Source Currency Code" := "Currency Code";
+        JobJnlLine."Source Currency Total Cost" := ROUND(Amount / Quantity);
+        JobJnlLine."Entry Type" := JobJnlLine."Entry Type"::Usage;
+        JobJnlLine."Document No." := "Document No.";
+        JobJnlLine."External Document No." := "External Document No.";
+        JobJnlLine.Quantity := Quantity;
+        JobJnlLine."Source Code" := "Source Code";
+        JobJnlLine."Posting No. Series" := "Posting No. Series";
+        JobJnlLine."Quantity (Base)" := Quantity;
+        JobJnlLine.VALIDATE(Chargeable,PostBuffer.Chargeable);
+        JobJnlLine."Line Type" := PostBuffer."Job Line Type";
+        IF TESetup."Job Posting" = TESetup."Job Posting"::"only Unit Cost" THEN BEGIN
+          JobJnlLine.VALIDATE("Unit Price (LCY)",0);
+          JobJnlLine.VALIDATE("Total Price (LCY)",0);
+        END ELSE BEGIN
+          JobJnlLine.VALIDATE("Unit Price (LCY)","Sales/Purch. (LCY)");
+          JobJnlLine.VALIDATE("Total Price (LCY)","Sales/Purch. (LCY)");
+        END;
+        JobJnlLine."Dimension Set ID" := SetID;
+        DimMgt.UpdateGlobalDimFromDimSetID(SetID,JobJnlLine."Shortcut Dimension 1 Code",JobJnlLine."Shortcut Dimension 2 Code");
+        JobJnlLine.VALIDATE("Unit Cost (LCY)",ROUND("VAT Base Amount (LCY)" / Quantity));
+        //c/szi/12.09.2018 Start
+        OnBeforeJobPostCondensedImmutable(GenJnlLine,TEAccount,PostBuffer,TELine,AccountSource,TempDimBuf,SetID);
+        //c/szi/12.09.2018 End
+        OnBeforeJobPostCondensed(JobJnlLine,PostBuffer);
+        IF AccountSource = AccountSource::Account THEN
+          RunJobJnlLine(JobJnlLine,5050256,TEAccount."No.",PostBuffer."Dimension Reference PartAcc",
+          PostBuffer."Dimension Reference Line",PostBuffer."Dimension No.",TempDimBuf2)
+        ELSE
+          RunJobJnlLine(JobJnlLine,5050266,TEAccount."No.",PostBuffer."Dimension Reference PartAcc",
+          PostBuffer."Dimension Reference Line",PostBuffer."Dimension No.",TempDimBuf2);
+      END;
+    END;
+
+    PROCEDURE JobPostStandard@6(TELine@1000 : Record 5050256;TEAccount@1001 : Record 5050254;AccountSource@1113400005 : 'Account,CRMemo';SetId@1113400007 : Integer);
+    VAR
+      JobJnlLine@1113400008 : Record 210;
+      Items@1005 : Record 27;
+      JobPostGr@1006 : Record 208;
+      JobLE@1113400002 : Record 169;
+      TESplitt@1113400001 : Record 5050275;
+      BufferNo@1113400000 : Integer;
+      GenJnlLine@1113400003 : Record 81;
+      TEBuffer@1113400004 : Record 5050259;
+      TempDimBuf@1113400006 : TEMPORARY Record 360;
+      lCRKPartAcc@1113400009 : Record 5050255;
+      _PSALoc_@5025850 : Boolean;
+      VoucherTypeLoc@5025854 : Record 5050251;
+      WorkPackageLoc@5025851 : Record 5026269;
+      ResourceLoc@5025852 : Record 156;
+      VendorLoc@5025853 : Record 23;
+    BEGIN
+      IF (AccountSource <> AccountSource::CRMemo) AND (TELine."Account State" = TELine."Account State"::Reversed) THEN
+        EXIT;
+
+      TESetup.GET;
+      IF (TESetup."Job Posting" <> TESetup."Job Posting"::"Posting Job-Postline") AND
+         (TESetup."Job Posting" <> TESetup."Job Posting"::"only Unit Cost")
+      THEN
+        EXIT;
+
+      // START PSA001.stw
+      TEEmployee.GET(TEAccount."Employee-No.");
+      // STOPT PSA001.stw
+
+      WITH TELine DO BEGIN
+        TESplitt.RESET;
+        TESplitt.SETFILTER("Table No.",'%1|%2',5050256,5050266);
+        TESplitt.SETRANGE("Account No.","Account No.");
+        TESplitt.SETRANGE("Part Account No.","Part Account No.");
+        TESplitt.SETRANGE("Line No.","Line No.");
+        IF TESplitt.FINDSET THEN BEGIN
+          REPEAT
+            IF TESplitt."Job No./Customer" <> '' THEN BEGIN
+              Job.GET(TESplitt."Job No./Customer");
+              JobJnlLine.INIT;
+              JobJnlLine."Posting Date" := TEAccount."Posting Date";
+              JobJnlLine."Document Date" := TEAccount."Account Date";
+              // START PSA001.stw
+              JobJnlLine."Efficiency Date" := TELine.Date;
+              // STOP PSA001.stw
+              JobJnlLine."Shortcut Dimension 1 Code" := TESplitt."Shortcut Dimension 1 Code";
+              JobJnlLine."Shortcut Dimension 2 Code" := TESplitt."Shortcut Dimension 2 Code";
+              JobJnlLine."Reason Code" := '';
+              JobJnlLine.VALIDATE("Job No.",TESplitt."Job No./Customer");
+              JobJnlLine."Job Task No." := TESplitt."Job Task";
+              // START PSA001.stw
+              JobJnlLine."Phase Code" := "Phase Code";
+              JobJnlLine."Task Code" := "Task Code";
+              JobJnlLine."Step Code" := "Step Code";
+              JobJnlLine."Work Package Code" := "Work Package Code";
+              JobJnlLine."Invoicing Type" := "Invoicing Type";
+              IF (TEAccount."Counter Balance Type" = TEAccount."Counter Balance Type"::Vendor) AND
+                 (TEAccount."Counter Balance No." <> '') AND
+                 VendorLoc.GET(TEAccount."Counter Balance No.")
+              THEN BEGIN
+                JobJnlLine."Cust. / Vend Type" := JobJnlLine."Cust. / Vend Type"::Vendor;
+                JobJnlLine."Customer Name / Vendor Name" := VendorLoc.Name;
+                JobJnlLine."Customer No. / Vendor No." := VendorLoc."No.";
+              END;
+              // STOP PSA001.stw
+              IF AccountSource = AccountSource::Account THEN
+                UpdJobSplittingPostingBuffer(BufferNo,5050256,"Account No.","Part Account No.","Line No.",TESplitt,TempDimBuf)
+              ELSE
+                UpdJobSplittingPostingBuffer(BufferNo,5050266,"Account No.","Part Account No.","Line No.",TESplitt,TempDimBuf);
+              SetId := 0;
+              TempDimBuf.DELETEALL;
+              IF BufferNo <> -1 THEN BEGIN
+                DimBufMgt.GetDimensions(BufferNo,TempDimBuf);
+                SetId := DimMgt.CreateDimSetIDFromDimBuf(TempDimBuf);
+                JobJnlLine."Dimension Set ID" := SetId;
+              END ELSE
+                JobJnlLine."Dimension Set ID" := 0;
+
+              CASE TESetup."Job Post Type" OF
+                TESetup."Job Post Type"::Item :
+                  BEGIN
+                    JobJnlLine.Type := JobJnlLine.Type::Item;
+                    JobJnlLine."No." := "Job Item";
+                    JobJnlLine."Variant Code" := "Job Item Variant Code";
+                    TESetup.TESTFIELD ("Job-Item");
+                    Items.GET(TESetup."Job-Item");
+                  END;
+                TESetup."Job Post Type"::"Job Post Type" :
+                  BEGIN
+                    // START PSA001.stw
+                    ERROR(C_PSA_JobTypeUnsuppErr,TESetup.FIELDCAPTION("Job Post Type"),TESetup.TABLECAPTION);
+                    // STOP PSA001.stw
+                    JobJnlLine.Type := JobJnlLine.Type::"G/L Account";
+                    JobPostGr.GET(Job."Job Posting Group");
+                    JobPostGr.TESTFIELD("G/L Expense Acc. (Contract)");
+                    JobJnlLine."No." := JobPostGr."G/L Expense Acc. (Contract)";
+                  END;
+                TESetup."Job Post Type"::"G/L Account" :
+                  BEGIN
+                    JobJnlLine.Type := JobJnlLine.Type::"G/L Account";
+                    JobJnlLine."No." := "G/L Account";
+                  END;
+                TESetup."Job Post Type"::Resource :
+                  BEGIN
+                    JobJnlLine.Type := JobJnlLine.Type::Resource;
+                    // START PSA001.stw
+                    // JobJnlLine.VALIDATE("No.","Resource No.");
+                    // JobJnlLine.VALIDATE("Work Type Code",'');
+                    // JobJnlLine. VALIDATE("Unit of Measure Code",'');
+                    IF WorkPackageLoc.GET(TELine."Work Package Code") AND
+                       (WorkPackageLoc."Invoice Type" = WorkPackageLoc."Invoice Type"::Resource) AND
+                       (WorkPackageLoc."Invoice No." <> '')
+                    THEN BEGIN
+                        JobJnlLine.VALIDATE("No.",WorkPackageLoc."Invoice No.")
+                    END ELSE BEGIN
+                      IF TESetup."Job-Item" <> '' THEN BEGIN
+                        JobJnlLine.VALIDATE("No.",TESetup."Job-Item")
+                      END ELSE BEGIN
+                        JobJnlLine.VALIDATE("No.","Resource No.");
+                      END;
+                    END;
+
+                    JobJnlLine."Efficiency Resource No." := "Resource No.";
+                    IF ResourceLoc.GET("Resource No.") THEN BEGIN
+                      JobJnlLine."Efficiency Resource Name" := ResourceLoc.Name;
+                    END;
+                    // STOP PSA001.stw
+                  END;
+              END;
+              JobJnlLine.Description := Description;
+              JobJnlLine."Posting Group" := Job."Job Posting Group";
+              JobJnlLine."Gen. Bus. Posting Group" := "Business Posting Group";
+              JobJnlLine."Gen. Prod. Posting Group" := "Product Posting Group";
+              JobJnlLine.Quantity := 1;
+              // START PSA001.stw
+              JobJnlLine."Quantity (Base)" := 1;
+              // STOP PSA001.stw
+              JobJnlLine."Direct Unit Cost (LCY)" := TESplitt."Total Amount" - ("VAT Amount (LCY)" * TESplitt.Splitting / 100);
+              JobJnlLine."Unit Cost (LCY)" := TESplitt."Total Amount" - ("VAT Amount (LCY)" * TESplitt.Splitting / 100);
+              JobJnlLine."Total Cost (LCY)" := TESplitt."Total Amount" - ("VAT Amount (LCY)" * TESplitt.Splitting / 100);
+              JobJnlLine."Unit Price (LCY)" := TESplitt."Total Amount Job";
+              JobJnlLine."Total Price (LCY)" := TESplitt."Total Amount Job";
+              JobJnlLine."Source Currency Code" := "Currency Code";
+              JobJnlLine."Source Currency Total Cost" := Amount * TESplitt.Splitting / 100;
+              JobJnlLine."Entry Type" := JobJnlLine."Entry Type"::Usage;
+              JobJnlLine."Document No." := TEAccount."No.";
+              JobJnlLine."External Document No." := TEAccount."External Document-No.";
+              JobJnlLine."Source Code" := TESetup."Source Code";
+              JobJnlLine."Reason Code" := "Reason Code";
+              JobJnlLine."Posting No. Series" := '';
+              JobJnlLine."Quantity (Base)" := 1;
+
+              // START PSA001.stw
+              JobJnlLine."Efficiency Resource No." := "Resource No.";
+              IF ResourceLoc.GET("Resource No.") THEN BEGIN
+                JobJnlLine."Efficiency Resource Name" := ResourceLoc.Name;
+              END;
+              JobJnlLine."Phase Code" := TELine."Phase Code";
+              JobJnlLine."Task Code" := TELine."Task Code";
+              JobJnlLine."Step Code" := TELine."Step Code";
+              JobJnlLine."Work Package Code" := TELine."Work Package Code";
+              JobJnlLine."Invoicing Type" := TELine."Invoicing Type";
+              JobJnlLine."Unit of Measure Code" := TELine."Unit of Measure Code";
+              JobJnlLine."Invoicing Quantity" := 1;
+              JobJnlLine."Invoicing Unit of Measure Code" := TELine."Unit of Measure Code";
+              JobJnlLine."Invoicing Qty. per UOM" := 1;
+              JobJnlLine."Invoicing Quantity (Base)" := 1;
+              JobJnlLine."Invoice Currency Code" := Job."Invoice Currency Code";
+              JobJnlLine.UpdateInvoiceCurrencyFactor;
+              // STOP PSA001.stw
+
+              // START PSA001.stw
+              // JobJnlline.VALIDATE(Chargeable,TRUE);
+              JobJnlLine.VALIDATE(Chargeable,TELine."Invoicing Type" <> TELine."Invoicing Type"::"TC Fixed Rate");
+              // STOP PSA001.stw
+
+              IF TESetup."Job Posting" = TESetup."Job Posting"::"only Unit Cost" THEN BEGIN
+                JobJnlLine.VALIDATE("Unit Price (LCY)",0);
+                JobJnlLine.VALIDATE("Total Price (LCY)",0);
+              END ELSE BEGIN
+                // START PSA001.stw
+                // JobJnlLine.VALIDATE("Unit Price (LCY)",TESplitt."Total Amount Job");
+                // JobJnlLine.VALIDATE("Total Price (LCY)",TESplitt."Total Amount Job");
+                // STOP PSA001.stw
+              END;
+              JobJnlLine.VALIDATE("Unit Cost (LCY)",ROUND(TESplitt."Total Amount" - ("VAT Amount (LCY)" * TESplitt.Splitting / 100)));
+
+              IF lCRKPartAcc.GET(TELine."Account No.",TELine."Part Account No.") THEN;
+              OnFillJobJnlSplitt(JobJnlLine,TEAccount,lCRKPartAcc,TELine,TESplitt);
+
+              OnBeforeJobPostStandardSplitt(JobJnlLine,TESplitt);
+              IF AccountSource = AccountSource::Account THEN
+                RunJobJnlLine(JobJnlLine,5050256,"Account No.","Part Account No.","Line No.",BufferNo,TempDimBuf)
+              ELSE
+                RunJobJnlLine(JobJnlLine,5050266,"Account No.","Part Account No.","Line No.",BufferNo,TempDimBuf);
+            END;
+          UNTIL TESplitt.NEXT = 0;
+        END ELSE BEGIN
+          Job.GET("Job No./Customer");
+          JobJnlLine.INIT;
+          JobJnlLine."Posting Date" := TEAccount."Posting Date";
+          JobJnlLine."Document Date" := TEAccount."Account Date";
+          // START PSA001.stw
+          JobJnlLine."Efficiency Date" := TELine.Date;
+          // STOP PSA001.stw
+          JobJnlLine."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
+          JobJnlLine."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
+          JobJnlLine."Reason Code" := '';
+          JobJnlLine.VALIDATE("Job No.","Job No./Customer");
+          JobJnlLine."Job Task No." := "Job Task Code";
+          JobJnlLine."Line Type" := "Job Line Type";
+          // START PSA001.stw
+          JobJnlLine."Phase Code" := "Phase Code";
+          JobJnlLine."Task Code" := "Task Code";
+          JobJnlLine."Step Code" := "Step Code";
+          JobJnlLine."Work Package Code" := "Work Package Code";
+          JobJnlLine."Invoicing Type" := "Invoicing Type";
+          IF (TEAccount."Counter Balance Type" = TEAccount."Counter Balance Type"::Vendor) AND
+              (TEAccount."Counter Balance No." <> '') AND
+              VendorLoc.GET(TEAccount."Counter Balance No.")
+          THEN BEGIN
+            JobJnlLine."Cust. / Vend Type" := JobJnlLine."Cust. / Vend Type"::Vendor;
+            JobJnlLine."Customer Name / Vendor Name" := VendorLoc.Name;
+            JobJnlLine."Customer No. / Vendor No." := VendorLoc."No.";
+          END;
+          // STOP PSA001.stw
+          CASE TESetup."Job Post Type" OF
+            TESetup."Job Post Type"::Item :
+              BEGIN
+                JobJnlLine.Type := JobJnlLine.Type::Item;
+                JobJnlLine."No." := TESetup."Job-Item";
+                TESetup.TESTFIELD ("Job-Item");
+                Items.GET(TESetup."Job-Item");
+              END;
+            TESetup."Job Post Type"::"Job Post Type" :
+              BEGIN
+                // START PSA001.stw
+                ERROR(C_PSA_JobTypeUnsuppErr,TESetup.FIELDCAPTION("Job Post Type"),TESetup.TABLECAPTION);
+                // STOP PSA001.stw
+                JobJnlLine.Type := JobJnlLine.Type::"G/L Account";
+                JobPostGr.GET(Job."Job Posting Group");
+                JobPostGr.TESTFIELD("G/L Expense Acc. (Contract)");
+                JobJnlLine."No." := JobPostGr."G/L Expense Acc. (Contract)";
+              END;
+            TESetup."Job Post Type"::"G/L Account" :
+              BEGIN
+                JobJnlLine.Type := JobJnlLine.Type::"G/L Account";
+                JobJnlLine."No." := "G/L Account";
+              END;
+            TESetup."Job Post Type"::Resource :
+              BEGIN
+                JobJnlLine.Type := JobJnlLine.Type::Resource;
+                // START PSA001.stw
+                // JobJnlLine.VALIDATE("No.","Resource No.");
+                // JobJnlLine.VALIDATE("Work Type Code",'');
+                // JobJnlLine. VALIDATE("Unit of Measure Code",'');    //oder Einheit aus RK-Setup??
+                IF WorkPackageLoc.GET(TELine."Work Package Code") AND
+                   (WorkPackageLoc."Invoice Type" = WorkPackageLoc."Invoice Type"::Resource) AND
+                   (WorkPackageLoc."Invoice No." <> '')
+                THEN BEGIN
+                  JobJnlLine."No." := WorkPackageLoc."Invoice No."
+                END ELSE BEGIN
+                  IF TESetup."Job-Item" <> '' THEN BEGIN
+                    JobJnlLine.VALIDATE("No.",TESetup."Job-Item")
+                  END ELSE BEGIN
+                    JobJnlLine."No." := "Resource No.";
+                  END;
+                END;
+                JobJnlLine."Efficiency Resource No." := "Resource No.";
+                IF ResourceLoc.GET("Resource No.") THEN BEGIN
+                  JobJnlLine."Efficiency Resource Name" := ResourceLoc.Name;
+                END;
+                // STOP PSA001.stw
+              END;
+          END;
+          JobJnlLine.Description := Description;
+          JobJnlLine."Posting Group" := Job."Job Posting Group";
+          JobJnlLine."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
+          JobJnlLine."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
+          JobJnlLine."Gen. Bus. Posting Group" := "Business Posting Group";
+          JobJnlLine."Gen. Prod. Posting Group" := "Product Posting Group";
+          IF Quantity = 0 THEN
+            Quantity := 1;
+          JobJnlLine.Quantity := Quantity;
+          // START PSA001.stw
+          // JobJnlLine."Direct Unit Cost (LCY)" := "Amount (LCY)" - ("VAT Amount (LCY)" / Quantity);
+          // JobJnlLine.VALIDATE("Unit Cost (LCY)","Amount (LCY)" - ("VAT Amount (LCY)" / Quantity));
+          // JobJnlLine."Total Cost (LCY)" := "Total Amount (LCY)" - "VAT Amount (LCY)";
+          // JobJnlLine."Unit Price (LCY)" := "Charged Job Amount (LCY)";
+
+          JobJnlLine."Quantity (Base)" := Quantity;
+          JobJnlLine."Work Type Code" := "Work Type Code";
+          IF VoucherTypeLoc.GET(TELine."Voucher Type") AND
+             (VoucherTypeLoc."Job Cost Method" = VoucherTypeLoc."Job Cost Method"::"Payed Amount")
+          THEN BEGIN
+            // next 3 lines are same as original:
+            JobJnlLine."Direct Unit Cost (LCY)" := "Amount (LCY)" - ("VAT Amount (LCY)" / Quantity);
+            JobJnlLine.VALIDATE("Unit Cost (LCY)","Amount (LCY)" - ("VAT Amount (LCY)" / Quantity));
+            JobJnlLine."Total Cost (LCY)" := "Total Amount (LCY)" - "VAT Amount (LCY)";
+            JobJnlLine."Unit Cost" := "Amount (LCY)" - ("VAT Amount (LCY)" / Quantity);
+            JobJnlLine."Total Cost" := "Total Amount (LCY)" - "VAT Amount (LCY)";
+          END ELSE BEGIN // ChargedJobAmount
+            JobJnlLine."Direct Unit Cost (LCY)" := TELine."Charged Job Amount (LCY)";
+            JobJnlLine."Unit Cost (LCY)" := TELine."Charged Job Amount (LCY)";
+            JobJnlLine."Total Cost (LCY)" := TELine."Total Charged Job Amount (LCY)";
+            JobJnlLine."Unit Cost" := TELine."Charged Job Amount (LCY)";
+            JobJnlLine."Total Cost" := TELine."Total Charged Job Amount (LCY)";
+          END;
+          JobJnlLine."Invoice Currency Code" := Job."Invoice Currency Code";
+          JobJnlLine.UpdateInvoiceCurrencyFactor;
+
+          IF VoucherTypeLoc.GET(TELine."Voucher Type") AND
+             VoucherTypeLoc."Find Job Res. Price" AND
+             (JobJnlLine.Type = JobJnlLine.Type::Resource)
+          THEN BEGIN
+            SalesPriceCalcMgt.FindJobJnlLinePrice(JobJnlLine,0);
+            IF JobJnlLine."Cost Factor" <> 0 THEN
+              JobJnlLine."Unit Price" := ROUND(JobJnlLine."Unit Cost" * JobJnlLine."Cost Factor");
+            JobJnlLine.VALIDATE("Unit Cost (LCY)");   //getting lost in other case
+            JobJnlLine.VALIDATE(Quantity);
+          END ELSE BEGIN
+            // next 1 line is same as original:
+            JobJnlLine.VALIDATE("Unit Price (LCY)", "Charged Job Amount (LCY)");
+            JobJnlLine.VALIDATE(Quantity);
+            // once more the Costs, getting lost in other case
+            IF VoucherTypeLoc."Job Cost Method" = VoucherTypeLoc."Job Cost Method"::"Payed Amount" THEN BEGIN
+              JobJnlLine."Direct Unit Cost (LCY)" := "Amount (LCY)" - ("VAT Amount (LCY)" / Quantity);
+              JobJnlLine."Unit Cost (LCY)" := "Amount (LCY)" - ("VAT Amount (LCY)" / Quantity);
+              JobJnlLine."Total Cost (LCY)" := "Total Amount (LCY)" - "VAT Amount (LCY)";
+            END ELSE BEGIN
+              JobJnlLine."Direct Unit Cost (LCY)" := TELine."Charged Job Amount (LCY)";
+              JobJnlLine."Unit Cost (LCY)" := TELine."Charged Job Amount (LCY)";
+              JobJnlLine."Total Cost (LCY)" := TELine."Total Charged Job Amount (LCY)";
+            END;
+            JobJnlLine."Unit Price (LCY)" := "Charged Job Amount (LCY)";
+          END;
+          // STOP PSA001.stw
+
+          JobJnlLine."Source Currency Code" := "Currency Code";
+          JobJnlLine."Source Currency Total Cost" := Amount;
+          JobJnlLine."Entry Type" := JobJnlLine."Entry Type"::Usage;
+          JobJnlLine."Document No." := TEAccount."No.";
+          JobJnlLine."External Document No." := TEAccount."External Document-No.";
+          JobJnlLine."Source Code" := TESetup."Source Code";
+          JobJnlLine."Reason Code" := "Reason Code";
+          JobJnlLine."Posting No. Series" := '';
+
+          // START PSA001.stw
+          JobJnlLine."Efficiency Resource No." := "Resource No.";
+          IF ResourceLoc.GET("Resource No.") THEN
+            JobJnlLine."Efficiency Resource Name" := ResourceLoc.Name;
+          JobJnlLine."Phase Code" := TELine."Phase Code";
+          JobJnlLine."Task Code" := TELine."Task Code";
+          JobJnlLine."Step Code" := TELine."Step Code";
+          JobJnlLine."Work Package Code" := TELine."Work Package Code";
+          JobJnlLine."Invoicing Type" := TELine."Invoicing Type";
+          JobJnlLine."Unit of Measure Code" := TELine."Unit of Measure Code";
+          JobJnlLine."Invoicing Quantity" := Quantity;
+          JobJnlLine."Invoicing Qty. per UOM" := 1;
+          JobJnlLine."Invoicing Quantity (Base)" := Quantity;
+          JobJnlLine."Invoicing Unit of Measure Code" := TELine."Unit of Measure Code";
+          // STOP PSA001.stw
+
+          // START PSA001.stw
+          // JobJnlLine."Quantity (Base)" := 1;
+          JobJnlLine."Quantity (Base)" := Quantity;
+          IF TELine."Invoicing Type" = TELine."Invoicing Type"::"TC Fixed Rate" THEN BEGIN
+            JobJnlLine.VALIDATE(Chargeable,FALSE)  //no single Invoicing of Travel Costs
+          END ELSE BEGIN
+          // STOP PSA001.stw
+            JobJnlLine.VALIDATE(Chargeable,Chargeable);
+          // START PSA001.stw
+          END;
+          // STOP PSA001.stw
+
+          IF TESetup."Job Posting" = TESetup."Job Posting"::"only Unit Cost" THEN BEGIN
+            JobJnlLine.VALIDATE("Unit Price (LCY)",0);
+            JobJnlLine.VALIDATE("Total Price (LCY)",0);
+          END ELSE BEGIN
+            // START PSA001.stw
+            // JobJnlLine.VALIDATE("Unit Price (LCY)","Charged Job Amount (LCY)");
+            // JobJnlLine.VALIDATE("Total Price (LCY)", "Total Charged Job Amount (LCY)");
+            // STOP PSA001.stw
+          END;
+          JobJnlLine."Dimension Set ID" := SetId;
+          DimMgt.UpdateGlobalDimFromDimSetID(SetId,JobJnlLine."Shortcut Dimension 1 Code",JobJnlLine."Shortcut Dimension 2 Code");
+          //c/szi/12.09.2018 Start
+          IF lCRKPartAcc.GET(TELine."Account No.",TELine."Part Account No.") THEN;
+          OnFillJobJnlTEAcc(JobJnlLine,TEAccount,lCRKPartAcc,TELine,TESplitt);
+          //c/szi/12.09.2018 Stop
+          OnBeforeJobPostStandard(JobJnlLine,TELine);
+          IF AccountSource = AccountSource::Account THEN
+            RunJobJnlLine(JobJnlLine,5050256,"Account No.","Part Account No.","Line No.",-1,TempDimBuf)
+          ELSE
+            RunJobJnlLine(JobJnlLine,5050266,"Account No.","Part Account No.","Line No.",-1,TempDimBuf);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE RunJobJnlLine@23(VAR JobJnlLine@1113400005 : Record 210;TableNo@1113400002 : Integer;AccountNo@1001 : Code[20];PartAccountNo@1113400000 : Integer;LineNo@1113400001 : Integer;DimentryNo@1113400003 : Integer;VAR TempDimBuf@1113400011 : Record 360);
+    VAR
+      JobJnlLine2@1113400006 : Record 210;
+      TEDim@1113400007 : Record 5050271;
+      LastNo@1113400004 : Integer;
+      DimMGT@1113400009 : Codeunit 408;
+      DimBufMgt@1113400008 : Codeunit 411;
+      PostJobJnlLine@1113400010 : Codeunit 1012;
+    BEGIN
+      TESetup.GET;
+
+      // START PSA001.stw
+      IF TableNo = DATABASE::"CRK Posted Part Account Line" THEN BEGIN // CreditMemo
+        ReverseJobJobLine(JobJnlLine);
+      END;
+      // STOP PSA001.stw
+
+      //c/szi/12.09.2018 Start
+      OnBeforeRunJobJnlLine(JobJnlLine,TableNo,AccountNo,PartAccountNo,LineNo,DimentryNo,TempDimBuf);
+      //c/szi/12.09.2018 Stop
+      IF TESetup."Job Posting Option" = TESetup."Job Posting Option"::"Complete Booking" THEN BEGIN
+        PostJobJnlLine.RunWithCheck(JobJnlLine);
+        // START PSA001.stw
+        TestTCFixedRate(JobJnlLine,AccountNo,PartAccountNo,TableNo = DATABASE::"CRK Posted Part Account Line");  // TAbleNo = 5050256 Account, 5050266 = Credit Memo
+        // STOP PSA001.stw
+        //c/szi/12.09.2018 Start
+        OnAfterRunwithCheck(JobJnlLine,AccountNo,PartAccountNo,TableNo);
+        //c/szi/12.09.2018 Stop
+      END ELSE BEGIN
+        JobJnlLine2.SETRANGE("Journal Template Name",TESetup."Template Name Job");
+        JobJnlLine2.SETRANGE("Journal Batch Name",TESetup."Batch Name Job");
+        LastNo := 0;
+        IF JobJnlLine2.FIND ('+') THEN
+          LastNo := JobJnlLine2."Line No.";
+        JobJnlLine2 := JobJnlLine;
+        JobJnlLine2."Journal Template Name" := TESetup."Template Name Job";
+        JobJnlLine2."Journal Batch Name" := TESetup."Batch Name Job";
+        LastNo := LastNo + 10000;
+        JobJnlLine2."Line No." := LastNo;
+        JobJnlLine2.INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdJobSplittingPostingBuffer@1113400006(VAR BufferNo@1113400000 : Integer;Table@1113400002 : Integer;AccountNo@1113400003 : Code[20];PartAccountNo@1113400004 : Integer;LineNo@1113400005 : Integer;TESplitting@1113400007 : Record 5050275;VAR TempDimBuf@1113400008 : Record 360);
+    VAR
+      TEDim@1113400006 : Record 5050271;
+      DimEntryNo1@1001 : Integer;
+      GLSetup@1113400001 : Record 98;
+      TableNo@1113400009 : Integer;
+    BEGIN
+      TableNo := 210;
+      TEDim.RESET;
+      GLSetup.GET;
+      TempDimBuf.DELETEALL;
+      TEDim.SETRANGE("Table ID",Table);
+      TEDim.SETRANGE("Account No.",AccountNo);
+      TEDim.SETRANGE("Part Account No.",PartAccountNo);
+      TEDim.SETRANGE("Line No.",LineNo);
+      TempDimBuf."Entry No." := 0;
+      TempDimBuf."Table ID" := TableNo;
+      IF TEDim.FIND('-') THEN
+        REPEAT
+          TempDimBuf."Table ID" := TableNo;
+          TempDimBuf."Entry No." := 0;
+          TempDimBuf."Dimension Code" := TEDim."Dimension Code";
+          TempDimBuf."Dimension Value Code" := TEDim."Dimension Value Code";
+          TempDimBuf.INSERT;
+        UNTIL TEDim.NEXT = 0;
+      IF TESplitting."Shortcut Dimension 1 Code" <> '' THEN BEGIN
+        TempDimBuf."Dimension Code" := GLSetup."Shortcut Dimension 1 Code";
+        TempDimBuf."Dimension Value Code" := TESplitting."Shortcut Dimension 1 Code";
+        IF NOT TempDimBuf.INSERT THEN TempDimBuf.MODIFY;
+      END ELSE BEGIN
+        IF TempDimBuf.GET(TableNo,TempDimBuf."Entry No.",GLSetup."Shortcut Dimension 1 Code") THEN
+          TempDimBuf.DELETE;
+      END;
+      IF TESplitting."Shortcut Dimension 2 Code" <> '' THEN BEGIN
+        TempDimBuf."Dimension Code" := GLSetup."Shortcut Dimension 2 Code";
+        TempDimBuf."Dimension Value Code" := TESplitting."Shortcut Dimension 2 Code";
+        IF NOT TempDimBuf.INSERT THEN TempDimBuf.MODIFY;
+      END ELSE BEGIN
+        IF TempDimBuf.GET(TableNo,TempDimBuf."Entry No.",GLSetup."Shortcut Dimension 2 Code") THEN
+          TempDimBuf.DELETE;
+      END;
+      IF TESplitting.Dimension3 <> '' THEN BEGIN
+        TempDimBuf."Dimension Code" := GLSetup."Shortcut Dimension 3 Code";
+        TempDimBuf."Dimension Value Code" := TESplitting.Dimension3;
+        IF NOT TempDimBuf.INSERT THEN TempDimBuf.MODIFY;
+      END ELSE BEGIN
+        IF TempDimBuf.GET(TableNo,TempDimBuf."Entry No.",GLSetup."Shortcut Dimension 3 Code") THEN
+          TempDimBuf.DELETE;
+      END;
+      IF TESplitting.Dimension4 <> '' THEN BEGIN
+        TempDimBuf."Dimension Code" := GLSetup."Shortcut Dimension 4 Code";
+        TempDimBuf."Dimension Value Code" := TESplitting.Dimension4;
+        IF NOT TempDimBuf.INSERT THEN TempDimBuf.MODIFY;
+      END ELSE BEGIN
+        IF TempDimBuf.GET(TableNo,TempDimBuf."Entry No.",GLSetup."Shortcut Dimension 4 Code") THEN
+          TempDimBuf.DELETE;
+      END;
+      IF TESplitting.Dimension5 <> '' THEN BEGIN
+        TempDimBuf."Dimension Code" := GLSetup."Shortcut Dimension 5 Code";
+        TempDimBuf."Dimension Value Code" := TESplitting.Dimension5;
+        IF NOT TempDimBuf.INSERT THEN TempDimBuf.MODIFY;
+      END ELSE BEGIN
+        IF TempDimBuf.GET(TableNo,TempDimBuf."Entry No.",GLSetup."Shortcut Dimension 5 Code") THEN
+          TempDimBuf.DELETE;
+      END;
+      IF TESplitting.Dimension6 <> '' THEN BEGIN
+        TempDimBuf."Dimension Code" := GLSetup."Shortcut Dimension 6 Code";
+        TempDimBuf."Dimension Value Code" := TESplitting.Dimension6;
+        IF NOT TempDimBuf.INSERT THEN TempDimBuf.MODIFY;
+      END ELSE BEGIN
+        IF TempDimBuf.GET(TableNo,TempDimBuf."Entry No.",GLSetup."Shortcut Dimension 6 Code") THEN
+          TempDimBuf.DELETE;
+      END;
+      IF TESplitting.Dimension7 <> '' THEN BEGIN
+        TempDimBuf."Dimension Code" := GLSetup."Shortcut Dimension 7 Code";
+        TempDimBuf."Dimension Value Code" := TESplitting.Dimension7;
+        IF NOT TempDimBuf.INSERT THEN TempDimBuf.MODIFY;
+      END ELSE BEGIN
+        IF TempDimBuf.GET(TableNo,TempDimBuf."Entry No.",GLSetup."Shortcut Dimension 7 Code") THEN
+          TempDimBuf.DELETE;
+      END;
+      IF TESplitting.Dimension8 <> '' THEN BEGIN
+        TempDimBuf."Dimension Code" := GLSetup."Shortcut Dimension 8 Code";
+        TempDimBuf."Dimension Value Code" := TESplitting.Dimension8;
+        IF NOT TempDimBuf.INSERT THEN TempDimBuf.MODIFY;
+      END ELSE BEGIN
+        IF TempDimBuf.GET(TableNo,TempDimBuf."Entry No.",GLSetup."Shortcut Dimension 8 Code") THEN
+          TempDimBuf.DELETE;
+      END;
+      DimEntryNo1 := DimBufMgt.FindDimensions(TempDimBuf);
+      IF DimEntryNo1 = 0 THEN
+        DimEntryNo1 := DimBufMgt.InsertDimensions(TempDimBuf);
+      BufferNo := DimEntryNo1;
+    END;
+
+    LOCAL PROCEDURE "-- Publisher"@1113400000();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeJobPostCondensed@1113400007(VAR JobJnlLine@1113400002 : Record 210;PostBuffer@1113400000 : Record 5050259);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeJobPostStandardSplitt@1113400005(VAR JobJnlLine@1113400000 : Record 210;TESplitt@1113400001 : Record 5050275);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeJobPostStandard@1113400002(VAR JobJnlLine@1113400000 : Record 210;TELine@1113400001 : Record 5050256);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforeJobPostCondensedImmutable@1113400001(GenJnlLine@1113400006 : Record 81;TEAccount@1113400005 : Record 5050254;PostBuffer@1113400004 : Record 5050259;TELine@1113400003 : Record 5050256;AccountSource@1113400002 : 'Account,CRMemo';VAR TempDimBuf@1113400001 : Record 360;SetID@1113400000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnFillJobJnlLineInSeveralCases@1113400003();
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnFillJobJnlSplitt@1113400004(VAR JobJnlLine@1113400000 : Record 210;CRKAcc@1113400002 : Record 5050254;CRKPartAcc@1113400004 : Record 5050255;CRKPartAccLine@1113400003 : Record 5050256;CRKSplitting@1113400001 : Record 5050275);
+    BEGIN
+    END;
+
+    [Integration]
+    [External]
+    PROCEDURE OnFillJobJnlTEAcc@1113400009(VAR JobJnlLine@1113400001 : Record 210;CRKAcc@1113400000 : Record 5050254;CRKPartAcc@1113400004 : Record 5050255;CRKPartAccLine@1113400002 : Record 5050256;CRKSplitting@1113400003 : Record 5050275);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforeRunJobJnlLine@1113400010(VAR JobJnlLine@1113400006 : Record 210;TableNo@1113400005 : Integer;AccountNo@1113400004 : Code[20];PartAccountNo@1113400003 : Integer;LineNo@1113400002 : Integer;DimentryNo@1113400001 : Integer;VAR TempDimBuf@1113400000 : Record 360);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnAfterRunwithCheck@1113400012(VAR JobJnlLine@1113400000 : Record 210;AccNo@1113400001 : Code[20];PartAccNo@1113400002 : Integer;TableNo@1113400003 : Integer);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE _PSAF_@5025850();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE TestTCFixedRate@5025857(VAR PostJobLineVar@5025858 : Record 210;AccountNoPar@5025856 : Code[20];PartAccountNoPar@5025855 : Integer;IsCrMemoPar@5025852 : Boolean);
+    VAR
+      PSPLineLoc@5025850 : Record 5026264;
+      TEPartAccountLineLoc@5025853 : Record 5050256;
+    BEGIN
+      // START PSA001.stw New PArameter IsCrMemoPar
+      // Has Job already been checked?
+      // Replace JobTemp by Job Template Line as Temperorary Variable.
+      // Template No = Job No, Line No Travel Part Account No.
+
+      IF PSPLineTemplateTEMP.GET(PostJobLineVar."Job No.",PartAccountNoPar) THEN BEGIN
+        EXIT;
+      END;
+
+      // Is there any Travel Cost Fixed-Rate PSPLine for this job?
+      CLEAR(PSPLineLoc);
+      PSPLineLoc.SETCURRENTKEY(Active,"Job No.",Type,"No.","Phase Code","Task Code","Step Code","Work Status");
+      PSPLineLoc.SETRANGE(Active,TRUE);
+      PSPLineLoc.SETRANGE("Job No.",PostJobLineVar."Job No.");
+      PSPLineLoc.SETRANGE(Type,PSPLineLoc.Type::"Work Package");
+      PSPLineLoc.SETRANGE("Invoicing Type", PSPLineLoc."Invoicing Type"::"TC Fixed Rate");
+      PSPLineLoc.SETFILTER("Work Status",'%1|%2',PSPLineLoc."Work Status"::open,PSPLineLoc."Work Status"::"in progress");
+      IF NOT PSPLineLoc.FINDFIRST THEN BEGIN
+        // Job has not Travel Cost Fixed Rate
+        PSPLineTemplateTEMP.INIT;
+        PSPLineTemplateTEMP."Template No." := PostJobLineVar."Job No.";
+        PSPLineTemplateTEMP."Line No." := PartAccountNoPar;
+        PSPLineTemplateTEMP.INSERT(FALSE);
+        EXIT;
+      END;
+
+      // if the TE-Part Account Line refers to the same psp line, the dimensions could be transfered easily then.
+      // else check the travel account for a appropriate line, then take dimensions of this one.
+      // else get Dimensions from PSP Line
+
+      // Is the psp-line in the actual job journal equal to the TC Fixed Rate?
+      PSPLineLoc.SETRANGE("No.",PostJobLineVar."Work Package Code");
+      PSPLineLoc.SETRANGE("Phase Code",PostJobLineVar."Phase Code");
+      PSPLineLoc.SETRANGE("Task Code",PostJobLineVar."Task Code");
+      PSPLineLoc.SETRANGE("Step Code",PostJobLineVar."Step Code");
+      IF PSPLineLoc.FINDFIRST THEN BEGIN
+        // Remember Posting of Fixed Rate for this Job/Part Account Kombination
+        PSPLineTemplateTEMP.INIT;
+        PSPLineTemplateTEMP."Template No." := PostJobLineVar."Job No.";
+        PSPLineTemplateTEMP."Line No." := PartAccountNoPar;
+        PSPLineTemplateTEMP.INSERT(FALSE);
+        // Post Fixed Rate to this PSP Line
+        PostTCFixedRate(PostJobLineVar,PSPLineLoc,IsCrMemoPar,FALSE);
+      END ELSE BEGIN
+        // prÅfen ob spÑter noch RK auf pauschales RK-AP gebucht wird, dann diese Zeile verwenden
+        TEPartAccountLineLoc.SETRANGE("Account No.",AccountNoPar);
+        TEPartAccountLineLoc.SETRANGE("Part Account No.",PartAccountNoPar);
+        TEPartAccountLineLoc.SETRANGE("Invoicing Type",TEPartAccountLineLoc."Invoicing Type"::"TC Fixed Rate");
+        IF TEPartAccountLineLoc.FINDFIRST THEN BEGIN
+          EXIT;  // Auf spÑtere Buchung mit RK-Pauschal AP warten
+        END;
+
+        PSPLineLoc.SETCURRENTKEY("Job No.","Job Budget Name","Version No.","Line No."); //to find the first matching psp-line
+        PSPLineLoc.SETRANGE("No.");
+        PSPLineLoc.SETRANGE("Phase Code");
+        PSPLineLoc.SETRANGE("Task Code");
+        PSPLineLoc.SETRANGE("Step Code");
+        IF PSPLineLoc.FINDFIRST THEN;  //das RK-Pauschal AP, Filter auf Type + Abr.Art sind noch aktiv nur AP+HUT wurden gelîst
+        // Remember Posting of Fixed Rate for this Job/Part Account Kombination
+        PSPLineTemplateTEMP.INIT;
+        PSPLineTemplateTEMP."Template No." := PostJobLineVar."Job No.";
+        PSPLineTemplateTEMP."Line No." := PartAccountNoPar;
+        PSPLineTemplateTEMP.INSERT(FALSE);
+
+        // Post to Work Package
+        PostTCFixedRate(PostJobLineVar,PSPLineLoc,IsCrMemoPar,TRUE);
+      END;
+      // STOP PSA001.stw
+    END;
+
+    LOCAL PROCEDURE PostTCFixedRate@5025852(VAR JobJournalLineVar@5025851 : Record 210;PSPLineLocPar@5025852 : Record 5026264;IsCrMemoPar@5025850 : Boolean;ChangeWPInJobJournal@5025854 : Boolean);
+    VAR
+      C_PSA001Loc@5025853 : TextConst 'DEU=Reisekostenpauschale;ENU=Travel Cost Fixed Rate';
+      WorkPackageLoc@5025855 : Record 5026269;
+      JobTravelRateFlatChargeLoc@5025856 : Record 5025912;
+      PostJobJnlLine@5025857 : Codeunit 1012;
+      UseLocationFlatRateLoc@5025858 : Boolean;
+    BEGIN
+      // START PSA001.stw:
+      // Posting of Fixed Rate to correspondent PSP Line
+      WITH JobJournalLineVar DO BEGIN
+        UseLocationFlatRateLoc := FALSE;
+        JobTravelRateFlatChargeLoc.SETRANGE("Job No.","Job No.");
+        JobTravelRateFlatChargeLoc.SETRANGE("Travel Cost Location Code",TEEmployee."Location Code");
+        IF NOT JobTravelRateFlatChargeLoc.FINDFIRST THEN BEGIN
+          JobTravelRateFlatChargeLoc.SETRANGE("Travel Cost Location Code",'');
+          IF JobTravelRateFlatChargeLoc.FINDFIRST THEN BEGIN
+            UseLocationFlatRateLoc := TRUE;
+          END;
+        END ELSE BEGIN
+          UseLocationFlatRateLoc := TRUE;
+        END;
+
+        "Direct Unit Cost (LCY)" := 0;
+        "Unit Cost (LCY)" := 0;
+        "Total Cost (LCY)" := 0;
+        "Unit Cost" := 0;
+        "Total Cost" := 0;
+
+        Quantity := 1;
+        "Quantity (Base)" := 1;
+        "Invoicing Quantity" := 1;
+        Chargeable := TRUE;
+        Description := C_PSA001Loc;
+
+        IF UseLocationFlatRateLoc THEN BEGIN
+          VALIDATE("Unit Price", JobTravelRateFlatChargeLoc."TC Flat Charge (ICY)");
+        END ELSE BEGIN
+          "Unit Price (LCY)" := PSPLineLocPar."Unit Price (LCY)";
+          "Total Price (LCY)" := PSPLineLocPar."Unit Price (LCY)";
+          "Line Amount (LCY)" := PSPLineLocPar."Unit Price (LCY)";
+
+          "Unit Price" := PSPLineLocPar."Unit Price (ICY)";
+          "Total Price" := PSPLineLocPar."Unit Price (ICY)";
+          "Line Amount" := PSPLineLocPar."Unit Price (ICY)";
+        END;
+
+        "Line Discount Amount (LCY)" := 0;
+        "Line Discount Amount" := 0;
+
+        IF IsCrMemoPar THEN BEGIN
+          Quantity := -1;
+          "Quantity (Base)" := -1;
+          "Invoicing Quantity" := -1;
+          "Total Price (LCY)" := "Total Price (LCY)" * -1;
+          "Line Amount (LCY)" := "Line Amount (LCY)" * -1;
+          "Total Price" := "Total Price" * -1;
+          "Line Amount" := "Line Amount" * -1;
+        END;
+
+        IF ChangeWPInJobJournal THEN BEGIN
+          WorkPackageLoc.GET(PSPLineLocPar."No.");
+          WorkPackageLoc.TESTFIELD("Invoice No.");
+          CASE WorkPackageLoc."Invoice Type" OF
+            WorkPackageLoc."Invoice Type"::Resource:  Type := Type::Resource;
+            WorkPackageLoc."Invoice Type"::Item:  Type := Type::Item;
+            WorkPackageLoc."Invoice Type"::"Account (GL)":  Type := Type::"G/L Account";
+          END;
+          "No." := WorkPackageLoc."Invoice No.";
+          "Unit of Measure Code" := PSPLineLocPar."Unit of Measure Code";
+          "Work Type Code" := PSPLineLocPar."Work Type Code";
+          "Invoicing Unit of Measure Code" := PSPLineLocPar."Invoicing Unit of Measure Code";
+          "Work Package Code" := PSPLineLocPar."No.";
+          "Phase Code" := PSPLineLocPar."Phase Code";
+          "Task Code" := PSPLineLocPar."Task Code";
+          "Step Code" := PSPLineLocPar."Step Code";
+          "Shortcut Dimension 1 Code" := PSPLineLocPar."Shortcut Dimension 1 Code";
+          "Shortcut Dimension 2 Code" := PSPLineLocPar."Shortcut Dimension 2 Code";
+          "Invoicing Type" := "Invoicing Type"::"TC Fixed Rate";
+          "Dimension Set ID" := PSPLineLocPar."Dimension Set ID";
+        END;
+      END;
+      CLEAR(PostJobJnlLine);
+      PostJobJnlLine.RunWithCheck(JobJournalLineVar);
+      // STOP PSA001.stw
+    END;
+
+    LOCAL PROCEDURE ReverseJobJobLine@5025851(VAR JobJnlLineVar@5025850 : Record 210);
+    BEGIN
+      // START PSA001.stw
+      // in case of CreditMemo the Job Ledger Entries has the wrong sign in Qty.
+      // the Amount is correct. So the sign of the Qty has to be changed into minus and
+      // the sign of the unit prices/cost has to be changed into plus
+      WITH JobJnlLineVar DO BEGIN
+        Quantity := - Quantity;
+        "Quantity (Base)" := - "Quantity (Base)";
+        "Invoicing Quantity" := - "Invoicing Quantity";
+        "Invoicing Quantity (Base)" := - "Invoicing Quantity (Base)";
+
+        "Direct Unit Cost (LCY)" := - "Direct Unit Cost (LCY)";
+        "Unit Cost (LCY)" := - "Unit Cost (LCY)";
+        "Unit Cost" := - "Unit Cost";
+
+        "Unit Price (LCY)" := - "Unit Price (LCY)";
+        "Unit Price" := - "Unit Price";
+      END;
+      // STOP PSA001.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      CRK Job Posting
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2019-05-31  stw  2237         Merge all PSA features
+                                        - Summary Posting unsupported
+                                        - Posting with Job Type Unsupported
+                                        - Invoicing UoM, Efficiency Date, Name
+                                        - Fix Travel Cost Rate-Postinges
+                                        ...
+      002 2019-07-30  mr                GET-BugFix
+    }
+    END.
+  }
+}
+

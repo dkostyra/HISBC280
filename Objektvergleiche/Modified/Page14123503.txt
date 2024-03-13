@@ -1,0 +1,171 @@
+OBJECT Page 14123503 ES Windows Logins
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Benutzer;
+               ENU=Users];
+    ApplicationArea=#All;
+    SourceTable=Table14123503;
+    PageType=List;
+    UsageCategory=Lists;
+    OnOpenPage=BEGIN
+                 ESSecuritySetup.TestPublishCompany;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520018;1 ;ActionGroup;
+                      CaptionML=[DEU=A&nmeldung;
+                                 ENU=&Login] }
+      { 1240520019;2 ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Zugriffssteuerungen;
+                                 ENU=Access Controls];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123504;
+                      RunPageLink=Login SID=FIELD(SID);
+                      Promoted=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520021;2 ;Action    ;
+                      CaptionML=[DEU=Summenzugriffsrechte;
+                                 ENU=Summary Permissions];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123569;
+                      RunPageLink=Type=CONST(Windows Login),
+                                  Code=FIELD(User ID);
+                      Promoted=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520026;2 ;Action    ;
+                      CaptionML=[DEU=Windowsgruppen-Summenzugriffsrechte;
+                                 ENU=Windows Group Summary Permissions];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123569;
+                      RunPageLink=Type=CONST(Windows Group),
+                                  Code=FIELD(User ID);
+                      Promoted=No;
+                      Visible=FALSE;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520020;2 ;Action    ;
+                      CaptionML=[DEU=Bemerkungen;
+                                 ENU=Comments];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=ViewComments;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Comment(2,'');
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=SID;
+                ImplicitType=GUID }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=ID;
+                ImplicitType=Text132 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="User Name";
+                Visible=FALSE;
+                ImplicitType=Text208 }
+
+    { 1   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr=State;
+                ImplicitType=Option }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Expiry Date";
+                ImplicitType=DateTime }
+
+    { 3   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Windows Security ID";
+                ImplicitType=Text119 }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Change Password";
+                ImplicitType=Boolean }
+
+    { 5   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="License Type";
+                ImplicitType=Option }
+
+    { 1240520024;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="User ID";
+                ImplicitType=Code50 }
+
+    { 1240520022;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Windows Access Controls";
+                ImplicitType=Integer }
+
+    { 1240520027;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Summary Permissions";
+                ImplicitType=Integer }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900389307;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Login SID=FIELD(SID);
+                PagePartID=Page14123528;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1901496507;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Table ID=CONST(14123503),
+                            SID=FIELD(SID);
+                PagePartID=Page14123526;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#ALL;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ESSecuritySetup@1240520001 : Record 14123521;
+
+    BEGIN
+    END.
+  }
+}
+

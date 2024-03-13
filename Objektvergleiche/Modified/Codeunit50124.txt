@@ -1,0 +1,78 @@
+OBJECT Codeunit 50124 Ext. PSA Job Account Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetGenProdPostingGrp@50001(VAR PSAJobAccountEntryVar@50000 : Record 5026272) : Code[20];
+    VAR
+      GLAccountLoc@50001 : Record 15;
+      ResourceGroupLoc@50002 : Record 152;
+      ResourceLoc@50003 : Record 156;
+      ItemLoc@50004 : Record 27;
+      WorkPackageLoc@50005 : Record 5026269;
+      ExtWorkPackageLoc@50006 : Codeunit 50123;
+    BEGIN
+      IF PSAJobAccountEntryVar."No." = '' THEN BEGIN
+        EXIT;
+      END;
+      CASE PSAJobAccountEntryVar.Type OF
+        PSAJobAccountEntryVar.Type::"Account (G/L)":
+          BEGIN
+            GLAccountLoc.GET(PSAJobAccountEntryVar."No.");
+            GLAccountLoc.TESTFIELD("Gen. Prod. Posting Group");
+            EXIT(GLAccountLoc."Gen. Prod. Posting Group");
+          END;
+        PSAJobAccountEntryVar.Type::"Group (Resource)":
+          BEGIN
+            ResourceGroupLoc.GET(PSAJobAccountEntryVar."No.");
+            ResourceGroupLoc.TESTFIELD("Gen. Product Posting Group");
+            EXIT(ResourceGroupLoc."Gen. Product Posting Group");
+          END;
+        PSAJobAccountEntryVar.Type::Resource:
+          BEGIN
+            ResourceLoc.GET(PSAJobAccountEntryVar."No.");
+            ResourceLoc.TESTFIELD("Gen. Prod. Posting Group");
+            EXIT(ResourceLoc."Gen. Prod. Posting Group");
+          END;
+        PSAJobAccountEntryVar.Type::Item:
+          BEGIN
+            ItemLoc.GET(PSAJobAccountEntryVar."No.");
+            ItemLoc.TESTFIELD("Gen. Prod. Posting Group");
+            EXIT(ItemLoc."Gen. Prod. Posting Group");
+          END;
+        PSAJobAccountEntryVar.Type::"Work Package":
+          BEGIN
+            WorkPackageLoc.GET(PSAJobAccountEntryVar."No.");
+            EXIT(ExtWorkPackageLoc.GetProductPostingGrp(WorkPackageLoc));
+          END;
+        ELSE BEGIN
+          PSAJobAccountEntryVar.FIELDERROR(Type);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-15  stw     54           Get Product Group By Invoicing Type/No.
+    }
+    END.
+  }
+}
+

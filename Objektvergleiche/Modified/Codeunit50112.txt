@@ -1,0 +1,37 @@
+OBJECT Codeunit 50112 Ext. PSA Job PSP Line Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5025878,OnAfterValidateEvent,"No.")]
+    LOCAL PROCEDURE TransferInfoFromWorkPackageAfterValidateNo@50002(VAR Rec@50000 : Record 5025878;VAR xRec@50001 : Record 5025878;CurrFieldNo@50002 : Integer);
+    VAR
+      WorkPackageLoc@50003 : Record 5026269;
+    BEGIN
+      IF (Rec.Type <> Rec.Type::"Work Package") OR
+         (Rec."No." = '')
+      THEN BEGIN
+        EXIT;
+      END;
+
+      WorkPackageLoc.GET(Rec."No.");
+      Rec."Differ. Budget Calculation" := WorkPackageLoc."Differ. Budget Calculation";
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

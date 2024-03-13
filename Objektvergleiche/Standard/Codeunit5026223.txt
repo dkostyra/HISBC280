@@ -1,0 +1,588 @@
+OBJECT Codeunit 5026223 ZDE-Card Post
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.09.19;
+    Time=12:00:00;
+    Version List=PSA14.00.10;
+  }
+  PROPERTIES
+  {
+    TableNo=5026244;
+    Permissions=TableData 169=rimd,
+                TableData 5026246=rimd,
+                TableData 5026247=rimd;
+    OnRun=BEGIN
+            ZDEHeader.COPY(Rec);
+            Code;
+            Rec := ZDEHeader;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      JobSetup@5025870 : Record 315;
+      JobJnlLine@5025871 : Record 210;
+      PostZDEHeader@5025872 : Record 5026247;
+      PostZDELine@5025873 : Record 5026246;
+      SourceCodeSetup@5025874 : Record 242;
+      JobTimeJnlLine@5025875 : Record 5025850;
+      ZDEHeader@5025877 : Record 5026244;
+      ZDELine@5025878 : Record 5026243;
+      ZDELineCommentline@5025879 : Record 5026245;
+      DimMgt@5025880 : Codeunit 408;
+      PSADimMgt@5025876 : Codeunit 5025947;
+      JobTimeJnlPostLine@5025881 : Codeunit 5025853;
+      JobTimeTransferLine@5025868 : Codeunit 5025858;
+      JobTransferLine@5025869 : Codeunit 1004;
+      JobJnlPostLine@5025882 : Codeunit 1012;
+      PSATimeMgt@5025851 : Codeunit 5025870;
+      SourceCodeZDE@5025863 : Code[10];
+      CheckLineCounter@5025864 : Integer;
+      PostLineCounter@5025865 : Integer;
+      b@5025866 : Integer;
+      NoMessages@5025867 : Boolean;
+      Window@5025850 : Dialog;
+      C_PSA_PostZDECardQst@5025862 : TextConst 'DEU=Wollen Sie die ZDE-Karte buchen?;ENU=Do you want to post the ZDE-Card ?';
+      C_PSA_CheckLinesDialog@5025861 : TextConst 'DEU=Zeilen prfen                     #2######\;ENU=Check Lines                     #2######\';
+      C_PSA_PostLinesDialog@5025860 : TextConst 'DEU=Zeilen buchen                     #3######;ENU=Post Lines                     #3######';
+      C_PSA_PostZDEDialog@5025859 : TextConst 'DEU=Buchen von ZDE-Karte %1 %2;ENU=Posting ZDE-Card %1 %2';
+      C_PSA_TimeAllocationIncompleteErr@5025858 : TextConst 'DEU=Die Zeit wurde nicht komplett verteilt.;ENU=Time is not completely allocated.';
+      C_PSA_NothingToPostErr@5025857 : TextConst 'DEU=Es gibt nichts zu buchen.;ENU=Nothing to post.';
+      C_PSA006@5025856 : TextConst 'DEU=Die Kombination der in %1 verwendeten Dimensionen ist gesperrt. %2;ENU=The combination of dimensions used in %1 is blocked. %2';
+      C_PSA007@5025855 : TextConst 'DEU=Die Kombination der in %1, Zeilennr. %2, verwendeten Dimensionen ist gesperrt. %3;ENU=The combination of dimensions used in %1, line no. %2 is blocked. %3';
+      C_PSA008@5025854 : TextConst 'DEU=Die Dimensionen, die in %1 verwendet werden, sind ungltig. %2;ENU=The dimensions used in %1 are invalid. %2';
+      C_PSA009@5025853 : TextConst 'DEU=Die Dimensionen, die in %1, Zeilennr. %2, verwendet werden, sind ungltig. %3;ENU=The dimensions used in %1, line no. %2 are invalid. %3';
+      C_PSA_QtyZeroErr@5025852 : TextConst 'DEU=Menge darf nicht 0 sein in ZDE-Zeile %1 %2 %3.;ENU=Quantity must not be 0 in ZDE-Line %1 %2 %3.';
+
+    LOCAL PROCEDURE Code@5025850();
+    BEGIN
+      // START PSA059.stw
+      OnBeforeCode(ZDEHeader,NoMessages);
+      // STOP PSA059.stw
+      IF NOT NoMessages THEN BEGIN
+        IF NOT CONFIRM(C_PSA_PostZDECardQst) THEN BEGIN
+          EXIT;
+        END;
+      END;
+      CLEAR(JobTimeJnlPostLine);
+      CLEAR(JobJnlPostLine);
+      JobSetup.GET;
+      SourceCodeSetup.GET;
+      SourceCodeZDE := SourceCodeSetup."ZDE-Card";
+
+      // START PSA059.stw
+      OnAfterGetSetups(JobSetup,SourceCodeSetup);
+      // STOP PSA059.stw
+
+      WITH ZDEHeader DO BEGIN
+
+        // START PSA059.stw
+        OnBeforeCheckZDEHeader(ZDEHeader);
+        // STOP PSA059.stw
+        TESTFIELD("No.");
+        TESTFIELD(Date);
+        TESTFIELD(Status,Status::released);
+        PSATimeMgt.TestDateOnPosting(Date);
+
+        ZDELine.RESET;
+        ZDELine.SETRANGE("ZDE No.","No.");
+        ZDELine.SETRANGE(Date,Date);
+        IF NOT ZDELine.FINDFIRST THEN BEGIN
+          ERROR(C_PSA_NothingToPostErr);
+        END;
+        // START PSA057.stw
+        PSADimMgt.CheckGlobalDim("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",STRSUBSTNO('%1 %2',TABLECAPTION,GETPOSITION(TRUE)));
+        // STOP PSA057.stw
+
+        CheckDimComb(0,"Dimension Set ID");
+        CheckDimValuePosting(0,"Dimension Set ID");
+
+        CALCFIELDS("Qty. Allocated");
+        IF ABS(ROUND(Quantity,0.01) - ROUND("Qty. Allocated",0.01)) >= 0.04 THEN BEGIN
+          ERROR(C_PSA_TimeAllocationIncompleteErr);
+        END;
+
+        // START PSA054.stw
+        OnAfterCheckZDEHeader(ZDEHeader);
+        // STOP PSA054.stw
+
+        Window.OPEN(
+          '#1#########################################\' +
+          C_PSA_CheckLinesDialog +
+          C_PSA_PostLinesDialog);
+
+        Window.UPDATE(1,STRSUBSTNO(C_PSA_PostZDEDialog,"No.","Job No."));
+
+        // Posting Header
+        // START PSA054.stw
+        LOCKTABLE;
+        ZDELine.LOCKTABLE;
+        // STOP PSA054.stw
+
+        // Check Lines
+        CheckLineCounter := 0;
+        ZDELine.RESET;
+        ZDELine.SETCURRENTKEY("ZDE No.",Date,"Line No.");
+        ZDELine.SETRANGE("ZDE No.","No.");
+        ZDELine.SETRANGE(Date,Date);
+        IF ZDELine.FINDSET THEN BEGIN
+          REPEAT
+            CheckLineCounter := CheckLineCounter + 1;
+            Window.UPDATE(2,CheckLineCounter);
+            CheckZDELine(ZDELine);
+          UNTIL ZDELine.NEXT = 0;
+        END;
+
+        // insert posted ZDE-Header:
+        PostZDEHeader.INIT;
+        PostZDEHeader.TRANSFERFIELDS(ZDEHeader);
+        PostZDEHeader.Status := PostZDEHeader.Status::Posted;
+        PostZDEHeader.INSERT(FALSE);
+
+        // create posted ZDE-Lines
+        PostLineCounter := 0;
+        ZDELine.RESET;
+        ZDELine.SETRANGE("ZDE No.","No.");
+        ZDELine.SETRANGE(Date,Date);
+        IF ZDELine.FINDSET THEN BEGIN
+          REPEAT
+            PostLineCounter := PostLineCounter + 1;
+            Window.UPDATE(3,PostLineCounter);
+            CLEAR(PostZDELine);
+            PostZDELine.TRANSFERFIELDS(ZDELine);
+            PostZDELine."Job No." := ZDELine."Job No.";
+            PostZDELines(ZDELine);
+            PostZDELine.INSERT(FALSE);
+          UNTIL ZDELine.NEXT = 0;
+        END;
+
+        // delete ZDE-Header/-Lines
+        ZDELine.RESET;
+        ZDELine.SETRANGE("ZDE No.","No.");
+        ZDELine.SETRANGE(Date,Date);
+        // START PSA054.stw
+        ZDELine.DELETEALL(FALSE);
+        // IF ZDELine.FINDSET THEN
+        //  REPEAT
+        //    ZDELine.DELETE(FALSE);
+        //  UNTIL ZDELine.NEXT = 0;
+        // STOP PSA054.stw
+
+        DELETE(FALSE);
+
+      END;
+      Window.CLOSE;
+    END;
+
+    LOCAL PROCEDURE CheckZDELine@5025851(ZDELinePar@5025850 : Record 5026243);
+    BEGIN
+      WITH ZDELinePar DO BEGIN
+        TESTFIELD("ZDE No.");
+        TESTFIELD("Line No.");
+
+        // START PSA057.stw
+        PSADimMgt.CheckGlobalDim("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",STRSUBSTNO('%1 %2',TABLECAPTION,GETPOSITION(TRUE)));
+        // STOP PSA057.stw
+
+        CheckDimComb("Line No.","Dimension Set ID");
+        CheckDimValuePosting("Line No.","Dimension Set ID");
+
+        IF Quantity = 0 THEN BEGIN
+          Window.CLOSE;
+          ERROR(C_PSA_QtyZeroErr,"ZDE No.",Date,"Line No.");
+        END;
+
+        PSATimeMgt.TestJobOnPosting("Res.-No.","Job No.");
+        IF "Job No." <> '' THEN BEGIN
+          PSATimeMgt.TestJobPostingLevelZDELine(ZDELinePar);
+        END;
+
+        PSATimeMgt.TestToDoOnPosting("Job No.","To-Do No.","Work Package Code","Phase Code","Task Code","Step Code");
+
+        // START PSA054.stw
+        OnAfterCheckZDELine(ZDELinePar,ZDEHeader);
+        // STOP PSA054.stw
+      END;
+    END;
+
+    LOCAL PROCEDURE PostZDELines@5025852(ZDELinePar@5025850 : Record 5026243);
+    BEGIN
+      WITH ZDELinePar DO BEGIN
+
+        // posting Job Time Entries:
+        IF "Job No." <> '' THEN BEGIN
+          IF JobSetup."ZDE Posting" = JobSetup."ZDE Posting"::JobTimeLedgerEntry THEN BEGIN
+            PostTimeJournalLines(ZDELinePar);
+            PostZDELine."Entry No. Job Time" := JobTimeJnlLine."Job.-Time Entry No.";
+          END;
+          IF JobSetup."ZDE Posting" = JobSetup."ZDE Posting"::JobLedgerEntry THEN BEGIN
+            PostJobJnllLines(ZDELinePar);
+            PostZDELine."Entry No. Job Entry Employee" := JobJnlLine."Posted Job Ledger Entry No";
+          END;
+          IF JobSetup."ZDE Posting" = JobSetup."ZDE Posting"::"Job-TimeAndJobLedgerEntry" THEN BEGIN
+            PostTimeJournalLines(ZDELinePar);
+            PostZDELine."Entry No. Job Time" := JobTimeJnlLine."Job.-Time Entry No.";
+            PostJobJnllLines(ZDELinePar);
+            PostZDELine."Entry No. Job Entry Employee" := JobJnlLine."Posted Job Ledger Entry No";
+          END;
+        END;
+        IF "Reason Absence Code" <> '' THEN BEGIN
+          RegisterAbsence(ZDELinePar);
+        END;
+
+        // START PSA054.stw
+        OnAfterPostZDELine(ZDELinePar);
+        // STOP PSA054.stw
+      END;
+    END;
+
+    LOCAL PROCEDURE PostTimeJournalLines@5025853(ZDELinePar@5025850 : Record 5026243);
+    BEGIN
+      // START PSA054.stw
+      WITH JobTimeJnlLine DO BEGIN
+        INIT;
+        JobTimeTransferLine.FromZDELineToJobTimeJournalLine(ZDELinePar,ZDEHeader,JobTimeJnlLine);
+        "Source Code" := SourceCodeZDE;
+      END;
+
+      SplittJobTimeJourComment(JobTimeJnlLine);
+      JobTimeJnlPostLine.RunWithCheck(JobTimeJnlLine);
+      // STOP PSA054.stw
+    END;
+
+    LOCAL PROCEDURE PostJobJnllLines@5025854(ZDELinePar@5025850 : Record 5026243);
+    VAR
+      ZDECommentLineLoc@5025851 : Record 5026245;
+      TempJnlLineCommentLoc@5025852 : TEMPORARY Record 5025856;
+      CommentMgt@5025853 : Codeunit 5025960;
+    BEGIN
+      // START PSA054.stw
+      WITH JobJnlLine DO BEGIN
+        INIT;
+        // START PSA055.stw // Moved Up
+        IF JobSetup."ZDE Posting" = JobSetup."ZDE Posting"::"Job-TimeAndJobLedgerEntry" THEN BEGIN
+          "Entry No. Time Ledger" := JobTimeJnlLine."Job.-Time Entry No.";
+        END ELSE BEGIN
+          "Entry No. Time Ledger" := -1;
+        END;
+        // STOP PSA055.stw
+        JobTransferLine.FromZDELineToJobJnlLine(ZDELinePar,ZDEHeader,JobJnlLine);
+        "Source Code" := SourceCodeZDE;
+        // START PSA055.stw
+        IF JobSetup."ZDE Posting" <> JobSetup."ZDE Posting"::"Job-TimeAndJobLedgerEntry" THEN BEGIN
+          "Entry No. Time Ledger" := 0;
+        END;
+        // STOP PSA055.stw
+        UpdateBudgetLine(ZDELinePar);
+      END;
+      ZDECommentLineLoc.RESET;
+      ZDECommentLineLoc.SETRANGE("ZDE No.",ZDELinePar."ZDE No.");
+      ZDECommentLineLoc.SETRANGE("ZDE-Date",ZDELinePar.Date);
+      ZDECommentLineLoc.SETRANGE("ZDE-Line No.",ZDELinePar."Line No.");
+      IF NOT TempJnlLineCommentLoc.ISEMPTY THEN
+        TempJnlLineCommentLoc.DELETEALL;
+      CommentMgt.CopyZDLineCommToJnlLineComm(ZDECommentLineLoc,TempJnlLineCommentLoc);
+      JobJnlPostLine.SetJnlLineCommentLines(TempJnlLineCommentLoc);
+
+      JobJnlPostLine.RunWithCheck(JobJnlLine);
+      // STOP PSA054.stw
+    END;
+
+    LOCAL PROCEDURE CreateJobTimeComment@5025855(JobTimeJourLine@5025850 : Record 5025850;ZDELineCommentlinePar@5025851 : Record 5026245;LineNoPar@5025852 : Integer);
+    VAR
+      JobTimeJourLineComment@5025853 : Record 5025856;
+    BEGIN
+      WITH JobTimeJourLineComment DO BEGIN
+        RESET;
+        INIT;
+        "Table No." := DATABASE::"Job-Time Journal Line";
+        "Journal Template Name" := JobTimeJourLine."Journal Template Name";
+        "Journal Batch Name" := JobTimeJourLine."Journal Batch Name";
+        "No." := JobTimeJourLine."Line No.";
+        "Line No." := LineNoPar;
+        Date := ZDELineCommentlinePar."ZDE-Date";
+        Code := ZDELineCommentlinePar.Code;
+        Comment := ZDELineCommentlinePar.Description;
+        "Print in Customer Doc." := ZDELineCommentlinePar."Print in Customer Doc.";
+        INSERT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE SplittJobTimeJourComment@5025856(JobTimeJourLine@5025850 : Record 5025850);
+    BEGIN
+      ZDELineCommentline.SETRANGE("ZDE No.",ZDELine."ZDE No.");
+      ZDELineCommentline.SETRANGE("ZDE-Date",ZDELine.Date);
+      ZDELineCommentline.SETRANGE("ZDE-Line No.",ZDELine."Line No.");
+      IF ZDELineCommentline.FINDSET THEN BEGIN
+        REPEAT
+          b := b + 1;
+          // Start PSA25.dh
+          CreateJobTimeComment(JobTimeJourLine,ZDELineCommentline,b);
+          // Stop PSA25.dh
+        UNTIL ZDELineCommentline.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckDimComb@5025857(LineNoPar@5025850 : Integer;DimensionSetIDPar@5025851 : Integer);
+    BEGIN
+      // START PSA039.stw
+      IF NOT DimMgt.CheckDimIDComb(DimensionSetIDPar) THEN BEGIN
+        IF LineNoPar = 0 THEN BEGIN
+          ERROR(C_PSA006,ZDEHeader."No.",DimMgt.GetDimCombErr);
+        END ELSE BEGIN
+          ERROR(C_PSA007,ZDEHeader."No.",LineNoPar,DimMgt.GetDimCombErr);
+        END;
+      END;
+      // STOP PSA039.stw
+    END;
+
+    LOCAL PROCEDURE CheckDimValuePosting@5025858(LineNoPar@5025850 : Integer;DimensionSetIDPar@5025851 : Integer);
+    VAR
+      ZDELineLoc@5025852 : Record 5026243;
+      TableIDArrLoc@5025853 : ARRAY [10] OF Integer;
+      NumberArrLoc@5025854 : ARRAY [10] OF Code[20];
+    BEGIN
+      // START PSA039.stw
+      IF LineNoPar <> 0 THEN BEGIN
+        ZDELineLoc.GET(ZDEHeader."No.",ZDEHeader.Date,LineNoPar);
+        TableIDArrLoc[1] := DATABASE::Resource;
+        NumberArrLoc[1] := ZDELineLoc."Res.-No.";
+        TableIDArrLoc[2] := DATABASE::Job;
+        NumberArrLoc[2] := ZDELineLoc."Job No.";
+        TableIDArrLoc[3] := DATABASE::"Resource Group";
+        NumberArrLoc[3] := ZDELineLoc."Resource Group No.";
+        TableIDArrLoc[4] := DATABASE::"Work Type";
+        NumberArrLoc[4] := ZDELineLoc."Work Type Code";
+        IF NOT DimMgt.CheckDimValuePosting(TableIDArrLoc,NumberArrLoc,DimensionSetIDPar) THEN BEGIN
+          ERROR(C_PSA009,ZDEHeader."No.",LineNoPar,DimMgt.GetDimValuePostingErr);
+        END;
+      END ELSE BEGIN
+        TableIDArrLoc[1] := DATABASE::Resource;
+        NumberArrLoc[1] := ZDEHeader."Res.-No.";
+        TableIDArrLoc[2] := DATABASE::Job;
+        NumberArrLoc[2] := ZDEHeader."Job No.";
+        IF NOT DimMgt.CheckDimValuePosting(TableIDArrLoc,NumberArrLoc,DimensionSetIDPar) THEN BEGIN
+          ERROR(C_PSA008,ZDEHeader."No.",DimMgt.GetDimValuePostingErr);
+        END;
+      END;
+      // STOP PSA039.stw
+    END;
+
+    PROCEDURE ShowNoConfirm@5025859();
+    BEGIN
+      NoMessages := TRUE;
+    END;
+
+    LOCAL PROCEDURE RegisterAbsence@5025860(ZDELinePar@5025850 : Record 5026243);
+    VAR
+      EmployeeAbsenceLoc@5025851 : Record 5207;
+      Resource@5025852 : Record 156;
+      NextNo@5025853 : Integer;
+    BEGIN
+      // START PSA054.stw
+      CLEAR(EmployeeAbsenceLoc);
+      IF EmployeeAbsenceLoc.FINDLAST THEN BEGIN
+        NextNo := EmployeeAbsenceLoc."Entry No." + 1;
+      END ELSE BEGIN
+        NextNo := 1;
+      END;
+
+      IF NOT Resource.GET(ZDELinePar."Res.-No.") THEN BEGIN
+        Resource.INIT;
+      END;
+
+      EmployeeAbsenceLoc.INIT;
+      EmployeeAbsenceLoc."Entry No." := NextNo;
+      EmployeeAbsenceLoc."Employee No." := ZDEHeader."Employee No.";
+      EmployeeAbsenceLoc."From Date" := ZDELinePar.Date;
+      EmployeeAbsenceLoc."Cause of Absence Code" := ZDELinePar."Reason Absence Code";
+      EmployeeAbsenceLoc.Description := ZDELinePar.Description;
+      EmployeeAbsenceLoc.Quantity := ZDELinePar.Quantity;
+      EmployeeAbsenceLoc."Quantity (Base)" := ZDELinePar.Quantity;
+      EmployeeAbsenceLoc."Unit of Measure Code" := Resource."Base Unit of Measure";
+      EmployeeAbsenceLoc."Resource No." := Resource."No.";
+      EmployeeAbsenceLoc."Res.-Grp. No." := Resource."Resource Group No.";
+      // START PSA058.stw
+      OnAfterInitializedEmployeeAbsence(EmployeeAbsenceLoc,ZDEHeader,ZDELine);
+      // STOP PSA058.stw
+      EmployeeAbsenceLoc.INSERT(FALSE);
+      // STOP PSA054.stw
+    END;
+
+    LOCAL PROCEDURE UpdateBudgetLine@5025861(ZDELine2Par@5025850 : Record 5026243);
+    VAR
+      JobBudgetLineLoc@5025851 : Record 5026261;
+    BEGIN
+      // START psa34.mr + PSA039.stw
+      IF ZDELine2Par."To-Do No." = '' THEN BEGIN
+        EXIT;
+      END;
+      WITH JobBudgetLineLoc DO BEGIN
+        RESET;
+        SETCURRENTKEY("To-Do No.",Active);
+        SETRANGE("To-Do No.",ZDELine2Par."To-Do No.");
+        SETRANGE(Active,TRUE);
+        SETRANGE("No.",ZDELine2Par."Res.-No.");
+        IF NOT FINDFIRST THEN
+          SETRANGE("No.");
+        IF NOT FINDFIRST THEN BEGIN
+          EXIT;
+        END;
+
+        Status := Status::"In Progress";
+        CASE TRUE OF
+          ZDELine2Par."Qty. to Complete" <> 0:
+            BEGIN
+              VALIDATE("Qty. to Complete",ZDELine2Par."Qty. to Complete"); //Prio 1
+            END;
+          ZDELine2Par."To-Do Progress" <> 0:
+            BEGIN
+              VALIDATE("Progress %",ZDELine2Par."To-Do Progress"); //Prio 2
+            END;
+          "Progress %" > 0: //Prio 3
+            BEGIN
+              VALIDATE("Progress %");
+            END;
+        END; // CASE
+
+        IF "Progress %" = 100 THEN BEGIN
+          Status := Status::Completed;
+        END;
+        MODIFY(FALSE);
+      END;
+      // stop psa34.mr + PSA039.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCode@5025865(VAR ZDEHeaderVar@5025850 : Record 5026244;VAR NoMessagesVar@5025851 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetSetups@5025868(VAR JobsSetupVar@5025850 : Record 315;VAR SourceCodeSetupVar@5025851 : Record 242);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckZDEHeader@5025871(ZDEHeaderPar@5025850 : Record 5026244);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckZDEHeader@5025862(VAR ZDEHeaderVar@5025850 : Record 5026244);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckZDELine@5025864(VAR ZDELineVar@5025851 : Record 5026243;ZDEHeaderPar@5025850 : Record 5026244);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostZDELine@5025867(VAR ZDELineVar@5025850 : Record 5026243);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitializedEmployeeAbsence@5025863(VAR EmployeeAbsenceVar@5025850 : Record 5207;ZDEHeaderPar@5025851 : Record 5026244;ZDELinePar@5025852 : Record 5026243);
+    BEGIN
+      // PSA058.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      cs   Christian Schnieringer
+      dde  Daniel Detzel
+      dh   Daniel H„rle
+      gha
+      hpk  Hans-Peter Koros
+      mr   Michael Romano
+      ms
+      rb   Ralf Bengl
+      rd
+      tr
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2002-08-21  mr                created
+      01  2002-12-10  TR                Modify for Copy the Entry No. from the Job Time Entry
+      02  2003-02-10  cs                Corr. Bug
+      03  2003-08-15  mr                InternalJobOrder
+      04  2003-08-21  mr                "Work Type Code"
+      05  2003-09-05  gha               New Fields "Completion No.", "Construction BOM No." integrated
+      06  2004-01-27  mr                No more TimeStamp in "Lohn & Gehalt"
+      07  2004-01-21  cs   ST5-0071     insert Comments
+      08  2004-04-06  mr                ClearALL
+      09  2004-10-06  mr                New Fields for ServiceOrder
+      10  2004-10-26  mr                New Fields for Job To-Do
+      11  2004-11-03  mr                "Person Responsible"
+      12  2005-01-25  mr   ST2-0004     New Fields "Deduction Qty", chargeable
+      13  2005-02-09  hpk  ST3-0002     Post Job Ledger Entries
+      14  2005-03-01  mr   ST3-0002     Delete "CLEARALL" in OnRun(), because of Variable NoMessages
+      15  2005-03-08  mr   ST3-0002     ErrorHandling
+      16  2005-06-14  mr                Absence Registration
+      17  2005-08-08  mr   ST7-0068     CheckDimCombination only if ZDE-Lines with JobNo
+      18  2006-06-26  ms   1031         Uniqueness of Budgetlines
+                                        Transfer "Budgetline No." from ZDELine to TimeJourLine, JobJournLine
+      19  2006-07-10  mr   1039         Field Type in ZDE-Header and ZDE-Lines deleted
+      20  2006-07-11  mr   1041         Transfer Fields from EmployeeSetup into WTTSetup
+      21  2007-03-26  mr   2062         never used fields deleted:
+                                        - 62 Source Code
+                                        - 74 Reason Code
+      22  2007-06-05  mr                Update to 5.0
+      23  2008-01-28  mr   3006         Posting JobLedger without JobTime
+      24  2008-04-29  mr   3114         "Description 2"
+      25  2008-11-27  dh   3080         Erw. transfer new field "Print in Customer Doc."
+      25  2008-10-13  rd   3144         removed unused variables.
+      26  2008-10-20  rd   3144         renamed Local variables b ->bpar in CreateJobTimeComment,
+                                        JOb ->JobLoc in DepartmentFromJobBudget,
+                                        JobJournLine -> JobJournLinepar in SplitJournalComments
+      27  2009-03-11  mr                Construction deleted
+      28  2009-04-22  stw  3185         TVIntegration & GuiAllowed for Automated Posting
+      29  2009-09-15  rb   3235         Posting of JobEntries + JobTimeEntries
+      30  2010-02-19  mr   3269         job.testblocked
+      31  2011-05-02  mr   3352         new fields "To-Do No.", "Qty. to Complete"
+      32  2011-09-19  mr   3355         transfer "ZDE-Line Comment" to CU 1012, before running CU 1012
+      33  2011-11-24  stw  3185         Bugfix
+      34  2011-12-09  mr   3352         New fields "To-Do No." (BudgetLine)
+                                          "Qty. to Complete"
+      35  2012-02-13  stw  10           Testing on Qty with Flexibility of 0.04
+      36  2012-02-29  mr   21           Set field BudgetLine."Mega Board Fixing"
+      37  2012-03-14  dde  28           Call function Job.TestBlockedTimes
+      38  2012-04-20  ms   2            calc. of "Invoicing Quantity" corrected
+      039 2012-07-10  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      040 2014-02-25  mr   86           AbsenceRegistration even for Non-Employees
+      041 2014-02-26  stw  397          Delete JobToDo (Function UpdateJobToDoProgress)
+      042 2014-06-10  stw  469          Unused Functions Deleted: CheckZdeHeader, BatchPosting, UpdateJobEntries,DepartmentFromJobBudget,GetLastJobEntry,GetLastJobTimeEntry
+      043 2014-07-16  stw  QS           Fill To-Do Invoicing %
+      044 2015-02-02  stw  690          Delete Mega Board Fixing
+      045 2015-02-04  stw  698          Test To Do No.
+      046 2015-03-03  stw  685          Extended TempvisionIntegration
+      047 2015-03-13  mr   720          Function deleted (never used) DateNotApproved
+      048 2015-04-16  mr   712          Change position of WorkType Validation by Filling JobJournal to find psp prices
+      049 2015-07-08  stw  QS           Delete Permission for nonexistent Table
+      050 2015-07-13  stw  QA           IDs Corrected (PSA Range), deleted Unused Variables, Delete Unused PArameter
+      051 2015-11-13  stw  879          Set Status to Posted
+      052 2016-02-02  stw  QA           Move Dimension Transfer - May get inconstistent otherwise
+      053 2017-09-11  dm   1694         OMA Tool suggestions applied
+      054 2017-10-02  stw  1717         New Publisher Functions, moved some Code to Job(time) Transfer Line
+      055 2017-11-12  stw  Q/A          Fill Entry No. (Else description would be filled by To-Do)
+      056 2018-08-17  stw  2016         Missing ;
+      057 2019-06-14  stw  2249         Moved Functions from DimMgt. to PSADimMGt.
+      058 2019-09-02  stw  2287         New Eventpublisher
+      059 2019-09-09  stw  2287         New Publisher
+    }
+    END.
+  }
+}
+

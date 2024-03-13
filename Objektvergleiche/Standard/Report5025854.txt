@@ -1,0 +1,313 @@
+OBJECT Report 5025854 Retrieve Time Ledger Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.09.19;
+    Time=12:00:00;
+    Version List=PSA14.00.10;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Proj.-Zeitposten abrufen;
+               ENU=Retrieve Time Ledger Entries];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  JobJnlTemplate.GET(JobJnlLine."Journal Template Name");
+                  JobJnlTemplName.GET(JobJnlLine."Journal Template Name",JobJnlLine."Journal Batch Name");
+
+                  IF JobJnlTemplName."No. Series" <> '' THEN BEGIN
+                    CLEAR(NoSeriesMgt);
+                    DocNo := NoSeriesMgt.TryGetNextNo(JobJnlTemplName."No. Series",TODAY);
+                  END;
+
+                  JobJnlLine.SETRANGE("Journal Template Name",JobJnlLine."Journal Template Name");
+                  JobJnlLine.SETRANGE("Journal Batch Name",JobJnlLine."Journal Batch Name");
+                  JobJnlLine.LOCKTABLE;
+                  IF JobJnlLine.FINDLAST THEN
+                    JobJnlLine.INIT;
+                  Window.OPEN(C_PSA001 + ' #1##########');
+
+                  ResSetup.GET;
+                  ResSetup.TESTFIELD("Resources Base Unit of Measure");
+                END;
+
+    OnPostReport=BEGIN
+                   // Start psa39.dde
+                   IF NoOfNotInsertedRecords <> 0 THEN BEGIN
+                     MESSAGE(C_PSA004,NoOfNotInsertedRecords,JobJournalBatchNameNoInserted);
+                   END;
+                   // Stop psa39.dde
+                 END;
+
+  }
+  DATASET
+  {
+    { 5025850; ;DataItem;Job-Time Ledger Entry;
+               DataItemTable=Table5025854;
+               DataItemTableView=SORTING(Job No.,Work Package Code,Phase Code,Task Code,Step Code,Transfered into Job,Correction of Entry No.,Budget Line No.,Posting Date)
+                                 WHERE(Transfered into Job=CONST(No),
+                                       Correction of Entry No.=CONST(0));
+               OnPreDataItem=BEGIN
+                               JobsSetup.GET;
+                               LastTestedJobNo := '';
+                               JobTestCounter := 0;
+                               // Start psa39.dde
+                               NoOfNotInsertedRecords := 0;
+                               JobJournalBatchNameNoInserted := '';
+                               // Stop psa39.dde
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  Window.UPDATE(1,"Entry No.");
+                                  InsertLedgerEntry := FALSE;
+                                  InsertJobJnlBatchLine;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                IF JobTestCounter > 0 THEN
+                                  MESSAGE(C_PSA003,JobTestCounter,LastTestedJobNo);
+                              END;
+
+               ReqFilterFields=Person Responsible,Job No.,Posting Date,Service Document No. }
+
+    { 5025851;1;DataItem;Ledger Entry Comment;
+               DataItemTable=Table5025855;
+               DataItemTableView=SORTING(Table No.,No.,Line No.)
+                                 WHERE(Table No.=CONST(5025854));
+               OnAfterGetRecord=BEGIN
+                                  IF NOT InsertLedgerEntry THEN
+                                    CurrReport.SKIP;
+
+                                  JournalComment.INIT;
+                                  JournalComment."Table No." := DATABASE::"Job Journal Line";
+                                  JournalComment."Journal Template Name" := JobJnlLine."Journal Template Name";
+                                  JournalComment."Journal Batch Name" := JobJnlLine."Journal Batch Name";
+                                  JournalComment."No." := JobJnlLine."Line No.";
+                                  JournalComment."Line No." := "Line No.";
+                                  JournalComment.Date := Date;
+                                  JournalComment.Code := Code;
+                                  JournalComment.Comment := Comment;
+                                  JournalComment."User ID" := "User ID";
+                                  JournalComment."Print in Customer Doc." := "Print in Customer Doc.";
+                                  JournalComment.INSERT;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                // START PSA046.stw
+                                IF InsertLedgerEntry THEN BEGIN
+                                  OnAfterInsertedCommentsForJobLedgerEntry(JobJnlLine);
+                                END;
+                                // STOP PSA046.stw
+                              END;
+
+               DataItemLink=No.=FIELD(Entry No.) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      JobsSetup@5025852 : Record 315;
+      ResSetup@5025861 : Record 314;
+      WorkType@5025862 : Record 200;
+      JobJnlTemplate@5025864 : Record 209;
+      JobJnlTemplName@5025865 : Record 237;
+      JobJnlLine@5025866 : Record 210;
+      JobJnlLine2@5025869 : Record 210;
+      Resource@5025867 : Record 156;
+      JournalComment@5025863 : Record 5025856;
+      NoSeriesMgt@5025850 : Codeunit 396;
+      JobTransferLine@5025871 : Codeunit 1004;
+      DocNo@5025851 : Code[20];
+      LastTestedJobNo@5025855 : Code[20];
+      InsertLedgerEntry@5025870 : Boolean;
+      Window@5025868 : Dialog;
+      C_PSA001@5025856 : TextConst 'DEU=Zeitposten lesen;ENU=Reading Time Entries';
+      C_PSA002@5025853 : TextConst 'DEU=Es wurde fÅr Sie keine Ressourcennummer in der Benutzereinrichtung definiert.;ENU=Missing Resource No. in your User Setup.';
+      JobTestCounter@5025854 : Integer;
+      C_PSA003@5025857 : TextConst 'DEU=%1 Projektzeitposten konnten nicht abgerufen werden, weil sie dazu keine Berechtigung haben. Letzte geprÅfte Projektnr.: %2.;ENU=%1 Job Time Ledger Entries couldn''t be inserted because of missing permissions. Last tested Job No.: %2.';
+      C_PSA004@5025858 : TextConst 'DEU=%1 Zeitposten konnten nicht abgerufen werden weil diese in min. einem anderem Projekt Buch.-Blatt liegen. z.B. Projekt Buch.-Blatt "%2".;ENU=%1 Time Ledger Entry could not be retrieved because this in min. one other Job Journal Batch. e.g. Job Journal Batch "%2".';
+      JobJournalBatchNameNoInserted@5025859 : Code[20];
+      NoOfNotInsertedRecords@5025860 : Integer;
+
+    [External]
+    PROCEDURE SetJobJnlBatchLine@5025850(NewJobJnlLinePar@5025850 : Record 210);
+    BEGIN
+      JobJnlLine := NewJobJnlLinePar;
+    END;
+
+    LOCAL PROCEDURE InsertJobJnlBatchLine@5025852();
+    VAR
+      JobPSPLineLoc@5025851 : Record 5026264;
+    BEGIN
+      JobJnlLine2.SETCURRENTKEY("Entry No. Time Ledger");
+      WITH JobJnlLine DO BEGIN
+        RESET;
+        JobJnlLine2.SETRANGE("Entry No. Time Ledger","Job-Time Ledger Entry"."Entry No.");
+        // Start psa39.dde
+        IF NOT JobJnlLine2.ISEMPTY THEN BEGIN
+          JobJnlLine2.FINDLAST;
+          IF JobJnlLine2."Journal Batch Name" <> "Journal Batch Name" THEN BEGIN
+            NoOfNotInsertedRecords := NoOfNotInsertedRecords + 1;
+            JobJournalBatchNameNoInserted := JobJnlLine2."Journal Batch Name";
+          END;
+        END;
+        // Stop psa39.dde
+        IF JobJnlLine2.ISEMPTY AND
+           TestJobTeam
+        THEN BEGIN
+          InsertLedgerEntry := TRUE;
+          // start psa36.mr
+          JobPSPLineLoc.SETCURRENTKEY(Active,"Job No.",Type,"No.","Phase Code","Task Code","Step Code",Status);
+          JobPSPLineLoc.SETRANGE(Active,TRUE);
+          JobPSPLineLoc.SETRANGE("Job No.","Job-Time Ledger Entry"."Job No.");
+          JobPSPLineLoc.SETRANGE(Type,JobPSPLineLoc.Type::"Work Package");
+          JobPSPLineLoc.SETRANGE("No.","Job-Time Ledger Entry"."Work Package Code");
+          JobPSPLineLoc.SETRANGE("Phase Code","Job-Time Ledger Entry"."Phase Code");
+          JobPSPLineLoc.SETRANGE("Task Code","Job-Time Ledger Entry"."Task Code");
+          JobPSPLineLoc.SETRANGE("Step Code","Job-Time Ledger Entry"."Step Code");
+          IF JobPSPLineLoc.FINDFIRST THEN;
+          // stop psa36.mr
+
+          // START PSA043.stw
+          IF NOT Resource.GET("Job-Time Ledger Entry"."Resource No.") THEN BEGIN
+            CurrReport.SKIP;
+          END;
+          Resource.TESTFIELD("Base Unit of Measure");
+
+          IF "Job-Time Ledger Entry"."Work Type Code" <> '' THEN BEGIN
+            WorkType.GET("Job-Time Ledger Entry"."Work Type Code");
+          END;
+
+          INIT;
+          // START PSA043.stw
+          "Line No." := "Line No." + 10000;
+          "Document No." := DocNo;
+          "Entry Type" := "Entry Type"::Usage;
+          "Source Code" := JobJnlTemplate."Source Code";
+          "Reason Code" := JobJnlTemplName."Reason Code";
+          "Posting No. Series" := JobJnlTemplName."Posting No. Series";
+
+          JobTransferLine.FromJobTimeLedgerEntryToJobJnlLine(JobJnlLine,"Job-Time Ledger Entry",JobPSPLineLoc);
+          // STOP PSA043.stw
+
+          // START PSA046.stw
+          OnBeforeInsertJobJnlLineForJobTimeEntry(JobJnlLine);
+          // STOP PSA046.stw
+          INSERT(FALSE);
+        END;
+      END;
+    END;
+
+    PROCEDURE TestJobTeam@5025851() : Boolean;
+    VAR
+      JobTeamLoc@5025850 : Record 5025884;
+      UserSetupLoc@5025851 : Record 91;
+      PSAJobPSPLineLoc@5025852 : Record 5026264;
+    BEGIN
+      IF NOT JobsSetup."Test Job-Team On Rel.Time Ledg" THEN
+        EXIT(TRUE);
+
+      IF NOT UserSetupLoc.GET(USERID) OR
+         (UserSetupLoc."Resource No." = '')
+      THEN BEGIN
+        ERROR(C_PSA002);
+      END;
+
+      JobTeamLoc.RESET;
+      JobTeamLoc.SETRANGE("Job No.","Job-Time Ledger Entry"."Job No.");
+      JobTeamLoc.SETRANGE("Resource No.",UserSetupLoc."Resource No.");
+      IF NOT JobTeamLoc.FINDFIRST OR
+         NOT JobTeamLoc."Release Time Entries"
+      THEN BEGIN
+        JobTestCounter := JobTestCounter + 1;
+        LastTestedJobNo := "Job-Time Ledger Entry"."Job No.";
+        EXIT(FALSE);
+      END;
+
+      // Start PSA040.dde
+      IF JobTeamLoc."Job Title" = JobTeamLoc."Job Title"::"Subproject Manager" THEN BEGIN
+        PSAJobPSPLineLoc.RESET;
+        PSAJobPSPLineLoc.SETCURRENTKEY(Active,"Job No.",Type,"No.","Phase Code","Task Code","Step Code",Status);
+        PSAJobPSPLineLoc.SETRANGE(Active,TRUE);
+        PSAJobPSPLineLoc.SETRANGE("Job No.","Job-Time Ledger Entry"."Job No.");
+        PSAJobPSPLineLoc.SETRANGE(Type,PSAJobPSPLineLoc.Type::"Work Package");
+        PSAJobPSPLineLoc.SETRANGE("No.","Job-Time Ledger Entry"."Work Package Code");
+        PSAJobPSPLineLoc.SETRANGE("Phase Code","Job-Time Ledger Entry"."Phase Code");
+        PSAJobPSPLineLoc.SETRANGE("Task Code","Job-Time Ledger Entry"."Task Code");
+        PSAJobPSPLineLoc.SETRANGE("Step Code","Job-Time Ledger Entry"."Step Code");
+        IF PSAJobPSPLineLoc.FINDFIRST THEN BEGIN
+          IF JobTeamLoc."Resource No." <> PSAJobPSPLineLoc."Subproject Manager" THEN BEGIN
+            EXIT(FALSE);
+          END;
+        END;
+      END;
+      // Stop PSA040.dde
+
+      EXIT(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertedCommentsForJobLedgerEntry@5025853(VAR JobJournalLineVar@5025850 : Record 210);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE OnBeforeInsertJobJnlLineForJobTimeEntry@5025855(VAR JobJournalLineVar@5025850 : Record 210);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Retrieve Time Ledger Entries
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      ...             mr                old Descriptions deleted
+      30  12.04.13    mr                Dimensionen nicht 1:1 Åbernehmen, sondern neu ziehen lassen
+      31  14.06.13    mr                JobLedgerEntry Key changed into
+                                             Job No.,Work Package Code,Phase Code,Task Code,Step Code,Transfered into Job,Correction of Entry No.,Budget Line No.,Posting Date
+      32  18.10.13    mr   80           InvoicingFields of BudgetLine
+      33  18.02.14    mr   386          BugFix: InvoicingQTY by WithoutCalc
+      34  2014-02-27  stw  397          Delete Job To-Do
+      35  2014-03-27  mr   7-702        Fill EfficiendyDate
+      36  2015-01-15  mr                get invoicing Type of PSPLine not of timeEntry
+      37  2015-02-25  stw               Delete Space in Object Name, Permissions for Table 50008 deleted !?
+      38  2015-04-16  mr   712          Fill PSP-Line + budgetLine field earlier to get the psp Prices
+      39  2015-06-12  dde  783          Show Message after Processing
+      040 2016-03-16  dde  1139         fill field "Person Responsible", modify function "TestJobTeam"
+      041 2016-10-07  mr   1232         new field "Job Time System Date"
+      042 2017-09-06  dm   1694         OMA Tool suggestions applied
+      043 2018-02-16  stw  1851         Replace Some Code to Codeunit Job-Transfer Line (1004)
+      044 2018-07-24  stw  QA           Delete Unused Variable
+      045 2018-08-17  stw  2016         Apply Guidelines
+      046 2019-07-17  stw  2266         Set Functions to External
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

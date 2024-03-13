@@ -1,0 +1,1065 @@
+OBJECT Codeunit 50005 HIS Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.12.23;
+    Time=11:28:34;
+    Version List=HIS14.00,KVS14.39;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 91=rm;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ConfirmWorkflowQst@60000 : TextConst 'DEU=Mîchten Sie den Workflow Åber Projektnummer weiterfÅhren?;ENU=Do you want to continue the Workflow with Job No.?';
+      NoOrderFoundMsg@60001 : TextConst 'DEU=Es konnte keine Bestellung zu %1 Zeile %2 gefunden werden.;ENU=No Purchase Order found for %1 Line %2.';
+      DimensionManagement@50000 : Codeunit 408;
+      ErrPrintLine@50001 : TextConst 'DEU=Die Summe der nicht zu druckenden Belegzeilen muss Null sein!;ENU=The total Amount of not printed Document Lines must be zero!';
+      ErrPrintLine2@50002 : TextConst 'DEU=Die Summe der nicht zu druckenden Belegzeilen muss Null sein!;ENU=The total Amount of printed Document Lines must be %1!';
+      ErrAuditMandatory@50003 : TextConst 'DEU=Bitte erfassen Sie zunÑchst ein Audit fÅr diesen Beleg (Funktion - Neues Audit).;ENU=Please create an Audit for this Document first.';
+      ConfChangeDimSales@50004 : TextConst 'DEU=Mîchten Sie die Dimensionen in Verkaufsbelegen aktualisieren?;ENU=Do you want to update Dimensions in Sales Documents ?';
+      ConfChangeDimPurch@50005 : TextConst 'DEU=Mîchten Sie die Dimensionen in Einkaufsbelegen aktualisieren?;ENU=Do you want to update Dimensions in Purchase Documents ?';
+      ConfUpdateBudget@50006 : TextConst 'DEU=Mîchten Sie neue Budgetzeilen fÅr nicht zugewiesene Projektlieferzeilen erstellen?;ENU=Do you want to create new Job Budget Lines for unassigned Job Document Lines?';
+      C_PSA001@50007 : TextConst 'DEU="PSP-Zeilenwerte weichen von der Feinplanung (=Budgetzeilen) ab.\Wollen Sie die PSP-Zeilen aktualisieren?";ENU="PSP-Line Amounts are different to the detailed planning (=budget lines).\Do you want to update the PSP-Lines? "';
+
+    PROCEDURE SetJobNoPurch@60003(VAR prPurchHeader@60000 : Record 38);
+    VAR
+      lJobNo@60004 : Code[20];
+      lMultiple@60003 : Boolean;
+      lPurchLine@60002 : Record 39;
+      lTempPurchLine@60001 : TEMPORARY Record 39;
+      lPurchLineRel@60005 : Record 6085702;
+      lTempPurchLineRel@60006 : TEMPORARY Record 6085702;
+      PurchSetup@50000 : Record 312;
+    BEGIN
+      // HIS060.dako++
+      prPurchHeader.CALCFIELDS(Amount);
+      prPurchHeader."aWF Amount" := prPurchHeader.Amount;
+      // HIS145.dako++
+      prPurchHeader.VALIDATE("aWF Work Package Code",GetWorkPackage(prPurchHeader));
+      // HIS145.dako--
+      prPurchHeader.MODIFY;
+      // HIS060.dako--
+
+      //HIS034.dako++
+      IF NOT IsaWFProjectNoActive THEN BEGIN
+        COMMIT;  // HIS060.dako++
+        EXIT;
+      END;
+      //HIS034.dako--
+      lJobNo := GetJobNo(prPurchHeader,lMultiple);
+
+      IF (lJobNo = '') AND (prPurchHeader."aWF - Project No." = '') THEN BEGIN
+        COMMIT;
+        EXIT;
+      END;
+      // HIS.DAKO++
+      PurchSetup.GET;
+      IF NOT PurchSetup."Always continue Workflow" THEN
+      //HIS029.dako++
+        IF GUIALLOWED THEN
+          IF NOT CONFIRM(ConfirmWorkflowQst,TRUE) THEN BEGIN
+            prPurchHeader."aWF - Project No." := '';
+            prPurchHeader."aWF - Responsibility Center" := '';
+            prPurchHeader.MODIFY;
+            COMMIT;
+            EXIT;
+          END;
+      //HIS029.dako--
+
+      IF lJobNo = '' THEN BEGIN
+        COMMIT;
+        EXIT;
+      END;
+
+      prPurchHeader.SetHideValidationDialog(TRUE);
+      IF lMultiple = FALSE THEN BEGIN
+        IF prPurchHeader."Job No." = '' THEN BEGIN
+          prPurchHeader.VALIDATE("Job No.",lJobNo);
+          prPurchHeader."aWF - Project No." := lJobNo;
+          prPurchHeader."aWF - Responsibility Center" := GetResponsibilityCenter(lJobNo);
+          prPurchHeader.MODIFY;
+        END ELSE BEGIN
+          prPurchHeader."aWF - Project No." := lJobNo;
+          prPurchHeader."aWF - Responsibility Center" := GetResponsibilityCenter(lJobNo);
+          prPurchHeader.MODIFY;
+        END;
+        COMMIT;
+      END ELSE BEGIN
+        lPurchLine.RESET;
+        lPurchLine.SETRANGE("Document Type",prPurchHeader."Document Type");
+        lPurchLine.SETRANGE("Document No.",prPurchHeader."No.");
+        lPurchLine.SETRANGE(lPurchLine."Receipt No.",'');  // HIS.DAKO++
+        CLEAR(lTempPurchLine);
+        IF lPurchLine.FINDSET THEN
+          REPEAT
+            lTempPurchLine.INIT;
+            lTempPurchLine.TRANSFERFIELDS(lPurchLine);
+            lTempPurchLine."Document Type" := lPurchLine."Document Type";
+            lTempPurchLine."Document No." := lPurchLine."Document No.";
+            lTempPurchLine."Line No." := lPurchLine."Line No.";
+            lTempPurchLine.INSERT;
+            lPurchLineRel.SETRANGE("Document Type",lPurchLine."Document Type");
+            lPurchLineRel.SETRANGE("Document No.",lPurchLine."Document No.");
+            lPurchLineRel.SETRANGE("Document Line No.",lPurchLine."Line No.");
+            IF lPurchLineRel.FINDSET THEN
+              REPEAT
+                lTempPurchLineRel.INIT;
+                lTempPurchLineRel.TRANSFERFIELDS(lPurchLineRel);
+                lTempPurchLineRel."Document Type" := lPurchLineRel."Document Type";
+                lTempPurchLineRel."Document No." := lPurchLineRel."Document No.";
+                lTempPurchLineRel."Document Line No." := lPurchLineRel."Document Line No.";
+                lTempPurchLineRel.INSERT;
+                lPurchLineRel."Suppress Matched Error" := TRUE;
+                lPurchLineRel.MODIFY;
+              UNTIL lPurchLineRel.NEXT = 0;
+          UNTIL lPurchLine.NEXT = 0;
+        //prPurchHeader.VALIDATE("Job No.",'');   //HIS032.dako-d
+        prPurchHeader."Job No." := '';            //HIS032.dako-i
+        prPurchHeader."aWF - Project No." := lJobNo;
+        prPurchHeader."aWF - Responsibility Center" := GetResponsibilityCenter(lJobNo);
+        prPurchHeader.MODIFY;
+        lPurchLine.RESET;
+        lTempPurchLine.SETRANGE("Qty. Received (Base)",0);       //HIS032.dako-i
+        IF lTempPurchLine.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            lPurchLine.GET(lTempPurchLine."Document Type",lTempPurchLine."Document No.",lTempPurchLine."Line No.");
+            lPurchLine.VALIDATE("Job No.",lTempPurchLine."Job No.");
+            IF lPurchLine.Type = lPurchLine.Type::Resource THEN
+              lPurchLine.VALIDATE("To-Do No.",lTempPurchLine."To-Do No.");
+            lPurchLine.VALIDATE("Unit Cost",lTempPurchLine."Unit Cost");
+            lPurchLine.VALIDATE("Work Package Code",lTempPurchLine."Work Package Code");
+            lPurchLine.VALIDATE("Responsibility Center",lTempPurchLine."Responsibility Center");
+            lPurchLine.VALIDATE("Dimension Set ID",lTempPurchLine."Dimension Set ID");  // HIS055.dako++
+            DimensionManagement.UpdateGlobalDimFromDimSetID(lPurchLine."Dimension Set ID",lPurchLine."Shortcut Dimension 1 Code",lPurchLine."Shortcut Dimension 2 Code");
+            lPurchLine.MODIFY(TRUE);
+            lTempPurchLineRel.SETRANGE("Document Type",lPurchLine."Document Type");
+            lTempPurchLineRel.SETRANGE("Document No.",lPurchLine."Document No.");
+            lTempPurchLineRel.SETRANGE("Document Line No.",lPurchLine."Line No.");
+            IF lTempPurchLineRel.FINDSET THEN
+              REPEAT
+                lPurchLineRel.INIT;
+                lPurchLineRel.TRANSFERFIELDS(lTempPurchLineRel);
+                lPurchLineRel."Document Type" := lTempPurchLineRel."Document Type";
+                lPurchLineRel."Document No." := lTempPurchLineRel."Document No.";
+                lPurchLineRel."Document Line No." := lTempPurchLineRel."Document Line No.";
+                lPurchLineRel."Suppress Matched Error" := FALSE;
+                IF NOT lPurchLineRel.INSERT THEN;
+              UNTIL lTempPurchLineRel.NEXT = 0;
+          UNTIL lTempPurchLine.NEXT = 0;
+        COMMIT;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetWorkPackage@50005(pPurchHeader@50001 : Record 38) : Code[20];
+    VAR
+      PurchLine@50000 : Record 39;
+      TempPurchLine@50002 : TEMPORARY Record 39;
+      lAmount@50003 : Decimal;
+      lWorkPackage@50004 : Code[20];
+    BEGIN
+      // HIS145.dako++
+      PurchLine.SETCURRENTKEY("Work Package Code");
+      PurchLine.SETRANGE("Document Type",pPurchHeader."Document Type");
+      PurchLine.SETRANGE("Document No.",pPurchHeader."No.");
+      PurchLine.SETFILTER("Work Package Code",'<>%1','');
+      IF PurchLine.FINDSET(FALSE) THEN REPEAT
+        TempPurchLine.SETRANGE("Work Package Code",PurchLine."Work Package Code");
+        IF NOT TempPurchLine.FINDFIRST THEN BEGIN
+          TempPurchLine.INIT;
+          TempPurchLine."Document Type" := PurchLine."Document Type";
+          TempPurchLine."Document No." := PurchLine."Document No.";
+          TempPurchLine."Line No." := PurchLine."Line No.";
+          TempPurchLine.Amount := PurchLine.Amount;
+          TempPurchLine."Work Package Code" := PurchLine."Work Package Code";
+          TempPurchLine.INSERT;
+        END ELSE BEGIN
+          TempPurchLine.Amount += PurchLine.Amount;
+          TempPurchLine.MODIFY;
+        END;
+      UNTIL PurchLine.NEXT = 0;
+      lAmount := 0;
+      TempPurchLine.RESET;  //DAKO;
+      IF TempPurchLine.FINDSET THEN REPEAT
+        IF lAmount < TempPurchLine.Amount THEN BEGIN
+          lAmount := TempPurchLine.Amount;
+          lWorkPackage := TempPurchLine."Work Package Code";
+        END;
+      UNTIL TempPurchLine.NEXT = 0;
+      EXIT(lWorkPackage);
+      // HIS145.dako--
+    END;
+
+    LOCAL PROCEDURE GetJobNo@60001(pPurchHeader@60000 : Record 38;VAR pMultiple@60001 : Boolean) cJobNo : Code[20];
+    VAR
+      rPurchLine@60002 : Record 39;
+      iUnitCost@60003 : Decimal;
+    BEGIN
+      rPurchLine.SETRANGE("Document Type",pPurchHeader."Document Type");
+      rPurchLine.SETRANGE("Document No.",pPurchHeader."No.");
+      rPurchLine.SETFILTER("Job No.",'<>%1','');
+      IF rPurchLine.FINDSET THEN
+        REPEAT
+          IF cJobNo = '' THEN BEGIN
+            cJobNo := rPurchLine."Job No.";
+            iUnitCost := rPurchLine."Unit Cost" * rPurchLine.Quantity;
+          END;
+          IF cJobNo <> rPurchLine."Job No." THEN BEGIN
+            pMultiple := TRUE;
+            IF iUnitCost < (rPurchLine."Unit Cost" * rPurchLine.Quantity) THEN BEGIN
+              cJobNo := rPurchLine."Job No.";
+              iUnitCost := rPurchLine."Unit Cost" * rPurchLine.Quantity;
+            END;
+          END;
+
+        UNTIL rPurchLine.NEXT = 0;
+      EXIT(cJobNo);
+    END;
+
+    LOCAL PROCEDURE GetResponsibilityCenter@60002(pJobNo@60000 : Code[20]) pRCCode : Code[20];
+    VAR
+      rJob@60001 : Record 167;
+    BEGIN
+      rJob.GET(pJobNo);
+      pRCCode := rJob."Responsibility Center";
+      EXIT(pRCCode);
+    END;
+
+    PROCEDURE GetPurchaserFromUserID@60000(pUserID@60000 : Code[20]) pPurchaser : Code[20];
+    VAR
+      rUser@60001 : Record 91;
+    BEGIN
+      pPurchaser := '';
+      IF rUser.GET(pUserID) THEN
+        IF rUser."Salespers./Purch. Code" <> '' THEN
+          pPurchaser := rUser."Salespers./Purch. Code";
+      EXIT(pPurchaser);
+    END;
+
+    PROCEDURE InsertSAPProtocol@60004(pInterfaceCode@60000 : Code[20];pDirection@60001 : 'Incoming,Outgoing';pType@60002 : 'Transfer,Processing';pDescription@60003 : Text[250];pTransactionNo@60005 : Integer);
+    VAR
+      rSAPProtocol@60004 : Record 50009;
+    BEGIN
+      IF COMPANYNAME = '' THEN
+        EXIT;
+      rSAPProtocol.INIT;
+      rSAPProtocol.Date := TODAY;
+      rSAPProtocol.Time := TIME;
+      rSAPProtocol."User ID" := USERID;
+      rSAPProtocol.Interface := pInterfaceCode;
+      rSAPProtocol.Direction := pDirection;
+      rSAPProtocol.Type := pType;
+      rSAPProtocol.Description := pDescription;
+      rSAPProtocol."Transaction No." := pTransactionNo;
+      rSAPProtocol.INSERT(TRUE);
+    END;
+
+    PROCEDURE GetNextSAPTransNo@60005(pCode@60000 : Code[20]) : Integer;
+    VAR
+      rSAPProtocol@60001 : Record 50009;
+    BEGIN
+      IF COMPANYNAME = '' THEN
+        EXIT;
+      rSAPProtocol.SETRANGE(Interface,pCode);
+      IF rSAPProtocol.FINDLAST THEN
+        EXIT(rSAPProtocol."Transaction No." + 1)
+      ELSE
+        EXIT(1);
+    END;
+
+    LOCAL PROCEDURE IsaWFProjectNoActive@60006() : Boolean;
+    VAR
+      aWFCondLine@60000 : Record 5128011;
+    BEGIN
+      aWFCondLine.SETRANGE(Type,aWFCondLine.Type::Field);
+      aWFCondLine.SETRANGE("Table Condition Table ID",38);
+      aWFCondLine.SETRANGE("Field ID",50010);
+      aWFCondLine.SETRANGE(Enabled,TRUE);
+      EXIT(aWFCondLine.FINDFIRST);
+    END;
+
+    PROCEDURE OpenRelatedPurchOrder@60007(pDocType@60000 : 'Invoice,Posted Invoice';pDocNo@60001 : Code[20];pLineNo@60003 : Integer;pOrderNo@60002 : Code[20];pOrderLineNo@60004 : Integer);
+    VAR
+      PurchHeader@60005 : Record 38;
+      PurchaseOrder@60006 : Page 50;
+      PurchLineRel@60007 : Record 6085702;
+      ArchPurchLine@60008 : Record 5110;
+      ArchPurchHeader@60009 : Record 5109;
+      PurchOrderArchive@60010 : Page 5167;
+    BEGIN
+      // HIS042.dako++
+      IF pOrderNo <> '' THEN
+        IF PurchHeader.GET(PurchHeader."Document Type"::Order,pOrderNo) THEN BEGIN
+          PurchaseOrder.SETRECORD(PurchHeader);
+          PurchaseOrder.RUNMODAL;
+          EXIT;
+        END;
+
+      CASE pDocType OF
+        pDocType::Invoice:
+          BEGIN
+            IF PurchLineRel.READPERMISSION THEN BEGIN
+              PurchLineRel.RESET;
+              PurchLineRel.SETRANGE("Document Type",PurchLineRel."Document Type"::Invoice);
+              PurchLineRel.SETRANGE("Document No.",pDocNo);
+              PurchLineRel.SETRANGE("Document Line No.",pLineNo);
+              PurchLineRel.SETRANGE("Related Document Type",PurchLineRel."Related Document Type"::Order);
+              IF PurchLineRel.FINDFIRST THEN BEGIN
+                PurchHeader.GET(PurchHeader."Document Type"::Order,PurchLineRel."Related Document No.");
+                PurchaseOrder.SETRECORD(PurchHeader);
+                PurchaseOrder.RUNMODAL;
+                EXIT;
+              END;
+            END;
+          END;
+        pDocType::"Posted Invoice":
+          BEGIN
+            IF ArchPurchLine.READPERMISSION THEN BEGIN
+              ArchPurchLine.RESET;
+              ArchPurchLine.SETRANGE("Document Type",ArchPurchLine."Document Type"::Order);
+              ArchPurchLine.SETRANGE("Document No.",pOrderNo);
+              ArchPurchLine.SETRANGE("Line No.",pOrderLineNo);  //dako-m
+              IF ArchPurchLine.FINDLAST THEN BEGIN
+                ArchPurchHeader.GET(ArchPurchLine."Document Type",ArchPurchLine."Document No.",ArchPurchLine."Doc. No. Occurrence",ArchPurchLine."Version No.");
+                PurchOrderArchive.SETRECORD(ArchPurchHeader);
+                PurchOrderArchive.RUNMODAL;
+                EXIT;
+              END;
+            END;
+          END;
+      END;
+      MESSAGE(NoOrderFoundMsg,pDocNo,pLineNo);
+      // HIS042.dako--
+    END;
+
+    PROCEDURE CopyNotefromPurchInvToPayment@50008(PurchInvHeader@60000 : Record 122;PaymentProposal@60001 : Record 5157897);
+    VAR
+      RecordLink@60003 : Record 2000000068;
+      DestRecordLink@60004 : Record 2000000068;
+      DestRecRef@60005 : RecordRef;
+    BEGIN
+      // HIS195.dako++
+      RecordLink.SETRANGE("Record ID",PurchInvHeader.RECORDID);
+      RecordLink.SETRANGE(Company,COMPANYNAME);
+      RecordLink.SETAUTOCALCFIELDS(Note);
+      IF RecordLink.FINDSET THEN BEGIN
+        REPEAT
+          IF RecordLink.Note.HASVALUE THEN BEGIN
+            DestRecRef.GETTABLE(PaymentProposal);
+            DestRecordLink.INIT;
+            DestRecordLink."Link ID" := 0;
+            DestRecordLink."Record ID" := DestRecRef.RECORDID;
+            DestRecordLink.URL1 := GETURL(CLIENTTYPE::Current,COMPANYNAME,OBJECTTYPE::Page,PAGE::"OPP Payment Proposal Lines");
+            DestRecordLink.Type := DestRecordLink.Type::Note;
+            DestRecordLink.Created := RecordLink.Created;
+            DestRecordLink."User ID" := RecordLink."User ID";
+            DestRecordLink.Company := COMPANYNAME;
+            DestRecordLink.Notify := FALSE;
+            DestRecordLink.Note := RecordLink.Note;
+            DestRecordLink.INSERT;
+          END;
+        UNTIL RecordLink.NEXT = 0;
+      END;
+      // HIS195.dako
+    END;
+
+    PROCEDURE CopyLinkfromAdvToSalesInvoice@50002(AdvPlan@60000 : Record 67420;SalesHeader@60001 : Record 36);
+    VAR
+      RecordLink@60003 : Record 2000000068;
+      DestRecordLink@60004 : Record 2000000068;
+      DestRecRef@60005 : RecordRef;
+    BEGIN
+      // HIS139.dako++
+      RecordLink.SETRANGE("Record ID",AdvPlan.RECORDID);
+      RecordLink.SETRANGE(Company,COMPANYNAME);
+      RecordLink.SETRANGE(Type,RecordLink.Type::Link);
+      IF RecordLink.FINDSET THEN BEGIN
+        REPEAT
+          DestRecRef.GETTABLE(SalesHeader);
+          DestRecordLink.INIT;
+          DestRecordLink."Link ID" := 0;
+          DestRecordLink."Record ID" := DestRecRef.RECORDID;
+          DestRecordLink.URL1 := RecordLink.URL1;
+          DestRecordLink.URL2 := RecordLink.URL2;
+          DestRecordLink.URL3 := RecordLink.URL3;
+          DestRecordLink.URL4 := RecordLink.URL4;
+          DestRecordLink.Description := RecordLink.Description;
+          DestRecordLink.Type := RecordLink.Type;
+          DestRecordLink.Created := RecordLink.Created;
+          DestRecordLink."User ID" := RecordLink."User ID";
+          DestRecordLink.Company := COMPANYNAME;
+          DestRecordLink.Notify := FALSE;
+          DestRecordLink.INSERT;
+        UNTIL RecordLink.NEXT = 0;
+      END;
+      // HIS139.dako--
+    END;
+
+    PROCEDURE CheckPurchOrderStatusOnDelete@60009(pPurchHeader@60000 : Record 38) : Boolean;
+    VAR
+      lrPurchLine@60001 : Record 39;
+      lrPurchSetup@60002 : Record 312;
+    BEGIN
+      // HIS073.DAKO++
+      IF pPurchHeader.Status <> pPurchHeader.Status::Released THEN
+        EXIT(TRUE);
+      lrPurchSetup.GET;
+      IF NOT lrPurchSetup."Interdict Del. of Released PO" THEN
+        EXIT(TRUE);
+      lrPurchLine.SETRANGE("Document No.",pPurchHeader."No.");
+      lrPurchLine.SETFILTER(Type,'<>%1',lrPurchLine.Type::" ");
+      lrPurchLine.SETFILTER("Qty. Received (Base)",'<>%1',0);
+      EXIT(lrPurchLine.ISEMPTY);
+      // HIS073.DAKO--
+    END;
+
+    PROCEDURE CheckSalesLinePrinting@50000(pSalesHeader@50000 : Record 36);
+    VAR
+      rSalesLine@50001 : Record 37;
+      TotalAmt@50002 : Decimal;
+    BEGIN
+      // HIS110.DAKO++
+      IF pSalesHeader."Document Type" <> pSalesHeader."Document Type"::Invoice THEN
+        EXIT;
+      rSalesLine.SETRANGE("Document Type",pSalesHeader."Document Type");
+      rSalesLine.SETRANGE("Document No.",pSalesHeader."No.");
+      rSalesLine.SETRANGE("Print Line",FALSE);
+      IF NOT rSalesLine.FINDSET THEN
+        EXIT;
+      REPEAT
+        TotalAmt += rSalesLine."Amount Including VAT";
+      UNTIL rSalesLine.NEXT = 0;
+      IF TotalAmt <> 0 THEN
+        ERROR(ErrPrintLine);
+      TotalAmt := 0;
+      rSalesLine.RESET;
+      rSalesLine.SETRANGE("Document Type",pSalesHeader."Document Type");
+      rSalesLine.SETRANGE("Document No.",pSalesHeader."No.");
+      rSalesLine.SETRANGE("Print Line",TRUE);
+      IF rSalesLine.FINDSET THEN
+        REPEAT
+          TotalAmt += rSalesLine."Amount Including VAT";
+        UNTIL rSalesLine.NEXT = 0;
+      pSalesHeader.CALCFIELDS("Amount Including VAT");
+      IF TotalAmt <> pSalesHeader."Amount Including VAT" THEN
+        ERROR(ErrPrintLine2,TotalAmt);
+      // HIS110.DAKO--
+    END;
+
+    PROCEDURE CheckCustomerReference@50001(VAR pSalesHeader@50000 : Record 36);
+    VAR
+      rSalesLine@50001 : Record 37;
+      CustRef@50002 : Code[30];
+      ErrCustRef@50003 : TextConst 'DEU=Das Feld Kundenreferenz muss fÅr jede Verkaufszeile gleich sein (%1 <> %2).;ENU=Field Customer Reference must be equal for each Sales Line of the Document (%1 <> %2).';
+      rCustRef@50004 : Record 50002;
+      ErrNoCustRefFound@50005 : TextConst 'DEU=Aktive Kundenreferenz %1 konnte nicht gefunden werden.;ENU=Active Customer Reference %1 was not found.';
+      JobNo@50006 : Code[20];
+    BEGIN
+      // HIS126.DAKO++
+      rSalesLine.SETRANGE("Document Type",pSalesHeader."Document Type");
+      rSalesLine.SETRANGE("Document No.",pSalesHeader."No.");
+      rSalesLine.SETFILTER("Customer Reference",'<>%1','');
+      IF NOT rSalesLine.FINDSET THEN
+        EXIT
+      ELSE BEGIN
+        CustRef := rSalesLine."Customer Reference";
+        JobNo := rSalesLine."Job No.";  // HIS201.DAKO++
+        REPEAT
+          IF rSalesLine."Customer Reference" <> CustRef THEN
+            ERROR(ErrCustRef,CustRef,rSalesLine."Customer Reference");
+        UNTIL rSalesLine.NEXT = 0;
+      END;
+
+      rCustRef.SETRANGE("Customer Reference No.",CustRef);
+      rCustRef.SETRANGE("Job No.",JobNo);  // HIS201.DAKO++
+      rCustRef.SETRANGE(Treated,FALSE);
+      IF NOT rCustRef.FINDFIRST THEN
+        ERROR(ErrNoCustRefFound,CustRef,JobNo); // HIS201.DAKO-e
+
+      IF pSalesHeader."Bill-to Customer No." <> rCustRef."Customer No." THEN BEGIN
+        pSalesHeader.VALIDATE("Sell-to Customer No.",rCustRef."Customer No.");
+      END;
+      pSalesHeader."Your Reference" := CustRef;
+      pSalesHeader.MODIFY(TRUE);
+      // HIS126.DAKO--
+    END;
+
+    PROCEDURE CreateAudit@50006(pAuditType@50000 : ' ,Vendor,Customer,Job,Contact';pAuditReference@50001 : Code[20];pDocumentType@50002 : ' ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice';pDocumentNo@50003 : Code[20];pAuditTypeCode@50010 : Code[20]);
+    VAR
+      AuditHeader@50004 : Record 50024;
+      AuditType@50005 : Record 50022;
+      txtNoStdAuditType@50006 : TextConst 'DEU=Es wurde kein Standard Audit typ gefunden fÅr Typ %1.;ENU=No Standard Audit Type found for Type %1.';
+      AuditCard@50007 : Page 50033;
+      txtAuditDescription@50008 : TextConst 'DEU=Audit %1 fÅr %2 %3 %4;ENU=Audit %1 for %2 %3 %4';
+      AuditTypes@50009 : Page 50034;
+      rJob@50011 : Record 167;
+    BEGIN
+      // HIS140.DAKO++
+      IF pAuditTypeCode <> '' THEN BEGIN
+        AuditType.GET(pAuditTypeCode);
+      END ELSE BEGIN
+        AuditType.SETRANGE(Type,pAuditType);
+        AuditType.SETRANGE(Standard,TRUE);
+        IF NOT AuditType.FINDFIRST THEN BEGIN
+          AuditType.SETRANGE(Standard);
+          IF NOT AuditType.FINDFIRST THEN
+            ERROR(txtNoStdAuditType,FORMAT(pAuditType))
+          ELSE
+            IF AuditType.COUNT > 1 THEN BEGIN
+              AuditTypes.LOOKUPMODE(TRUE);
+              AuditTypes.SETTABLEVIEW(AuditType);
+              IF AuditTypes.RUNMODAL = ACTION::LookupOK THEN
+                AuditTypes.GETRECORD(AuditType);
+            END;
+        END;
+      END;
+
+
+      AuditHeader.SETRANGE("Audit Type Code",AuditType.Code);
+      AuditHeader.SETRANGE("Audit Reference",pAuditReference);
+      //IF (pAuditType <> pAuditType::Job) AND (pAuditType <> pAuditType::Contact) THEN BEGIN
+      IF AuditType.Optional THEN BEGIN
+        AuditHeader.SETRANGE(Optional,TRUE);
+        AuditHeader.SETRANGE(Status,AuditHeader.Status::Open);
+      END ELSE BEGIN
+        IF pDocumentType <> 0 THEN BEGIN
+          AuditHeader.SETRANGE("User ID",USERID);
+          AuditHeader.SETRANGE("Document Type",pDocumentType);
+          AuditHeader.SETRANGE("Document No.",pDocumentNo);
+        END ELSE BEGIN
+          rJob.GET(pDocumentNo);
+          IF AuditType."Job Audit" THEN BEGIN
+            AuditHeader.SETRANGE("Job No.",rJob."No.");
+            AuditHeader.SETRANGE("Job Status",rJob.Status);
+          END ELSE
+            AuditHeader.SETRANGE("Job No.",rJob."No.");
+        END;
+      END;
+
+      IF NOT AuditHeader.FINDFIRST THEN BEGIN
+        AuditHeader.INIT;
+        AuditHeader.INSERT(TRUE);
+        AuditHeader.VALIDATE("Audit Type Code", AuditType.Code);
+        AuditHeader.VALIDATE("Audit Reference",pAuditReference);
+        //IF (pAuditType <> pAuditType::Job) AND (pAuditType <> pAuditType::Contact) THEN BEGIN
+        IF (pDocumentType <> 0) AND (pDocumentNo <> '') THEN BEGIN
+          AuditHeader.VALIDATE("Document Type",pDocumentType);
+          AuditHeader.VALIDATE("Document No.",pDocumentNo);
+        END;
+        IF (pDocumentType = 0) AND (pDocumentNo <> '') THEN BEGIN
+          IF rJob.GET(pDocumentNo) THEN
+            AuditHeader.VALIDATE("Job No.",rJob."No.");
+        END;
+        AuditHeader.Description := COPYSTR(STRSUBSTNO(txtAuditDescription,
+                                              AuditHeader."No.",
+                                              FORMAT(AuditHeader."Audit Type"),
+                                              AuditHeader."Audit Reference",
+                                              AuditHeader."Reference Name"),1,250);
+        AuditHeader.MODIFY(TRUE);
+
+      END;
+      IF GUIALLOWED THEN BEGIN
+        COMMIT;
+        AuditHeader.FILTERGROUP(2);
+        AuditHeader.SETRANGE("No.",AuditHeader."No.");
+        AuditHeader.FILTERGROUP(0);
+        AuditCard.SETRECORD(AuditHeader);
+        AuditCard.SETTABLEVIEW(AuditHeader);
+        AuditCard.RUNMODAL;
+      END;
+      // HIS140.DAKO--
+    END;
+
+    PROCEDURE CheckMandatoryAuditPurchase@50007(pPurchHeader@50000 : Record 38);
+    VAR
+      AuditHeader@50001 : Record 50024;
+      AuditType@50002 : Record 50022;
+      NewAuditMgt@50003 : Codeunit 50055;
+    BEGIN
+      IF pPurchHeader."Document Type" = pPurchHeader."Document Type"::Order THEN BEGIN
+        AuditType.SETRANGE("Document Type",AuditType."Document Type"::Order);
+        AuditType.SETRANGE(Mandatory,TRUE);
+        IF AuditType.FINDFIRST THEN  BEGIN
+          IF AuditType."Purchase Order Type" <> '' THEN
+            IF pPurchHeader."Purchase Order Type" <> AuditType."Purchase Order Type" THEN
+              EXIT;
+          NewAuditMgt.CreateAudit(1,pPurchHeader."Buy-from Vendor No.",8,pPurchHeader."No.",AuditType.Code,pPurchHeader."Document Date",pPurchHeader."aWF - Project No.");
+        END;
+      END;
+
+      IF pPurchHeader."Document Type" = pPurchHeader."Document Type"::Invoice THEN BEGIN
+        AuditType.SETRANGE("Document Type",AuditType."Document Type"::"Purchase Invoice");
+        AuditType.SETRANGE(Mandatory,TRUE);
+        IF AuditType.FINDFIRST THEN BEGIN
+          IF AuditType."Purchase Order Type" <> '' THEN
+            IF pPurchHeader."Purchase Order Type" <> AuditType."Purchase Order Type" THEN
+              EXIT;
+          NewAuditMgt.CreateAudit(1,pPurchHeader."Buy-from Vendor No.",2,pPurchHeader."No.",AuditType.Code,pPurchHeader."Document Date",pPurchHeader."aWF - Project No.");
+        END;
+      END;
+
+      {
+      IF pPurchHeader."Audit mandatory" = FALSE THEN
+        EXIT;
+      IF  pPurchHeader."Document Type" = pPurchHeader."Document Type"::Invoice THEN BEGIN
+        AuditHeader.SETRANGE("Document Type",AuditHeader."Document Type"::"Purchase Invoice");
+        AuditHeader.SETRANGE("Document No.",pPurchHeader."No.");
+        IF AuditHeader.FINDFIRST THEN BEGIN
+          IF AuditHeader.Status = AuditHeader.Status::Released THEN
+            CreateAudit(1,pPurchHeader."Buy-from Vendor No.",2,pPurchHeader."No.",'')
+          ELSE
+            AuditHeader.SetResponsible(pPurchHeader."aWF - Project No.");
+        END ELSE
+          //CreateAudit(1,pPurchHeader."Buy-from Vendor No.",2,pPurchHeader."No.");
+          ERROR(ErrAuditMandatory);
+      END;
+      }
+    END;
+
+    PROCEDURE CheckMinOrderValue@50009(pPurchHeader@50000 : Record 38);
+    VAR
+      rVendor@50001 : Record 23;
+      ConfTextMinOrdVal@50002 : TextConst 'DEU=Der Bestellwert %1 ist geringer als der Mindestbestellwert %2. Mîchten Sie dennoch fortfahren?;ENU=The order Value %1 is less than Min. Order Value %2. Do you want to continue?';
+      rPurchSetup@50003 : Record 312;
+    BEGIN
+      // HIS220.DAKO++
+      rPurchSetup.GET();
+      IF rPurchSetup."Check Min. Order Value" <> 0 THEN BEGIN
+        pPurchHeader.CALCFIELDS(Amount);
+        rVendor.GET(pPurchHeader."Buy-from Vendor No.");
+        IF rVendor."Min. Order Value" = 0 THEN
+          EXIT
+        ELSE
+          IF pPurchHeader.Amount < rVendor."Min. Order Value" THEN
+            IF NOT CONFIRM(ConfTextMinOrdVal,FALSE,pPurchHeader.Amount,rVendor."Min. Order Value") THEN
+              ERROR('');
+      END;
+      // HIS220.DAKO
+    END;
+
+    PROCEDURE UpdateDocsFromJob@50010(JobPar@5025852 : Record 167;FromDeletePar@5025851 : Boolean;DefDimPar@5025850 : Record 352;UserQuestionPar@5025856 : Boolean);
+    VAR
+      SalesHeader@5025854 : Record 36;
+      PurchaseHeader@5025855 : Record 38;
+      ChangeSalesDimLoc@5025853 : Boolean;
+      ChangePurchDimLoc@50000 : Boolean;
+      OldDimensionSetIDLoc@5025857 : Integer;
+      DimMgt@50001 : Codeunit 408;
+    BEGIN
+      ChangeSalesDimLoc := TRUE;
+      ChangePurchDimLoc := TRUE;
+
+      SalesHeader.SETRANGE("Job No.",JobPar."No.");
+      SalesHeader.SETRANGE(Status,SalesHeader.Status::Open);
+
+      IF UserQuestionPar THEN BEGIN
+        IF NOT SalesHeader.ISEMPTY THEN BEGIN
+          ChangeSalesDimLoc := CONFIRM(ConfChangeDimSales,FALSE,DefDimPar."Dimension Code");
+        END ELSE BEGIN
+          ChangeSalesDimLoc := TRUE;
+        END;
+      END ELSE BEGIN
+        ChangeSalesDimLoc := TRUE;
+      END;
+
+      IF ChangeSalesDimLoc THEN BEGIN
+        WITH SalesHeader DO BEGIN
+          RESET;
+          SETRANGE("Job No.",JobPar."No.");
+          SETRANGE(Status,Status::Open);
+          IF FINDSET(TRUE,FALSE) THEN BEGIN
+            REPEAT
+              SalesHeader.SetHideValidationDialog(TRUE);
+              OldDimensionSetIDLoc := "Dimension Set ID";
+              "Dimension Set ID" :=
+                DimMgt.UpdateDimensionInExistingSet("Dimension Set ID",DefDimPar."Dimension Code",DefDimPar."Dimension Value Code",FromDeletePar,2);
+              IF OldDimensionSetIDLoc <> "Dimension Set ID" THEN BEGIN
+                // Only if the change has an effect, the change should be modified and transferred to Budget Line?
+                DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+
+                MODIFY;  //(TRUE);
+                IF SalesLinesExist THEN
+                  UpdateAllLineDim("Dimension Set ID",OldDimensionSetIDLoc);
+                //VALIDATE("Shortcut Dimension 1 Code");
+                //UpdateSingleDimInBudgetLineFromPSPLine(PSPLineLoc,FromDeletePar,DefDimPar."Dimension Code",DefDimPar."Dimension Value Code");
+              END;
+            UNTIL NEXT = 0;
+          END;
+        END;
+      END;
+
+      PurchaseHeader.SETRANGE("Job No.",JobPar."No.");
+      PurchaseHeader.SETRANGE(Status,SalesHeader.Status::Open);
+
+      IF UserQuestionPar THEN BEGIN
+        IF NOT PurchaseHeader.ISEMPTY THEN BEGIN
+          ChangePurchDimLoc := CONFIRM(ConfChangeDimPurch,FALSE,DefDimPar."Dimension Code");
+        END ELSE BEGIN
+          ChangePurchDimLoc := TRUE;
+        END;
+      END ELSE BEGIN
+        ChangePurchDimLoc := TRUE;
+      END;
+
+      IF ChangePurchDimLoc THEN BEGIN
+        WITH PurchaseHeader DO BEGIN
+          RESET;
+          SETRANGE("Job No.",JobPar."No.");
+          SETRANGE(Status,Status::Open);
+          IF FINDSET(TRUE,FALSE) THEN BEGIN
+            REPEAT
+              PurchaseHeader.SetHideValidationDialog(TRUE);
+              OldDimensionSetIDLoc := "Dimension Set ID";
+              "Dimension Set ID" :=
+                DimMgt.UpdateDimensionInExistingSet("Dimension Set ID",DefDimPar."Dimension Code",DefDimPar."Dimension Value Code",FromDeletePar,2);
+              IF OldDimensionSetIDLoc <> "Dimension Set ID" THEN BEGIN
+                // Only if the change has an effect, the change should be modified and transferred to Budget Line?
+                DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+                MODIFY;//(TRUE);
+                IF PurchLinesExist THEN
+                  UpdateAllLineDim("Dimension Set ID",OldDimensionSetIDLoc);
+
+                //VALIDATE("Shortcut Dimension 1 Code");
+
+                //UpdateSingleDimInBudgetLineFromPSPLine(PSPLineLoc,FromDeletePar,DefDimPar."Dimension Code",DefDimPar."Dimension Value Code");
+              END;
+            UNTIL NEXT = 0;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckBudgetLineForJobShipment@50014(pJobDocHdr@50000 : Record 5025920);
+    VAR
+      rJobDocLine@50001 : Record 5025921;
+      rPSPLine@50002 : Record 5026264;
+      rJob@50003 : Record 167;
+    BEGIN
+      rJob.GET(pJobDocHdr."Job No.");
+      rJob.CALCFIELDS("Active Job Budget Name","Active Version No.");
+      IF rJob."Active Job Budget Name" = '' THEN
+        EXIT;
+      rJobDocLine.SETRANGE("Document Type",pJobDocHdr."Document Type");
+      rJobDocLine.SETRANGE("Document No.",pJobDocHdr."No.");
+      rJobDocLine.SETRANGE("Job No.",pJobDocHdr."Job No.");
+      rJobDocLine.SETRANGE("Budget Line No.",0);
+      rJobDocLine.SETFILTER("Work Package Code",'<>%1','');
+      rJobDocLine.SETFILTER("Quantity to perform",'>%1',0);
+      IF rJobDocLine.FINDSET THEN BEGIN
+        IF CONFIRM(ConfUpdateBudget) THEN BEGIN
+          REPEAT
+            rPSPLine.SETCURRENTKEY(
+              "Job No.", "Job Budget Name", "Version No.", Type, "No.", "Phase Code", "Task Code", "Step Code");
+            rPSPLine.RESET;
+            rPSPLine.SETRANGE("Job No.",rJobDocLine."Job No.");
+            rPSPLine.SETRANGE("Job Budget Name",rJob."Active Job Budget Name");
+            rPSPLine.SETRANGE(Type, rPSPLine.Type::"Work Package");
+            rPSPLine.SETRANGE("No.", rJobDocLine."Work Package Code");
+            rPSPLine.SETRANGE("Phase Code", rJobDocLine."Phase Code");
+            rPSPLine.SETRANGE("Task Code", rJobDocLine."Task Code");
+            rPSPLine.SETRANGE("Step Code", rJobDocLine."Step Code");
+            IF rPSPLine.FINDLAST THEN BEGIN
+              rJobDocLine."Budget Line No." := CreateBudhetLineForJobShipment(pJobDocHdr,rJobDocLine,rPSPLine);
+              rJobDocLine.MODIFY;
+            END;
+          UNTIL rJobDocLine.NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateBudhetLineForJobShipment@50013(pJobDocHdr@50002 : Record 5025920;pJobDocLine@50000 : Record 5025921;pPSPLine@50003 : Record 5026264) : Integer;
+    VAR
+      rJobBudgetLine@50001 : Record 5026261;
+      rNewJobBudgetLine@50004 : Record 5026261;
+      JobBudgetEntryLoc@60001 : Record 5026262;
+      NextNoLoc@60000 : Integer;
+    BEGIN
+      rJobBudgetLine.SETRANGE("Job No.",pJobDocLine."Job No.");
+      rJobBudgetLine.SETRANGE("Job Budget Name",pPSPLine."Job Budget Name");
+      rJobBudgetLine.SETRANGE("Work Package Code",pJobDocLine."Work Package Code");
+      rJobBudgetLine.SETRANGE("Phase Code",pPSPLine."Phase Code");
+      rJobBudgetLine.SETRANGE("Task Code",pPSPLine."Task Code");
+      rJobBudgetLine.SETRANGE("Step Code",pPSPLine."Step Code");
+      rJobBudgetLine.SETRANGE("Version No.",pPSPLine."Version No.");
+      IF rJobBudgetLine.FINDLAST THEN BEGIN
+        rNewJobBudgetLine.INIT;
+        rNewJobBudgetLine.Type := rNewJobBudgetLine.Type::Item;
+        rNewJobBudgetLine."Phase Code" := rJobBudgetLine."Phase Code";
+        rNewJobBudgetLine."Task Code" := rJobBudgetLine."Task Code";
+        rNewJobBudgetLine."Step Code" := rJobBudgetLine."Step Code";
+        rNewJobBudgetLine.VALIDATE("Job No.",rJobBudgetLine."Job No.");
+        rNewJobBudgetLine.VALIDATE("Job Budget Name",rJobBudgetLine."Job Budget Name");
+        rNewJobBudgetLine.VALIDATE("Work Package Code",rJobBudgetLine."Work Package Code");
+        rNewJobBudgetLine."Version No." := pPSPLine."Version No.";
+        rNewJobBudgetLine."Line No." := rJobBudgetLine."Line No." + 10000;
+        rNewJobBudgetLine."PSP Line No." := pPSPLine."Line No.";
+        rNewJobBudgetLine.Active := pPSPLine.Active;
+        rNewJobBudgetLine."Invoice Currency Date" := pPSPLine."Invoice Currency Date";
+        rNewJobBudgetLine."Invoice Currency Factor" := pPSPLine."Invoice Currency Factor";
+        rNewJobBudgetLine."Starting Date" := pPSPLine."Starting Date";
+        rNewJobBudgetLine."Ending Date" := pPSPLine."Ending Date";
+        IF rNewJobBudgetLine."Starting Date" = 0D THEN
+          rNewJobBudgetLine."Starting Date" := WORKDATE;
+        IF rNewJobBudgetLine."Ending Date" = 0D THEN
+          rNewJobBudgetLine."Ending Date" := WORKDATE;
+        rNewJobBudgetLine.INSERT(TRUE);
+        rNewJobBudgetLine.VALIDATE("No.",pJobDocLine."No.");
+        rNewJobBudgetLine.VALIDATE("Unit of Measure Code",pJobDocLine."Unit of Measure Code");
+        rNewJobBudgetLine.VALIDATE(Quantity,pJobDocLine.Quantity);
+        rNewJobBudgetLine.VALIDATE("Ending Date");
+        IF rNewJobBudgetLine."Duration in Days" = 0 THEN
+          rNewJobBudgetLine."Duration in Days" := 1;
+        rNewJobBudgetLine.MODIFY(TRUE);
+        rNewJobBudgetLine.UpdateItemPurchQTYPrice;
+        rNewJobBudgetLine.UpdateItemSalesQTYPrice;
+        rNewJobBudgetLine.AutoAllocation;
+        rNewJobBudgetLine.MODIFY(TRUE);
+
+        CLEAR(JobBudgetEntryLoc);
+
+        IF JobBudgetEntryLoc.FIND('+') THEN
+          NextNoLoc := JobBudgetEntryLoc."Entry No." + 1
+        ELSE
+          NextNoLoc := 1;
+
+        JobBudgetEntryLoc.INIT;
+        JobBudgetEntryLoc."Entry No." := NextNoLoc;
+        JobBudgetEntryLoc."Job No." := rNewJobBudgetLine."Job No.";
+        JobBudgetEntryLoc."Job Budget Name" := rNewJobBudgetLine."Job Budget Name";
+        JobBudgetEntryLoc."Version No." := rNewJobBudgetLine."Version No.";
+        JobBudgetEntryLoc."PSP Line No." := rNewJobBudgetLine."PSP Line No.";
+        JobBudgetEntryLoc."Line No." := rNewJobBudgetLine."Line No.";
+        JobBudgetEntryLoc."PSP Status" := rNewJobBudgetLine."PSP Line Status";
+        JobBudgetEntryLoc.Date := WORKDATE;
+        JobBudgetEntryLoc."Unit of Measure Code" := pJobDocLine."Unit of Measure Code";
+        JobBudgetEntryLoc.VALIDATE(Quantity,pJobDocLine.Quantity);
+        JobBudgetEntryLoc.INSERT(TRUE);
+        // stop psa06.mr
+
+        rNewJobBudgetLine.VALIDATE("Progress %");
+        rNewJobBudgetLine.MODIFY;
+
+
+        EXIT(rNewJobBudgetLine."Line No.");
+      END;
+      EXIT(0);
+    END;
+
+    PROCEDURE CreateJobShipmentFromSalesOrder@50012(pSalesOrderHeader@50000 : Record 36) : Boolean;
+    VAR
+      lJobDocHeader@50001 : Record 5025920;
+      lJobDocLine@50002 : Record 5025921;
+      lSalesLine@50003 : Record 37;
+      lText001@50004 : TextConst 'DEU=Es konnten keine Artikelzeilen mit Menge gefunden werden. Es konnte kein Projektlieferschein erstellt werden!;ENU=No Sales Lines Type Item with Quantity found. It was not possible to create a Job Shipment.';
+      pJobShipment@50005 : Page 5026010;
+      JobsSetup@50006 : Record 315;
+    BEGIN
+      pSalesOrderHeader.TESTFIELD(Status,pSalesOrderHeader.Status::Released);
+      pSalesOrderHeader.TESTFIELD("Job No.");
+      JobsSetup.GET;
+      lSalesLine.SETRANGE("Document Type",pSalesOrderHeader."Document Type");
+      lSalesLine.SETRANGE("Document No.",pSalesOrderHeader."No.");
+      lSalesLine.SETRANGE(Type,lSalesLine.Type::Item);
+      lSalesLine.SETFILTER(Quantity,'<>%1',0);
+      IF NOT lSalesLine.FINDSET THEN BEGIN
+        MESSAGE(lText001);
+        EXIT(FALSE);
+      END;
+      lJobDocHeader.SETRANGE("Document Type",lJobDocHeader."Document Type"::"Job Shipment");
+      lJobDocHeader.SETRANGE("Order No.",pSalesOrderHeader."No.");
+      IF lJobDocHeader.FINDFIRST THEN BEGIN
+        pJobShipment.SETRECORD(lJobDocHeader);
+        pJobShipment.RUNMODAL;
+        EXIT(FALSE);
+      END;
+
+
+      lJobDocHeader.INIT;
+      lJobDocHeader."Document Type" := lJobDocHeader."Document Type"::"Job Shipment";
+      IF JobsSetup."No. Ser. Job Shipment from SO" <> '' THEN
+        lJobDocHeader."No. Series" := JobsSetup."No. Ser. Job Shipment from SO";
+      lJobDocHeader.INSERT(TRUE);
+      lJobDocHeader.VALIDATE("Sell-to Customer No.", pSalesOrderHeader."Sell-to Customer No.");
+
+      lJobDocHeader."Your Reference" := COPYSTR(pSalesOrderHeader."Your Reference",1,30);
+      lJobDocHeader.VALIDATE("Order Date",pSalesOrderHeader."Order Date");
+      lJobDocHeader.VALIDATE("Posting Date", pSalesOrderHeader."Posting Date");
+      lJobDocHeader.VALIDATE("Shipment Date", pSalesOrderHeader."Shipment Date");
+      lJobDocHeader.VALIDATE("Shipment Method Code", pSalesOrderHeader."Shipment Method Code");
+      lJobDocHeader.VALIDATE("Location Code", pSalesOrderHeader."Location Code");
+      lJobDocHeader."Salesperson Code" := pSalesOrderHeader."Salesperson Code";
+      lJobDocHeader."Order Class" := pSalesOrderHeader."Order Class";
+      lJobDocHeader.VALIDATE("Job No.",pSalesOrderHeader."Job No.");
+      lJobDocHeader.VALIDATE("Ship-to Code",pSalesOrderHeader."Ship-to Code");
+      lJobDocHeader.VALIDATE("Reason Code",pSalesOrderHeader."Reason Code");
+      lJobDocHeader."Document Date" := TODAY;
+      lJobDocHeader.VALIDATE(Area,pSalesOrderHeader.Area);
+      lJobDocHeader.VALIDATE("Transaction Specification",pSalesOrderHeader."Transaction Specification");
+      lJobDocHeader.VALIDATE("Shipping Agent Code",pSalesOrderHeader."Shipping Agent Code");
+      lJobDocHeader.VALIDATE("Package Tracking No.",pSalesOrderHeader."Package Tracking No.");
+      lJobDocHeader.VALIDATE("Order No.",pSalesOrderHeader."No.");
+      lJobDocHeader."Ship-to Name" := pSalesOrderHeader."Ship-to Name";
+      lJobDocHeader."Ship-to Name 2" := pSalesOrderHeader."Ship-to Name 2";
+      lJobDocHeader."Ship-to Address" := pSalesOrderHeader."Ship-to Address";
+      lJobDocHeader."Ship-to Address 2" := pSalesOrderHeader."Ship-to Address 2";
+      lJobDocHeader."Ship-to City" := pSalesOrderHeader."Ship-to City";
+      lJobDocHeader."Ship-to Contact" := pSalesOrderHeader."Ship-to Contact";
+      lJobDocHeader."Ship-to Post Code" := pSalesOrderHeader."Ship-to Post Code";
+      lJobDocHeader."Ship-to County" := pSalesOrderHeader."Ship-to County";
+      lJobDocHeader."Ship-to Country/Region Code" := pSalesOrderHeader."Ship-to Country/Region Code";
+      lJobDocHeader."Ship-to Name 3" := pSalesOrderHeader."Ship-to Name 3";
+      lJobDocHeader."Ship-to Contact No." := pSalesOrderHeader."Ship-to Contact No.";
+
+      lJobDocHeader.MODIFY(TRUE);
+
+      REPEAT
+        lJobDocLine.INIT;
+        lJobDocLine."Document Type" := lJobDocHeader."Document Type";
+        lJobDocLine."Document No." := lJobDocHeader."No.";
+        lJobDocLine."Line No." := lSalesLine."Line No.";
+        lJobDocLine.VALIDATE("Job No.", lSalesLine."Job No.");
+        lJobDocLine.VALIDATE(Type,lJobDocLine.Type::Item);
+        lJobDocLine.VALIDATE("No.",lSalesLine."No.");
+        lJobDocLine.INSERT(TRUE);
+        lJobDocLine.VALIDATE("Variant Code",lSalesLine."Variant Code");
+        lJobDocLine.VALIDATE(Quantity,lSalesLine.Quantity);
+        lJobDocLine.VALIDATE("Unit Cost (LCY)" ,lSalesLine."Unit Cost (LCY)");
+        lJobDocLine.VALIDATE("Unit of Measure Code",lSalesLine."Unit of Measure Code");
+        lJobDocLine.VALIDATE("Location Code",lSalesLine."Location Code");
+        lJobDocLine.VALIDATE("Work Package Code",lSalesLine."Work Package Code");
+        lJobDocLine.VALIDATE("Work Type Code",lSalesLine."Work Type Code");
+        lJobDocLine.VALIDATE("Phase Code",lSalesLine."Phase Code");
+        lJobDocLine.VALIDATE("Task Code",lSalesLine."Task Code");
+        lJobDocLine.VALIDATE("Step Code",lSalesLine."Step Code");
+        lJobDocLine.VALIDATE("Transaction Type",lSalesLine."Transaction Type");
+        lJobDocLine.VALIDATE("Transport Method",lSalesLine."Transport Method");
+        lJobDocLine.VALIDATE(Area,lSalesLine.Area);
+        lJobDocLine.VALIDATE("Shipment Date",lSalesLine."Shipment Date");
+        lJobDocLine.VALIDATE("Budget Line No.",lSalesLine."Budget Line No.");
+        lJobDocLine.MODIFY(TRUE);
+      UNTIL lSalesLine.NEXT = 0;
+
+      COMMIT;
+
+      pJobShipment.SETRECORD(lJobDocHeader);
+      pJobShipment.RUNMODAL;
+    END;
+
+    PROCEDURE SetResponsibilityCenter@50015();
+    VAR
+      UserSetup@50000 : Record 91;
+      rRespCenter@50001 : Record 5714;
+      fRespCenterList@50002 : Page 5715;
+      txtRespCenterInfoMessage@50003 : TextConst 'DEU=Sie sind der ZustÑndigkeitseinheit %1 %2 beigetreten.;ENU=You joined Responsibility Center %1 %2';
+    BEGIN
+      IF NOT GUIALLOWED THEN
+        EXIT;
+      IF UserSetup.GET(USERID) THEN BEGIN
+        IF (UserSetup."Jobs Resp. Ctr. Filter" = UserSetup."Responsibility Center Filter") OR
+           (UserSetup."Responsibility Center Filter" = '')
+        THEN
+          EXIT;
+        rRespCenter.FILTERGROUP := 2;
+        rRespCenter.SETFILTER(Code,UserSetup."Responsibility Center Filter");
+        rRespCenter.FILTERGROUP := 0;
+        fRespCenterList.LOOKUPMODE(TRUE);
+        fRespCenterList.SETTABLEVIEW(rRespCenter);
+        IF fRespCenterList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+          fRespCenterList.GETRECORD(rRespCenter);
+          UserSetup."Jobs Resp. Ctr. Filter" :=  rRespCenter.Code;
+          UserSetup."Sales Resp. Ctr. Filter" := rRespCenter.Code;
+          UserSetup."Purchase Resp. Ctr. Filter" := rRespCenter.Code;
+          UserSetup.MODIFY;
+          MESSAGE(txtRespCenterInfoMessage,rRespCenter.Code,rRespCenter.Name);
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckSalesAmtwithPSP@50003(VAR SalesHeader@50000 : Record 36);
+    VAR
+      PSPHeader@50001 : Record 5026266;
+      PSPLine@50002 : Record 5026264;
+      Job@50003 : Record 167;
+      Diff@50004 : Decimal;
+      txtConfPSASalesAmt@50005 : TextConst 'DEU=Summe Faktura zu Projekt %1 ist um %2 grî·er als Auftragswerte. Mîchten Sie dennoch fortfahren?;ENU=The Sum Invoices for Job %1 is %2 higher than the Order Amount. Do you want to continue?';
+      txtEndProcess@50006 : TextConst 'DEU=Die Verarbeitung wurde vom Benutzer unterbrochen.;ENU=Process was stopped by User.';
+    BEGIN
+      IF NOT GUIALLOWED THEN
+        EXIT;
+      IF SalesHeader."Document Type" <> SalesHeader."Document Type"::Invoice THEN
+        EXIT;
+      IF SalesHeader."Job No." = '' THEN
+        EXIT;
+      PSPHeader.SETRANGE("Job No.",SalesHeader."Job No.");
+      IF NOT PSPHeader.FINDLAST THEN
+        EXIT;
+      PSPLine.SETRANGE("Job No.",SalesHeader."Job No.");
+      PSPLine.SETRANGE("Version No.",PSPHeader."Version No.");
+      PSPLine.SETRANGE("Job Budget Name",PSPHeader."Job Budget Name");
+      PSPLine.CALCSUMS("Total Price (LCY)");
+      IF PSPLine."Total Price (LCY)" = 0 THEN
+        EXIT;
+      SalesHeader.CALCFIELDS(Amount);
+      IF SalesHeader.Amount = 0 THEN
+        EXIT;
+      Job.GET(SalesHeader."Job No.");
+      Job.CALCFIELDS("Invoiced Line Amount (LCY)");
+      Diff := PSPLine."Total Price (LCY)" - Job."Invoiced Line Amount (LCY)" - SalesHeader.Amount;
+      IF Diff < 0 THEN
+        IF NOT CONFIRM(txtConfPSASalesAmt,FALSE,SalesHeader."Job No.",-Diff) THEN
+          ERROR(txtEndProcess);
+    END;
+
+    [EventSubscriber(Table,23,OnBeforeVATRegistrationValidation)]
+    LOCAL PROCEDURE EvaluateVATRegNoCheck@50004(VAR Vendor@50000 : Record 23;VAR IsHandled@50001 : Boolean);
+    VAR
+      PurchSetup@50002 : Record 312;
+    BEGIN
+      // HIS.DAKO++
+      PurchSetup.GET;
+      IsHandled := PurchSetup."Skip VAT Reg.-No. Validation";
+      // HIS.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HISXXX  2019-10-04  DAKO                 Created.
+      002 HIS012  2019-10-04  DAKO                 New Function "SetJobNoPurch".
+      003 HIS012  2019-10-09  DAKO                 GetJobNo with max UnitCost
+      004 HIS029  2019-11-14  DAKO                 Ask for WF Project No to continue WF
+      005 HIS032  2019-11-25  DAKO                 Do not validate empty Job No.
+      006 HIS034  2019-12-05  DAKO                 Check if aWF project No is used in WF
+      007 HIS042  2020-01-20  DAKO                 New Fct. Open Purch. Order or Archive linked to Invoice Line or Posted Invoice Line
+      008 HIS048  2020-01-21  DAKO  100049042      New Fct. CopyNotefromPurchOrderToPurchInvoice
+      008 HIS055  2020-01-31  DAKO  100050138      Transfer Dimension Set ID from Temp Record
+      009 HIS060  2020-02-06  DAKO  100050268      Fill aWF Amount
+      010 HIS073  2020-04-23  DAKO  100053484      New Function "CheckPurchOrderStatusOnDelete"
+      011 HIS075  2020-04-29  DAKO  100052240      New Function "CheckFinishEntryOnModifyPurchOrder"
+      012 HIS100  2020-08-03  DAKO  100057739      New Function "CopyNotefromPurchInvToPurchInvArch"
+      013 HIS110  2020-08-13  DAKO  KT1281         New Function "CheckSalesLinePrinting"
+      014 HIS139  2020-10-19  DAKO  HIS139         New Function "CopyLinkfromAdvToSalesInvoice"
+      015 HIS139  2020-10-20  DAKO  HIS139         New Function "ECMArchivePurchaseOrder"
+      016 HIS140  2020-11-27  DAKO  HIS140         New Function "CreateAudit"
+      017 HIS166  2021-01-07  DAKO  HIS166         New Function "CheckMandatoryAuditPurchase"
+      018 HIS195  2021-02-01  DAKO  HIS195         New Function "CopyNotefromPurchInvToPayment"
+      019 HIS195  2021-02-03  DAKO  HIS195         Correction: Remove Filter from Temp. Record in Fct. GetWorkPackage
+      020 HIS201  2021-02-05  DAKO  HIS201         Correction: Add Filter on Job No. to Customer References
+      021 HIS253  2021-05-10  DAKO  200047176      New Function "UpdateDocsFromJob" to Update Dimensions in open Documents
+      022 HIS     2021-06-18  DAKO                 New Function CheckBudgetLineForJobShipment
+      023 HIS446  2022-06-13  DAKO  200073650      New Function SetResponsibilityCenter
+      024 HIS     2023-08-04  DAKO                 SetJobNoPurch only for Receipt No. = ''
+    }
+    END.
+  }
+}
+

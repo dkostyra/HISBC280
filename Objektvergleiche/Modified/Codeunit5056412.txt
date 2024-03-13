@@ -1,0 +1,22 @@
+OBJECT Codeunit 5056412 ExtensionNAPAServices/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.01.21;
+    Time=17:33:19;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

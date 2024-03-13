@@ -1,0 +1,515 @@
+OBJECT Page 5026274 Work Package
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.10.23;
+    Time=15:05:06;
+    Version List=PSA11.00.20,KVS14.38;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Arbeitspaket;
+               ENU=Work Package];
+    SourceTable=Table5026269;
+    OnOpenPage=VAR
+                 ___PSA___@5026321 : Integer;
+                 HOAILicenseMgtLoc@5025850 : Codeunit 5026338;
+               BEGIN
+                 // Start PSA001.psc
+                 ShowHOAI := HOAILicenseMgtLoc.CheckHOAIIsActive(FALSE);
+                 // Stop PSA001.psc
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5025902 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025901 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Arbeitspaket;
+                                 ENU=Work Package];
+                      Image=JobLines }
+      { 5025900 ;2   ;Action    ;
+                      CaptionML=[DEU=Textbausteine;
+                                 ENU=Extended Texts];
+                      ToolTipML=[DEU=WÑhlt einen zusÑtzlichen Text fÅr die Beschreibung des Arbeitspaketes aus oder verfasst diesen.;
+                                 ENU=Select or set up additional text for the description of the work package.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 391;
+                      RunPageView=SORTING(Table Name,No.,Language Code,All Language Codes,Starting Date,Ending Date);
+                      RunPageLink=Table Name=CONST(Work Package),
+                                  No.=FIELD(Code);
+                      Promoted=Yes;
+                      Image=Text;
+                      PromotedCategory=Process }
+      { 5025899 ;2   ;Action    ;
+                      CaptionML=[DEU=Abw. VK-Texte;
+                                 ENU=Diff. Sales Texts];
+                      ToolTipML=[DEU=WÑhlt einen abweichenden Text fÅr die Beschreibung des Arbeitspaketes aus oder verfasst diesen. Dieser abweichende Text wird in einen Verkaufsbeleg Åbernommen.;
+                                 ENU=Select or set up a differing sales text for the description of the work package. This text will be transferred to the sales document.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5025994;
+                      RunPageLink=Work Package Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=Sales;
+                      PromotedCategory=Process }
+      { 5025898 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Info;
+                                 ENU=Info];
+                      ToolTipML=[DEU=Zeigt alle Belege und eine kleine Statistik fÅr DatensÑtze, die dieses Arbeitspaket verwenden.;
+                                 ENU=Shows all documents and a small statistic for records using this work package.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=Info;
+                      OnAction=VAR
+                                 WPStatistic@5025850 : Page 5026008;
+                               BEGIN
+                                 CLEAR(WPStatistic);
+                                 WPStatistic.Set(Code);
+                                 WPStatistic.RUNMODAL;
+                               END;
+                                }
+      { 5025897 ;2   ;Action    ;
+                      CaptionML=[DEU=StÅckliste;
+                                 ENU=BOM];
+                      ToolTipML=[DEU=ôffnet die StÅckliste des Arbeitspaketes, um dessen Komponenten (bestehend aus Artikeln, Sachkonten, Ressourcen oder Ressourcengruppen) anzuzeigen oder zu bearbeiten.;
+                                 ENU=Open the work package's bill of material to view or edit its components, which can be items, G/L accounts, ressources or resourcegroups.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026065;
+                      RunPageLink=Work Package Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=BOM;
+                      PromotedCategory=Process }
+      { 5025896 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen kînnen, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(5026269),
+                                  No.=FIELD(Code);
+                      Image=Dimensions }
+      { 5025895 ;2   ;Action    ;
+                      AccessByPermission=TableData 5025963=R;
+                      CaptionML=[DEU=IC-Partner Referenzen;
+                                 ENU=IC Partner References];
+                      ToolTipML=[DEU=Ermîglicht die Eingabe von anderen Codes, die beim öbertragen der Projekte an Intercompany-Partner berÅcksichtigt werden.;
+                                 ENU=Allows you to enter other codes that are taken into account when transferring jobs to intercompany partners.];
+                      ApplicationArea=#KVSPSAIC;
+                      RunObject=Page 5025963;
+                      RunPageLink=Type=CONST(Work Package),
+                                  Code=FIELD(Code),
+                                  Job No.=CONST();
+                      Image=ICPartner }
+      { 5025894 ;2   ;Action    ;
+                      AccessByPermission=TableData 5956=R;
+                      CaptionML=[DEU=Qualifikationen;
+                                 ENU=Skills];
+                      ToolTipML=[DEU=Ermîglicht die Eingabe notwendiger Qualifikationen, um spÑter im PSP geeignete Ressourcen finden zu kînnen.;
+                                 ENU=Specifies needed qualifications for searching for able ressources in the psp.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 6019;
+                      RunPageLink=Type=CONST(WP),
+                                  No.=FIELD(Code);
+                      Image=Skills }
+      { 5025893 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025892 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=Functions];
+                      Image=Action }
+      { 5025891 ;2   ;Action    ;
+                      AccessByPermission=TableData 5026269=M;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Kopieren;
+                                 ENU=Copy];
+                      ToolTipML=[DEU=Kopiert die Daten aus einem noch auszuwÑhlenden Arbeitspaket in dieses Arbeitspaket;
+                                 ENU=Copies the data from a selected work package into this work package.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=Copy;
+                      OnAction=BEGIN
+                                 CopyWorkPackage;
+                               END;
+                                }
+      { 5025890 ;2   ;Action    ;
+                      AccessByPermission=TableData 5026283=M;
+                      CaptionML=[DEU=Stckl. Preise neu kalkulieren;
+                                 ENU=Recalculate BOM Prices];
+                      ToolTipML=[DEU=Berechnet den Einstandspreis jeder Komponente und Ressource in der StÅckliste des Arbeitspakets.;
+                                 ENU=Calculate the unit cost of each component and resource in the work package's BOM.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=Recalculate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RecalcBOMInfoPrices;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025850;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025851;1;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5025852;2;Field     ;
+                ToolTipML=[DEU=Gibt einen eindeutigen Code fÅr das Arbeitspaket an.;
+                           ENU=Specifies a unique code for the work package.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Code;
+                ImplicitType=Code20 }
+
+    { 5025853;2;Field     ;
+                ToolTipML=[DEU=Gibt dem Arbeitspaket eine Beschreibung.;
+                           ENU=Specifies a description for the work package.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 5025854;2;Field     ;
+                ToolTipML=[DEU=Gibt dem Arbeitspaket eine Beschreibung 2.;
+                           ENU=Specifies a description 2 for the work package.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Description 2";
+                ImplicitType=Text50 }
+
+    { 5025855;2;Field     ;
+                ToolTipML=[DEU=Gibt dem Arbeitspaket einen Suchbegriff.;
+                           ENU=Specifies a search description for the work package.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Search Description";
+                ImplicitType=Code50 }
+
+    { 5025858;2;Field     ;
+                ToolTipML=[DEU=Wird bei Verwendung des Arbeitspaketes als Standardwert in eine PSP Zeile Åbernommen und dient dazu, PSPZeilen fÅr z.B. die Meilensteinberechnungen zu ignorieren.;
+                           ENU=Will be transferred to the psp line as a default if you use this work package and is used for ignoring psp lines in mile stone calculations.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No Consideration in Planning";
+                ImplicitType=Boolean }
+
+    { 5025856;2;Field     ;
+                ToolTipML=[DEU=Wenn die Ressourcenplanung verwendet wird, kann hiermit gekennzeichnet werden, ob dieses Arbeitspaket angezeigt wird.;
+                           ENU=If the resource planning is used, this field can be marked to show the work package in the planning.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Use in Resource Planning";
+                ImplicitType=Boolean }
+
+    { 5025859;2;Field     ;
+                ToolTipML=[DEU=Wird bei Verwendung des Arbeitspaketes als Standardwert in eine PSP Zeile Åbernommen und dient zur Planung der Artikel.;
+                           ENU=Will be transferred to the psp line as a default if you use this work package and will be used for planning items.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Requisition;
+                ImplicitType=Boolean }
+
+    { 5025866;2;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit an, in der das Arbeitspaket in der PSP Zeile geplant wird.;
+                           ENU=Specifies the unit of measure, which will be used in the psp line for planning.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Unit of Measure Code";
+                ImplicitType=Code10 }
+
+    { 5025861;1;Group     ;
+                Name=Budget;
+                CaptionML=[DEU=Budgetierung;
+                           ENU=Budget];
+                GroupType=Group }
+
+    { 5025862;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob fÅr eine PSPZeile mit diesem Arbeitspaket Budgetzeilen angelegt werden dÅrfen.;
+                           ENU=Specifies, if budget lines can be created for a psp line with this work package.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Budget Allowed";
+                ImplicitType=Boolean }
+
+    { 5025863;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob fÅr eine PSPZeile mit diesem Arbeitspaket Budgetzeilen der Art Ressource oder Ressourcengruppe angelegt werden dÅrfen.;
+                           ENU=Specifies, if budget lines with type resource or resource group can be created for a psp line with this work package.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Budget Type Resource";
+                ImplicitType=Boolean }
+
+    { 5025865;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob fÅr eine PSPZeile mit diesem Arbeitspaket Budgetzeilen der Art Artikel angelegt werden dÅrfen.;
+                           ENU=Specifies, if budget lines with type item can be created for a psp line with this work package.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Budget Type Item";
+                ImplicitType=Boolean }
+
+    { 5025864;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob fÅr eine PSPZeile mit diesem Arbeitspaket Budgetzeilen der Art Sachkonto angelegt werden dÅrfen.;
+                           ENU=Specifies, if budget lines with type G/L account can be created for a psp line with this work package.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Budget Type G/L Account";
+                ImplicitType=Boolean }
+
+    { 5025889;2;Field     ;
+                ToolTipML=[DEU=Wird als Vorlage in eine PSPZeile Åbernommen, und dient zur Steuerung der Planungsrichtung: Bei JA werden die Werte aus den Budgetzeilen in die PSPZeile Åbernommen, bei NEIN kann auf Ebene der PSP Zeile geplant werden.;
+                           ENU=Will be used as default in the psp line, and is used for the direction of planning: With YES, the values can be transferred from the budget lines to the psp line, with NO the level of planning can be made on the psp line.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Budget Calculation";
+                ImplicitType=Option }
+
+    { 5025867;1;Group     ;
+                Name=Invoicing;
+                CaptionML=[DEU=Abrechnung;
+                           ENU=Invoicing];
+                GroupType=Group }
+
+    { 5025868;2;Field     ;
+                ToolTipML=[DEU=Wenn fÅr dieses Arbeitspaket eine Abrechnung vorgesehen ist, gibt dieses Feld die Art vor, um die Verkaufszeilen zu errichten.;
+                           ENU=If this work package is invoiced to the customer, this field is used for creating the sales lines.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Invoice Type";
+                ImplicitType=Option }
+
+    { 5025869;2;Field     ;
+                ToolTipML=[DEU=Wenn fÅr dieses Arbeitspaket eine Abrechnung vorgesehen ist, gibt dieses Feld die Nummer abhÑngig von der Art vor, um die Verkaufszeilen zu errichten.;
+                           ENU=If this work package is invoiced to the customer, this number is used for creating the sales lines in combination with the type.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Invoice No.";
+                ImplicitType=Code20 }
+
+    { 5025870;2;Field     ;
+                ToolTipML=[DEU=Gibt an, nach welcher Abrechnungsmethode dieses Arbeitspaket standardmÑ·ig abgerechnet wird. Dieser Wert wird in die PSP Zeile Åbergeben.;
+                           ENU=Specifies the standard invoicing type to be used for invoicing this work package. This value is transferred to the PSP line.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Invoicing Type";
+                ImplicitType=Option }
+
+    { 5025871;2;Field     ;
+                ToolTipML=[DEU=Gibt den Arbeitstyp in der PSP Zeile und Budgetzeile vor. Verschiedene Arbeitstypen werden verwendet, um unterschiedliche Einstands- und Verkaufspreise zu steuern.;
+                           ENU=Specifies the work type in the psp line and budget line. Different work types are used to control different purchase and sales prices.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Type Code";
+                ImplicitType=Code10 }
+
+    { 5025873;2;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit an, in der das Arbeitspaket in der PSP Zeile abgerechnet wird.;
+                           ENU=Specifies the unit of measure, which will be used in the psp line for invoicing.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Invoicing Unit of Measure Code";
+                ImplicitType=Code10 }
+
+    { 5025872;2;Field     ;
+                ToolTipML=[DEU=Gibt der PSPZeile mit, welche Ebene in einen Verkaufsbeleg Åbernommen werden soll.;
+                           ENU=Specifies for the psp line, which level will be transferred to a sales document.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Transfer in Sales Doc";
+                ImplicitType=Option }
+
+    { 5025886;2;Field     ;
+                ToolTipML=[DEU=Gibt vor, ob eine PSPZeile als Bundle in den Verkaufsbeleg Åbertragen wird.;
+                           ENU=Specifies, if a psp line will be transferred to the sales document as bundle.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Use as Bundle";
+                ImplicitType=Boolean }
+
+    { 5025875;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob eine Abrechnungsdeckelung vereinbart ist. Dies ist nur bei der Abrechnung nach Aufwand mîglich.;
+                           ENU=Specifies, if an invoicing delimination is active. This is only possible for invoicing type on cost.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Invoicing Delimination";
+                ImplicitType=Boolean }
+
+    { 5025876;2;Field     ;
+                ToolTipML=[DEU=Gibt die Hîhe de Abrechnungsdeckelung in % an. 10 % Deckel ermîglicht bei einem Planbetrag von 100 Euro eine Abrechnung von 110 Euro.;
+                           ENU=Specifies the limit of invoicing delimination in %. A 10 % delimination makes it possible to invoice 110 with a planned sales amount of 100.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Invoicing Delimination %";
+                ImplicitType=Decimal }
+
+    { 5025877;1;Group     ;
+                Name=BillOfMaterial;
+                CaptionML=[DEU=StÅckliste;
+                           ENU=Bill of Material];
+                GroupType=Group }
+
+    { 5025878;2;Field     ;
+                ToolTipML=[DEU=Zeigt die Summe aller EinstandsbetrÑge der StÅcklistenkomponenten in MandantenwÑhrung.;
+                           ENU=Displays the total of all unit costs of the BOM components in local currency.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Info BOM Total Cost (LCY)";
+                ImplicitType=Decimal }
+
+    { 5025879;2;Field     ;
+                ToolTipML=[DEU=Zeigt die Summe aller VerkaufsbetrÑge der StÅcklistenkomponenten in MandantenwÑhrung.;
+                           ENU=Displays the total of all unit prices of the BOM components in local currency.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Info BOM Total Price (LCY)";
+                ImplicitType=Decimal }
+
+    { 5025880;2;Field     ;
+                ToolTipML=[DEU=Datum der letzten Berechnung der Preise in den Komponenten der StÅckliste.;
+                           ENU=Date of the last price calculation in the components of the BOM.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Last BOM Recalc.";
+                ImplicitType=Date }
+
+    { 5025881;1;Group     ;
+                Name=EVA;
+                CaptionML=[DEU=EVA;
+                           ENU=EVA];
+                GroupType=Group }
+
+    { 5025882;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob ein Benutzer bei der Zeiterfassung seinen Aufgabenfortschritt angeben muss, wenn auf dieses Arbeitspaket gebucht wird.;
+                           ENU=Specifies, if a user has to enter a to-do progress on entering the times, if posting to this work package.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Time Posting w. Progress";
+                ImplicitType=Boolean }
+
+    { 5025883;2;Field     ;
+                ApplicationArea=#KVSPSAEVA;
+                SourceExpr="Ignore for EVA";
+                ImplicitType=Boolean }
+
+    { 5025884;2;Field     ;
+                ApplicationArea=#KVSPSAEVA;
+                SourceExpr="Calculation Base EVA";
+                ImplicitType=Option }
+
+    { 5025885;2;Field     ;
+                ApplicationArea=#KVSPSAEVA;
+                SourceExpr="Automatic Progress Calculation";
+                ImplicitType=Boolean }
+
+    { 5025857;1;Group     ;
+                Name=Intercompany;
+                CaptionML=[DEU=Intercompany;
+                           ENU=Intercompany];
+                GroupType=Group }
+
+    { 5025887;2;Field     ;
+                ToolTipML=[DEU=Gibt an, wie dieses Arbeitspaket beim öbertragen der Projekte in andere Mandanten Åbertragen werden soll.;
+                           ENU=Specifies how this work package is to be transferred to other companies when jobs are transferred.];
+                ApplicationArea=#KVSPSAIC;
+                SourceExpr="Common Code";
+                ImplicitType=Code10 }
+
+    { 5025860;1;Group     ;
+                Name=Tempvision;
+                CaptionML=[DEU=Tempvision;
+                           ENU=Tempvision];
+                GroupType=Group }
+
+    { 5025888;2;Field     ;
+                ToolTipML=[DEU=Gibt an, dass auf dieses Arbeitspaket gebuchte Zeiten nie nach TempVision Åbertragen werden, mîglich z.B. Bereitschaftszeiten, Reisezeiten, Gleitzeitbuchungen.;
+                           ENU=Indicates that times posted on this work package are never transferred to TempVision, e.g. availability times, travel times, flextime bookings.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No Transfer To TempVision";
+                ImplicitType=Boolean }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Gen. Prod. Posting Group";
+                ImplicitType=Code20 }
+
+    { 5026320;1;Group     ;
+                Name=HOAI;
+                CaptionML=[DEU=HOAI;
+                           ENU=HOAI];
+                Visible=ShowHOAI;
+                Enabled=ShowHOAI;
+                GroupType=Group }
+
+    { 5026321;2;Field     ;
+                ToolTipML=[DEU=Gibt an welche Ressourcengruppe Budgetzeilen verwenden, die aus den HOAI-Leistungsbildern erzeugt werden.;
+                           ENU=Specifies the resource group used in budget lines, if the line is created from a HOAI service scope.];
+                ApplicationArea=#KVSPSAHOAI;
+                SourceExpr="HOAI Resource Group No.";
+                ImplicitType=Code20 }
+
+    { 50000;1  ;Group     ;
+                CaptionML=[DEU=Hîrmann;
+                           ENU=Hîrmann];
+                GroupType=Group }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Add. Order No. Text";
+                ImplicitType=Text20 }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Differ. Budget Calculation";
+                ImplicitType=Boolean }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Check Usage On Closing Invoice";
+                ImplicitType=Boolean }
+
+    { 50005;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Effort Range Code";
+                ImplicitType=Code20 }
+
+    { 50006;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr=Addendum;
+                ImplicitType=Boolean }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="Work Status";
+                ImplicitType=Option }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Hierarchy 1";
+                ImplicitType=Text50 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Hierarchy 2";
+                ImplicitType=Text50 }
+
+  }
+  CODE
+  {
+    VAR
+      ShowHOAI@5026320 : Boolean INDATASET;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : Project PSA
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      psc  Patrick Schwarzfischer
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2017-06-14  mr                created
+      001 2018-05-30  psc  1895         Integration for HOAI:
+                                        Group added: HOAI
+                                        Code added in OnOpenPage
+                                        Global added: ShowHOAI
+      002 2018-09-05  stw  2063         Add Field "Use in Resource Planning"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-25  stw     51           New Field Effort Range
+                              139          New Field Addendum
+                              250          New Field Check Usage On Closing Invoice
+                              1594         Add HIS Fields Work Status, Add. Order No. Text, Differ Budget Calculation
+      002 2022-11-07  stw                  Add Work Status
+
+
+      HIS.DAKO  2023-03-20  New Field "Gen. Prod Posting Group"
+      HIS.DAKO  2023-10-31  New Fields Hierarchy 1/2
+    }
+    END.
+  }
+}
+

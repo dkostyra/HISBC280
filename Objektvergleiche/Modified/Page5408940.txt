@@ -1,0 +1,249 @@
+OBJECT Page 5408940 ECMBridge Filter Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ECMBridge Dokumentfilter Zeilen;
+               ENU=ECMBridge Document Filter Lines];
+    SourceTable=Table5408925;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 1000000000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1000000007;2;Field  ;
+                SourceExpr=Schema;
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+    { 1000000002;2;Field  ;
+                SourceExpr="Entry No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1000000003;2;Field  ;
+                SourceExpr="Line No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1000000004;2;Field  ;
+                SourceExpr="Schema Field No.";
+                OnValidate=BEGIN
+                             DDCFieldNoOnAfterValidate;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000005;2;Field  ;
+                SourceExpr="Schema Field Name";
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 1000000006;2;Field  ;
+                CaptionML=[DEU=Filterwert;
+                           ENU=Filter Value];
+                SourceExpr="Filter Value";
+                OnValidate=VAR
+                             SchemaFieldLoc@1000000000 : Record 5408908;
+                           BEGIN
+                             SchemaFieldLoc.GET(Schema,"Schema Field No.");
+                             ValidateFilterValue(SchemaFieldLoc.Type);
+                           END;
+
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+
+    PROCEDURE DDCFieldNoOnAfterValidate@1000000003();
+    BEGIN
+      CALCFIELDS("Schema Field Name");
+    END;
+
+    PROCEDURE ValidateFilterValue@1000000000(TypePar@1000000000 : Text);
+    VAR
+      int64Loc@1000000007 : BigInteger;
+      dateLoc@1000000006 : Date;
+      dateTimeLoc@1000000005 : DateTime;
+      doubleLoc@1000000004 : Decimal;
+      boolLoc@1000000003 : Boolean;
+      valueLoc@1000000002 : ARRAY [2] OF Text;
+      separatorPosLoc@1000000001 : Integer;
+      Text001@1000000008 : TextConst 'DEU=Der eingegebene Wert %1 ist kein gltiger Filterwert;ENU=The value %1 is not a valid filter value';
+    BEGIN
+      valueLoc[1] := "Filter Value";
+      separatorPosLoc := STRPOS("Filter Value", '..');
+      IF separatorPosLoc > 0 THEN BEGIN
+        valueLoc[1] := COPYSTR("Filter Value", 1, separatorPosLoc - 1);
+        valueLoc[2] := COPYSTR("Filter Value", separatorPosLoc + 2);
+      END
+      ELSE BEGIN
+        valueLoc[1] := DELCHR(valueLoc[1], '=', '<>=');
+        valueLoc[2] := DELCHR(valueLoc[2], '=', '<>=');
+      END;
+
+      CASE TypePar OF
+        'String':
+          EXIT;
+        'Int64':
+          BEGIN
+            IF NOT EVALUATE(int64Loc, valueLoc[1]) THEN
+              ERROR(Text001, "Filter Value");
+            IF valueLoc[2] <> '' THEN
+              IF NOT EVALUATE(int64Loc, valueLoc[2]) THEN
+                ERROR(Text001, "Filter Value");
+          END;
+        'DateTime':
+          BEGIN
+      //001.HAG/kh, start
+            valueLoc[1] := FormatDate(valueLoc[1]);
+            valueLoc[2] := FormatDate(valueLoc[2]);
+      //001.HAG/kh, end
+            IF NOT EVALUATE(dateLoc, valueLoc[1]) AND NOT EVALUATE(dateTimeLoc, valueLoc[1])
+              THEN
+              ERROR(Text001, "Filter Value");
+            IF valueLoc[2] <> '' THEN
+              IF NOT EVALUATE(dateLoc, valueLoc[2]) AND NOT EVALUATE(dateTimeLoc, valueLoc[2])
+                THEN
+                ERROR(Text001, "Filter Value");
+          END;
+        'Double':
+          BEGIN
+      //001.HAG/kh, start
+            valueLoc[1] := FormatDecimal(valueLoc[1]);
+      //001.HAG/kh, end
+            IF NOT EVALUATE(doubleLoc, valueLoc[1]) THEN
+              ERROR(Text001, "Filter Value");
+            IF valueLoc[2] <> '' THEN
+              IF NOT EVALUATE(doubleLoc, valueLoc[2]) THEN
+                ERROR(Text001, "Filter Value");
+          END;
+        'Bool':
+            IF NOT EVALUATE(boolLoc, valueLoc[1]) THEN
+              ERROR(Text001, "Filter Value");
+      END;
+    END;
+
+    LOCAL PROCEDURE FormatDate@1000000005(value@1000000000 : Text) : Text;
+    VAR
+      valueLoc@1000000001 : Text;
+      separatorLoc@1000000002 : Text[1];
+      separatorPosLoc@1000000003 : Integer;
+      partLoc@1000000004 : ARRAY [3] OF Text;
+    BEGIN
+      //001.HAG/kh, start
+      valueLoc := value;
+      CASE GLOBALLANGUAGE OF
+        1031, 2055, 3079:
+          BEGIN
+            separatorLoc := '.';
+            CASE WINDOWSLANGUAGE OF
+              1033:
+                BEGIN
+                  separatorPosLoc := STRPOS(value, separatorLoc);
+                  IF separatorPosLoc > 0 THEN BEGIN
+                    partLoc[1] := COPYSTR(value, 1, separatorPosLoc - 1);
+                    partLoc[2] := COPYSTR(value, separatorPosLoc + 1);
+                    separatorPosLoc := STRPOS(partLoc[2], separatorLoc);
+                    IF separatorPosLoc > 0 THEN BEGIN
+                      partLoc[3] := COPYSTR(partLoc[2], separatorPosLoc + 1);
+                      partLoc[2] := COPYSTR(partLoc[2], 1, separatorPosLoc - 1);
+                    END;
+                    valueLoc := partLoc[2] + '/' + partLoc[1] + '/' + partLoc[3];
+                  END;
+                END;
+            END;
+          END;
+        1033:
+          BEGIN
+            separatorLoc := '/';
+            CASE WINDOWSLANGUAGE OF
+              1031, 2055, 3079:
+                BEGIN
+                  separatorPosLoc := STRPOS(value, separatorLoc);
+                  IF separatorPosLoc > 0 THEN BEGIN
+                    partLoc[1] := COPYSTR(value, 1, separatorPosLoc - 1);
+                    partLoc[2] := COPYSTR(value, separatorPosLoc + 1);
+                    separatorPosLoc := STRPOS(partLoc[2], separatorLoc);
+                    IF separatorPosLoc > 0 THEN BEGIN
+                      partLoc[3] := COPYSTR(partLoc[2], separatorPosLoc + 1);
+                      partLoc[2] := COPYSTR(partLoc[2], 1, separatorPosLoc - 1);
+                    END;
+                    valueLoc := partLoc[2] + '.' + partLoc[1] + '.' + partLoc[3];
+                  END;
+                END;
+            END;
+          END;
+      END;
+      EXIT (valueLoc);
+      //001.HAG/kh, end
+    END;
+
+    LOCAL PROCEDURE FormatDecimal@1000000015(value@1000000000 : Text) : Text;
+    VAR
+      valueLoc@1000000004 : Text;
+      separatorLoc@1000000003 : Text[1];
+      separatorPosLoc@1000000002 : Integer;
+      partLoc@1000000001 : ARRAY [3] OF Text;
+    BEGIN
+      //001.HAG/kh, start
+      valueLoc := value;
+      CASE GLOBALLANGUAGE OF
+        1031, 2055, 3079:
+          BEGIN
+            CASE WINDOWSLANGUAGE OF
+              1033:
+                BEGIN
+                  value := DELCHR(value, '=', '.');
+                  valueLoc := CONVERTSTR(value, ',', '.');
+                END;
+            END;
+          END;
+        1033:
+          BEGIN
+            CASE WINDOWSLANGUAGE OF
+              1031, 2055, 3079:
+                BEGIN
+                  value := DELCHR(value, '=', ',');
+                  valueLoc := CONVERTSTR(value, ',', '.');
+                END;
+            END;
+          END;
+      END;
+      EXIT (valueLoc);
+      //001.HAG/kh, end
+    END;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge ()
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/kh    Klaus Haslach
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2014-05-20  HAG/kh              Create page ...
+      001       2015-09-21  HAG/kh              Handle different locale settings
+    }
+    END.
+  }
+}
+

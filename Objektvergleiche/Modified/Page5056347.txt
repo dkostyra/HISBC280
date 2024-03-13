@@ -1,0 +1,303 @@
+OBJECT Page 5056347 Rounding Group Card/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=21:58:22;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Karenzgruppenkarte;
+               ENU=Rounding Group Card];
+    SourceTable=Table5056309;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 FILTERGROUP(4);
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     IF GrUserLine."Filter Rounding Groups" <> '' THEN BEGIN
+                       Rec.SETFILTER(Rec."No.",GrUserLine."Filter Rounding Groups");
+                     END;
+                   END;
+                 END;
+                 FILTERGROUP(0);
+               END;
+
+    OnClosePage=BEGIN
+                  GrVarRec.RESET;
+                  IF GrVarRec.FIND('-') THEN BEGIN
+                    GrVarRec.DELETEALL;
+                  END;
+                END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000000;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Karenzgruppe;
+                                 ENU=&Rounding Group] }
+      { 13      ;2   ;Action    ;
+                      CaptionML=[DEU=Karenz&objekte;
+                                 ENU=&Rounding Objects];
+                      ApplicationArea=#All;
+                      RunObject=Page 5056350;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate }
+      { 1113500000;  ;ActionContainer;
+                      Name=<Action1113500000>;
+                      CaptionML=DEU=<Action1113500000>;
+                      ActionContainerType=ActionItems }
+      { 1113500001;1 ;ActionGroup;
+                      Name=<Action1113500001>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      ActionContainerType=NewDocumentItems }
+      { 18      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+D;
+                      CaptionML=[DEU=&Diagnose;
+                                 ENU=&Diagnostics];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GiRecCount := 100000;
+                                 GcUserID := UPPERCASE(USERID);
+                                 IF GcUserID = '' THEN
+                                   GcUserID := '4711';
+
+                                 GrVarRec.RESET;
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   GrVarRec.DELETEALL;
+                                 END;
+
+                                 GrSetup.RESET;
+                                 GrSetup.SETRANGE(GrSetup."TP/Def. Rounding Group No.","No.");
+                                 SetupCreate;
+
+                                 GrCASE.RESET;
+                                 GrCASE.SETRANGE(GrCASE."Then Rounding Group No.","No.");
+                                 CASECreate;
+
+                                 GrDayObj.RESET;
+                                 GrDayObj.SETRANGE(GrDayObj."Rounding Group No.","No.");
+                                 DayObjCreate;
+
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   CLEAR(GfDiagAnal);
+                                   GfDiagAnal.Def(5056320);
+                                   GfDiagAnal.RUN;
+                                 END ELSE BEGIN
+                                   MESSAGE(TgText001);
+                                 END;
+                               END;
+                                }
+      { 19      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=&Kopieren nach;
+                                 ENU=&Copy to];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF Rec."No." <> '' THEN BEGIN
+                                   CLEAR(GfCopyTo);
+                                   IF GfCopyTo.RUNMODAL = ACTION::OK THEN BEGIN
+                                     IF GfCopyTo.CopyBack <> '' THEN BEGIN
+                                       IF GrRoundGroup1.GET(GfCopyTo.CopyBack) THEN BEGIN
+                                         ERROR(TgText002);
+                                       END ELSE BEGIN
+                                         GrRoundGroup1.COPY(Rec);
+                                         GrRoundGroup1."No." := GfCopyTo.CopyBack;
+                                         GrRoundGroup1.INSERT;
+                                         GrRoundGrLine.RESET;
+                                         GrRoundGrLine.SETRANGE(GrRoundGrLine."Rounding Group No.",Rec."No.");
+                                         IF GrRoundGrLine.FIND('-') THEN BEGIN
+                                           REPEAT
+                                             GrRoundGrLine1.COPY(GrRoundGrLine);
+                                             GrRoundGrLine1."Rounding Group No." := GfCopyTo.CopyBack;
+                                             GrRoundGrLine1.INSERT;
+                                           UNTIL GrRoundGrLine.NEXT = 0;
+                                         END;
+                                         Rec.RESET;
+                                         Rec.SETRANGE(Rec."No.",GfCopyTo.CopyBack);
+                                         IF Rec.FIND('-') THEN;
+                                       END;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                OnValidate=BEGIN
+                             IF "Description 2" = '' THEN BEGIN
+                               IF (STRLEN(Description) > 0) AND  (STRLEN(Description) <= 10) THEN BEGIN
+                                 "Description 2" := PADSTR(Description,STRLEN(Description));
+                               END ELSE BEGIN
+                                 "Description 2" := PADSTR(Description,10);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                ApplicationArea=#All;
+                SourceExpr="Description 2";
+                ImplicitType=Text10 }
+
+    { 1000000000;2;Field  ;
+                CaptionML=[DEU=Ausblenden;
+                           ENU=Hide];
+                ApplicationArea=#All;
+                SourceExpr=Hide;
+                ImplicitType=Boolean }
+
+    { 11  ;1   ;Part      ;
+                ApplicationArea=#All;
+                SubPageLink=Rounding Group No.=FIELD(No.);
+                PagePartID=Page5056349 }
+
+  }
+  CODE
+  {
+    VAR
+      GfDiagAnal@1113500000 : Page 5056251;
+      GfCopyTo@1113500001 : Page 5056503;
+      GuStdServices@1113500002 : Codeunit 5056250;
+      GrSetup@1000000000 : Record 5056250;
+      GrUserLine@1113500003 : Record 5056251;
+      GrCASE@1113500004 : Record 5056293;
+      GrDayObj@1113500005 : Record 5056304;
+      GrRoundGroup1@1113500006 : Record 5056309;
+      GrRoundGrLine@1113500007 : Record 5056310;
+      GrRoundGrLine1@1113500008 : Record 5056310;
+      GrVarRec@1113500009 : Record 5056327;
+      GoPermissionType@1000000002 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000001 : Boolean;
+      GcUserID@1113500010 : Code[50];
+      GiRecCount@1113500011 : Integer;
+      TgText001@1113500012 : TextConst 'DEU=Keine DatensÑtze innerhalb der Funktion <Diagnose> gefunden;ENU=No records found in function <Diagnostics>';
+      TgText002@1113500013 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+      TgError999@1000000003 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE SetupCreate@13();
+    BEGIN
+      IF GrSetup.FIND('-') THEN BEGIN
+        GrVarRec.RESET;
+        GrVarRec.INIT;
+        GiRecCount := GiRecCount + 1;
+        GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecCount);
+        GrVarRec.INSERT;
+        GrVarRec."Code 3" := GcUserID;
+        GrVarRec."Code 4" := FORMAT(GiRecCount);
+        GrVarRec."Longtext 1" := TABLECAPTION;
+        GrVarRec."Code 5" := "No.";
+        GrVarRec."Longtext 7" := Description;
+        GrVarRec."Longtext 2" := GrSetup.TABLECAPTION;
+        GrVarRec."Code 6" := GrSetup."GE/No.";
+        GrVarRec."Longtext 8" := GrSetup."GE/Description";
+        GrVarRec.MODIFY;
+      END;
+    END;
+
+    PROCEDURE CASECreate@1();
+    BEGIN
+      IF GrCASE.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecCount := GiRecCount + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecCount);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecCount);
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Longtext 7" := Description;
+          GrVarRec."Longtext 2" := GrCASE.TABLECAPTION;
+          GrVarRec."Code 6" := GrCASE."No.";
+          GrVarRec."Longtext 8" := GrCASE.Description;
+          GrVarRec.MODIFY;
+        UNTIL (GrCASE.NEXT = 0) OR (GiRecCount = 200000);
+      END;
+    END;
+
+    PROCEDURE DayObjCreate@2();
+    BEGIN
+      IF GrDayObj.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecCount := GiRecCount + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecCount);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecCount);
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Longtext 7" := Description;
+          GrVarRec."Longtext 2" := GrDayObj.TABLECAPTION;
+          GrVarRec."Code 6" := GrDayObj."No.";
+          GrVarRec."Longtext 8" := GrDayObj.Description;
+          GrVarRec.MODIFY;
+        UNTIL (GrDayObj.NEXT = 0) OR (GiRecCount = 200000);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

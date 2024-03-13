@@ -1,0 +1,145 @@
+OBJECT Page 5025992 G/L Integration Codes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA14.00.10,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fibuintegration Codes;
+               ENU=G/L Integration Codes];
+    ApplicationArea=#KVSPSAEval;
+    SourceTable=Table5025991;
+    PageType=List;
+    UsageCategory=Administration;
+    OnOpenPage=BEGIN
+                 CurrPage.EDITABLE := NOT CurrPage.LOOKUPMODE;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5025858;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025850;1;Group     ;
+                GroupType=Repeater }
+
+    { 5025851;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=Code;
+                ImplicitType=Code20 }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Show in Evaluation Template";
+                ImplicitType=Boolean }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Evaluation after Cl. Invoice";
+                ImplicitType=Boolean }
+
+    { 5025855;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Integration Type";
+                ImplicitType=Option }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Debit Account Activation";
+                ImplicitType=Code20 }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Credit Account Activation";
+                ImplicitType=Code20 }
+
+    { 5025856;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Debit Account Deactivation";
+                ImplicitType=Code20 }
+
+    { 5025857;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Credit Account Deactivation";
+                ImplicitType=Code20 }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Print in Job Reporting";
+                ImplicitType=Boolean }
+
+    { 50003;2  ;Field     ;
+                ToolTipML=[DEU=Wenn leer, wird die Beschreibung gedruckt;
+                           ENU=If empty, the description will be printed.];
+                Description=KVS New;
+                SourceExpr="Text for Job Reporting";
+                ImplicitType=Text50 }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Job Reporting Order";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      SelectionFilterMgt@5025850 : Codeunit 46;
+
+    PROCEDURE SetSelection@5025850(VAR JobAcc@5025850 : Record 5025869);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(JobAcc);
+    END;
+
+    PROCEDURE GetSelectionFilter@5025851() : Text;
+    VAR
+      GLIntegrationLoc@5025850 : Record 5025991;
+      RecordRefLoc@5025851 : RecordRef;
+    BEGIN
+      // START PSA001.stw
+      CurrPage.SETSELECTIONFILTER(GLIntegrationLoc);
+      RecordRefLoc.GETTABLE(GLIntegrationLoc);
+      EXIT(SelectionFilterMgt.GetSelectionFilter(RecordRefLoc,GLIntegrationLoc.FIELDNO(Code)));
+      // STOP PSA002.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      G/L Integration Codes
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2008-07-25  stw  3128         created
+      001 2016-03-10  stw  1122         Ids
+      002 2019-07-12  stw  2266         Refactor SelectionFiltermgt
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-26  stw     187          new field: 50600 Show in Evaluation Template (Boolean)
+                              747          Add Fields to control Job Report Printing
+                              922          new field: 50601 Evaluation after Cl. Invoice (Boolean)
+    }
+    END.
+  }
+}
+

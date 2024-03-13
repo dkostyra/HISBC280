@@ -1,0 +1,109 @@
+OBJECT Page 5056845 Device List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.10.17;
+    Time=15:03:38;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=GerÑteÅbersicht;
+               ENU=Device List];
+    SourceTable=Table5056442;
+    PageType=List;
+    CardPageID=Device Card/T;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserAccessCheck('F5056844');
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1000000000;2;Field  ;
+                SourceExpr="Device No.";
+                ImplicitType=Text80 }
+
+    { 1000000001;2;Field  ;
+                SourceExpr=Description;
+                ImplicitType=Text80 }
+
+    { 1000000002;2;Field  ;
+                SourceExpr="Description 2";
+                ImplicitType=Text10 }
+
+    { 1000000003;2;Field  ;
+                SourceExpr=Model;
+                ImplicitType=Text30 }
+
+    { 1000000004;2;Field  ;
+                SourceExpr=Platform;
+                ImplicitType=Text30 }
+
+    { 1000000005;2;Field  ;
+                SourceExpr="OS Version";
+                ImplicitType=Text30 }
+
+    { 1000000006;2;Field  ;
+                SourceExpr="App Version";
+                ImplicitType=Text30 }
+
+    { 1000000007;2;Field  ;
+                SourceExpr="Device Mode";
+                ImplicitType=Option }
+
+    { 1000000008;2;Field  ;
+                SourceExpr="Employee No.";
+                ImplicitType=Code20 }
+
+    { 1000000009;2;Field  ;
+                SourceExpr=Name;
+                ImplicitType=Text80 }
+
+    { 1000000010;2;Field  ;
+                SourceExpr="Creation Date";
+                ImplicitType=Date }
+
+    { 1000000011;2;Field  ;
+                SourceExpr="Creation Time";
+                ImplicitType=Time }
+
+    { 1000000012;2;Field  ;
+                SourceExpr="Last Connection Date";
+                ImplicitType=Date }
+
+    { 1000000013;2;Field  ;
+                SourceExpr="Last Connection Time";
+                ImplicitType=Time }
+
+    { 1000000014;2;Field  ;
+                SourceExpr="Valid from";
+                ImplicitType=Date }
+
+    { 1000000016;2;Field  ;
+                SourceExpr="Valid Until";
+                ImplicitType=Date }
+
+    { 1000000017;2;Field  ;
+                SourceExpr="Device State";
+                ImplicitType=Option }
+
+  }
+  CODE
+  {
+    VAR
+      GfUserTM@1000000000 : Page 5056302;
+      GuStdServices@1113500000 : Codeunit 5056250;
+
+    BEGIN
+    END.
+  }
+}
+

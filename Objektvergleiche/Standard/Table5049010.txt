@@ -1,0 +1,45 @@
+OBJECT Table 5049010 T5049010 (Was: Barcode Flag)
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.10.18;
+    Time=01:00:00;
+    Version List=ZPE11.00.30;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Used                ;Boolean        }
+  }
+  KEYS
+  {
+    {    ;Used                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : KUMAvision Framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MR   Michael Romano
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2015-05-11  mr                created for ECM-Bridge
+      001 2017-04-03  stw  QA           Misspelling corrected
+    }
+    END.
+  }
+}
+

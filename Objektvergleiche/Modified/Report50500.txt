@@ -1,0 +1,242 @@
+OBJECT Report 50500 Update Addition
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 169=rm,
+                TableData 50600=rm,
+                TableData 5026101=rm,
+                TableData 5026262=rm,
+                TableData 5026264=rm,
+                TableData 5026272=rm;
+    CaptionML=[DEU=Aktualisierung Zuschl„ge;
+               ENU=Update Addition];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  IF NOT CONFIRM(StartUpdateQst,FALSE) THEN BEGIN
+                    ERROR('');
+                  END;
+                  UserSetup.GET(USERID);
+                  UserSetup.TESTFIELD("Edit Job Closing",TRUE);
+                  SingleInstanceMgt.SetSkipJobChecksForAdditionCalculation := TRUE;
+                END;
+
+    OnPostReport=BEGIN
+                   SingleInstanceMgt.SetSkipJobChecksForAdditionCalculation := FALSE;
+                   MESSAGE(SuccessMsg);
+                 END;
+
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               ReqFilterFields=No.,Sell-to Customer No.,Bill-to Customer No.,Starting Date }
+
+    { 50008;1  ;DataItem;Purchase Line       ;
+               DataItemTable=Table39;
+               DataItemTableView=SORTING(Document Type,Document No.,Line No.);
+               OnPreDataItem=BEGIN
+                               LOCKTABLE;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  ExtPurchaseLineLoc@50000 : Codeunit 50103;
+                                BEGIN
+                                  IF Job.Status = Job.Status::Completed THEN BEGIN
+                                    CurrReport.SKIP;
+                                  END;
+
+                                  ExtPurchaseLineLoc.UpdateIndirectUnitCost("Purchase Line",TRUE);
+                                END;
+
+               DataItemLink=Job No.=FIELD(No.) }
+
+    { 50009;1  ;DataItem;Job Journal Line    ;
+               DataItemTable=Table210;
+               DataItemTableView=SORTING(Journal Template Name,Journal Batch Name,Line No.);
+               OnPreDataItem=BEGIN
+                               LOCKTABLE;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  ExtJobJournalLineLoc@50000 : Codeunit 50107;
+                                BEGIN
+                                  ExtJobJournalLineLoc.UpdateUnitCostWithAdditionRates("Job Journal Line",TRUE);
+                                END;
+
+               DataItemLink=Job No.=FIELD(No.) }
+
+    { 50010;1  ;DataItem;Job Document Line   ;
+               DataItemTable=Table5025921;
+               DataItemTableView=SORTING(Document Type,Document No.,Line No.)
+                                 WHERE(No.=FILTER(<>''));
+               OnPreDataItem=BEGIN
+                               LOCKTABLE;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  VALIDATE("Direct Unit Cost (LCY)");
+                                  MODIFY(FALSE);
+                                END;
+
+               DataItemLink=Job No.=FIELD(No.) }
+
+    { 50001;1  ;DataItem;Job Ledger Entry    ;
+               DataItemTable=Table169;
+               DataItemTableView=SORTING(Job No.);
+               OnPreDataItem=BEGIN
+                               LOCKTABLE;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  MODIFY(FALSE);
+                                END;
+
+               DataItemLink=Job No.=FIELD(No.) }
+
+    { 50011;1  ;DataItem;PSA Job PSP-Header  ;
+               DataItemTable=Table5026266;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.);
+               OnAfterGetRecord=BEGIN
+                                  IF Blocked THEN BEGIN
+                                    CurrReport.SKIP;
+                                  END;
+                                  IF (Job.Status = Job.Status::Completed) THEN BEGIN
+                                    CurrReport.SKIP;
+                                  END;
+                                END;
+
+               DataItemLink=Job No.=FIELD(No.) }
+
+    { 50002;2  ;DataItem;PSA Job PSP Line    ;
+               DataItemTable=Table5026264;
+               DataItemTableView=SORTING(Job No.);
+               OnPreDataItem=BEGIN
+                               LOCKTABLE;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF Type = Type::"Work Package" THEN BEGIN
+                                    VALIDATE("Direct Unit Cost (LCY)");
+                                  END;
+                                  MODIFY(FALSE);
+                                END;
+
+               DataItemLink=Job No.=FIELD(Job No.),
+                            Version No.=FIELD(Version No.),
+                            Job Budget Name=FIELD(Job Budget Name) }
+
+    { 50007;2  ;DataItem;PSA Job Budget Line ;
+               DataItemTable=Table5026261;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.,PSP Line No.,Line No.)
+                                 WHERE(No.=FILTER(<>''));
+               OnPreDataItem=BEGIN
+                               LOCKTABLE;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  VALIDATE("Direct Unit Cost (LCY)");
+                                  MODIFY(FALSE);
+                                END;
+
+               DataItemLink=Job No.=FIELD(Job No.),
+                            Version No.=FIELD(Version No.),
+                            Job Budget Name=FIELD(Job Budget Name) }
+
+    { 50003;1  ;DataItem;PSA Job Budget Entry;
+               DataItemTable=Table5026262;
+               DataItemTableView=SORTING(Job No.);
+               OnPreDataItem=BEGIN
+                               LOCKTABLE;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  MODIFY(FALSE);
+                                END;
+
+               DataItemLink=Job No.=FIELD(No.) }
+
+    { 50004;1  ;DataItem;Job Forecast Line   ;
+               DataItemTable=Table5026101;
+               DataItemTableView=SORTING(Job No.);
+               OnPreDataItem=BEGIN
+                               LOCKTABLE;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  MODIFY(FALSE);
+                                END;
+
+               DataItemLink=Job No.=FIELD(No.) }
+
+    { 50005;1  ;DataItem;Job Forecast Detail Line;
+               DataItemTable=Table50600;
+               DataItemTableView=SORTING(Job No.);
+               OnPreDataItem=BEGIN
+                               LOCKTABLE;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  MODIFY(FALSE);
+                                END;
+
+               DataItemLink=Job No.=FIELD(No.) }
+
+    { 50006;1  ;DataItem;PSA Job Account Entry;
+               DataItemTable=Table5026272;
+               DataItemTableView=SORTING(Job No.);
+               OnPreDataItem=BEGIN
+                               LOCKTABLE;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  MODIFY(FALSE);
+                                END;
+
+               DataItemLink=Job No.=FIELD(No.) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      StartUpdateQst@50000 : TextConst 'DEU=Dieser Bericht aktualisiert die Datens„tze, in denen Zuschl„ge berechnet werden, aufgrund der aktuell eingerichteten Zuschl„ge. Dies kann etwas dauern, je nach Anzahl der Datens„tze. Wollen Sie die Verarbeitung starten?;ENU=This batch updates all records, for which additions are calculated, based on the actual additions. This may take a while, based on the no. of records. Do you want to start the batch?';
+      SuccessMsg@50001 : TextConst 'DEU=Die Verarbeitung wurde erfolgreich beendet.;ENU=The batch has been successful.';
+      UserSetup@60000 : Record 91;
+      SingleInstanceMgt@50002 : Codeunit 50503;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-18  stw     86           Just start Modify, Event calculates new values
+                              112          Added some Lines for job specific additions
+                              1287         Skip closed jobs
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,122 @@
+OBJECT Page 5025991 Posted Job Eval. Template List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.09.19;
+    Time=12:00:00;
+    Version List=PSA14.00.10;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Gebuchte Projektbewertungsvorlagenbersicht;
+               ENU=Posted Job Eval. Template List];
+    ApplicationArea=#KVSPSAEval;
+    SourceTable=Table5025989;
+    DataCaptionFields=Job No.;
+    PageType=List;
+    UsageCategory=History;
+    CardPageID=Posted Job Evaluation Template;
+    ActionList=ACTIONS
+    {
+      { 5025856 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025855 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Geb. Pro&jektbewertungsvorlage;
+                                 ENU=Posted &Job-Evaluation Template];
+                      Image=Template }
+      { 5025854 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ApplicationArea=#KVSPSAEval;
+                      RunObject=Page 5025988;
+                      RunPageView=SORTING(Job No.,Evaluation Book Code,Posting Period);
+                      RunPageLink=Job No.=FIELD(Job No.),
+                                  Evaluation Book Code=FIELD(Evaluation Book Code),
+                                  Posting Period=FIELD(Posting Period);
+                      Image=EditLines }
+      { 5025853 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Projektbewertungsposten;
+                                 ENU=Job Evaluation Entries];
+                      ApplicationArea=#KVSPSAEval;
+                      RunObject=Page 5026230;
+                      RunPageView=SORTING(Job No.,Posting Date);
+                      RunPageLink=Job No.=FIELD(Job No.),
+                                  Evaluation Book Code=FIELD(Evaluation Book Code),
+                                  Posting Date=FIELD(Posting Period);
+                      Image=WIPEntries }
+      { 5025852 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Pro&jekt;
+                                 ENU=&Job];
+                      Image=Job }
+      { 5025851 ;2   ;Action    ;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ApplicationArea=#KVSPSAEval;
+                      RunObject=Page 88;
+                      RunPageLink=No.=FIELD(Job No.);
+                      Image=EditLines }
+      { 5025850 ;2   ;Action    ;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Ledger E&ntries];
+                      ApplicationArea=#KVSPSAEval;
+                      RunObject=Page 92;
+                      RunPageView=SORTING(Job No.,Posting Date);
+                      RunPageLink=Job No.=FIELD(Job No.);
+                      Image=JobLedger }
+    }
+  }
+  CONTROLS
+  {
+    { 5025861;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025857;1;Group     ;
+                GroupType=Repeater }
+
+    { 5025858;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 5025859;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Evaluation Book Code";
+                ImplicitType=Code10 }
+
+    { 5025860;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Posting Period";
+                ImplicitType=Date }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Posted Job Evaluation Template List
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2008-07-25  stw  3128         created
+      001 2011-07-12  jdi               renamed Page Action Card: List -> Card
+                                        Card Form ID set to "Posted Job Evaluation Template"
+      002 2012-04-25  mr                German Page Caption changed
+      003 2018-08-16  stw  2016         Add Tooltips, correct IDs
+      004 2019-07-10  stw  2266         Use Standard Job Pages
+    }
+    END.
+  }
+}
+

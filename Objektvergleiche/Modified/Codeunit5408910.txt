@@ -1,0 +1,1233 @@
+OBJECT Codeunit 5408910 ECMBridge Print
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=ECM2.1.08.01,KVSECM14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            //Archiving posted documents
+            ArchivePostedDocs();
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text0001@1000000000 : TextConst 'DEU=Diese Belegart wird nicht unterstÅtzt.;ENU=This Document Type is not supported.';
+      Text0002@1000000001 : TextConst 'DEU=Kein Bericht hinterlegt.;ENU=No report defined.';
+      VendTrialBal@1000000002 : Report 329;
+      CustTrialBal@1000000003 : Report 129;
+      ECMBridgeSetup@50102 : Record 5408911;
+      ReportSelection@50101 : Record 77;
+      C_InternalError@50104 : TextConst 'DEU=Parameter unbekannt.;ENU=Parameter not allowed.';
+      C_ECMInactive@50103 : TextConst 'DEU=<ECMBridge ist nicht aktiv.>;ENU=<ECMBridge isn''t active.>';
+      EcmBridgeServer@50105 : Codeunit 5408908;
+      ReportLayoutSelection@50106 : Record 9651;
+      ErrorTextVar@50107 : Text;
+
+    PROCEDURE ArchiveOrQueueDoc@5059259(VAR ReportSelectionsVar@5059250 : Record 77;RecordPar@5059251 : Variant;ActionTypePar@5059256 : 'Print,Mail,SendToDisk,SendToZip,Post');
+    VAR
+      FilePathLoc@5059252 : Text;
+      FileMgt@5059253 : Codeunit 419;
+      RecRefLoc@5059255 : RecordRef;
+      ReportLayoutSelLoc@5059258 : Record 9651;
+      FileNameLoc@5059260 : Text;
+      FileMgtLoc@1100022000 : Codeunit 419;
+      SalesHeaderLoc@50100 : Record 36;
+      PurchaseHeaderLoc@50101 : Record 38;
+      FieldRefLoc@50102 : FieldRef;
+      SalesShipmentHeaderLoc@50103 : Record 110;
+      SalesInvoiceHeaderLoc@50104 : Record 112;
+      SalesCMemoHeaderLoc@50105 : Record 114;
+      ReturnReceiptHeaderLoc@50106 : Record 6660;
+      IssuedReminderHeaderLoc@50107 : Record 297;
+      PurchInvHeaderLoc@50108 : Record 122;
+      ReturnShipmentHeaderLoc@50109 : Record 6650;
+      IssuedDelivReminderHeaderLoc@50110 : Record 5005272;
+      PurchCrMemoHdrLoc@50111 : Record 124;
+      PurchRcptHeaderLoc@50112 : Record 120;
+      PostedWhseShptHeaderLoc@50113 : Record 7322;
+    BEGIN
+      IF NOT ECMBridgeSetup.GET THEN
+        EXIT;
+      IF NOT ECMBridgeSetup."Archiving Active" THEN
+        EXIT;
+
+      RecRefLoc.GETTABLE(RecordPar);
+      CASE RecRefLoc.NUMBER OF
+        DATABASE::"Sales Header": BEGIN
+          FieldRefLoc := RecRefLoc.FIELD(1);
+          IF (ECMBridgeSetup."Archive Unp. Sales Quote" = ECMBridgeSetup."Archive Unp. Sales Quote"::OnPrint) AND (FORMAT(FieldRefLoc.VALUE) = FORMAT(SalesHeaderLoc."Document Type"::Quote)) THEN
+            ArchiveDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+          IF (ECMBridgeSetup."Archive Unp. Sales Order" = ECMBridgeSetup."Archive Unp. Sales Order"::OnPrint) AND (FORMAT(FieldRefLoc.VALUE) = FORMAT(SalesHeaderLoc."Document Type"::Order)) THEN
+            ArchiveDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+          IF (ECMBridgeSetup."Archive Sales Blanket Order" = ECMBridgeSetup."Archive Sales Blanket Order"::OnPrint) AND (FORMAT(FieldRefLoc.VALUE) = FORMAT(SalesHeaderLoc."Document Type"::"Blanket Order")) THEN
+            ArchiveDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+          IF (ECMBridgeSetup."Archive Sales Return Order" = ECMBridgeSetup."Archive Sales Return Order"::OnPrint) AND (FORMAT(FieldRefLoc.VALUE) = FORMAT(SalesHeaderLoc."Document Type"::"Return Order")) THEN
+            ArchiveDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        DATABASE::"Purchase Header": BEGIN
+          FieldRefLoc := RecRefLoc.FIELD(1);
+          IF (ECMBridgeSetup."Archive Unp. Purchase Quote" = ECMBridgeSetup."Archive Unp. Purchase Quote"::OnPrint) AND (FORMAT(FieldRefLoc.VALUE) = FORMAT(PurchaseHeaderLoc."Document Type"::Quote)) THEN
+            ArchiveDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+          IF (ECMBridgeSetup."Archive Unp. Purchase Order" = ECMBridgeSetup."Archive Unp. Purchase Order"::OnPrint) AND (FORMAT(FieldRefLoc.VALUE) = FORMAT(PurchaseHeaderLoc."Document Type"::Order)) THEN
+            ArchiveDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+          IF (ECMBridgeSetup."Archive Purch. Blanket Order" = ECMBridgeSetup."Archive Purch. Blanket Order"::OnPrint) AND (FORMAT(FieldRefLoc.VALUE) = FORMAT(PurchaseHeaderLoc."Document Type"::"Blanket Order")) THEN
+            ArchiveDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+          IF (ECMBridgeSetup."Archive Purch. Return Order" = ECMBridgeSetup."Archive Purch. Return Order"::OnPrint) AND (FORMAT(FieldRefLoc.VALUE) = FORMAT(PurchaseHeaderLoc."Document Type"::"Return Order")) THEN
+            ArchiveDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        DATABASE::"Sales Shipment Header": BEGIN
+          IF (ECMBridgeSetup."Archive Posted Sales Shipment" = ECMBridgeSetup."Archive Posted Sales Shipment"::OnPost) AND (ActionTypePar = ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar)
+          ELSE IF (ECMBridgeSetup."Archive Posted Sales Shipment" = ECMBridgeSetup."Archive Posted Sales Shipment"::OnPrint) AND (ActionTypePar <> ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        DATABASE::"Sales Invoice Header": BEGIN
+          IF (ECMBridgeSetup."Archive Posted Sales Invoice" = ECMBridgeSetup."Archive Posted Sales Invoice"::OnPost) AND (ActionTypePar = ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar)
+          ELSE IF(ECMBridgeSetup."Archive Posted Sales Invoice" = ECMBridgeSetup."Archive Posted Sales Invoice"::OnPrint) AND (ActionTypePar <> ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        DATABASE::"Sales Cr.Memo Header": BEGIN
+          IF (ECMBridgeSetup."Archive Post. Sal. Credit Memo" = ECMBridgeSetup."Archive Post. Sal. Credit Memo"::OnPost) AND (ActionTypePar = ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar)
+          ELSE IF(ECMBridgeSetup."Archive Post. Sal. Credit Memo" = ECMBridgeSetup."Archive Post. Sal. Credit Memo"::OnPrint) AND (ActionTypePar <> ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        DATABASE::"Return Receipt Header": BEGIN
+          IF (ECMBridgeSetup."Archive P.Sales Return Receipt" = ECMBridgeSetup."Archive P.Sales Return Receipt"::OnPost) AND (ActionTypePar = ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar)
+          ELSE IF(ECMBridgeSetup."Archive P.Sales Return Receipt" = ECMBridgeSetup."Archive P.Sales Return Receipt"::OnPrint) AND (ActionTypePar <> ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        EcmBridgeServer.GetTableID(IssuedReminderHeaderLoc.TABLENAME): BEGIN
+          IF (ECMBridgeSetup."Archive Issued Reminders" = ECMBridgeSetup."Archive Issued Reminders"::OnPost) AND (ActionTypePar = ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar)
+          ELSE IF(ECMBridgeSetup."Archive Issued Reminders" = ECMBridgeSetup."Archive Issued Reminders"::OnPrint) AND (ActionTypePar <> ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        DATABASE::"Purch. Inv. Header": BEGIN
+          IF (ECMBridgeSetup."Archive Purch. Posted Invoice" = ECMBridgeSetup."Archive Purch. Posted Invoice"::OnPost) AND (ActionTypePar = ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar)
+          ELSE IF(ECMBridgeSetup."Archive Purch. Posted Invoice" = ECMBridgeSetup."Archive Purch. Posted Invoice"::OnPrint) AND (ActionTypePar <> ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        DATABASE::"Return Shipment Header": BEGIN
+          IF (ECMBridgeSetup."Archive Post. Purch. Ret. Ship" = ECMBridgeSetup."Archive Post. Purch. Ret. Ship"::OnPost) AND (ActionTypePar = ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar)
+          ELSE IF(ECMBridgeSetup."Archive Post. Purch. Ret. Ship" = ECMBridgeSetup."Archive Post. Purch. Ret. Ship"::OnPrint) AND (ActionTypePar <> ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        DATABASE::"Issued Deliv. Reminder Header": BEGIN
+          IF (ECMBridgeSetup."Archive Issued Del. Reminder" = ECMBridgeSetup."Archive Issued Del. Reminder"::OnPost) AND (ActionTypePar = ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar)
+          ELSE IF(ECMBridgeSetup."Archive Issued Del. Reminder" = ECMBridgeSetup."Archive Issued Del. Reminder"::OnPrint) AND (ActionTypePar <> ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        DATABASE::"Purch. Cr. Memo Hdr.": BEGIN
+          IF (ECMBridgeSetup."Archive Purch. Posted Cr. Memo" = ECMBridgeSetup."Archive Purch. Posted Cr. Memo"::OnPost) AND (ActionTypePar = ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar)
+          ELSE IF(ECMBridgeSetup."Archive Purch. Posted Cr. Memo" = ECMBridgeSetup."Archive Purch. Posted Cr. Memo"::OnPrint) AND (ActionTypePar <> ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        DATABASE::"Purch. Rcpt. Header": BEGIN
+          IF (ECMBridgeSetup."Archive Purch. Posted Receipt" = ECMBridgeSetup."Archive Purch. Posted Receipt"::OnPost) AND (ActionTypePar = ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar)
+          ELSE IF(ECMBridgeSetup."Archive Purch. Posted Receipt" = ECMBridgeSetup."Archive Purch. Posted Receipt"::OnPrint) AND (ActionTypePar <> ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        DATABASE::"Posted Whse. Shipment Header": BEGIN
+          IF (ECMBridgeSetup."Archive Posted Whse. Shipment" = ECMBridgeSetup."Archive Posted Whse. Shipment"::OnPost) AND (ActionTypePar = ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar)
+          ELSE IF(ECMBridgeSetup."Archive Posted Whse. Shipment" = ECMBridgeSetup."Archive Posted Whse. Shipment"::OnPrint) AND (ActionTypePar <> ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        DATABASE::"Service Header": BEGIN
+           IF(ECMBridgeSetup."Archive Service Order" = ECMBridgeSetup."Archive Service Order"::OnPrint) AND (ActionTypePar <> ActionTypePar::Post) THEN
+            ArchiveDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        DATABASE::"Service Shipment Header": BEGIN
+          IF (ECMBridgeSetup."Archive Service Posted Shipm." = ECMBridgeSetup."Archive Service Posted Shipm."::OnPost) AND (ActionTypePar = ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar)
+          ELSE IF(ECMBridgeSetup."Archive Service Posted Shipm." = ECMBridgeSetup."Archive Service Posted Shipm."::OnPrint) AND (ActionTypePar <> ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        DATABASE::"Service Invoice Header": BEGIN
+          IF (ECMBridgeSetup."Archive Service Posted Invoice" = ECMBridgeSetup."Archive Service Posted Invoice"::OnPost) AND (ActionTypePar = ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar)
+          ELSE IF(ECMBridgeSetup."Archive Service Posted Invoice" = ECMBridgeSetup."Archive Service Posted Invoice"::OnPrint) AND (ActionTypePar <> ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+        DATABASE::"Service Cr.Memo Header": BEGIN
+          IF (ECMBridgeSetup."Archive Service Posted Cr.Memo" = ECMBridgeSetup."Archive Service Posted Cr.Memo"::OnPost) AND (ActionTypePar = ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar)
+          ELSE IF(ECMBridgeSetup."Archive Service Posted Cr.Memo" = ECMBridgeSetup."Archive Service Posted Cr.Memo"::OnPrint) AND (ActionTypePar <> ActionTypePar::Post) THEN
+            QueueDoc(ReportSelectionsVar,RecordPar,ActionTypePar);
+        END;
+
+      END;
+    END;
+
+    PROCEDURE QueueDoc@50100(VAR ReportSelectionsVar@5059250 : Record 77;RecordPar@5059251 : Variant;ActionTypePar@5059256 : 'Print,Mail,SendToDisk,SendToZip') : Boolean;
+    VAR
+      RecRefLoc@5059255 : RecordRef;
+      ECMJobLoc@50100 : Record 5408920;
+      FldMapHeadLoc@50101 : Record 5408912;
+      TableIDLoc@50102 : Integer;
+      FldMapLineLoc@50106 : Record 5408913;
+      FldMapFunctionLoc@50105 : Record 5408914;
+      ECMIndexLoc@50104 : Record 5408921;
+      ECMLinkedDocLoc@50103 : Record 5408922;
+      LoopCountLoc@50107 : Integer;
+      ReturnValueLoc@50108 : ARRAY [1000] OF Text;
+      RetValCountLoc@50109 : Integer;
+      FldRefLoc@50110 : FieldRef;
+      OptionValueAsTextLoc@50111 : Text[250];
+      varValue@50112 : Variant;
+      FileNamesArrayLoc@50113 : ARRAY [100] OF Text[255];
+      FileCount@50114 : Integer;
+      TempFile@50115 : File;
+      OutStream@50116 : OutStream;
+      InStream@50117 : InStream;
+    BEGIN
+      RecRefLoc.GETTABLE(RecordPar);
+      TableIDLoc := RecRefLoc.NUMBER;
+      IF NOT GeneratePdf(ReportSelectionsVar,RecordPar,ActionTypePar,FileNamesArrayLoc) THEN BEGIN
+        ErrorTextVar := 'Datei wurde nicht erstellt: ' + FileNamesArrayLoc[1];
+        EXIT(FALSE);
+      END;
+
+      FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Archive);
+      FldMapHeadLoc.SETRANGE("Action Object",FldMapHeadLoc."Action Object"::Report);
+      FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+      FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+      IF FldMapHeadLoc.FINDSET THEN BEGIN
+        ECMJobLoc.INIT;
+        ECMJobLoc.Company := ECMBridgeSetup."Company Name";
+        ECMJobLoc.DocumentID := DELCHR(CREATEGUID,'=','{-}');
+        ECMJobLoc.CreationDate := TODAY;
+        ECMJobLoc.CreationTime := TIME;
+        ECMJobLoc.User := COPYSTR(USERID,1,50);
+        ECMJobLoc.Definition := EcmBridgeServer.GetDocType(RecRefLoc,FldMapHeadLoc.Schema,TableIDLoc,FldMapHeadLoc."Field No. Schema Extension");
+        ECMJobLoc.Status := ECMJobLoc.Status::Created;
+        ECMJobLoc."Table Name" := RecRefLoc.NAME;
+        ECMJobLoc."Record Position" := FORMAT(RecRefLoc.GETPOSITION);
+        ECMJobLoc.FieldmappingNo := FldMapHeadLoc."Entry No.";
+        ECMJobLoc.IsRevision := FldMapHeadLoc.Revision;
+        ECMJobLoc.MultipleArchiving := FALSE;
+        IF FldMapHeadLoc."Multiple Archiving" = 0 THEN
+          ECMJobLoc.MultipleArchiving := TRUE;
+        ECMJobLoc.PrintPath := '';
+        ECMJobLoc.PrintAsPDF := FALSE;
+        ECMJobLoc."Add Business Paper" := FALSE;
+        ECMJobLoc.ServerUrl := ECMBridgeSetup.URL;
+        IF ECMJobLoc.INSERT THEN;
+
+        CLEAR(FldMapLineLoc);
+        FldMapLineLoc.SETRANGE("Entry No.",FldMapHeadLoc."Entry No.");
+        IF FldMapLineLoc.FINDSET THEN BEGIN
+          LoopCountLoc := 1;
+          REPEAT
+            FldMapLineLoc.CALCFIELDS("Schema Field Name");
+
+            ECMIndexLoc.INIT;
+            ECMIndexLoc.JobNo := ECMJobLoc."No.";
+            ECMIndexLoc.DMSFieldName := FldMapLineLoc."Schema Field Name";
+            ECMIndexLoc.LineNo := LoopCountLoc;
+
+            IF FldMapLineLoc."NAV Field No." = 0 THEN BEGIN
+              ECMIndexLoc.DMSFieldValue := FldMapLineLoc."Alternative Value";
+              IF FldMapFunctionLoc.GET(FldMapLineLoc."Alternative Value",FldMapLineLoc."Schema Type") THEN BEGIN
+                CLEAR(ReturnValueLoc);
+                FldMapFunctionLoc.GetAlternativeValue(FldMapHeadLoc."Entry No.",
+                                          TableIDLoc,
+                                          FORMAT(RecRefLoc.GETPOSITION),
+                                          FldMapHeadLoc."Action Object",
+                                          FldMapHeadLoc."Action Type",
+                                          '',
+                                          '',
+                                          ReturnValueLoc);
+
+                FOR RetValCountLoc := 1 TO 1000 DO
+                  IF (RetValCountLoc = 1) OR (ReturnValueLoc[RetValCountLoc] <> '') THEN BEGIN
+                    ECMIndexLoc.LineNo := LoopCountLoc;
+                    ECMIndexLoc.DMSFieldValue := ReturnValueLoc[RetValCountLoc];
+                    ECMIndexLoc.IsFilter := FldMapLineLoc.IsKeyField;
+                    IF ECMIndexLoc.INSERT THEN;
+                    LoopCountLoc += 1;
+                  END;
+              END ELSE
+                IF ECMIndexLoc.INSERT THEN;
+            END ELSE BEGIN
+              FldRefLoc := RecRefLoc.FIELD(FldMapLineLoc."NAV Field No.");
+              IF EcmBridgeServer.IsFlowField(FldMapLineLoc."Table ID",FldMapLineLoc."NAV Field No.") THEN
+                FldRefLoc.CALCFIELD;
+              IF OptionValueAsTextLoc <> '' THEN
+                ECMIndexLoc.DMSFieldValue := OptionValueAsTextLoc
+              ELSE BEGIN
+                varValue := FldRefLoc.VALUE;
+                IF varValue.ISDATE THEN
+                  ECMIndexLoc.DMSFieldValue := EcmBridgeServer.NormalizeDate(varValue)
+                ELSE IF varValue.ISDECIMAL THEN
+                  ECMIndexLoc.DMSFieldValue := FORMAT(varValue, 0, 1)
+                ELSE
+                  ECMIndexLoc.DMSFieldValue := FORMAT(FldRefLoc.VALUE);
+              END;
+
+              OptionValueAsTextLoc := EcmBridgeServer.GetOptionValue(RecRefLoc.NUMBER,FldRefLoc.NUMBER,RecRefLoc.GETPOSITION(FALSE));
+              ECMIndexLoc.IsFilter := FldMapLineLoc.IsKeyField;
+              IF ECMIndexLoc.DMSFieldValue <> '' THEN BEGIN
+                IF ECMIndexLoc.INSERT THEN;
+              END;
+              LoopCountLoc += 1;
+            END;
+          UNTIL FldMapLineLoc.NEXT = 0;
+        END;
+
+        FOR FileCount := 1 TO 100 DO BEGIN
+          IF FileNamesArrayLoc[FileCount] <> '' THEN BEGIN
+            ECMLinkedDocLoc.INIT;
+            ECMLinkedDocLoc.JobNo := ECMJobLoc."No.";
+            ECMLinkedDocLoc.LineNo := FileCount;
+            ECMLinkedDocLoc.Archive := TRUE;
+            ECMLinkedDocLoc.FilePath := EcmBridgeServer.BuildFilename(RecRefLoc.GETPOSITION);
+            IF FileCount > 1 THEN
+              ECMLinkedDocLoc.FilePath := FORMAT(FileCount) + '_' + ECMLinkedDocLoc.FilePath;
+            ECMLinkedDocLoc.Type := ECMLinkedDocLoc.Type::FILE;
+            ECMLinkedDocLoc.INSERT(FALSE);
+            TempFile.OPEN(FileNamesArrayLoc[FileCount]);
+            TempFile.CREATEINSTREAM(InStream);
+            ECMLinkedDocLoc.Content.CREATEOUTSTREAM(OutStream);
+            COPYSTREAM(OutStream,InStream);
+            ECMLinkedDocLoc.MODIFY;
+            COMMIT;
+            TempFile.CLOSE;
+            IF ERASE(FileNamesArrayLoc[FileCount]) THEN;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ArchiveDoc@50101(VAR ReportSelectionsVar@5059250 : Record 77;RecordPar@5059251 : Variant;ActionTypePar@5059256 : 'Print,Mail,SendToDisk,SendToZip') : Boolean;
+    VAR
+      RecRefLoc@5059255 : RecordRef;
+      ERR001@50107 : TextConst 'DEU="Fehler beim AusfÅhren des Reports: ";ENU=Error while running the report:';
+      ERR002@50106 : TextConst 'DEU=Beleg Nr.:;ENU=Document No.:';
+      FileNamesArrayLoc@50115 : ARRAY [100] OF Text[255];
+      FileCount@50109 : Integer;
+      DmsUIDLoc@50100 : Text;
+    BEGIN
+      RecRefLoc.GETTABLE(RecordPar);
+
+      DmsUIDLoc := '';
+      IF GeneratePdf(ReportSelectionsVar,RecordPar,ActionTypePar,FileNamesArrayLoc) THEN BEGIN
+        DmsUIDLoc := EcmBridgeServer.ArchiveReportAndGetId(FileNamesArrayLoc,RecRefLoc.NAME,RecRefLoc.GETPOSITION(FALSE),0);
+      END;
+      IF DmsUIDLoc = '' THEN BEGIN
+        ErrorTextVar := 'Datei wurde nicht erstellt: ' + FileNamesArrayLoc[1];
+        EXIT(FALSE);
+      END;
+
+      FOR FileCount := 1 TO 100 DO BEGIN
+        IF FileNamesArrayLoc[FileCount] <> '' THEN BEGIN
+          IF ERASE(FileNamesArrayLoc[FileCount]) THEN;
+        END;
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GeneratePdf@50104(VAR ReportSelectionsVar@5059250 : Record 77;RecordPar@5059251 : Variant;ActionTypePar@5059256 : 'Print,Mail,SendToDisk,SendToZip';VAR FileNamesArrayVar@50109 : ARRAY [100] OF Text[255]) : Boolean;
+    VAR
+      RecRefLoc@5059255 : RecordRef;
+      FieldRefLoc@50101 : FieldRef;
+      FilePathLoc@50103 : Text;
+      FileMgtLoc@50102 : Codeunit 419;
+      FileNameLoc@50100 : Text;
+      VarRecRefLoc@50104 : Variant;
+      LastErrorTextLoc@50105 : Text;
+      ERR001@50107 : TextConst 'DEU="Fehler beim AusfÅhren des Reports: ";ENU=Error while running the report:';
+      ERR002@50106 : TextConst 'DEU=Beleg Nr.:;ENU=Document No.:';
+      ReportLayoutSelectionLoc@50108 : Record 9651;
+      ParameterStringLoc@50110 : Text;
+      DmsUIDLoc@50111 : Text;
+      RecRef77Loc@50112 : RecordRef;
+      FieldLoc@50113 : Record 2000000041;
+      LayoutLoc@50114 : Code[20];
+      FileNo@50116 : Integer;
+      ReportSelectionsRefLoc@1000000001 : RecordRef;
+      ReportSelectionsFieldRefLoc@1000000000 : FieldRef;
+      IsHandled@1000000002 : Boolean;
+    BEGIN
+      RecRefLoc.GETTABLE(RecordPar);
+
+      IF NOT ReportSelectionsVar.FINDFIRST THEN BEGIN
+        IF ReportSelectionsVar."Report ID" <> 0 THEN BEGIN
+          LayoutLoc := ReportSelectionsVar."Custom Report Layout Code";
+      // Start kvs006.kha
+          ReportSelectionsRefLoc.GETTABLE(ReportSelectionsVar);
+          IF ReportSelectionsRefLoc.FIELDEXIST(504751) THEN BEGIN    // ==> KFW Beleg
+            ReportSelectionsRefLoc.GET(ReportSelectionsVar.RECORDID);
+            ReportSelectionsFieldRefLoc := ReportSelectionsRefLoc.FIELD(504751);  //"Master Report Layout Code"
+            IF FORMAT(ReportSelectionsFieldRefLoc.VALUE) <> '' THEN BEGIN
+              LayoutLoc := FORMAT(ReportSelectionsFieldRefLoc.VALUE);
+            END;
+          END;
+      //    FieldLoc.RESET;
+      //    FieldLoc.SETRANGE(TableName,'Report Selections');
+      //    FieldLoc.SETRANGE(FieldLoc."No.",5048751);
+      //    IF FieldLoc.FINDFIRST THEN BEGIN
+      //      //TODO: Feld "Master Report Layout Code" indirekt ansprechen, sonst Kompilierfehler
+      //      IF ReportSelectionsVar."Master Report Layout Code" <> '' THEN BEGIN
+      //        LayoutLoc := ReportSelectionsVar."Master Report Layout Code";
+      //      END;
+      //    END;
+      // Stop kvs006.kha
+          ReportLayoutSelection.SetTempLayoutSelected(LayoutLoc);
+
+          // Event is used to create PDF for KFW document
+          FilePathLoc := FileMgtLoc.ServerTempFileName('pdf');
+          // Start kvs007.kha
+          IsHandled := FALSE;
+          //ECMOnBeforeSaveAsPDF(FilePathLoc,ReportSelectionsVar,RecRefLoc,ActionTypePar);
+          ECMOnBeforeSaveAsPDF(FilePathLoc,ReportSelectionsVar,RecRefLoc,ActionTypePar,IsHandled);
+          //IF FilePathLoc = '' THEN BEGIN
+          IF NOT IsHandled THEN BEGIN
+          // Stop kvs007.kha
+            VarRecRefLoc := RecRefLoc;
+            CLEARLASTERROR;
+            REPORT.SAVEASPDF(ReportSelectionsVar."Report ID", FilePathLoc, VarRecRefLoc);
+            LastErrorTextLoc := GETLASTERRORTEXT;
+            IF LastErrorTextLoc <> '' THEN BEGIN
+              ErrorTextVar := ERR001 + ' ' + FORMAT(ReportSelectionsVar."Report ID") +', ' + ERR002 + ' ' + FORMAT(VarRecRefLoc) + ': ' + LastErrorTextLoc;
+              EXIT(FALSE);
+            END;
+          END;
+          ReportLayoutSelection.SetTempLayoutSelected('');
+
+          DmsUIDLoc := '';
+          IF FileMgtLoc.ServerFileExists(FilePathLoc) THEN BEGIN
+            FileNamesArrayVar[1] := FilePathLoc;
+          END;
+          EXIT(TRUE);
+        END;
+        COMMIT;
+      END;
+
+      IF ReportSelectionsVar.FINDFIRST THEN
+        FileNo := 1;
+        REPEAT
+        IF ReportSelectionsVar."Report ID" <> 0 THEN BEGIN
+          LayoutLoc := ReportSelectionsVar."Custom Report Layout Code";
+      // Start kvs006.kha
+          ReportSelectionsRefLoc.GETTABLE(ReportSelectionsVar);
+          IF ReportSelectionsRefLoc.FIELDEXIST(504751) THEN BEGIN    // ==> KFW Beleg
+            ReportSelectionsRefLoc.GET(ReportSelectionsVar.RECORDID);
+            ReportSelectionsFieldRefLoc := ReportSelectionsRefLoc.FIELD(504751);  //"Master Report Layout Code"
+            IF FORMAT(ReportSelectionsFieldRefLoc.VALUE) <> '' THEN BEGIN
+              LayoutLoc := FORMAT(ReportSelectionsFieldRefLoc.VALUE);
+            END;
+          END;
+      //    FieldLoc.RESET;
+      //    FieldLoc.SETRANGE(TableName,'Report Selections');
+      //    FieldLoc.SETRANGE(FieldLoc."No.",5048751);
+      //    IF FieldLoc.FINDFIRST THEN BEGIN
+      //      //TODO: Feld "Master Report Layout Code" indirekt ansprechen, sonst Kompilierfehler
+      //      IF ReportSelectionsVar."Master Report Layout Code" <> '' THEN BEGIN
+      //        LayoutLoc := ReportSelectionsVar."Master Report Layout Code";
+      //      END;
+      //    END;
+      // Stop kvs006.kha
+          ReportLayoutSelection.SetTempLayoutSelected(LayoutLoc);
+
+          // Event is used to create PDF for KFW document
+          FilePathLoc := FileMgtLoc.ServerTempFileName('pdf');
+          // Start kvs007.kha
+          IsHandled := FALSE;
+          //ECMOnBeforeSaveAsPDF(FilePathLoc,ReportSelectionsVar,RecRefLoc,ActionTypePar);
+          ECMOnBeforeSaveAsPDF(FilePathLoc,ReportSelectionsVar,RecRefLoc,ActionTypePar,IsHandled);
+          //IF FilePathLoc = '' THEN BEGIN
+          IF NOT IsHandled THEN BEGIN
+          // Stop kvs007.kha
+            VarRecRefLoc := RecRefLoc;
+            CLEARLASTERROR;
+            REPORT.SAVEASPDF(ReportSelectionsVar."Report ID", FilePathLoc, VarRecRefLoc);
+            LastErrorTextLoc := GETLASTERRORTEXT;
+            IF LastErrorTextLoc <> '' THEN BEGIN
+              ErrorTextVar := ERR001 + ' ' + FORMAT(ReportSelectionsVar."Report ID") +', ' + ERR002 + ' ' + FORMAT(VarRecRefLoc) + ': ' + LastErrorTextLoc;
+              EXIT(FALSE);
+            END;
+          END;
+          ReportLayoutSelectionLoc.SetTempLayoutSelected('');
+
+          IF FileMgtLoc.ServerFileExists(FilePathLoc) THEN BEGIN
+            DmsUIDLoc := '';
+            FileNamesArrayVar[FileNo] := FilePathLoc;
+            FileNo += 1;
+          END;
+        END;
+        COMMIT;
+      UNTIL ReportSelectionsVar.NEXT =0;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE ArchivePostedDocs@50116();
+    VAR
+      EcmJob@50100 : Record 5408920;
+      EcmJobIndex@50102 : Record 5408921;
+      EcmJobLinked@50103 : Record 5408922;
+      ParamBuilder@50101 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder";
+      inStreamLoc@50105 : InStream;
+      memoryStreamLoc@50104 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.MemoryStream";
+      IndexArchivingLoc@50106 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.IndexArchiving";
+      DmsUid@50107 : Text;
+      Path@50108 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Path";
+      streamSize@50109 : Integer;
+      SameRecordLoc@50110 : Record 5408920;
+    BEGIN
+      EcmBridgeServer.InitECMBridge();
+      EcmJob.RESET;
+      // Start ECM005.kha
+      //EcmJob.SETCURRENTKEY(Status);
+      EcmJob.SETRANGE(Status,EcmJob.Status::Created);
+      ECMBridgeSetup.GET();
+      EcmJob.SETRANGE(Company,ECMBridgeSetup."Company Name");
+      // Stop ECM005.kha
+      IF EcmJob.FINDFIRST THEN BEGIN
+        REPEAT
+          ParamBuilder := ParamBuilder.ParameterBuilder;
+          ParamBuilder.Category := EcmJob.Definition;
+          ParamBuilder.AddProperty('Revision', EcmJob.IsRevision);
+          IF EcmJob.MultipleArchiving THEN
+            ParamBuilder.AddProperty('MultipleArchiving', 0)
+          ELSE
+            ParamBuilder.AddProperty('MultipleArchiving', 1);
+
+          EcmJobIndex.RESET;
+          EcmJobIndex.SETRANGE(JobNo, EcmJob."No.");
+          IF EcmJobIndex.FINDFIRST THEN BEGIN
+            REPEAT
+              ParamBuilder.AddField(EcmJobIndex.DMSFieldName,EcmJobIndex.DMSFieldValue,TRUE,TRUE,EcmJobIndex.LineNo,EcmJobIndex.IsFilter,'STRING');
+            UNTIL EcmJobIndex.NEXT = 0;
+          END;
+          IndexArchivingLoc := IndexArchivingLoc.IndexArchiving(EcmBridgeServer.GetClientSession);
+          IndexArchivingLoc.SetFieldValues(ParamBuilder.GetParameterString);
+
+          EcmJobLinked.RESET;
+          EcmJobLinked.SETRANGE(JobNo, EcmJob."No.");
+          IF EcmJobLinked.FINDFIRST THEN BEGIN
+            REPEAT
+              IF EcmJobLinked.Content.HASVALUE THEN BEGIN
+                EcmJobLinked.CALCFIELDS(Content);
+                EcmJobLinked.Content.CREATEINSTREAM(inStreamLoc);
+                InStreamToMemoryStream(inStreamLoc,memoryStreamLoc);
+                streamSize := memoryStreamLoc.Length;
+                IndexArchivingLoc.AddFileAsStream(Path.GetFileName(EcmJobLinked.FilePath),memoryStreamLoc);
+              END;
+            UNTIL EcmJobLinked.NEXT = 0;
+          END;
+
+          DmsUid := IndexArchivingLoc.SaveAndGetId();
+      // Start ECM004.kha
+          SameRecordLoc.RESET();
+          SameRecordLoc.GET(EcmJob."No.");
+          IF DmsUid <> '' THEN  BEGIN
+      //      EcmJob.DMSUID := DmsUid;
+      //      EcmJob.Description := '';
+      //      EcmJob.Status := EcmJob.Status::Completed;
+            SameRecordLoc.DMSUID := DmsUid;
+            SameRecordLoc.Description := '';
+            SameRecordLoc.Status := EcmJob.Status::Completed;
+          END ELSE BEGIN
+      //      EcmJob.Description := IndexArchivingLoc.LastError();
+            SameRecordLoc.Description := IndexArchivingLoc.LastError();
+          END;
+      //    EcmJob.MODIFY;
+          SameRecordLoc.MODIFY;
+      // Stop ECM004.kha
+          COMMIT;
+          IF DmsUid <> '' THEN  BEGIN
+            EcmJobLinked.RESET;
+            EcmJobLinked.SETRANGE(JobNo, EcmJob."No.");
+            IF EcmJobLinked.FINDFIRST THEN BEGIN
+              REPEAT
+                EcmJobLinked.CALCFIELDS(Content);
+                CLEAR(EcmJobLinked.Content);
+                EcmJobLinked.MODIFY;
+              UNTIL EcmJobLinked.NEXT = 0;
+            END;
+          END;
+        UNTIL EcmJob.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE InStreamToMemoryStream@5007211(inStreamPar@5007200 : InStream;VAR memoryStreamVar@5007202 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.MemoryStream");
+    VAR
+      streamLoc@5007201 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Stream";
+    BEGIN
+      streamLoc := inStreamPar;
+      memoryStreamVar := memoryStreamVar.MemoryStream;
+      streamLoc.CopyTo(memoryStreamVar);
+    END;
+
+    PROCEDURE Print@1000000000(TableID@1000000000 : Integer;RecPosition@1000000001 : Text;FldMapHead@1000000002 : Record 5408912;BatchCode@1000000003 : Code[10];CRC@1000000004 : Integer;Hash@1000000005 : Text[50];JobID@1000000006 : Integer;VAR ReturnedEntryNo@1000000007 : Integer) OK : Boolean;
+    VAR
+      ECMBridgeLoc@1000000008 : Codeunit 5408907;
+      ECMBridgeSetupLoc@1000000009 : Record 5408911;
+      ReportSelectionLoc@1000000010 : Record 77;
+      SalesHeadLoc@1000000011 : Record 36;
+      PurchHeadLoc@1000000012 : Record 38;
+      SalesInvHeadLoc@1000000013 : Record 112;
+      SalesShipHeadLoc@1000000014 : Record 110;
+      SalesCrMemoHeadLoc@1000000019 : Record 114;
+      PurchRecptHeadLoc@1000000020 : Record 120;
+      PurchInvHeadLoc@1000000021 : Record 122;
+      PurchCrMemoHeadLoc@1000000022 : Record 124;
+      RetRecpHeadLoc@1000000023 : Record 6660;
+      RetShptHeadLoc@1000000024 : Record 6650;
+      VendorLoc@1000000025 : Record 23;
+      CustLoc@1000000026 : Record 18;
+      SalesShipHeadRepLoc@1000000027 : Report 208;
+      UIDLoc@1000000015 : Text[1024];
+      HexUIDLoc@1000000016 : Text[1024];
+      PrinterNameLoc@1000000017 : Text[1024];
+      NoSeriesValueLoc@1000000018 : Text[1024];
+      iLoc@1000000028 : Integer;
+      JobIdLoc@1000000029 : Text[250];
+      PrefixLoc@1000000030 : Text[10];
+      ECMBridgeLinkedDocLoc@1000000031 : Record 5408922;
+      ECMBridgeJobLoc@1000000032 : Record 5408920;
+    BEGIN
+      ECMBridgeSetupLoc.GET;
+      //001.HAG/kh, start
+      //IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+      //  PrefixLoc := '#LP0#_'
+      //ELSE
+      //  PrefixLoc := '#LPA#_';
+      IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+        PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + '0#_'
+      ELSE
+        PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + 'A#_';
+      //001.HAG/kh, end
+      CASE ECMBridgeLoc.GetTableName(TableID) OF
+        SalesHeadLoc.TABLENAME:
+          BEGIN
+            SalesHeadLoc.SETPOSITION(RecPosition);
+            SalesHeadLoc.FIND('=');
+            SalesHeadLoc.SETRECFILTER;
+            CASE SalesHeadLoc."Document Type" OF
+              SalesHeadLoc."Document Type"::Quote:
+                ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"S.Quote");
+              SalesHeadLoc."Document Type"::Order:
+                ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"S.Order");
+              SalesHeadLoc."Document Type"::Invoice:
+                ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"S.Test");
+              SalesHeadLoc."Document Type"::"Credit Memo":
+                ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"S.Cr.Memo");
+              SalesHeadLoc."Document Type"::"Blanket Order":
+                ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"S.Blanket");
+            ELSE
+              ERROR(Text0001);
+            END;
+            ReportSelectionLoc.SETFILTER("Report ID",'<>0');
+            ReportSelectionLoc.FINDSET;
+            REPEAT
+              IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                JobIdLoc := ECMBridgeLoc.SetIndexFieldsDirectAccess(TableID,RecPosition,FldMapHead."Entry No.")
+              ELSE
+                JobIdLoc := COPYSTR(ECMBridgeLoc.SetIndexFields(ECMBridgeLoc.GetTableName(TableID),RecPosition,FALSE,FALSE,0,''),10);
+              ECMBridgeJobLoc.SETRANGE(DocumentID,JobIdLoc);
+              IF ECMBridgeJobLoc.FINDFIRST THEN BEGIN
+                ECMBridgeLinkedDocLoc.SETRANGE(JobNo,ECMBridgeJobLoc."No.");
+
+
+      //001.HAG/kh, start
+      //          IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+      //            IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+      //              PrefixLoc := '#LP1#_'
+      //            ELSE
+      //              PrefixLoc := '#LPB#_';
+                IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+                  IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + '1#_'
+                  ELSE
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + 'B#_';
+      //001.HAG/kh, end
+              END;
+              OK := REPORT.SAVEASPDF(ReportSelectionLoc."Report ID", ECMBridgeSetupLoc.PDFPath + '\' + PrefixLoc + JobIdLoc + '.pdf' ,SalesHeadLoc);
+              OK := OK AND ECMBridgeLoc.WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,'',OK,CRC,
+                                        '',Hash,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+            UNTIL ReportSelectionLoc.NEXT = 0;
+          END;
+
+
+        PurchHeadLoc.TABLENAME:
+          BEGIN
+            PurchHeadLoc.SETPOSITION(RecPosition);
+            PurchHeadLoc.FIND('=');
+            PurchHeadLoc.SETRECFILTER;
+            CASE PurchHeadLoc."Document Type" OF
+              PurchHeadLoc."Document Type"::Quote:
+                ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"P.Quote");
+              PurchHeadLoc."Document Type"::Order:
+                ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"P.Order");
+              PurchHeadLoc."Document Type"::Invoice:
+                ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"P.Invoice");
+              PurchHeadLoc."Document Type"::"Credit Memo":
+                ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"P.Cr.Memo");
+              PurchHeadLoc."Document Type"::"Blanket Order":
+                ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"P.Blanket");
+              PurchHeadLoc."Document Type"::"Return Order":
+                ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"P.Ret.Shpt.");
+            ELSE
+              ERROR(Text0001);
+            END;
+            IF (PurchHeadLoc."Document Type" <> PurchHeadLoc."Document Type"::Order) THEN BEGIN
+              ReportSelectionLoc.SETFILTER("Report ID",'<>0');
+              ReportSelectionLoc.FIND('-');
+              REPEAT
+                IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                  JobIdLoc := ECMBridgeLoc.SetIndexFieldsDirectAccess(TableID,RecPosition,FldMapHead."Entry No.")
+                ELSE
+                  JobIdLoc := COPYSTR(ECMBridgeLoc.SetIndexFields(ECMBridgeLoc.GetTableName(TableID),RecPosition,FALSE,FALSE,0,''),10);
+                ECMBridgeJobLoc.SETRANGE(DocumentID,JobIdLoc);
+                IF ECMBridgeJobLoc.FINDFIRST THEN BEGIN
+                  ECMBridgeLinkedDocLoc.SETRANGE(JobNo,ECMBridgeJobLoc."No.");
+      //001.HAG/kh, start
+      //            IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+      //              IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+      //                PrefixLoc := '#LP1#_'
+      //              ELSE
+      //                PrefixLoc := '#LPB#_';
+                  IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+                    IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                      PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + '1#_'
+                    ELSE
+                      PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + 'B#_';
+      //001.HAG/kh, end
+                 END;
+                OK := REPORT.SAVEASPDF(ReportSelectionLoc."Report ID", ECMBridgeSetupLoc.PDFPath + '\' + PrefixLoc + JobIdLoc + '.pdf',PurchHeadLoc);
+                OK := OK AND ECMBridgeLoc.WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,'',OK,CRC,
+                                          '',Hash,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+              UNTIL ReportSelectionLoc.NEXT = 0;
+            END;
+          END;
+
+        SalesInvHeadLoc.TABLENAME:
+          BEGIN
+            SalesInvHeadLoc.SETPOSITION(RecPosition);
+            SalesInvHeadLoc.FIND('=');
+            SalesInvHeadLoc.SETRECFILTER;
+            ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"S.Invoice");
+            ReportSelectionLoc.SETFILTER("Report ID",'<>0');
+            ReportSelectionLoc.FIND('-');
+            REPEAT
+              IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                JobIdLoc := ECMBridgeLoc.SetIndexFieldsDirectAccess(TableID,RecPosition,FldMapHead."Entry No.")
+              ELSE
+                JobIdLoc := COPYSTR(ECMBridgeLoc.SetIndexFields(ECMBridgeLoc.GetTableName(TableID),RecPosition,FALSE,FALSE,0,''),10);
+              ECMBridgeJobLoc.SETRANGE(DocumentID,JobIdLoc);
+              IF ECMBridgeJobLoc.FINDFIRST THEN BEGIN
+                ECMBridgeLinkedDocLoc.SETRANGE(JobNo,ECMBridgeJobLoc."No.");
+      //001.HAG/kh, start
+      //          IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+      //            IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+      //              PrefixLoc := '#LP1#_'
+      //            ELSE
+      //              PrefixLoc := '#LPB#_';
+                IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+                  IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + '1#_'
+                  ELSE
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + 'B#_';
+      //001.HAG/kh, end
+              END;
+              OK := REPORT.SAVEASPDF(ReportSelectionLoc."Report ID", ECMBridgeSetupLoc.PDFPath + '\'+ PrefixLoc + JobIdLoc + '.pdf',SalesInvHeadLoc);
+              OK := OK AND ECMBridgeLoc.WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,'',OK,CRC,
+                                        '',Hash,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+            UNTIL ReportSelectionLoc.NEXT = 0;
+          END;
+
+        SalesCrMemoHeadLoc.TABLENAME:
+          BEGIN
+            SalesCrMemoHeadLoc.SETPOSITION(RecPosition);
+            SalesCrMemoHeadLoc.FIND('=');
+            SalesCrMemoHeadLoc.SETRECFILTER;
+            ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"S.Cr.Memo");
+            ReportSelectionLoc.SETFILTER("Report ID",'<>0');
+            ReportSelectionLoc.FIND('-');
+            REPEAT
+              IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                JobIdLoc := ECMBridgeLoc.SetIndexFieldsDirectAccess(TableID,RecPosition,FldMapHead."Entry No.")
+              ELSE
+                JobIdLoc := COPYSTR(ECMBridgeLoc.SetIndexFields(ECMBridgeLoc.GetTableName(TableID),RecPosition,FALSE,FALSE,0,''),10);
+              ECMBridgeJobLoc.SETRANGE(DocumentID,JobIdLoc);
+              IF ECMBridgeJobLoc.FINDFIRST THEN BEGIN
+                ECMBridgeLinkedDocLoc.SETRANGE(JobNo,ECMBridgeJobLoc."No.");
+      //001.HAG/kh, start
+      //          IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+      //            IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+      //              PrefixLoc := '#LP1#_'
+      //            ELSE
+      //              PrefixLoc := '#LPB#_';
+                IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+                  IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + '1#_'
+                  ELSE
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + 'B#_';
+      //001.HAG/kh, end
+               END;
+              OK := REPORT.SAVEASPDF(ReportSelectionLoc."Report ID", ECMBridgeSetupLoc.PDFPath + '\' + PrefixLoc + JobIdLoc + '.pdf',SalesCrMemoHeadLoc);
+              OK := OK AND ECMBridgeLoc.WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,'',OK,CRC,
+                                        '',Hash,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+            UNTIL ReportSelectionLoc.NEXT = 0;
+          END;
+
+        PurchRecptHeadLoc.TABLENAME:
+          BEGIN
+            PurchRecptHeadLoc.SETPOSITION(RecPosition);
+            PurchRecptHeadLoc.FIND('=');
+            PurchRecptHeadLoc.SETRECFILTER;
+            ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"P.Receipt");
+            ReportSelectionLoc.SETFILTER("Report ID",'<>0');
+            ReportSelectionLoc.FIND('-');
+            REPEAT
+              IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                JobIdLoc := ECMBridgeLoc.SetIndexFieldsDirectAccess(TableID,RecPosition,FldMapHead."Entry No.")
+              ELSE
+                JobIdLoc := COPYSTR(ECMBridgeLoc.SetIndexFields(ECMBridgeLoc.GetTableName(TableID),RecPosition,FALSE,FALSE,0,''),10);
+              ECMBridgeJobLoc.SETRANGE(DocumentID,JobIdLoc);
+              IF ECMBridgeJobLoc.FINDFIRST THEN BEGIN
+                ECMBridgeLinkedDocLoc.SETRANGE(JobNo,ECMBridgeJobLoc."No.");
+      //001.HAG/kh, start
+      //          IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+      //            IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+      //              PrefixLoc := '#LP1#_'
+      //            ELSE
+      //              PrefixLoc := '#LPB#_';
+                IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+                  IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + '1#_'
+                  ELSE
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + 'B#_';
+      //001.HAG/kh, end
+              END;
+              OK := REPORT.SAVEASPDF(ReportSelectionLoc."Report ID", ECMBridgeSetupLoc.PDFPath + '\' + PrefixLoc + JobIdLoc + '.pdf',PurchRecptHeadLoc);
+              OK := OK AND ECMBridgeLoc.WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,'',OK,CRC,
+                                        '',Hash,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+            UNTIL ReportSelectionLoc.NEXT = 0;
+          END;
+
+        PurchInvHeadLoc.TABLENAME:
+          BEGIN
+            PurchInvHeadLoc.SETPOSITION(RecPosition);
+            PurchInvHeadLoc.FIND('=');
+            PurchInvHeadLoc.SETRECFILTER;
+            ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"P.Invoice");
+            ReportSelectionLoc.SETFILTER("Report ID",'<>0');
+            ReportSelectionLoc.FIND('-');
+            REPEAT
+              IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                JobIdLoc := ECMBridgeLoc.SetIndexFieldsDirectAccess(TableID,RecPosition,FldMapHead."Entry No.")
+              ELSE
+                JobIdLoc := COPYSTR(ECMBridgeLoc.SetIndexFields(ECMBridgeLoc.GetTableName(TableID),RecPosition,FALSE,FALSE,0,''),10);
+              ECMBridgeJobLoc.SETRANGE(DocumentID,JobIdLoc);
+              IF ECMBridgeJobLoc.FINDFIRST THEN BEGIN
+                ECMBridgeLinkedDocLoc.SETRANGE(JobNo,ECMBridgeJobLoc."No.");
+      //001.HAG/kh, start
+      //          IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+      //            IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+      //              PrefixLoc := '#LP1#_'
+      //            ELSE
+      //              PrefixLoc := '#LPB#_';
+                IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+                  IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + '1#_'
+                  ELSE
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + 'B#_';
+      //001.HAG/kh, end
+              END;
+              OK := REPORT.SAVEASPDF(ReportSelectionLoc."Report ID", ECMBridgeSetupLoc.PDFPath + '\' + PrefixLoc + JobIdLoc + '.pdf',PurchInvHeadLoc);
+              OK := OK AND ECMBridgeLoc.WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,'',OK,CRC,
+                                        '',Hash,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+            UNTIL ReportSelectionLoc.NEXT = 0;
+          END;
+
+        PurchCrMemoHeadLoc.TABLENAME:
+          BEGIN
+            PurchCrMemoHeadLoc.SETPOSITION(RecPosition);
+            PurchCrMemoHeadLoc.FIND('=');
+            PurchCrMemoHeadLoc.SETRECFILTER;
+            ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"P.Cr.Memo");
+            ReportSelectionLoc.SETFILTER("Report ID",'<>0');
+            ReportSelectionLoc.FIND('-');
+            REPEAT
+              IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                JobIdLoc := ECMBridgeLoc.SetIndexFieldsDirectAccess(TableID,RecPosition,FldMapHead."Entry No.")
+              ELSE
+                JobIdLoc := COPYSTR(ECMBridgeLoc.SetIndexFields(ECMBridgeLoc.GetTableName(TableID),RecPosition,FALSE,FALSE,0,''),10);
+              ECMBridgeJobLoc.SETRANGE(DocumentID,JobIdLoc);
+              IF ECMBridgeJobLoc.FINDFIRST THEN BEGIN
+                ECMBridgeLinkedDocLoc.SETRANGE(JobNo,ECMBridgeJobLoc."No.");
+      //001.HAG/kh, start
+      //          IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+      //            IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+      //              PrefixLoc := '#LP1#_'
+      //            ELSE
+      //              PrefixLoc := '#LPB#_';
+                IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+                  IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + '1#_'
+                  ELSE
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + 'B#_';
+      //001.HAG/kh, end
+              END;
+              OK := REPORT.SAVEASPDF(ReportSelectionLoc."Report ID", ECMBridgeSetupLoc.PDFPath + '\' + PrefixLoc + JobIdLoc + '.pdf',PurchCrMemoHeadLoc);
+              OK := OK AND ECMBridgeLoc.WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,'',OK,CRC,
+                                        '',Hash,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+            UNTIL ReportSelectionLoc.NEXT = 0;
+          END;
+
+          RetRecpHeadLoc.TABLENAME:
+          BEGIN
+            RetRecpHeadLoc.SETPOSITION(RecPosition);
+            RetRecpHeadLoc.FIND('=');
+            RetRecpHeadLoc.SETRECFILTER;
+            ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"S.Ret.Rcpt.");
+            ReportSelectionLoc.SETFILTER("Report ID",'<>0');
+            ReportSelectionLoc.FIND('-');
+            REPEAT
+              IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                JobIdLoc := ECMBridgeLoc.SetIndexFieldsDirectAccess(TableID,RecPosition,FldMapHead."Entry No.")
+              ELSE
+                JobIdLoc := COPYSTR(ECMBridgeLoc.SetIndexFields(ECMBridgeLoc.GetTableName(TableID),RecPosition,FALSE,FALSE,0,''),10);
+              ECMBridgeJobLoc.SETRANGE(DocumentID,JobIdLoc);
+              IF ECMBridgeJobLoc.FINDFIRST THEN BEGIN
+                ECMBridgeLinkedDocLoc.SETRANGE(JobNo,ECMBridgeJobLoc."No.");
+      //001.HAG/kh, start
+      //          IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+      //            IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+      //              PrefixLoc := '#LP1#_'
+      //            ELSE
+      //              PrefixLoc := '#LPB#_';
+                IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+                  IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + '1#_'
+                  ELSE
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + 'B#_';
+      //001.HAG/kh, end
+              END;
+              OK := REPORT.SAVEASPDF(ReportSelectionLoc."Report ID", ECMBridgeSetupLoc.PDFPath + '\' + PrefixLoc + JobIdLoc + '.pdf',RetRecpHeadLoc);
+              OK := OK AND ECMBridgeLoc.WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,'',OK,CRC,
+                                        '',Hash,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+            UNTIL ReportSelectionLoc.NEXT = 0;
+          END;
+
+        RetShptHeadLoc.TABLENAME:
+          BEGIN
+            RetShptHeadLoc.SETPOSITION(RecPosition);
+            RetShptHeadLoc.FIND('=');
+            RetShptHeadLoc.SETRECFILTER;
+            ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"P.Ret.Shpt.");
+            ReportSelectionLoc.SETFILTER("Report ID",'<>0');
+            ReportSelectionLoc.FIND('-');
+            REPEAT
+              IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                JobIdLoc := ECMBridgeLoc.SetIndexFieldsDirectAccess(TableID,RecPosition,FldMapHead."Entry No.")
+              ELSE
+                JobIdLoc := COPYSTR(ECMBridgeLoc.SetIndexFields(ECMBridgeLoc.GetTableName(TableID),RecPosition,FALSE,FALSE,0,''),10);
+              ECMBridgeJobLoc.SETRANGE(DocumentID,JobIdLoc);
+              IF ECMBridgeJobLoc.FINDFIRST THEN BEGIN
+                ECMBridgeLinkedDocLoc.SETRANGE(JobNo,ECMBridgeJobLoc."No.");
+      //001.HAG/kh, start
+      //          IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+      //            IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+      //              PrefixLoc := '#LP1#_'
+      //            ELSE
+      //              PrefixLoc := '#LPB#_';
+                IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+                  IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + '1#_'
+                  ELSE
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + 'B#_';
+      //001.HAG/kh, end
+              END;
+              OK := REPORT.SAVEASPDF(ReportSelectionLoc."Report ID", ECMBridgeSetupLoc.PDFPath + '\' + PrefixLoc + JobIdLoc + '.pdf',RetShptHeadLoc);
+              OK := OK AND ECMBridgeLoc.WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,'',OK,CRC,
+                                        '',Hash,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+            UNTIL ReportSelectionLoc.NEXT = 0;
+          END;
+
+        VendorLoc.TABLENAME:
+          BEGIN
+            VendorLoc.SETPOSITION(RecPosition);
+            VendorLoc.FIND('=');
+            VendorLoc.SETRECFILTER;
+            CLEAR(VendTrialBal);
+            VendTrialBal.USEREQUESTPAGE(FALSE);
+            IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+              JobIdLoc := ECMBridgeLoc.SetIndexFieldsDirectAccess(TableID,RecPosition,FldMapHead."Entry No.")
+            ELSE
+              JobIdLoc := COPYSTR(ECMBridgeLoc.SetIndexFields(ECMBridgeLoc.GetTableName(TableID),RecPosition,FALSE,FALSE,0,''),10);
+            ECMBridgeJobLoc.SETRANGE(DocumentID,JobIdLoc);
+            IF ECMBridgeJobLoc.FINDFIRST THEN BEGIN
+              ECMBridgeLinkedDocLoc.SETRANGE(JobNo,ECMBridgeJobLoc."No.");
+      //001.HAG/kh, start
+      //          IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+      //            IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+      //              PrefixLoc := '#LP1#_'
+      //            ELSE
+      //              PrefixLoc := '#LPB#_';
+                IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+                  IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + '1#_'
+                  ELSE
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + 'B#_';
+      //001.HAG/kh, end
+            END;
+            OK := VendTrialBal.SAVEASPDF(ECMBridgeSetupLoc.PDFPath + '\' + PrefixLoc + JobIdLoc + '.pdf');
+            OK := OK AND ECMBridgeLoc.WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,'',OK,CRC,
+                                      '',Hash,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+          END;
+
+        CustLoc.TABLENAME:
+          BEGIN
+            CustLoc.SETPOSITION(RecPosition);
+            CustLoc.FIND('=');
+            CustLoc.SETRECFILTER;
+            COMMIT;
+            CLEAR(CustTrialBal);
+            CustTrialBal.USEREQUESTPAGE(FALSE);
+            IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+              JobIdLoc := ECMBridgeLoc.SetIndexFieldsDirectAccess(TableID,RecPosition,FldMapHead."Entry No.")
+            ELSE
+              JobIdLoc := COPYSTR(ECMBridgeLoc.SetIndexFields(ECMBridgeLoc.GetTableName(TableID),RecPosition,FALSE,FALSE,0,''),10);
+            ECMBridgeJobLoc.SETRANGE(DocumentID,JobIdLoc);
+            IF ECMBridgeJobLoc.FINDFIRST THEN BEGIN
+              ECMBridgeLinkedDocLoc.SETRANGE(JobNo,ECMBridgeJobLoc."No.");
+      //001.HAG/kh, start
+      //          IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+      //            IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+      //              PrefixLoc := '#LP1#_'
+      //            ELSE
+      //              PrefixLoc := '#LPB#_';
+                IF ECMBridgeLinkedDocLoc.FINDFIRST THEN
+                  IF FldMapHead."Schema Type" = FldMapHead."Schema Type"::SAPERION THEN
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + '1#_'
+                  ELSE
+                    PrefixLoc := '#' + ECMBridgeSetupLoc.DatabaseCode + 'B#_';
+      //001.HAG/kh, end
+            END;
+            OK := CustTrialBal.SAVEASPDF(ECMBridgeSetupLoc.PDFPath + '\' + PrefixLoc + JobIdLoc + '.pdf');
+            OK := OK AND ECMBridgeLoc.WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,'',OK,CRC,
+                                      '',Hash,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+          END;
+
+      ELSE
+        ERROR(Text0002);
+      END;
+    END;
+
+    [EventSubscriber(Table,77,ECMOnAfterPrintMailSendReportSelection,"",Skip)]
+    LOCAL PROCEDURE ECMOnAfterPrintMailSendReportSub@5059254(ReportSelectionPar@50100 : TEMPORARY Record 77;SourceDocPar@50101 : Variant;ActionTypePar@50102 : 'Print,Mail,SendToDisk,SendToZip';WithGuiPar@50103 : Boolean);
+    BEGIN
+      ArchiveOrQueueDoc(ReportSelectionPar,SourceDocPar,ActionTypePar);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE ECMOnBeforeSaveAsPDF@1100022000(VAR FilePathVar@1100022000 : Text;VAR ReportSelectionsVar@1100022001 : Record 77;RecordPar@1100022002 : Variant;ActionTypePar@1100022003 : 'Print,Mail,SendToDisk,SendToZip';VAR IsHandled@1000000000 : Boolean);
+    BEGIN
+      // You can use this Event to make own PDF File
+      // The Standard Microsoft function SaveAsPDF will be not executed
+
+      // Variables:
+      // FilePathVAR = Path of PDF File which will be created.
+      // ReportSelectionsVAR = Record of Report Selection which has Report ID
+      // RecordRefPdf = Record Reference of Source Document
+      // ActionTypePAR = From which Action will the Event called by Table 77
+    END;
+
+    [EventSubscriber(Codeunit,80,OnAfterPostSalesDoc,"",Error)]
+    LOCAL PROCEDURE ECMOnAfterSalesPostSub@5059250(VAR SalesHeader@5059250 : Record 36;VAR GenJnlPostLine@5059251 : Codeunit 12;SalesShptHdrNo@5059252 : Code[20];RetRcpHdrNo@5059253 : Code[20];SalesInvHdrNo@5059254 : Code[20];SalesCrMemoHdrNo@5059255 : Code[20]);
+    VAR
+      SalesShipHeaderLoc@5059256 : Record 110;
+      SalesInvHeaderLoc@5059257 : Record 112;
+      SalesCrMemoHeaderLoc@5059258 : Record 114;
+      RetRcptHeaderLoc@5059259 : Record 6660;
+      ReportSelectionLoc@5059260 : Record 77;
+    BEGIN
+      IF SalesShipHeaderLoc.GET(SalesShptHdrNo) THEN BEGIN
+        SalesShipHeaderLoc.SETRANGE("No.",SalesShptHdrNo);
+        ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"S.Shipment");
+        ArchiveOrQueueDoc(ReportSelectionLoc,SalesShipHeaderLoc,4);
+      END;
+
+      IF SalesInvHeaderLoc.GET(SalesInvHdrNo) THEN BEGIN
+        SalesInvHeaderLoc.SETRANGE("No.",SalesInvHdrNo);
+        ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"S.Invoice");
+        ArchiveOrQueueDoc(ReportSelectionLoc,SalesInvHeaderLoc,4);
+      END;
+
+      IF SalesCrMemoHeaderLoc.GET(SalesCrMemoHdrNo) THEN BEGIN
+        SalesCrMemoHeaderLoc.SETRANGE("No.",SalesCrMemoHdrNo);
+        ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"S.Cr.Memo");
+        ArchiveOrQueueDoc(ReportSelectionLoc,SalesCrMemoHeaderLoc,4);
+      END;
+
+      IF RetRcptHeaderLoc.GET(RetRcpHdrNo) THEN BEGIN
+        RetRcptHeaderLoc.SETRANGE("No.",RetRcpHdrNo);
+        ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"S.Ret.Rcpt.");
+        ArchiveOrQueueDoc(ReportSelectionLoc,RetRcptHeaderLoc,4);
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,90,OnAfterPostPurchaseDoc,"",Skip)]
+    LOCAL PROCEDURE ECMOnAfterPurchPostSub@5059252(VAR PurchaseHeader@5059250 : Record 38;VAR GenJnlPostLine@5059251 : Codeunit 12;PurchRcpHdrNo@5059252 : Code[20];RetShptHdrNo@5059253 : Code[20];PurchInvHdrNo@5059254 : Code[20];PurchCrMemoHdrNo@5059255 : Code[20]);
+    VAR
+      PurchInvHeaderLoc@5059256 : Record 122;
+      PurchCrMemoHdrLoc@5059257 : Record 124;
+      PurchRcptHeaderLoc@5059258 : Record 120;
+      ReturnShipHeaderLoc@5059259 : Record 6650;
+      ReportSelectionLoc@5059260 : Record 77;
+    BEGIN
+      IF PurchRcptHeaderLoc.GET(PurchRcpHdrNo) THEN BEGIN
+        PurchRcptHeaderLoc.SETRANGE("No.",PurchRcpHdrNo);
+        ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"P.Receipt");
+        ArchiveOrQueueDoc(ReportSelectionLoc,PurchRcptHeaderLoc,4);
+      END;
+
+      IF PurchInvHeaderLoc.GET(PurchInvHdrNo) THEN BEGIN
+        PurchInvHeaderLoc.SETRANGE("No.",PurchInvHdrNo);
+        ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"P.Invoice");
+        ArchiveOrQueueDoc(ReportSelectionLoc,PurchInvHeaderLoc,4);
+      END;
+
+      IF PurchCrMemoHdrLoc.GET(PurchCrMemoHdrNo) THEN BEGIN
+        PurchCrMemoHdrLoc.SETRANGE("No.",PurchCrMemoHdrNo);
+        ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"P.Cr.Memo");
+        ArchiveOrQueueDoc(ReportSelectionLoc,PurchCrMemoHdrLoc,4);
+      END;
+
+      IF ReturnShipHeaderLoc.GET(RetShptHdrNo) THEN BEGIN
+        ReturnShipHeaderLoc.SETRANGE("No.",RetShptHdrNo);
+        ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"P.Ret.Shpt.");
+        ArchiveOrQueueDoc(ReportSelectionLoc,ReturnShipHeaderLoc,4);
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5988,ECMOnAfterPostServiceDocument,"",Skip)]
+    LOCAL PROCEDURE ECMOnAfterServicePostSub@5059253(ServiceHeaderPar@50100 : Record 5900;InvoiceNoPar@50101 : Code[20];CreditMemoNoPar@50102 : Code[20];ShipmenNoPar@50103 : Code[20]);
+    VAR
+      ReportSelectionLoc@5059254 : Record 77;
+      ServInvHeaderLoc@5059255 : Record 5992;
+      ServCrMeHeaderLoc@5059256 : Record 5994;
+      ServShipHeaderLoc@5059257 : Record 5990;
+    BEGIN
+      IF ServShipHeaderLoc.GET(ShipmenNoPar) THEN BEGIN
+        ServShipHeaderLoc.SETRANGE("No.",ShipmenNoPar);
+        ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"SM.Shipment");
+        ArchiveOrQueueDoc(ReportSelectionLoc,ServShipHeaderLoc,4);
+      END;
+
+      IF ServInvHeaderLoc.GET(InvoiceNoPar)THEN BEGIN
+        ServInvHeaderLoc.SETRANGE("No.",InvoiceNoPar);
+        ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"SM.Invoice");
+        ArchiveOrQueueDoc(ReportSelectionLoc,ServInvHeaderLoc,4);
+      END;
+
+      IF ServCrMeHeaderLoc.GET(CreditMemoNoPar) THEN BEGIN
+        ServCrMeHeaderLoc.SETRANGE("No.",CreditMemoNoPar);
+        ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::"SM.Credit Memo");
+        ArchiveOrQueueDoc(ReportSelectionLoc,ServCrMeHeaderLoc,4);
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,393,OnAfterIssueReminder,"",Skip)]
+    LOCAL PROCEDURE ECMOnAfterIssueReminderSub@5059251(VAR ReminderHeader@5059250 : Record 295;IssuedReminderNo@5059251 : Code[20]);
+    VAR
+      IssuedReminderloc@5059252 : Record 297;
+      ReportSelectionLoc@5059253 : Record 77;
+    BEGIN
+      IF IssuedReminderloc.GET(IssuedReminderNo) THEN BEGIN
+        IssuedReminderloc.SETRANGE("No.",IssuedReminderNo);
+        ReportSelectionLoc.SETRANGE(Usage,ReportSelectionLoc.Usage::Reminder);
+        ArchiveOrQueueDoc(ReportSelectionLoc,IssuedReminderloc,4);
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,229,ECMOnAfterPrintReport,"",Skip,Skip)]
+    LOCAL PROCEDURE ECMOnAfterPrintReportSub@50102(CustomSelectionPar@50100 : TEMPORARY Record 9657;SourceDocPar@50101 : Variant);
+    VAR
+      TempReportSelectLoc@50102 : TEMPORARY Record 77;
+      SourceDocRecRefLoc@50103 : RecordRef;
+    BEGIN
+      TempReportSelectLoc.INIT;
+      TempReportSelectLoc.Usage := CustomSelectionPar.Usage;
+      TempReportSelectLoc."Report ID" := CustomSelectionPar."Report ID";
+      TempReportSelectLoc."Custom Report Layout Code" := CustomSelectionPar."Custom Report Layout Code";
+      TempReportSelectLoc.INSERT;
+      SourceDocRecRefLoc.GETTABLE(SourceDocPar);
+      SourceDocRecRefLoc.SETRECFILTER;
+      ArchiveOrQueueDoc(TempReportSelectLoc,SourceDocRecRefLoc,0);
+    END;
+
+    BEGIN
+    {
+      ECMOnAfterPrintReportSub------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge
+      ------------------------------------------------------------------------------
+      Codeunit to manage ECMBridge Print to PDF functionality
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/kh    Klaus Haslach
+
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      021       2016-07-21  HAG/kh              Implementation of EcmBridgeSetup.DatabaseCode
+
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : ECMBridge
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      kha Klaus Haslach
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2018-03-08  kha               add new parameters in SetIndexFields Calls
+      003 2019-12-17  kha               add functions for archiving printed documents
+      004 2019-12-17  kha               use record copy for status update
+      005 2020-02-14  kha               add filter Mandant in ArchivePostedDocs
+      006 2020-05-18  kha               access "Master Report Layout Code" as reference
+      007 2020-12-14  kha               use handled pattern for ECMOnBeforeSaveAsPDF Event
+    }
+    END.
+  }
+}
+

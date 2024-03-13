@@ -1,0 +1,866 @@
+OBJECT Page 6085575 CDC Document Capture Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.08.21;
+    Time=01:00:00;
+    Version List=DCW17.00.00.8.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Document Capture Einrichtung;
+               ENU=Document Capture Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table6085573;
+    PageType=Card;
+    UsageCategory=Administration;
+    PromotedActionCategoriesML=[DEU=0,E-Mail,Mandantenaktivierung,Genehmigungseinrichtung,Einrichtung,šber...;
+                                ENU=0,Email,Company Activation,Approval Setup,Setup,About...];
+    OnOpenPage=VAR
+                 NAVAppMgt@6085600 : Codeunit 6085664;
+               BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT(TRUE);
+                 END;
+                 IsSaaS := SaaSMgt.SoftwareAsAService;
+                 IsApp := NAVAppMgt.IsInstalledAsAnApp;
+
+                 EnableFields;
+                 ModuleLicense.ShowAppNotifications;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       EnableFields;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 161024072;   ;ActionContainer;
+                      Name=Actions;
+                      ActionContainerType=ActionItems }
+      { 6085599 ;1   ;ActionGroup;
+                      Name=ApprovalGroup;
+                      CaptionML=[DEU=Genehmigung;
+                                 ENU=Approval];
+                      Visible=ShowApproval }
+      { 6085601 ;2   ;Action    ;
+                      Name=PurchaseApproval;
+                      CaptionML=[DEU=Einkaufsgenehmigung;
+                                 ENU=Purchase Approval];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Regeln fr die Genehmigung von Rechnungen und Gutschriften, sowie die Verarbeitung von Einkaufszuordnungen und šberprfungen, die w„hrend der Buchung durchgefhrt werden sollen.;
+                                 ENU=View or edit rules for approving invoices and credit memos, handling of purchase allocations and checks to perform during posting.];
+                      Promoted=Yes;
+                      Visible=ShowApproval;
+                      PromotedIsBig=Yes;
+                      Image=ApprovalSetup;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 PAGE.RUNMODAL(PAGE::"CDC Setup - Purch. Approval");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 6085600 ;2   ;Action    ;
+                      Name=WebApproval;
+                      CaptionML=[DEU=Web Genehmigungen;
+                                 ENU=Web Approval];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Feldern, die im Continia Web Approval Portal angezeigt werden sollen und andere zugeh”rige Einstellungen.;
+                                 ENU=View or edit fields to show on the Continia Web Approval Portal and other related settings.];
+                      Promoted=Yes;
+                      Visible=ShowApproval;
+                      PromotedIsBig=Yes;
+                      Image=MapSetup;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 PAGE.RUNMODAL(PAGE::"CDC Setup - Web Approval");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 6085577 ;1   ;ActionGroup;
+                      Name=Security Certificate;
+                      CaptionML=[DEU=&Sicherheitszertifikat;
+                                 ENU=&Security Certificate];
+                      Visible=NOT IsSaaS;
+                      Image=Template }
+      { 6085576 ;2   ;Action    ;
+                      Name=ImportSecurityCertificate;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Importieren;
+                                 ENU=Import];
+                      ToolTipML=[DEU=Importiert das Sicherheitszertifikat, das zum Verschlsseln von Informationen in den von der On-Premise OCR verwendeten Konfigurationsdateien verwendet wird.;
+                                 ENU=Import a security certificate used to encrypt information in the OCR configuration files used by the on-premises OCR engine.];
+                      Image=Import;
+                      OnAction=VAR
+                                 TempFile@1000 : TEMPORARY Record 6085614;
+                                 CertExists@6085573 : Boolean;
+                               BEGIN
+                                 CALCFIELDS("Security Certificate");
+                                 CertExists := "Security Certificate".HASVALUE;
+
+                                 IF TempFile.BrowseFile(Text009,'certificate.cer','Certificate File (*.cer)|*.cer') = '' THEN
+                                   EXIT;
+
+                                 IF CertExists THEN
+                                   IF NOT CONFIRM(Text003,FALSE,FIELDCAPTION("Security Certificate")) THEN
+                                     EXIT;
+
+                                 "Security Certificate" := TempFile.Data;
+                                 MODIFY;
+                               END;
+                                }
+      { 6085575 ;2   ;Action    ;
+                      Name=ExportSecurityCertificate;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=E&xportieren;
+                                 ENU=E&xport];
+                      ToolTipML=[DEU=Exportiert das Sicherheitszertifikat, das zum Verschlsseln von Informationen in den von der On-Premise OCR verwendeten Konfigurationsdateien verwendet wird.;
+                                 ENU=Export the security certificate used to encrypt information in the OCR configuration files used by the on-premises OCR engine.];
+                      Image=Export;
+                      OnAction=VAR
+                                 TempFile@1001 : TEMPORARY Record 6085614;
+                               BEGIN
+                                 IF NOT WRITEPERMISSION THEN
+                                   ERROR(Text005,FIELDCAPTION("Security Certificate"));
+
+                                 CALCFIELDS("Security Certificate");
+                                 IF "Security Certificate".HASVALUE THEN BEGIN
+                                   TempFile.Data := "Security Certificate";
+                                   TempFile.Name := 'certificate.cer';
+                                   TempFile.SaveFileWithDialog(Text010,'Certificate File (*.cer)|*.cer');
+                                 END;
+                               END;
+                                }
+      { 6085574 ;2   ;Action    ;
+                      Name=DeleteSecurityCertificate;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=L”schen;
+                                 ENU=Delete];
+                      ToolTipML=[DEU=L”scht das Sicherheitszertifikat, das zum Verschlsseln von Informationen in den von der On-Premise OCR verwendeten Konfigurationsdateien verwendet wird.;
+                                 ENU=Delete the security certificate used to encrypt information in the OCR configuration files used by the on-premises OCR engine.];
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 CALCFIELDS("Security Certificate");
+                                 IF "Security Certificate".HASVALUE THEN
+                                   IF CONFIRM(Text004,FALSE,FIELDCAPTION("Security Certificate")) THEN BEGIN
+                                     CLEAR("Security Certificate");
+                                     CurrPage.SAVERECORD;
+                                   END;
+                               END;
+                                }
+      { 6085587 ;1   ;ActionGroup;
+                      Name=Scan Signature Certificate;
+                      CaptionML=[DEU=Scan Signatur Zertifikat;
+                                 ENU=Scan Signature Certificate];
+                      Visible=ShowScannerSigning }
+      { 6085590 ;2   ;Action    ;
+                      Name=ImportScanSignatureCertificate;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Importieren;
+                                 ENU=Import];
+                      ToolTipML=[DEU=Importiert das Sicherheitszertifikat, das zum Signieren von mit einem lokalen Scanner gescannten Dateien verwendet wird.;
+                                 ENU=Import a security certificate used to sign files scanned with a local scanner.];
+                      Image=Import;
+                      OnAction=VAR
+                                 TempFile@1000 : TEMPORARY Record 6085614;
+                                 CertExists@6085573 : Boolean;
+                               BEGIN
+                                 CALCFIELDS("PDF Signature Certificate");
+                                 CertExists := "PDF Signature Certificate".HASVALUE;
+
+                                 IF TempFile.BrowseFile(Text009,'certificate.pfx','PFX Certificate File (*.pfx)|*.pfx') = '' THEN
+                                   EXIT;
+
+                                 IF CertExists THEN
+                                   IF NOT CONFIRM(Text003,FALSE,FIELDCAPTION("PDF Signature Certificate")) THEN
+                                     EXIT;
+
+                                 "PDF Signature Certificate" := TempFile.Data;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 6085589 ;2   ;Action    ;
+                      Name=ExportScanSignatureCertificate;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=E&xportieren;
+                                 ENU=E&xport];
+                      ToolTipML=[DEU=Exportiert das Sicherheitszertifikat, das zum Signieren von mit einem lokalen Scanner gescannten Dateien verwendet wird.;
+                                 ENU=Export the security certificate used to sign files scanned with a local scanner.];
+                      Image=Export;
+                      OnAction=VAR
+                                 TempFile@6085573 : TEMPORARY Record 6085614;
+                               BEGIN
+                                 IF NOT WRITEPERMISSION THEN
+                                   ERROR(Text005,FIELDCAPTION("PDF Signature Certificate"));
+
+                                 CALCFIELDS("PDF Signature Certificate");
+                                 IF "PDF Signature Certificate".HASVALUE THEN BEGIN
+                                   TempFile.Data := "Security Certificate";
+                                   TempFile.Name := 'certificate.pfx';
+                                   TempFile.SaveFileWithDialog(Text010,'PFX Certificate File (*.pfx)|*.pfx');
+                                 END;
+                               END;
+                                }
+      { 6085588 ;2   ;Action    ;
+                      Name=DeleteScanSignatureCertificate;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=L”schen;
+                                 ENU=Delete];
+                      ToolTipML=[DEU=L”schen das Sicherheitszertifikat, das zum Signieren von mit einem lokalen Scanner gescannten Dateien verwendet wird.;
+                                 ENU=Delete the security certificate used to sign files scanned with a local scanner.];
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 CALCFIELDS("PDF Signature Certificate");
+                                 IF "PDF Signature Certificate".HASVALUE THEN
+                                   IF CONFIRM(Text004,FALSE,FIELDCAPTION("PDF Signature Certificate")) THEN BEGIN
+                                     CLEAR("PDF Signature Certificate");
+                                     CurrPage.SAVERECORD;
+                                   END;
+                               END;
+                                }
+      { 161024074;1  ;ActionGroup;
+                      Name=Functions;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1160040003;2 ;Action    ;
+                      Name=ActivateCompany;
+                      CaptionML=[DEU=Mandant aktivieren;
+                                 ENU=Activate Company];
+                      ToolTipML=[DEU=Aktiviert den aktuellen Mandanten bei Continia Software, was fr die Verwendung von Continia Document Capture erforderlich ist.;
+                                 ENU=Activate the current company with Continia Software, which is required to use Continia Document Capture.];
+                      Promoted=Yes;
+                      Visible=NOT IsSaas;
+                      PromotedIsBig=Yes;
+                      Image=AddToHome;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 ContiniaVersionMgt@6085573 : Codeunit 6192775;
+                                 AboutDC@6085574 : Codeunit 6085589;
+                                 Core@6085575 : Codeunit 6192833;
+                               BEGIN
+                                 IF ContiniaVersionMgt.NavVersion >= 70000 THEN BEGIN
+                                   Core.StartActivationWizard2(AboutDC.ProductCode,TRUE)
+                                 END ELSE
+                                   CODC.ActivateCompany;
+                               END;
+                                }
+      { 161024082;2  ;Action    ;
+                      Name=UpgradeDataToLatestVersion;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Daten auf neueste Version aktualisieren;
+                                 ENU=Upgrade Data to Latest Version];
+                      ToolTipML=[DEU=Aktualisieren Sie w„hrend der Aktualisierung von Continia Document Capture die Daten auf die neueste Version.;
+                                 ENU=Upgrade the data to the latest version during upgrades of Continia Document Capture.];
+                      RunObject=Codeunit 6086100;
+                      Visible=NOT IsApp;
+                      Image=Setup }
+      { 3       ;2   ;Action    ;
+                      Name=ImportContiniaWebClientAddIns;
+                      CaptionML=[DEU=Continia Web Client Add-Ins importieren;
+                                 ENU=Import Continia Web Client Add-Ins];
+                      ToolTipML=[DEU=Der Import der Web Client-Add-Ins ist fr Continia Document Capture erforderlich, um mit dem Dynamics Web Client arbeiten zu k”nnen.;
+                                 ENU=Import the Web Client Add-Ins necessary for Continia Document Capture to work in the Dynamics Web Client.];
+                      Visible=WebClientAddInSupport;
+                      Image=ImportCodes;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 ClientAddInMgt@1000 : Codeunit 6085788;
+                               BEGIN
+                                 IF ClientAddInMgt.ImportWebClientAddIns(TRUE) THEN
+                                   MESSAGE(Text006)
+                               END;
+                                }
+      { 5       ;2   ;Action    ;
+                      Name=ImportClientAddIns;
+                      CaptionML=[DEU=Client Add-ins importieren;
+                                 ENU=Import Client Add-Ins];
+                      ToolTipML=[DEU=Der Import der Client-Add-Ins ist fr Continia Document Capture erforderlich, um im RoleTailored Client arbeiten zu k”nnen.;
+                                 ENU=Import the Client Add-Ins necessary for Continia Document Capture to work in the Dynamics RoleTailored Client.];
+                      Visible=ImportClientAddinsVisible;
+                      Image=ImportCodes;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 IF CODEUNIT.RUN(CODEUNIT::"CDC Client Add-In Management") THEN
+                                   MESSAGE(Text008)
+                               END;
+                                }
+      { 6085615 ;1   ;ActionGroup;
+                      Name=SetupGroup;
+                      CaptionML=[DEU=Einrichtung;
+                                 ENU=Setup] }
+      { 6085614 ;2   ;Action    ;
+                      Name=Assisted Setup Action;
+                      CaptionML=[DEU=Untersttztes Setup;
+                                 ENU=Assisted Setup];
+                      ToolTipML=[DEU=™ffnet die Seite Untersttztes Setup.;
+                                 ENU=Opens the Assisted Setup page.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 OpenAssistedSetup;
+                               END;
+                                }
+      { 6085613 ;2   ;Action    ;
+                      Name=Manual Setup Action;
+                      CaptionML=[DEU=Manuelle Einrichtung;
+                                 ENU=Manual Setup];
+                      ToolTipML=[DEU=™ffnet die Seite Manuelle Einrichtung.;
+                                 ENU=Opens the Manual Setup page.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 OpenManualSetup;
+                               END;
+                                }
+      { 6085603 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 6085606 ;1   ;Action    ;
+                      Name=AboutDocumentCapture;
+                      CaptionML=[DEU=šber Document Capture;
+                                 ENU=About Document Capture];
+                      ToolTipML=[DEU=Details zu Continia Document Capture und der Version anzeigen.;
+                                 ENU=View details about Continia Document Capture and version.];
+                      Image=NewSparkle;
+                      OnAction=VAR
+                                 ModuleLicense@1000 : Codeunit 6086008;
+                               BEGIN
+                                 ModuleLicense.ShowAboutSolution;
+                               END;
+                                }
+      { 6085604 ;1   ;Action    ;
+                      Name=DeleteEmptySetupAction;
+                      CaptionML=[DEU=Leere Einrichtung l”schen;
+                                 ENU=Delete Empty Setup];
+                      ToolTipML=[DEU=Kann verwendet werden, um die Document Capture Einrichtung zu l”schen, wenn bestimmte Bedingungen erfllt sind.;
+                                 ENU=May be used to remove the Document Capture Setup record if specific conditions are met.];
+                      Visible=FALSE;
+                      Enabled=IsApp;
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 DeleteEmptySetup;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;;Container;
+                Name=Content;
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Group  ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 4   ;2   ;Field     ;
+                Name=Document Storage Type OnPrem;
+                ToolTipML=[DEU=Gibt an, wie importierte Dokumente gespeichert werden sollen.;
+                           ENU=Specifies the way to store imported documents.];
+                SourceExpr="Document Storage Type";
+                Visible=NOT IsSaas;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                             EnableFields;
+                           END;
+
+                ImplicitType=Option }
+
+    { 6085612;2;Field     ;
+                Name=Document Storage Type SaaS;
+                ToolTipML=[DEU=Gibt an, wie importierte Dokumente gespeichert werden sollen.;
+                           ENU=Specifies the way to store imported documents.];
+                OptionCaptionML=[DEU=,Datenbank,Azure Blob-Speicher;
+                                 ENU=,Database,Azure Blob Storage];
+                SourceExpr="Document Storage Type";
+                Visible=IsSaas;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                             EnableFields;
+                           END;
+
+                ImplicitType=Option }
+
+    { 6085595;2;Field     ;
+                Name=Use Cloud OCR;
+                ToolTipML=[DEU=Definiert ob die Continia Cloud OCR oder die On-Premise OCR verwendet werden soll.;
+                           ENU=Specifies whether to use the Continia Cloud OCR or OCR on-premises.];
+                SourceExpr="Use Cloud OCR";
+                Visible=NOT IsSaas;
+                OnValidate=BEGIN
+                             IF "Use Cloud OCR" THEN BEGIN
+                               CurrPage.SAVERECORD;
+                               ExportDocumentCategories;
+                             END;
+
+                             CurrPage.UPDATE(TRUE);
+                             EnableFields;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1160040004;2;Field  ;
+                Name=Cloud OCR Cache Timeout;
+                ToolTipML=[DEU=Gibt das max. Zeitlimit fr die Cloud-OCR an.;
+                           ENU=Specifies the timeout for Cloud OCR.];
+                SourceExpr="Cloud OCR Cache Timeout";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 6085591;2;Field     ;
+                CaptionML=[DEU=Lokalen Scanner aktivieren;
+                           ENU=Enable Local Scanner];
+                ToolTipML=[DEU=Gibt an, ob Sie einen lokalen Scanner verwenden, der an den Computer angeschlossen ist.;
+                           ENU=Specifies whether you will be using a local scanner connected to the computer.];
+                SourceExpr=EnableLocalScanner;
+                OnValidate=BEGIN
+                             IF EnableLocalScanner THEN
+                               VALIDATE("Scanner Driver Type","Scanner Driver Type"::Twain)
+                             ELSE
+                               VALIDATE("Scanner Driver Type","Scanner Driver Type"::None)
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Standard UI-Elemente auf Seiten fr Bereich Einkauf angezeigt werden, auf denen die Document Capture Drag-and-Drop-Infobox hinzugefgt wurde. Verwenden Sie diese Einstellung, um die Aktion "Anh„nge" und die Infobox "Eingehende Dokumente" immer anzuzeigen.;
+                           ENU=Specifies if the standard UI elements are shown on purchase pages where the Document Capture drag and drop FactBox has been added. Use this setting to always display the Attachments action and Incoming Documents FactBox.];
+                SourceExpr="Show Std. Purch. UI Elements";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 6085605;2;Group     ;
+                Name=ActivationStatus;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=NOT IsSaaS;
+                GroupType=Group }
+
+    { 6085597;3;Field     ;
+                Name=Activation Status;
+                CaptionML=[DEU=Aktivierungsstatus;
+                           ENU=Activation Status];
+                ToolTipML=[DEU=Gibt den aktuellen Aktivierungsstatus an.;
+                           ENU=Specifies the current activation status.];
+                SourceExpr=GetActivationStatus;
+                OnDrillDown=BEGIN
+                              GetActivationStatusMsg;
+                            END;
+                             }
+
+    { 2   ;2   ;Field     ;
+                Name=Purch: Amount Valid. on Post.;
+                ToolTipML=[DEU=Gibt an, ob w„hrend der Buchung die Betr„ge geprft werden sollen, um sicherzustellen, dass sie mit den ursprnglichen Betr„gen auf den importierten Dokumenten bereinstimmen.;
+                           ENU=Specifies whether to check amounts when posting purchase documents to ensure they match the original amounts on imported documents.];
+                SourceExpr="Purch: Amount Valid. on Post.";
+                ImplicitType=Option }
+
+    { 6085581;2;Group     ;
+                Name=OnPremiseOCRStorage;
+                CaptionML=[DEU=On-Premise OCR Datei Speicher;
+                           ENU=On-premises OCR Storage];
+                Visible=LocalOCREnabled;
+                GroupType=Group }
+
+    { 6085594;3;Field     ;
+                Name=PDF File Path for OCR;
+                ToolTipML=[DEU=Gibt das Verzeichnis an, das PDF-Dokumente enth„lt, die auf die OCR-Verarbeitung warten. Dokumente werden in diesem Verzeichnis gespeichert, wenn sie von konfigurierten E-Mail-Konten heruntergeladen wurden. Sie k”nnen PDF-Dateien direkt in diesem Verzeichnis ablegen, damit diese durch die OCR-Verarbeitung laufen.;
+                           ENU=Specifies the directory that contains PDF documents waiting for OCR processing. Documents are stored in this directory when downloaded from configured email accounts. You can put PDF files directly in this directory for them to be OCR processed.];
+                SourceExpr="PDF File Path for OCR";
+                ImplicitType=Text200 }
+
+    { 6085593;3;Field     ;
+                Name=File Path for OCR-proc. files;
+                ToolTipML=[DEU=Gibt das Verzeichnis an, im dem die OCR verarbeiteten Dateien gespeichert werden, bis sie importiert werden.;
+                           ENU=Specifies the directory that contains OCR-processed files until imported.];
+                SourceExpr="File Path for OCR-proc. files";
+                ImplicitType=Text200 }
+
+    { 6086200;2;Field     ;
+                Name=XML File Path;
+                ToolTipML=[DEU=Gibt das Verzeichnis an, das XML-Dateien enth„lt, die auf den Import warten.;
+                           ENU=Specifies the directory that contains XML files waiting to be imported.];
+                SourceExpr="XML File Path";
+                Visible=NOT IsSaaS;
+                ImplicitType=Text200 }
+
+    { 6085596;2;Group     ;
+                Name=Archive File Storage;
+                CaptionML=[DEU=Archiv Datei Speicher;
+                           ENU=Archive File Storage];
+                Visible=DocumentStorageEditable;
+                GroupType=Group }
+
+    { 8   ;3   ;Field     ;
+                Name=Archive File Path;
+                ToolTipML=[DEU=Gibt das Archivverzeichnis an, das alle Dateien enth„lt, die importiert wurden.;
+                           ENU=Specifies the archive directory containing all files related to imported documents.];
+                SourceExpr="Archive File Path";
+                ImplicitType=Text200 }
+
+    { 161024015;3;Field   ;
+                Name=Company Code in Archive;
+                CaptionML=[DEU=- Mandantencode einschlieáen;
+                           ENU=- Include Company Code];
+                ToolTipML=[DEU=Mandantencode in Archivpfaden einbeziehen;
+                           ENU=Include Company Code in Archive paths];
+                SourceExpr="Company Code in Archive";
+                ImplicitType=Boolean }
+
+    { 1   ;3   ;Field     ;
+                Name=Category Code in Archive;
+                CaptionML=[DEU=- Belegkategoriencode einschlieáen;
+                           ENU=- Include Category Code];
+                ToolTipML=[DEU=Kategorie in Archivpfad integrieren;
+                           ENU=Include Category Code in Archive paths];
+                SourceExpr="Category Code in Archive";
+                ImplicitType=Boolean }
+
+    { 6   ;3   ;Field     ;
+                Name=Miscellaneous File Path;
+                ToolTipML=[DEU=Gibt das Verzeichnis an, das die via Drag & Drop-Funktion importierten Dateien enth„lt.;
+                           ENU=Specifies the directory containing files imported by using the drag and drop functionality.];
+                SourceExpr="Miscellaneous File Path";
+                ImplicitType=Text200 }
+
+    { 6085598;3;Field     ;
+                Name=Disk File Directory Structure;
+                ToolTipML=[DEU=Gibt die Verzeichnisstruktur an, die beim Archivieren von Dateien verwendet werden soll. Wenn Sie diese Einstellung „ndern, verschiebt Document Capture die vorhandenen Dateien in die neue ausgew„hlte Struktur.;
+                           ENU=Specifies the directory structure to use when storing files related to imported documents. If you change this setting, Document Capture moves the existing files to the new structure chosen.];
+                SourceExpr="Disk File Directory Structure";
+                ImplicitType=Option }
+
+    { 6085578;3;Field     ;
+                Name=Unidentified Company File Path;
+                ToolTipML=[DEU=Gibt das Verzeichnis an, in dem Document Capture vorbergehend alle Dateien speichert, die mit einem Dokument verbunden sind, das keinem Mandanten zugewiesen werden konnte. Sobald ein Dokument in den richtigen Mandanten verschoben wurde, werden die Dateien ebenfalls verschoben.;
+                           ENU=Specifies the directory where Document Capture temporarily stores all files related to a document with an unidentified company. Once a document is moved to the correct company the files will be moved as well.];
+                SourceExpr="Unidentified Company File Path";
+                Editable=UICDocumentPathEditable;
+                ImplicitType=Text200 }
+
+    { 6085607;2;Group     ;
+                CaptionML=[DEU=Azure Blob-Speicher;
+                           ENU=Azure Blob Storage];
+                Visible=AzureBlobEnabled;
+                GroupType=Group }
+
+    { 6085609;3;Field     ;
+                SourceExpr="Azure Storage Account Name";
+                Editable=AzureStorageEditable;
+                OnAssistEdit=VAR
+                               xDCSetup@6085573 : Record 6085573;
+                             BEGIN
+                               xDCSetup := xRec;
+                               IF UpdateStorageSettings THEN
+                                 StorageMigrationMgt.MoveDocFilesToNewStorageSetup(Rec,xDCSetup,'');
+                             END;
+
+                ImplicitType=Text50 }
+
+    { 6085610;3;Field     ;
+                ExtendedDatatype=Masked;
+                SourceExpr="Azure Storage Account Key";
+                Editable=AzureStorageEditable;
+                ImplicitType=Text100 }
+
+    { 6085611;3;Field     ;
+                SourceExpr="Azure Blob Container Name";
+                ImplicitType=Text50 }
+
+    { 6085602;2;Group     ;
+                Name=UseUICDocumentsGroup;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=AdvCaptureModuleEnabled;
+                GroupType=Group }
+
+    { 1160040012;3;Field  ;
+                Name=Use UIC Documents;
+                ToolTipML=[DEU=Gibt an, ob Dokumente, die keinem der Mandanten Suchtexte entsprechen, in die Liste der nicht identifizierten Mandanten verschoben werden sollen, anstatt in den aktuellen Mandanten importiert zu werden.;
+                           ENU=Specifies whether to have documents that do not match any of the company identification texts, moved to the list of unidentified company documents, instead of imported into the current company.];
+                SourceExpr="Use UIC Documents";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                             EnableFields;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 6085579;2;Group     ;
+                Name=PurchaseApprovalGroup;
+                CaptionML=[DEU=Einkaufsgenehmigung;
+                           ENU=Purchase Approval];
+                Visible=ShowApproval;
+                GroupType=Group }
+
+    { 6085573;3;Field     ;
+                Name=PAStatus;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                ToolTipML=[DEU=Gibt den Status der Einrichtung fr Einkaufsgenehmigungen an. Klicken Sie auf die Statusbeschreibung, um die Einrichtungskarte fr die Einkaufsgenehmigungen zu ”ffnen.;
+                           ENU=Specifies the status of the purchase approval setup. Click the status description to open the purchase approval setup screen.];
+                SourceExpr=GetApprovalStatusText;
+                Importance=Promoted;
+                OnDrillDown=BEGIN
+                              PAGE.RUNMODAL(PAGE::"CDC Setup - Purch. Approval");
+                              CurrPage.UPDATE(FALSE);
+                            END;
+                             }
+
+    { 6085586;3;Field     ;
+                Name=WebApprovalStatus;
+                CaptionML=[DEU=Continia Web Genehmigungen;
+                           ENU=Continia Web Approval];
+                ToolTipML=[DEU=Gibt den Status der Einrichtung der Web Genehmigung an. Klicken Sie auf die Statusbeschreibung, um die Einrichtungskarte fr die Web Genehmigung zu ”ffnen.;
+                           ENU=Specifies the status of the current web approval setup. Click the status description to open the web approval setup screen.];
+                SourceExpr=GetWebApprovalStatus;
+                OnDrillDown=BEGIN
+                              PAGE.RUNMODAL(PAGE::"CDC Setup - Web Approval");
+                              CurrPage.UPDATE(FALSE);
+                            END;
+                             }
+
+    { 6085608;2;Group     ;
+                Name=LCY;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=LCYVisible;
+                GroupType=Group }
+
+    { 1000000008;3;Field  ;
+                Name=Fill-out LCY;
+                ToolTipML=[DEU=Gibt an, ob bei der Registrierung von Dokumenten der Mandanten W„hrungscode den Einkaufsbelegen zugewiesen werden soll. Sie mssen dies aktivieren, wenn Sie den Mandanten W„hrungscode anstelle eines leeren W„hrungscodes auf Einkaufsbelegen verwenden wollen.;
+                           ENU=Specifies whether to assign the local currency code to purchase documents created when registering documents. You need to enable this if you have created, and are using, the local currency code on purchase documents instead of blank currency as most do.];
+                SourceExpr="Fill-out LCY";
+                ImplicitType=Boolean }
+
+    { 6085585;2;Group     ;
+                Name=Scanning;
+                CaptionML=[DEU=Lokale Scanner-Einstellungen;
+                           ENU=Local Scanner Settings];
+                Visible=EnableLocalScanner;
+                GroupType=Group }
+
+    { 6085583;3;Field     ;
+                Name=Scanner Driver Type;
+                CaptionML=[DEU=Treiber;
+                           ENU=Driver Type];
+                SourceExpr="Scanner Driver Type";
+                ImplicitType=Option }
+
+    { 6085592;3;Group     ;
+                Name=ScannerSigningSettings;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=ShowScannerSigning;
+                GroupType=Group }
+
+    { 6085584;4;Field     ;
+                Name=Sign Scanned Documents;
+                ToolTipML=[DEU=Gibt an, ob Dokumente beim Scannen mit einem lokalen Desktopscanner signiert werden sollen.;
+                           ENU=Specifies whether to sign documents during scanning with a local desktop scanner.];
+                SourceExpr="Sign Scanned Documents";
+                ImplicitType=Boolean }
+
+    { 6085582;4;Field     ;
+                Name=Control6085585;
+                CaptionML=[DEU=Zertifikat importiert;
+                           ENU=Certificate imported];
+                ToolTipML=[DEU=Gibt das Zertifikat an, das zum Signieren gescannter Dokumente verwendet wird.;
+                           ENU=Specifies the certificate used to sign scanned document.];
+                SourceExpr="PDF Signature Certificate".HASVALUE;
+                CaptionClass=FIELDCAPTION("PDF Signature Certificate");
+                Editable=FALSE }
+
+    { 6085580;4;Field     ;
+                Name=PDF Signature Cert. Password;
+                ExtendedDatatype=Masked;
+                ToolTipML=[DEU=Gibt das Kennwort fr das Zertifikat an, das fr die Signierung gescannter Dokumente verwendet wird.;
+                           ENU=Specifies the password for the certificate used to use sign scanned documents.];
+                SourceExpr="PDF Signature Cert. Password";
+                ImplicitType=Text30 }
+
+    { 1000000005;1;Group  ;
+                Name=Numbering;
+                CaptionML=[DEU=Nummerierung;
+                           ENU=Numbering];
+                GroupType=Group }
+
+    { 1000000003;2;Field  ;
+                Name=Document Nos.;
+                ToolTipML=[DEU=Gibt den Code fr die Nummernserie an, die bei der Zuweisung von importierten Dokumenten verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to imported documents.];
+                SourceExpr="Document Nos.";
+                ImplicitType=Code20 }
+
+    { 1000000002;2;Field  ;
+                Name=Template Nos.;
+                ToolTipML=[DEU=Gibt den Code fr die Nummernserie an, die bei der Zuweisung von Vorlagen-Nummern verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to templates.];
+                SourceExpr="Template Nos.";
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+    VAR
+      CODC@6085576 : Codeunit 6085617;
+      Text003@6085575 : TextConst 'DEU=Wollen Sie die bestehende %1 ersetzen?;ENU=Do you want to replace the existing %1?';
+      Text004@6085574 : TextConst 'DEU=Wollen Sie die bestehende %1 l”schen?;ENU=Do you want to delete the %1?';
+      Text005@6085573 : TextConst 'DEU=Sie sind nicht berechtigt, die %1 zu exportieren.;ENU=You are not allowed to export the %1.';
+      Text006@6085579 : TextConst 'DEU=Continia Web Client Add-Ins wurde erfolgreich importiert.;ENU=Continia Web Client Add-Ins was successfully imported.';
+      LocalizationMgt@1002 : Codeunit 6192827;
+      ContiniaOnlineLicenseMgt@6085596 : Codeunit 6192773;
+      AppMgt@6085602 : Codeunit 6085664;
+      SaaSMgt@6085582 : Codeunit 6085672;
+      AzureBlobEnabled@6085584 : Boolean INDATASET;
+      AzureStorageEditable@6085607 : Boolean INDATASET;
+      LocalOCREnabled@6085577 : Boolean INDATASET;
+      WebClientAddInSupport@6085587 : Boolean INDATASET;
+      ImportClientAddinsVisible@6085580 : Boolean INDATASET;
+      DocumentStorageEditable@6085588 : Boolean INDATASET;
+      Text008@6085578 : TextConst 'DEU=Client Add-Ins wurde erfolgreich importiert.;ENU=Client Add-Ins was successfully imported.';
+      LCYVisible@6085581 : Boolean INDATASET;
+      Text009@6085585 : TextConst 'DEU=Importieren;ENU=Import';
+      Text010@6085586 : TextConst 'DEU=Export;ENU=Export';
+      OCREngine@6085583 : 'On-Premise,Cloud';
+      EnabledForInvTxt@6085590 : TextConst 'DEU=Fr Rechnungen aktiviert;ENU=Enabled for Invoices';
+      EnabledForCrMemoTxt@6085591 : TextConst 'DEU=Fr Gutschriften aktiviert;ENU=Enabled for Credit Memos';
+      EnabledForInvCrMemoTxt@6085592 : TextConst 'DEU=Fr Rechnungen und Gutschriften aktiviert;ENU=Enabled for Invoices and Credit Memos';
+      NotEanbledTxt@6085593 : TextConst 'DEU=Nicht konfiguriert;ENU=Not configured';
+      EnabledTxt@6085594 : TextConst 'DEU=Aktiviert;ENU=Enabled';
+      EnableLocalScanner@6085595 : Boolean INDATASET;
+      ShowScannerSigning@6085589 : Boolean INDATASET;
+      NeverActivatedTxt@6085597 : TextConst 'DEU=Nie aktiviert;ENU=Never activated';
+      NeedReactivationTxt@6085598 : TextConst 'DEU=Reaktivierung ben”tigt;ENU=Needs reactivation';
+      ActivatedTxt@6085599 : TextConst 'DEU=Aktiviert;ENU=Activated';
+      PendingOfflineActivationTxt@6085600 : TextConst 'DEU=Ausstehende Offlineaktivierung;ENU=Pending offline activation';
+      IsSaaS@6085601 : Boolean INDATASET;
+      IsApp@6085603 : Boolean INDATASET;
+      ShowApproval@6085604 : Boolean INDATASET;
+      AdvCaptureModuleEnabled@6085605 : Boolean INDATASET;
+      UICDocumentPathEditable@1003 : Boolean INDATASET;
+      ModuleLicense@1000 : Codeunit 6086008;
+      DeleteEmpySetupQst@6085606 : TextConst 'DEU=M”chten Sie %1 l”schen?\Diese Funktion ist nur zur Ausfhrung vorgesehen, wenn Document Capture als Erweiterung genutzt wird und versehentlich ein Datensatz in %1 angelegt wurde.;ENU=Do you want to delete %1?\This function is only intended to be used when running Document Capture as an Extension and accidentally have created a record in %1.';
+      UserMustBeAssignedSuperErr@1001 : TextConst 'DEU=Sie mssen die Rolle %1 zugewiesen haben, um diese Funktion verwenden zu k”nnen.;ENU=You must have the %1 role assigned to use this function.';
+      StorageMigrationMgt@1004 : Codeunit 6085840;
+
+    PROCEDURE EnableFields@1160040000();
+    VAR
+      ModuleLicense@6085576 : Codeunit 6086008;
+      ContiniaVersionMgt@6085573 : Codeunit 6192775;
+      COMgt@6085577 : Codeunit 6192772;
+      Document@6085578 : Record 6085590;
+      GLSetup@6085574 : Record 98;
+      Currency@6085575 : Record 4;
+    BEGIN
+      DocumentStorageEditable := ("Document Storage Type" = "Document Storage Type"::"File System") AND NOT IsSaaS;
+      AzureStorageEditable := Document.ISEMPTY;
+      LocalOCREnabled := NOT "Use Cloud OCR";
+      WebClientAddInSupport := ((ContiniaVersionMgt.NavVersion >= 90000) AND NOT IsApp);
+      ImportClientAddinsVisible := ((ContiniaVersionMgt.NavVersion >= 100000) AND NOT IsApp);
+      EnableLocalScanner := "Scanner Driver Type" <> "Scanner Driver Type"::None;
+      ShowScannerSigning := (LocalizationMgt.Localization = 'ES');
+      AzureBlobEnabled := ("Document Storage Type" = "Document Storage Type"::"Azure Blob Storage");
+      IF "Fill-out LCY" THEN
+        LCYVisible := TRUE
+      ELSE BEGIN
+        GLSetup.GET;
+        IF GLSetup."LCY Code" <> '' THEN
+          LCYVisible := Currency.GET(GLSetup."LCY Code");
+      END;
+      ShowApproval := ModuleLicense.IsApprovalActivated(FALSE);
+      AdvCaptureModuleEnabled := ModuleLicense.IsAdvCaptureActivated(FALSE);
+      UICDocumentPathEditable := "Use UIC Documents";
+    END;
+
+    PROCEDURE GetApprovalStatusText@6085589() : Text[1024];
+    VAR
+      PurchHeader@6085573 : Record 38;
+      DCApprovalsBridge@6085574 : Codeunit 6085790;
+    BEGIN
+      CASE TRUE OF
+        DCApprovalsBridge.IsPurchApprovalEnabledDocType(PurchHeader."Document Type"::Invoice) AND
+          DCApprovalsBridge.IsPurchApprovalEnabledDocType(PurchHeader."Document Type"::"Credit Memo"):
+            EXIT(EnabledForInvCrMemoTxt);
+        DCApprovalsBridge.IsPurchApprovalEnabledDocType(PurchHeader."Document Type"::Invoice):
+          EXIT(EnabledForInvTxt);
+        DCApprovalsBridge.IsPurchApprovalEnabledDocType(PurchHeader."Document Type"::"Credit Memo"):
+          EXIT(EnabledForCrMemoTxt);
+        ELSE
+          EXIT(NotEanbledTxt);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetWebApprovalStatus@6085573() : Text[1024];
+    VAR
+      ContiniaCompanySetup@6085573 : Record 6192773;
+      ContiniaWebPortal@6085574 : Record 6192774;
+    BEGIN
+      IF ContiniaCompanySetup.GET AND ContiniaWebPortal.GET(ContiniaCompanySetup."Web Portal Code") THEN
+        EXIT(EnabledTxt)
+      ELSE
+        EXIT(NotEanbledTxt);
+    END;
+
+    LOCAL PROCEDURE GetActivationStatus@6085576() : Text[30];
+    VAR
+      AboutDC@6085573 : Codeunit 6085589;
+    BEGIN
+      EXIT(ContiniaOnlineLicenseMgt.GetActivationStatusText(AboutDC.ProductCode));
+    END;
+
+    LOCAL PROCEDURE GetActivationStatusMsg@6085574();
+    VAR
+      ContiniaOnlineLicenseMgt@6085576 : Codeunit 6192773;
+      AboutDC@6085574 : Codeunit 6085589;
+    BEGIN
+      ContiniaOnlineLicenseMgt.GetActivationMsg(AboutDC.ProductCode,TRUE);
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE DeleteEmptySetup@6085600();
+    VAR
+      DocCaptureRoleMgt@6085601 : Codeunit 6086005;
+      CorePermissionMgt@1000 : Codeunit 6192838;
+      AboutDC@6085600 : Codeunit 6085589;
+    BEGIN
+      IF (("Document Nos." = '') AND (NOT "Use Cloud OCR") AND NOT ContiniaOnlineLicenseMgt.IsActive(AboutDC.ProductCode,FALSE) AND
+        ("PDF File Path for OCR" = '') AND ("Document Storage Type" = "Document Storage Type"::"File System"))
+      THEN BEGIN
+        IF NOT CorePermissionMgt.IsCurrentUserAssignedRole(DocCaptureRoleMgt.GetDCSuperPermissionSetName) THEN
+          ERROR(UserMustBeAssignedSuperErr,DocCaptureRoleMgt.GetDCSuperPermissionSetName);
+
+        IF CONFIRM(STRSUBSTNO(DeleteEmpySetupQst,TABLECAPTION)) THEN BEGIN
+          DELETE;
+          CurrPage.UPDATE(FALSE);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE OpenAssistedSetup@6085575();
+    VAR
+      CoreAssistSetupHandler@6085573 : Codeunit 6086024;
+      AggAssistSetupSubscr@6085574 : Codeunit 6085870;
+    BEGIN
+      CoreAssistSetupHandler.OpenAssistedSetupPage;
+    END;
+
+    LOCAL PROCEDURE OpenManualSetup@6085577();
+    VAR
+      CoreAssistSetupHandler@6085573 : Codeunit 6086024;
+    BEGIN
+      CoreAssistSetupHandler.OpenManualSetup;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

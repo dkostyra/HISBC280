@@ -1,0 +1,151 @@
+OBJECT Report 50600 Create Job Forecast Batch
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erzeuge Projektforecast Stapel;
+               ENU=Create Job Forecast Batch];
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   JobsSetup.GET;
+                   OrderValueLowerLimit := JobsSetup."Def. Job Value Forecast Filter";
+                 END;
+
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               DataItemTableView=WHERE(Status=CONST(Open));
+               OnPreDataItem=BEGIN
+                               FirstNo := '';
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  JobForecastHeaderLoc@50001 : Record 5026100;
+                                  PSAJobPSPHeaderLoc@50000 : Record 5026266;
+                                BEGIN
+                                  IF CheckForOpenForecast THEN BEGIN
+                                    JobForecastHeaderLoc.RESET;
+                                    JobForecastHeaderLoc.SETRANGE("Job No.","No.");
+                                    IF JobForecastHeaderLoc.FINDLAST THEN BEGIN
+                                      IF JobForecastHeaderLoc."Forecast Status" = JobForecastHeaderLoc."Forecast Status"::Open THEN BEGIN
+                                        CurrReport.SKIP;
+                                      END;
+                                    END;
+                                  END;
+                                  IF JobStatisticMgt.CalcOrderValueLCY(Job,2{Both},'') < OrderValueLowerLimit THEN BEGIN
+                                    CurrReport.SKIP;
+                                  END;
+
+                                  PSAJobPSPHeaderLoc.RESET;
+                                  PSAJobPSPHeaderLoc.SETRANGE("Job No.","No.");
+                                  PSAJobPSPHeaderLoc.SETRANGE(Active,TRUE);
+                                  IF PSAJobPSPHeaderLoc.ISEMPTY THEN BEGIN
+                                    EXIT;
+                                  END;
+
+                                  JobForecastHeader.INIT;
+                                  JobForecastHeader."No." := '';
+                                  JobForecastHeader.VALIDATE("Job No.","No.");
+                                  JobForecastHeader."FC Description" := IndividualFCDescription;
+                                  JobForecastHeader.INSERT(TRUE);
+
+                                  IF FirstNo = '' THEN BEGIN
+                                    FirstNo := JobForecastHeader."No.";
+                                  END;
+
+                                  CLEAR(JobForecastFunctions);
+                                  JobForecastFunctions.CreateForecast(JobForecastHeader);
+                                END;
+
+               OnPostDataItem=BEGIN
+                                IF FirstNo <> '' THEN BEGIN
+                                  IF JobForecastHeader."No." <> FirstNo THEN BEGIN
+                                    MESSAGE(SucessMsg,FirstNo,JobForecastHeader."No.");
+                                  END ELSE BEGIN
+                                    MESSAGE(SucessSingleMsg,FirstNo);
+                                  END;
+                                END;
+                              END;
+
+               ReqFilterFields=No.,Responsibility Center,Person Responsible }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      SaveValues=Yes;
+      OnOpenPage=BEGIN
+                   OrderValueLowerLimit := JobsSetup."Def. Job Value Forecast Filter";
+                   CheckForOpenForecast := TRUE;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 50000;   ;Container ;
+                  ContainerType=ContentArea }
+
+      { 50001;1  ;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 50002;2  ;Field     ;
+                  CaptionML=[DEU=Mindestauftragssumme;
+                             ENU=Minimum Order Value];
+                  SourceExpr=OrderValueLowerLimit;
+                  MinValue=0 }
+
+      { 50003;2  ;Field     ;
+                  CaptionML=[DEU=Vorgabe Forecastbeschreibung;
+                             ENU=Default forecast description];
+                  SourceExpr=IndividualFCDescription }
+
+      { 50004;2  ;Field     ;
+                  CaptionML=[DEU=Offene Forecasts berÅcksichtigen;
+                             ENU=Check for Open Forecast];
+                  SourceExpr=CheckForOpenForecast }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      JobsSetup@50000 : Record 315;
+      JobForecastHeader@50003 : Record 5026100;
+      JobStatisticMgt@50002 : Codeunit 50550;
+      JobForecastFunctions@50004 : Codeunit 5026100;
+      OrderValueLowerLimit@50001 : Decimal;
+      FirstNo@50005 : Code[20];
+      SucessMsg@50006 : TextConst 'DEU=Die Forecasts %1 bis %2 wurden erstellt.;ENU=Forecasts %1 to %2 has been created.';
+      IndividualFCDescription@50007 : Text[50];
+      SucessSingleMsg@50008 : TextConst 'DEU=Der Forecast %1 wurde erstellt.;ENU=Forecast %1 has been created.';
+      CheckForOpenForecast@50009 : Boolean;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-18  stw     154          Created
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

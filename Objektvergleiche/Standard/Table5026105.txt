@@ -1,0 +1,158 @@
+OBJECT Table 5026105 Job with Budget To-do
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.07.19;
+    Time=12:00:00;
+    Version List=PSA14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projekt mit Budgetaufgaben;
+               ENU=Job with Budget To-do];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   OnValidate=BEGIN
+                                                                CALCFIELDS("Job Description");
+                                                              END;
+
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 2   ;   ;Job Budget Name     ;Code10        ;TableRelation="PSA Job Budget Name";
+                                                   CaptionML=[DEU=Projekt Budget Name;
+                                                              ENU=Job Budget Name];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 3   ;   ;Version No.         ;Code20        ;CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 4   ;   ;PSP Line No.        ;Integer       ;CaptionML=[DEU=PSP Zeilennr.;
+                                                              ENU=PSP Line No.];
+                                                   Editable=No }
+    { 5   ;   ;Budget Line No.     ;Integer       ;CaptionML=[DEU=Budgetzeilennr.;
+                                                              ENU=Budget Line No.];
+                                                   Editable=No }
+    { 6   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   Editable=No }
+    { 10  ;   ;To-do No.           ;Code20        ;CaptionML=[DEU=Aufgabennr.;
+                                                              ENU=To-do No.];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 11  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 12  ;   ;Work Package Code   ;Code20        ;TableRelation="Work Package";
+                                                   CaptionML=[DEU=Arbeitspaketcode;
+                                                              ENU=Work Package Code];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 13  ;   ;Level               ;Integer       ;CaptionML=[DEU=Level;
+                                                              ENU=Level];
+                                                   Editable=No }
+    { 14  ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto,Ressourcengruppe;
+                                                                    ENU=Resource,Item,Account (G/L),Group (Resource)];
+                                                   OptionString=Resource,Item,Account (G/L),Group (Resource);
+                                                   Editable=No }
+    { 15  ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(Resource)) Resource
+                                                                 ELSE IF (Type=CONST(Item)) Item
+                                                                 ELSE IF (Type=CONST("Account (G/L)")) "G/L Account" WHERE (Direct in Purchase=CONST(Yes))
+                                                                 ELSE IF (Type=CONST("Group (Resource)")) "Resource Group";
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 16  ;   ;To-do Status        ;Option        ;CaptionML=[DEU=Status Aufgabe;
+                                                              ENU=To-do Status];
+                                                   OptionCaptionML=[DEU=Nicht begonnen,In Bearbeitung,Erledigt,Warten,Zurckgestellt;
+                                                                    ENU=Not Started,In Progress,Completed,Waiting,Postponed];
+                                                   OptionString=Not Started,In Progress,Completed,Waiting,Postponed;
+                                                   Editable=No }
+    { 17  ;   ;Starting Date       ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Starting Date];
+                                                   Editable=No }
+    { 18  ;   ;Ending Date         ;Date          ;CaptionML=[DEU=Enddatum;
+                                                              ENU=Ending Date];
+                                                   Editable=No }
+    { 19  ;   ;PSP Work Status     ;Option        ;CaptionML=[DEU=Arbeitsstatus;
+                                                              ENU=Work Status];
+                                                   OptionCaptionML=[DEU=" ,offen,in Arbeit,zurckgestellt,beendet,abgenommen,storniert";
+                                                                    ENU=" ,open,in progress,on hold,finished,checked,canceled"];
+                                                   OptionString=[ ,open,in progress,on hold,finished,checked,canceled];
+                                                   Editable=No }
+    { 20  ;   ;Job Description     ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Job.Description WHERE (No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektbeschreibung;
+                                                              ENU=Job Description];
+                                                   Editable=No }
+    { 50  ;   ;Budget Qty.         ;Decimal       ;OnValidate=BEGIN
+                                                                CalcDifference;
+                                                              END;
+
+                                                   CaptionML=[DEU=Budgetmenge;
+                                                              ENU=Budget Qty.];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 51  ;   ;Actual Qty.         ;Decimal       ;OnValidate=BEGIN
+                                                                CalcDifference;
+                                                              END;
+
+                                                   CaptionML=[DEU=Istmenge;
+                                                              ENU=Actual Qty.];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 52  ;   ;Difference          ;Decimal       ;CaptionML=[DEU=Abweichung;
+                                                              ENU=Difference];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Job No.,Job Budget Name,Version No.,PSP Line No.,Budget Line No.,Line No.;
+                                                   Clustered=Yes }
+    {    ;Job No.,To-do No.                        }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE CalcDifference@5025850();
+    BEGIN
+      Difference := "Budget Qty." - "Actual Qty.";
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Job with Budget To-do
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2012-03-23  dde  24           created
+      001 2016-02-04  dde  1077         increase field length from Code10 to Code20 for field 12 "Work Package Code"
+      002 2017-06-20  stw  QA           New Fields Job Description and Difference (Calculated)
+                                        Tablerelations deleted, All Fields Editable No
+      003 2019-06-14  dm   2238         Increased field length for fields:
+                                        - Job Description: Text50 -> Text100
+                                        - Description: Text50 -> Text100
+    }
+    END.
+  }
+}
+

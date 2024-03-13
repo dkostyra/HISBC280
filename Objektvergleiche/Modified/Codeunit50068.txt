@@ -1,0 +1,74 @@
+OBJECT Codeunit 50068 Ext. Copy PSP Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5026251,OnAfterCopyPSPLineFieldsOnPSPCopy)]
+    LOCAL PROCEDURE CopyMyFieldsAfterCopyPSPLineFieldsOnPSPCopy@50001(VAR FromPSAJobPSPLineVar@50000 : Record 5026264;VAR ToPSAJobPSPLineVar@50001 : Record 5026264);
+    VAR
+      FromJobLoc@50003 : Record 167;
+      ToJobLoc@50004 : Record 167;
+      WorkPackageLoc@50002 : Record 5026269;
+    BEGIN
+      FromPSAJobPSPLineVar.TESTFIELD("Job No.");
+      ToPSAJobPSPLineVar.TESTFIELD("Job No.");
+
+      IF FromPSAJobPSPLineVar."Job No." <> ToPSAJobPSPLineVar."Job No." THEN BEGIN
+        ToPSAJobPSPLineVar."FC Overhead Level 1 (LCY)" := 0;
+        ToPSAJobPSPLineVar."FC Overhead Level 2 (LCY)" := 0;
+        ToPSAJobPSPLineVar."FC Administration Oh. (LCY)" := 0;
+        ToPSAJobPSPLineVar."FC Sales Overhead (LCY)" := 0;
+        ToPSAJobPSPLineVar."FC Risk Overhead (LCY)" := 0;
+        ToPSAJobPSPLineVar."FC Interest Overhead (LCY)" := 0;
+        ToPSAJobPSPLineVar."FC Total Cost with Oh. (LCY)" := 0;
+        ToPSAJobPSPLineVar."Quantity FC" := 0;
+        ToPSAJobPSPLineVar."Total Cost (LCY) FC" := 0;
+        ToPSAJobPSPLineVar."Total Price (LCY) FC" := 0;
+      END;
+
+      FromJobLoc.GET(FromPSAJobPSPLineVar."Job No.");
+      ToJobLoc.GET(ToPSAJobPSPLineVar."Job No.");
+
+      IF ToJobLoc."Outline Agreement No." <> FromJobLoc."Outline Agreement No." THEN BEGIN
+        IF ToPSAJobPSPLineVar."Outline Agreement Performance" THEN BEGIN
+          ToPSAJobPSPLineVar."Outline Agreement No." := ToJobLoc."Outline Agreement No.";
+        END ELSE BEGIN
+          ToPSAJobPSPLineVar."Outline Agreement No." := '';
+        END;
+      END;
+
+      IF (ToPSAJobPSPLineVar.Type = ToPSAJobPSPLineVar.Type::"Work Package") AND
+         (ToPSAJobPSPLineVar."No." <> '')
+      THEN BEGIN
+        WorkPackageLoc.GET(ToPSAJobPSPLineVar."No.");
+        ToPSAJobPSPLineVar.Addendum := WorkPackageLoc.Addendum;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-09  stw     54           Clear FC Values when copying from another job
+                              39           Refill OutlineAgreement No.
+                              139          Get Addendum from WP
+    }
+    END.
+  }
+}
+

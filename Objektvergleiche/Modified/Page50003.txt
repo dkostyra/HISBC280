@@ -1,0 +1,132 @@
+OBJECT Page 50003 Session Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Anmeldungsprotokoll;
+               ENU=Session Log];
+    SourceTable=Table50003;
+    SourceTableView=SORTING(Company,Date)
+                    ORDER(Ascending);
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1000000007;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000012;1 ;Action    ;
+                      Name=Get recent sessions;
+                      CaptionML=[DEU=Aktuelle Sessions abfragen;
+                                 ENU=Get recent sessions];
+                      RunObject=Report 50015;
+                      Promoted=Yes;
+                      Image=RefreshLines }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Group  ;
+                Name=Group;
+                IndentationColumnName=Identation;
+                IndentationControls=Company;
+                ShowAsTree=Yes;
+                GroupType=Repeater }
+
+    { 1000000002;2;Field  ;
+                SourceExpr=Company;
+                ImplicitType=Text50 }
+
+    { 1000000015;2;Field  ;
+                SourceExpr="Company Code";
+                ImplicitType=Code10 }
+
+    { 1000000003;2;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr="No. Limited User";
+                ImplicitType=Decimal }
+
+    { 1000000004;2;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr="No. Full User";
+                ImplicitType=Decimal }
+
+    { 1000000005;2;Field  ;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 1000000006;2;Field  ;
+                SourceExpr=Time;
+                ImplicitType=Time }
+
+    { 1000000008;2;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr="Avg. Limited User";
+                ImplicitType=Decimal }
+
+    { 1000000009;2;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr="Avg. Full User";
+                ImplicitType=Decimal }
+
+    { 1000000013;2;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr="Max. Limited User";
+                ImplicitType=Decimal }
+
+    { 1000000014;2;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr="Max Full User";
+                ImplicitType=Decimal }
+
+    { 1000000010;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1000000011;1;Part   ;
+                PartType=Chart;
+                ChartPartID=SESSIONLOG }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE CalcAverageSessions@1000000001(pDate@1000000000 : Date;pCompany@1000000004 : Text[10];VAR pFullUser@1000000001 : Integer;VAR pLimUser@1000000002 : Integer);
+    VAR
+      iSessionLog@1000000003 : Record 50003;
+    BEGIN
+      iSessionLog.SETCURRENTKEY(Company,Date);
+      iSessionLog.SETRANGE(Date,pDate);
+      iSessionLog.SETRANGE(Company,pCompany);
+      iSessionLog.CALCSUMS("No. Full User","No. Limited User");
+      IF iSessionLog."No. Full User" <> 0 THEN
+        pFullUser := ROUND(iSessionLog."No. Full User" / iSessionLog.COUNT,1);
+      IF iSessionLog."No. Limited User" <> 0 THEN
+        pLimUser := ROUND(iSessionLog."No. Limited User"/ iSessionLog.COUNT,1);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

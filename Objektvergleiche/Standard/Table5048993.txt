@@ -1,0 +1,49 @@
+OBJECT Table 5048993 UPG ZPE Company Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.07.18;
+    Time=01:00:00;
+    Version List=ZPEUPG11.00.20;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=UPG ZPE Company Information;
+               ENU=UPG ZPE Company Information];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=PrimÑrschlÅssel;
+                                                              ENU=Primary Key] }
+    { 5048777;;Use Click Once      ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Click Once verwenden;
+                                                              ENU=Use Click Once] }
+    { 5048778;;Database Name f. Click Once;Text30 ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datenbankname f. Click Once;
+                                                              ENU=Database Name f. Click Once] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      000 2018-07-26  tme 0433  Create Updatetable for Deleted Fields in Company Information (KT 0434)
+                                Update ZPE11.00.20
+    }
+    END.
+  }
+}
+

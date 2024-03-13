@@ -1,0 +1,55 @@
+OBJECT Table 5026128 UPG PSA Job Budget Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.06.18;
+    Time=12:00:00;
+    Version List=UPG PSA11.00;
+  }
+  PROPERTIES
+  {
+    PasteIsValid=No;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 27  ;   ;Job Budget Name     ;Code10        ;TableRelation="PSA Job Budget Name";
+                                                   CaptionML=[DEU=Projekt Budget Name;
+                                                              ENU=Job Budget Name];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 28  ;   ;Version No.         ;Code20        ;CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 29  ;   ;PSP Line No.        ;Integer       ;CaptionML=[DEU=PSP Zeilennr.;
+                                                              ENU=PSP Line No.];
+                                                   Editable=No }
+    { 30  ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   Editable=No }
+    { 5026300;;LOP No.             ;Code20        ;CaptionML=[DEU=LOP Nr.;
+                                                              ENU=LOP No.];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Job No.,Job Budget Name,Version No.,PSP Line No.,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Job No.,Field605,Field5,Field6,Field8,Field102 }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

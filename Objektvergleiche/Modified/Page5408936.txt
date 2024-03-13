@@ -1,0 +1,64 @@
+OBJECT Page 5408936 ECMBridge Linked Doc
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ECMBridge verkettete Dokumente;
+               ENU=ECMBridge linked documents];
+    SourceTable=Table5408922;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1000000000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1000000002;2;Field  ;
+                SourceExpr=JobNo;
+                ImplicitType=Integer }
+
+    { 1000000003;2;Field  ;
+                SourceExpr=LineNo;
+                ImplicitType=Integer }
+
+    { 1000000004;2;Field  ;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 1000000005;2;Field  ;
+                SourceExpr=ID;
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge ()
+      ------------------------------------------------------------------------------
+      Page for ECMBridge Addin
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create page ...
+    }
+    END.
+  }
+}
+

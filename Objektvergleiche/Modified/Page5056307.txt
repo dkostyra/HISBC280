@@ -1,0 +1,111 @@
+OBJECT Page 5056307 Organization Group List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=21:34:16;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Org.GruppenÅbersicht;
+               ENU=Org.Group List];
+    ApplicationArea=#All;
+    SourceTable=Table5056278;
+    PageType=List;
+    UsageCategory=Lists;
+    CardPageID=Organization Group Card/T;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 IF GcOGrNo <> '' THEN BEGIN
+                   RESET;
+                   SETRANGE("No.",GcOGrNo);
+                   IF FIND('-') THEN;
+                   RESET;
+                 END;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                ImplicitType=Text80 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                ApplicationArea=#All;
+                SourceExpr="Description 2";
+                ImplicitType=Text10 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Von Datum;
+                           ENU=From Date];
+                ApplicationArea=#All;
+                SourceExpr="From Date";
+                ImplicitType=Date }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=To Date];
+                ApplicationArea=#All;
+                SourceExpr="To Date";
+                ImplicitType=Date }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500000 : Codeunit 5056250;
+      GoPermissionType@1000000001 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000000 : Boolean;
+      GcOGrNo@1113500001 : Code[10];
+      TgError999@1000000002 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE Def@2(PcOGrNo@1113500000 : Code[10]);
+    BEGIN
+      GcOGrNo := PcOGrNo;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

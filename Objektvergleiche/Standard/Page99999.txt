@@ -1,0 +1,100 @@
+OBJECT Page 99999 All Fields
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.10.18;
+    Time=01:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    SourceTable=Table2000000041;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5487185;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5487186;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5487187;2;Field     ;
+                SourceExpr=TableNo;
+                ImplicitType=Integer }
+
+    { 5487188;2;Field     ;
+                SourceExpr="No.";
+                ImplicitType=Integer }
+
+    { 5487189;2;Field     ;
+                SourceExpr=TableName;
+                ImplicitType=Text30 }
+
+    { 5487190;2;Field     ;
+                SourceExpr=FieldName;
+                ImplicitType=Text30 }
+
+    { 5487191;2;Field     ;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 5487192;2;Field     ;
+                SourceExpr=Len;
+                ImplicitType=Integer }
+
+    { 5487193;2;Field     ;
+                SourceExpr=Class;
+                ImplicitType=Option }
+
+    { 5487194;2;Field     ;
+                SourceExpr=Enabled;
+                ImplicitType=Boolean }
+
+    { 5487195;2;Field     ;
+                SourceExpr="Type Name";
+                ImplicitType=Text30 }
+
+    { 5487196;2;Field     ;
+                SourceExpr="Field Caption";
+                ImplicitType=Text80 }
+
+    { 5487197;2;Field     ;
+                SourceExpr=RelationTableNo;
+                ImplicitType=Integer }
+
+    { 5487198;2;Field     ;
+                SourceExpr=RelationFieldNo;
+                ImplicitType=Integer }
+
+    { 5487199;2;Field     ;
+                SourceExpr=SQLDataType;
+                ImplicitType=Option }
+
+    { 5487200;2;Field     ;
+                SourceExpr=OptionString;
+                ImplicitType=Text1023 }
+
+    { 5487201;2;Field     ;
+                SourceExpr=ObsoleteState;
+                ImplicitType=Option }
+
+    { 5487202;2;Field     ;
+                SourceExpr=ObsoleteReason;
+                ImplicitType=Text248 }
+
+    { 5487203;2;Field     ;
+                SourceExpr=DataClassification;
+                ImplicitType=Option }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

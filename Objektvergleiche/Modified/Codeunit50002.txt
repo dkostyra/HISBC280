@@ -1,0 +1,212 @@
+OBJECT Codeunit 50002 DC Register Step1
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.02.23;
+    Time=14:42:15;
+    Version List=KVS14.21;
+  }
+  PROPERTIES
+  {
+    TableNo=6085590;
+    OnRun=VAR
+            CDCDocumentLoc@50000 : Record 6085590;
+          BEGIN
+            CDCDocumentLoc.COPY(Rec);
+            ArchiveDocument(CDCDocumentLoc);
+            Rec := CDCDocumentLoc;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DocCantBeArchivedErr@50004 : TextConst 'DEU=Der Beleg %1 kann nicht archiviert werden.\;ENU=The Document %1 cannot be archived.\';
+      ArchiveNotActiveErr@50003 : TextConst 'DEU=Die Archivierung ist nicht aktiv.;ENU=The archiving is not active.';
+      ECMBridgeNotInitializableErr@50002 : TextConst 'DEU=Die ECM-Bridge konnte nicht initialisiert werden.;ENU=The ECM-Bridge could not be initialized.';
+      NoMappingRetrievedErr@50001 : TextConst 'DEU=Es konnte keine Feldzuordnung abgerufen werden.;ENU=No Field Mapping could be retrieved.';
+      NoConnectionCouldBeEstablishedErr@50000 : TextConst 'DEU=Es konnte keine Verbindung zur ECM-Bridge hergestellt werden.;ENU=No Connection to the ECM-Bridge could be established.';
+      ECMBridgeSetup@50005 : Record 5408911;
+      AdvancePlanningEntryPosition@50006 : Text[1024];
+
+    PROCEDURE ArchiveDocument@1140000(VAR DocumentVar@50008 : Record 6085590);
+    VAR
+      PurchHeaderLoc@1140002 : Record 38;
+      FieldmappingHeaderLoc@50006 : Record 5408912;
+      PurchInvHeaderLoc@50005 : Record 122;
+      PurchCrMemoHeaderLoc@50002 : Record 124;
+      CDCDocumentCategoryLoc@50009 : Record 6085575;
+      EcmBridgeLoc@50000 : Codeunit 5408907;
+      ReturnParamLoc@50001 : Text;
+      ArchiveLoc@50003 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.IndexArchivingSilent" RUNONCLIENT;
+      C_NoPurchDocFoundErrLoc@50004 : TextConst 'DEU=FÅr den DC-Beleg %1 wurde weder ein gebuchter noch eine ungebuchter Einkaufsbeleg mit der Nummer %2 gefunden.;ENU=Neither a posted nor an unposted Purchase Document with the No. %2 could be found for the DC-Document %1.';
+      EMailFileNameLoc@50007 : Text;
+    BEGIN
+      PurchHeaderLoc.SETRANGE("No.",DocumentVar."Created Doc. No.");
+      IF DocumentVar."Created Doc. Table No." <> DATABASE::"Purchase Header" THEN
+        EXIT;
+
+      PurchHeaderLoc.SETRANGE("Document Type",DocumentVar."Created Doc. Subtype");
+
+      IF NOT PurchHeaderLoc.FINDFIRST THEN BEGIN
+        IF DocumentVar."Created Doc. Subtype" = PurchHeaderLoc."Document Type"::Invoice THEN BEGIN
+          PurchInvHeaderLoc.SETRANGE("Pre-Assigned No.",DocumentVar."Created Doc. No.");
+          IF NOT PurchInvHeaderLoc.FINDFIRST THEN
+            ERROR(C_NoPurchDocFoundErrLoc,DocumentVar."No.",DocumentVar."Created Doc. No.");
+        END ELSE BEGIN
+          PurchCrMemoHeaderLoc.SETRANGE("Pre-Assigned No.",DocumentVar."Created Doc. No.");
+          IF NOT PurchCrMemoHeaderLoc.FINDFIRST THEN
+            ERROR(C_NoPurchDocFoundErrLoc,DocumentVar."No.",DocumentVar."Created Doc. No.");
+        END;
+      END;
+
+      //Archive Document
+      IF NOT EcmBridgeLoc.ArchivingActive THEN BEGIN
+        ERROR(DocCantBeArchivedErr + ArchiveNotActiveErr,DocumentVar."No.");
+      END;
+      IF EcmBridgeLoc.InitECMBridge = '' THEN BEGIN
+        ERROR(DocCantBeArchivedErr + ECMBridgeNotInitializableErr,DocumentVar."No.");
+      END;
+
+      CASE TRUE OF
+        PurchInvHeaderLoc."No." <> '':
+          BEGIN
+            ReturnParamLoc := EcmBridgeLoc.PerformDefaultMapping(0, PurchInvHeaderLoc.TABLENAME, PurchInvHeaderLoc.GETPOSITION(FALSE));
+          END;
+        PurchCrMemoHeaderLoc."No." <> '':
+          BEGIN
+            ReturnParamLoc := EcmBridgeLoc.PerformDefaultMapping(0, PurchCrMemoHeaderLoc.TABLENAME, PurchCrMemoHeaderLoc.GETPOSITION(FALSE));
+          END;
+        ELSE
+          BEGIN
+            CDCDocumentCategoryLoc.GET(DocumentVar."Document Category Code");
+            IF CDCDocumentCategoryLoc."Fieldmapping for ECM" <> 0 THEN BEGIN
+              ReturnParamLoc := EcmBridgeLoc.PerformMapping(0,PurchHeaderLoc.TABLENAME,PurchHeaderLoc.GETPOSITION(FALSE),CDCDocumentCategoryLoc."Fieldmapping for ECM");
+            END ELSE
+              ReturnParamLoc := EcmBridgeLoc.PerformDefaultMapping(0, PurchHeaderLoc.TABLENAME, PurchHeaderLoc.GETPOSITION(FALSE));
+          END;
+      END;
+
+      IF ReturnParamLoc = '' THEN
+        ERROR(DocCantBeArchivedErr + NoMappingRetrievedErr,DocumentVar."No.");
+
+      ArchiveLoc := ArchiveLoc.IndexArchivingSilent(EcmBridgeLoc.GetClientSession);
+      IF NOT ArchiveLoc.IsConnected THEN BEGIN
+        ERROR(DocCantBeArchivedErr + NoConnectionCouldBeEstablishedErr,DocumentVar."No.");
+      END;
+
+      ArchiveLoc.SetFieldValues(ReturnParamLoc);
+      ArchiveLoc.AddFile(DocumentVar.GetPdfFileName);
+
+      // Archive E-Mail to same DMS-File as the related pdf
+      IF DocumentVar.HasEmailFile THEN BEGIN
+        EMailFileNameLoc := DocumentVar.GetEMailFileName;
+        IF EMailFileNameLoc <> '' THEN BEGIN
+          ArchiveLoc.AddFile(EMailFileNameLoc);
+        END;
+      END;
+      ArchiveLoc.Save;
+
+      // start KVS001.kha
+      IF MustCreateDuplicate(PurchHeaderLoc) THEN BEGIN
+        CreateDuplicate(PurchHeaderLoc,DocumentVar.GetPdfFileName,EMailFileNameLoc);
+      END;
+      // stop KVS001.kha
+    END;
+
+    LOCAL PROCEDURE MustCreateDuplicate@50002(PurchaseHeaderLoc@50004 : Record 38) : Boolean;
+    VAR
+      RecRefLoc@50000 : RecordRef;
+      FieldRefLoc@50002 : FieldRef;
+      DocNoLoc@50003 : Code[20];
+      PurchaseLineLoc@50001 : Record 39;
+      AdvancePlanningEntryLoc@50005 : Record 67420;
+    BEGIN
+      ECMBridgeSetup.GET;
+      IF ECMBridgeSetup.FieldMapAdvPlanInvoice = 0 THEN
+        EXIT(FALSE);
+      DocNoLoc := PurchaseHeaderLoc."No.";
+      PurchaseLineLoc.SETRANGE("Document No.",DocNoLoc);
+      IF PurchaseLineLoc.FINDSET(FALSE) THEN REPEAT
+        BEGIN
+          IF (PurchaseLineLoc."Job No." <> '') AND (PurchaseLineLoc."Work Package Code" <> '') THEN BEGIN
+            AdvancePlanningEntryLoc.SETRANGE("Source No.",PurchaseLineLoc."Job No.");
+            AdvancePlanningEntryLoc.SETRANGE("Work Package Code",PurchaseLineLoc."Work Package Code");
+            IF AdvancePlanningEntryLoc.FINDFIRST() THEN BEGIN
+              AdvancePlanningEntryPosition := AdvancePlanningEntryLoc.GETPOSITION();
+              EXIT(TRUE);
+            END;
+          END;
+        END;
+      UNTIL PurchaseLineLoc.NEXT = 0;
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateDuplicate@50006(PurchaseHeaderLoc@50014 : Record 38;PdfFileName@50017 : Text[256];EmailFileName@50018 : Text[256]);
+    VAR
+      RecRefLoc@50004 : RecordRef;
+      FieldRefLoc@50003 : FieldRef;
+      DocNoLoc@50002 : Code[20];
+      PurchaseLineLoc@50001 : Record 123;
+      AdvancePlanningEntryLoc@50000 : Record 67420;
+      FieldMapNoLoc@50005 : Integer;
+      ParametersLoc@50006 : Text;
+      SessionManagementLoc@50007 : Codeunit 5408912;
+      IndexArchivingLoc@50008 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.IndexArchiving" RUNONCLIENT;
+      FileNameLoc@50012 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
+      DmsIdLoc@50013 : Text;
+      ECMBridgeLoc@50015 : Codeunit 5408907;
+      SessionLoc@50016 : Text;
+    BEGIN
+      //Arbeitspaketcodes ermitteln und global hinterlegen fÅr FM Function
+      SessionManagementLoc.ClearWorkNo();
+      DocNoLoc := PurchaseHeaderLoc."No.";
+      PurchaseLineLoc.SETRANGE("Document No.",DocNoLoc);
+      IF PurchaseLineLoc.FINDSET(FALSE) THEN BEGIN
+        REPEAT
+          IF (PurchaseLineLoc."Job No." <> '') AND (PurchaseLineLoc."Work Package Code" <> '') THEN BEGIN
+            AdvancePlanningEntryLoc.SETRANGE("Source No.",PurchaseLineLoc."Job No.");
+            AdvancePlanningEntryLoc.SETRANGE("Work Package Code",PurchaseLineLoc."Work Package Code");
+            IF AdvancePlanningEntryLoc.FINDSET() THEN REPEAT
+              BEGIN
+                SessionManagementLoc.AddWorkNo(FORMAT(AdvancePlanningEntryLoc."Entry No."));
+              END;
+            UNTIL AdvancePlanningEntryLoc.NEXT = 0;
+          END;
+        UNTIL PurchaseLineLoc.NEXT = 0;
+      END;
+
+      //Kopie erstellen und ablegen
+      SessionLoc := ECMBridgeLoc.InitECMBridge();
+      ECMBridgeSetup.GET;
+      FieldMapNoLoc := ECMBridgeSetup.FieldMapAdvPlanInvoice;
+      ParametersLoc := ECMBridgeLoc.PerformMapping(1,'Advance Planning Entry',AdvancePlanningEntryPosition,FieldMapNoLoc);
+      IndexArchivingLoc := IndexArchivingLoc.IndexArchiving(SessionLoc);
+      IndexArchivingLoc.SetFieldValues(ParametersLoc);
+      IndexArchivingLoc.AddFile(PdfFileName);
+      IF EmailFileName <> '' THEN
+        IndexArchivingLoc.AddFile(EmailFileName);
+      DmsIdLoc := IndexArchivingLoc.SaveAndGetId;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     66           Archiving Document Capture Document in Saperion
+                              129          Change TIFF to PDF
+                              66           Set category
+                              246          Use PurchaseHeader for PerformFieldMapping instead of Document.
+                                            setting documenttype is not necessary because it is an ECMBridge-standard-feature
+          2022-05-23  PSC     HOER46-5     Code changed
+      001 2023-02-16  KHA     HOER46-61    add archiving invoice as Leistungsnachweis
+
+    }
+    END.
+  }
+}
+

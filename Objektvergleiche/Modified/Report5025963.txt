@@ -1,0 +1,934 @@
+OBJECT Report 5025963 Split Budget Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA11.00.20,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Budgetzeile splitten;
+               ENU=Split Budget Line];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  IF NewNo = '' THEN
+                    ERROR(C_PSA001);
+
+                  CheckBudgetLine;
+                  // start psa001.mr
+                  UseExistingBudgetLine := FALSE;
+                  // START PSA009.stw
+                  CheckSaveToDoNewTypeComb;
+                  // STOP PSA009.stw
+
+                  // START PSA007.stw
+                  // IF SaveToDoNo THEN
+                  IF SaveToDoNo AND
+                     ((NewNo <> PSAJobBudgLine."No.") OR
+                      (NewType <> PSAJobBudgLine.Type))
+                  THEN
+                  // STOP PSA007.stw
+                    CheckExistingBudgetLine;
+
+                  // START KVS001.stw
+                  SaveOldAmounts;
+                  // STOP KVS001.stw
+
+                  IF UseExistingBudgetLine THEN
+                    UpdateBudgetLine(OldBudgetLine,OldBudgetLine.Quantity + SplittQtyNewLine) // Increase existing Budget Line with new Quantity
+                  ELSE
+                  // stop psa001.mr
+                    CreateNewBudgetLine;  // Create New Budget Line
+                  UpdateBudgetLine(PSAJobBudgLine,SplittQtyOldLine); // Update Original Budget Line (Remaining Quantity)
+
+                  // START KVS001.stw
+                  CheckAmountsNow;
+                  // STOP KVS001.stw
+                END;
+
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnInit=BEGIN
+               NewTypeEditable := TRUE;
+             END;
+
+      OnOpenPage=VAR
+                   TestQty@5025850 : Decimal;
+                 BEGIN
+                   CheckBudgetLine;
+                   TestQty :=
+                     (PSAJobBudgLine."Usage Qty. (Base)" + PSAJobBudgLine."Qty. Time Obligo (Base)" +
+                      PSAJobBudgLine."Reserved Qty. (Base)" +
+                        PSAJobBudgLine."Job Inventory (Base)" + PSAJobBudgLine."Qty. in Purchase Order (Base)" +
+                        PSAJobBudgLine."Qty. in unp. Job Shipment (B)") / PSAJobBudgLine."Qty. per Unit of Measure";
+
+                   IF PSAJobBudgLine.Quantity = 0 THEN BEGIN
+                     SplittQtyNewLine := 0;
+                     SplittQtyOldLine := 0;
+                   END ELSE BEGIN
+                     IF TestQty = 0 THEN BEGIN
+                       SplittQtyNewLine := 0;
+                       SplittQtyOldLine := PSAJobBudgLine.Quantity;
+                     END ELSE
+                       IF TestQty >= PSAJobBudgLine.Quantity THEN BEGIN
+                         SplittQtyNewLine := 0;
+                         SplittQtyOldLine := PSAJobBudgLine.Quantity;
+                       END ELSE BEGIN
+                         SplittQtyNewLine := PSAJobBudgLine.Quantity - TestQty;
+                         SplittQtyOldLine := TestQty;
+                       END;
+                   END;
+
+                   CASE PSAJobBudgLine.Type OF
+                     PSAJobBudgLine.Type::Resource:
+                       BEGIN
+                         NewType := NewType::Resource;
+                         NewTypeEditable := TRUE;
+                       END;
+                     PSAJobBudgLine.Type::Item:
+                       BEGIN
+                         NewType := NewType::Item;
+                         NewTypeEditable := FALSE;
+                       END;
+                     PSAJobBudgLine.Type::"Account (G/L)":
+                       BEGIN
+                         NewType := NewType::"Account (G/L)";
+                         NewTypeEditable := FALSE;
+                       END;
+                     PSAJobBudgLine.Type::"Group (Resource)":
+                       BEGIN
+                         NewType := NewType::Resource;
+                         NewTypeEditable := TRUE;
+                       END;
+                   END;
+                   NewNo := '';
+
+                   // START PSA005.stw
+                   NewStartDate := PSAJobBudgLine."Starting Date";
+                   NewEndDate := PSAJobBudgLine."Ending Date";
+                   // STOP PSA005.stw
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 5025857;0;Container ;
+                  ContainerType=ContentArea }
+
+      { 5025859;1;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 5025850;2;Field     ;
+                  CaptionML=[DEU=Alte Art;
+                             ENU=Old Type];
+                  ToolTipML=[DEU=Zeigt die Art der alten Zeile.;
+                             ENU=Specifies the type of the old line.];
+                  OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto,Ressourcengruppe;
+                                   ENU=Resource,Item,Account (G/L),Group (Resource)];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=PSAJobBudgLine.Type;
+                  Editable=FALSE }
+
+      { 5025852;2;Field     ;
+                  CaptionML=[DEU=Alte Nr.;
+                             ENU=Old No.];
+                  ToolTipML=[DEU=Zeigt die Nummer der alten Zeile.;
+                             ENU=Specifies the number of the old line.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=PSAJobBudgLine."No.";
+                  Editable=FALSE }
+
+      { 5025854;2;Field     ;
+                  Name=NewType;
+                  CaptionML=[DEU=Neue Art;
+                             ENU=New Type];
+                  ToolTipML=[DEU=Zeigt die Art der neu zu errichtenden Zeile.;
+                             ENU=Specifies the type of the line to be.];
+                  OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto,Ressourcengruppe;
+                                   ENU=Resource,Item,Account,Group (Resource)];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=NewType;
+                  Editable=NewTypeEditable;
+                  OnValidate=BEGIN
+                               ValidateNewType;
+                             END;
+                              }
+
+      { 5025856;2;Field     ;
+                  CaptionML=[DEU=Neue Nr.;
+                             ENU=New No.];
+                  ToolTipML=[DEU=Zeigt die Nummer der neu zu errichtenden Zeile.;
+                             ENU=Specifies the number of the line to be.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=NewNo;
+                  OnLookup=BEGIN
+                             LookupNewNo;
+                           END;
+                            }
+
+      { 5025853;2;Field     ;
+                  CaptionML=[DEU=Neues Startdatum;
+                             ENU=New Starting Date];
+                  ToolTipML=[DEU=Wann beginnt die neue Zeile?;
+                             ENU=When should the new line start?];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=NewStartDate;
+                  OnValidate=BEGIN
+                               // START PSA005.stw
+                               CheckDate;
+                               // STOP PSA005.stw
+                             END;
+                              }
+
+      { 5025855;2;Field     ;
+                  CaptionML=[DEU=Neues Endedatum;
+                             ENU=New Ending Date];
+                  ToolTipML=[DEU=Wann endet die neue Zeile?;
+                             ENU=When should the new line end?];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=NewEndDate;
+                  OnValidate=BEGIN
+                               // START PSA005.stw
+                               CheckDate;
+                               // STOP PSA005.stw
+                             END;
+                              }
+
+      { 5025858;2;Field     ;
+                  CaptionML=[DEU=Budgetmenge;
+                             ENU=Budget Qty.];
+                  ToolTipML=[DEU=Zeigt die geplante Menge der alten Zeile.;
+                             ENU=Specifies the budget quantity of the old line.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=PSAJobBudgLine.Quantity;
+                  Editable=FALSE }
+
+      { 5025860;2;Field     ;
+                  CaptionML=[DEU=Menge verbraucht;
+                             ENU=Usage Qty.];
+                  ToolTipML=[DEU=Zeigt die bisher gebuchte Menge der alten Zeile.;
+                             ENU=Specifies the already used quantity of the old line.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=PSAJobBudgLine."Usage Qty. (Base)";
+                  Editable=FALSE }
+
+      { 5025872;2;Field     ;
+                  CaptionML=[DEU=Zeitobligo;
+                             ENU=Qty. Time Obligo];
+                  ToolTipML=[DEU=Zeigt die bisher gebuchte Zeitmenge der alten Zeile, die noch in die Projektposten abgerufen werden muss.;
+                             ENU=Specifies the already posted time quantity of the old line, which has to be transfered to the job.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=PSAJobBudgLine."Qty. Time Obligo (Base)";
+                  Editable=FALSE }
+
+      { 5025870;2;Field     ;
+                  CaptionML=[DEU=Projektlagermenge;
+                             ENU=Job Inventory];
+                  ToolTipML=[DEU=Zeigt die Artikelmenge, die aufs Projekt gebucht wurde.;
+                             ENU=Specifies the already item quantity posted to the job.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=PSAJobBudgLine."Job Inventory (Base)";
+                  Editable=FALSE }
+
+      { 5025862;2;Field     ;
+                  CaptionML=[DEU=Menge in Bestellung;
+                             ENU=Qty. in Purchase Order];
+                  ToolTipML=[DEU=Zeigt die Menge, die in Bestellungen enthalten sind.;
+                             ENU=Specifies the quantity entered in purchase orders.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=PSAJobBudgLine."Qty. in Purchase Order (Base)";
+                  Editable=FALSE }
+
+      { 5025864;2;Field     ;
+                  CaptionML=[DEU=Menge in Anfrage;
+                             ENU=Qty. in Purchase Quote];
+                  ToolTipML=[DEU=Zeigt die Menge, die in Anfragen enthalten sind.;
+                             ENU=Specifies the quantity entered in purchase quotes.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=PSAJobBudgLine."Qty. in Purchase Quote (Base)";
+                  Editable=FALSE }
+
+      { 5025868;2;Field     ;
+                  CaptionML=[DEU=Menge in Bestellvorschlagszeile;
+                             ENU=Qty. in Request Line];
+                  ToolTipML=[DEU=Zeigt die Menge, die in Bestellvorschlagszeilen enthalten sind.;
+                             ENU=Specifies the quantity entered in warehouse request lines.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=PSAJobBudgLine."Qty. in Requ.-Lines (Base)";
+                  Editable=FALSE }
+
+      { 5025866;2;Field     ;
+                  CaptionML=[DEU=Menge in ung. Projektlieferschein;
+                             ENU=Qty. in unp. Job Shipment];
+                  ToolTipML=[DEU=Zeigt die Menge, die in ungebuchten Projektbelegen (Projektlieferschein) enthalten sind.;
+                             ENU=Specifies the quantity entered in open job documents (Job shipment).];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=PSAJobBudgLine."Qty. in unp. Job Shipment (B)";
+                  Editable=FALSE }
+
+      { 5025878;2;Field     ;
+                  CaptionML=[DEU=Reservierte Menge;
+                             ENU=Reserved Qty.];
+                  ToolTipML=[DEU=Zeigt die Menge, die reserviert ist.;
+                             ENU=Specifies the quantity reserved.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=PSAJobBudgLine."Reserved Quantity";
+                  Editable=FALSE }
+
+      { 5025880;2;Field     ;
+                  CaptionML=[DEU=Menge im Verkauf;
+                             ENU=Qty. in Sales Doc.];
+                  ToolTipML=[DEU=Zeigt die Menge, die bereits verkauft und fakturiert wurde.;
+                             ENU=Specifies the quantity already sold and invoiced.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=PSAJobBudgLine."Act. Sales Qty. (Base)";
+                  Editable=FALSE }
+
+      { 5025876;2;Field     ;
+                  Name=SplitQTYOldLine;
+                  CaptionML=[DEU=Restmenge aktuelle Zeile;
+                             ENU=Splitt Qty. old Line];
+                  ToolTipML=[DEU=Geben Sie hier die Menge ein, die auf dieser Zeile stehen bleiben soll. Die Summe Restmenge und Splittmenge sollte der Budgetmenge entsprechen.;
+                             ENU=Enter the quantity that is to remain on this line. The total remaining quantity and split quantity should correspond to the budget quantity.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=SplittQtyOldLine;
+                  MinValue=0;
+                  OnValidate=BEGIN
+                               SplittQtyOldLineOnAfterValidat;
+                             END;
+                              }
+
+      { 5025874;2;Field     ;
+                  CaptionML=[DEU=Splittmenge neue Zeile;
+                             ENU=Splitt Qty. new Line];
+                  ToolTipML=[DEU=Geben Sie hier die Menge ein, die auf die neue Zeile Åbernommen werden soll. Die Summe Restmenge und Splittmenge sollte der Budgetmenge entsprechen.;
+                             ENU=Enter the quantity to be copied to the new line. The total remaining quantity and split quantity should correspond to the budget quantity.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=SplittQtyNewLine;
+                  MinValue=0;
+                  OnValidate=BEGIN
+                               SplittQtyNewLineOnAfterValidat;
+                             END;
+                              }
+
+      { 5025851;2;Field     ;
+                  CaptionML=[DEU=Aufgabennr. beibehalten;
+                             ENU=Same ToDo No.];
+                  ToolTipML=[DEU=Sollen die Aufgabennummer in die neue Zeile kopiert werden?;
+                             ENU=Copy the to-do number to the new line?];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=SaveToDoNo;
+                  OnValidate=BEGIN
+                               // START PSA009.stw
+                               CheckSaveToDoNewTypeComb;
+                               // STOP PSA009.stw
+                             END;
+                              }
+
+      { 5025877;2;Field     ;
+                  CaptionML=[DEU=Zusatztexte beibehalten;
+                             ENU=Copy Ext. Txt];
+                  ToolTipML=[DEU=Sollen die Kopf- und Fu·texte in die neue Zeile kopiert werden?;
+                             ENU=Copy the beginning and ending texts to the new line?];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=SaveExtTxt }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      PSAJobBudgLine@5025850 : Record 5026261;
+      PSPLineText@5025867 : Record 5026260;
+      OldBudgetLine@5025870 : Record 5026261;
+      NewType@5025851 : 'Resource,Item,Account (G/L),Group (Resource)';
+      NewNo@5025852 : Code[20];
+      C_PSA001@5025853 : TextConst 'DEU=Sie mÅssen eine Neue Nr. angeben.;ENU=You must choose a New No.';
+      SplittQtyNewLine@5025863 : Decimal;
+      SplittQtyOldLine@5025864 : Decimal;
+      C_PSA_WrongTypeErr@5025865 : TextConst 'DEU=Nur die Arten Ressource und Ressourcengruppe kînnen ausgewechselt werden. Alle anderen énderungen sind nicht mîglich.;ENU=Only Resources and Resource Groups can be changed. Other changes are not allowed.';
+      C_PSA_LineNoSpaceToLessErr@5025866 : TextConst 'DEU=Es ist nicht mîglich eine weitere Budgetzeile an dieser Stelle zu errichten.;ENU=It is not possible to create a new budget line at this line.';
+      NewTypeEditable@5025856 : Boolean INDATASET;
+      SaveToDoNo@5025868 : Boolean;
+      UseExistingBudgetLine@5025869 : Boolean;
+      SaveExtTxt@5025876 : Boolean;
+      NewStartDate@5025873 : Date;
+      NewEndDate@5025874 : Date;
+      C_PSA_StartingEndingConfusionErr@5025875 : TextConst 'DEU=Startdatum darf doch nicht nach dem Endedatum liegen.;ENU=Starting Date must not be after ending date.';
+      C_PSA_NewToDoNoNecessaryErr@5025855 : TextConst 'DEU=Die Aufgabennr. darf nicht Åbernommen werden, wenn die neue Budgetzeile fÅr ein Sachkonto oder einen Artikel verwendet wird.;ENU=To-Do No. must not be saved, if you create a new budget line for a g/l account or an item.';
+      C_KVS_ValueChangedErr@50002 : TextConst 'DEU=Die Gesamtsumme des Feldes %1 hat sich geÑndert, dies ist nicht erlaubt. Ursache kînnten unterschiedliche ZuschlÑge (durch unterschiedliche Produktbuchungsgruppen) oder unterschiedliche Einkaufspreise sein.;ENU=Total of field %1 has been changed, this is not allowed. This could be caused by different Direct Unit Costs or different addition rates (caused by a different product posting group).';
+      _KVSV_@50008 : Boolean;
+      PSAJobBudgetLineOriginalAmounts@50007 : Record 5026261;
+      NewBudgetLine@50006 : Record 5026261;
+      SingleInstanceMgt@50003 : Codeunit 50503;
+
+    PROCEDURE SetJobBudgetLine@5025850(PsaJobBudgLinePar@5025850 : Record 5026261);
+    BEGIN
+      PSAJobBudgLine := PsaJobBudgLinePar;
+    END;
+
+    LOCAL PROCEDURE CheckBudgetLine@5025851();
+    BEGIN
+      PSAJobBudgLine.TESTFIELD("Line No.");
+
+      PSAJobBudgLine.CALCFIELDS("Act. Sales Qty. (Base)","Reserved Quantity","Usage Qty. (Base)",
+        "Job Time Qty. (Base)","Qty. in Purchase Order (Base)","Qty. in Purchase Quote (Base)",
+        "Qty. in unp. Job Shipment (B)","Qty. in Requ.-Lines (Base)","Job Inventory (Base)");
+    END;
+
+    LOCAL PROCEDURE ValidateNewType@5025862();
+    BEGIN
+      IF (PSAJobBudgLine.Type IN [PSAJobBudgLine.Type::Resource,PSAJobBudgLine.Type::"Group (Resource)"]) AND
+         (NewType IN [NewType::Item,NewType::"Account (G/L)"])
+      THEN
+        ERROR(C_PSA_WrongTypeErr);
+
+      IF (PSAJobBudgLine.Type = PSAJobBudgLine.Type::Item) AND
+         (NewType <> NewType::Item)
+      THEN
+        ERROR(C_PSA_WrongTypeErr);
+
+      IF (PSAJobBudgLine.Type = PSAJobBudgLine.Type::"Account (G/L)") AND
+         (NewType <> NewType::"Account (G/L)")
+      THEN
+        ERROR(C_PSA_WrongTypeErr);
+
+      // START PSA009.stw
+      IF NewType IN [NewType::Item,NewType::"Account (G/L)"] THEN BEGIN
+        SaveToDoNo := FALSE;
+      END;
+      // STOP PSA009.stw
+    END;
+
+    LOCAL PROCEDURE LookupNewNo@5025864();
+    VAR
+      ResLoc@5025853 : Record 156;
+      ItemLoc@5025852 : Record 27;
+      GlAccLoc@5025851 : Record 15;
+      ResGrLoc@5025850 : Record 152;
+    BEGIN
+      CASE NewType OF
+        NewType::Resource:
+          BEGIN
+            IF PSAJobBudgLine.Type = PSAJobBudgLine.Type::Resource THEN BEGIN
+              IF ResLoc.GET(PSAJobBudgLine."No.") THEN ;
+            END;
+            ResLoc.RESET;
+            IF PAGE.RUNMODAL(0,ResLoc) = ACTION::LookupOK THEN BEGIN
+              NewNo := ResLoc."No.";
+            END;
+          END;
+
+        NewType::Item:
+          BEGIN
+            IF PSAJobBudgLine.Type = PSAJobBudgLine.Type::Item THEN BEGIN
+              IF ItemLoc.GET(PSAJobBudgLine."No.") THEN ;
+            END;
+            ItemLoc.RESET;
+            IF PAGE.RUNMODAL(0,ItemLoc) = ACTION::LookupOK THEN BEGIN
+              NewNo := ItemLoc."No.";
+            END;
+          END;
+
+        NewType::"Account (G/L)":
+          BEGIN
+            IF PSAJobBudgLine.Type = PSAJobBudgLine.Type::"Account (G/L)" THEN BEGIN
+              IF GlAccLoc.GET(PSAJobBudgLine."No.") THEN ;
+            END;
+            GlAccLoc.RESET;
+            GlAccLoc.SETRANGE("Direct in Purchase",TRUE);
+            IF PAGE.RUNMODAL(0,GlAccLoc) = ACTION::LookupOK THEN BEGIN
+              GlAccLoc.TESTFIELD("Direct in Purchase");
+              NewNo := GlAccLoc."No.";
+            END;
+          END;
+
+        NewType::"Group (Resource)":
+          BEGIN
+            IF PSAJobBudgLine.Type = PSAJobBudgLine.Type::"Group (Resource)" THEN BEGIN
+              IF ResGrLoc.GET(PSAJobBudgLine."No.") THEN ;
+            END;
+            ResGrLoc.RESET;
+            IF PAGE.RUNMODAL(0,ResGrLoc) = ACTION::LookupOK THEN BEGIN
+              NewNo := ResGrLoc."No.";
+            END;
+          END;
+
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckDate@5025853();
+    BEGIN
+      // START PSA005.stw
+      IF (NewStartDate <> 0D) AND
+         (NewEndDate <> 0D) AND
+         (NewStartDate > NewEndDate)
+      THEN BEGIN
+        ERROR(C_PSA_StartingEndingConfusionErr);
+      END;
+      // STOP PSA005.stw
+    END;
+
+    LOCAL PROCEDURE UpdateBudgetLine@5025855(BudgetLinePar@5025850 : Record 5026261;SplittQtyPar@5025851 : Decimal);
+    VAR
+      PsaJobBudgEntryLoc@5025853 : Record 5026262;
+      TempPSAJobBudgEntryLoc@5025854 : TEMPORARY Record 5026262;
+      SavesalesPriceLoc@5025862 : Decimal;
+      SavepurchPriceLoc@5025863 : Decimal;
+      SavepurchCostLoc@5025864 : Decimal;
+      SaveLineDiscLoc@5025865 : Decimal;
+      SaveProgressLoc@5025852 : Decimal;
+      SaveQtytoCompleteLoc@5025866 : Decimal;
+    BEGIN
+      BudgetLinePar.CALCFIELDS(Quantity);
+      // start psa003.mr
+      SaveProgressLoc := BudgetLinePar."Progress %";
+      SaveQtytoCompleteLoc := BudgetLinePar."Qty. to Complete";
+      // stop psa003.mr
+
+      IF BudgetLinePar.Quantity <> SplittQtyPar THEN BEGIN
+        PsaJobBudgEntryLoc.RESET;
+        PsaJobBudgEntryLoc.SETCURRENTKEY("Job No.","Job Budget Name","Version No.","PSP Line No.","Line No.");
+        PsaJobBudgEntryLoc.SETRANGE("Job No.",BudgetLinePar."Job No.");
+        PsaJobBudgEntryLoc.SETRANGE("Job Budget Name",BudgetLinePar."Job Budget Name");
+        PsaJobBudgEntryLoc.SETRANGE("Version No.",BudgetLinePar."Version No.");
+        PsaJobBudgEntryLoc.SETRANGE("PSP Line No.",BudgetLinePar."PSP Line No.");
+        PsaJobBudgEntryLoc.SETRANGE("Line No.",BudgetLinePar."Line No.");
+        IF PsaJobBudgEntryLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+          REPEAT
+            TempPSAJobBudgEntryLoc := PsaJobBudgEntryLoc;
+            // START KVS001.stw
+            SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+            // STOP KVS001.stw
+            TempPSAJobBudgEntryLoc.INSERT(FALSE);
+            // START KVS001.stw
+            SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
+            // STOP KVS001.stw
+          UNTIL PsaJobBudgEntryLoc.NEXT = 0;
+          // START KVS001.stw
+          SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+          // STOP KVS001.stw
+          PsaJobBudgEntryLoc.DELETEALL(TRUE);
+          // START KVS001.stw
+          SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
+          // STOP KVS001.stw
+        END;
+      END;
+
+      // save prices
+      SavesalesPriceLoc := BudgetLinePar."Unit Price (ICY)";
+      SavepurchPriceLoc := BudgetLinePar."Direct Unit Cost (LCY)";
+      SavepurchCostLoc := BudgetLinePar."Unit Cost (LCY)";
+      SaveLineDiscLoc := BudgetLinePar."Line Discount %";
+
+      IF SplittQtyPar > 0 THEN BEGIN
+        // START KVS001.stw
+        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+        // STOP KVS001.stw
+        BudgetLinePar.SetDontCalcQty;  // to avoid problem in function CalcEstimation
+        BudgetLinePar.VALIDATE(Quantity,SplittQtyPar);
+        IF SavesalesPriceLoc <> BudgetLinePar."Unit Price (ICY)" THEN
+          BudgetLinePar.VALIDATE("Unit Price (ICY)",SavesalesPriceLoc);
+        IF SavepurchPriceLoc <> BudgetLinePar."Direct Unit Cost (LCY)" THEN
+          BudgetLinePar.VALIDATE("Direct Unit Cost (LCY)",SavepurchPriceLoc);
+        IF SavepurchCostLoc <> BudgetLinePar."Unit Cost (LCY)" THEN
+          BudgetLinePar.VALIDATE("Unit Cost (LCY)",SavepurchCostLoc);
+        IF SaveLineDiscLoc <> BudgetLinePar."Line Discount %" THEN
+          BudgetLinePar.VALIDATE("Line Discount %",SaveLineDiscLoc);
+        // START KVS001.stw
+        SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
+        // STOP KVS001.stw
+      END;
+
+      // start psa003.mr
+      IF SaveProgressLoc > 0 THEN BEGIN
+        // START KVS001.stw
+        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+        // STOP KVS001.stw
+        IF SaveQtytoCompleteLoc - SplittQtyNewLine > 0 THEN
+          BudgetLinePar.VALIDATE("Qty. to Complete",SaveQtytoCompleteLoc - SplittQtyNewLine)
+        ELSE
+          BudgetLinePar.VALIDATE("Qty. to Complete",0);
+        // START KVS001.stw
+        SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
+        // STOP KVS001.stw
+        // START PSA013.stw
+        // BudgetLinePar.MODIFY(FALSE);
+        // STOP PSA013.stw
+      END;
+      // stop psa003.mr
+
+      // START KVS001.stw
+      SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+      // STOP KVS001.stw
+      // START PSA013.stw
+      BudgetLinePar.MODIFY(FALSE);
+      // STOP PSA013.stw
+      // START KVS001.stw
+      SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
+      // STOP KVS001.stw
+
+      // START KVS001.stw
+      SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+      // STOP KVS001.stw
+      // START PSA005.stw
+      BudgetLinePar.AutoAllocation;
+      // STOP PSA005.stw
+      // START KVS001.stw
+      SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE CreateNewBudgetLine@5025861();
+    VAR
+      NewBudgetLineLoc@5025850 : Record 5026261;
+      PSPJobCommentLineTextLoc@5025858 : Record 5026263;
+      NewCommentLoc@5025851 : Record 5026263;
+      NewPSPLineTextLoc@5025853 : Record 5026260;
+      ResLoc@5025854 : Record 156;
+      ResGrpLoc@5025855 : Record 152;
+      TransExtTextLoc@5025857 : Codeunit 378;
+      NewLineNoLoc@5025852 : Integer;
+      DateChangedLoc@5025856 : Boolean;
+    BEGIN
+      NewLineNoLoc := GetNewLineNo;
+      NewBudgetLineLoc.INIT;
+      NewBudgetLineLoc := PSAJobBudgLine;
+      NewBudgetLineLoc."Line No." := NewLineNoLoc;
+      // START KVS001.stw
+      SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+      // STOP KVS001.stw
+      NewBudgetLineLoc.INSERT(TRUE);
+      // start psa005.mr
+      IF SaveExtTxt THEN
+        NewBudgetLineLoc.SetSkipAddedTables;
+      // stop psa005.mr
+      IF NOT SaveToDoNo THEN
+        NewBudgetLineLoc."To-Do No." := '';
+      IF NewBudgetLineLoc.Type <> NewType THEN
+        NewBudgetLineLoc.VALIDATE(Type,NewType);
+      IF NewBudgetLineLoc."No." <> NewNo THEN
+        NewBudgetLineLoc.VALIDATE("No.",NewNo);
+      IF NewBudgetLineLoc."To-Do No." = '' THEN
+        NewBudgetLineLoc.DefBudgetToDoNo;
+      // start psa002.mr
+      IF NewBudgetLineLoc."Work Type Code" <> PSAJobBudgLine."Work Type Code" THEN
+        NewBudgetLineLoc.VALIDATE("Work Type Code",PSAJobBudgLine."Work Type Code");
+      IF (PSAJobBudgLine.Type = PSAJobBudgLine.Type::Resource) AND
+         ResLoc.GET(PSAJobBudgLine."No.") AND
+         (PSAJobBudgLine.Description <> ResLoc.Name)
+      THEN BEGIN
+        NewBudgetLineLoc.Description := PSAJobBudgLine.Description;
+        NewBudgetLineLoc."Description 2" := PSAJobBudgLine."Description 2";
+      END;
+      IF (PSAJobBudgLine.Type = PSAJobBudgLine.Type::"Group (Resource)") AND
+         ResGrpLoc.GET(PSAJobBudgLine."No.") AND
+         (PSAJobBudgLine.Description <> ResGrpLoc.Name)
+      THEN BEGIN
+        NewBudgetLineLoc.Description := PSAJobBudgLine.Description;
+        NewBudgetLineLoc."Description 2" := PSAJobBudgLine."Description 2";
+      END;
+      // stop psa002.mr
+      // START PSA005.stw
+      IF NewStartDate <> NewBudgetLineLoc."Starting Date" THEN BEGIN
+        NewBudgetLineLoc."Starting Date" := NewStartDate;
+        DateChangedLoc := TRUE;
+      END;
+      IF NewEndDate <> NewBudgetLineLoc."Ending Date" THEN BEGIN
+        NewBudgetLineLoc."Ending Date" := NewEndDate;
+        DateChangedLoc := TRUE;
+      END;
+      IF DateChangedLoc THEN BEGIN
+        NewBudgetLineLoc.VALIDATE("Starting Date");
+        NewBudgetLineLoc.VALIDATE("Ending Date");
+      END;
+      // STOP PSA005.stw
+
+      // start psa003.mr
+      NewBudgetLineLoc."Progress %" := 0;
+      // START PSA008.stw
+      // NewBudgetLineLoc."Mega Board Fixing" := 0;
+      // STOP PSA008.stw
+      // stop psa003.mr
+      NewBudgetLineLoc.MODIFY;
+
+      IF SplittQtyNewLine > 0 THEN BEGIN
+        // START KVS001.stw
+        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+        // STOP KVS001.stw
+        NewBudgetLineLoc.SetDontCalcQty;  // to avoid problem in function CalcEstimation
+        NewBudgetLineLoc.VALIDATE(Quantity,SplittQtyNewLine);
+      END;
+
+      // START PSA005.stw
+      NewBudgetLineLoc.AutoAllocation;
+      // STOP PSA005.stw
+
+      // START KVS001.stw
+      SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
+      // STOP KVS001.stw
+
+      // START PSA012.stw
+      PSPJobCommentLineTextLoc.RESET;
+      PSPJobCommentLineTextLoc.SETRANGE("Table Name",PSPJobCommentLineTextLoc."Table Name"::"Job Budget Line");
+      PSPJobCommentLineTextLoc.SETRANGE("No.",PSAJobBudgLine."Job No.");
+      PSPJobCommentLineTextLoc.SETRANGE("Job Budget Name",PSAJobBudgLine."Job Budget Name");
+      PSPJobCommentLineTextLoc.SETRANGE("Version No.",PSAJobBudgLine."Version No.");
+      PSPJobCommentLineTextLoc.SETRANGE("Table Line",PSAJobBudgLine."PSP Line No.");
+      PSPJobCommentLineTextLoc.SETRANGE("Budget Line No.",PSAJobBudgLine."Line No.");
+      IF PSPJobCommentLineTextLoc.FINDSET THEN BEGIN
+        REPEAT
+          NewCommentLoc.INIT;
+          NewCommentLoc := PSPJobCommentLineTextLoc;
+          NewCommentLoc."Budget Line No." := NewLineNoLoc;
+          NewCommentLoc.INSERT;
+        UNTIL PSPJobCommentLineTextLoc.NEXT = 0;
+      END;
+      // STOP PSA012.stw
+
+      // start psa005.mr
+      IF SaveExtTxt THEN BEGIN
+      // stop psa005.mr
+        PSPLineText.SETRANGE("Table Name",2); //BudgetLine
+        PSPLineText.SETRANGE("Job No.",PSAJobBudgLine."Job No.");
+        PSPLineText.SETRANGE("Job Budget Name",PSAJobBudgLine."Job Budget Name");
+        PSPLineText.SETRANGE("Version No.",PSAJobBudgLine."Version No.");
+        PSPLineText.SETRANGE("Table Line",PSAJobBudgLine."PSP Line No.");
+        PSPLineText.SETRANGE("Budget Line No.",PSAJobBudgLine."Line No.");
+        // START PSA010.stw
+        PSPLineText.SETAUTOCALCFIELDS("Formatted Text");
+        // STOP PSA010.stw
+        IF PSPLineText.FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            NewPSPLineTextLoc.INIT;
+            NewPSPLineTextLoc := PSPLineText;
+            NewPSPLineTextLoc."Budget Line No." := NewLineNoLoc;
+            NewPSPLineTextLoc.INSERT;
+          UNTIL PSPLineText.NEXT = 0;
+        END;
+      // start psa005.mr
+      END ELSE BEGIN
+        // If no does not change, No. is not validated, so getting the new text by this function is required
+        IF NewBudgetLineLoc."No." = NewNo THEN BEGIN
+          TransExtTextLoc.AutomLineTypeNo2BudgetText(NewBudgetLineLoc);
+        END;
+      END;
+      // stop psa005.mr
+
+      // START KVS001.stw
+      NewBudgetLine := NewBudgetLineLoc;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE GetNewLineNo@5025863() NewLineNo : Integer;
+    VAR
+      BudgetLineLoc@5025850 : Record 5026261;
+    BEGIN
+      BudgetLineLoc.GET(PSAJobBudgLine."Job No.",PSAJobBudgLine."Job Budget Name",PSAJobBudgLine."Version No.",
+        PSAJobBudgLine."PSP Line No.",PSAJobBudgLine."Line No.");
+      BudgetLineLoc.SETRANGE("Job No.",PSAJobBudgLine."Job No.");
+      BudgetLineLoc.SETRANGE("Job Budget Name",PSAJobBudgLine."Job Budget Name");
+      BudgetLineLoc.SETRANGE("Version No.",PSAJobBudgLine."Version No.");
+      BudgetLineLoc.SETRANGE("PSP Line No.",PSAJobBudgLine."PSP Line No.");
+      IF BudgetLineLoc.NEXT = 1 THEN BEGIN
+        NewLineNo := (BudgetLineLoc."Line No." - PSAJobBudgLine."Line No.") DIV 2;
+        IF NewLineNo > 0 THEN BEGIN
+          EXIT(PSAJobBudgLine."Line No." + NewLineNo);
+        END;
+        ERROR(C_PSA_LineNoSpaceToLessErr);
+      END ELSE BEGIN
+        EXIT(PSAJobBudgLine."Line No." + 10000);
+      END;
+    END;
+
+    LOCAL PROCEDURE SplittQtyNewLineOnAfterValidat@5025852();
+    BEGIN
+      SplittQtyOldLine := PSAJobBudgLine.Quantity - SplittQtyNewLine;
+      IF SplittQtyOldLine < 0 THEN BEGIN
+        SplittQtyOldLine := 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE SplittQtyOldLineOnAfterValidat@5025854();
+    BEGIN
+      SplittQtyNewLine := PSAJobBudgLine.Quantity - SplittQtyOldLine;
+      IF SplittQtyNewLine < 0 THEN BEGIN
+        SplittQtyNewLine := 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckExistingBudgetLine@5025856();
+    BEGIN
+      OldBudgetLine.SETRANGE("Job No.",PSAJobBudgLine."Job No.");
+      OldBudgetLine.SETRANGE("Job Budget Name",PSAJobBudgLine."Job Budget Name");
+      OldBudgetLine.SETRANGE("Version No.",PSAJobBudgLine."Version No.");
+      OldBudgetLine.SETRANGE("PSP Line No.",PSAJobBudgLine."PSP Line No.");
+      OldBudgetLine.SETRANGE(Type,NewType);
+      OldBudgetLine.SETRANGE("No.",NewNo);
+      OldBudgetLine.SETRANGE("To-Do No.",PSAJobBudgLine."To-Do No.");
+      IF OldBudgetLine.FINDFIRST THEN BEGIN
+        OldBudgetLine.CALCFIELDS(Quantity);
+        UseExistingBudgetLine := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckSaveToDoNewTypeComb@5025857();
+    BEGIN
+      // START PSA009.stw
+      IF SaveToDoNo AND
+         (NewType IN [NewType::"Account (G/L)",NewType::Item])
+      THEN BEGIN
+        ERROR(C_PSA_NewToDoNoNecessaryErr);
+      END;
+      // STOP PSA009.stw
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SaveOldAmounts@50002();
+    BEGIN
+      // START KVS001.stw
+      CalcFieldsToCheck(PSAJobBudgLine);
+
+      PSAJobBudgetLineOriginalAmounts := PSAJobBudgLine;
+
+      IF UseExistingBudgetLine THEN BEGIN
+        CalcFieldsToCheck(OldBudgetLine);
+
+        PSAJobBudgetLineOriginalAmounts."Quantity (Base)" += OldBudgetLine."Quantity (Base)";
+        PSAJobBudgetLineOriginalAmounts."Invoicing Quantity (Base)" += OldBudgetLine."Invoicing Quantity (Base)";
+        PSAJobBudgetLineOriginalAmounts."Total Cost (LCY)" += OldBudgetLine."Total Cost (LCY)";
+        PSAJobBudgetLineOriginalAmounts."Total Price (LCY)" += OldBudgetLine."Total Price (ICY)";
+        PSAJobBudgetLineOriginalAmounts."Budget Overhead Level 1 (LCY)" += OldBudgetLine."Budget Overhead Level 1 (LCY)";
+        PSAJobBudgetLineOriginalAmounts."Budget Overhead Level 2 (LCY)" += OldBudgetLine."Budget Overhead Level 2 (LCY)";
+        PSAJobBudgetLineOriginalAmounts."Budget Total Cost w. Oh. (LCY)" += OldBudgetLine."Budget Total Cost w. Oh. (LCY)";
+      END;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE CheckAmountsNow@50001();
+    VAR
+      ChangedPSAJobBudgetLineLoc@50000 : Record 5026261;
+      JobSetupLoc@50002 : Record 315;
+      UserSetupLoc@50001 : Record 91;
+    BEGIN
+      // START KVS001.stw
+      PSAJobBudgLine.CALCFIELDS("PSP Line Status");
+      IF PSAJobBudgLine."PSP Line Status" = PSAJobBudgLine."PSP Line Status"::Quote THEN BEGIN
+        EXIT;
+      END;
+
+      JobSetupLoc.GET;
+      IF NOT JobSetupLoc."Budget Block in Order" THEN BEGIN
+        EXIT;
+      END;
+
+      UserSetupLoc.GET(USERID);
+      IF UserSetupLoc."Allow Job Status Change" THEN BEGIN
+        EXIT;
+      END;
+
+      CalcFieldsToCheck(PSAJobBudgLine);
+
+      IF UseExistingBudgetLine THEN BEGIN
+        CalcFieldsToCheck(OldBudgetLine);
+        ChangedPSAJobBudgetLineLoc := OldBudgetLine;
+      END ELSE BEGIN
+        CalcFieldsToCheck(NewBudgetLine);
+        ChangedPSAJobBudgetLineLoc := NewBudgetLine;
+      END;
+
+      WITH PSAJobBudgetLineOriginalAmounts DO BEGIN
+        CheckField("Quantity (Base)",PSAJobBudgLine."Quantity (Base)",ChangedPSAJobBudgetLineLoc."Quantity (Base)",FIELDCAPTION("Quantity (Base)"));
+        CheckField("Invoicing Quantity (Base)",PSAJobBudgLine."Invoicing Quantity (Base)",ChangedPSAJobBudgetLineLoc."Invoicing Quantity (Base)",FIELDCAPTION("Invoicing Quantity (Base)"));
+        CheckField("Total Cost (LCY)",PSAJobBudgLine."Total Cost (LCY)",ChangedPSAJobBudgetLineLoc."Total Cost (LCY)",FIELDCAPTION("Total Cost (LCY)"));
+        CheckField("Total Price (LCY)",PSAJobBudgLine."Total Price (LCY)",ChangedPSAJobBudgetLineLoc."Total Price (LCY)",FIELDCAPTION("Total Price (LCY)"));
+        CheckField("Budget Overhead Level 1 (LCY)",PSAJobBudgLine."Budget Overhead Level 1 (LCY)",ChangedPSAJobBudgetLineLoc."Budget Overhead Level 1 (LCY)",FIELDCAPTION("Budget Overhead Level 1 (LCY)"));
+        CheckField("Budget Overhead Level 2 (LCY)",PSAJobBudgLine."Budget Overhead Level 2 (LCY)",ChangedPSAJobBudgetLineLoc."Budget Overhead Level 2 (LCY)",FIELDCAPTION("Budget Overhead Level 2 (LCY)"));
+        CheckField("Budget Total Cost w. Oh. (LCY)",PSAJobBudgLine."Budget Total Cost w. Oh. (LCY)",ChangedPSAJobBudgetLineLoc."Budget Total Cost w. Oh. (LCY)",FIELDCAPTION("Budget Total Cost w. Oh. (LCY)"));
+      END;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE CheckField@50006(OrigAmtPar@50000 : Decimal;OldLinePar@50001 : Decimal;ChangedLinePar@50002 : Decimal;FieldCaptionPar@50003 : Text);
+    BEGIN
+      // START KVS001.stw
+      IF ABS(OrigAmtPar - OldLinePar - ChangedLinePar) > 0.05 THEN BEGIN
+        ERROR(C_KVS_ValueChangedErr,FieldCaptionPar);
+      END;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE CalcFieldsToCheck@50003(VAR PSAJobBudgetLineVar@50000 : Record 5026261);
+    BEGIN
+      // START KVS001.stw
+      PSAJobBudgetLineVar.CALCFIELDS(
+        "Quantity (Base)","Invoicing Quantity (Base)",
+         "Total Cost (LCY)","Total Price (LCY)",
+        "Budget Overhead Level 1 (LCY)","Budget Overhead Level 2 (LCY)","Budget Total Cost w. Oh. (LCY)");
+      // STOP KVS001.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Splitt Budget Line
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MR   Michael Romano
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      000 2011-08-19  mr   3379         created
+      001 2012-01-12  mr                if Target Res/ResGrp has existing BudgLine for ToDoNo use this Line
+      002 2012-03-08  mr                Save WorkTypeCode
+      003 2012-03-12  mr                Save Progress and RestQty in Total
+      004 2012-07-17  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet (Variables already unused before...)
+      005 2013-11-29  mr   356          Use new function SetSkipAddedTable in Budgetline
+      005 2014-01-28  stw  396          Distribute Quantity, if necessary, Enable USer to set NewStart/EndDate
+                                        (Unused Variables Deleted, Functions localized, Constant-Numbering changed)
+      006 2014-10-28  stw               Orderbase MegaBoard deleted
+      007 2014-12-23  stw  653          Allow Splitting a Line for the same resource with keeping the To-Do No.
+      008 2015-02-02  stw  690          Delete Field Mega Board Fixing
+      009 2016-03-30  stw  981          To-Do No for all Types
+      010 2017-01-23  stw  951          Transfer Formatted Text
+      011 2017-09-07  dm   1694         OMA Tool suggestions applied
+      012 2018-01-08  stw  QA           Make Code Readable
+      013 2018-06-01  stw  BF           On Update Old Budget Line, Modify Budgetline also, if Progress is not saved. (Remaining Qty. will be based on new Value...)
+      014 2018-08-17  stw  2016         Add Tooltips and apply other guidelines
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-17  stw     104          Allow Split for users, if Quantity/Amount is not changed.
+                              819          Do not check for Budgetlines in STatus Quote
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

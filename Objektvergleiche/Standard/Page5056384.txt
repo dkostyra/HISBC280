@@ -1,0 +1,604 @@
+OBJECT Page 5056384 Balances Query/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.17;
+    Time=15:22:59;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Saldenabfrage;
+               ENU=Balance Check];
+    SourceTable=Table5056327;
+    DataCaptionExpr='';
+    PageType=ListPlus;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserAccessCheck('F5056384');
+
+                 GrSetup.GET('1');
+                 GdFrDate := GrSetup."GE/Begin of Current Period";
+                 GdToDate := GrSetup."TP/Last Terminal Transfer";
+                 GnMinVal := GrSetup."GE/Balance Check/Min.";
+                 GnMaxVal := GrSetup."GE/Balance Check/Max.";
+                 GcTimeAccNo := GrSetup."GE/TA No. Balance Check";
+                 GbOutputQuery := GrSetup."GE/Output Lights";
+                 GnQueryGreenMin := GrSetup."GE/Lights green/Minimum";
+                 GnQueryGreenMax := GrSetup."GE/Lights green/Maximum";
+                 GnQueryYellMin := GrSetup."GE/Lights yellow/Minimum";
+                 GnQueryYellMax := GrSetup."GE/Lights yellow/Maximum";
+                 GnQueryRedMin := GrSetup."GE/Lights red/Minimum";
+                 GnQueryRedMax := GrSetup."GE/Lights red/Maximum";
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500002;  ;ActionContainer;
+                      Name=<Action1900000001>;
+                      CaptionML=DEU=<Action1900000001>;
+                      ActionContainerType=ActionItems }
+      { 1113500000;1 ;ActionGroup;
+                      Name=<Action1113500002>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1113500001;2 ;Action    ;
+                      Name=<Action23>;
+                      CaptionML=[DEU=B&erechnen;
+                                 ENU=Calculate];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 VarRecCreate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000003;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 73  ;2   ;Field     ;
+                CaptionML=[DEU=Von Datum;
+                           ENU=From Date];
+                SourceExpr=GdFrDate;
+                ImplicitType=Date }
+
+    { 74  ;2   ;Field     ;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=To Date];
+                SourceExpr=GdToDate;
+                ImplicitType=Date }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Sortiert nach Pers-Nr.;
+                           ENU=Sorting Empl-No.];
+                SourceExpr=GbSortEmpl;
+                ImplicitType=Boolean }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Ausgabe Ampel;
+                           ENU=Output Lights];
+                SourceExpr=GbOutputQuery;
+                ImplicitType=Boolean }
+
+    { 37  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontennr.;
+                           ENU=Time Account No.];
+                SourceExpr=GcTimeAccNo;
+                TableRelation="Time Account/T".No.;
+                ImplicitType=Code10 }
+
+    { 39  ;2   ;Field     ;
+                CaptionML=[DEU=Minimalwert;
+                           ENU=Minimum Value];
+                SourceExpr=GnMinVal;
+                ImplicitType=Decimal }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Maximalwert;
+                           ENU=Maximum Value];
+                SourceExpr=GnMaxVal;
+                ImplicitType=Decimal }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Ampel GrÅn Minimum;
+                           ENU=Lights Green Minimum];
+                SourceExpr=GnQueryGreenMin;
+                Style=Favorable;
+                StyleExpr=TRUE;
+                ImplicitType=Decimal }
+
+    { 43  ;2   ;Field     ;
+                CaptionML=[DEU=Ampel GrÅn Maximum;
+                           ENU=Lights Green Maximum];
+                SourceExpr=GnQueryGreenMax;
+                Style=Favorable;
+                StyleExpr=TRUE;
+                ImplicitType=Decimal }
+
+    { 45  ;2   ;Field     ;
+                CaptionML=[DEU=Ampel Gelb Minimum;
+                           ENU=Lights Yellow Minimum];
+                SourceExpr=GnQueryYellMin;
+                Style=Ambiguous;
+                StyleExpr=TRUE;
+                ImplicitType=Decimal }
+
+    { 63  ;2   ;Field     ;
+                CaptionML=[DEU=Ampel Gelb Maximum;
+                           ENU=Lights Yellow Maximum];
+                SourceExpr=GnQueryYellMax;
+                Style=Ambiguous;
+                StyleExpr=TRUE;
+                ImplicitType=Decimal }
+
+    { 65  ;2   ;Field     ;
+                CaptionML=[DEU=Ampel Rot Minimum;
+                           ENU=Lights Red Minimum];
+                SourceExpr=GnQueryRedMin;
+                Style=Attention;
+                StyleExpr=TRUE;
+                ImplicitType=Decimal }
+
+    { 68  ;2   ;Field     ;
+                CaptionML=[DEU=Ampel Rot Maximum;
+                           ENU=Lights Red Maximum];
+                SourceExpr=GnQueryRedMax;
+                Style=Attention;
+                StyleExpr=TRUE;
+                ImplicitType=Decimal }
+
+    { 2   ;1   ;Group     ;
+                Name=TableVarSatz;
+                Enabled=FALSE;
+                GroupType=Repeater }
+
+    { 11  ;2   ;Field     ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                SourceExpr="Longtext 5";
+                ImplicitType=Text80 }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Wert;
+                           ENU=Value];
+                BlankZero=Yes;
+                SourceExpr="Decimal 5";
+                Style=Favorable;
+                StyleExpr=TRUE;
+                ImplicitType=Decimal }
+
+    { 9   ;2   ;Field     ;
+                Width=10;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                SourceExpr="Code 5";
+                ImplicitType=Code20 }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                SourceExpr="Longtext 6";
+                ImplicitType=Text80 }
+
+    { 59  ;2   ;Field     ;
+                CaptionML=[DEU=Wert;
+                           ENU=Value];
+                BlankZero=Yes;
+                SourceExpr="Decimal 6";
+                Style=Ambiguous;
+                StyleExpr=TRUE;
+                ImplicitType=Decimal }
+
+    { 13  ;2   ;Field     ;
+                Width=10;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                SourceExpr="Code 6";
+                ImplicitType=Code20 }
+
+    { 51  ;2   ;Field     ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                SourceExpr="Longtext 7";
+                ImplicitType=Text80 }
+
+    { 61  ;2   ;Field     ;
+                CaptionML=[DEU=Wert;
+                           ENU=Value];
+                BlankZero=Yes;
+                SourceExpr="Decimal 7";
+                Style=Attention;
+                StyleExpr=TRUE;
+                ImplicitType=Decimal }
+
+    { 49  ;2   ;Field     ;
+                Width=10;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                SourceExpr="Code 7";
+                ImplicitType=Code20 }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                SourceExpr="Longtext 8";
+                ImplicitType=Text80 }
+
+    { 70  ;2   ;Field     ;
+                CaptionML=[DEU=Wert;
+                           ENU=Value];
+                BlankZero=Yes;
+                SourceExpr="Decimal 8";
+                ImplicitType=Decimal }
+
+    { 1900000002;1;Group  ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter] }
+
+    { 30  ;2   ;Field     ;
+                Name=GtFilterEmployee;
+                CaptionML=[DEU=Personalfilter;
+                           ENU=Employee Filter];
+                SourceExpr=GtFilterEmployee;
+                OnLookup=VAR
+                           LbFlag@1113500002 : Boolean;
+                           LiCount@1113500003 : Integer;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               REPEAT
+                                 GvEmployee.DELETEALL;
+                               UNTIL GvEmployee.NEXT = 0;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 GtFilterEmployee := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               IF LcEmplNo <> '' THEN BEGIN
+                                 GtFilterEmployee := LcEmplNo;
+                               END;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Text30 }
+
+    { 1113500011;2;Field  ;
+                Name=GtFilterDepartment;
+                CaptionML=[DEU=Kostenstellenfilter;
+                           ENU=Department Filter];
+                SourceExpr=GtFilterDepartment;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                ImplicitType=Text30 }
+
+    { 1113500010;2;Field  ;
+                Name=GtFilterDivision;
+                CaptionML=[DEU=Abteilungsfilter;
+                           ENU=Division Filter];
+                SourceExpr=GtFilterDivision;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division));
+                ImplicitType=Text30 }
+
+    { 1113500009;2;Field  ;
+                Name=GtFilterActivity;
+                CaptionML=[DEU=TÑtigkeitsfilter;
+                           ENU=Activity Filter];
+                SourceExpr=GtFilterActivity;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity));
+                ImplicitType=Text30 }
+
+    { 1113500008;2;Field  ;
+                Name=GtFilterComp;
+                CaptionML=[DEU=Firmenfilter;
+                           ENU=Company Filter];
+                SourceExpr=GtFilterComp;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company));
+                ImplicitType=Text30 }
+
+    { 1113500007;2;Field  ;
+                Name=GtFilterPayGroup;
+                CaptionML=[DEU=Abrechnungskreisfilter;
+                           ENU=Pay Group Filter];
+                SourceExpr=GtFilterPayGroup;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group));
+                ImplicitType=Text30 }
+
+    { 1113500006;2;Field  ;
+                Name=GtFilterGroup1;
+                CaptionML=[DEU=Gruppe 1 Filter;
+                           ENU=Group 1 Filter];
+                SourceExpr=GtFilterGroup1;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1));
+                ImplicitType=Text30 }
+
+    { 1113500005;2;Field  ;
+                Name=GtFilterGroup2;
+                CaptionML=[DEU=Gruppe 2 Filter;
+                           ENU=Group 2 Filter];
+                SourceExpr=GtFilterGroup2;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2));
+                ImplicitType=Text30 }
+
+    { 1113500004;2;Field  ;
+                Name=GtFilterGroup3;
+                CaptionML=[DEU=Gruppe 3 Filter;
+                           ENU=Group 3 Filter];
+                SourceExpr=GtFilterGroup3;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3));
+                ImplicitType=Text30 }
+
+    { 1113500003;2;Field  ;
+                Name=GtFilterTimeObj;
+                CaptionML=[DEU=Zeitobjektfilter;
+                           ENU=Time Object Filter];
+                SourceExpr=GtFilterTimeObj;
+                TableRelation="Time Object/T".No.;
+                ImplicitType=Text30 }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList1@1113500000 : Page 5056276;
+      GfEmployeeList2@1113500001 : Page 5056291;
+      GuStdServices@1113500002 : Codeunit 5056250;
+      GrInteger@1113500003 : Record 2000000026;
+      GrSetup@1113500005 : Record 5056250;
+      GrEmployee@1113500006 : Record 5056260;
+      GrEmployee1@1113500007 : Record 5056260;
+      GvEmployee@1113500008 : TEMPORARY Record 5056260;
+      GwWindowVarRec@1113500009 : Dialog;
+      GiCurrentSteps@1113500010 : Integer;
+      GtFilterEmployee@1113500011 : Text[30];
+      GtFilterDepartment@1113500012 : Text[30];
+      GtFilterDivision@1113500013 : Text[30];
+      GtFilterActivity@1113500014 : Text[30];
+      GtFilterComp@1113500015 : Text[30];
+      GtFilterPayGroup@1113500016 : Text[30];
+      GtFilterGroup1@1113500017 : Text[30];
+      GtFilterGroup2@1113500018 : Text[30];
+      GtFilterGroup3@1113500019 : Text[30];
+      GtFilterTimeObj@1113500020 : Text[30];
+      TgField001@1113500021 : TextConst 'DEU=Personalnummer ##############1#\;ENU=Employee No. ##############1#\';
+      TgField002@1113500022 : TextConst 'DEU=Name           ##############2#\;ENU=Name           ##############2#\';
+      GdFrDate@1113500023 : Date;
+      GdToDate@1113500024 : Date;
+      GcTimeAccNo@1113500025 : Code[10];
+      GnMinVal@1113500026 : Decimal;
+      GnMaxVal@1113500027 : Decimal;
+      GnQueryGreenMin@1113500028 : Decimal;
+      GnQueryGreenMax@1113500029 : Decimal;
+      GnQueryYellMin@1113500030 : Decimal;
+      GnQueryYellMax@1113500031 : Decimal;
+      GnQueryRedMin@1113500032 : Decimal;
+      GnQueryRedMax@1113500033 : Decimal;
+      GiRecCount@1113500034 : Integer;
+      GiI@1113500035 : Integer;
+      GiJ@1113500036 : Integer;
+      TgText001@1113500037 : TextConst 'DEU=kleiner;ENU=smaller than';
+      TgText002@1113500038 : TextConst 'DEU=zwischen;ENU=between';
+      TgText003@1113500039 : TextConst 'DEU=grî·er;ENU=greater than';
+      TgText004@1113500040 : TextConst 'DEU=und;ENU=and';
+      GbSortEmpl@1113500041 : Boolean;
+      GbOutputQuery@1113500042 : Boolean;
+      TgText005@1113500043 : TextConst 'DEU=innerhalb;ENU=within';
+
+    PROCEDURE VarRecCreate@3();
+    VAR
+      LbLoop@1113500000 : Boolean;
+    BEGIN
+      GwWindowVarRec.OPEN(TgField001 + TgField002);
+
+      Rec.RESET;
+      IF Rec.FIND('-') THEN BEGIN
+        REPEAT
+          Rec.DELETEALL;
+        UNTIL Rec.NEXT = 0;
+      END;
+
+      GrEmployee.RESET;
+      IF GbSortEmpl THEN BEGIN
+        GrEmployee.SETCURRENTKEY(GrEmployee."No.");
+      END ELSE BEGIN
+        GrEmployee.SETCURRENTKEY(GrEmployee.Name);
+      END;
+      IF GtFilterEmployee <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."No.",GtFilterEmployee);
+      IF GtFilterDepartment <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Department No.",GtFilterDepartment);
+      IF GtFilterDivision <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Division No.",GtFilterDivision);
+      IF GtFilterActivity <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Activity No.",GtFilterActivity);
+      IF GtFilterComp <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Company No.",GtFilterComp);
+      IF GtFilterPayGroup <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Pay Group No.",GtFilterPayGroup);
+      IF GtFilterGroup1 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 1",GtFilterGroup1);
+      IF GtFilterGroup2 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 2",GtFilterGroup2);
+      IF GtFilterGroup3 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 3",GtFilterGroup3);
+      IF GtFilterTimeObj <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Time Object No.",GtFilterTimeObj);
+
+      GrEmployee.SETRANGE(GrEmployee."Time Account Filter 1",GcTimeAccNo);
+
+      GrEmployee.SETRANGE(GrEmployee."Date Filter",GdFrDate,GdToDate);
+
+      GiRecCount := 100000;
+      Rec.INIT;
+      Rec."Code 1" := FORMAT(GiRecCount);
+      Rec.INSERT;
+      IF NOT GbOutputQuery THEN BEGIN
+        Rec."Longtext 5" := TgText002 + ' ' + FORMAT(GnMinVal) + ' ' + TgText004 + ' ' + FORMAT(GnMaxVal);
+        Rec."Longtext 6" := TgText001 + ' ' + FORMAT(GnMinVal);
+        Rec."Longtext 7" := TgText003 + ' ' + FORMAT(GnMaxVal);
+      END ELSE BEGIN
+        Rec."Longtext 5" := TgText005 + ' ' + FORMAT(GnQueryGreenMin) + ' ' + TgText004 + ' ' + FORMAT(GnQueryGreenMax);
+        Rec."Longtext 6" := TgText005 + ' ' + FORMAT(GnQueryYellMin) + ' ' + TgText004 + ' ' + FORMAT(GnQueryYellMax);
+        Rec."Longtext 7" := TgText005 + ' ' + FORMAT(GnQueryRedMin) + ' ' + TgText004 + ' ' + FORMAT(GnQueryRedMax);
+      END;
+      Rec.MODIFY;
+
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          LbLoop := FALSE;
+          IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+             (GrEmployee."All Modules Inactive" = TRUE) OR (GrEmployee."Time Processing Inactive" = TRUE) OR
+             ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdToDate)) OR
+             ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdFrDate)) THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            GwWindowVarRec.UPDATE(1,GrEmployee."No.");
+            GwWindowVarRec.UPDATE(2,GrEmployee.Name);
+            GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 1");
+            IF NOT GbOutputQuery THEN BEGIN
+              IF GrEmployee."Time Account direct 1" < GnMinVal THEN BEGIN
+                GiJ := 6;
+              END ELSE BEGIN
+                IF GrEmployee."Time Account direct 1" > GnMaxVal THEN BEGIN
+                  GiJ := 7;
+                END ELSE BEGIN
+                  GiJ := 5;
+                END;
+              END;
+            END ELSE BEGIN
+              IF (GrEmployee."Time Account direct 1" >= GnQueryGreenMin) AND
+                 (GrEmployee."Time Account direct 1" <= GnQueryGreenMax) THEN BEGIN
+                GiJ := 5;
+              END ELSE BEGIN
+                IF (GrEmployee."Time Account direct 1" >= GnQueryYellMin) AND
+                   (GrEmployee."Time Account direct 1" <= GnQueryYellMax) THEN BEGIN
+                  GiJ := 6;
+                END ELSE BEGIN
+                  IF (GrEmployee."Time Account direct 1" >= GnQueryRedMin) AND
+                     (GrEmployee."Time Account direct 1" <= GnQueryRedMax) THEN BEGIN
+                    GiJ := 7;
+                  END ELSE BEGIN
+                    GiJ := 8;
+                  END;
+                END;
+              END;
+            END;
+            GiI := 100001;
+            REPEAT
+              IF Rec.GET(FORMAT(GiI)) THEN BEGIN
+                IF GiJ = 6 THEN BEGIN
+                  IF Rec."Longtext 6" = '' THEN BEGIN
+                    Rec."Longtext 6" := GrEmployee.Name + ' (' + GrEmployee."No." + ')';
+                    Rec."Decimal 6" := GrEmployee."Time Account direct 1";
+                    Rec.MODIFY;
+                    GiJ := 0;
+                  END;
+                END;
+                IF GiJ = 7 THEN BEGIN
+                  IF Rec."Longtext 7" = '' THEN BEGIN
+                    Rec."Longtext 7" := GrEmployee.Name+ ' (' + GrEmployee."No." + ')';
+                    Rec."Decimal 7" := GrEmployee."Time Account direct 1";
+                    Rec.MODIFY;
+                    GiJ := 0;
+                  END;
+                END;
+                IF GiJ = 5 THEN BEGIN
+                  IF Rec."Longtext 5" = '' THEN BEGIN
+                    Rec."Longtext 5" := GrEmployee.Name+ ' (' + GrEmployee."No." + ')';
+                    Rec."Decimal 5" := GrEmployee."Time Account direct 1";
+                    Rec.MODIFY;
+                    GiJ := 0;
+                  END;
+                END;
+                IF GiJ = 8 THEN BEGIN
+                  IF Rec."Longtext 8" = '' THEN BEGIN
+                    Rec."Longtext 8" := GrEmployee.Name+ ' (' + GrEmployee."No." + ')';
+                    Rec."Decimal 8" := GrEmployee."Time Account direct 1";
+                    Rec.MODIFY;
+                    GiJ := 0;
+                  END;
+                END;
+              END;
+              GiI := GiI + 1;
+            UNTIL GiI > GiRecCount;
+
+            IF GiJ > 0 THEN BEGIN
+              GiRecCount := GiRecCount + 1;
+              Rec.INIT;
+              Rec."Code 1" := FORMAT(GiRecCount);
+              Rec.INSERT;
+
+              IF GiJ = 6 THEN BEGIN
+                Rec."Longtext 6" := GrEmployee.Name+ ' (' + GrEmployee."No." + ')';
+                Rec."Decimal 6" := GrEmployee."Time Account direct 1";
+              END;
+              IF GiJ = 7 THEN BEGIN
+                Rec."Longtext 7" := GrEmployee.Name+ ' (' + GrEmployee."No." + ')';
+                Rec."Decimal 7" := GrEmployee."Time Account direct 1";
+              END;
+              IF GiJ = 5 THEN BEGIN
+                Rec."Longtext 5" := GrEmployee.Name+ ' (' + GrEmployee."No." + ')';
+                Rec."Decimal 5" := GrEmployee."Time Account direct 1";
+              END;
+              IF GiJ = 8 THEN BEGIN
+                Rec."Longtext 8" := GrEmployee.Name+ ' (' + GrEmployee."No." + ')';
+                Rec."Decimal 8" := GrEmployee."Time Account direct 1";
+              END;
+
+              Rec.MODIFY;
+            END;
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+
+      IF Rec.FIND('-') THEN;
+      GwWindowVarRec.CLOSE();
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

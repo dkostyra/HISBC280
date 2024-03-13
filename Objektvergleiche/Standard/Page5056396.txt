@@ -1,0 +1,474 @@
+OBJECT Page 5056396 EmployeeAssSumsSetupCard/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.06.15;
+    Time=14:39:14;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Personal Bewertung Summen/Einrichtung Karte;
+               ENU=Employee Assessment Sums/Setup Card];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5056272;
+    PageType=Card;
+    OnOpenPage=VAR
+                 LiLineNumber@1113500000 : Integer;
+               BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056396');
+
+                 GrSetupTM.GET('1');
+
+                 Rec.RESET;
+                 Rec.FILTERGROUP(4);
+                 Rec.SETRANGE(Rec."Employee No.",GcEmplNo);
+                 Rec.FILTERGROUP(0);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1113500000;;Container;
+                ContainerType=ContentArea }
+
+    { 1113500076;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 1113500033;2;Field  ;
+                Name=Employee No.;
+                CaptionML=[DEU=Personalnr.;
+                           ENU=Employee No.];
+                SourceExpr="Employee No.";
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           GrEmployee.RESET;
+                           IF GcEmplNo <> '' THEN BEGIN
+                             GrEmployee.SETRANGE(GrEmployee."No.",GcEmplNo);
+                           END;
+                           CLEAR(GfEmployeeList);
+                           GfEmployeeList.SETTABLEVIEW(GrEmployee);
+                           GfEmployeeList.LOOKUPMODE(TRUE);
+                           IF GfEmployeeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfEmployeeList.GETRECORD(GrEmployee);
+                             Rec."Employee No." := GrEmployee."No.";
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500032;2;Field  ;
+                Name=Name;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=Name;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1000000085;2;Field  ;
+                Name=Employee User ID;
+                CaptionML=[DEU=Personal UserID;
+                           ENU=Employee User ID];
+                SourceExpr="Employee User ID";
+                ImplicitType=Code50 }
+
+    { 1000000080;2;Field  ;
+                Name=DimensionCodeAccess1;
+                CaptionML=[DEU=Dimension Code Zugriff 1;
+                           ENU=Dimension Code Access1];
+                SourceExpr=DimensionCodeAccess1;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1000000079;2;Field  ;
+                Name=DimensionValueAccess1;
+                CaptionML=[DEU=Dimension Wert Zugriff 1;
+                           ENU=Dimension Value Access1];
+                SourceExpr=DimensionValueAccess1;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1000000078;2;Field  ;
+                Name=DimensionCodeAccess2;
+                CaptionML=[DEU=Dimension Code Zugriff 2;
+                           ENU=Dimension Code Access2];
+                SourceExpr=DimensionCodeAccess2;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1000000077;2;Field  ;
+                Name=DimensionValueAccess2;
+                CaptionML=[DEU=Dimension Wert Zugriff 2;
+                           ENU=Dimension Value Access2];
+                SourceExpr=DimensionValueAccess2;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1000000076;2;Field  ;
+                Name=DimensionCodeAccess3;
+                CaptionML=[DEU=Dimension Code Zugriff 3;
+                           ENU=Dimension Code Access3];
+                SourceExpr=DimensionCodeAccess3;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1000000075;2;Field  ;
+                Name=DimensionValueAccess3;
+                CaptionML=[DEU=Dimension Wert Zugriff 3;
+                           ENU=Dimension Value Access3];
+                SourceExpr=DimensionValueAccess3;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1000000074;2;Field  ;
+                Name=DimensionCodeAccess4;
+                CaptionML=[DEU=Dimension Code Zugriff 4;
+                           ENU=Dimension Code Access4];
+                SourceExpr=DimensionCodeAccess4;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1000000073;2;Field  ;
+                Name=DimensionValueAccess4;
+                CaptionML=[DEU=Dimension Wert Zugriff 4;
+                           ENU=Dimension Value Access4];
+                SourceExpr=DimensionValueAccess4;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1113500144;1;Group  ;
+                CaptionML=[DEU=Bewertung Summen;
+                           ENU=Assessment Sums];
+                GroupType=Group }
+
+    { 1000000081;2;Field  ;
+                Name=PerformanceAssessment;
+                CaptionML=[DEU=Leistung;
+                           ENU=Performance Assessment];
+                SourceExpr=PerformanceAssessment;
+                ImplicitType=Decimal }
+
+    { 1000000082;2;Field  ;
+                Name=CompetenceAssessment;
+                CaptionML=[DEU=Kompetenz;
+                           ENU=Competence Assessment];
+                SourceExpr=CompetenceAssessment;
+                ImplicitType=Decimal }
+
+    { 1000000083;2;Field  ;
+                Name=GoalAssessment;
+                CaptionML=[DEU=Ziel;
+                           ENU=Goal Assessment];
+                SourceExpr=GoalAssessment;
+                ImplicitType=Decimal }
+
+    { 1000000084;2;Field  ;
+                Name=PotentialAssessment;
+                CaptionML=[DEU=Potenzial;
+                           ENU=Potential Assessment];
+                SourceExpr=PotentialAssessment;
+                ImplicitType=Decimal }
+
+    { 1000000086;2;Field  ;
+                Name=ProfCompAssessment;
+                CaptionML=[DEU=Fachkompetenz;
+                           ENU=Prof Comp Assessment];
+                SourceExpr=ProfCompAssessment;
+                ImplicitType=Decimal }
+
+    { 1000000087;2;Field  ;
+                Name=MethodCompAssessment;
+                CaptionML=[DEU=Methodenkompetenz;
+                           ENU=Method Comp Assessment];
+                SourceExpr=MethodCompAssessment;
+                ImplicitType=Decimal }
+
+    { 1000000088;2;Field  ;
+                Name=SocialCompAssessment;
+                CaptionML=[DEU=Sozialkompetenz;
+                           ENU=Social Comp Assessment];
+                SourceExpr=SocialCompAssessment;
+                ImplicitType=Decimal }
+
+    { 1000000089;2;Field  ;
+                Name=PersonalCompAssessment;
+                CaptionML=[DEU=Persînliche Kompetenz;
+                           ENU=Personal Comp Assessment];
+                SourceExpr=PersonalCompAssessment;
+                ImplicitType=Decimal }
+
+    { 1000000090;2;Field  ;
+                Name=LeaderCompAssessment;
+                CaptionML=[DEU=FÅhrungskompetenz;
+                           ENU=Leader Comp Assessment];
+                SourceExpr=LeaderCompAssessment;
+                ImplicitType=Decimal }
+
+    { 1000000068;1;Group  ;
+                CaptionML=[DEU=Einrichtung Leistungbewertung Gewichtung;
+                           ENU=Setup Performance Assessment Weighting];
+                GroupType=Group }
+
+    { 1000000000;2;Field  ;
+                Name=PerformAssessControlActive;
+                CaptionML=[DEU=Steuerung aktiv;
+                           ENU=Perform Assess Control Active];
+                SourceExpr=PerformAssessControlActive;
+                ImplicitType=Boolean }
+
+    { 1000000001;2;Field  ;
+                Name=PerformAssessCompActive;
+                CaptionML=[DEU=Kompetenz aktiv;
+                           ENU=Perform Assess Comp Active];
+                SourceExpr=PerformAssessCompActive;
+                ImplicitType=Boolean }
+
+    { 1000000002;2;Field  ;
+                Name=PerformAssessCompWeighting;
+                CaptionML=[DEU=Kompetenz Gewichtung;
+                           ENU=Perform Assess Comp Weighting];
+                SourceExpr=PerformAssessCompWeighting;
+                ImplicitType=Decimal }
+
+    { 1000000003;2;Field  ;
+                Name=PerformAssessGoalActive;
+                CaptionML=[DEU=Ziel aktiv;
+                           ENU=Perform Assess Goal Active];
+                SourceExpr=PerformAssessGoalActive;
+                ImplicitType=Boolean }
+
+    { 1000000004;2;Field  ;
+                Name=PerformAssessGoalWeighting;
+                CaptionML=[DEU=Ziel Gewichtung;
+                           ENU=Perform Assess Goal Weighting];
+                SourceExpr=PerformAssessGoalWeighting;
+                ImplicitType=Decimal }
+
+    { 1000000005;2;Field  ;
+                Name=PerformAssessPotentActive;
+                CaptionML=[DEU=Potenzial aktiv;
+                           ENU=Perform Assess Potent Active];
+                SourceExpr=PerformAssessPotentActive;
+                ImplicitType=Boolean }
+
+    { 1000000006;2;Field  ;
+                Name=PerformAssessPotentWeighting;
+                CaptionML=[DEU=Potenzial Gewichtung;
+                           ENU=Perform Assess Potent Weighting];
+                SourceExpr=PerformAssessPotentWeighting;
+                ImplicitType=Decimal }
+
+    { 1000000007;1;Group  ;
+                CaptionML=[DEU=Einrichtung Kompetenzbewertung Gewichtung;
+                           ENU=Setup Competence Assessment Weighting];
+                GroupType=Group }
+
+    { 1000000054;2;Field  ;
+                Name=CompAssessProfessionActive;
+                CaptionML=[DEU=Fachkompetenz aktiv;
+                           ENU=Comp Assess Profession Active];
+                SourceExpr=CompAssessProfessionActive;
+                ImplicitType=Boolean }
+
+    { 1000000053;2;Field  ;
+                Name=CompAssessProfessionWeighting;
+                CaptionML=[DEU=Fachkompetenz Gewichtung;
+                           ENU=Comp Assess Profession Weighting];
+                SourceExpr=CompAssessProfessionWeighting;
+                ImplicitType=Decimal }
+
+    { 1000000052;2;Field  ;
+                Name=CompAssessMethodActive;
+                CaptionML=[DEU=Methodenkompetenz aktiv;
+                           ENU=Comp Assess Method Active];
+                SourceExpr=CompAssessMethodActive;
+                ImplicitType=Boolean }
+
+    { 1000000051;2;Field  ;
+                Name=CompAssessMethodWeighting;
+                CaptionML=[DEU=Methodenkompetenz Gewichtung;
+                           ENU=Comp Assess Method Weighting];
+                SourceExpr=CompAssessMethodWeighting;
+                ImplicitType=Decimal }
+
+    { 1000000050;2;Field  ;
+                Name=CompAssessSocialActive;
+                CaptionML=[DEU=Sozialkompetenz aktiv;
+                           ENU=Comp Assess Social Active];
+                SourceExpr=CompAssessSocialActive;
+                ImplicitType=Boolean }
+
+    { 1000000049;2;Field  ;
+                Name=CompAssessSocialWeighting;
+                CaptionML=[DEU=Sozialkompetenz Gewichtung;
+                           ENU=Comp Assess Social Weighting];
+                SourceExpr=CompAssessSocialWeighting;
+                ImplicitType=Decimal }
+
+    { 1000000048;2;Field  ;
+                Name=CompAssessPersonalActive;
+                CaptionML=[DEU=Persînliche Kompetenz aktiv;
+                           ENU=Comp Assess Personal Active];
+                SourceExpr=CompAssessPersonalActive;
+                ImplicitType=Boolean }
+
+    { 1000000047;2;Field  ;
+                Name=CompAssessPersonalWeighting;
+                CaptionML=[DEU=Persînliche Kompetenz Gewichtung;
+                           ENU=Comp Assess Personal Weighting];
+                SourceExpr=CompAssessPersonalWeighting;
+                ImplicitType=Decimal }
+
+    { 1000000046;2;Field  ;
+                Name=CompAssessLeadershipActive;
+                CaptionML=[DEU=FÅhrungskompetenz aktiv;
+                           ENU=Comp Assess Leadership Active];
+                SourceExpr=CompAssessLeadershipActive;
+                ImplicitType=Boolean }
+
+    { 1000000045;2;Field  ;
+                Name=CompAssessLeadershipWeighting;
+                CaptionML=[DEU=FÅhrungskompetenz Gewichtung;
+                           ENU=Comp Assess Leadership Weighting];
+                SourceExpr=CompAssessLeadershipWeighting;
+                ImplicitType=Decimal }
+
+    { 1000000031;1;Group  ;
+                Name=Parameter;
+                CaptionML=[DEU=Parameter;
+                           ENU=Parameter];
+                GroupType=Group }
+
+    { 1000000034;2;Field  ;
+                Name=RecordDateModify;
+                CaptionML=[DEU=Datensatz Datum letzte énderung;
+                           ENU=Record Date Modify];
+                SourceExpr=RecordDateModify;
+                ImplicitType=Date }
+
+    { 1000000033;2;Field  ;
+                Name=RecordTimeModify;
+                CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                           ENU=Record Time Modify];
+                SourceExpr=RecordTimeModify;
+                ImplicitType=Time }
+
+    { 1000000032;2;Field  ;
+                Name=RecordUserNoModify;
+                CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                           ENU=Record UserNo Modify];
+                SourceExpr=RecordUserNoModify;
+                ImplicitType=Code50 }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList@1113500003 : Page 5056367;
+      GfDimCodeList@1113500012 : Page 5056394;
+      GfDimValueList@1113500011 : Page 5056250;
+      GfEmplCGPList@1000000001 : Page 5056779;
+      GfEmplPropList@1000000000 : Page 5056782;
+      GfCopyTo@1000000025 : Page 5056503;
+      GuStdServices@1113500018 : Codeunit 5056250;
+      GuApplServices@1000000027 : Codeunit 5056255;
+      GrEmployee@1000000026 : Record 5056260;
+      GrEmplAss@1113500016 : Record 5056272;
+      GrSetupTM@1113500014 : Record 5056275;
+      GrUserLineTM@1113500017 : Record 5056261;
+      GrDimCode@1113500013 : Record 5056270;
+      GrDimValue@1113500010 : Record 5056315;
+      GrProperty@1113500007 : Record 5056400;
+      GrEmplCGPGroup@1000000020 : Record 5056431;
+      GrEmplCGPGroup1@1000000019 : Record 5056431;
+      GrEmplCGPGroupLine@1000000018 : Record 5056432;
+      GrEmplCGPGroupLine1@1000000017 : Record 5056432;
+      GrEmplPropGroup@1000000016 : Record 5056433;
+      GrEmplPropGroup1@1000000015 : Record 5056433;
+      GrEmplPropGroupLine@1000000014 : Record 5056434;
+      GrEmplPropGroupLine1@1000000013 : Record 5056434;
+      GcEmplNo@1113500006 : Code[20];
+      TgText004@1000000009 : TextConst 'DEU=Sollen die Kompetenz/Ziel/Potenzial-Elemente nur fÅr die aktuelle Periode %1 bis %2 geÑndert werden?;ENU=Do you want to change the competence/goal/potential-elements only for the current period from %1 to %2?';
+      TgText005@1000000008 : TextConst 'DEU=Sollen die Kompetenz/Ziel/Potenzial-Elemente tatsÑchlich fÅr alle Perioden geÑndert werden?;ENU=Do you want to change the competence/goal/potential-elements for all periods indeed?';
+      TgText006@1000000007 : TextConst 'DEU=Sollen die Eigenschaft-Elemente nur fÅr die aktuelle Periode %1 bis %2 geÑndert werden?;ENU=Do you want to change the property-elements only for the current period from %1 to %2?';
+      TgText007@1000000006 : TextConst 'DEU=Sollen die Eigenschaft-Elemente tatsÑchlich fÅr alle Perioden geÑndert werden?;ENU=Do you want to change the property-elements for all periods indeed?';
+      GiAssessmentCount@1000000012 : Integer;
+      GbChangeElementsAll@1000000011 : Boolean;
+      GbChangeElementsPeriod@1000000010 : Boolean;
+
+    PROCEDURE Def@1113500000(PcEmplNo@1113500000 : Code[20]);
+    BEGIN
+      GcEmplNo := PcEmplNo;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

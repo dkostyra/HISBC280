@@ -1,0 +1,179 @@
+OBJECT Table 5026272 PSA Job Account Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.08.18;
+    Time=12:00:00;
+    Version List=PSA11.00.10;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=PSA Projektkontoposten;
+               ENU=PSA Job Account Entry];
+    LookupPageID=Page5026016;
+    DrillDownPageID=Page5026016;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Job Status          ;Option        ;CaptionML=[DEU=Projektstatus;
+                                                              ENU=Job Status];
+                                                   OptionCaptionML=[DEU=Planung,Angebot,Auftrag,Abgeschlossen;
+                                                                    ENU=Planning,Quote,Order,Completed];
+                                                   OptionString=Planing,Quote,Order,Completed }
+    { 3   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+    { 4   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto,Ressourcengruppe,Arbeitspaket;
+                                                                    ENU=Resource,Item,Account (G/L),Group (Resource),Work Package];
+                                                   OptionString=Resource,Item,Account (G/L),Group (Resource),Work Package }
+    { 5   ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(Resource)) Resource
+                                                                 ELSE IF (Type=CONST(Item)) Item
+                                                                 ELSE IF (Type=CONST("Account (G/L)")) "G/L Account"
+                                                                 ELSE IF (Type=CONST("Group (Resource)")) "Resource Group"
+                                                                 ELSE IF (Type=CONST(Work Package)) "Work Package";
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 6   ;   ;Phase Code          ;Code10        ;TableRelation=Phase;
+                                                   CaptionML=[DEU=Hauptaktivit„tscode;
+                                                              ENU=Phase Code] }
+    { 7   ;   ;Task Code           ;Code10        ;TableRelation=Task;
+                                                   CaptionML=[DEU=Unteraktivit„tscode;
+                                                              ENU=Task Code] }
+    { 8   ;   ;Step Code           ;Code10        ;TableRelation=Step.Code WHERE (Job No.=FIELD(Job No.));
+                                                   CaptionML=[DEU=Teilaktivit„tscode;
+                                                              ENU=Step Code] }
+    { 9   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 10  ;   ;Resource Group No.  ;Code20        ;TableRelation="Resource Group";
+                                                   OnValidate=BEGIN
+                                                                Type := Type::"Group (Resource)";
+                                                                "No." := "Resource Group No.";
+                                                              END;
+
+                                                   CaptionML=[DEU=Res.-Gruppennr.;
+                                                              ENU=Resource Group No.] }
+    { 11  ;   ;Quantity (Base)     ;Decimal       ;CaptionML=[DEU=Menge (Basis);
+                                                              ENU=Quantity (Base)];
+                                                   DecimalPlaces=0:5 }
+    { 12  ;   ;Total Cost (LCY)    ;Decimal       ;CaptionML=[DEU=Einstandsbetrag (MW);
+                                                              ENU=Total Cost (LCY)];
+                                                   AutoFormatType=1 }
+    { 13  ;   ;Total Price (LCY)   ;Decimal       ;CaptionML=[DEU=Verkaufsbetrag (MW);
+                                                              ENU=Total Price (LCY)];
+                                                   AutoFormatType=1 }
+    { 14  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              LoginMgt@1000 : Codeunit 418;
+                                                            BEGIN
+                                                              LoginMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer ID;
+                                                              ENU=User ID] }
+    { 27  ;   ;Job Budget Name     ;Code10        ;TableRelation="PSA Job Budget Name";
+                                                   CaptionML=[DEU=Projektbudgetname;
+                                                              ENU=Job Budget Name] }
+    { 28  ;   ;Version No.         ;Code20        ;CaptionML=[DEU=Version Nr.;
+                                                              ENU=Version No.] }
+    { 29  ;   ;PSP Line No.        ;Integer       ;CaptionML=[DEU=PSP Zeilennr.;
+                                                              ENU=PSP Line No.] }
+    { 30  ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 31  ;   ;Work Package Code   ;Code20        ;TableRelation="Work Package";
+                                                   CaptionML=[DEU=Arbeitspaketcode;
+                                                              ENU=Work Package Code] }
+    { 32  ;   ;Active              ;Boolean       ;CaptionML=[DEU=Aktiv;
+                                                              ENU=Active] }
+    { 33  ;   ;Job Account No.     ;Code20        ;TableRelation="Job Account";
+                                                   CaptionML=[DEU=Projektkontonr;
+                                                              ENU=Job Account No.] }
+    { 34  ;   ;Sales Job Account No.;Code20       ;TableRelation="Job Account";
+                                                   CaptionML=[DEU=Verkauf Projektkontonr.;
+                                                              ENU=Sales Job Account No.] }
+    { 43  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 44  ;   ;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   CaptionClass='1,2,2' }
+    { 45  ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnLookup=BEGIN
+                                                              ShowDimensions;
+                                                            END;
+
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 50  ;   ;Responsibility Center;Code10       ;TableRelation="Responsibility Center";
+                                                   CaptionML=[DEU=Zust„ndigkeitseinheitencode;
+                                                              ENU=Responsibility Center];
+                                                   Description=PSA008.stw;
+                                                   Editable=No }
+    { 5402;   ;Variant Code        ;Code10        ;TableRelation=IF (Type=CONST(Item)) "Item Variant".Code WHERE (Item No.=FIELD(No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Job No.,Job Budget Name,Version No.      }
+    {    ;Active,Job Status,Job Account No.,Sales Job Account No.,Job No.,Job Budget Name,Global Dimension 1 Code,Global Dimension 2 Code,Date;
+                                                   SumIndexFields=Quantity (Base),Total Cost (LCY),Total Price (LCY) }
+    {    ;Active,Job No.,Job Budget Name,Version No. }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE ShowDimensions@2();
+    VAR
+      DimMgt@1000 : Codeunit 408;
+    BEGIN
+      DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      PSA Job Account Entry
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      ok
+      mr   Michael Romano
+      rd
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2002-10-02  OK                Build
+      01  2005-04-06  mr                TabRelation in "Step Code"
+      02  2006-07-25  mr   1050         Work Paket -> Work Package
+      03  2007-08-24  mr                TabRelation changed in PhaseCodes
+      04  2008-10-07  rd   3144         removed unused variables.
+      05  2008-10-16  rd   3144         Local variable renamed JobAccountEntryDim -> JobAccountEntryDimLoc in UpdateDim().
+      006 2012-07-16  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      07  2013-08-13  mr   223          Fields for UserID enlarged to 50
+      008 2014-03-27  stw  357          New "Field Responsibility Center"
+      009 2016-02-04  dde  1077         increase field length from Code10 to Code20 for field 31 "Work Package Code"
+      010 2018-05-08  mr                Upgrade NAV2018 CU4: Property DataClassification changed to EndUserIdentifiableInformation in UserID Fields
+      011 2018-07-24  stw  QA           Delete Unused Variable
+    }
+    END.
+  }
+}
+

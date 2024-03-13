@@ -1,0 +1,431 @@
+OBJECT Page 5026262 PSA PSP-Line (Activity)
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA8.00.30,KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=PSP-Zeilenauswahl;
+               ENU=PSP line selection];
+    SourceTable=Table5026264;
+    DataCaptionFields=Job No.;
+    PageType=List;
+    OnInit=BEGIN
+             // START PSA07.stw
+             ShowBold := FALSE;
+             // STOP PSA07.stw
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       // START PSA010.stw
+                       IsNoWorkPackageLine := Type <> Type::"Work Package";
+                       ShowBold := Type IN [Type::"Begin-Total",Type::"End-Total",Type::Heading,Type::"Heading-Sum"];
+                       // STOP PSA010.stw
+                     END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction = ACTION::LookupOK THEN
+                         CurrPage.SETSELECTIONFILTER(Rec);
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5025869;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025855;1;Group     ;
+                GroupType=Repeater }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                Description=PSA012.stw;
+                SourceExpr="Line No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 5025866;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Position No.";
+                ImplicitType=Code20 }
+
+    { 5025856;2;Field     ;
+                Lookup=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 5025863;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Status";
+                HideValue=IsNoWorkPackageLine;
+                ImplicitType=Option }
+
+    { 5025857;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025858;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025859;2;Field     ;
+                Lookup=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025861;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Description;
+                Style=Strong;
+                StyleExpr=ShowBold;
+                ImplicitType=Text100 }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Outline Agreement Performance";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Outline Agreement No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025867;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Invoicing Type";
+                ImplicitType=Option }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Customer Reference";
+                ImplicitType=Code30 }
+
+    { 5025860;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Quantity;
+                HideValue=IsNoWorkPackageLine;
+                ImplicitType=Decimal }
+
+    { 5025868;2;Field     ;
+                Lookup=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Type Code";
+                ImplicitType=Code10 }
+
+    { 5025864;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Qty. (Job Budget)";
+                Visible=FALSE;
+                HideValue=IsNoWorkPackageLine;
+                ImplicitType=Decimal }
+
+    { 5025865;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Usage Quantity (Base)";
+                Visible=FALSE;
+                HideValue=IsNoWorkPackageLine;
+                ImplicitType=Decimal }
+
+    { 5025862;2;Field     ;
+                Lookup=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Unit of Measure Code";
+                ImplicitType=Code10 }
+
+    { 5025850;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Total Cost (LCY)";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50008;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50007;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50006;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50005;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Total Cost with Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 5025851;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                Description=PSA012.stw;
+                SourceExpr="No Consideration in Planning";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                Description=PSA012.stw;
+                SourceExpr="Fixed Starting Date";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                Description=PSA012.stw;
+                SourceExpr="Fixed Ending Date";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025870;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No Transfer To TempVision";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 50036;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr=Addendum;
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 50035;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Effort Range Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50034;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Quantity FC";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50033;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Total Cost (LCY) FC";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50032;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Total Price (LCY) FC";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50031;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50030;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50029;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50028;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50027;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50026;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50025;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Total Cost with Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50024;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50023;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50022;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Administr. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50021;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50019;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50020;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50018;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Total Cost w. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50017;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50016;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50015;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50014;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50013;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50012;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Total Cost with Oh. (LCY)";
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      IsNoWorkPackageLine@5025851 : Boolean INDATASET;
+      ShowBold@5025850 : Boolean INDATASET;
+
+    PROCEDURE GetSelection@5025850(VAR PSPLineVar@5025850 : Record 5026264);
+    BEGIN
+      // START PSA008.stw
+      CurrPage.SETSELECTIONFILTER(PSPLineVar);
+      // STOP PSA008.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project PSA
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      gh
+      mr   Michael Romano
+      ok
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2002-06-10  ok                Create
+      01  2003-08-20  gh                New Field "Positionsno."
+      02  2005-01-19  mr                German Caption
+      03  2005-03-17  mr   ST6-0072     Show HeaderLines and Begin-Totals
+      04  2005-03-30  mr                Datacaption Field
+      05  2005-08-31  mr                Field Deductible inserted
+      06  2006-06-27  mr                Style Guide, Border Size
+                                        Field "Work Type Code" inserted
+      07  2011-11-03  stw               Show Bold depending on PSPLine Type
+      008 2014-07-23  stw  523          GetSelection-Function
+      009 2014-07-24  mr   395          Set Fields to Lookup=FALSE
+      010 2014-07-24  stw  520          Standardization of PSP Pages
+      011 2015-04-24  mr                Field "Total Cost (LCY)" inserted
+      012 2015-04-30  stw  619          Show Fields
+                                        - "No Consideration in Planning" (Visible FALSE)
+                                        - "Fixed Starting Date"  (Visible FALSE)
+                                        - "Fixed Ending date" (Visible FALSE)
+                                        - "Line No." (Visible FALSE)
+      013 2015-07-03  stw  811          Field "No Transfer To TempVision" (Visible No)
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-25  stw     39           Add "Outline Agreement No.", Outline Agreement Performance
+                              51           New Fields Addendum, Effort Range Code
+                              50           Show New Forecasts Fields Quantity FC, Total Cost (LCY) FC, Total Price (LCY) FC
+                              54           Add New Fields for Additions
+                              39           Add Job No.
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS146  2020-10-30  DAKO    HIS146       New Field "Customer Reference"
+    }
+    END.
+  }
+}
+

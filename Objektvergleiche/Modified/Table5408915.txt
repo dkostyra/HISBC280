@@ -1,0 +1,71 @@
+OBJECT Table 5408915 Fieldmapping Translation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fieldmapping šbersetzung;
+               ENU=Fieldmapping Translation];
+    LookupPageID=Page5408919;
+    DrillDownPageID=Page5408919;
+  }
+  FIELDS
+  {
+    { 10  ;   ;Fieldmapping No.    ;Integer       ;CaptionML=[DEU=Fieldmapping Nr.;
+                                                              ENU=Fieldmapping No.] }
+    { 20  ;   ;Language Code       ;Code10        ;OnLookup=BEGIN
+                                                              LookUpLanguage;
+                                                            END;
+
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 30  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Fieldmapping No.,Language Code          ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE LookUpLanguage@1000000000();
+    VAR
+      WinLan@1000000000 : Record 2000000045;
+    BEGIN
+      IF "Language Code" <> '' THEN BEGIN
+        WinLan.SETRANGE("Abbreviated Name","Language Code");
+        WinLan.FINDFIRST;
+      END;
+      WinLan.RESET;
+      IF PAGE.RUNMODAL(PAGE::"Windows Language",WinLan) = ACTION::LookupOK THEN
+        VALIDATE("Language Code",WinLan."Abbreviated Name");
+    END;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge
+      ------------------------------------------------------------------------------
+      Table for ECMBridge
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create table ...
+    }
+    END.
+  }
+}
+

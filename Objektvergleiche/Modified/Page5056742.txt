@@ -1,0 +1,1369 @@
+OBJECT Page 5056742 CockpitReminderProperty/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.04.20;
+    Time=22:14:02;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Cockpit Erinnerungen Eigenschaft;
+               ENU=Cockpit Reminder Property];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5056414;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLineTM.RESET;
+                   GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                   IF NOT GrUserLineTM.FIND('-') THEN BEGIN
+                     ERROR(TgError997);
+                   END;
+                 END ELSE BEGIN
+                   ERROR(TgError997);
+                 END;
+
+                 GcEmplNo := '';
+                 GrEmployee.RESET;
+                 GrEmployee.SETRANGE(GrEmployee."Employee User ID",GrUserLineTM."User No.");
+                 IF NOT GrEmployee.FIND('-') THEN BEGIN
+                   ERROR(TgError998);
+                 END ELSE BEGIN
+                   GcEmplNo := GrEmployee."No.";
+                 END;
+
+                 GdToday := TODAY;
+
+                 VarSetupUser;
+                 RecDeleteSetKeys;
+                 ReadCockControl;
+                 RecProcessing;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1113500009;2;Field  ;
+                Name=PropertyType;
+                CaptionML=[DEU=Art;
+                           ENU=Type];
+                ApplicationArea=#All;
+                SourceExpr=PropertyType;
+                Visible=GbRPPropertyType;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Option }
+
+    { 1113500010;2;Field  ;
+                Name=PropertySubType;
+                CaptionML=[DEU=Sub-Art;
+                           ENU=Sub Type];
+                ApplicationArea=#All;
+                SourceExpr=PropertySubType;
+                Visible=GbRPPropertySubType;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Option }
+
+    { 1113500011;2;Field  ;
+                Name=PropertyPriority;
+                CaptionML=[DEU=Priorit„t;
+                           ENU=Priority];
+                ApplicationArea=#All;
+                SourceExpr=PropertyPriority;
+                Visible=GbRPPropertyPriority;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Option }
+
+    { 1113500012;2;Field  ;
+                Name=PropertyNo;
+                CaptionML=[DEU=Nr.;
+                           ENU=No];
+                ApplicationArea=#All;
+                SourceExpr=PropertyNo;
+                Visible=GbRPPropertyNo;
+                OnLookup=BEGIN
+                           AccessLinkedPrograms1;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500013;2;Field  ;
+                Name=PropertyLineNo;
+                CaptionML=[DEU=Zeile Nr.;
+                           ENU=LineNo];
+                ApplicationArea=#All;
+                SourceExpr=PropertyLineNo;
+                Visible=GbRPPropertyLineNo;
+                OnLookup=BEGIN
+                           AccessLinkedPrograms1;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1113500015;2;Field  ;
+                Name=PropertyDescr;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=PropertyDescr;
+                Visible=GbRPPropertyDescr;
+                OnLookup=BEGIN
+                           AccessLinkedPrograms1;
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1000000002;2;Field  ;
+                Name=ClassPropertyNo;
+                CaptionML=[DEU=Kat.Eigens.Nr.;
+                           ENU=Class Property No];
+                ApplicationArea=#All;
+                SourceExpr=ClassPropertyNo;
+                Visible=GbRPClassPropertyNo;
+                OnLookup=BEGIN
+                           AccessLinkedPrograms1;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000001;2;Field  ;
+                Name=ClassPropertyLineNo;
+                CaptionML=[DEU=Zeile Nr. (KAT);
+                           ENU=Class Property LineNo];
+                ApplicationArea=#All;
+                SourceExpr=ClassPropertyLineNo;
+                Visible=GbRPClassPropertyLineNo;
+                OnDrillDown=BEGIN
+                              AccessLinkedPrograms1;
+                            END;
+
+                ImplicitType=Integer }
+
+    { 1000000000;2;Field  ;
+                Name=ClassPropertyDescr;
+                CaptionML=[DEU=Beschreibung (KAT);
+                           ENU=Class Property Descr];
+                ApplicationArea=#All;
+                SourceExpr=ClassPropertyDescr;
+                Visible=GbRPClassPropertyDescr;
+                OnLookup=BEGIN
+                           AccessLinkedPrograms1;
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1113500000;2;Field  ;
+                Name=PropertyDateCheck;
+                CaptionML=[DEU=Datum Check;
+                           ENU=Date Check];
+                ApplicationArea=#All;
+                SourceExpr=PropertyDateCheck;
+                Visible=GbRPPropertyDateCheck;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Date }
+
+    { 1113500016;2;Field  ;
+                Name=PropertyComment;
+                CaptionML=[DEU=Kommentar;
+                           ENU=Comment];
+                ApplicationArea=#All;
+                SourceExpr=PropertyComment;
+                Visible=GbRPPropertyComment;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Text250 }
+
+    { 1113500041;2;Field  ;
+                Name=CockpitToDoNo;
+                CaptionML=[DEU=To-Do Nr.;
+                           ENU=ToDo No];
+                ApplicationArea=#All;
+                SourceExpr=CockpitToDoNo;
+                Visible=GbToDo;
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           AccessLinkedPrograms2;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500008;2;Field  ;
+                Name=ShowPastInterval3;
+                CaptionML=[DEU=>>>;
+                           ENU=>>>];
+                ApplicationArea=#All;
+                SourceExpr=ShowPastInterval3;
+                Visible=GbRPShowPastInterval3;
+                Style=Favorable;
+                StyleExpr=TRUE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Text20 }
+
+    { 1113500007;2;Field  ;
+                Name=ShowPastInterval2;
+                CaptionML=[DEU=>>;
+                           ENU=>>];
+                ApplicationArea=#All;
+                SourceExpr=ShowPastInterval2;
+                Visible=GbRPShowPastInterval2;
+                Style=Ambiguous;
+                StyleExpr=TRUE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Text20 }
+
+    { 1113500005;2;Field  ;
+                Name=ShowPastInterval1;
+                CaptionML=[DEU=>;
+                           ENU=>];
+                ApplicationArea=#All;
+                SourceExpr=ShowPastInterval1;
+                Visible=GbRPShowPastInterval1;
+                Style=Unfavorable;
+                StyleExpr=TRUE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Text20 }
+
+    { 1113500004;2;Field  ;
+                Name=Today;
+                CaptionML=[DEU=Heute;
+                           ENU=Today];
+                ApplicationArea=#All;
+                SourceExpr=ShowToday;
+                Visible=GbRPShowToday;
+                Style=Strong;
+                StyleExpr=TRUE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Text20 }
+
+    { 1113500003;2;Field  ;
+                Name=ShowFutureInterval1;
+                CaptionML=[DEU=<;
+                           ENU=<];
+                ApplicationArea=#All;
+                SourceExpr=ShowFutureInterval1;
+                Visible=GbRPShowFutureInterval1;
+                Style=Unfavorable;
+                StyleExpr=TRUE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Text20 }
+
+    { 1113500002;2;Field  ;
+                Name=ShowFutureInterval2;
+                CaptionML=[DEU=<<;
+                           ENU=<<];
+                ApplicationArea=#All;
+                SourceExpr=ShowFutureInterval2;
+                Visible=GbRPShowFutureInterval2;
+                Style=Ambiguous;
+                StyleExpr=TRUE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Text20 }
+
+    { 1113500001;2;Field  ;
+                Name=ShowFutureInterval3;
+                CaptionML=[DEU=<<<;
+                           ENU=<<<];
+                ApplicationArea=#All;
+                SourceExpr=ShowFutureInterval3;
+                Visible=GbRPShowFutureInterval3;
+                Style=Favorable;
+                StyleExpr=TRUE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Text20 }
+
+  }
+  CODE
+  {
+    VAR
+      GfPropertyCard@1000000012 : Page 5056421;
+      GfCockRemPropList@1113500034 : Page 5056757;
+      GuStdServices@1000000031 : Codeunit 5056250;
+      GuApplServices@1113500000 : Codeunit 5056255;
+      GrEmployee@1113500007 : Record 5056260;
+      GrSetupTM@1113500003 : Record 5056275;
+      GrSetupCock@1000000000 : Record 5056429;
+      GrSetupCockLine@1113500025 : Record 5056411;
+      GrUserLineTM@1113500002 : Record 5056261;
+      TgText001@1113500037 : TextConst 'DEU=Erinnerung Eigenschaft;ENU=Reminder Property';
+      TgText100@1113500113 : TextConst 'DEU=Stelle;ENU=Job';
+      TgText101@1113500112 : TextConst 'DEU=Position;ENU=Position';
+      TgText102@1113500111 : TextConst 'DEU=Funktion;ENU=Function';
+      TgText103@1113500110 : TextConst 'DEU=Titel;ENU=Title';
+      TgText104@1113500109 : TextConst 'DEU=Beruf;ENU=Profession';
+      TgText105@1113500108 : TextConst 'DEU=Konfession;ENU=Denomination';
+      TgText106@1113500107 : TextConst 'DEU=Besondere Kenntnis/Projekt;ENU=Special Skill/Project';
+      TgText107@1113500106 : TextConst 'DEU=Ausstattung/Sachbezug;ENU=Equipment/Payment in Kind';
+      TgText108@1113500105 : TextConst 'DEU=Individuelle Perspektive;ENU=Individual Perspective';
+      TgText109@1113500104 : TextConst 'DEU=Ausbildung;ENU=Education';
+      TgText110@1113500103 : TextConst 'DEU=Qualifikation;ENU=Qualification';
+      TgText111@1113500102 : TextConst 'DEU=Zertifikat;ENU=Certificate';
+      TgText112@1113500101 : TextConst 'DEU=T„tigkeit;ENU=Activity';
+      TgText113@1113500100 : TextConst 'DEU=Institut;ENU=Institute';
+      TgText114@1113500099 : TextConst 'DEU=Vertrag;ENU=Contract';
+      TgText115@1113500098 : TextConst 'DEU=Status Historie;ENU=Status History';
+      TgText116@1113500097 : TextConst 'DEU=Anhang;ENU=Attachment';
+      TgText117@1113500096 : TextConst 'DEU=Vorlage;ENU=Template';
+      TgText118@1113500095 : TextConst 'DEU=Bewertungsgrad;ENU=Assessment Level';
+      TgText119@1113500094 : TextConst 'DEU=Aufgabe;ENU=Task';
+      TgText120@1113500093 : TextConst 'DEU=Ort;ENU=Location';
+      TgText121@1113500092 : TextConst 'DEU=Sprache;ENU=Language';
+      TgText122@1113500091 : TextConst 'DEU=Berufserfahrung;ENU=Professional Experience';
+      TgText123@1113500090 : TextConst 'DEU=Arbeitsplan;ENU=Working Program';
+      TgText124@1113500089 : TextConst 'DEU=Favoriten;ENU=Favourites';
+      TgText125@1113500088 : TextConst 'DEU=Mitgliedschaft;ENU=Membership';
+      TgText126@1113500087 : TextConst 'DEU=Auszeichnung;ENU=Award';
+      TgText127@1113500086 : TextConst 'DEU=Allgemeine Info Art;ENU=General Info Type';
+      TgText128@1113500085 : TextConst 'DEU=Budget/Vergtung;ENU=Budget/Compensation';
+      TgText129@1113500084 : TextConst 'DEU=Grund;ENU=Reason';
+      TgText130@1113500083 : TextConst 'DEU=Gespr„ch;ENU=Interview';
+      TgText131@1113500082 : TextConst 'DEU=Allgemeine Info;ENU=General Info';
+      TgText132@1113500115 : TextConst 'DEU=Dimension;ENU=Dimension';
+      TgText133@1113500039 : TextConst 'DEU=Personal Beziehungsmatrix;ENU=Employee Relation Matrix';
+      TgText134@1113500006 : TextConst 'DEU=Kompetenz/Ziel/Potenzial/Eigenschaft;ENU=Competence/Goal/Potential/Property';
+      TgText200@1113500038 : TextConst 'DEU=Eigenschaft Von Datum;ENU=Property From Date';
+      TgText201@1113500081 : TextConst 'DEU=Eigenschaft Bis Datum;ENU=Property To Date';
+      TgText202@1113500080 : TextConst 'DEU=Dimension Leiter Von Datum;ENU=Dimension Head From Date';
+      TgText203@1113500079 : TextConst 'DEU=Dimension Leiter Bis Datum;ENU=Dimension Head To Date';
+      TgText204@1113500078 : TextConst 'DEU=Dimension stellvertretender Leiter Von Datum;ENU=Dimension Head Stand In From Date';
+      TgText205@1113500077 : TextConst 'DEU=Dimension stellvertretender Leiter Bis Datum;ENU=Dimension Head Stand In To Date';
+      TgText206@1113500076 : TextConst 'DEU=Schwerbehindert Ausweis gltig von;ENU=Gen Info Disabled Cert Valid From';
+      TgText207@1113500075 : TextConst 'DEU=Schwerbehindert Ausweis gltig bis;ENU=Gen Info Disabled Cert Valid To';
+      TgText208@1113500074 : TextConst 'DEU=Ausstattung/Sachbezug Anschaffungsdatum;ENU=Equip Pay Purchase Date';
+      TgText209@1113500073 : TextConst 'DEU=Ausstattung/Sachbezug Garantie Ablaufdatum;ENU=Equip Pay Warranty Expiry Date';
+      TgText210@1113500072 : TextConst 'DEU=Ausstattung/Sachbezug Datum Herausgabe;ENU=Equip Pay Date Of Handing Out';
+      TgText211@1113500071 : TextConst 'DEU=Ausstattung/Sachbezug Datum Genehmigung;ENU=Equip Pay Date Of Approve';
+      TgText212@1113500070 : TextConst 'DEU=Ausstattung/Sachbezug Datum Rcknahme;ENU=Equip Pay Date Of Take Back';
+      TgText213@1113500069 : TextConst 'DEU=Status Historie Eintrittsdatum;ENU=Status Hist Employment Date';
+      TgText214@1113500068 : TextConst 'DEU=Status Historie Austrittsdatum;ENU=Status Hist Leaving Date';
+      TgText215@1113500066 : TextConst 'DEU=Status Historie Betriebszugeh”rigkeitsdatum;ENU=Status Hist Seniority Date';
+      TgText216@1113500065 : TextConst 'DEU=Status Historie Ende Probezeit;ENU=Status Hist End Time Of Probation';
+      TgText217@1113500064 : TextConst 'DEU=Auszeichnung verliehen an Datum;ENU=Award Date';
+      TgText218@1113500063 : TextConst 'DEU=Stellen-Vorschlag Datum;ENU=Job Proposed Date';
+      TgText219@1113500062 : TextConst 'DEU=Stellen-F”rderung Datum;ENU=Job Promoted Date';
+      TgText220@1113500061 : TextConst 'DEU=Stellen-Befrwortung Vorgesetzter Datum;ENU=Job Accepted SV Date';
+      TgText221@1113500060 : TextConst 'DEU=Stellen-Befrwortung Stelleninhaber Datum;ENU=Job Accepted JH Date';
+      TgText222@1113500047 : TextConst 'DEU=Gespr„ch Datum geplant;ENU=Interview Date Scheduled';
+      TgText223@1113500042 : TextConst 'DEU=Gespr„ch Datum stattgefunden;ENU=Interview Date Happened';
+      TgText224@1113500041 : TextConst 'DEU=Gespr„ch n„chster Termin;ENU=Interview Next Appointment';
+      TgText225@1113500040 : TextConst 'DEU=Arbeitsplan Periode bestanden Datum;ENU=Working Prog Period Passed Date';
+      TgError997@1113500005 : TextConst 'DEU=Bearbeitung nur m”glich, wenn dieser Benutzer in TempVision angelegt wurde!;ENU=Processing only possible, if this user has been created in TempVision';
+      TgError998@1113500004 : TextConst 'DEU=Bearbeitung nur m”glich, wenn dieser Benutzer in TempVision einem Personal-Stammsatz zugewiesen wurde!;ENU=Processing only possible, if this user has been assigned to an employee-record within TempVision';
+      GrUserCock@1000000001 : Record 5056430;
+      GrUserCockLine@1113500024 : Record 5056410;
+      GrDimGroupLine@1113500008 : Record 5056408;
+      GrProperty@1113500067 : Record 5056400;
+      GrCockControl@1113500019 : Record 5056409;
+      GvCockControl@1113500033 : TEMPORARY Record 5056409;
+      GrCockRemProp@1113500021 : Record 5056414;
+      GrCockRemLog@1000000011 : Record 5056436;
+      GoPermissionType@1000000033 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000032 : Boolean;
+      GcEmplNo@1113500018 : Code[20];
+      GbNoAccessLinkedPrograms@1000000010 : Boolean;
+      GoRemSortingEmplProperty@1113500017 : ' ,Type/No/Date/Prio,Type/No/Prio/Date,Type/Prio/No/Date,Type/Prio/Date/No,Type/Date/No/Prio,Type/Date/Prio/No,No/Type/Prio/Date,No/Type/Date/Prio,No/Prio/Type/Date,No/Prio/Date/Type,No/Date/Type/Prio,No/Date/Prio/Type,Prio/Type/No/Date,Prio/Type/Date/No,Prio/No/Type/Date,Prio/No/Date/Type,Prio/Date/Type/No,Prio/Date/No/Type,Date/Type/No/Prio,Date/Type/Prio/No,Date/No/Type/Prio,Date/No/Prio/Type,Date/Prio/Type/No,Date/Prio/No/Type';
+      GbRPRecipient1EmployeeNo@1000000027 : Boolean INDATASET;
+      GbRPRecipient1EmployeeName@1000000026 : Boolean INDATASET;
+      GbRPRecipient2EmployeeNo@1000000025 : Boolean INDATASET;
+      GbRPRecipient2EmployeeName@1000000024 : Boolean INDATASET;
+      GbRPRecipientAutoCreateMessage@1000000023 : Boolean INDATASET;
+      GbRPPropertyType@1000000021 : Boolean INDATASET;
+      GbRPPropertySubType@1000000020 : Boolean INDATASET;
+      GbRPPropertyPriority@1000000019 : Boolean INDATASET;
+      GbRPPropertyNo@1000000018 : Boolean INDATASET;
+      GbRPPropertyLineNo@1000000017 : Boolean INDATASET;
+      GbRPPropertyDescr@1000000016 : Boolean INDATASET;
+      GbRPClassPropertyNo@1000000028 : Boolean INDATASET;
+      GbRPClassPropertyLineNo@1000000014 : Boolean INDATASET;
+      GbRPClassPropertyDescr@1000000013 : Boolean INDATASET;
+      GbRPPropertyDateCheck@1000000015 : Boolean INDATASET;
+      GbRPPropertyComment@1000000022 : Boolean INDATASET;
+      GbRPCockpitToDoNo@1000000009 : Boolean INDATASET;
+      GbRPShowToday@1000000008 : Boolean INDATASET;
+      GbRPShowPastInterval3@1000000007 : Boolean INDATASET;
+      GbRPShowPastInterval2@1000000006 : Boolean INDATASET;
+      GbRPShowPastInterval1@1000000005 : Boolean INDATASET;
+      GbRPShowFutureInterval1@1000000004 : Boolean INDATASET;
+      GbRPShowFutureInterval2@1000000003 : Boolean INDATASET;
+      GbRPShowFutureInterval3@1000000002 : Boolean INDATASET;
+      GbToDo@1113500020 : Boolean INDATASET;
+      GdToday@1113500035 : Date;
+      GdFrDatePastInt3@1113500121 : Date;
+      GdToDatePastInt3@1113500120 : Date;
+      GdFrDatePastInt2@1113500119 : Date;
+      GdToDatePastInt2@1113500118 : Date;
+      GdFrDatePastInt1@1113500117 : Date;
+      GdToDatePastInt1@1113500026 : Date;
+      GdFrDateFutureInt1@1113500016 : Date;
+      GdToDateFutureInt1@1113500015 : Date;
+      GdFrDateFutureInt2@1113500014 : Date;
+      GdToDateFutureInt2@1113500013 : Date;
+      GdFrDateFutureInt3@1113500012 : Date;
+      GdToDateFutureInt3@1113500011 : Date;
+      GoPropertyType@1113500114 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence/Goal/Potential/Property';
+      GoPropertySubType@1113500116 : ' ,From Date,To Date,Dimension Head From Date,Dimension Head To Date,Dimension Head Stand In From Date,Dimension Head Stand In To Date,Gen Info Disabled Cert Valid From,Gen Info Disabled Cert Valid To,Equip Pay Purchase Date,Equip Pay Warranty Expiry Date,Equip Pay Date Of Handing Out,Equip Pay Date Of Approve,Equip Pay Date Of Take Back,Status Hist Employment Date,Status Hist Leaving Date,Status Hist Seniority Date,Status Hist End Time Of Probation,Award Date,Job Proposed Date,Job Promoted Date,Job Accepted SV Date,Job Accepted JH Date,Interview Date Scheduled,Interview Date Happened,Interview Next Appointment,Working Prog Period Passed Date';
+      GcClassPropertyNo@1000000029 : Code[20];
+      GiClassPropertyLineNo@1000000030 : Integer;
+      GdCheckDate@1113500032 : Date;
+      GtCheckComment@1113500009 : Text[250];
+      GtShowToday@1113500022 : Text[20];
+      GtShowPastInterval3@1113500023 : Text[20];
+      GtShowPastInterval2@1113500031 : Text[20];
+      GtShowPastInterval1@1113500030 : Text[20];
+      GtShowFutureInterval1@1113500029 : Text[20];
+      GtShowFutureInterval2@1113500028 : Text[20];
+      GtShowFutureInterval3@1113500027 : Text[20];
+      GbWorkIndi@1113500010 : Boolean;
+      TgError999@1000000034 : TextConst 'DEU=Bearbeitung des Datensatzes fr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+      TgConstINDIVIDUAL@1000000035 : TextConst 'DEU=INDIVIDUAL;ENU=INDIVIDUAL';
+
+    PROCEDURE VarSetupUser@1113500008();
+    BEGIN
+      GbNoAccessLinkedPrograms := FALSE;
+      GoRemSortingEmplProperty := 0;
+
+      GbRPRecipient1EmployeeNo := FALSE;
+      GbRPRecipient1EmployeeName := FALSE;
+      GbRPRecipient2EmployeeNo := FALSE;
+      GbRPRecipient2EmployeeName := FALSE;
+      GbRPRecipientAutoCreateMessage := FALSE;
+      GbRPPropertyType := FALSE;
+      GbRPPropertySubType := FALSE;
+      GbRPPropertyPriority := FALSE;
+      GbRPPropertyNo := FALSE;
+      GbRPPropertyLineNo := FALSE;
+      GbRPPropertyDescr := FALSE;
+      GbRPClassPropertyNo := FALSE;
+      GbRPClassPropertyLineNo := FALSE;
+      GbRPClassPropertyDescr := FALSE;
+      GbRPPropertyDateCheck := FALSE;
+      GbRPPropertyComment := FALSE;
+      GbRPCockpitToDoNo := FALSE;
+      GbRPShowToday := FALSE;
+      GbRPShowPastInterval3 := FALSE;
+      GbRPShowPastInterval2 := FALSE;
+      GbRPShowPastInterval1 := FALSE;
+      GbRPShowFutureInterval1 := FALSE;
+      GbRPShowFutureInterval2 := FALSE;
+      GbRPShowFutureInterval3 := FALSE;
+
+      IF GrSetupCock.GET('1') THEN BEGIN
+        GoRemSortingEmplProperty := GrSetupCock.RemSortingEmplProperty;
+
+        GbRPRecipient1EmployeeNo := GrSetupCock.RPRecipient1EmployeeNo;
+        GbRPRecipient1EmployeeName := GrSetupCock.RPRecipient1EmployeeName;
+        GbRPRecipient2EmployeeNo := GrSetupCock.RPRecipient2EmployeeNo;
+        GbRPRecipient2EmployeeName := GrSetupCock.RPRecipient2EmployeeName;
+        GbRPRecipientAutoCreateMessage := GrSetupCock.RPRecipientAutoCreateMessage;
+        GbRPPropertyType := GrSetupCock.RPPropertyType;
+        GbRPPropertySubType := GrSetupCock.RPPropertySubType;
+        GbRPPropertyPriority := GrSetupCock.RPPropertyPriority;
+        GbRPPropertyNo := GrSetupCock.RPPropertyNo;
+        GbRPPropertyLineNo := GrSetupCock.RPPropertyLineNo;
+        GbRPPropertyDescr := GrSetupCock.RPPropertyDescr;
+        GbRPClassPropertyNo := GrSetupCock.RPClassPropertyNo;
+        GbRPClassPropertyLineNo := GrSetupCock.RPClassPropertyLineNo;
+        GbRPClassPropertyDescr := GrSetupCock.RPClassPropertyDescr;
+        GbRPPropertyDateCheck := GrSetupCock.RPPropertyDateCheck;
+        GbRPPropertyComment := GrSetupCock.RPPropertyComment;
+        GbRPCockpitToDoNo := GrSetupCock.RPCockpitToDoNo;
+        GbRPShowToday := GrSetupCock.RPShowToday;
+        GbRPShowPastInterval3 := GrSetupCock.RPShowPastInterval3;
+        GbRPShowPastInterval2 := GrSetupCock.RPShowPastInterval2;
+        GbRPShowPastInterval1 := GrSetupCock.RPShowPastInterval1;
+        GbRPShowFutureInterval1 := GrSetupCock.RPShowFutureInterval1;
+        GbRPShowFutureInterval2 := GrSetupCock.RPShowFutureInterval2;
+        GbRPShowFutureInterval3 := GrSetupCock.RPShowFutureInterval3;
+      END;
+
+      IF UPPERCASE(USERID) <> '' THEN BEGIN
+        GrUserCock.RESET;
+        GrUserCock.SETRANGE(GrUserCock."User No.",UPPERCASE(USERID));
+        IF GrUserCock.FIND('-') THEN BEGIN
+          IF GrUserCock.ControlActive THEN BEGIN
+            GbNoAccessLinkedPrograms := GrUserCock.NoAccessLinkedPrograms;
+            GoRemSortingEmplProperty := GrUserCock.RemSortingEmplProperty;
+
+            GbRPRecipient1EmployeeNo := GrUserCock.RPRecipient1EmployeeNo;
+            GbRPRecipient1EmployeeName := GrUserCock.RPRecipient1EmployeeName;
+            GbRPRecipient2EmployeeNo := GrUserCock.RPRecipient2EmployeeNo;
+            GbRPRecipient2EmployeeName := GrUserCock.RPRecipient2EmployeeName;
+            GbRPRecipientAutoCreateMessage := GrUserCock.RPRecipientAutoCreateMessage;
+            GbRPPropertyType := GrUserCock.RPPropertyType;
+            GbRPPropertySubType := GrUserCock.RPPropertySubType;
+            GbRPPropertyPriority := GrUserCock.RPPropertyPriority;
+            GbRPPropertyNo := GrUserCock.RPPropertyNo;
+            GbRPPropertyLineNo := GrUserCock.RPPropertyLineNo;
+            GbRPPropertyDescr := GrUserCock.RPPropertyDescr;
+            GbRPClassPropertyNo := GrUserCock.RPClassPropertyNo;
+            GbRPClassPropertyLineNo := GrUserCock.RPClassPropertyLineNo;
+            GbRPClassPropertyDescr := GrUserCock.RPClassPropertyDescr;
+            GbRPPropertyDateCheck := GrUserCock.RPPropertyDateCheck;
+            GbRPPropertyComment := GrUserCock.RPPropertyComment;
+            GbRPCockpitToDoNo := GrUserCock.RPCockpitToDoNo;
+            GbRPShowToday := GrUserCock.RPShowToday;
+            GbRPShowPastInterval3 := GrUserCock.RPShowPastInterval3;
+            GbRPShowPastInterval2 := GrUserCock.RPShowPastInterval2;
+            GbRPShowPastInterval1 := GrUserCock.RPShowPastInterval1;
+            GbRPShowFutureInterval1 := GrUserCock.RPShowFutureInterval1;
+            GbRPShowFutureInterval2 := GrUserCock.RPShowFutureInterval2;
+            GbRPShowFutureInterval3 := GrUserCock.RPShowFutureInterval3;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE RecDeleteSetKeys@1113500001();
+    BEGIN
+      Rec.RESET;
+      Rec.SETRANGE(Rec."Employee No.",GcEmplNo);
+      IF Rec.FIND('-') THEN BEGIN
+        Rec.DELETEALL;
+      END;
+      CASE GoRemSortingEmplProperty OF
+        GoRemSortingEmplProperty::"Type/No/Prio/Date":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyType,Rec.PropertyNo,Rec.PropertyPriority,Rec.PropertyDateCheck,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Type/No/Date/Prio":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyType,Rec.PropertyNo,Rec.PropertyDateCheck,Rec.PropertyPriority,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Type/Prio/No/Date":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyType,Rec.PropertyPriority,Rec.PropertyNo,Rec.PropertyDateCheck,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Type/Prio/Date/No":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyType,Rec.PropertyPriority,Rec.PropertyDateCheck,Rec.PropertyNo,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Type/Date/No/Prio":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyType,Rec.PropertyDateCheck,Rec.PropertyNo,Rec.PropertyPriority,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Type/Date/Prio/No":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyType,Rec.PropertyDateCheck,Rec.PropertyPriority,Rec.PropertyNo,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"No/Type/Prio/Date":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyNo,Rec.PropertyType,Rec.PropertyPriority,Rec.PropertyDateCheck,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"No/Type/Date/Prio":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyNo,Rec.PropertyType,Rec.PropertyDateCheck,Rec.PropertyPriority,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"No/Prio/Type/Date":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyNo,Rec.PropertyPriority,Rec.PropertyType,Rec.PropertyDateCheck,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"No/Prio/Date/Type":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyNo,Rec.PropertyPriority,Rec.PropertyDateCheck,Rec.PropertyType,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"No/Date/Type/Prio":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyNo,Rec.PropertyDateCheck,Rec.PropertyType,Rec.PropertyPriority,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"No/Date/Prio/Type":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyNo,Rec.PropertyDateCheck,Rec.PropertyPriority,Rec.PropertyType,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Prio/Type/No/Date":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyPriority,Rec.PropertyType,Rec.PropertyNo,Rec.PropertyDateCheck,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Prio/Type/Date/No":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyPriority,Rec.PropertyType,Rec.PropertyDateCheck,Rec.PropertyNo,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Prio/No/Type/Date":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyPriority,Rec.PropertyNo,Rec.PropertyType,Rec.PropertyDateCheck,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Prio/No/Date/Type":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyPriority,Rec.PropertyNo,Rec.PropertyDateCheck,Rec.PropertyType,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Prio/Date/Type/No":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyPriority,Rec.PropertyDateCheck,Rec.PropertyType,Rec.PropertyNo,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Prio/Date/No/Type":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyPriority,Rec.PropertyDateCheck,Rec.PropertyNo,Rec.PropertyType,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Date/Type/No/Prio":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyDateCheck,Rec.PropertyType,Rec.PropertyNo,Rec.PropertyPriority,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Date/Type/Prio/No":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyDateCheck,Rec.PropertyType,Rec.PropertyPriority,Rec.PropertyNo,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Date/No/Type/Prio":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyDateCheck,Rec.PropertyNo,Rec.PropertyType,Rec.PropertyPriority,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Date/No/Prio/Type":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyDateCheck,Rec.PropertyNo,Rec.PropertyPriority,Rec.PropertyType,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Date/Prio/Type/No":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyDateCheck,Rec.PropertyPriority,Rec.PropertyType,Rec.PropertyNo,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+        GoRemSortingEmplProperty::"Date/Prio/No/Type":
+          BEGIN
+            Rec.SETCURRENTKEY(Rec.PropertyDateCheck,Rec.PropertyPriority,Rec.PropertyNo,Rec.PropertyType,
+              Rec."Employee No.",Rec."Line No.");
+          END;
+      END;
+      FILTERGROUP(4);
+      Rec.SETRANGE(Rec."Employee No.",GcEmplNo);
+      FILTERGROUP(0);
+    END;
+
+    PROCEDURE ReadCockControl@1113500003();
+    BEGIN
+      GbToDo := FALSE;
+      GvCockControl.RESET;
+      IF GvCockControl.FIND('-') THEN BEGIN
+        GvCockControl.DELETEALL;
+      END;
+      GrUserCockLine.RESET;
+      GrUserCockLine.SETRANGE(GrUserCockLine."User No.",UPPERCASE(USERID));
+      IF GrUserCockLine.FIND('-') THEN BEGIN
+        REPEAT
+          IF GrUserCockLine.CockpitControlNo <> '' THEN BEGIN
+            IF GrCockControl.GET(GrUserCockLine.CockpitControlNo) THEN BEGIN
+              IF GrCockControl.IndividualDateYearlyChecked <> 0D THEN BEGIN
+                IF GrCockControl.CockpitToDoNo <> '' THEN BEGIN
+                  GbToDo := TRUE;
+                END;
+                GvCockControl.COPY(GrCockControl);
+                GvCockControl.INSERT;
+              END ELSE BEGIN
+                IF (GrCockControl.PropertyProcessing = GrCockControl.PropertyProcessing::"General Properties") AND
+                   (GrCockControl.PropertySubType > 0) THEN BEGIN
+                  IF (GrCockControl.PropertyAll = TRUE) OR (GrCockControl.PropertyType > 0) THEN BEGIN
+                    IF GrCockControl.CockpitToDoNo <> '' THEN BEGIN
+                      GbToDo := TRUE;
+                    END;
+                    GvCockControl.COPY(GrCockControl);
+                    GvCockControl.INSERT;
+                  END;
+                END;
+              END;
+            END;
+          END;
+        UNTIL GrUserCockLine.NEXT = 0;
+      END ELSE BEGIN
+        GrSetupCockLine.RESET;
+        IF GrSetupCockLine.FIND('-') THEN BEGIN
+          REPEAT
+            IF GrSetupCockLine.CockpitControlNo <> '' THEN BEGIN
+              IF GrCockControl.GET(GrSetupCockLine.CockpitControlNo) THEN BEGIN
+                IF GrCockControl.IndividualDateYearlyChecked <> 0D THEN BEGIN
+                  IF GrCockControl.CockpitToDoNo <> '' THEN BEGIN
+                    GbToDo := TRUE;
+                  END;
+                  GvCockControl.COPY(GrCockControl);
+                  GvCockControl.INSERT;
+                END ELSE BEGIN
+                  IF (GrCockControl.PropertyProcessing = GrCockControl.PropertyProcessing::"General Properties") AND
+                     (GrCockControl.PropertySubType > 0) THEN BEGIN
+                    IF (GrCockControl.PropertyAll = TRUE) OR (GrCockControl.PropertyType > 0) THEN BEGIN
+                      IF GrCockControl.CockpitToDoNo <> '' THEN BEGIN
+                        GbToDo := TRUE;
+                      END;
+                      GvCockControl.COPY(GrCockControl);
+                      GvCockControl.INSERT;
+                    END;
+                  END;
+                END;
+              END;
+            END;
+          UNTIL GrSetupCockLine.NEXT = 0;
+        END;
+      END;
+
+      IF NOT GbRPCockpitToDoNo THEN BEGIN
+        GbToDo := FALSE;
+      END;
+    END;
+
+    PROCEDURE RecProcessing@1113500006();
+    VAR
+      LdDate@1113500013 : Date;
+      LdJubileeBase@1113500018 : Date;
+      LbLoop@1113500000 : Boolean;
+      LbFlag@1113500012 : Boolean;
+      LbExit@1113500014 : Boolean;
+      LiYears@1113500023 : Integer;
+      LiCheckDay@1113500015 : Integer;
+      LiCheckMonth@1113500016 : Integer;
+      LiCheckYear@1113500017 : Integer;
+    BEGIN
+      GbWorkIndi := FALSE;
+      GrProperty.RESET;
+      GrProperty.SETRANGE(GrProperty.PropertyType,1,32);
+      IF GrProperty.FIND('-') THEN BEGIN
+        REPEAT
+          GvCockControl.RESET;
+          IF GvCockControl.FIND('-') THEN BEGIN
+            REPEAT
+              GoPropertyType := GvCockControl.PropertyType;
+              GcClassPropertyNo := GvCockControl.ClassPropertyNo;
+              GiClassPropertyLineNo := GvCockControl.ClassPropertyLineNo;
+              GoPropertySubType := GvCockControl.PropertySubType;
+              CASE GoPropertySubType OF
+                GoPropertySubType::"Equip Pay Purchase Date":
+                  BEGIN
+                    GoPropertyType := GoPropertyType::"Equipment/Payment in Kind";
+                  END;
+                GoPropertySubType::"Equip Pay Warranty Expiry Date":
+                  BEGIN
+                    GoPropertyType := GoPropertyType::"Equipment/Payment in Kind";
+                  END;
+              END;
+              LbLoop := FALSE;
+              IF GvCockControl.PropertyAll THEN BEGIN
+                GoPropertyType := GrProperty.PropertyType;
+                GoPropertySubType := 0;
+              END ELSE BEGIN
+                IF GoPropertyType <> GrProperty.PropertyType THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END;
+              IF (GcClassPropertyNo <> '') AND (GiClassPropertyLineNo > 0) THEN BEGIN
+                IF (GcClassPropertyNo <> GrProperty.ClassPropertyNo) OR (GiClassPropertyLineNo <> GrProperty.ClassPropertyLineNo) THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END;
+              IF NOT LbLoop THEN BEGIN
+                GdFrDatePastInt3 := 0D;
+                GdToDatePastInt3 := 0D;
+                GdFrDatePastInt2 := 0D;
+                GdToDatePastInt2 := 0D;
+                GdFrDatePastInt1 := 0D;
+                GdToDatePastInt1 := 0D;
+                GdFrDateFutureInt1 := 0D;
+                GdToDateFutureInt1 := 0D;
+                GdFrDateFutureInt2 := 0D;
+                GdToDateFutureInt2 := 0D;
+                GdFrDateFutureInt3 := 0D;
+                GdCheckDate := 0D;
+                GtShowToday := '';
+                GtShowPastInterval3 := '';
+                GtShowPastInterval2 := '';
+                GtShowPastInterval1 := '';
+                GtShowFutureInterval1 := '';
+                GtShowFutureInterval2 := '';
+                GtShowFutureInterval3 := '';
+                GtCheckComment := '';
+                IF (GvCockControl.ProcessingPastInterval3From > 0) AND
+                   (GvCockControl.ProcessingPastInterval3From <= GvCockControl.ProcessingPastInterval3To) THEN BEGIN
+                  GdFrDatePastInt3 := GdToday - GvCockControl.ProcessingPastInterval3To;
+                  GdToDatePastInt3 := GdToday - GvCockControl.ProcessingPastInterval3From;
+                END;
+                IF (GvCockControl.ProcessingPastInterval2From > 0) AND
+                   (GvCockControl.ProcessingPastInterval2From <= GvCockControl.ProcessingPastInterval2To) THEN BEGIN
+                  GdFrDatePastInt2 := GdToday - GvCockControl.ProcessingPastInterval2To;
+                  GdToDatePastInt2 := GdToday - GvCockControl.ProcessingPastInterval2From;
+                END;
+                IF (GvCockControl.ProcessingPastInterval1From > 0) AND
+                   (GvCockControl.ProcessingPastInterval1From <= GvCockControl.ProcessingPastInterval1To) THEN BEGIN
+                  GdFrDatePastInt1 := GdToday - GvCockControl.ProcessingPastInterval1To;
+                  GdToDatePastInt1 := GdToday - GvCockControl.ProcessingPastInterval1From;
+                END;
+                IF (GvCockControl.ProcessingFutureInterval1From > 0) AND
+                   (GvCockControl.ProcessingFutureInterval1From <= GvCockControl.ProcessingFutureInterval1To) THEN BEGIN
+                  GdFrDateFutureInt1 := GdToday + GvCockControl.ProcessingFutureInterval1From;
+                  GdToDateFutureInt1 := GdToday + GvCockControl.ProcessingFutureInterval1To;
+                END;
+                IF (GvCockControl.ProcessingFutureInterval2From > 0) AND
+                   (GvCockControl.ProcessingFutureInterval2From <= GvCockControl.ProcessingFutureInterval2To) THEN BEGIN
+                  GdFrDateFutureInt2 := GdToday + GvCockControl.ProcessingFutureInterval2From;
+                  GdToDateFutureInt2 := GdToday + GvCockControl.ProcessingFutureInterval2To;
+                END;
+                IF (GvCockControl.ProcessingFutureInterval3From > 0) AND
+                   (GvCockControl.ProcessingFutureInterval3From <= GvCockControl.ProcessingFutureInterval3To) THEN BEGIN
+                  GdFrDateFutureInt3 := GdToday + GvCockControl.ProcessingFutureInterval3From;
+                  GdToDateFutureInt3 := GdToday + GvCockControl.ProcessingFutureInterval3To;
+                END;
+                CASE GoPropertySubType OF
+                  GoPropertySubType::"From Date":
+                    BEGIN
+                      IF GrProperty.PropertyDimensionFromDate <> 0D THEN BEGIN
+                        EvaluateDate(GrProperty.PropertyDimensionFromDate);
+                      END;
+                    END;
+                  GoPropertySubType::"To Date":
+                    BEGIN
+                      IF GrProperty.PropertyDimensionToDate <> 0D THEN BEGIN
+                        EvaluateDate(GrProperty.PropertyDimensionToDate);
+                      END;
+                    END;
+                  GoPropertySubType::"Equip Pay Purchase Date":
+                    BEGIN
+                      IF GrProperty.EquipPayPurchaseDate <> 0D THEN BEGIN
+                        EvaluateDate(GrProperty.EquipPayPurchaseDate);
+                      END;
+                    END;
+                  GoPropertySubType::"Equip Pay Warranty Expiry Date":
+                    BEGIN
+                      IF GrProperty.EquipPayWarrantyExpiryDate <> 0D THEN BEGIN
+                        EvaluateDate(GrProperty.EquipPayWarrantyExpiryDate);
+                      END;
+                    END;
+                END;
+              END;
+            UNTIL GvCockControl.NEXT = 0;
+          END;
+        UNTIL GrProperty.NEXT = 0;
+      END;
+
+      GbWorkIndi := TRUE;
+      GvCockControl.RESET;
+      IF GvCockControl.FIND('-') THEN BEGIN
+        REPEAT
+          IF GvCockControl.IndividualDateYearlyChecked <> 0D THEN BEGIN
+
+            GdCheckDate := 0D;
+            GtShowToday := '';
+            GtShowPastInterval3 := '';
+            GtShowPastInterval2 := '';
+            GtShowPastInterval1 := '';
+            GtShowFutureInterval1 := '';
+            GtShowFutureInterval2 := '';
+            GtShowFutureInterval3 := '';
+            GtCheckComment := GvCockControl.Description;
+            LiCheckDay := DATE2DMY(GvCockControl.IndividualDateYearlyChecked,1);
+            LiCheckMonth := DATE2DMY(GvCockControl.IndividualDateYearlyChecked,2);
+            IF (LiCheckMonth = 2) AND (LiCheckDay = 29) THEN BEGIN
+              LiCheckDay := 28;
+            END;
+            LiCheckYear := DATE2DMY(TODAY,3);
+            LiCheckYear := LiCheckYear - 1;
+            LdDate := DMY2DATE(LiCheckDay,LiCheckMonth,LiCheckYear);
+            EvaluateDate(LdDate);
+
+            GdCheckDate := 0D;
+            GtShowToday := '';
+            GtShowPastInterval3 := '';
+            GtShowPastInterval2 := '';
+            GtShowPastInterval1 := '';
+            GtShowFutureInterval1 := '';
+            GtShowFutureInterval2 := '';
+            GtShowFutureInterval3 := '';
+            LiCheckYear := DATE2DMY(TODAY,3);
+            LdDate := DMY2DATE(LiCheckDay,LiCheckMonth,LiCheckYear);
+            EvaluateDate(LdDate);
+
+            GdCheckDate := 0D;
+            GtShowToday := '';
+            GtShowPastInterval3 := '';
+            GtShowPastInterval2 := '';
+            GtShowPastInterval1 := '';
+            GtShowFutureInterval1 := '';
+            GtShowFutureInterval2 := '';
+            GtShowFutureInterval3 := '';
+            LiCheckYear := DATE2DMY(TODAY,3);
+            LiCheckYear := LiCheckYear + 1;
+            LdDate := DMY2DATE(LiCheckDay,LiCheckMonth,LiCheckYear);
+            EvaluateDate(LdDate);
+
+          END;
+        UNTIL GvCockControl.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE EvaluateDate@1113500007(PdDate@1113500000 : Date);
+    VAR
+      LdDate@1113500008 : Date;
+      LbExit@1113500005 : Boolean;
+    BEGIN
+      IF GvCockControl.ProcessingToday THEN BEGIN
+        IF PdDate = GdToday THEN BEGIN
+          GtShowToday := '||||||||||';
+          GdCheckDate := GdToday;
+        END;
+      END;
+      IF (GdFrDatePastInt3 <> 0D) AND (GdToDatePastInt3 <> 0D) AND
+         (GdFrDatePastInt3 <= GdToDatePastInt3) THEN BEGIN
+        LbExit := FALSE;
+        LdDate := GdFrDatePastInt3;
+        REPEAT
+          IF PdDate = LdDate THEN BEGIN
+            GtShowPastInterval3 := '||||||||||';
+            GdCheckDate := LdDate;
+            LbExit := TRUE;
+          END;
+          LdDate := LdDate + 1;
+        UNTIL (LbExit = TRUE) OR (LdDate > GdToDatePastInt3);
+      END;
+      IF (GdFrDatePastInt2 <> 0D) AND (GdToDatePastInt2 <> 0D) AND
+         (GdFrDatePastInt2 <= GdToDatePastInt2) THEN BEGIN
+        LbExit := FALSE;
+        LdDate := GdFrDatePastInt2;
+        REPEAT
+          IF PdDate = LdDate THEN BEGIN
+            GtShowPastInterval2 := '||||||||||';
+            GdCheckDate := LdDate;
+            LbExit := TRUE;
+          END;
+          LdDate := LdDate + 1;
+        UNTIL (LbExit = TRUE) OR (LdDate > GdToDatePastInt2);
+      END;
+      IF (GdFrDatePastInt1 <> 0D) AND (GdToDatePastInt1 <> 0D) AND
+         (GdFrDatePastInt1 <= GdToDatePastInt1) THEN BEGIN
+        LbExit := FALSE;
+        LdDate := GdFrDatePastInt1;
+        REPEAT
+          IF PdDate = LdDate THEN BEGIN
+            GtShowPastInterval1 := '||||||||||';
+            GdCheckDate := LdDate;
+            LbExit := TRUE;
+          END;
+          LdDate := LdDate + 1;
+        UNTIL (LbExit = TRUE) OR (LdDate > GdToDatePastInt1);
+      END;
+      IF (GdFrDateFutureInt1 <> 0D) AND (GdToDateFutureInt1 <> 0D) AND
+         (GdFrDateFutureInt1 <= GdToDateFutureInt1) THEN BEGIN
+        LbExit := FALSE;
+        LdDate := GdFrDateFutureInt1;
+        REPEAT
+          IF PdDate = LdDate THEN BEGIN
+            GtShowFutureInterval1 := '||||||||||';
+            GdCheckDate := LdDate;
+            LbExit := TRUE;
+          END;
+          LdDate := LdDate + 1;
+        UNTIL (LbExit = TRUE) OR (LdDate > GdToDateFutureInt1);
+      END;
+      IF (GdFrDateFutureInt2 <> 0D) AND (GdToDateFutureInt2 <> 0D) AND
+         (GdFrDateFutureInt2 <= GdToDateFutureInt2) THEN BEGIN
+        LbExit := FALSE;
+        LdDate := GdFrDateFutureInt2;
+        REPEAT
+          IF PdDate = LdDate THEN BEGIN
+            GtShowFutureInterval2 := '||||||||||';
+            GdCheckDate := LdDate;
+            LbExit := TRUE;
+          END;
+          LdDate := LdDate + 1;
+        UNTIL (LbExit = TRUE) OR (LdDate > GdToDateFutureInt2);
+      END;
+      IF (GdFrDateFutureInt3 <> 0D) AND (GdToDateFutureInt3 <> 0D) AND
+         (GdFrDateFutureInt3 <= GdToDateFutureInt3) THEN BEGIN
+        LbExit := FALSE;
+        LdDate := GdFrDateFutureInt3;
+        REPEAT
+          IF PdDate = LdDate THEN BEGIN
+            GtShowFutureInterval3 := '||||||||||';
+            GdCheckDate := LdDate;
+            LbExit := TRUE;
+          END;
+          LdDate := LdDate + 1;
+        UNTIL (LbExit = TRUE) OR (LdDate > GdToDateFutureInt3);
+      END;
+      IF GdCheckDate <> 0D THEN BEGIN
+        IF (GtShowToday <> '') OR
+           (GtShowPastInterval3 <> '') OR (GtShowPastInterval2 <> '') OR (GtShowPastInterval1 <> '') OR
+           (GtShowFutureInterval1 <> '') OR (GtShowFutureInterval2 <> '') OR (GtShowFutureInterval3 <> '') THEN BEGIN
+          CreateRec;
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateRec@1113500005();
+    VAR
+      LiLineNumber@1113500000 : Integer;
+      LbFlag@1000000001 : Boolean;
+      LtComment@1000000000 : Text[250];
+      LcCockpitToDo@1000000002 : Code[20];
+    BEGIN
+      LbFlag := TRUE;
+      LtComment := '';
+      LcCockpitToDo := '';
+
+      GrCockRemLog.RESET;
+      GrCockRemLog.SETRANGE(GrCockRemLog."User No.",'SYSTEM_COCK_USER');
+      GrCockRemLog.SETRANGE(GrCockRemLog.CockpitPageType,GrCockRemLog.CockpitPageType::Property);
+      GrCockRemLog.SETRANGE(GrCockRemLog.ProcessingType,GrCockRemLog.ProcessingType::Delete);
+      GrCockRemLog.SETRANGE(GrCockRemLog."Employee No.",GcEmplNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyType,GoPropertyType);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertySubType,GoPropertySubType);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyPriority,GvCockControl.PropertyPriority);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyNo,GrProperty."No.");
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyLineNo,GrProperty."Line No.");
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyDateCheck,GdCheckDate);
+      GrCockRemLog.SETRANGE(GrCockRemLog.CockpitToDoNo,GvCockControl.CockpitToDoNo);
+      IF GrCockRemLog.FIND('-') THEN BEGIN
+        LbFlag := FALSE;
+      END;
+      GrCockRemLog.RESET;
+      GrCockRemLog.SETRANGE(GrCockRemLog."User No.",'SYSTEM_COCK_USER');
+      GrCockRemLog.SETRANGE(GrCockRemLog.CockpitPageType,GrCockRemLog.CockpitPageType::Property);
+      GrCockRemLog.SETRANGE(GrCockRemLog.ProcessingType,GrCockRemLog.ProcessingType::Comment);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyType,GoPropertyType);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertySubType,GoPropertySubType);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyPriority,GvCockControl.PropertyPriority);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyNo,GrProperty."No.");
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyLineNo,GrProperty."Line No.");
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyDateCheck,GdCheckDate);
+      IF GrCockRemLog.FIND('-') THEN BEGIN
+        REPEAT
+          IF GrCockRemLog.PropertyComment <> '' THEN BEGIN
+            LtComment := GrCockRemLog.PropertyComment;
+          END;
+        UNTIL GrCockRemLog.NEXT = 0;
+      END;
+      GrCockRemLog.RESET;
+      GrCockRemLog.SETRANGE(GrCockRemLog."User No.",'SYSTEM_COCK_USER');
+      GrCockRemLog.SETRANGE(GrCockRemLog.CockpitPageType,GrCockRemLog.CockpitPageType::Property);
+      GrCockRemLog.SETRANGE(GrCockRemLog.ProcessingType,GrCockRemLog.ProcessingType::"Cockpit ToDo");
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyType,GoPropertyType);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertySubType,GoPropertySubType);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyPriority,GvCockControl.PropertyPriority);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyNo,GrProperty."No.");
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyLineNo,GrProperty."Line No.");
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyDateCheck,GdCheckDate);
+      IF GrCockRemLog.FIND('-') THEN BEGIN
+        REPEAT
+          IF GrCockRemLog.CockpitToDoNo <> '' THEN BEGIN
+            LcCockpitToDo := GrCockRemLog.CockpitToDoNo;
+          END;
+        UNTIL GrCockRemLog.NEXT = 0;
+      END;
+      GrCockRemLog.RESET;
+      GrCockRemLog.SETRANGE(GrCockRemLog."User No.",UPPERCASE(USERID));
+      GrCockRemLog.SETRANGE(GrCockRemLog.CockpitPageType,GrCockRemLog.CockpitPageType::Property);
+      GrCockRemLog.SETRANGE(GrCockRemLog.ProcessingType,GrCockRemLog.ProcessingType::Delete);
+      GrCockRemLog.SETRANGE(GrCockRemLog."Employee No.",GcEmplNo);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyType,GoPropertyType);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertySubType,GoPropertySubType);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyPriority,GvCockControl.PropertyPriority);
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyNo,GrProperty."No.");
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyLineNo,GrProperty."Line No.");
+      GrCockRemLog.SETRANGE(GrCockRemLog.PropertyDateCheck,GdCheckDate);
+      GrCockRemLog.SETRANGE(GrCockRemLog.CockpitToDoNo,GvCockControl.CockpitToDoNo);
+      IF GrCockRemLog.FIND('-') THEN BEGIN
+        LbFlag := FALSE;
+      END;
+
+      IF LbFlag THEN BEGIN
+        IF NOT GbWorkIndi THEN BEGIN
+          LiLineNumber := 1;
+          GrCockRemProp.RESET;
+          GrCockRemProp.SETRANGE(GrCockRemProp."Employee No.",GcEmplNo);
+          IF GrCockRemProp.FINDLAST THEN BEGIN
+            LiLineNumber := GrCockRemProp."Line No." + 1;
+          END;
+          Rec.INIT;
+          Rec."Employee No." := GcEmplNo;
+          Rec."Line No." := LiLineNumber;
+          Rec.INSERT;
+          Rec.PropertyType := GoPropertyType;
+          Rec.PropertySubType := GoPropertySubType;
+          Rec.PropertyPriority := GvCockControl.PropertyPriority;
+          Rec.PropertyNo := GrProperty."No.";
+          Rec.PropertyLineNo := GrProperty."Line No.";
+          Rec.ClassPropertyNo := GcClassPropertyNo;
+          Rec.ClassPropertyLineNo := GiClassPropertyLineNo;
+          Rec.PropertyDateCheck := GdCheckDate;
+          IF LtComment <> '' THEN BEGIN
+            Rec.PropertyComment := LtComment;
+          END ELSE BEGIN
+            Rec.PropertyComment := GtCheckComment;
+          END;
+          IF LcCockpitToDo <> '' THEN BEGIN
+            Rec.CockpitToDoNo := LcCockpitToDo;
+          END ELSE BEGIN
+            Rec.CockpitToDoNo := GvCockControl.CockpitToDoNo;
+          END;
+          Rec.ShowToday := GtShowToday;
+          Rec.ShowPastInterval3 := GtShowPastInterval3;
+          Rec.ShowPastInterval2 := GtShowPastInterval2;
+          Rec.ShowPastInterval1 := GtShowPastInterval1;
+          Rec.ShowFutureInterval1 := GtShowFutureInterval1;
+          Rec.ShowFutureInterval2 := GtShowFutureInterval2;
+          Rec.ShowFutureInterval3 := GtShowFutureInterval3;
+          Rec.MODIFY;
+        END ELSE BEGIN
+          LiLineNumber := 1;
+          GrCockRemProp.RESET;
+          GrCockRemProp.SETRANGE(GrCockRemProp."Employee No.",GcEmplNo);
+          IF GrCockRemProp.FINDLAST THEN BEGIN
+            LiLineNumber := GrCockRemProp."Line No." + 1;
+          END;
+          Rec.INIT;
+          Rec."Employee No." := GcEmplNo;
+          Rec."Line No." := LiLineNumber;
+          Rec.INSERT;
+          Rec.PropertyNo := TgConstINDIVIDUAL;
+          Rec.PropertyDateCheck := GdCheckDate;
+          IF LtComment <> '' THEN BEGIN
+            Rec.PropertyComment := LtComment;
+          END ELSE BEGIN
+            Rec.PropertyComment := GtCheckComment;
+          END;
+          IF LcCockpitToDo <> '' THEN BEGIN
+            Rec.CockpitToDoNo := LcCockpitToDo;
+          END ELSE BEGIN
+            Rec.CockpitToDoNo := GvCockControl.CockpitToDoNo;
+          END;
+          Rec.ShowToday := GtShowToday;
+          Rec.ShowPastInterval3 := GtShowPastInterval3;
+          Rec.ShowPastInterval2 := GtShowPastInterval2;
+          Rec.ShowPastInterval1 := GtShowPastInterval1;
+          Rec.ShowFutureInterval1 := GtShowFutureInterval1;
+          Rec.ShowFutureInterval2 := GtShowFutureInterval2;
+          Rec.ShowFutureInterval3 := GtShowFutureInterval3;
+          Rec.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE AccessLinkedPrograms1@1000000000();
+    BEGIN
+      IF NOT GbNoAccessLinkedPrograms THEN BEGIN
+        IF (Rec.PropertyType > 0) AND (Rec.PropertyNo <> '') AND (Rec.PropertyLineNo > 0) THEN BEGIN
+          CLEAR(GfPropertyCard);
+          CASE Rec.PropertyType OF
+            Rec.PropertyType::Job:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText100;
+              END;
+            Rec.PropertyType::Position:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText101;
+              END;
+            Rec.PropertyType::"Function":
+              BEGIN
+                GfPropertyCard.CAPTION := TgText102;
+              END;
+            Rec.PropertyType::Title:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText103;
+              END;
+            Rec.PropertyType::Profession:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText104;
+              END;
+            Rec.PropertyType::Denomination:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText105;
+              END;
+            Rec.PropertyType::"Special Skill/Project":
+              BEGIN
+                GfPropertyCard.CAPTION := TgText106;
+              END;
+            Rec.PropertyType::"Equipment/Payment in Kind":
+              BEGIN
+                GfPropertyCard.CAPTION := TgText107;
+              END;
+            Rec.PropertyType::"Individual Perspective":
+              BEGIN
+                GfPropertyCard.CAPTION := TgText108;
+              END;
+            Rec.PropertyType::Education:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText109;
+              END;
+            Rec.PropertyType::Qualification:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText110;
+              END;
+            Rec.PropertyType::Certificate:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText111;
+              END;
+            Rec.PropertyType::Activity:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText112;
+              END;
+            Rec.PropertyType::Institute:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText113;
+              END;
+            Rec.PropertyType::Contract:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText114;
+              END;
+            Rec.PropertyType::"Status History":
+              BEGIN
+                GfPropertyCard.CAPTION := TgText115;
+              END;
+            Rec.PropertyType::Attachment:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText116;
+              END;
+            Rec.PropertyType::Template:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText117;
+              END;
+            Rec.PropertyType::"Assessment Level":
+              BEGIN
+                GfPropertyCard.CAPTION := TgText118;
+              END;
+            Rec.PropertyType::Task:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText119;
+              END;
+            Rec.PropertyType::Location:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText120;
+              END;
+            Rec.PropertyType::Language:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText121;
+              END;
+            Rec.PropertyType::"Professional Experience":
+              BEGIN
+                GfPropertyCard.CAPTION := TgText122;
+              END;
+            Rec.PropertyType::"Working Program":
+              BEGIN
+                GfPropertyCard.CAPTION := TgText123;
+              END;
+            Rec.PropertyType::Favourites:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText124;
+              END;
+            Rec.PropertyType::Membership:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText125;
+              END;
+            Rec.PropertyType::Award:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText126;
+              END;
+            Rec.PropertyType::"General Info Type":
+              BEGIN
+                GfPropertyCard.CAPTION := TgText127;
+              END;
+            Rec.PropertyType::"Budget/Compensation":
+              BEGIN
+                GfPropertyCard.CAPTION := TgText128;
+              END;
+            Rec.PropertyType::Reason:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText129;
+              END;
+            Rec.PropertyType::Interview:
+              BEGIN
+                GfPropertyCard.CAPTION := TgText130;
+              END;
+            Rec.PropertyType::"General Info":
+              BEGIN
+                GfPropertyCard.CAPTION := TgText131;
+              END;
+          END;
+          GfPropertyCard.Def(Rec.PropertyNo,Rec.PropertyLineNo,Rec.PropertyType);
+          GfPropertyCard.RUN;
+        END;
+      END;
+    END;
+
+    PROCEDURE AccessLinkedPrograms2@1000000001();
+    BEGIN
+      IF NOT GbNoAccessLinkedPrograms THEN BEGIN
+        CLEAR(GfCockRemPropList);
+        GfCockRemPropList.RUNMODAL;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,139 @@
+OBJECT Page 50202 Incoming HR Cockpit Data Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Eingehende HR Cockpit Daten Karte;
+               ENU=Incoming HR Cockpit Data Card];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table50203;
+    DelayedInsert=No;
+    PageType=Document;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Berichte,Allgemein;
+                                ENU=New,Process,Reports,General];
+    ActionList=ACTIONS
+    {
+      { 50008   ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 50010   ;1   ;Action    ;
+                      CaptionML=[DEU=Eingehende HR Error Liste;
+                                 ENU=Incoming HR Data Error List];
+                      RunObject=Page 50204;
+                      RunPageLink=Inc. HR Data Header Entry No.=FIELD(Entry No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Log;
+                      PromotedCategory=Category4 }
+      { 50009   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50011   ;1   ;Action    ;
+                      Name=Transfer HR Data;
+                      CaptionML=[DEU=HR Daten Åbergeben;
+                                 ENU=Transfer HR Data];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=TransferToLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 IncomingHRCockpitDataLoc@50000 : Codeunit 50200;
+                               BEGIN
+                                 IF CONFIRM(C_TrasferDataQst,FALSE) THEN BEGIN
+                                   IncomingHRCockpitDataLoc.TransferData("Entry No.");
+                                   CurrPage.UPDATE(FALSE);
+                                 END;
+                               END;
+                                }
+      { 50012   ;1   ;Action    ;
+                      Name=CheckHRData;
+                      CaptionML=[DEU=HR Daten PrÅfen;
+                                 ENU=Check HR Data];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CheckList;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SAPIncomingHRCockpitDataLoc@50000 : Codeunit 50200;
+                               BEGIN
+                                 SAPIncomingHRCockpitDataLoc.CheckHRData("Entry No.");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 50013   ;1   ;Action    ;
+                      Name=Ignore Error Log;
+                      CaptionML=[DEU=Fehlerprotokoll ignorieren;
+                                 ENU=Ignore Error Log];
+                      Image=ClearLog;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SAPIncomingHRCockpitDataLoc@50000 : Codeunit 50200;
+                               BEGIN
+                                 // Start KVS001.LUDU
+                                 SAPIncomingHRCockpitDataLoc.IgnoreErrorLog(Rec);
+                                 // Stop KVS001.LUDU
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Entry No.";
+                ImplicitType=Integer }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Qty. Errors";
+                ImplicitType=Integer }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Created on/at";
+                ImplicitType=DateTime }
+
+    { 50006;1  ;Part      ;
+                SubPageView=SORTING(Inc. G/L Data Header Entry No.,Line No.);
+                SubPageLink=Inc. G/L Data Header Entry No.=FIELD(Entry No.);
+                PagePartID=Page50203;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      C_TrasferDataQst@1000000000 : TextConst 'DEU=Mîchten Sie Personalstammdaten verarbeiten?;ENU=Do you want to transfer the HR Data?';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     131          Created
+                              256          New Action "Ignore Error Log"
+    }
+    END.
+  }
+}
+

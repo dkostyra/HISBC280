@@ -1,0 +1,1156 @@
+OBJECT Page 5056502 JobAdvertiseCard/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=22:40:25;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stellenausschreibung Karte;
+               ENU=Job Advertisement Card];
+    SourceTable=Table5056424;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500096;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      ActionContainerType=ActionItems }
+      { 1113500095;1 ;ActionGroup;
+                      Name=<Action9>;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=F&unctions] }
+      { 1000000002;2 ;Action    ;
+                      Name=<Action20>;
+                      ShortCutKey=Ctrl+D;
+                      CaptionML=[DEU=Diagnose;
+                                 ENU=&Diagnostics];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GiRecordCounter := 0;
+                                 GcUserID := UPPERCASE(USERID);
+                                 IF GcUserID = '' THEN
+                                   GcUserID := '4711';
+
+                                 GrVarRec.RESET;
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   GrVarRec.DELETEALL;
+                                 END;
+
+                                 GrEmplAppl.RESET;
+                                 GrEmplAppl.SETRANGE(GrEmplAppl.JobAdvertNo,Rec."No.");
+                                 EmplApplCreate('JobAdvertNo');
+
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   CLEAR(GfCheckAnal);
+                                   GfCheckAnal.Def(5056320);
+                                   GfCheckAnal.RUN;
+                                 END ELSE BEGIN
+                                   MESSAGE(TgText001);
+                                 END;
+                               END;
+                                }
+      { 1113500093;2 ;Action    ;
+                      Name=<Action16>;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=Kopieren nach;
+                                 ENU=&Copy to];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF (Rec."No." <> '') AND (Rec."Line No." <> 0) THEN BEGIN
+                                   CLEAR(GfCopyTo);
+                                   IF GfCopyTo.RUNMODAL = ACTION::OK THEN BEGIN
+                                     IF GfCopyTo.CopyBack <> '' THEN BEGIN
+                                       IF GrJobAdvert.GET(GfCopyTo.CopyBack,"Line No.") THEN BEGIN
+                                         ERROR(TgText002);
+                                       END ELSE BEGIN
+                                         GrJobAdvert.COPY(Rec);
+                                         GrJobAdvert."No." := GfCopyTo.CopyBack;
+                                         GrJobAdvert."Line No." := Rec."Line No.";
+                                         GrJobAdvert.INSERT;
+                                         Rec.RESET;
+                                         Rec.SETRANGE(Rec."No.",GfCopyTo.CopyBack);
+                                         IF Rec.FIND('-') THEN;
+                                       END;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1113500040;2 ;Action    ;
+                      Name=<Action1113500040>;
+                      CaptionML=[DEU=N„chste freie Ausschreibungs-Nr.;
+                                 ENU=Next free Job Advertisement-No.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LcCode@1113500002 : Code[20];
+                                 LiCode@1113500001 : Integer;
+                                 LiCodeMax@1000000001 : Integer;
+                                 LcKey@1113500000 : Code[20];
+                               BEGIN
+                                 LcCode := '';
+                                 LiCode := 0;
+                                 LiCodeMax := 0;
+                                 LcKey := '';
+                                 GrJobAdvert.RESET;
+                                 IF GrJobAdvert.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF STRLEN(GrJobAdvert."No.") = 8 THEN BEGIN
+                                       IF PADSTR(GrJobAdvert."No.",2) = TgText003 THEN BEGIN
+                                         LcCode := COPYSTR(GrJobAdvert."No.",3,6);
+                                         LiCode := GuStdServices.TvCodeNumeric(LcCode);
+                                         IF LiCode > LiCodeMax THEN BEGIN
+                                           LiCodeMax := LiCode;
+                                         END;
+                                       END;
+                                     END;
+                                   UNTIL GrJobAdvert.NEXT = 0;
+                                 END;
+                                 LiCode := LiCodeMax + 1;
+                                 LcCode := FORMAT(LiCode);
+
+                                 IF STRLEN(LcCode) > 6 THEN BEGIN
+                                   MESSAGE(TgText004);
+                                 END ELSE BEGIN
+                                   IF LcCode <> '' THEN BEGIN
+                                     IF STRLEN(LcCode) < 6 THEN BEGIN
+                                       WHILE STRLEN(LcCode) < 6 DO BEGIN
+                                         LcCode := '0' + LcCode;
+                                       END;
+                                     END;
+                                     LcKey := TgText003 + LcCode;
+                                   END ELSE BEGIN
+                                     LcKey := TgText003 + '000001';
+                                   END;
+                                 END;
+                                 IF LcKey <> '' THEN BEGIN
+                                   IF NOT Rec.GET(LcKey,1) THEN BEGIN
+                                     Rec.INIT;
+                                     Rec."No." := LcKey;
+                                     Rec."Line No." := 1;
+                                     Rec.INSERT;
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 1113500000;2;Field  ;
+                Name=No.;
+                CaptionML=[DEU=Nr.;
+                           ENU=Property No.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 1113500001;2;Field  ;
+                Name=Line No.;
+                CaptionML=[DEU=Zeile Nr.;
+                           ENU=Line No.];
+                ApplicationArea=#All;
+                SourceExpr="Line No.";
+                ImplicitType=Integer }
+
+    { 1113500003;2;Field  ;
+                Name=Description1;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                OnValidate=BEGIN
+                             IF Rec.Description2 = '' THEN BEGIN
+                               IF (STRLEN(Rec.Description) > 0) AND  (STRLEN(Rec.Description) <= 30) THEN BEGIN
+                                 Rec.Description2 := PADSTR(Rec.Description,STRLEN(Rec.Description));
+                               END ELSE BEGIN
+                                 Rec.Description2 := PADSTR(Rec.Description,30);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Text250 }
+
+    { 1113500004;2;Field  ;
+                Name=Description 2;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description2];
+                ApplicationArea=#All;
+                SourceExpr=Description2;
+                ImplicitType=Text30 }
+
+    { 1000000004;2;Field  ;
+                Name=DimensionCode;
+                CaptionML=[DEU=Dimension Code;
+                           ENU=Dimension Code];
+                ApplicationArea=#All;
+                SourceExpr=DimensionCode;
+                OnValidate=BEGIN
+                             IF Rec.DimensionCode <> xRec.DimensionCode THEN BEGIN
+                               Rec.DimensionValue := '';
+                               Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrDimCode.RESET;
+                           CLEAR(GfDimCodeList);
+                           GfDimCodeList.SETTABLEVIEW(GrDimCode);
+                           GfDimCodeList.LOOKUPMODE(TRUE);
+                           IF GfDimCodeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimCodeList.GETRECORD(GrDimCode);
+                             Rec.DimensionCode := GrDimCode."No.";
+                             Rec.DimensionValue := '';
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000003;2;Field  ;
+                Name=DimensionValue;
+                CaptionML=[DEU=Dimension Wert;
+                           ENU=Dimension Value];
+                ApplicationArea=#All;
+                SourceExpr=DimensionValue;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+
+                OnLookup=BEGIN
+                           GrDimValue.RESET;
+                           IF Rec.DimensionCode <> '' THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionCode,Rec.DimensionCode);
+                           END;
+                           IF NOT GrSetupTM.LookupInclDimensionBlocked THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionBlocked,FALSE);
+                           END;
+                           CLEAR(GfDimValueList);
+                           GfDimValueList.SETTABLEVIEW(GrDimValue);
+                           GfDimValueList.LOOKUPMODE(TRUE);
+                           IF GfDimValueList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimValueList.GETRECORD(GrDimValue);
+                             Rec.DimensionCode := GrDimValue.DimensionCode;
+                             Rec.DimensionValue := GrDimValue.DimensionValue;
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000005;2;Field  ;
+                Name=DimensionValueDescription;
+                CaptionML=[DEU=Dimension Wert Beschreibung;
+                           ENU=Dimension Value Description];
+                ApplicationArea=#All;
+                SourceExpr=DimensionValueDescription;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000001;2;Field  ;
+                Name=DimensionFromDate;
+                CaptionML=[DEU=Dimension Von Datum;
+                           ENU=Dimension From Date];
+                ApplicationArea=#All;
+                SourceExpr=DimensionFromDate;
+                OnValidate=BEGIN
+                             IF (Rec.DimensionFromDate <> 0D) AND (Rec.DimensionToDate <> 0D) AND
+                                (Rec.DimensionFromDate > Rec.DimensionToDate) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000000;2;Field  ;
+                Name=DimensionToDate;
+                CaptionML=[DEU=Dimension Bis Datum;
+                           ENU=Dimension To Date];
+                ApplicationArea=#All;
+                SourceExpr=DimensionToDate;
+                OnValidate=BEGIN
+                             IF (Rec.DimensionFromDate <> 0D) AND (Rec.DimensionToDate <> 0D) AND
+                                (Rec.DimensionFromDate > Rec.DimensionToDate) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500094;1;Group  ;
+                CaptionML=[DEU=Stellenausschreibung;
+                           ENU=Job Advertisement];
+                GroupType=Group }
+
+    { 1113500037;2;Field  ;
+                Name=Type;
+                CaptionML=[DEU=Art;
+                           ENU=Type];
+                ApplicationArea=#All;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 1113500036;2;Field  ;
+                Name=WithArchivedAppl;
+                CaptionML=[DEU=mit archivierten Bewerbungsdaten;
+                           ENU=With Archived Appl];
+                ApplicationArea=#All;
+                SourceExpr=WithArchivedAppl;
+                ImplicitType=Boolean }
+
+    { 1113500033;2;Field  ;
+                Name=EmploymentFromDate;
+                CaptionML=[DEU=Besch„ftigungszeitraum Von Datum;
+                           ENU=Employment From Date];
+                ApplicationArea=#All;
+                SourceExpr=EmploymentFromDate;
+                OnValidate=BEGIN
+                             IF (Rec.EmploymentFromDate <> 0D) AND (Rec.EmploymentToDate <> 0D) AND
+                                (Rec.EmploymentFromDate > Rec.EmploymentToDate) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500032;2;Field  ;
+                Name=EmploymentToDate;
+                CaptionML=[DEU=Besch„ftigungszeitraum Bis Datum;
+                           ENU=Employment To Date];
+                ApplicationArea=#All;
+                SourceExpr=EmploymentToDate;
+                OnValidate=BEGIN
+                             IF (Rec.EmploymentFromDate <> 0D) AND (Rec.EmploymentToDate <> 0D) AND
+                                (Rec.EmploymentFromDate > Rec.EmploymentToDate) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500031;2;Field  ;
+                Name=JobNo;
+                CaptionML=[DEU=Stelle Nr.;
+                           ENU=Job No];
+                ApplicationArea=#All;
+                SourceExpr=JobNo;
+                OnValidate=BEGIN
+                             IF Rec.JobNo = '' THEN BEGIN
+                               Rec.JobLineNo := 0;
+                               Rec.CALCFIELDS(Rec.JobDescr);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Job;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'JobNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.JobNo := GrProperty."No.";
+                             Rec.JobLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.JobDescr);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500030;2;Field  ;
+                Name=JobLineNo;
+                CaptionML=[DEU=Stelle Zeile Nr.;
+                           ENU=Job LineNo];
+                ApplicationArea=#All;
+                SourceExpr=JobLineNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.JobDescr);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Job;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'JobNo',Rec.JobNo,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.JobNo := GrProperty."No.";
+                             Rec.JobLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.JobDescr);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1113500029;2;Field  ;
+                Name=JobDescr;
+                CaptionML=[DEU=Stelle Beschreibung;
+                           ENU=Job Descr];
+                ApplicationArea=#All;
+                SourceExpr=JobDescr;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000040;1;Group  ;
+                CaptionML=[DEU=Ausschreibungsorte;
+                           ENU=Advertisement Places];
+                GroupType=Group }
+
+    { 1000000039;2;Field  ;
+                Name=PlaceNo1;
+                CaptionML=[DEU=Ausschreibungsort Nr. 1;
+                           ENU=Place No];
+                ApplicationArea=#All;
+                SourceExpr=PlaceNo1;
+                OnValidate=BEGIN
+                             IF Rec.PlaceNo1 = '' THEN BEGIN
+                               Rec.PlaceLineNo1 := 0;
+                               Rec.CALCFIELDS(Rec.PlaceDescr1);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Location;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PlaceNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.PlaceNo1 := GrProperty."No.";
+                             Rec.PlaceLineNo1 := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.PlaceDescr1);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000038;2;Field  ;
+                Name=PlaceLineNo1;
+                CaptionML=[DEU=Ausschreibungsort Zeile Nr. 1;
+                           ENU=Place LineNo];
+                ApplicationArea=#All;
+                SourceExpr=PlaceLineNo1;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.PlaceDescr1);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Location;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PlaceNo',Rec.PlaceNo1,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.PlaceNo1 := GrProperty."No.";
+                             Rec.PlaceLineNo1 := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.PlaceDescr1);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000037;2;Field  ;
+                Name=PlaceDescr1;
+                CaptionML=[DEU=Ausschreibungsort Beschreibung 1;
+                           ENU=Place Descr];
+                ApplicationArea=#All;
+                SourceExpr=PlaceDescr1;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000036;2;Field  ;
+                Name=PlaceCosts1;
+                CaptionML=[DEU=Ausschreibungsort Kosten 1;
+                           ENU=Place Costs];
+                ApplicationArea=#All;
+                SourceExpr=PlaceCosts1;
+                OnValidate=BEGIN
+                             CalculateCosts;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 1000000035;2;Field  ;
+                Name=PeriodFromDate1;
+                CaptionML=[DEU=Zeitraum Von Datum 1;
+                           ENU=Period From Date 1];
+                ApplicationArea=#All;
+                SourceExpr=PeriodFromDate1;
+                OnValidate=BEGIN
+                             IF (Rec.PeriodFromDate1 <> 0D) AND (Rec.PeriodToDate1 <> 0D) AND
+                                (Rec.PeriodFromDate1 > Rec.PeriodToDate1) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000034;2;Field  ;
+                Name=PeriodToDate1;
+                CaptionML=[DEU=Zeitraum Bis Datum 1;
+                           ENU=Period To Date 1];
+                ApplicationArea=#All;
+                SourceExpr=PeriodToDate1;
+                OnValidate=BEGIN
+                             IF (Rec.PeriodFromDate1 <> 0D) AND (Rec.PeriodToDate1 <> 0D) AND
+                                (Rec.PeriodFromDate1 > Rec.PeriodToDate1) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000033;2;Field  ;
+                Name=PlaceNo2;
+                CaptionML=[DEU=Ausschreibungsort Nr. 2;
+                           ENU=Place No];
+                ApplicationArea=#All;
+                SourceExpr=PlaceNo2;
+                OnValidate=BEGIN
+                             IF Rec.PlaceNo2 = '' THEN BEGIN
+                               Rec.PlaceLineNo2 := 0;
+                               Rec.CALCFIELDS(Rec.PlaceDescr2);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Location;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PlaceNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.PlaceNo2 := GrProperty."No.";
+                             Rec.PlaceLineNo2 := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.PlaceDescr2);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000032;2;Field  ;
+                Name=PlaceLineNo2;
+                CaptionML=[DEU=Ausschreibungsort Zeile Nr. 2;
+                           ENU=Place LineNo];
+                ApplicationArea=#All;
+                SourceExpr=PlaceLineNo2;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.PlaceDescr2);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Location;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PlaceNo',Rec.PlaceNo2,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.PlaceNo2 := GrProperty."No.";
+                             Rec.PlaceLineNo2 := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.PlaceDescr2);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000031;2;Field  ;
+                Name=PlaceDescr2;
+                CaptionML=[DEU=Ausschreibungsort Beschreibung 2;
+                           ENU=Place Descr];
+                ApplicationArea=#All;
+                SourceExpr=PlaceDescr2;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000030;2;Field  ;
+                Name=PlaceCosts2;
+                CaptionML=[DEU=Ausschreibungsort Kosten 2;
+                           ENU=Place Costs];
+                ApplicationArea=#All;
+                SourceExpr=PlaceCosts2;
+                OnValidate=BEGIN
+                             CalculateCosts;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 1000000029;2;Field  ;
+                Name=PeriodFromDate2;
+                CaptionML=[DEU=Zeitraum Von Datum 2;
+                           ENU=Period From Date 2];
+                ApplicationArea=#All;
+                SourceExpr=PeriodFromDate2;
+                OnValidate=BEGIN
+                             IF (Rec.PeriodFromDate2 <> 0D) AND (Rec.PeriodToDate2 <> 0D) AND
+                                (Rec.PeriodFromDate2 > Rec.PeriodToDate2) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000028;2;Field  ;
+                Name=PeriodToDate2;
+                CaptionML=[DEU=Zeitraum Bis Datum 2;
+                           ENU=Period To Date 2];
+                ApplicationArea=#All;
+                SourceExpr=PeriodToDate2;
+                OnValidate=BEGIN
+                             IF (Rec.PeriodFromDate2 <> 0D) AND (Rec.PeriodToDate2 <> 0D) AND
+                                (Rec.PeriodFromDate2 > Rec.PeriodToDate2) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000027;2;Field  ;
+                Name=PlaceNo3;
+                CaptionML=[DEU=Ausschreibungsort Nr. 3;
+                           ENU=Place No];
+                ApplicationArea=#All;
+                SourceExpr=PlaceNo3;
+                OnValidate=BEGIN
+                             IF Rec.PlaceNo3 = '' THEN BEGIN
+                               Rec.PlaceLineNo3 := 0;
+                               Rec.CALCFIELDS(Rec.PlaceDescr3);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Location;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PlaceNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.PlaceNo3 := GrProperty."No.";
+                             Rec.PlaceLineNo3 := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.PlaceDescr3);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000026;2;Field  ;
+                Name=PlaceLineNo3;
+                CaptionML=[DEU=Ausschreibungsort Zeile Nr. 3;
+                           ENU=Place LineNo];
+                ApplicationArea=#All;
+                SourceExpr=PlaceLineNo3;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.PlaceDescr3);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Location;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PlaceNo',Rec.PlaceNo3,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.PlaceNo3 := GrProperty."No.";
+                             Rec.PlaceLineNo3 := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.PlaceDescr3);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000025;2;Field  ;
+                Name=PlaceDescr3;
+                CaptionML=[DEU=Ausschreibungsort Beschreibung 3;
+                           ENU=Place Descr];
+                ApplicationArea=#All;
+                SourceExpr=PlaceDescr3;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000024;2;Field  ;
+                Name=PlaceCosts3;
+                CaptionML=[DEU=Ausschreibungsort Kosten 3;
+                           ENU=Place Costs];
+                ApplicationArea=#All;
+                SourceExpr=PlaceCosts3;
+                OnValidate=BEGIN
+                             CalculateCosts;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 1000000023;2;Field  ;
+                Name=PeriodFromDate3;
+                CaptionML=[DEU=Zeitraum Von Datum 3;
+                           ENU=Period From Date 3];
+                ApplicationArea=#All;
+                SourceExpr=PeriodFromDate3;
+                OnValidate=BEGIN
+                             IF (Rec.PeriodFromDate3 <> 0D) AND (Rec.PeriodToDate3 <> 0D) AND
+                                (Rec.PeriodFromDate3 > Rec.PeriodToDate3) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000022;2;Field  ;
+                Name=PeriodToDate3;
+                CaptionML=[DEU=Zeitraum Bis Datum 3;
+                           ENU="Period To Date3 "];
+                ApplicationArea=#All;
+                SourceExpr=PeriodToDate3;
+                OnValidate=BEGIN
+                             IF (Rec.PeriodFromDate3 <> 0D) AND (Rec.PeriodToDate3 <> 0D) AND
+                                (Rec.PeriodFromDate3 > Rec.PeriodToDate3) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000021;2;Field  ;
+                Name=PlaceNo4;
+                CaptionML=[DEU=Ausschreibungsort Nr. 4;
+                           ENU=Place No];
+                ApplicationArea=#All;
+                SourceExpr=PlaceNo4;
+                OnValidate=BEGIN
+                             IF Rec.PlaceNo4 = '' THEN BEGIN
+                               Rec.PlaceLineNo4 := 0;
+                               Rec.CALCFIELDS(Rec.PlaceDescr4);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Location;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PlaceNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.PlaceNo4 := GrProperty."No.";
+                             Rec.PlaceLineNo4 := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.PlaceDescr4);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000020;2;Field  ;
+                Name=PlaceLineNo4;
+                CaptionML=[DEU=Ausschreibungsort Zeile Nr. 4;
+                           ENU=Place LineNo];
+                ApplicationArea=#All;
+                SourceExpr=PlaceLineNo4;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.PlaceDescr4);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Location;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PlaceNo',Rec.PlaceNo4,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.PlaceNo4 := GrProperty."No.";
+                             Rec.PlaceLineNo4 := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.PlaceDescr4);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000019;2;Field  ;
+                Name=PlaceDescr4;
+                CaptionML=[DEU=Ausschreibungsort Beschreibung 4;
+                           ENU=Place Descr];
+                ApplicationArea=#All;
+                SourceExpr=PlaceDescr4;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000018;2;Field  ;
+                Name=PlaceCosts4;
+                CaptionML=[DEU=Ausschreibungsort Kosten 4;
+                           ENU=Place Costs];
+                ApplicationArea=#All;
+                SourceExpr=PlaceCosts4;
+                OnValidate=BEGIN
+                             CalculateCosts;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 1000000017;2;Field  ;
+                Name=PeriodFromDate4;
+                CaptionML=[DEU=Zeitraum Von Datum 4;
+                           ENU=Period From Date 4];
+                ApplicationArea=#All;
+                SourceExpr=PeriodFromDate4;
+                OnValidate=BEGIN
+                             IF (Rec.PeriodFromDate4 <> 0D) AND (Rec.PeriodToDate4 <> 0D) AND
+                                (Rec.PeriodFromDate4 > Rec.PeriodToDate4) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000016;2;Field  ;
+                Name=PeriodToDate4;
+                CaptionML=[DEU=Zeitraum Bis Datum 4;
+                           ENU=Period To Date 4];
+                ApplicationArea=#All;
+                SourceExpr=PeriodToDate4;
+                OnValidate=BEGIN
+                             IF (Rec.PeriodFromDate4 <> 0D) AND (Rec.PeriodToDate4 <> 0D) AND
+                                (Rec.PeriodFromDate4 > Rec.PeriodToDate4) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000015;2;Field  ;
+                Name=PlaceNo5;
+                CaptionML=[DEU=Ausschreibungsort Nr. 5;
+                           ENU=Place No];
+                ApplicationArea=#All;
+                SourceExpr=PlaceNo5;
+                OnValidate=BEGIN
+                             IF Rec.PlaceNo5 = '' THEN BEGIN
+                               Rec.PlaceLineNo5 := 0;
+                               Rec.CALCFIELDS(Rec.PlaceDescr5);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Location;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PlaceNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.PlaceNo5 := GrProperty."No.";
+                             Rec.PlaceLineNo5 := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.PlaceDescr5);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000014;2;Field  ;
+                Name=PlaceLineNo5;
+                CaptionML=[DEU=Ausschreibungsort Zeile Nr. 5;
+                           ENU=Place LineNo];
+                ApplicationArea=#All;
+                SourceExpr=PlaceLineNo5;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.PlaceDescr5);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Location;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PlaceNo',Rec.PlaceNo5,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.PlaceNo5 := GrProperty."No.";
+                             Rec.PlaceLineNo5 := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.PlaceDescr5);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000013;2;Field  ;
+                Name=PlaceDescr5;
+                CaptionML=[DEU=Ausschreibungsort Beschreibung 5;
+                           ENU=Place Descr];
+                ApplicationArea=#All;
+                SourceExpr=PlaceDescr5;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000012;2;Field  ;
+                Name=PlaceCosts5;
+                CaptionML=[DEU=Ausschreibungsort Kosten 5;
+                           ENU=Place Costs];
+                ApplicationArea=#All;
+                SourceExpr=PlaceCosts5;
+                OnValidate=BEGIN
+                             CalculateCosts;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 1000000011;2;Field  ;
+                Name=PeriodFromDate5;
+                CaptionML=[DEU=Zeitraum Von Datum 5;
+                           ENU=Period From Date 5];
+                ApplicationArea=#All;
+                SourceExpr=PeriodFromDate5;
+                OnValidate=BEGIN
+                             IF (Rec.PeriodFromDate5 <> 0D) AND (Rec.PeriodToDate5 <> 0D) AND
+                                (Rec.PeriodFromDate5 > Rec.PeriodToDate5) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000010;2;Field  ;
+                Name=PeriodToDate5;
+                CaptionML=[DEU=Zeitraum Bis Datum 5;
+                           ENU=Period To Date 5];
+                ApplicationArea=#All;
+                SourceExpr=PeriodToDate5;
+                OnValidate=BEGIN
+                             IF (Rec.PeriodFromDate5 <> 0D) AND (Rec.PeriodToDate5 <> 0D) AND
+                                (Rec.PeriodFromDate5 > Rec.PeriodToDate5) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000009;1;Group  ;
+                Name=<Control1000004711>;
+                CaptionML=[DEU=Ausschreibungskosten;
+                           ENU=Advertisement Costs];
+                GroupType=Group }
+
+    { 1000000008;2;Field  ;
+                Name=SumCostsAdvertisement;
+                CaptionML=[DEU=Gesamtkosten Ausschreibung;
+                           ENU=SumCostsAdvertisement];
+                ApplicationArea=#All;
+                SourceExpr=SumCostsAdvertisement;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1000000006;2;Field  ;
+                Name=ReceivedApplications;
+                CaptionML=[DEU=Eingegangene Bewerbungen;
+                           ENU=Received Applications];
+                ApplicationArea=#All;
+                SourceExpr=ReceivedApplications;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1000000007;2;Field  ;
+                Name=CostsperApplication;
+                CaptionML=[DEU=Kosten pro Bewerbung;
+                           ENU=Costs per Application];
+                ApplicationArea=#All;
+                SourceExpr=CostsperApplication;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1113500012;1;Group  ;
+                Name=Parameter;
+                CaptionML=[DEU=Parameter;
+                           ENU=Parameter];
+                GroupType=Group }
+
+    { 1113500011;2;Field  ;
+                Name=RecordDateModify;
+                CaptionML=[DEU=Datensatz Datum letzte Žnderung;
+                           ENU=Record Date Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordDateModify;
+                ImplicitType=Date }
+
+    { 1113500010;2;Field  ;
+                Name=RecordTimeModify;
+                CaptionML=[DEU=Datensatz Uhrzeit letzte Žnderung;
+                           ENU=Record Time Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordTimeModify;
+                ImplicitType=Time }
+
+    { 1113500009;2;Field  ;
+                Name=RecordUserNoModify;
+                CaptionML=[DEU=Datensatz Benutzernr. letzte Žnderung;
+                           ENU=Record UserNo Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordUserNoModify;
+                ImplicitType=Code50 }
+
+  }
+  CODE
+  {
+    VAR
+      GfDimCodeList@1113500006 : Page 5056394;
+      GfDimValueList@1113500004 : Page 5056250;
+      GfPropertyList@1113500002 : Page 5056361;
+      GfCheckAnal@1000000001 : Page 5056251;
+      GfCopyTo@1113500011 : Page 5056503;
+      GuStdServices@1113500005 : Codeunit 5056250;
+      GuApplServices@1113500012 : Codeunit 5056255;
+      GrVarRec@1000000003 : Record 5056327;
+      GrSetupTM@1113500009 : Record 5056275;
+      GrUserLineTM@1113500015 : Record 5056261;
+      GrDimCode@1113500008 : Record 5056270;
+      GrDimValue@1113500007 : Record 5056315;
+      GrProperty@1113500001 : Record 5056400;
+      TgText001@1000000002 : TextConst 'DEU=Keine Datens„tze innerhalb der Funktion <Diagnose> gefunden;ENU=No records found in function <Diagnostics>';
+      TgText002@1113500013 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+      TgText003@1113500003 : TextConst 'DEU=SA;ENU=JA';
+      TgText004@1113500000 : TextConst 'DEU=Zul„ssige L„nge der Nummer berschritten;ENU=Number too long';
+      TgError998@1113500014 : TextConst 'DEU=Ungltige Datumseingabe;ENU=Date invalid';
+      GrJobAdvert@1113500017 : Record 5056424;
+      GrEmplAppl@1000000000 : Record 5056404;
+      GoPermissionType@1000000008 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000007 : Boolean;
+      GcUserID@1000000005 : Code[50];
+      GiRecordCounter@1000000004 : Integer;
+      GoRelatedInformation1@1000000006 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      TgError999@1000000009 : TextConst 'DEU=Bearbeitung des Datensatzes fr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE EmplApplCreate@1113500006(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrEmplAppl.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec."No.";
+          GrVarRec."Code 6" := GrEmplAppl."Employee No.";
+          GrVarRec."Code 8" := FORMAT(GrEmplAppl."Line No.");
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrEmplAppl.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrEmplAppl.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE CalculateCosts@1000000002();
+    VAR
+      LiCounter@1000000000 : Integer;
+      LzSumCosts@1000000001 : Decimal;
+    BEGIN
+      LiCounter := 0;
+      GrEmplAppl.RESET;
+      GrEmplAppl.SETRANGE(GrEmplAppl.JobAdvertNo,Rec."No.");
+      GrEmplAppl.SETRANGE(GrEmplAppl.JobAdvertLineNo,Rec."Line No.");
+      IF GrEmplAppl.FIND('-') THEN BEGIN
+        REPEAT
+          LiCounter := LiCounter + 1;
+        UNTIL GrEmplAppl.NEXT = 0;
+      END;
+      Rec.ReceivedApplications := LiCounter;
+      LzSumCosts := Rec.PlaceCosts1 + Rec.PlaceCosts2 + Rec.PlaceCosts3 +
+      Rec.PlaceCosts4 + Rec.PlaceCosts5;
+      Rec.SumCostsAdvertisement := LzSumCosts;
+      IF (Rec.ReceivedApplications > 0) AND (LzSumCosts > 0) THEN BEGIN
+        Rec.CostsperApplication := LzSumCosts / Rec.ReceivedApplications;
+      END;
+      Rec.MODIFY;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,173 @@
+OBJECT Page 5065 Mailing Group Contacts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.09.23;
+    Time=16:17:40;
+    Version List=NAVW114.00,KVS14.37;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verteiler Kontakte;
+               ENU=Mailing Group Contacts];
+    SourceTable=Table5056;
+    DataCaptionFields=Mailing Group Code;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 50017   ;    ;ActionContainer;
+                      Name=Action;
+                      CaptionML=[DEU=Aktion;
+                                 ENU=Action];
+                      ActionContainerType=NewDocumentItems }
+      { 50018   ;1   ;Action    ;
+                      Name=Add Contacts;
+                      CaptionML=[DEU=Kontakte hinzufÅgen...;
+                                 ENU=Add Contacts...];
+                      PromotedIsBig=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 rp50112@50000 : Report 50112;
+                               BEGIN
+                                 rp50112.SetMailingList(GETFILTER("Mailing Group Code"));
+                                 rp50112.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="Mailing Group Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kontakts an, dem Sie einen Verteiler zuordnen.;
+                           ENU=Specifies the number of the contact to which you assign a mailing group.];
+                ApplicationArea=#All;
+                SourceExpr="Contact No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Kontaktunternehmens an. Wenn es sich bei dem Kontakt, dem Sie den Verteiler zuordnen, um eine Person handelt, enthÑlt dieses Feld den Namen des Unternehmens, fÅr das der Kontakt arbeitet.;
+                           ENU=Specifies the name of the contact company. If the contact you assign the mailing group is a person, this field contains the name of the company for which the contact works.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Contact Company Name";
+                ImplicitType=Text100 }
+
+    { 6   ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Kontakts an, dem Sie einen Verteiler zuordnen.;
+                           ENU=Specifies the name of the contact to which you assign a mailing group.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Contact Name";
+                ImplicitType=Text100 }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="Salesperson Name";
+                ImplicitType=Text80 }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Mailing Group Description";
+                ImplicitType=Text100 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="E-Mail";
+                ImplicitType=Text100 }
+
+    { 50016;2  ;Field     ;
+                SourceExpr="Resource blocked";
+                ImplicitType=Boolean }
+
+    { 50004;2  ;Field     ;
+                SourceExpr=Address;
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Address 2";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Post Code";
+                ImplicitType=Code20 }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Country/Region Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr=City;
+                ImplicitType=Text30 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="First Name";
+                Visible=FALSE;
+                ImplicitType=Text30 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr=Surname;
+                Visible=FALSE;
+                ImplicitType=Text30 }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Job Title";
+                Visible=FALSE;
+                ImplicitType=Text30 }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Phone No.";
+                ImplicitType=Text30 }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Mobile Phone No.";
+                Visible=FALSE;
+                ImplicitType=Text30 }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Language Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="Salesperson Code";
+                ImplicitType=Code20 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      HIS.DAKO  2023-09-26  New FlowFields inserted.
+    }
+    END.
+  }
+}
+

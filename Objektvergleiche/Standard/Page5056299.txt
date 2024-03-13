@@ -1,0 +1,696 @@
+OBJECT Page 5056299 EmployeeControlAdditiveSub/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.11.16;
+    Time=21:59:40;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Personal Steuerung Additiv öbersicht;
+               ENU=Employee Control Additive List];
+    SourceTable=Table5056276;
+    SourceTableView=SORTING(Employee No.,Line No.)
+                    ORDER(Ascending);
+    PageType=ListPart;
+    OnOpenPage=VAR
+                 LiLineNumber@1113500000 : Integer;
+                 LbFlag@1113500001 : Boolean;
+                 LbExit@1113500002 : Boolean;
+                 LiI@1113500006 : Integer;
+                 LoProcessingType@1113500005 : ' ,Employee Competence/Goal/Potential/Property,Employee Dimension,Employee Relation Matrix,Employee Property';
+                 LoDimensionRefEmployeeTableOpt@1113500004 : ' ,Company,Department,Organization Unit 1,Organization Unit 2,Organization Unit 3,Organization Unit 4,Organization Unit 5,Organization Unit 6,Organization Unit 7,Organization Unit 8,Organization Unit 9,Organization Unit 10';
+                 LoPropertyType@1113500003 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info';
+               BEGIN
+                 GrSetupTM.GET('1');
+
+                 Rec.RESET;
+                 IF (GrSetupTM.SortingEmployeeControl = 0) OR
+                    (GrSetupTM.SortingEmployeeControl = GrSetupTM.SortingEmployeeControl::Ascending) THEN BEGIN
+                   Rec.SETCURRENTKEY(Rec."Employee No.",Rec.ProcessingType,Rec.PropertyType,Rec."Line No.");
+                 END ELSE BEGIN
+                   IF GrSetupTM.SortingEmployeeControl = GrSetupTM.SortingEmployeeControl::Descending THEN BEGIN
+                     Rec.SETCURRENTKEY(Rec."Employee No.",Rec.ProcessingType,Rec.PropertyType,Rec.InternalDescendingLineNo);
+                   END ELSE BEGIN
+                     IF GrSetupTM.SortingEmployeeControl = GrSetupTM.SortingEmployeeControl::"Date Ascending" THEN BEGIN
+                       Rec.SETCURRENTKEY(Rec."Employee No.",Rec.ProcessingType,Rec.PropertyType,
+                         Rec.DimensionFromDate,Rec."Line No.");
+                     END ELSE BEGIN
+                       IF GrSetupTM.SortingEmployeeControl = GrSetupTM.SortingEmployeeControl::"Date Descending" THEN BEGIN
+                         Rec.SETCURRENTKEY(Rec."Employee No.",Rec.ProcessingType,Rec.PropertyType,
+                           Rec.DimensionFromDate,Rec."Line No.");
+                         Rec.ASCENDING(FALSE);
+                       END;
+                     END;
+                   END;
+                 END;
+
+                 GbInterviewCompGroup := TRUE;
+                 IF GrSetupTM.OutputAssessQualiInterInactive THEN BEGIN
+                   GbInterviewCompGroup := FALSE;
+                 END;
+               END;
+
+    OnClosePage=VAR
+                  LiI@1113500003 : Integer;
+                  LoProcessingType@1113500002 : ' ,Employee Competence/Goal/Potential/Property,Employee Dimension,Employee Relation Matrix,Employee Property';
+                  LoDimensionRefEmployeeTableOpt@1113500001 : ' ,Company,Department,Organization Unit 1,Organization Unit 2,Organization Unit 3,Organization Unit 4,Organization Unit 5,Organization Unit 6,Organization Unit 7,Organization Unit 8,Organization Unit 9,Organization Unit 10';
+                  LoPropertyType@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info';
+                  LoSupervisorType@1113500004 : ' ,functional,disciplinary';
+                BEGIN
+                END;
+
+    OnInsertRecord=VAR
+                     LoRelatedInformation@1113500001 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                     LbExit@1113500002 : Boolean;
+                     LiLineNumber@1113500003 : Integer;
+                   BEGIN
+                     LbExit := FALSE;
+                     IF UPPERCASE(USERID) <> '' THEN BEGIN
+                       GrUserLineTM.RESET;
+                       GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                       IF GrUserLineTM.FIND('-') THEN BEGIN
+                         IF GrUserLineTM.EmplQualification <> GrUserLineTM.EmplQualification::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Qualification THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplSpecialSkillProject = GrUserLineTM.EmplSpecialSkillProject::blocked THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Special Skill/Project" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplWorkingProgram <> GrUserLineTM.EmplWorkingProgram::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Working Program" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplInterview <> GrUserLineTM.EmplInterview::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Interview THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                       END;
+                     END;
+                     IF LbExit THEN BEGIN
+                       ERROR(TgError997);
+                     END;
+
+                     IF Rec."Employee No." = '' THEN BEGIN
+                       ERROR(TgError050);
+                     END;
+                     IF (GoRelatedInformation = 0) OR (GcPropertyNo = '') OR (GiPropertyLineNo = 0) THEN BEGIN
+                       ERROR(TgError052);
+                     END;
+                     Rec.ProcessingType := Rec.ProcessingType::"Employee Property";
+                     Rec.PropertyType := GoRelatedInformation;
+                     Rec.PropertyNo := GcPropertyNo;
+                     Rec.PropertyLineNo := GiPropertyLineNo;
+
+                     LiLineNumber := 1;
+                     GrEmplControl.RESET;
+                     GrEmplControl.SETRANGE(GrEmplControl."Employee No.",Rec."Employee No.");
+                     IF GrEmplControl.FIND('+') THEN BEGIN
+                       LiLineNumber := GrEmplControl."Line No." + 1;
+                     END;
+                     Rec."Line No." := LiLineNumber;
+                     IF Rec.DateOfEntry = 0D THEN BEGIN
+                       Rec.DateOfEntry := TODAY;
+                     END;
+                   END;
+
+    OnModifyRecord=VAR
+                     LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                     LbExit@1113500001 : Boolean;
+                   BEGIN
+                     LbExit := FALSE;
+                     IF UPPERCASE(USERID) <> '' THEN BEGIN
+                       GrUserLineTM.RESET;
+                       GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                       IF GrUserLineTM.FIND('-') THEN BEGIN
+                         IF GrUserLineTM.EmplQualification <> GrUserLineTM.EmplQualification::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Qualification THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplSpecialSkillProject = GrUserLineTM.EmplSpecialSkillProject::blocked THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Special Skill/Project" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplWorkingProgram <> GrUserLineTM.EmplWorkingProgram::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Working Program" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplInterview <> GrUserLineTM.EmplInterview::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Interview THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                       END;
+                     END;
+                     IF LbExit THEN BEGIN
+                       ERROR(TgError997);
+                     END;
+
+                     IF (GoRelatedInformation = 0) OR (GcPropertyNo = '') OR (GiPropertyLineNo = 0) THEN BEGIN
+                       ERROR(TgError052);
+                     END;
+                     Rec.ProcessingType := Rec.ProcessingType::"Employee Property";
+                     Rec.PropertyType := GoRelatedInformation;
+                     Rec.PropertyNo := GcPropertyNo;
+                     Rec.PropertyLineNo := GiPropertyLineNo;
+
+                     IF Rec.DateOfEntry = 0D THEN BEGIN
+                       Rec.DateOfEntry := TODAY;
+                     END;
+                   END;
+
+    OnDeleteRecord=VAR
+                     LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                     LbExit@1113500001 : Boolean;
+                   BEGIN
+                     LbExit := FALSE;
+                     IF UPPERCASE(USERID) <> '' THEN BEGIN
+                       GrUserLineTM.RESET;
+                       GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                       IF GrUserLineTM.FIND('-') THEN BEGIN
+                         IF GrUserLineTM.EmplQualification <> GrUserLineTM.EmplQualification::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Qualification THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplSpecialSkillProject = GrUserLineTM.EmplSpecialSkillProject::blocked THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Special Skill/Project" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplWorkingProgram <> GrUserLineTM.EmplWorkingProgram::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Working Program" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplInterview <> GrUserLineTM.EmplInterview::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Interview THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                       END;
+                     END;
+                     IF LbExit THEN BEGIN
+                       ERROR(TgError997);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000011;  ;ActionContainer;
+                      Name=<Action1113500001>;
+                      CaptionML=DEU=<Action1113500001>;
+                      ActionContainerType=ActionItems }
+      { 1000000008;1 ;ActionGroup;
+                      Name=<Action1113500135>;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=F&unctions] }
+      { 1000000009;2 ;Action    ;
+                      Name=<Action1113500011>;
+                      CaptionML=[DEU=Leistungsbewertung;
+                                 ENU=Performance Assessment];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Bins;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfEmplAssCard);
+                                 GfEmplAssCard.CAPTION := FORMAT(Rec."Employee No.") + ' ' + Rec.Name + ' ' + TgText151;
+                                 GfEmplAssCard.Def(Rec."Employee No.");
+                                 GfEmplAssCard.RUNMODAL;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1000000006;2 ;Action    ;
+                      Name=<Action4511113500182>;
+                      CaptionML=[DEU=Kompetenz/Ziel/Potenzial-Gruppen;
+                                 ENU=Competence/Goal/Potential-Groups];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExplodeBOM;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfEmplCGPList);
+                                 GfEmplCGPList.Def(FALSE,TRUE,Rec."Employee No.",Rec.PropertyNo,Rec.PropertyLineNo,Rec."Line No.");
+                                 GfEmplCGPList.RUNMODAL;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1000000007;2 ;Action    ;
+                      Name=<Action4511113500183>;
+                      CaptionML=[DEU=Kompetenz-Zeilen;
+                                 ENU=Competence-Lines];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExchProdBOMItem;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF (Rec."Employee No." <> '') AND (Rec.QualiRefCompGroupNo <> '') AND (Rec.QualiRefCompGroupLineNo > 0) THEN BEGIN
+                                   CLEAR(GfEmplCGPGroupSub);
+                                   GfEmplCGPGroupSub.Def(Rec."Employee No.",Rec.QualiRefCompGroupNo,Rec.QualiRefCompGroupLineNo);
+                                   GfEmplCGPGroupSub.RUNMODAL;
+                                   CurrPage.UPDATE;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1113500638;;Container;
+                ContainerType=ContentArea }
+
+    { 1113500637;1;Group  ;
+                GroupType=Repeater }
+
+    { 1113500035;2;Field  ;
+                Name=Employee No.;
+                CaptionML=[DEU=Personalnr.;
+                           ENU=Employee No.];
+                SourceExpr="Employee No.";
+                OnValidate=BEGIN
+                             IF Rec."Employee No." <> '' THEN BEGIN
+                               GrEmplControlAdditive.RESET;
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GcPropertyNo);
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GiPropertyLineNo);
+                               IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                 MESSAGE(TgError008);
+                               END;
+                               Rec.CALCFIELDS(Rec.Name);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           CLEAR(GfEmployeeList1TM);
+                           GfEmployeeList1TM.Def(TRUE,TRUE,FALSE,FALSE);
+                           GfEmployeeList1TM.LOOKUPMODE(TRUE);
+                           IF GfEmployeeList1TM.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfEmployeeList1TM.GETRECORD(GrEmployee);
+                             Rec."Employee No." := GrEmployee."No.";
+                             IF Rec."Employee No." <> '' THEN BEGIN
+                               GrEmplControlAdditive.RESET;
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."Employee No.");
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GcPropertyNo);
+                               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GiPropertyLineNo);
+                               IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                                 MESSAGE(TgError008);
+                               END;
+                               Rec.CALCFIELDS(Rec.Name);
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500025;2;Field  ;
+                Name=Line No.;
+                CaptionML=[DEU=Zeile Nr.;
+                           ENU=Line No.];
+                SourceExpr="Line No.";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 1113500024;2;Field  ;
+                Name=Name;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=Name;
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1113500438;2;Field  ;
+                Name=DimensionFromDate1;
+                CaptionML=[DEU=Von Datum;
+                           ENU=Dimension From Date];
+                SourceExpr=DimensionFromDate;
+                OnValidate=BEGIN
+                             IF (Rec.DimensionFromDate <> 0D) AND (Rec.DimensionToDate <> 0D) AND
+                                (Rec.DimensionFromDate > Rec.DimensionToDate) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500408;2;Field  ;
+                Name=DimensionToDate1;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=Dimension To Date];
+                SourceExpr=DimensionToDate;
+                OnValidate=BEGIN
+                             IF (Rec.DimensionFromDate <> 0D) AND (Rec.DimensionToDate <> 0D) AND
+                                (Rec.DimensionFromDate > Rec.DimensionToDate) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000005;2;Field  ;
+                Name=InterviewRefCompGroupNo;
+                CaptionML=[DEU=Kompetenz;
+                           ENU=Interview Ref Comp Group No];
+                SourceExpr=InterviewRefCompGroupNo;
+                Visible=GbInterviewCompGroup;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1000000004;2;Field  ;
+                Name=InterviewRefCompGroupLineNo;
+                CaptionML=[DEU=Zeile Nr.;
+                           ENU=Interview Ref Comp Group LineNo];
+                SourceExpr=InterviewRefCompGroupLineNo;
+                Visible=GbInterviewCompGroup;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Integer }
+
+    { 1000000003;2;Field  ;
+                Name=InterviewRefCompGroupDescr;
+                CaptionML=[DEU=Beschreibung (KOMP);
+                           ENU=Interview Ref Comp Group Descr];
+                SourceExpr=InterviewRefCompGroupDescr;
+                Visible=GbInterviewCompGroup;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000002;2;Field  ;
+                Name=InterviewRefCompGroupResult;
+                CaptionML=[DEU=Ergebnis;
+                           ENU=Interview Ref Comp Group Result];
+                SourceExpr=InterviewRefCompGroupResult;
+                Visible=GbInterviewCompGroup;
+                Style=Standard;
+                StyleExpr=TRUE;
+                ImplicitType=Decimal }
+
+    { 1000000001;2;Field  ;
+                Name=InterviewRefCompGroupMarking;
+                CaptionML=[DEU=Benotung;
+                           ENU=Interview Ref Comp Group Marking];
+                SourceExpr=InterviewRefCompGroupMarking;
+                Visible=GbInterviewCompGroup;
+                Style=Standard;
+                StyleExpr=TRUE;
+                ImplicitType=Text30 }
+
+    { 1000000000;2;Field  ;
+                Name=InterviewRefCompGroupComplete;
+                CaptionML=[DEU=vollstÑndig;
+                           ENU=Interview Ref Comp Group Complete];
+                SourceExpr=InterviewRefCompGroupComplete;
+                Visible=GbInterviewCompGroup;
+                ImplicitType=Boolean }
+
+    { 1113500488;2;Field  ;
+                Name=DimensionCode1;
+                CaptionML=[DEU=Dim.Code;
+                           ENU=Dimension Code];
+                SourceExpr=DimensionCode;
+                OnValidate=BEGIN
+                             IF Rec.DimensionCode <> xRec.DimensionCode THEN BEGIN
+                               Rec.DimensionValue := '';
+                               Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrDimCode.RESET;
+                           CLEAR(GfDimCodeList);
+                           GfDimCodeList.SETTABLEVIEW(GrDimCode);
+                           GfDimCodeList.LOOKUPMODE(TRUE);
+                           IF GfDimCodeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimCodeList.GETRECORD(GrDimCode);
+                             Rec.DimensionCode := GrDimCode."No.";
+                             Rec.DimensionValue := '';
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500487;2;Field  ;
+                Name=DimensionValue1;
+                CaptionML=[DEU=Dim.Wert;
+                           ENU=Dimension Value];
+                SourceExpr=DimensionValue;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+
+                OnLookup=BEGIN
+                           GrDimValue.RESET;
+                           IF Rec.DimensionCode <> '' THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionCode,Rec.DimensionCode);
+                           END;
+                           IF NOT GrSetupTM.LookupInclDimensionBlocked THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionBlocked,FALSE);
+                           END;
+                           CLEAR(GfDimValueList);
+                           GfDimValueList.SETTABLEVIEW(GrDimValue);
+                           GfDimValueList.LOOKUPMODE(TRUE);
+                           IF GfDimValueList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimValueList.GETRECORD(GrDimValue);
+                             Rec.DimensionCode := GrDimValue.DimensionCode;
+                             Rec.DimensionValue := GrDimValue.DimensionValue;
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500486;2;Field  ;
+                Name=DimensionValueDescription1;
+                CaptionML=[DEU=Beschreibung (Dim);
+                           ENU=Dimension Value Description];
+                SourceExpr=DimensionValueDescription;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1113500001;2;Field  ;
+                Name=Comment;
+                CaptionML=[DEU=Kommentar;
+                           ENU=Comment];
+                SourceExpr=Comment;
+                ImplicitType=Text250 }
+
+    { 1113500000;2;Field  ;
+                Name=DateOfEntry;
+                CaptionML=[DEU=Erfassungsdatum;
+                           ENU=Date Of Entry];
+                SourceExpr=DateOfEntry;
+                ImplicitType=Date }
+
+    { 1113500563;2;Field  ;
+                Name=RecordDateModify;
+                CaptionML=[DEU=Datensatz Datum letzte énderung;
+                           ENU=Record Date Modify];
+                SourceExpr=RecordDateModify;
+                ImplicitType=Date }
+
+    { 1113500564;2;Field  ;
+                Name=RecordTimeModify;
+                CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                           ENU=Record Time Modify];
+                SourceExpr=RecordTimeModify;
+                ImplicitType=Time }
+
+    { 1113500565;2;Field  ;
+                Name=RecordUserNoModify;
+                CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                           ENU=Record UserNo Modify];
+                SourceExpr=RecordUserNoModify;
+                ImplicitType=Code50 }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList1TM@1000000008 : Page 5056800;
+      GfDimCodeList@1113500120 : Page 5056394;
+      GfDimValueList@1113500119 : Page 5056250;
+      GfEmplAssCard@1000000014 : Page 5056705;
+      GfEmplCGPList@1000000013 : Page 5056779;
+      GfEmplCGPGroupSub@1000000012 : Page 5056780;
+      GuStdServices@1113500115 : Codeunit 5056250;
+      GuApplServices@1113500139 : Codeunit 5056255;
+      GrEmployee@1113500118 : Record 5056260;
+      GrEmployee1@1113500061 : Record 5056260;
+      GrSetupTM@1113500132 : Record 5056275;
+      GrUserLineTM@1113500006 : Record 5056261;
+      GrDimCode@1113500010 : Record 5056270;
+      GrDimValue@1113500011 : Record 5056315;
+      TgText001@1113500066 : TextConst 'DEU=Stelle;ENU=Job';
+      TgText002@1113500065 : TextConst 'DEU=Position;ENU=Position';
+      TgText003@1113500060 : TextConst 'DEU=Funktion;ENU=Function';
+      TgText004@1113500058 : TextConst 'DEU=Titel;ENU=Title';
+      TgText005@1113500057 : TextConst 'DEU=Beruf;ENU=Profession';
+      TgText006@1113500056 : TextConst 'DEU=Besondere Kenntnis/Projekt;ENU=Special Skill/Project';
+      TgText007@1113500055 : TextConst 'DEU=Ausstattung/Sachbezug;ENU=Equipment/Payment in Kind';
+      TgText008@1113500054 : TextConst 'DEU=Individuelle Perspektive;ENU=Individual Perspective';
+      TgText009@1113500053 : TextConst 'DEU=Ausbildung;ENU=Education';
+      TgText010@1113500052 : TextConst 'DEU=Qualifikation;ENU=Qualification';
+      TgText011@1113500051 : TextConst 'DEU=Zertifikat;ENU=Certificate';
+      TgText012@1113500050 : TextConst 'DEU=TÑtigkeit;ENU=Activity';
+      TgText013@1113500049 : TextConst 'DEU=Anhang;ENU=Attachment';
+      TgText014@1113500048 : TextConst 'DEU=Vorlage;ENU=Template';
+      TgText015@1113500047 : TextConst 'DEU=Aufgabe;ENU=Task';
+      TgText016@1113500046 : TextConst 'DEU=Sprache;ENU=Language';
+      TgText017@1113500045 : TextConst 'DEU=Berufserfahrung;ENU=Professional Experience';
+      TgText018@1113500044 : TextConst 'DEU=Arbeitsplan;ENU=Working Program';
+      TgText019@1113500043 : TextConst 'DEU=Favoriten;ENU=Favourites';
+      TgText020@1113500042 : TextConst 'DEU=Mitgliedschaft;ENU=Membership';
+      TgText021@1113500031 : TextConst 'DEU=Auszeichnung;ENU=Award';
+      TgText022@1113500029 : TextConst 'DEU=Budget/VergÅtung;ENU=Budget/Compensation';
+      TgText023@1113500020 : TextConst 'DEU=Grund;ENU=Reason';
+      TgText024@1113500019 : TextConst 'DEU=GesprÑch;ENU=Interview';
+      TgText025@1113500068 : TextConst 'DEU=Allgemeine Info;ENU=General Info';
+      TgText026@1113500018 : TextConst 'DEU=Dimension;ENU=Dimension';
+      TgText027@1113500017 : TextConst 'DEU=Personal Beziehungsmatrix;ENU=Employee Relation Matrix';
+      TgText028@1113500016 : TextConst 'DEU=Personal Bewertungsmatrix;ENU=Employee Assessment';
+      TgText029@1113500015 : TextConst 'DEU=Kompetenz/Ziel/Potenzial/Eigenschaft-Gruppe;ENU=Competence/Goal/Potential/Property-Group';
+      TgText030@1113500014 : TextConst 'DEU=Kompetenz-Gruppe;ENU=Competence-Group';
+      TgText031@1113500013 : TextConst 'DEU=Ziel-Gruppe;ENU=Goal-Group';
+      TgText032@1113500007 : TextConst 'DEU=Potenzial-Gruppe;ENU=Potential-Group';
+      TgText048@1113500041 : TextConst 'DEU=Persînliche Signatur erfolgreich vergeben;ENU=Personal Signature assigned successfully';
+      TgText049@1113500027 : TextConst 'DEU=Mîchten Sie die erreichte Kompetenz-Gruppe dem Mitarbeiter zuweisen?;ENU=Do you want to assign the attained Competence-Group to the Employee?';
+      TgText050@1113500025 : TextConst 'DEU=Mîchten Sie das erreichte Zertifikat dem Mitarbeiter zuweisen?;ENU=Do you want to assign the attained Certificate to the Employee?';
+      TgText051@1113500117 : TextConst 'DEU=Mîchten Sie wirklich lîschen?;ENU=Delete record?';
+      TgText052@1113500149 : TextConst 'DEU=Mîchten Sie fÅr diesen Mitarbeiter neue Favoriten-Zeilen erzeugen?;ENU=Do you want to create new Favourite-Lines for this employee?';
+      TgText060@1113500128 : TextConst 'DEU=Die Zeilennummer wird mit 1 vorbelegt - Ein Datensatz fÅr diese Eigenschaft ist jedoch nicht vorhanden - Bitte als Eigenschaft ergÑnzen;ENU=The line number gets the default value 1 - a record for this property is not existing - please complete the property';
+      TgText061@1113500127 : TextConst 'DEU=Die Eingabe von <Dimensionscode> und <Dimensionswert> ist zwingend erforderlich - bitte vervollstÑndigen;ENU=<Dimension Code> and <Dimension Value> are required - please complete';
+      TgText062@1113500126 : TextConst 'DEU=Die Eingabe von <Personal Struktur Art> und <Personal Nr. in Beziehung stehend> ist zwingend erforderlich - bitte vervollstÑndigen;ENU=<Employee Structure Type> and <Employee No Related> are required - please complete';
+      TgText063@1113500125 : TextConst 'DEU=Die Eingabe von <Personal Beziehung Bewertung Art> und <Bewertender Nr. in Beziehung stehend> ist zwingend erforderlich - bitte vervollstÑndigen;ENU=<Employee Relation Assessment Type> and <Assessor No Related> are required - please complete';
+      TgText064@1113500124 : TextConst 'DEU=Die Eingabe von <Kompetenzen, Zielen oder Potenzialen> ist zwingend erforderlich - bitte vervollstÑndigen;ENU=Compentences, Goals or Potentials are required - please complete';
+      TgText065@1113500067 : TextConst 'DEU=Soll der Anhang %1 der Eigenschaft %2 Nummer %3 Zeile %4 Beschreibung %5 zugeordnet werden?;ENU=Do you want to assign the Attachment %1 to Property %2 Number %3 Line-No. %4 Description %5?';
+      TgText066@1113500064 : TextConst 'DEU=Soll der Anhang %1 der Kompetenz/Ziel/Potenzial/Eigenschaft-Gruppe Typ %2 Nummer %3 Beschreibung %4 zugeordnet werden?;ENU=Do you want to assign the Attachment %1 to the Competence/Goal/Potential/Property-Group Type %2 Number %3 Description %4?';
+      TgText090@1113500147 : TextConst 'DEU=Diese Funktion ist nur fÅr die Favoriten-Erfassung vorgesehen;ENU=This function is only available for the favourite entries';
+      TgText091@1113500146 : TextConst 'DEU=Diese Funktion ist nur fÅr die Favoriten-Erfassung von Eigenschaften vorgesehen;ENU=This function is only available for favourite entries of properties';
+      TgText092@1113500145 : TextConst 'DEU=Die Eigenschafts-Nr. und/oder die Zeilennr. sind bereits vorhanden, bitte lîschen Sie diese zunÑchst;ENU=The Property-No. and/or the Line-No. are already existing, please delete them first of all';
+      TgText100@1113500074 : TextConst 'DEU=Die Stelle wurde bereits Mitarbeiter Nr. %1 %2 zugeordnet - ist eine weitere Zuordnung dennoch gewÅnscht?;ENU=The job already has been assigned to Employee No. %1 %2 - do you want to assign it a second time?';
+      TgText101@1113500076 : TextConst 'DEU=Sollen die Daten aus der Stellenbeschreibung auf den Mitarbeiter Åbertragen und die bestehenden Daten (Stellen, Positionen, Funktionen) gelîscht werden?;ENU=Do you want to transfer the data of the job description to the employee? Existing data (jobs, positions, functions) will be deleted.';
+      TgText102@1113500075 : TextConst 'DEU=Sollen die Daten aus der Stellenmatrix auf den Mitarbeiter Åbertragen und die bestehenden Daten gelîscht werden?;ENU=Do you want to transfer the data of the job matrix to the employee?';
+      TgText103@1113500078 : TextConst 'DEU=Beendet;ENU=Done';
+      TgText104@1113500001 : TextConst 'DEU=Mîchten Sie die Synchronisation der Personal Beziehungsmatrix starten?;ENU=Do you want to start the synchronisation of the employee relation matrix?';
+      TgText151@1000000010 : TextConst 'DEU=Leistungsbewertung;ENU=Performance Assessment';
+      TgError001@1113500038 : TextConst 'DEU=Eine persînliche Signatur zu vergeben ist nur bei Zugriff Åber das Soft-Terminal gestattet;ENU=To assign a Personal Signature is only allowed when accessing via Soft-Terminal';
+      TgError002@1113500036 : TextConst 'DEU=Neuanlage nicht gestattet fÅr Zugriff Åber Personalakte;ENU=Insert not allowed for Employee-File Access';
+      TgError003@1113500035 : TextConst 'DEU=éndern nicht gestattet fÅr Zugriff Åber Personalakte;ENU=Modify not allowed for Employee-File Access';
+      TgError004@1113500034 : TextConst 'DEU=Lîschen nicht gestattet fÅr Zugriff Åber Personalakte;ENU=Delete not allowed for Employee-File Access';
+      TgError005@1113500033 : TextConst 'DEU=Lesen Personalstamm nicht erfolgreich;ENU=Reading Employee-Table not successfully';
+      TgError006@1113500032 : TextConst 'DEU=Sie verfÅgen nicht Åber eine Authorisierung zur Vergabe einer persînlichen Signatur;ENU=You are not allowed to assign a personal signature';
+      TgError007@1113500062 : TextConst 'DEU=Eine persînliche Signatur ist nicht erforderlich;ENU=To assign a Personal Signature is not necessary';
+      TgError008@1000000005 : TextConst 'DEU=Der Mitarbeiter wurde bereits zugewiesen;ENU=The Employee already has been assigned';
+      TgError050@1113500123 : TextConst 'DEU=Personalnummer ungÅltig;ENU=Employee-No. invalid';
+      TgError051@1113500122 : TextConst 'DEU=Der Datensatz enthÑlt keine Datei zum exportieren!;ENU=Record contains no exportable file!';
+      TgError052@1113500116 : TextConst 'DEU=Eigenschaft ungÅltig;ENU=Property invalid';
+      TgError105@1113500113 : TextConst 'DEU=Auswahl nicht zulÑssig;ENU=Selection invalid';
+      TgError106@1113500121 : TextConst 'DEU=Kein Datensatz im Zugriff;ENU=Invalid Record';
+      TgError107@1113500142 : TextConst 'DEU=Auswahl nicht zulÑssig;ENU=Selection invalid';
+      TgError997@1113500008 : TextConst 'DEU=Bearbeitung der Eigenschaft fÅr diesen Benutzer nicht gestattet!;ENU=Modifying this property not allowed for this user';
+      TgError998@1113500141 : TextConst 'DEU=UngÅltige Datumseingabe;ENU=Date invalid';
+      TgText106@1113500112 : TextConst 'DEU=ST;ENU=JO';
+      TgText107@1113500111 : TextConst 'DEU=PO;ENU=PO';
+      TgText108@1113500110 : TextConst 'DEU=FU;ENU=FU';
+      TgText109@1113500109 : TextConst 'DEU=TI;ENU=TI';
+      TgText110@1113500108 : TextConst 'DEU=BE;ENU=PR';
+      TgText111@1113500107 : TextConst 'DEU=KO;ENU=DE';
+      TgText112@1113500106 : TextConst 'DEU=BK;ENU=SP';
+      TgText113@1113500105 : TextConst 'DEU=AS;ENU=EP';
+      TgText114@1113500104 : TextConst 'DEU=IP;ENU=IP';
+      TgText115@1113500103 : TextConst 'DEU=AU;ENU=ED';
+      TgText116@1113500102 : TextConst 'DEU=QU;ENU=QU';
+      TgText117@1113500101 : TextConst 'DEU=ZE;ENU=CE';
+      TgText118@1113500100 : TextConst 'DEU=TA;ENU=AC';
+      TgText119@1113500099 : TextConst 'DEU=IN;ENU=IN';
+      TgText120@1113500098 : TextConst 'DEU=VE;ENU=CO';
+      TgText121@1113500097 : TextConst 'DEU=SH;ENU=SH';
+      TgText122@1113500096 : TextConst 'DEU=AN;ENU=AT';
+      TgText123@1113500095 : TextConst 'DEU=VO;ENU=TE';
+      TgText124@1113500094 : TextConst 'DEU=BG;ENU=AL';
+      TgText125@1113500093 : TextConst 'DEU=AG;ENU=TA';
+      TgText126@1113500092 : TextConst 'DEU=OR;ENU=LO';
+      TgText127@1113500091 : TextConst 'DEU=SP;ENU=LA';
+      TgText128@1113500090 : TextConst 'DEU=BF;ENU=PE';
+      TgText129@1113500089 : TextConst 'DEU=AP;ENU=WP';
+      TgText130@1113500088 : TextConst 'DEU=FA;ENU=FA';
+      TgText131@1113500087 : TextConst 'DEU=MI;ENU=ME';
+      TgText132@1113500086 : TextConst 'DEU=AZ;ENU=AW';
+      TgText133@1113500085 : TextConst 'DEU=IA;ENU=IT';
+      TgText134@1113500084 : TextConst 'DEU=BV;ENU=BC';
+      TgText135@1113500083 : TextConst 'DEU=GR;ENU=RE';
+      TgText136@1113500082 : TextConst 'DEU=GS;ENU=IV';
+      TgText137@1113500081 : TextConst 'DEU=AI;ENU=GI';
+      GrEmplControl@1000000004 : Record 5056317;
+      GrEmplControlAdditive@1000000006 : Record 5056276;
+      GoRelatedInformation@1000000001 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      GcEmplNo@1000000000 : Code[20];
+      GcPropertyNo@1000000003 : Code[20];
+      GiPropertyLineNo@1000000002 : Integer;
+      GbAccessLinkedPrograms@1000000007 : Boolean;
+      GbInterviewCompGroup@1000000009 : Boolean INDATASET;
+
+    PROCEDURE Def@1113500000(PcEmplNo@1113500000 : Code[20];PoRelatedInformation@1113500002 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';PbEmployeeFile@1113500001 : Boolean);
+    BEGIN
+      GcEmplNo := PcEmplNo;
+      GoRelatedInformation := PoRelatedInformation;
+    END;
+
+    PROCEDURE Def1@1113500013(PcPropertyNo@1113500001 : Code[20];PiPropertyLineNo@1113500002 : Integer;PoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';PbAccessLinkedPrograms@1113500003 : Boolean);
+    BEGIN
+      GcPropertyNo := PcPropertyNo;
+      GiPropertyLineNo := PiPropertyLineNo;
+      GoRelatedInformation := PoRelatedInformation;
+      GbAccessLinkedPrograms := PbAccessLinkedPrograms;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

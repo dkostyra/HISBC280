@@ -1,0 +1,591 @@
+OBJECT Page 5025957 PSA Job Quantity Allocated Mtx
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA11.00.20,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektkapazit„t Matrix;
+               ENU=Job Quantity Allocated Matrix];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table5026261;
+    DataCaptionExpr='';
+    PageType=ListPart;
+    OnAfterGetRecord=VAR
+                       MATRIX_CurrentColumnOrdinal@5025850 : Integer;
+                       MATRIX_NoOfColumns@5025851 : Integer;
+                     BEGIN
+                       MATRIX_CurrentColumnOrdinal := 1;
+                       MATRIX_NoOfColumns := ARRAYLEN(MATRIX_CellData);
+
+                       WHILE MATRIX_CurrentColumnOrdinal <= MATRIX_NoOfColumns DO BEGIN
+                         MATRIX_OnAfterGetRecord(MATRIX_CurrentColumnOrdinal);
+                         MATRIX_CurrentColumnOrdinal := MATRIX_CurrentColumnOrdinal + 1;
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5025861 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025860 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 5025859 ;2   ;Action    ;
+                      Name=MoveDateByDateFormula;
+                      AccessByPermission=TableData 5026261=M;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Datum wechseln;
+                                 ENU=Change Dates];
+                      ToolTipML=[DEU=Das Datum der Budgetzeile kann mit dieser Funktion automatisch um eine zu definierende Datumsformel verschoben werden.;
+                                 ENU=You can use this function to automatically move the date of the budget line by a date formula to be defined.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=DateRange;
+                      OnAction=BEGIN
+                                 // START PSA013.stw
+                                 StartChangeDatePage;
+                                 // STOP PSA013.stw
+                               END;
+                                }
+      { 5025857 ;1   ;ActionGroup;
+                      CaptionML=[DEU=P&lanung;
+                                 ENU=Plan&ning];
+                      Image=Planning }
+      { 5025856 ;2   ;Action    ;
+                      Name=ResPerJobMatrix;
+                      CaptionML=[DEU=Ressourcen pro Projekt;
+                                 ENU=Resource Allocated per Job];
+                      ToolTipML=[DEU=Zeigt die Ressourcenzuordnung dieses Projekts an.;
+                                 ENU=View this job's resource allocation.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=ViewJob;
+                      OnAction=BEGIN
+                                 // START PSA013.stw
+                                 ShowResourcesPerJob;
+                                 // STOP PSA013.stw
+                               END;
+                                }
+      { 5025853 ;2   ;Action    ;
+                      Name=ResGrPerJobMatrix;
+                      CaptionML=[DEU=Ressourcengr. pro Projekt;
+                                 ENU=Res. Group Allocated per Job];
+                      ToolTipML=[DEU=Zeigt die Ressourcengruppenzuordnung des Projekts an.;
+                                 ENU=View the job's resource group allocation.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=ResourceGroup;
+                      OnAction=BEGIN
+                                 // START PSA013.stw
+                                 ShowResourceGroupsPerJob;
+                                 // STOP PSA013.stw
+                               END;
+                                }
+      { 5025855 ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcen &verfgbar;
+                                 ENU=Resource A&vailability];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 225;
+                      RunPageLink=No.=FIELD(No.) }
+      { 5025852 ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcengr. ver&fgbar;
+                                 ENU=Res. Group Availa&bility];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 226;
+                      RunPageLink=No.=FIELD(Resource Group No.);
+                      Image=Calendar }
+      { 5025850 ;2   ;Action    ;
+                      Name=ShowCapaPlan;
+                      CaptionML=[DEU=Kapazit„tsplan;
+                                 ENU=Capacity Plan];
+                      ToolTipML=[DEU=W„hlen Sie eine Ressource aus, die noch Kapazit„t hat.;
+                                 ENU=Choose a resource based on capacity.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=WorkCenterLoad;
+                      OnAction=BEGIN
+                                 // START PSA013.stw
+                                 ShowResCapPlan;
+                                 CurrPage.UPDATE;
+                                 // STOP PSA013.stw
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025886;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025885;1;Group     ;
+                GroupType=Repeater }
+
+    { 5025884;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Package Code";
+                ImplicitType=Code20 }
+
+    { 5025883;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025882;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025881;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025880;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025879;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 5025878;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 5025877;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 5025876;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Unit of Measure Code";
+                ImplicitType=Code10 }
+
+    { 5025875;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Starting Date";
+                ImplicitType=Date }
+
+    { 5025887;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Fixed Starting Date";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025874;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Ending Date";
+                ImplicitType=Date }
+
+    { 5025888;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Fixed Ending Date";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 50013;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50012;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Administr. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50008;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50007;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Total Cost w. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50006;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50005;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Total Cost with Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 5025873;2;Field     ;
+                Name=Field1;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[1];
+                CaptionClass='3,' + MATRIX_ColumnCaption[1];
+                OnValidate=BEGIN
+                             ValidateQuantity(1);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(1);
+                            END;
+                             }
+
+    { 5025872;2;Field     ;
+                Name=Field2;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[2];
+                CaptionClass='3,' + MATRIX_ColumnCaption[2];
+                OnValidate=BEGIN
+                             ValidateQuantity(2);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(2);
+                            END;
+                             }
+
+    { 5025871;2;Field     ;
+                Name=Field3;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[3];
+                CaptionClass='3,' + MATRIX_ColumnCaption[3];
+                OnValidate=BEGIN
+                             ValidateQuantity(3);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(3);
+                            END;
+                             }
+
+    { 5025870;2;Field     ;
+                Name=Field4;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[4];
+                CaptionClass='3,' + MATRIX_ColumnCaption[4];
+                OnValidate=BEGIN
+                             ValidateQuantity(4);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(4);
+                            END;
+                             }
+
+    { 5025869;2;Field     ;
+                Name=Field5;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[5];
+                CaptionClass='3,' + MATRIX_ColumnCaption[5];
+                OnValidate=BEGIN
+                             ValidateQuantity(5);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(5);
+                            END;
+                             }
+
+    { 5025868;2;Field     ;
+                Name=Field6;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[6];
+                CaptionClass='3,' + MATRIX_ColumnCaption[6];
+                OnValidate=BEGIN
+                             ValidateQuantity(6);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(6);
+                            END;
+                             }
+
+    { 5025867;2;Field     ;
+                Name=Field7;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[7];
+                CaptionClass='3,' + MATRIX_ColumnCaption[7];
+                OnValidate=BEGIN
+                             ValidateQuantity(7);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(7);
+                            END;
+                             }
+
+    { 5025866;2;Field     ;
+                Name=Field8;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[8];
+                CaptionClass='3,' + MATRIX_ColumnCaption[8];
+                OnValidate=BEGIN
+                             ValidateQuantity(8);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(8);
+                            END;
+                             }
+
+    { 5025865;2;Field     ;
+                Name=Field9;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[9];
+                CaptionClass='3,' + MATRIX_ColumnCaption[9];
+                OnValidate=BEGIN
+                             ValidateQuantity(9);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(9);
+                            END;
+                             }
+
+    { 5025864;2;Field     ;
+                Name=Field10;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[10];
+                CaptionClass='3,' + MATRIX_ColumnCaption[10];
+                OnValidate=BEGIN
+                             ValidateQuantity(10);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(10);
+                            END;
+                             }
+
+    { 5025863;2;Field     ;
+                Name=Field11;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[11];
+                CaptionClass='3,' + MATRIX_ColumnCaption[11];
+                OnValidate=BEGIN
+                             ValidateQuantity(11);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(11);
+                            END;
+                             }
+
+    { 5025862;2;Field     ;
+                Name=Field12;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[12];
+                CaptionClass='3,' + MATRIX_ColumnCaption[12];
+                OnValidate=BEGIN
+                             ValidateQuantity(12);
+                           END;
+
+                OnDrillDown=BEGIN
+                              MatrixOnDrillDown(12);
+                            END;
+                             }
+
+  }
+  CODE
+  {
+    VAR
+      PSAJobBudgetEntry@5025850 : Record 5026262;
+      MATRIX_ColumnCaption@5025851 : ARRAY [32] OF Text[1024];
+      MatrixRecords@5025853 : ARRAY [32] OF Record 2000000007;
+      PeriodType@5025855 : 'Day,Week,Month,Quarter,Year,Accounting Period';
+      QtyType@5025857 : 'Balance,Balance To Date';
+      MATRIX_CellData@5025856 : ARRAY [32] OF Decimal;
+      C_PSA_ChangeQtyTypeErr@5025852 : TextConst 'DEU=Bitte Mengenart "Bewegung" verwenden um neue Budgetmengen einzutragen.;ENU=Please use Qty. Type "Net Change" to insert new Budget Qty.';
+
+    LOCAL PROCEDURE SetDateFilter@5025851(ColumnID@5025850 : Integer);
+    BEGIN
+      IF QtyType = QtyType::Balance THEN
+        IF MatrixRecords[ColumnID]."Period Start" = MatrixRecords[ColumnID]."Period End" THEN
+          SETRANGE("Date Filter",MatrixRecords[ColumnID]."Period Start")
+        ELSE
+          SETRANGE("Date Filter",MatrixRecords[ColumnID]."Period Start",MatrixRecords[ColumnID]."Period End")
+      ELSE
+        SETRANGE("Date Filter",0D,MatrixRecords[ColumnID]."Period End");
+    END;
+
+    PROCEDURE Load@5025852(VAR MatrixColumns1@5025851 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@5025852 : ARRAY [32] OF Record 2000000007;PeriodType1@5025853 : 'Day,Week,Month,Quarter,Year,Accounting Period';QtyTypePar@5025854 : 'Bewegung,Saldo bis Datum');
+    VAR
+      i@5025850 : Integer;
+    BEGIN
+      COPYARRAY(MATRIX_ColumnCaption,MatrixColumns1,1);
+      FOR i := 1 TO ARRAYLEN (MatrixRecords) DO
+        MatrixRecords[i].COPY(MatrixRecords1[i]);
+      PeriodType := PeriodType1;
+      QtyType := QtyTypePar;
+    END;
+
+    LOCAL PROCEDURE MatrixOnDrillDown@5025853(ColumnID@5025850 : Integer);
+    BEGIN
+      SetDateFilter(ColumnID);
+      PSAJobBudgetEntry.RESET;
+      PSAJobBudgetEntry.SETCURRENTKEY("Job No.","Job Budget Name","Version No.","PSP Line No.","Line No.",Date,"Sales Budget");
+      PSAJobBudgetEntry.FILTERGROUP(0);
+      PSAJobBudgetEntry.SETRANGE("Job No.","Job No.");
+      PSAJobBudgetEntry.SETRANGE("Job Budget Name","Job Budget Name");
+      PSAJobBudgetEntry.SETRANGE("Version No.","Version No.");
+      PSAJobBudgetEntry.SETRANGE("PSP Line No.","PSP Line No.");
+      PSAJobBudgetEntry.SETRANGE("Line No.","Line No.");
+      PSAJobBudgetEntry.SETFILTER(Date,GETFILTER("Date Filter"));
+      PSAJobBudgetEntry.SETRANGE("Sales Budget",FALSE);
+      PSAJobBudgetEntry.FILTERGROUP(2);
+      PAGE.RUN(0,PSAJobBudgetEntry);
+    END;
+
+    LOCAL PROCEDURE MATRIX_OnAfterGetRecord@5025854(ColumnID@5025850 : Integer);
+    BEGIN
+      CLEAR(MATRIX_CellData[ColumnID]);
+      SetDateFilter(ColumnID);
+      CALCFIELDS(Quantity);
+      MATRIX_CellData[ColumnID] := Quantity;
+    END;
+
+    LOCAL PROCEDURE ValidateQuantity@5025850(MATRIX_ColumnOrdinal@5025854 : Integer);
+    VAR
+      JobBudgetEntryLoc@5025850 : Record 5026262;
+      JobBudgetLineLoc@5025853 : Record 5026261;
+      NextNoLoc@5025851 : Integer;
+      NewDateLoc@5025852 : Date;
+    BEGIN
+      // start psa06.mr
+      IF QtyType <> QtyType::Balance THEN
+        ERROR(C_PSA_ChangeQtyTypeErr);
+
+      SetDateFilter(MATRIX_ColumnOrdinal);
+      CALCFIELDS(Quantity);
+
+      NewDateLoc := MatrixRecords[MATRIX_ColumnOrdinal]."Period Start";
+
+      CLEAR(JobBudgetEntryLoc);
+      JobBudgetEntryLoc.LOCKTABLE;
+
+      IF JobBudgetEntryLoc.FINDLAST THEN
+        NextNoLoc := JobBudgetEntryLoc."Entry No." + 1
+      ELSE
+        NextNoLoc := 1;
+
+      JobBudgetEntryLoc.INIT;
+      JobBudgetEntryLoc."Entry No." := NextNoLoc;
+      JobBudgetEntryLoc."Job No." := "Job No.";
+      JobBudgetEntryLoc."Job Budget Name" := "Job Budget Name";
+      JobBudgetEntryLoc."Version No." := "Version No.";
+      JobBudgetEntryLoc."PSP Line No." := "PSP Line No.";
+      JobBudgetEntryLoc."Line No." := "Line No.";
+      JobBudgetEntryLoc."PSP Status" := "PSP Line Status";
+      JobBudgetEntryLoc.Date := NewDateLoc;
+      JobBudgetEntryLoc.VALIDATE(Quantity,MATRIX_CellData[MATRIX_ColumnOrdinal]- Quantity);
+      JobBudgetEntryLoc.INSERT(TRUE);
+      // stop psa06.mr
+
+      IF JobBudgetLineLoc.GET("Job No.","Job Budget Name","Version No.","PSP Line No.","Line No.") THEN BEGIN
+        JobBudgetLineLoc.VALIDATE("Progress %");
+        JobBudgetLineLoc.MODIFY;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      PSA Job Qty. Allocation
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      rd
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2008-03-05  RD                created
+      01  2008-10-10  rd   3144         removed unused variables.
+      02  2008-10-21  rd   3144         renamed Local textonstant Text000 -> text000Loc in "Capacity Plan" - OnPush()
+      03  2009-10-21  rd   3251         Redesigned for Nav2009Sp1
+      04  2009-10-22  rd   3251         Allowed matrix form to edit
+      05  2010-04-19  mr                Engl. Caption changed
+      06  2011-08-16  mr                BugFix: Entering new Qty in Cell
+      07  2012-09-17  mr                calc ProgressFields with "Progress %"
+      008 2015-05-15  stw  619          Show Fixed Starting/Ending Date
+      009 2017-06-06  mr   1418         Function calender deleted
+      010 2017-09-11  dm   1694         OMA Tool suggestions applied
+      011 2018-01-23  stw  1842         ID-Cleanup Page Res. Capacity Plan, Translate Variables, Changed Textconstant to Globals
+      012 2018-04-04  stw  1851         Record-Level-Locking Code deleted
+      013 2018-08-24  stw  2016         Add Tooltips
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-26  stw     54           Add New Fields for Additions
+    }
+    END.
+  }
+}
+

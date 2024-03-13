@@ -1,0 +1,134 @@
+OBJECT Table 5048979 UPG Sanction Check Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.01.19;
+    Time=01:00:00;
+    Version List=ZPEUPG13.00.20;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=SanktionsprÅfung Einrichtung;
+               ENU=Sanction Check Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=PrimÑrschlÅssel;
+                                                              ENU=Primary Key] }
+    { 10  ;   ;S-CHECK Endpoint Address;Text250   ;InitValue=https://z3.tia.com/Kunde2-SCHECK/addressScreening;
+                                                   ExtendedDatatype=URL;
+                                                   CaptionML=[DEU=S-CHECK Endpunkt Adresse;
+                                                              ENU=S-CHECK Endpoint Address];
+                                                   Description=https://z3.tia.com/Kunde2-SCHECK/addressScreening }
+    { 11  ;   ;S-CHECK Username    ;Text50        ;CaptionML=[DEU=S-CHECK Benutzername;
+                                                              ENU=S-CHECK Username] }
+    { 12  ;   ;S-CHECK Password    ;Text50        ;CaptionML=[DEU=S-CHECK Passwort;
+                                                              ENU=S-CHECK Password] }
+    { 13  ;   ;S-CHECK Mandator    ;Text50        ;CaptionML=[DEU=S-CHECK Mandant;
+                                                              ENU=S-CHECK Mandator] }
+    { 14  ;   ;S-CHECK Search Profile Name;Text50 ;CaptionML=[DEU=S-CHECK Suchprofilname;
+                                                              ENU=S-CHECK Search Profile Name] }
+    { 15  ;   ;Duration of Validity;Duration      ;InitValue=7 days;
+                                                   CaptionML=[DEU=Dauer der GÅltigkeit;
+                                                              ENU=Duration of Validity] }
+    { 16  ;   ;Save Req. Resp. Data in NAV;Boolean;InitValue=Yes;
+                                                   CaptionML=[DEU=Request und Response Daten in NAV speichern;
+                                                              ENU=Save Request and Response Data in NAV] }
+    { 17  ;   ;Max Received Message Size;BigInteger;
+                                                   InitValue=65536;
+                                                   CaptionML=[DEU=Maximale Nachrichtengrî·e;
+                                                              ENU=Max Message Size];
+                                                   MinValue=0 }
+    { 111 ;   ;Check on Finishing Cust.Maint.;Boolean;
+                                                   OnValidate=VAR
+                                                                CustLoc@5048750 : Record 18;
+                                                                WindowLoc@5048751 : Dialog;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Bei Ende Deb.-Pflege prÅfen;
+                                                              ENU=Check on Finishing Cust. Maintenance] }
+    { 112 ;   ;Check on Releasing Sales Quote;Boolean;
+                                                   CaptionML=[DEU=Bei Angebotsfreigabe prÅfen;
+                                                              ENU=Check on Releasing Sales Quote] }
+    { 113 ;   ;Check on Releasing Sales Doc.;Boolean;
+                                                   CaptionML=[DEU=Bei Verkaufsfreigabe prÅfen;
+                                                              ENU=Check on Releasing Sales Doc.] }
+    { 114 ;   ;Check on Posting Sales Shpt.;Boolean;
+                                                   CaptionML=[DEU=Bei Verk. Lieferungsbuchung prÅfen;
+                                                              ENU=Check on Posting Sales Shpt.] }
+    { 131 ;   ;Check Sell-to Address;Boolean      ;CaptionML=[DEU=Verk. an Adresse prÅfen;
+                                                              ENU=Check Sell-to Address] }
+    { 132 ;   ;Check Ship-to Address;Boolean      ;CaptionML=[DEU=Lief. an Adresse prÅfen;
+                                                              ENU=Check Ship-to Address] }
+    { 133 ;   ;Check Bill-to Address;Boolean      ;CaptionML=[DEU=Rech. an Adresse prÅfen;
+                                                              ENU=Check Bill-to Address] }
+    { 211 ;   ;Check on Finishing Vend.Maint.;Boolean;
+                                                   OnValidate=VAR
+                                                                VendLoc@5048750 : Record 23;
+                                                                WindowLoc@5048751 : Dialog;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Bei Ende Kred.-Pflege prÅfen;
+                                                              ENU=Check on Finishing Vend. Maintenance] }
+    { 212 ;   ;Check on Releasing Purch.Quote;Boolean;
+                                                   CaptionML=[DEU=Bei Anfragefreigabe prÅfen;
+                                                              ENU=Check on Releasing Purch. Quote] }
+    { 213 ;   ;Check on Releasing Purch. Doc.;Boolean;
+                                                   CaptionML=[DEU=Bei Einkaufsfreigabe prÅfen;
+                                                              ENU=Check on Releasing Purch. Doc.] }
+    { 214 ;   ;Check on Posting Purch. Rcpt.;Boolean;
+                                                   CaptionML=[DEU=Bei Eink. Lieferungsbuchung prÅfen;
+                                                              ENU=Check on Posting Purch. Rcpt.] }
+    { 231 ;   ;Check Buy-from Address;Boolean     ;CaptionML=[DEU=Eink. von Adresse prÅfen;
+                                                              ENU=Check Buy-from Address] }
+    { 233 ;   ;Check Pay-to Address;Boolean       ;CaptionML=[DEU=Zahlung an Adresse prÅfen;
+                                                              ENU=Check Pay-to Address] }
+    { 5010;   ;Sanction Check in Sales;Boolean    ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales & Receivables Setup".Field5048770 WHERE (Primary Key=CONST()));
+                                                   CaptionML=[DEU=SanktionsprÅfung im Verkauf;
+                                                              ENU=Sanction Check in Sales];
+                                                   Description=Lookup to table Sales & Receivables Setup;
+                                                   Editable=No }
+    { 5020;   ;Sanction Check in Service;Boolean  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Service Mgt. Setup".Field5048750 WHERE (Primary Key=CONST()));
+                                                   CaptionML=[DEU=SanktionsprÅfung im Service;
+                                                              ENU=Sanction Check in Service];
+                                                   Description=Lookup to table Service Mgt. Setup;
+                                                   Editable=No }
+    { 5030;   ;Sanction Check in Purchase;Boolean ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Purchases & Payables Setup".Field5048770 WHERE (Primary Key=CONST()));
+                                                   CaptionML=[DEU=SanktionsprÅfung im Einkauf;
+                                                              ENU=Sanction Check in Purchase];
+                                                   Description=Lookup to table Purchases & Payables Setup;
+                                                   Editable=No }
+    { 5040;   ;Sanction Check in Marketing;Boolean;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Marketing Setup".Field5048760 WHERE (Primary Key=CONST()));
+                                                   CaptionML=[DEU=SanktionsprÅfung im Marketing;
+                                                              ENU=Sanction Check in Marketing];
+                                                   Description=Lookup to table Marketing Setup;
+                                                   Editable=No }
+    { 5070;   ;Human Resources Sanction Check;Boolean;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Human Resources Setup"."Sanction Check" WHERE (Primary Key=CONST()));
+                                                   CaptionML=[DEU=SanktionsprÅfung im Personalwesen;
+                                                              ENU=Human Resources Sanction Check];
+                                                   Description=Lookup to table Human Resources Setup;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

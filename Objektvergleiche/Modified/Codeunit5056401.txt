@@ -1,0 +1,86 @@
+OBJECT Codeunit 5056401 SelfServices/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.11.14;
+    Time=11:48:50;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GrProcessLink@1000000000 : Record 5056417;
+      TgError001@1000000005 : TextConst 'DEU=Funktion nicht implementiert!;ENU=Function not implemented!';
+      TgText001@1000000001 : TextConst 'DEU=Der Vorgang wurde best„tigt!;ENU=Process confirmed!';
+      TgText002@1000000002 : TextConst 'DEU=Der Vorgang wurde bereits best„tigt!;ENU=Process already confirmed!';
+      TgText003@1000000003 : TextConst 'DEU=Der Vorgang konnte nicht gefunden werden!;ENU=Process not found!';
+      GrEmployeeControl@1000000004 : Record 5056317;
+
+    PROCEDURE SelfServiceProcessing@1000000001(PtID@1000000001 : Text[30];PtGUID@1000000000 : Text[50]) RtText : Text[250];
+    BEGIN
+      //SelfServiceProcessing
+      GLOBALLANGUAGE := 1031;
+
+      RtText := '';
+      CASE UPPERCASE(PtID) OF
+        'CONFIRM_EQUIPMENT':
+          BEGIN
+            RtText := ConfirmEquipment(PtGUID);
+            EXIT(RtText);
+          END;
+      END;
+
+      EXIT(TgError001);
+    END;
+
+    PROCEDURE ConfirmEquipment@1000000000(PtGUID@1000000000 : Text[50]) RtText : Text[250];
+    BEGIN
+      //ConfirmEquipment
+      GLOBALLANGUAGE := 1031;
+
+      RtText := '';
+      IF GrProcessLink.GET(PtGUID) THEN BEGIN
+        IF NOT GrProcessLink.Confirmed THEN BEGIN
+          RtText := TgText001;
+          GrProcessLink.Confirmed := TRUE;
+          GrProcessLink.RecordDateConfirm := TODAY;
+          GrProcessLink.RecordTimeConfirm := TIME;
+          GrProcessLink.MODIFY;
+
+          GrEmployeeControl.RESET;
+          GrEmployeeControl.SETRANGE(GrEmployeeControl."Employee No.",GrProcessLink."Employee No.");
+          GrEmployeeControl.SETRANGE(GrEmployeeControl.PropertyType,GrProcessLink.PropertyType);
+          IF GrProcessLink.PropertyNo <> '' THEN BEGIN
+            GrEmployeeControl.SETRANGE(GrEmployeeControl.PropertyNo,GrProcessLink.PropertyNo);
+          END;
+          GrEmployeeControl.SETRANGE(GrEmployeeControl.PersonalSignReqEMailLink,TRUE);
+          GrEmployeeControl.SETRANGE(GrEmployeeControl.PersonalSignDoneEMailLink,FALSE);
+          IF GrEmployeeControl.FIND('-') THEN BEGIN
+            REPEAT
+              GrEmployeeControl.EquipPayEmplNoApprove := GrEmployeeControl."Employee No.";
+              GrEmployeeControl.EquipPayDateOfApprove := TODAY;
+              GrEmployeeControl.PersonalSignDoneEMailLink := TRUE;
+              GrEmployeeControl.MODIFY;
+            UNTIL GrEmployeeControl.NEXT = 0;
+          END;
+        END ELSE BEGIN
+          RtText := TgText002;
+        END;
+      END ELSE BEGIN
+        RtText := TgText003;
+      END;
+
+      EXIT(RtText);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

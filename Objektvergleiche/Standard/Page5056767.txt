@@ -1,0 +1,49 @@
+OBJECT Page 5056767 TextProcessingSub/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.02.14;
+    Time=19:35:39;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Textverarbeitung Sub;
+               ENU=Text Processing Sub];
+    SourceTable=Table5056421;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056767');
+
+                 GrSetupTM.GET('1');
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1113500002;2;Field  ;
+                Name=TextLine;
+                CaptionML=[DEU=Textzeile;
+                           ENU=TextLine1];
+                SourceExpr=TextLine;
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+    VAR
+      GuApplServices@1113500007 : Codeunit 5056255;
+      GrSetupTM@1113500003 : Record 5056275;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,474 @@
+OBJECT Page 5408931 ArchivingByFileplan
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.05.23;
+    Time=15:21:39;
+    Modified=Yes;
+    Version List=ECM2.1.00,KVS14.28;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ablage DMS Aktenplan;
+               ENU=Store DMS Fileplan];
+    SourceTable=Table5408911;
+    PageType=NavigatePage;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Projekt,DMS;
+                                ENU=New,Process,Job,DMS];
+    ShowFilter=No;
+    OnInit=BEGIN
+             isFirst := TRUE;
+             //006.KV/kh start
+             EcmBridgeSetup.GET;
+             IsScanActive := EcmBridgeSetup.ScanActive;
+             //006.KV/kh end
+           END;
+
+    OnOpenPage=BEGIN
+                 //006.KV/kh start
+                 //EcmBridgeSetup.GET;
+                 //006.KV/kh end
+                 ECMBridge.SendCompany;
+               END;
+
+    OnClosePage=BEGIN
+                  //001.HAG/kh start
+                  IF EcmBridgeAddinInitialized THEN
+                    CurrPage.NavBridgeAddin.CleanUp;
+                  //001.HAG/kh end
+                END;
+
+    OnAfterGetRecord=BEGIN
+                       IF isFirst THEN BEGIN
+                         ArchiveActionFileplan;
+                         CurrPage.NavBridgeAddin.ShowPreview := TRUE;
+                         isFirst := FALSE;
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000003;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000004;1 ;Action    ;
+                      CaptionML=[DEU=Archivieren;
+                                 ENU=Archive];
+                      Promoted=Yes;
+                      InFooterBar=Yes;
+                      PromotedIsBig=No;
+                      Image=Archive;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 RecRefLoc@50000 : RecordRef;
+                                 FieldRefLoc@50001 : FieldRef;
+                               BEGIN
+                                 // Start kvs002.kha
+                                 //IF CurrPage.NavBridgeAddin.Save THEN
+                                 //  CurrPage.CLOSE;
+                                 IF CurrPage.NavBridgeAddin.Save THEN BEGIN
+                                   IF MustCreateDuplicate() THEN BEGIN
+                                     CreateDuplicate();
+                                   END;
+                                   CurrPage.CLOSE;
+                                 END;
+                                 // Stop kvs002.kha
+                               END;
+                                }
+      { 1000000001;1 ;Action    ;
+                      CaptionML=[DEU=Datei hinzufÅgen;
+                                 ENU=Add File];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Add;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FileDialogLoc@1000000000 : Codeunit 419;
+                               BEGIN
+                                 // 001-HAG/mf start
+                                 CurrPage.NavBridgeAddin.AddFiles(FileDialogLoc.OpenFileDialog('Bitte Datei auswÑhlen','','Alle Dateien|*.*'));
+                                 // 001-HAG/mf end
+                               END;
+                                }
+      { 1000000005;1 ;Action    ;
+                      CaptionML=[DEU=Index auslesen;
+                                 ENU=GetIndex];
+                      Promoted=Yes;
+                      Visible=false;
+                      InFooterBar=Yes;
+                      PromotedIsBig=No;
+                      Image=Apply;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 fields@1000000000 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+                                 i@1000000001 : Integer;
+                                 value@1000000002 : Text;
+                                 files@1000000003 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+                                 field@1000000004 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.NavParameter.Configuration.Field" RUNONCLIENT;
+                               BEGIN
+                                 //empfohlen: Mehrfachwerte werden in der Liste in mehreren Zeilen Åbergeben
+                                 fields := CurrPage.NavBridgeAddin.GetIndexFields(TRUE);
+                                 FOR i := 0 TO fields.Length-1 DO BEGIN
+                                   field := fields.GetValue(i);
+                                   MESSAGE(FORMAT(i) + ' - ' + FORMAT(field.Name) + ' - ' + FORMAT(field.Value));
+                                 END;
+
+                                 //alternativ: Mehrfachwerte werden in einer Zeile mit ; getrennt Åbergeben
+                                 {
+                                 fields := CurrPage.NavBridgeAddin.GetIndexFieldNames(FALSE);
+                                 FOR i := 0 TO fields.Length-1 DO BEGIN
+                                   value := CurrPage.NavBridgeAddin.GetIndexValue(fields.GetValue(i));
+                                   MESSAGE(FORMAT(i) + ' - ' + FORMAT(fields.GetValue(i)) + ' - ' + value);
+                                 END;
+                                 }
+
+                                 //Dateinamen (vollstÑndiger Pfad) abrufen
+                                 files := CurrPage.NavBridgeAddin.GetFiles();
+                                 FOR i := 0 TO files.Length-1 DO BEGIN
+                                   MESSAGE(FORMAT(i) + ' - ' + FORMAT(files.GetValue(i)));
+                                 END;
+                               END;
+                                }
+      { 1000000011;1 ;ActionGroup;
+                      CaptionML=[DEU=&Scanfunktionen;
+                                 ENU=&Scan functions];
+                      Visible=IsScanActive }
+      { 1000000010;2 ;Action    ;
+                      CaptionML=[DEU=Dokument Scannen;
+                                 ENU=Scan document];
+                      Promoted=Yes;
+                      Visible=IsScanActive;
+                      PromotedIsBig=Yes;
+                      Image=UserInterface;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //006,KVS/KH start
+                                 EcmBridgeSetup.GET;
+                                 CurrPage.NavBridgeAddin.ScanFile(FALSE, EcmBridgeSetup.ScanType, EcmBridgeSetup.ScanResolution, EcmBridgeSetup.ScanEnterFilename)
+                                 //006,KVS/KH end
+                               END;
+                                }
+      { 1000000009;2 ;Action    ;
+                      CaptionML=[DEU=Scannen mit Dialog;
+                                 ENU=Scan with Dialog];
+                      Promoted=Yes;
+                      Visible=IsScanActive;
+                      PromotedIsBig=Yes;
+                      Image=UserInterface;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //006,KVS/KH start
+                                 EcmBridgeSetup.GET;
+                                 CurrPage.NavBridgeAddin.ScanFile(TRUE, EcmBridgeSetup.ScanType, EcmBridgeSetup.ScanResolution, EcmBridgeSetup.ScanEnterFilename)
+                                 //006,KVS/KH end
+                               END;
+                                }
+      { 1000000008;2 ;Action    ;
+                      CaptionML=[DEU=Scanner auswÑhlen;
+                                 ENU=Select scan device];
+                      Image=List;
+                      OnAction=BEGIN
+                                 //006,KVS/KH start
+                                 CurrPage.NavBridgeAddin.SelectScanDevice;
+                                 //006,KVS/KH end
+                               END;
+                                }
+      { 1000000007;2 ;Action    ;
+                      CaptionML=[DEU=Scan Einstellungen;
+                                 ENU=Scan setup];
+                      Image=Setup;
+                      OnAction=BEGIN
+                                 //006,KVS/KH start
+                                 EcmBridgeSetup.GET;
+                                 CurrPage.NavBridgeAddin.SetScanOptions(EcmBridgeSetup.ScanType, EcmBridgeSetup.ScanResolution, EcmBridgeSetup.ScanEnterFilename);
+                                 //006,KVS/KH end
+                               END;
+                                }
+      { 1000000006;2 ;Action    ;
+                      CaptionML=[DEU=Scanprofil anpassen;
+                                 ENU=Edit scan profile];
+                      Image=Setup;
+                      OnAction=BEGIN
+                                 //006,KVS/KH start
+                                 CurrPage.NavBridgeAddin.SetScanProfile;
+                                 //006,KVS/KH end
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;;Container;
+                Name=ArchivingByFileplan;
+                ContainerType=ContentArea }
+
+    { 1000000002;1;Field  ;
+                Name=NavBridgeAddin;
+                CaptionML=[DEU=NavBridgeAddin;
+                           ENU=NavBridgeAddin];
+                SourceExpr=BridgeAddin;
+                ValuesAllowed=No;
+                Editable=false;
+                ControlAddIn=[EcmBridge4Nav.AddIn.Indexing;PublicKeyToken=feeafc8cfa1f94b1];
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      TableID@1000000003 : Integer;
+      RecPosition@1000000002 : Text[1024];
+      BridgeAddin@1000000001 : Boolean;
+      BigData@1000000000 : Variant;
+      CheckArchive@1000000006 : Boolean;
+      isFirst@1000000008 : Boolean;
+      Categories@1000000007 : Text[1024];
+      ReturnValue@1000000011 : Text;
+      ECMBridge@1000000010 : Codeunit 5408907;
+      FieldMapNo@1000000005 : Integer;
+      EcmBridgeAddinInitialized@1000000009 : Boolean;
+      SessionManager@1000000004 : Codeunit 5408912;
+      EcmBridgeSetup@1000000012 : Record 5408911;
+      IsScanActive@1000000013 : Boolean;
+      AdvancePlanningEntryPosition@50000 : Text[1024];
+
+    PROCEDURE InitECMBridge@1000000000(TableNamePar@1000000001 : Text[250];RecPositionPar@1000000000 : Text[1024];DataPar@1000000005 : Text;CategoryPar@1000000002 : Text[1024];FieldMapNoPar@1000000003 : Integer);
+    BEGIN
+      TableID := ECMBridge.GetTableID(TableNamePar);
+      RecPosition := RecPositionPar;
+      BigData := DataPar;
+      Categories := CategoryPar;
+      FieldMapNo := FieldMapNoPar;
+    END;
+
+    PROCEDURE ArchiveActionFileplan@1000000001();
+    VAR
+      RecRefLoc@1000000000 : RecordRef;
+    BEGIN
+      RecRefLoc.OPEN(TableID);
+      RecRefLoc.SETPOSITION(RecPosition);
+      // Start KVS001.mfe
+        IF TableID = 67420 THEN BEGIN
+          IF Categories = 'PSA/Verkauf/Vertrag' THEN BEGIN
+            FieldMapNo := EcmBridgeSetup.FieldMapAdvPlanContract;
+          END;
+        END;
+      // Stop KVS001.mfe
+      IF RecRefLoc.GET(RecRefLoc.RECORDID) THEN BEGIN
+        IF FieldMapNo = 0 THEN
+          ReturnValue := ECMBridge.PerformDefaultMappingAktenplan(0,RecRefLoc.NAME,RecRefLoc.GETPOSITION(FALSE),Categories)
+        ELSE
+          ReturnValue := ECMBridge.PerformMappingAktenplan(0,RecRefLoc.NAME,RecRefLoc.GETPOSITION(FALSE),FieldMapNo,Categories);
+        IF EcmBridgeAddinInitialized THEN BEGIN
+      //005.KV/kh start
+          CurrPage.NavBridgeAddin.DisassembleEMail := EcmBridgeSetup.DisassembleEMail;
+      //005.KV/kh end
+          CurrPage.NavBridgeAddin.SetFieldValues(ReturnValue);
+          CurrPage.NavBridgeAddin.AddFiles(BigData);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ___KVS___@50001();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE MustCreateDuplicate@50002() : Boolean;
+    VAR
+      RecRefLoc@50000 : RecordRef;
+      FieldRefLoc@50002 : FieldRef;
+      DocNoLoc@50003 : Code[20];
+      PurchInvLineLoc@50001 : Record 123;
+      AdvancePlanningEntryLoc@50005 : Record 67420;
+      PurchaseLineLoc@50004 : Record 39;
+      DocTypeLoc@50006 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
+    BEGIN
+      // Start KVS004.hhx24
+      // IF TableID <> 122 THEN
+      //  EXIT(FALSE);
+      IF (TableID <> 122) AND (TableID <> 38) THEN
+        EXIT(FALSE);
+      // Stop KVS004.hhx24
+      IF CurrPage.NavBridgeAddin.GetCategory() <> 'PSA/Einkauf/Einkaufsrechnungen' THEN
+        EXIT(FALSE);
+      EcmBridgeSetup.GET;
+      IF EcmBridgeSetup.FieldMapAdvPlanInvoice = 0 THEN
+        EXIT(FALSE);
+      RecRefLoc.OPEN(TableID);
+      RecRefLoc.SETPOSITION(RecPosition);
+      // Start KVS004.hhx24
+      IF TableID = 122 THEN BEGIN
+      // Stop KVS004.hhx24
+        FieldRefLoc := RecRefLoc.FIELD(3);
+        DocNoLoc := FieldRefLoc.VALUE;
+        PurchInvLineLoc.SETRANGE("Document No.",DocNoLoc);
+        IF PurchInvLineLoc.FINDSET(FALSE) THEN REPEAT
+          BEGIN
+            IF (PurchInvLineLoc."Job No." <> '') AND (PurchInvLineLoc."Work Package Code" <> '') THEN BEGIN
+              AdvancePlanningEntryLoc.SETRANGE("Source No.",PurchInvLineLoc."Job No.");
+              AdvancePlanningEntryLoc.SETRANGE("Work Package Code",PurchInvLineLoc."Work Package Code");
+              IF AdvancePlanningEntryLoc.FINDFIRST() THEN BEGIN
+                AdvancePlanningEntryPosition := AdvancePlanningEntryLoc.GETPOSITION();
+                EXIT(TRUE);
+              END;
+            END;
+          END;
+        UNTIL PurchInvLineLoc.NEXT = 0;
+      // Start KVS004.hhx24
+      END;
+      IF TableID = 38 THEN BEGIN
+        FieldRefLoc := RecRefLoc.FIELD(1);
+        DocTypeLoc := FieldRefLoc.VALUE;
+        IF DocTypeLoc <> DocTypeLoc::Invoice THEN
+          EXIT(FALSE);
+        FieldRefLoc := RecRefLoc.FIELD(3);
+        DocNoLoc := FieldRefLoc.VALUE;
+        PurchaseLineLoc.SETRANGE("Document No.",DocNoLoc);
+        IF PurchaseLineLoc.FINDSET(FALSE) THEN REPEAT
+          BEGIN
+            IF (PurchaseLineLoc."Job No." <> '') AND (PurchaseLineLoc."Work Package Code" <> '') THEN BEGIN
+              AdvancePlanningEntryLoc.SETRANGE("Source No.",PurchaseLineLoc."Job No.");
+              AdvancePlanningEntryLoc.SETRANGE("Work Package Code",PurchaseLineLoc."Work Package Code");
+              IF AdvancePlanningEntryLoc.FINDFIRST() THEN BEGIN
+                AdvancePlanningEntryPosition := AdvancePlanningEntryLoc.GETPOSITION();
+                EXIT(TRUE);
+              END;
+            END;
+          END;
+        UNTIL PurchaseLineLoc.NEXT = 0;
+      END;
+      // Stop KVS004.hhx24
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateDuplicate@50006();
+    VAR
+      RecRefLoc@50004 : RecordRef;
+      FieldRefLoc@50003 : FieldRef;
+      DocNoLoc@50002 : Code[20];
+      PurchInvLineLoc@50001 : Record 123;
+      AdvancePlanningEntryLoc@50000 : Record 67420;
+      FieldMapNoLoc@50005 : Integer;
+      ParametersLoc@50006 : Text;
+      SessionManagementLoc@50007 : Codeunit 5408912;
+      IndexArchivingLoc@50008 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.IndexArchiving" RUNONCLIENT;
+      FileNamesLoc@50011 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String" RUNONCLIENT;
+      FileNamesArrayLoc@50009 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      SeparatorLoc@50010 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String" RUNONCLIENT;
+      FileNameLoc@50012 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
+      DmsIdLoc@50013 : Text;
+      FileManagementLoc@60000 : Codeunit 419;
+      PurchaseLineLoc@50015 : Record 39;
+      DocTypeLoc@50014 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
+    BEGIN
+      //Arbeitspaketcodes ermitteln und global hinterlegen fÅr FM Function
+      SessionManagementLoc.ClearWorkNo();
+      RecRefLoc.OPEN(TableID);
+      RecRefLoc.SETPOSITION(RecPosition);
+      // Start KVS004.hhx24
+      IF TableID = 122 THEN BEGIN
+      // Stop KVS004.hhx24
+        FieldRefLoc := RecRefLoc.FIELD(3);
+        DocNoLoc := FieldRefLoc.VALUE;
+        PurchInvLineLoc.SETRANGE("Document No.",DocNoLoc);
+        IF PurchInvLineLoc.FINDSET(FALSE) THEN BEGIN
+          REPEAT
+            IF (PurchInvLineLoc."Job No." <> '') AND (PurchInvLineLoc."Work Package Code" <> '') THEN BEGIN
+              AdvancePlanningEntryLoc.SETRANGE("Source No.",PurchInvLineLoc."Job No.");
+              AdvancePlanningEntryLoc.SETRANGE("Work Package Code",PurchInvLineLoc."Work Package Code");
+              IF AdvancePlanningEntryLoc.FINDSET() THEN REPEAT
+                BEGIN
+                  SessionManagementLoc.AddWorkNo(FORMAT(AdvancePlanningEntryLoc."Entry No."));
+                END;
+              UNTIL AdvancePlanningEntryLoc.NEXT = 0;
+            END;
+          UNTIL PurchInvLineLoc.NEXT = 0;
+        END;
+      // Start KVS004.hhx24
+      END;
+      IF TableID = 38 THEN BEGIN
+        FieldRefLoc := RecRefLoc.FIELD(3);
+        DocNoLoc := FieldRefLoc.VALUE;
+        PurchaseLineLoc.SETRANGE("Document No.",DocNoLoc);
+        IF PurchaseLineLoc.FINDSET(FALSE) THEN BEGIN
+          REPEAT
+            IF (PurchaseLineLoc."Job No." <> '') AND (PurchaseLineLoc."Work Package Code" <> '') THEN BEGIN
+              AdvancePlanningEntryLoc.SETRANGE("Source No.",PurchaseLineLoc."Job No.");
+              AdvancePlanningEntryLoc.SETRANGE("Work Package Code",PurchaseLineLoc."Work Package Code");
+              IF AdvancePlanningEntryLoc.FINDSET() THEN REPEAT
+                BEGIN
+                  SessionManagementLoc.AddWorkNo(FORMAT(AdvancePlanningEntryLoc."Entry No."));
+                END;
+              UNTIL AdvancePlanningEntryLoc.NEXT = 0;
+            END;
+          UNTIL PurchaseLineLoc.NEXT = 0;
+        END;
+
+      END;
+      // Stop KVS004.hhx24
+
+      //Kopie erstellen und ablegen
+      EcmBridgeSetup.GET;
+      FieldMapNoLoc := EcmBridgeSetup.FieldMapAdvPlanInvoice;
+      ParametersLoc := ECMBridge.PerformMapping(1,'Advance Planning Entry',AdvancePlanningEntryPosition,FieldMapNoLoc);
+      IndexArchivingLoc := IndexArchivingLoc.IndexArchiving(ECMBridge.GetClientSession());
+      IndexArchivingLoc.SetFieldValues(ParametersLoc);
+      SeparatorLoc := '|';
+      FileNamesLoc := BigData;
+      FileNamesArrayLoc := FileNamesLoc.Split(SeparatorLoc.ToCharArray());
+      FOREACH FileNameLoc IN FileNamesArrayLoc DO BEGIN
+        IndexArchivingLoc.AddFile(FileNameLoc);
+      END;
+      DmsIdLoc := IndexArchivingLoc.SaveAndGetId;
+      // start KVS003.hhx24
+      FOREACH FileNameLoc IN FileNamesArrayLoc DO BEGIN
+        FileManagementLoc.DeleteClientDirectory(FileManagementLoc.GetDirectoryName(FileNameLoc));
+      END;
+      // stop kvs003.hhx24
+    END;
+
+    EVENT NavBridgeAddin@-1000000002::AddInReady@13(sender@1000000001 : Variant;e@1000000000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+      EcmBridgeAddinInitialized := TRUE;
+      //004.HAG/kh start
+      CurrPage.NavBridgeAddin.ClientSession  := SessionManager.CreateSession();
+      //004.HAG/kh end
+      ArchiveActionFileplan;
+    END;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge ()
+      ------------------------------------------------------------------------------
+      Page for ArchivingByFileplan
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      HAG/kh    Klaus Haslach
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create page for ArchivingByFileplan
+      001       2015-05-28  HAG/kh              OnClosePage: cleanup AddIn
+      002       2015-10-01  HAG/mf              Reorganized PageActions
+      003       2016-02-08  HAG/mf              Add Button "AddFile"
+      004       2016-10-13  HAG/kh              Implement Client Session
+      005       2017-03-14  KVS/kh              Set Disassemble EMail switch
+      006       2017-04-11  KVS/kh              Add Scan Features
+
+      ---------------------------------------------------------------
+      KUMAVISION Hîrmann
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2022-11-04  mfe     HOER46-38    Get fieldmapping FieldMapAdvPlanContract from ECMBridgeSetup, if table is "Advance Planning Entry"
+      002 2023-02-08  HHX60   HOER46-61    create document duplicate
+      003 2023-03-21  HHX24   HOER46-61    delete temporary file after file is archived
+      004 2023-05-10  HHX24   HOER46-61_03 create document duplicate in table 38 (unposted invoice) too
+    }
+    END.
+  }
+}
+

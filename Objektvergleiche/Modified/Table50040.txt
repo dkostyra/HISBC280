@@ -1,0 +1,67 @@
+OBJECT Table 50040 DMS Fileplan Line Param
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.10.22;
+    Time=17:49:51;
+    Version List=KVSECM14.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table Id            ;Integer       ;CaptionML=[DEU=Table Id;
+                                                              ENU=Table Id] }
+    { 2   ;   ;Template            ;Text250       ;CaptionML=[DEU=Template;
+                                                              ENU=Template] }
+    { 10  ;   ;TextField1          ;Text250       ;CaptionML=[DEU=TextField1;
+                                                              ENU=TextField1] }
+    { 11  ;   ;TextField2          ;Text250       ;CaptionML=[DEU=TextField2;
+                                                              ENU=TextField2] }
+    { 12  ;   ;TextField3          ;Text250       ;CaptionML=[DEU=TextField3;
+                                                              ENU=TextField3] }
+    { 13  ;   ;TextField4          ;Text250       ;CaptionML=[DEU=TextField4;
+                                                              ENU=TextField4] }
+    { 20  ;   ;IntField1           ;Integer       ;CaptionML=[DEU=IntField1;
+                                                              ENU=IntField1] }
+    { 21  ;   ;IntField2           ;Integer       ;CaptionML=[DEU=IntField2;
+                                                              ENU=IntField2] }
+    { 30  ;   ;OptionField1        ;Option        ;CaptionML=[DEU=OptionField1;
+                                                              ENU=OptionField1];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20 }
+    { 31  ;   ;OptionField2        ;Option        ;CaptionML=[DEU=OptionField2;
+                                                              ENU=OptionField2];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20 }
+    { 40  ;   ;BoolField1          ;Boolean       ;CaptionML=[DEU=BoolField1;
+                                                              ENU=BoolField1] }
+    { 41  ;   ;BoolField2          ;Boolean       ;CaptionML=[DEU=BoolField2;
+                                                              ENU=BoolField2] }
+  }
+  KEYS
+  {
+    {    ;Table Id                                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION Projekt SQ Products AG
+      ---------------------------------------------------------------
+      No.         Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000         2019-03-29  KHA     133          Create Page
+    }
+    END.
+  }
+}
+

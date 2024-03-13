@@ -1,0 +1,46 @@
+OBJECT Page 50111 Audit Work Package Filters
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.05.23;
+    Time=09:03:30;
+    Version List=KVS14.30;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Arbeitspaket Filter;
+               ENU=Work Package Filter];
+    SourceTable=Table50047;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Audit Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Work Package Code";
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Min. Net Amount";
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

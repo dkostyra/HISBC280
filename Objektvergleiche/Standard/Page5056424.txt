@@ -1,0 +1,386 @@
+OBJECT Page 5056424 Planning Lines Sub/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.03.09;
+    Time=00:48:42;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Planungs-Zeilen Sub;
+               ENU=Plannig Lines Sub];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5056320;
+    DelayedInsert=No;
+    PageType=ListPart;
+    OnFindRecord=BEGIN
+                   IF NOT IsOpenForm THEN BEGIN
+                     OnOpenForm1;
+                     IsOpenForm := TRUE;
+                   END;
+                   EXIT(FIND(Which));
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       CurrentDateOnFormat;
+                       WeekdayOnFormat;
+                     END;
+
+    OnInsertRecord=BEGIN
+                     IF GrSetup2."GE/Modify Plan-Lines Inactive" THEN BEGIN
+                       ERROR(TgError002);
+                     END;
+                   END;
+
+    OnModifyRecord=BEGIN
+                     IF GrSetup2."GE/Modify Plan-Lines Inactive" THEN BEGIN
+                       ERROR(TgError002);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GrSetup2."GE/Modify Plan-Lines Inactive" THEN BEGIN
+                       ERROR(TgError002);
+                     END;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Tagesdatum;
+                           ENU=Current Date];
+                SourceExpr="Current Date";
+                ImplicitType=Date }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=Wochentag;
+                           ENU=Weekday];
+                SourceExpr=Weekday;
+                ImplicitType=Text30 }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="Alternative No.";
+                OnValidate=BEGIN
+                             CALCFIELDS("Alternative Description");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Alternative;
+                           ENU=Alternative];
+                SourceExpr="Alternative Description";
+                ImplicitType=Text10 }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="Day Object No. - Planned";
+                OnValidate=BEGIN
+                             CALCFIELDS("Day Object Descr. - Planned");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Objekt geplant;
+                           ENU=Object planned];
+                SourceExpr="Day Object Descr. - Planned";
+                ImplicitType=Text10 }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="Day Object No. - Processed";
+                OnValidate=BEGIN
+                             CALCFIELDS("Day Object Descr. - Processed");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Objekt verarbeitet;
+                           ENU=Object processed];
+                SourceExpr="Day Object Descr. - Processed";
+                ImplicitType=Text10 }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Plan B;
+                           ENU=Plan B];
+                SourceExpr="Day Object No. - Plan B";
+                OnValidate=BEGIN
+                             CALCFIELDS("Day Object Descr. - Plan B");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 44  ;2   ;Field     ;
+                CaptionML=[DEU=Objekt Plan B;
+                           ENU=Object Plan B];
+                SourceExpr="Day Object Descr. - Plan B";
+                ImplicitType=Text10 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Fehl-Nr.;
+                           ENU=Absences No.];
+                SourceExpr="TA No. Absent Day 1";
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec."TA Descr. Absent Day 1");
+                             IF Rec."TA No. Absent Day 1" <> xRec."TA No. Absent Day 1" THEN BEGIN
+                               IF Rec."TA No. Absent Day 1" <> '' THEN BEGIN
+                                 IF Rec."TA No. Absent Day 2" = '' THEN BEGIN
+                                   Rec."TA No. Absent Day 2" := Rec."TA No. Absent Day 1";
+                                 END;
+                                 GuStdServices.TimePlanSaveManual(Rec."Employee No.",Rec."Current Date",Rec."Current Date",
+                                   Rec."TA No. Absent Day 1",Rec."TA No. Absent Day 2",'','',0,TRUE);
+                               END ELSE BEGIN
+                                 IF Rec."TA No. Absent Day 2" = '' THEN BEGIN
+                                   GuStdServices.TimePlanSaveManual(Rec."Employee No.",Rec."Current Date",Rec."Current Date",'','','','',1,TRUE);
+                                 END ELSE BEGIN
+                                   GuStdServices.TimePlanSaveManual(Rec."Employee No.",Rec."Current Date",Rec."Current Date",
+                                     Rec."TA No. Absent Day 1",Rec."TA No. Absent Day 2",'','',0,TRUE);
+                                 END;
+                               END;
+                             END;
+                               TANoAbsentDay1OnAfterValidate;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag 1.Tagesh„lfte;
+                           ENU=Missing Day / 1st Half of Day];
+                SourceExpr="TA Descr. Absent Day 1";
+                Editable=FALSE;
+                ImplicitType=Text10 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenzeichen Fehltag 1;
+                           ENU=TA Char. Absent Day 1];
+                SourceExpr="TA Char. Absent Day 1";
+                Editable=FALSE;
+                ImplicitType=Text1 }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Fehl-Nr.;
+                           ENU=Absences No.];
+                SourceExpr="TA No. Absent Day 2";
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec."TA Descr. Absent Day 2");
+                             IF Rec."TA No. Absent Day 2" <> xRec."TA No. Absent Day 2" THEN BEGIN
+                               IF Rec."TA No. Absent Day 2" <> '' THEN BEGIN
+                                 GuStdServices.TimePlanSaveManual(Rec."Employee No.",Rec."Current Date",Rec."Current Date",
+                                   Rec."TA No. Absent Day 1",Rec."TA No. Absent Day 2",'','',0,TRUE);
+                               END ELSE BEGIN
+                                 IF Rec."TA No. Absent Day 1" = '' THEN BEGIN
+                                   GuStdServices.TimePlanSaveManual(Rec."Employee No.",Rec."Current Date",Rec."Current Date",'','','','',1,TRUE);
+                                 END ELSE BEGIN
+                                   GuStdServices.TimePlanSaveManual(Rec."Employee No.",Rec."Current Date",Rec."Current Date",
+                                     Rec."TA No. Absent Day 1",Rec."TA No. Absent Day 2",'','',0,TRUE);
+                                 END;
+                               END;
+                             END;
+                               TANoAbsentDay2OnAfterValidate;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag 2.Tagesh„lfte;
+                           ENU=Missing Day / 2nd Half of Day];
+                SourceExpr="TA Descr. Absent Day 2";
+                Editable=FALSE;
+                ImplicitType=Text10 }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenzeichen Fehltag 2;
+                           ENU=TA Char. Absent Day 2];
+                SourceExpr="TA Char. Absent Day 2";
+                Editable=FALSE;
+                ImplicitType=Text1 }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Sonder-Nr.;
+                           ENU=Special-No.];
+                SourceExpr="TA No. Special Day";
+                ImplicitType=Code10 }
+
+    { 38  ;2   ;Field     ;
+                CaptionML=[DEU=Sondertag;
+                           ENU=Special Day];
+                SourceExpr="TA Descr. Special Day";
+                ImplicitType=Text10 }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenzeichen Sondertag;
+                           ENU=TA Char. Special Day];
+                SourceExpr="TA Char. Special Day";
+                ImplicitType=Text1 }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Kostenstellennr.;
+                           ENU=Department No.];
+                SourceExpr="Department No.";
+                ImplicitType=Code10 }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=Auftragsnummer;
+                           ENU=Order No.];
+                SourceExpr="Order No.";
+                ImplicitType=Code20 }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Arbeitsgangnr.;
+                           ENU=Task No.];
+                SourceExpr="Task No.";
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500000 : Codeunit 5056250;
+      TgError001@1113500001 : TextConst 'DEU=Funktion nicht vorgesehen;ENU=Function not provided';
+      GrSetup@1113500002 : Record 5056250;
+      GrSetup2@1113500003 : Record 5056318;
+      GrTimeAcc@1113500004 : Record 5056290;
+      GrCalendar@1113500005 : Record 5056322;
+      TgError002@1113500006 : TextConst 'DEU=Bearbeitung in dieser Form nicht freigegeben;ENU=No modification permitted in this form';
+      IsOpenForm@1113500007 : Boolean;
+
+    LOCAL PROCEDURE TANoAbsentDay1OnAfterValidate@1113500007();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE TANoAbsentDay2OnAfterValidate@1113500008();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE OnOpenForm1@1113500009();
+    BEGIN
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+    END;
+
+    LOCAL PROCEDURE CurrentDateOnFormat@1113500010();
+    BEGIN
+      IF Weekday <> '' THEN BEGIN
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 1 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Monday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 2 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Tuesday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 3 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Wednesday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 4 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Thursday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 5 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Friday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 6 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Saturday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 7 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Sunday Working Day" THEN;
+          END;
+        END;
+        GrCalendar.RESET;
+        GrCalendar.SETRANGE(GrCalendar."State No.",GrSetup."GE/State No.");
+        GrCalendar.SETRANGE(GrCalendar."Current Date","Current Date");
+        IF GrCalendar.FIND('-') THEN BEGIN
+          IF GrCalendar."TA No. Public Holiday" <> '' THEN BEGIN
+            IF GrTimeAcc.GET(GrCalendar."TA No. Public Holiday") THEN BEGIN
+              IF (GrTimeAcc."Class (General)" = GrTimeAcc."Class (General)"::"Public Holiday") AND
+                 (GrTimeAcc."Pre-Pub. Holiday no Output EP" = FALSE) THEN;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE WeekdayOnFormat@1113500011();
+    BEGIN
+      IF Weekday <> '' THEN BEGIN
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 1 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Monday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 2 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Tuesday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 3 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Wednesday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 4 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Thursday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 5 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Friday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 6 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Saturday Working Day" THEN;
+          END;
+        END;
+        IF GuStdServices.TvWeekDayCalendar("Current Date",Weekday) = 7 THEN BEGIN
+          IF GrSetup2."GE/Control Working Days" THEN BEGIN
+            IF NOT GrSetup2."GE/Sunday Working Day" THEN;
+          END;
+        END;
+        GrCalendar.RESET;
+        GrCalendar.SETRANGE(GrCalendar."State No.",GrSetup."GE/State No.");
+        GrCalendar.SETRANGE(GrCalendar."Current Date","Current Date");
+        IF GrCalendar.FIND('-') THEN BEGIN
+          IF GrCalendar."TA No. Public Holiday" <> '' THEN BEGIN
+            IF GrTimeAcc.GET(GrCalendar."TA No. Public Holiday") THEN BEGIN
+              IF (GrTimeAcc."Class (General)" = GrTimeAcc."Class (General)"::"Public Holiday") AND
+                 (GrTimeAcc."Pre-Pub. Holiday no Output EP" = FALSE) THEN;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

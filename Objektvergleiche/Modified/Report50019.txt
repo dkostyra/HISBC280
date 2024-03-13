@@ -1,0 +1,1327 @@
+OBJECT Report 50019 Job Control 2 Excel
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektcontrolling nach Excel;
+               ENU=Job Control 2 Excel];
+    ProcessingOnly=Yes;
+    UseRequestPage=Yes;
+  }
+  DATASET
+  {
+    { 60000;   ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               OnPreDataItem=VAR
+                               RespCenterFilter@60000 : Text;
+                               rRespCenter@60001 : Record 5714;
+                             BEGIN
+                               SetSecurityFilterOnRespCenter;
+                               JobReportingSetup.GET;
+                               SETFILTER(Status,'<>%1&<>%2',Status::Completed,Status::Lost);
+                               Window.OPEN(
+                                 'Projektcontrolling Export' +
+                                 '@1@@@@@@@@@@@@@@@@@@@@@\');
+                               Window.UPDATE(1,0);
+                               TotalRecNo := Job.COUNT;
+                               RecNo := 0;
+
+                               ExcelBuf.DELETEALL;
+                               CLEAR(ExcelBuf);
+                               EnterCell2(1,1,'Projektcontrolling',TRUE,TRUE,FALSE,1);
+                               EnterCell2(2,1,'Erstellungsdatum',TRUE,TRUE,FALSE,1);
+                               EnterCell2(2,2,STRSUBSTNO('%1.%2.%3',DATE2DMY(TODAY,1),DATE2DMY(TODAY,2),DATE2DMY(TODAY,3)),TRUE,TRUE,FALSE,2);
+                               EnterCell2(3,1,'Datumsfilter',TRUE,TRUE,FALSE,1);
+                               EnterCell2(3,2,Job.GETFILTER("Posting Date Filter"),FALSE,FALSE,FALSE,1);
+
+                               RespCenterFilter := Job.GETFILTER("Responsibility Center");
+                               IF RespCenterFilter <> '' THEN BEGIN
+                                 rRespCenter.GET(RespCenterFilter);
+                                 EnterCell2(4,1,'Zust„digkeit',TRUE,TRUE,FALSE,1);
+                                 EnterCell2(4,2,STRSUBSTNO('%1 %2',rRespCenter.Code,rRespCenter.Name),FALSE,FALSE,FALSE,1);
+                               END;
+                               EnterCell2(1,3,'MGK %',FALSE,FALSE,FALSE,1);
+                               EnterCell2(2,3,FORMAT(JobReportingSetup."Surcharge % Material"),FALSE,FALSE,FALSE,0);
+
+
+                               Row := 6;
+                               RowHL := Row;
+
+                               InsertHeadline;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  Column@60000 : Integer;
+                                  i@60001 : Integer;
+                                  j@60002 : Integer;
+                                  ColumnSpace@60003 : Integer;
+                                  ColAdd1@60004 : Integer;
+                                  ColAdd2@60005 : Integer;
+                                  ColAdd3@60006 : Integer;
+                                  ColSK@60007 : Integer;
+                                  rResource@60008 : Record 156;
+                                  FieldString@60009 : Text;
+                                BEGIN
+                                  CalcBudgetIndicators;
+                                  CalcProfitIndicators;
+
+                                  EntryNo := 1;
+                                  EffortRangeBuffer.DELETEALL(FALSE);
+                                  EffortTypeInternalBuffer.DELETEALL(FALSE);
+                                  EffortTypeExternalBuffer.DELETEALL(FALSE);
+                                  EffortTypeTravelCostBuffer.DELETEALL(FALSE);
+
+                                  // Auftragseingang
+                                  OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job,0 {Base},DateFilter);
+                                  AddendumValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job,1{Addendum},DateFilter);
+
+                                  // Kenngr”áen
+                                  // - Plan
+                                  // PlanOrderValueLCY := OrderValueLCY;
+                                  PlanOrderValueLCY := OrderValueLCY + AddendumValueLCY;
+                                  PlanBonusValueLCY := CalcBonusValuePlanLCY(Job);
+                                  PlanCostsLCY := - CalcPlanCosts(Job);
+                                  CalcResult(PlanOrderValueLCY,PlanCostsLCY,PlanResultLCY,PlanResultPerc);
+
+                                  // - Ist
+                                  ActualOrderValueLCY := - JobStatisticMgt.CalcActualOrderValue(Job,DateFilter,TRUE);
+                                  ActualBonusValueLCY := - CalcBonusValueActualLCY(Job);
+                                  ActualCostsLCY := - CalcActualCosts(Job);
+                                  // HIS062.dako++
+                                  IF JobReportingSetup."Calc Actual Result from Plan" THEN
+                                    CalcResult(PlanOrderValueLCY,ActualCostsLCY,ActualResultLCY,ActualResultPerc)
+                                  ELSE
+                                  // HIS062.dako--
+                                    CalcResult(ActualOrderValueLCY,ActualCostsLCY,ActualResultLCY,ActualResultPerc);
+
+                                  IF GetJobForecast(Job) THEN BEGIN
+                                    ForecastOrderValueLCY := CalcForecastOrderValue;
+                                    ForecastCostsLCY := - CalcForecastCosts;
+                                    CalcResult(ForecastOrderValueLCY,ForecastCostsLCY,ForecastResultLCY,ForecastResultPerc);
+                                  END ELSE BEGIN
+                                    ForecastCostsLCY := 0;
+                                    ForecastOrderValueLCY := 0;
+                                    ForecastResultLCY := 0;
+                                    ForecastResultPerc := '';
+                                  END;
+
+                                  CreateSoPBuffer(Job);
+                                  CreateEffortBuffers(Job);
+                                  Commitment := - "Purch. Liability w. OH.L2(LCY)";
+                                  PlannedCommitment := CalcPlannedCommitment(Job);
+                                  EffortRangeBuffer.SETRANGE(Type,EffortRangeBuffer.Type::"Section Of Performance");
+                                  EffortRangeBuffer.CALCSUMS("Plan Qty.","Plan Unit Cost (LCY)",
+                                    "Plan Total Cost (LCY)",
+                                    "Actual Qty.",
+                                    "Actual Unit Cost (LCY)",
+                                    "Actual Total Cost (LCY)",
+                                    "Forecast Qty.",
+                                    "Forecast Unit Cost (LCY)",
+                                    "Forecast Total Cost (LCY)");
+                                  PlanQty_SoP := EffortRangeBuffer."Plan Qty.";
+                                  PlanUnitPriceLCY_SoP := EffortRangeBuffer."Plan Unit Cost (LCY)";
+                                  PlanTotalPriceLCY_SoP := EffortRangeBuffer."Plan Total Cost (LCY)";
+                                  ActualQty_SoP := EffortRangeBuffer."Actual Qty.";
+                                  ActualUnitPriceLCY_SoP := EffortRangeBuffer."Actual Unit Cost (LCY)";
+                                  ActualTotalPriceLCY_SoP := EffortRangeBuffer."Actual Total Cost (LCY)";
+                                  ForecastQty_SoP := EffortRangeBuffer."Forecast Qty.";
+                                  ForecastUnitPriceLCY_SoP := EffortRangeBuffer."Forecast Unit Cost (LCY)";
+                                  ForecastTotalPriceLCY_SoP := EffortRangeBuffer."Forecast Total Cost (LCY)";
+
+                                  EffortTypeInternalBuffer.SETRANGE(Type,EffortTypeInternalBuffer.Type::"In House Effort");
+                                  EffortTypeInternalBuffer.CALCSUMS("Plan Qty.","Plan Unit Cost (LCY)",
+                                    "Plan Total Cost (LCY)",
+                                    "Actual Qty.",
+                                    "Actual Unit Cost (LCY)",
+                                    "Actual Total Cost (LCY)",
+                                    "Forecast Qty.",
+                                    "Forecast Unit Cost (LCY)",
+                                    "Forecast Total Cost (LCY)");
+                                  PlanQty_IntEff := EffortTypeInternalBuffer."Plan Qty.";
+                                  PlanUnitPriceLCY_IntEff := EffortTypeInternalBuffer."Plan Unit Cost (LCY)";
+                                  PlanTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Plan Total Cost (LCY)";
+                                  ActualQty_IntEff := EffortTypeInternalBuffer."Actual Qty.";
+                                  ActualUnitPriceLCY_IntEff := EffortTypeInternalBuffer."Actual Unit Cost (LCY)";
+                                  ActualTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Actual Total Cost (LCY)";
+                                  ForecastQty_IntEff := EffortTypeInternalBuffer."Forecast Qty.";
+                                  ForecastUnitPriceLCY_IntEff := EffortTypeInternalBuffer."Forecast Unit Cost (LCY)";
+                                  ForecastTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Forecast Total Cost (LCY)";
+
+                                  EffortTypeExternalBuffer.SETRANGE(Type,EffortTypeExternalBuffer.Type::"External Effort");
+                                  EffortTypeExternalBuffer.CALCSUMS("Plan Qty.","Plan Unit Cost (LCY)",
+                                    "Plan Total Cost (LCY)",
+                                    "Actual Total Cost (LCY)",
+                                    "Forecast Total Cost (LCY)");
+                                  ForeignPlanLCY_ExtEff := EffortTypeExternalBuffer."Plan Total Cost (LCY)";
+                                  ForeignActualLCY_ExtEff := EffortTypeExternalBuffer."Actual Total Cost (LCY)";
+                                  ForecastLCY_ExtEff := EffortTypeExternalBuffer."Forecast Total Cost (LCY)";
+
+                                  EffortTypeTravelCostBuffer.SETRANGE(Type,EffortTypeTravelCostBuffer.Type::"Travel Costs");
+                                  EffortTypeTravelCostBuffer.CALCSUMS("Plan Qty.","Plan Unit Cost (LCY)",
+                                    "Plan Total Cost (LCY)",
+                                    "Actual Qty.",
+                                    "Actual Unit Cost (LCY)",
+                                    "Actual Total Cost (LCY)",
+                                    "Forecast Qty.",
+                                    "Forecast Unit Cost (LCY)",
+                                    "Forecast Total Cost (LCY)");
+                                  PlanQty_TravCost := EffortTypeTravelCostBuffer."Plan Qty.";
+                                  PlanUnitPriceLCY_TravCost := EffortTypeTravelCostBuffer."Plan Unit Cost (LCY)";
+                                  PlanTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Plan Total Cost (LCY)";
+                                  ActualQty_TravCost := EffortTypeTravelCostBuffer."Actual Qty.";
+                                  ActualUnitPriceLCY_TravCost := EffortTypeTravelCostBuffer."Actual Unit Cost (LCY)";
+                                  ActualTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Actual Total Cost (LCY)";
+                                  ForecastQty_TravCost := EffortTypeTravelCostBuffer."Forecast Qty.";
+                                  ForecastUnitPriceLCY_TravCost := EffortTypeTravelCostBuffer."Forecast Unit Cost (LCY)";
+                                  ForecastTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Forecast Total Cost (LCY)";
+                                  // Offene Bestellungen
+                                  // dako++
+                                  OpenOrderValueLCY := CalcOpenOrderValueLCY("No.");
+                                  // dako--
+                                  // HIS081.dako++
+                                  // Offener Rechnungsbetrag
+                                  OpenSalesAmountLCY := CalcOpenSalesAmtLCY(Job."No.");
+                                  SalesAmountLCY := CalcSalesAmtLCY(Job."No.");
+                                  // HIS081.dako--
+                                  // Transfer Values to Buffer
+
+                                  IF NOT rResource.GET(Job."Person Responsible") THEN
+                                    rResource.INIT;
+                                  Row := Row + 1;
+                                  Column := 1;
+                                  EnterCell(Row,Column,Job."No.",FALSE,FALSE,FALSE,1);
+                                  EnterCell(Row,Column,Job."Sell-to Name",FALSE,FALSE,FALSE,1);
+                                  EnterCell(Row,Column,rResource.Name,FALSE,FALSE,FALSE,1);
+                                  EnterCell(Row,Column,Job.Description,FALSE,FALSE,FALSE,1);
+                                  IF bShowJobFields THEN BEGIN
+                                    EnterCell(Row,Column,Job."Description 2",FALSE,FALSE,FALSE,1);
+                                    EnterCell(Row,Column,FORMAT(Job."Creation Date"),FALSE,FALSE,FALSE,2);
+                                    EnterCell(Row,Column,FORMAT(Job.Status),FALSE,FALSE,FALSE,1);
+                                    EnterCell(Row,Column,FORMAT(Job."Starting Date"),FALSE,FALSE,FALSE,2);
+                                    EnterCell(Row,Column,FORMAT(Job."Ending Date"),FALSE,FALSE,FALSE,2);
+                                    EnterCell(Row,Column,Job."Global Dimension 1 Code",FALSE,FALSE,FALSE,1);
+                                    EnterCell(Row,Column,Job."Global Dimension 2 Code",FALSE,FALSE,FALSE,1);
+                                    EnterCell(Row,Column,FORMAT(Job.Blocked),FALSE,FALSE,FALSE,1);
+                                    EnterCell(Row,Column,FORMAT(Job."Last Date Modified"),FALSE,FALSE,FALSE,2);
+                                    EnterCell(Row,Column,Job."Sell-to Customer No.",FALSE,FALSE,FALSE,1);
+                                    EnterCell(Row,Column,Job."Sell-to Name",FALSE,FALSE,FALSE,1);
+                                    EnterCell(Row,Column,FORMAT(Job."Quote Value (LCY)"),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(OrderValueLCY),FALSE,FALSE,FALSE,0);
+                                  END;
+                                  EnterCell(Row,Column,FORMAT(OpenOrderValueLCY),FALSE,FALSE,FALSE,0);
+                                  // HIS081.dako++
+                                  EnterCell(Row,Column,FORMAT(OpenSalesAmountLCY),FALSE,FALSE,FALSE,0);
+                                  EnterCell(Row,Column,FORMAT(SalesAmountLCY),FALSE,FALSE,FALSE,0);
+                                  // HIS081.dako--
+                                  IF bShowAddFields THEN BEGIN
+                                    EnterCell(Row,Column,FORMAT(PlanOrderValueLCY),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ActualOrderValueLCY),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ForecastOrderValueLCY),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(AddendumValueLCY),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(PlanBonusValueLCY),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ActualBonusValueLCY),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(PlanCostsLCY),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ActualCostsLCY),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ForecastCostsLCY),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(PlanResultLCY),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ActualResultLCY),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ForecastResultLCY),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,PlanResultPerc,FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,ActualResultPerc,FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,ForecastResultPerc,FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(Commitment),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(PlannedCommitment),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(PlanQty_SoP),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(PlanTotalPriceLCY_SoP),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ActualQty_SoP),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ActualTotalPriceLCY_SoP),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ForecastQty_SoP),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ForecastTotalPriceLCY_SoP),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(PlanQty_IntEff),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(PlanTotalPriceLCY_IntEff),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ActualQty_IntEff),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ActualTotalPriceLCY_IntEff),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ForecastQty_IntEff),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ForecastTotalPriceLCY_IntEff),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ForeignPlanLCY_ExtEff),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ForeignActualLCY_ExtEff),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ForecastLCY_ExtEff),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(PlanQty_TravCost),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(PlanTotalPriceLCY_TravCost),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ActualQty_TravCost),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ActualTotalPriceLCY_TravCost),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ForecastQty_TravCost),FALSE,FALSE,FALSE,0);
+                                    EnterCell(Row,Column,FORMAT(ForecastTotalPriceLCY_TravCost),FALSE,FALSE,FALSE,0);
+                                  END;
+
+
+                                  CalcAccSchedule;
+                                  SetGLIntegration(Job."No.");
+                                  ColumnSpace := Column;
+                                  j := 1;
+                                  i := 1;
+                                  REPEAT
+                                    REPEAT
+                                      EnterCell(Row,Column,FORMAT(ColumnValuesDisplayed[i,j]),FALSE,FALSE,FALSE,0);
+                                      IF Column >= NoOfColumns + ColumnSpace THEN BEGIN
+                                        j := 9;
+                                        i := 11;
+                                      END ELSE
+                                        i += 1;
+                                    UNTIL i > 10;
+                                    j += 1;
+                                    i := 1;
+                                  UNTIL j > 8;
+
+                                  // Formula
+                                  IF ExportInputFields THEN BEGIN
+                                     Column += 1;
+                                     ColAdd1 := Column;
+                                     EnterFormula(Row,Column,STRSUBSTNO('%1%2 + (%3%4 * %5)', GetxColID(Column-1),Row,
+                                                                                              GetxColID(Column-1),Row,
+                                                                                              '$C$2'),FALSE,FALSE,'#,##0.00');
+
+                                     //Column += 2;
+                                     Column += 1;
+                                     ColAdd2 := Column;
+                                     EnterFormula(Row,Column,STRSUBSTNO('%1%2 + (%3%4 * %5)', GetxColID(Column-1),Row,
+                                                                                              GetxColID(Column-1),Row,
+                                                                                              '$C$2'),FALSE,FALSE,'#,##0.00');  // was '$D$2'),FALSE,FALSE,'#,##0.00');
+                                     FieldString := STRSUBSTNO('%1%2 + %3%4', GetxColID(ColAdd2 + 1),Row,GetxColID(ColAdd2 + 2),Row);
+                                     //Column += 3;
+                                     Column += 2;
+                                     EnterFormula(Row,Column,
+                                                  STRSUBSTNO('%1%2 + %3%4 + %5', GetxColID(ColAdd1),Row,GetxColID(ColAdd2),Row,FieldString),
+                                                  FALSE,FALSE,'#,##0.00');
+
+                                    //Column += 1;
+                                    ColSK := Column;
+                                    EnterCell(Row,Column,FORMAT(ValueSK),FALSE,FALSE,FALSE,0);
+                                    //Column += 1;
+                                    ColAdd3 := Column;
+                                    EnterFormula(Row,Column,
+                                                  STRSUBSTNO('%1%2 + %3%4', GetxColID(ColAdd3-2),Row,GetxColID(ColAdd3-1),Row),
+                                                  FALSE,FALSE,'#,##0.00');
+                                    //Column += 1;
+                                    ColumnOrderVal := Column;
+                                    EnterCell(Row,Column,FORMAT(PlanOrderValueLCY),FALSE,FALSE,FALSE,0);
+                                    //Column += 1;
+                                    EnterCell(Row,Column,FORMAT(InvoicedValue),FALSE,FALSE,FALSE,0);
+                                    //Column += 1;
+                                    EnterFormula(Row,Column,
+                                                  STRSUBSTNO('%1%2 - %3%4', GetxColID(ColumnOrderVal),Row,GetxColID(ColAdd3),Row),
+                                                  FALSE,FALSE,'#,##0.00');
+                                    //Column += 1;
+
+                                    EnterFormula(Row,Column,
+                                                  STRSUBSTNO('IF(%1%2>0,((%1%2 - %3%4) / %1%2) * 100,0)', GetxColID(ColumnOrderVal),Row,GetxColID(ColAdd3),Row),
+                                                  FALSE,FALSE,'#,##0.00');
+                                    //Column += 1;
+                                    EnterFormula(Row,Column,
+                                                  STRSUBSTNO('IF(%1%2-%3%4<0,%1%2-%3%4,0)', GetxColID(ColumnOrderVal),Row,GetxColID(ColAdd3),Row),
+                                                  FALSE,FALSE,'#,##0.00');
+
+
+                                    RowRangeEnd := Row;
+                                  END;
+                                  // Formula End
+                                  RecNo := RecNo + 1;
+                                  Window.UPDATE(1,ROUND(RecNo / TotalRecNo * 10000,1));
+                                END;
+
+               OnPostDataItem=BEGIN
+                                Window.CLOSE;
+                                ExcelBuf.CreateBookAndOpenExcel('','Projekte','',COMPANYNAME,USERID);
+                              END;
+
+               ReqFilterFields=No.,Bill-to Customer No.,Status,Responsibility Center }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 60000;   ;Container ;
+                  Name=Additional Fields;
+                  ContainerType=ContentArea }
+
+      { 60004;1  ;Field     ;
+                  Name=Show Job Fields;
+                  CaptionML=[DEU=Zeige Projektfelder;
+                             ENU=Show Job Fields];
+                  SourceExpr=bShowJobFields }
+
+      { 60001;1  ;Field     ;
+                  Name=Show Additional Sums;
+                  CaptionML=[DEU=Zeige zus„tzliche Summen;
+                             ENU=Show Additional Sums];
+                  SourceExpr=bShowAddFields }
+
+      { 60005;1  ;Field     ;
+                  Name=Show G/L Integration Codes;
+                  CaptionML=DEU=Zeige Fibu Integrationscodes;
+                  SourceExpr=bShowGLFields }
+
+      { 60003;1  ;Field     ;
+                  Name=Export Input Fields;
+                  CaptionML=[DEU=Eingabefelder exportieren;
+                             ENU=Export Input Fields];
+                  SourceExpr=ExportInputFields }
+
+      { 60002;1  ;Field     ;
+                  Name=Grouping;
+                  CaptionML=[DEU=Gruppierung;
+                             ENU=Grouping];
+                  OptionCaptionML=[DEU=Spaltenlayout,Zeilenlayout;
+                                   ENU=Column Layout,Row Layout];
+                  SourceExpr=oSort }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Window@60090 : Dialog;
+      ExcelBuf@60089 : TEMPORARY Record 370;
+      Row@60093 : Integer;
+      RecNo@60092 : Integer;
+      TotalRecNo@60091 : Integer;
+      JobForecastHeader@60085 : Record 5026100;
+      OutlineAgreementSetup@60082 : Record 50800;
+      AccSchedManagement@60081 : Codeunit 5025869;
+      JobStatisticMgt@60079 : Codeunit 50550;
+      DateFilter@60078 : Text;
+      DateFilterWoStartingDate@60077 : Text;
+      EntryNo@60076 : Integer;
+      OrderValueLCY@60075 : Decimal;
+      OpenSalesAmountLCY@60099 : Decimal;
+      SalesAmountLCY@60100 : Decimal;
+      AddendumValueLCY@60074 : Decimal;
+      PlanOrderValueLCY@60073 : Decimal;
+      PlanBonusValueLCY@60072 : Decimal;
+      PlanCostsLCY@60071 : Decimal;
+      PlanResultLCY@60070 : Decimal;
+      PlanResultPerc@60069 : Text;
+      ActualOrderValueLCY@60068 : Decimal;
+      ActualBonusValueLCY@60067 : Decimal;
+      ActualCostsLCY@60066 : Decimal;
+      ActualResultLCY@60065 : Decimal;
+      ActualResultPerc@60064 : Text;
+      ForecastOrderValueLCY@60063 : Decimal;
+      ForecastCostsLCY@60062 : Decimal;
+      ForecastResultLCY@60061 : Decimal;
+      ForecastResultPerc@60060 : Text;
+      Commitment@60059 : Decimal;
+      PlannedCommitment@60058 : Decimal;
+      EffortRangeBuffer@60043 : TEMPORARY Record 50611;
+      EffortTypeInternalBuffer@60042 : TEMPORARY Record 50611;
+      EffortTypeExternalBuffer@60041 : TEMPORARY Record 50611;
+      EffortTypeTravelCostBuffer@60040 : TEMPORARY Record 50611;
+      PlanQty_SoP@60034 : Decimal;
+      PlanUnitPriceLCY_SoP@60033 : Decimal;
+      PlanTotalPriceLCY_SoP@60032 : Decimal;
+      ActualQty_SoP@60031 : Decimal;
+      ActualUnitPriceLCY_SoP@60030 : Decimal;
+      ActualTotalPriceLCY_SoP@60029 : Decimal;
+      ForecastQty_SoP@60028 : Decimal;
+      ForecastUnitPriceLCY_SoP@60027 : Decimal;
+      ForecastTotalPriceLCY_SoP@60026 : Decimal;
+      PlanQty_IntEff@60025 : Decimal;
+      PlanUnitPriceLCY_IntEff@60024 : Decimal;
+      PlanTotalPriceLCY_IntEff@60023 : Decimal;
+      ActualQty_IntEff@60022 : Decimal;
+      ActualUnitPriceLCY_IntEff@60021 : Decimal;
+      ActualTotalPriceLCY_IntEff@60020 : Decimal;
+      ForecastQty_IntEff@60019 : Decimal;
+      ForecastUnitPriceLCY_IntEff@60018 : Decimal;
+      ForecastTotalPriceLCY_IntEff@60017 : Decimal;
+      ForeignPlanLCY_ExtEff@60016 : Decimal;
+      ForeignActualLCY_ExtEff@60015 : Decimal;
+      ForecastLCY_ExtEff@60014 : Decimal;
+      PlanQty_TravCost@60012 : Decimal;
+      PlanUnitPriceLCY_TravCost@60011 : Decimal;
+      PlanTotalPriceLCY_TravCost@60010 : Decimal;
+      ActualQty_TravCost@60009 : Decimal;
+      ActualUnitPriceLCY_TravCost@60008 : Decimal;
+      ActualTotalPriceLCY_TravCost@60007 : Decimal;
+      ForecastQty_TravCost@60006 : Decimal;
+      ForecastUnitPriceLCY_TravCost@60005 : Decimal;
+      ForecastTotalPriceLCY_TravCost@60004 : Decimal;
+      ColumnValuesDisplayed@60001 : ARRAY [10,10] OF Decimal;
+      ValuePercTxt@60087 : TextConst 'DEU=%1%;ENU=%1%';
+      NoOfColumns@60094 : Integer;
+      bShowAddFields@60095 : Boolean;
+      bShowJobFields@60039 : Boolean;
+      bShowGLFields@60098 : Boolean;
+      oSort@60096 : 'Columnlayout,Rowlayout';
+      JobReportingSetup@60000 : Record 50610;
+      ExportInputFields@60002 : Boolean;
+      OpenOrderValueLCY@60003 : Decimal;
+      ColumnSK@60013 : Integer;
+      RowSK@60035 : Integer;
+      ValueSK@60036 : Decimal;
+      ColumnOrderVal@60038 : Integer;
+      InvoicedValue@60037 : Decimal;
+      tNumFormat@60044 : TextConst 'DEU=#,##0.00';
+      RowRangeStart@60045 : Integer;
+      RowRangeEnd@60046 : Integer;
+      ColRangeStart1@60047 : Integer;
+      ColRangeEnd1@60048 : Integer;
+      ColRangeStart2@60049 : Integer;
+      ColRangeEnd2@60050 : Integer;
+      ColRangeStart3@60051 : Integer;
+      ColRangeEnd3@60052 : Integer;
+      ColRangeEndHL@60053 : Integer;
+      RowHL@60054 : Integer;
+      i@60055 : Integer;
+      _@60056 : Integer;
+      G@60057 : Integer;
+      l@60080 : Integer;
+      o@60083 : Integer;
+      b@60084 : Integer;
+      a@60086 : Integer;
+      i_Global@60088 : Integer;
+      j_Global@60097 : Integer;
+
+    LOCAL PROCEDURE EnterCell@3(RowNo@1000 : Integer;VAR ColumnNo@1001 : Integer;CellValue@1002 : Text[250];Bold@1003 : Boolean;Itallic@60000 : Boolean;UnderLine@1004 : Boolean;CellType@60001 : 'Number,Text,Date,Time');
+    BEGIN
+      ExcelBuf.INIT;
+      ExcelBuf.VALIDATE("Row No.",RowNo);
+      ExcelBuf.VALIDATE("Column No.",ColumnNo);
+      ExcelBuf."Cell Value as Text" := CellValue;
+      ExcelBuf.Formula := '';
+      ExcelBuf.Bold := Bold;
+      ExcelBuf.Underline := UnderLine;
+      ExcelBuf.Italic := Itallic;
+      IF CellType = CellType::Number THEN
+        ExcelBuf.NumberFormat := tNumFormat;
+      ExcelBuf."Cell Type" := CellType;
+      ExcelBuf.INSERT;
+      ColumnNo +=1;
+    END;
+
+    LOCAL PROCEDURE GetJobForecast@50010(JobPar@50000 : Record 167) : Boolean;
+    BEGIN
+      WITH JobForecastHeader DO BEGIN
+        CLEAR(JobForecastHeader);
+        RESET;
+        SETCURRENTKEY("Job No.","Forecast Status","Release Date");
+        SETRANGE("Job No.",JobPar."No.");
+        SETRANGE("Forecast Status","Forecast Status"::Released);
+        EXIT(FINDLAST);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateSoPBuffer@50016(JobPar@50001 : Record 167);
+    VAR
+      EffortRangeLoc@50002 : Record 50613;
+      PSPLinesPerEffortRangeLoc@50000 : Query 50611;
+    BEGIN
+      CLEAR(PSPLinesPerEffortRangeLoc);
+      PSPLinesPerEffortRangeLoc.SETFILTER(JobNoFilter,JobPar."No.");
+      PSPLinesPerEffortRangeLoc.SETFILTER(DateFilter,DateFilter);
+      PSPLinesPerEffortRangeLoc.SETFILTER(StartingDateFilter,DateFilterWoStartingDate);
+      PSPLinesPerEffortRangeLoc.OPEN;
+      WHILE PSPLinesPerEffortRangeLoc.READ DO BEGIN
+        EffortRangeLoc.GET(PSPLinesPerEffortRangeLoc.Effort_Range_Code);
+        AddSoP(
+          EffortRangeLoc,
+          PSPLinesPerEffortRangeLoc.Sum_Quantity,PSPLinesPerEffortRangeLoc.Sum_PSP_Total_Cost_with_Oh_LCY,
+          PSPLinesPerEffortRangeLoc.Sum_Usage_Quantity_Base,PSPLinesPerEffortRangeLoc.Sum_Usg_Total_Cost_with_Oh_LCY);
+        EntryNo := EntryNo + 1;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateEffortBuffers@50008(JobPar@50001 : Record 167);
+    VAR
+      EffortTypeLoc@50002 : Record 50612;
+      BudgetLinesPerEffortTypeLoc@50000 : Query 50610;
+    BEGIN
+      CLEAR(BudgetLinesPerEffortTypeLoc);
+      BudgetLinesPerEffortTypeLoc.SETFILTER(JobNoFilter,JobPar."No.");
+      BudgetLinesPerEffortTypeLoc.SETFILTER(DateFilter,DateFilter);
+      BudgetLinesPerEffortTypeLoc.SETFILTER(StartingDateFilter,DateFilterWoStartingDate);
+      BudgetLinesPerEffortTypeLoc.OPEN;
+      WHILE BudgetLinesPerEffortTypeLoc.READ DO BEGIN
+        EffortTypeLoc.GET(BudgetLinesPerEffortTypeLoc.Effort_Type_Code);
+        CASE EffortTypeLoc."Effort Source" OF
+          EffortTypeLoc."Effort Source"::Internal:
+            AddInHouseEffort(
+              EffortTypeLoc,
+              BudgetLinesPerEffortTypeLoc.Sum_Quantity_Base,BudgetLinesPerEffortTypeLoc.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
+              BudgetLinesPerEffortTypeLoc.Sum_Usage_Qty_Base,BudgetLinesPerEffortTypeLoc.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
+          EffortTypeLoc."Effort Source"::External:
+            AddExtEffort(EffortTypeLoc,
+              BudgetLinesPerEffortTypeLoc.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanEK Betrag
+              BudgetLinesPerEffortTypeLoc.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu EK Betrag
+          EffortTypeLoc."Effort Source"::"Travel Costs":
+            AddTravelCosts(EffortTypeLoc,
+              BudgetLinesPerEffortTypeLoc.Sum_Quantity_Base,BudgetLinesPerEffortTypeLoc.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
+              BudgetLinesPerEffortTypeLoc.Sum_Usage_Qty_Base,BudgetLinesPerEffortTypeLoc.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
+          ELSE
+            EffortTypeLoc.TESTFIELD("Effort Source");
+        END;
+        EntryNo := EntryNo + 1;
+      END;
+    END;
+
+    LOCAL PROCEDURE AddSoP@50027(EffortRangePar@50005 : Record 50613;PlanQtyPar@50004 : Decimal;PlanAmtPar@50003 : Decimal;ActualQtyPar@50002 : Decimal;ActualAmtPar@50001 : Decimal);
+    BEGIN
+      WITH EffortRangeBuffer DO BEGIN
+
+        INIT;
+        "Entry No." := EntryNo;
+        VALIDATE("Effort Range Code",EffortRangePar.Code);
+
+        "Plan Qty." := PlanQtyPar;
+        "Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal("Plan Qty.","Plan Total Cost (LCY)","Plan Unit Cost (LCY)");
+
+        "Actual Qty." := ActualQtyPar;
+        "Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal("Actual Qty.","Actual Total Cost (LCY)","Actual Unit Cost (LCY)");
+
+        CalcForeCastSOP(EffortRangePar,"Forecast Qty.","Forecast Unit Cost (LCY)","Forecast Total Cost (LCY)");
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE AddInHouseEffort@50015(EffortTypePar@50000 : Record 50612;PlanQtyPar@50001 : Decimal;PlanAmtPar@50002 : Decimal;ActualQtyPar@50003 : Decimal;ActualAmtPar@50004 : Decimal);
+    BEGIN
+      WITH EffortTypeInternalBuffer DO BEGIN
+        INIT;
+        "Entry No." := EntryNo;
+        VALIDATE("Effort Type Code",EffortTypePar.Code);
+
+        "Plan Qty." := PlanQtyPar;
+        "Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal("Plan Qty.","Plan Total Cost (LCY)","Plan Unit Cost (LCY)");
+
+        "Actual Qty." := ActualQtyPar;
+        "Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal("Actual Qty.","Actual Total Cost (LCY)","Actual Unit Cost (LCY)");
+
+        CalcForeCastByEffortType(EffortTypePar,"Forecast Qty.","Forecast Unit Cost (LCY)","Forecast Total Cost (LCY)");
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE AddExtEffort@50017(EffortTypePar@50001 : Record 50612;PlanAmtPar@50002 : Decimal;ActualAmtPar@50000 : Decimal);
+    BEGIN
+      WITH EffortTypeExternalBuffer DO BEGIN
+        INIT;
+        "Entry No." := EntryNo;
+        VALIDATE("Effort Type Code",EffortTypePar.Code);
+
+        "Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal("Plan Qty.","Plan Total Cost (LCY)","Plan Unit Cost (LCY)");
+
+        "Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal("Actual Qty.","Actual Total Cost (LCY)","Actual Unit Cost (LCY)");
+
+        CalcForeCastByEffortType(EffortTypePar,"Forecast Qty.","Forecast Unit Cost (LCY)","Forecast Total Cost (LCY)");
+
+        IF EffortTypePar."Use Diff. in Rem Budget" THEN BEGIN
+          "Difference (LCY)" := "Plan Total Cost (LCY)" -"Actual Total Cost (LCY)";
+        END ELSE BEGIN
+          "Difference (LCY)" := 0;
+        END;
+
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE AddTravelCosts@50003(EffortTypePar@50004 : Record 50612;PlanQtyPar@50003 : Decimal;PlanAmtPar@50002 : Decimal;ActualQtyPar@50001 : Decimal;ActualAmtPar@50000 : Decimal);
+    BEGIN
+      WITH EffortTypeTravelCostBuffer DO BEGIN
+        INIT;
+        "Entry No." := EntryNo;
+        VALIDATE("Effort Type Code",EffortTypePar.Code);
+        IF NOT EffortTypePar."Print Amount Only" THEN BEGIN
+          "Plan Qty." := PlanQtyPar;
+        END;
+        "Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal("Plan Qty.","Plan Total Cost (LCY)","Plan Unit Cost (LCY)");
+
+        IF NOT EffortTypePar."Print Amount Only" THEN BEGIN
+          "Actual Qty." := ActualQtyPar;
+        END;
+        "Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal("Actual Qty.","Actual Total Cost (LCY)","Actual Unit Cost (LCY)");
+
+        CalcForeCastByEffortType(EffortTypePar,"Forecast Qty.","Forecast Unit Cost (LCY)","Forecast Total Cost (LCY)");
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcResult@50007(SalePar@50000 : Decimal;CostPar@50001 : Decimal;VAR ResultVar@50002 : Decimal;VAR ResultPercVar@50003 : Text);
+    VAR
+      ResultPercLoc@50004 : Decimal;
+    BEGIN
+      ResultVar := SalePar + CostPar;
+      IF SalePar <> 0 THEN BEGIN
+        ResultPercLoc := ROUND(ResultVar / SalePar * 100,0.1);
+      END ELSE BEGIN
+        ResultPercLoc := 0;
+      END;
+      ResultPercVar := STRSUBSTNO(ValuePercTxt,FORMAT(ResultPercLoc,0,'<Sign><Integer Thousand><Decimals,2>'));
+    END;
+
+    LOCAL PROCEDURE CalcPriceByQtyTotal@50014(QtyPar@50000 : Decimal;TotalPar@50001 : Decimal;VAR UnitVar@50002 : Decimal);
+    BEGIN
+      IF QtyPar <> 0 THEN BEGIN
+        UnitVar := TotalPar / QtyPar;
+      END ELSE BEGIN
+        UnitVar := 0;
+      END;
+      UnitVar := ROUND(UnitVar,0.01);
+    END;
+
+    LOCAL PROCEDURE CalcPlanCosts@50001(JobPar@50000 : Record 167) TotalRetVal : Decimal;
+    VAR
+      PSAJobPSPLineLoc@50001 : Record 5026264;
+    BEGIN
+      WITH PSAJobPSPLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Job No.",JobPar."No.");
+        SETRANGE(Active,TRUE);
+        SETRANGE(Type,Type::"Work Package");
+        SETFILTER("Starting Date",DateFilterWoStartingDate);
+        SETFILTER("Date Filter",DateFilter);
+        SETAUTOCALCFIELDS("Budget Total Cost w. Oh. (LCY)");
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            TotalRetVal := TotalRetVal + "Budget Total Cost w. Oh. (LCY)";
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcActualCosts@50002(JobPar@50000 : Record 167) : Decimal;
+    VAR
+      JobLedgerEntryLoc@50001 : Record 169;
+    BEGIN
+      WITH JobLedgerEntryLoc DO BEGIN
+        RESET;
+        SETRANGE("Job No.",JobPar."No.");
+        SETRANGE("Entry Type","Entry Type"::Usage);
+        SETFILTER("Posting Date",DateFilter);
+        CALCSUMS("Total Cost with Overhead (LCY)");
+        EXIT("Total Cost with Overhead (LCY)");
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcForecastOrderValue@50012() : Decimal;
+    VAR
+      JobForecastLineLoc@50001 : Record 5026101;
+    BEGIN
+      WITH JobForecastLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Job Forecast No.",JobForecastHeader."No.");
+        SETRANGE(Type,Type::"Work Package");
+        CALCSUMS("Sales Profit EAC");
+        EXIT("Sales Profit EAC");
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcForecastCosts@50011() : Decimal;
+    VAR
+      JobForecastLineLoc@50000 : Record 5026101;
+    BEGIN
+      WITH JobForecastLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Job Forecast No.",JobForecastHeader."No.");
+        SETRANGE(Type,Type::"Work Package");
+        SETFILTER("Starting Date",DateFilterWoStartingDate);
+        CALCSUMS("FC Total Cost with Oh. (LCY)");
+        EXIT("FC Total Cost with Oh. (LCY)");
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcForeCastSOP@50005(EffortRangePar@50001 : Record 50613;VAR QtyVar@50000 : Decimal;VAR UnitCostVar@50002 : Decimal;VAR TotalCostVar@50003 : Decimal);
+    VAR
+      JobForecastLineLoc@50004 : Record 5026101;
+    BEGIN
+      QtyVar := 0;
+      UnitCostVar := 0;
+      TotalCostVar := 0;
+      IF JobForecastHeader."No." = '' THEN BEGIN
+        EXIT;
+      END;
+
+      WITH JobForecastLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Job Forecast No.",JobForecastHeader."No.");
+        SETRANGE("Effort Range Code",EffortRangePar.Code);
+        SETFILTER("Starting Date",DateFilterWoStartingDate);
+        CALCSUMS("H EAC","FC Total Cost with Oh. (LCY)");
+
+        QtyVar := "H EAC";
+        TotalCostVar := "FC Total Cost with Oh. (LCY)";
+        CalcPriceByQtyTotal(QtyVar,TotalCostVar,UnitCostVar);
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcForeCastByEffortType@50020(EffortTypePar@50003 : Record 50612;VAR QtyVar@50002 : Decimal;VAR UnitCostVar@50001 : Decimal;VAR TotalCostVar@50000 : Decimal);
+    VAR
+      JobForecastDetailLineLoc@50004 : Record 50600;
+    BEGIN
+      QtyVar := 0;
+      UnitCostVar := 0;
+      TotalCostVar := 0;
+      IF JobForecastHeader."No." = '' THEN BEGIN
+        EXIT;
+      END;
+
+      WITH JobForecastDetailLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Job Forecast No.",JobForecastHeader."No.");
+        SETRANGE("Effort Type Code",EffortTypePar.Code);
+        SETFILTER("Starting Date",DateFilterWoStartingDate);
+        CALCSUMS("H EAC","FC Total Cost with Oh. (LCY)");
+        QtyVar := "H EAC";
+        TotalCostVar := "FC Total Cost with Oh. (LCY)";
+        CalcPriceByQtyTotal(QtyVar,TotalCostVar,UnitCostVar);
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcPlannedCommitment@50000(JobPar@50002 : Record 167) PlannedCommitRetVal : Decimal;
+    VAR
+      EffortTypeLoc@50000 : Record 50612;
+      PSAJobBudgetLineLoc@50001 : Record 5026261;
+      PlannedAmtLoc@50003 : Decimal;
+    BEGIN
+      EffortTypeLoc.RESET;
+      EffortTypeLoc.SETRANGE("Effort Source",EffortTypeLoc."Effort Source"::External);
+      IF NOT EffortTypeLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        EXIT(0);
+      END;
+
+      REPEAT
+        WITH PSAJobBudgetLineLoc DO BEGIN
+          RESET;
+          SETRANGE("Job No.",JobPar."No.");
+          SETRANGE(Active,TRUE);
+          SETRANGE("Effort Type Code",EffortTypeLoc.Code);
+          SETFILTER("Starting Date",DateFilterWoStartingDate);
+          SETAUTOCALCFIELDS("Budget Total Cost w. Oh. (LCY)","Usg. Total Cost with Oh. (LCY)","Commitment w. OH Lvl 2 (LCY)");
+          IF FINDSET(FALSE,FALSE) THEN BEGIN
+            REPEAT
+              PlannedAmtLoc :=
+                 "Budget Total Cost w. Oh. (LCY)" - "Usg. Total Cost with Oh. (LCY)" - "Commitment w. OH Lvl 2 (LCY)";
+              IF PlannedAmtLoc > 0 THEN BEGIN
+                PlannedCommitRetVal := PlannedCommitRetVal + PlannedAmtLoc;
+              END;
+            UNTIL NEXT = 0;
+          END;
+        END;
+      UNTIL EffortTypeLoc.NEXT = 0;
+      EXIT(PlannedCommitRetVal);
+    END;
+
+    LOCAL PROCEDURE CalcBonusValuePlanLCY@50023(JobPar@50000 : Record 167) : Decimal;
+    VAR
+      PSAJobPSPLineLoc@50001 : Record 5026264;
+    BEGIN
+      IF OutlineAgreementSetup."Work Package Accruals" = '' THEN BEGIN
+        EXIT(0);
+      END;
+      WITH PSAJobPSPLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Job No.",JobPar."No.");
+        SETRANGE(Active,TRUE);
+        SETRANGE("No.",OutlineAgreementSetup."Work Package Accruals");
+        SETFILTER("Starting Date",DateFilterWoStartingDate);
+        CALCSUMS("Total Price (LCY)");
+        EXIT("Total Price (LCY)");
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcBonusValueActualLCY@50024(JobPar@50000 : Record 167) : Decimal;
+    VAR
+      JobLedgerEntryLoc@50001 : Record 169;
+    BEGIN
+      IF OutlineAgreementSetup."Work Package Accruals" = '' THEN BEGIN
+        EXIT(0);
+      END;
+
+      WITH JobLedgerEntryLoc DO BEGIN
+        RESET;
+        SETRANGE("Job No.",JobPar."No.");
+        SETRANGE("Work Package Code",OutlineAgreementSetup."Work Package Accruals");
+        SETFILTER("Posting Date",DateFilter);
+        CALCSUMS("Total Cost with Overhead (LCY)");
+        EXIT("Total Cost with Overhead (LCY)");
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcOpenSalesAmtLCY@60009(pJobNo@60000 : Code[20]) : Decimal;
+    VAR
+      lCustLEntry@60001 : Record 21;
+      OpenAmt@60002 : Decimal;
+    BEGIN
+      // HIS081.dako++
+      lCustLEntry.SETRANGE("Job No.",pJobNo);
+      lCustLEntry.SETRANGE(Open,TRUE);
+      lCustLEntry.SETAUTOCALCFIELDS("Remaining Amt. (LCY)");
+      IF lCustLEntry.FINDSET THEN REPEAT
+
+        OpenAmt += lCustLEntry."Remaining Amt. (LCY)";
+      UNTIL lCustLEntry.NEXT = 0;
+      EXIT(OpenAmt);
+      // HIS081.dako--
+    END;
+
+    LOCAL PROCEDURE CalcSalesAmtLCY@60006(pJobNo@60000 : Code[20]) : Decimal;
+    VAR
+      lCustLEntry@60001 : Record 21;
+      SalesAmt@60002 : Decimal;
+    BEGIN
+      // HIS081.dako++
+      lCustLEntry.SETRANGE("Job No.",pJobNo);
+      //lCustLEntry.SETRANGE(Open,TRUE);
+      lCustLEntry.SETAUTOCALCFIELDS("Amount (LCY)");
+      IF lCustLEntry.FINDSET THEN REPEAT
+        SalesAmt += lCustLEntry."Amount (LCY)";
+      UNTIL lCustLEntry.NEXT = 0;
+      EXIT(SalesAmt);
+      // HIS081.dako--
+    END;
+
+    LOCAL PROCEDURE GetValueFromJobEvaluationEntry@50018(VAR JobVar@50000 : Record 167;GLIntegrationCodeFilterPar@50002 : Text) : Decimal;
+    VAR
+      JobEvaluationEntryLoc@50001 : Record 5026230;
+      ActivationAmtLoc@50003 : Decimal;
+      i@50004 : Integer;
+    BEGIN
+      IF GLIntegrationCodeFilterPar = '' THEN BEGIN
+        EXIT(0);
+      END;
+
+      WITH JobEvaluationEntryLoc DO BEGIN
+        FOR i := 0 TO 1 DO BEGIN
+          RESET;
+          SETRANGE("Job No.",JobVar."No.");
+          SETFILTER("G/L Integration",GLIntegrationCodeFilterPar);
+          SETFILTER("Posting Date",DateFilter);
+          SETRANGE("Evaluation Type",i);
+          CALCSUMS("Post. Evaluation Amount");
+          IF i = 0 THEN BEGIN
+            ActivationAmtLoc := "Post. Evaluation Amount";
+          END ELSE BEGIN
+            ActivationAmtLoc := ActivationAmtLoc - "Post. Evaluation Amount";
+          END;
+        END;
+        EXIT(ActivationAmtLoc);
+      END;
+    END;
+
+    LOCAL PROCEDURE SetAddFilter@60004();
+    BEGIN
+      DateFilter := Job.GETFILTER("Starting Date");
+    END;
+
+    LOCAL PROCEDURE CalcAccSchedule@60000();
+    VAR
+      JobReportingSetup@60000 : Record 50610;
+      AccScheduleName@60001 : Record 5025867;
+      JobAccScheduleLine@60002 : Record 5025866;
+      JobColumnLayout@60003 : Record 5025864;
+      i@60006 : Integer;
+      j@60007 : Integer;
+    BEGIN
+      JobReportingSetup.GET;
+      RowSK := 0;
+      ColumnSK := 0;
+      IF JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard THEN
+        AccScheduleName.SETRANGE(Name,JobReportingSetup."Job Acc. Schedule Name")
+      ELSE
+        AccScheduleName.SETRANGE(Name,JobReportingSetup."Alt. Job Acc. Schedule Name");
+      IF NOT AccScheduleName.FINDFIRST THEN
+        EXIT;
+        //ERROR('No Job Account Schedule Name found');
+      i := 1;
+      j := 1;
+
+      IF oSort = oSort::Columnlayout THEN BEGIN
+        JobAccScheduleLine.SETRANGE("Schedule Name",AccScheduleName.Name);
+        JobAccScheduleLine.SETFILTER("Date Filter",Job.GETFILTER("Posting Date Filter"));
+        JobAccScheduleLine.SETRANGE("Include in Project Control",TRUE);
+        JobAccScheduleLine.SETFILTER("Job Filter",Job."No.");
+
+        IF JobAccScheduleLine.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard THEN
+              JobColumnLayout.SETRANGE("Column Layout Name",JobReportingSetup."Job Column Layout Name")
+            ELSE
+              JobColumnLayout.SETRANGE("Column Layout Name",JobReportingSetup."Alt. Job Column Layout Name");
+            JobColumnLayout.SETRANGE("Include in Project Control",TRUE);
+            IF NOT JobColumnLayout.FINDFIRST THEN
+              JobColumnLayout.SETRANGE("Include in Project Control");
+            IF JobColumnLayout.FINDSET(FALSE,FALSE) THEN
+              REPEAT
+                ColumnValuesDisplayed[i,j] := AccSchedManagement.CalcCell(JobAccScheduleLine,JobColumnLayout,FALSE);
+                // dako++
+                IF (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Prime Costs") AND
+                   (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") THEN BEGIN
+                   RowSK := i;
+                   ColumnSK := j;
+                   ValueSK := ColumnValuesDisplayed[i,j] + OpenOrderValueLCY;
+                END;
+                IF (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Invoiced") AND
+                   (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") THEN BEGIN
+                   InvoicedValue := ColumnValuesDisplayed[i,j];
+                END;
+                // dako--
+            //ColumnTextDisplayed[i,j] := JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header";
+                IF i = 10 THEN BEGIN
+                  j += 1;
+                  i := 1;
+                END ELSE
+                  i += 1;
+              UNTIL JobColumnLayout.NEXT = 0;
+          UNTIL JobAccScheduleLine.NEXT = 0;
+      END ELSE BEGIN
+        IF JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard THEN
+          JobColumnLayout.SETRANGE("Column Layout Name",JobReportingSetup."Job Column Layout Name")
+        ELSE
+          JobColumnLayout.SETRANGE("Column Layout Name",JobReportingSetup."Alt. Job Column Layout Name");
+
+        JobColumnLayout.SETRANGE("Include in Project Control",TRUE);
+        IF NOT JobColumnLayout.FINDFIRST THEN
+          JobColumnLayout.SETRANGE("Include in Project Control");
+        IF JobColumnLayout.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            JobAccScheduleLine.SETRANGE("Schedule Name",AccScheduleName.Name);
+            JobAccScheduleLine.SETFILTER("Date Filter",Job.GETFILTER("Posting Date Filter"));
+            JobAccScheduleLine.SETRANGE("Include in Project Control",TRUE);
+            JobAccScheduleLine.SETFILTER("Job Filter",Job."No.");
+            IF JobAccScheduleLine.FINDSET(FALSE,FALSE) THEN
+              REPEAT
+                ColumnValuesDisplayed[i,j] := AccSchedManagement.CalcCell(JobAccScheduleLine,JobColumnLayout,FALSE);
+                // dako++
+                IF (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Prime Costs") AND
+                   (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") THEN BEGIN
+                   RowSK := i;
+                   ColumnSK := j;
+                   ValueSK := ColumnValuesDisplayed[i,j];
+                END;
+                IF (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Invoiced") AND
+                   (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") THEN BEGIN
+                   InvoicedValue := ColumnValuesDisplayed[i,j];
+                END;
+                // dako--
+            //ColumnTextDisplayed[i,j] := JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header";
+                IF i = 10 THEN BEGIN
+                  j += 1;
+                  i := 1;
+                END ELSE
+                  i += 1;
+              UNTIL JobAccScheduleLine.NEXT = 0;
+          UNTIL JobColumnLayout.NEXT = 0;
+      END;
+      i_Global := i;
+      j_Global := j;
+    END;
+
+    LOCAL PROCEDURE InsertHeadline@60014();
+    VAR
+      JobReportingSetup@60007 : Record 50610;
+      AccScheduleName@60006 : Record 5025867;
+      JobAccScheduleLine@60005 : Record 5025866;
+      JobColumnLayout@60004 : Record 5025864;
+      NextColumn@60002 : Integer;
+      GLInt@60000 : Record 5025991;
+    BEGIN
+      NextColumn := 1;
+      EnterCell(Row,NextColumn,'Nr.',TRUE,FALSE,FALSE,1);
+      EnterCell(Row,NextColumn,'Kundenname',TRUE,FALSE,FALSE,1);
+      EnterCell(Row,NextColumn,'Projektleiter',TRUE,FALSE,FALSE,1);
+      EnterCell(Row,NextColumn,'Beschreibung',TRUE,FALSE,FALSE,1);
+      IF bShowJobFields THEN BEGIN
+        EnterCell(Row,NextColumn,'Beschreibung 2',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Errichtungsdatum',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Status',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Startdatum',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Enddatum',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Glob. Dim 1',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Glob. Dim 2',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Gesperrt',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Korrigiert am',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Verk. an Debitor Nr.',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Verk. an Name',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Angebotswert (MW)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Auftragswert (MW)',TRUE,FALSE,FALSE,1);
+      END;
+      EnterCell(Row,NextColumn,'Offener Bestellwert (MW)',TRUE,FALSE,FALSE,1);
+      // HIS081.dako++
+      EnterCell(Row,NextColumn,'Offener Rechnungsbetrag (MW)',TRUE,FALSE,FALSE,1);
+      EnterCell(Row,NextColumn,'Rechnungsbetrag (MW)',TRUE,FALSE,FALSE,1);
+      // HIS081.dako--
+      IF bShowAddFields THEN BEGIN
+        EnterCell(Row,NextColumn,'Plan Auftragswert (MW)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Ist Auftragswert (MW)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'FC Auftragswert (MW)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Nachtragswert (MW)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Plan Bonuswert (MW)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Ist Bonuswert (MW)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Plan Kosten (MW)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Ist Kosten (MW)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'FC Kosten (MW)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Plan Ergebnis (MW)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Ist Ergebnis (MW)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'FC Ergebnis (MW)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Plan Ergebnis (%)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Ist Ergebnis (%)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'FC Ergebnis (%)',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Obligo',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Gepl. Obligo',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Plan Menge Leistungen',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Plan Betrag Leistungen',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Ist Menge Leistungen',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Ist Betrag Leistungen',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'FC Menge Leistungen',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'FC Betrag Leistungen',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Plan Menge Eigenleistung',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Plan Betrag Eigenleistung',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Ist Menge Eigenleistung',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Ist Betrag Eigenleistung',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'FC Menge Eigenleistung',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'FC Betrag Eigenleistung',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Plan Betrag Fremdleistung',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Ist Betrag Fremsleistung',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'FC Betrag Fremdleistung',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Plan Menge Reisekosten',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Plan Betrag Reisekosten',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Ist Menge Reisekosten',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Ist Betrag Reisekosten',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'FC Menge Reisekosten',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'FC Betrag Reisekosten',TRUE,FALSE,FALSE,1);
+      END;
+
+      NoOfColumns := 0;
+      JobReportingSetup.GET;
+      IF JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard THEN
+        AccScheduleName.SETRANGE(Name,JobReportingSetup."Job Acc. Schedule Name")
+      ELSE
+        AccScheduleName.SETRANGE(Name,JobReportingSetup."Alt. Job Acc. Schedule Name");
+
+      IF NOT AccScheduleName.FINDFIRST THEN
+        EXIT;
+        //ERROR('No Job Account Schedule Name found');
+
+      IF oSort = oSort::Columnlayout THEN BEGIN
+        JobAccScheduleLine.SETRANGE("Schedule Name",AccScheduleName.Name);
+        JobAccScheduleLine.SETFILTER("Date Filter",Job.GETFILTER("Posting Date Filter"));
+        JobAccScheduleLine.SETRANGE("Include in Project Control",TRUE);
+        JobAccScheduleLine.SETFILTER("Job Filter",Job."No.");
+        IF JobAccScheduleLine.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard THEN
+              JobColumnLayout.SETRANGE("Column Layout Name",JobReportingSetup."Job Column Layout Name")
+            ELSE
+              JobColumnLayout.SETRANGE("Column Layout Name",JobReportingSetup."Alt. Job Column Layout Name");
+            JobColumnLayout.SETRANGE("Include in Project Control",TRUE);
+            IF NOT JobColumnLayout.FINDFIRST THEN
+              JobColumnLayout.SETRANGE("Include in Project Control");
+            IF JobColumnLayout.FINDSET(FALSE,FALSE) THEN
+              REPEAT
+                EnterCell(Row,NextColumn,JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header",TRUE,TRUE,FALSE,1);
+                //NextColumn += 1;
+                NoOfColumns += 1;
+              UNTIL JobColumnLayout.NEXT = 0;
+          UNTIL JobAccScheduleLine.NEXT = 0;
+      END ELSE BEGIN
+        IF JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard THEN
+          JobColumnLayout.SETRANGE("Column Layout Name",JobReportingSetup."Job Column Layout Name")
+        ELSE
+          JobColumnLayout.SETRANGE("Column Layout Name",JobReportingSetup."Alt. Job Column Layout Name");
+        JobColumnLayout.SETRANGE("Include in Project Control",TRUE);
+        IF NOT JobColumnLayout.FINDFIRST THEN
+          JobColumnLayout.SETRANGE("Include in Project Control");
+        IF JobColumnLayout.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            JobAccScheduleLine.SETRANGE("Schedule Name",AccScheduleName.Name);
+            JobAccScheduleLine.SETFILTER("Date Filter",Job.GETFILTER("Posting Date Filter"));
+            JobAccScheduleLine.SETRANGE("Include in Project Control",TRUE);
+            JobAccScheduleLine.SETFILTER("Job Filter",Job."No.");
+            IF JobAccScheduleLine.FINDSET(FALSE,FALSE) THEN
+              REPEAT
+                EnterCell(Row,NextColumn,JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header",TRUE,TRUE,FALSE,1);
+                //NextColumn += 1;
+                NoOfColumns += 1;
+              UNTIL JobAccScheduleLine.NEXT = 0;
+          UNTIL JobColumnLayout.NEXT = 0;
+      END;
+      IF bShowGLFields THEN BEGIN
+        GLInt.SETCURRENTKEY("Job Reporting Order");
+        GLInt.SETRANGE("Print in Job Reporting",TRUE);
+        IF GLInt.FINDSET THEN REPEAT
+          EnterCell(Row,NextColumn,GLInt.Description,TRUE,TRUE,FALSE,1);
+          //NextColumn += 1;
+          NoOfColumns += 1;
+        UNTIL GLInt.NEXT = 0;
+
+      END;
+      IF ExportInputFields THEN BEGIN
+        RowRangeStart := RowHL;
+        ColRangeStart1 := NextColumn;
+        ColRangeEnd1 := NextColumn;
+        EnterCell2(Row-1,NextColumn,'EINGABE',TRUE,FALSE,FALSE,1);
+        EnterCell(Row,NextColumn,'Rest Material',TRUE,FALSE,TRUE,1);
+        EnterCell(Row,NextColumn,'Rest Material inkl MGK',TRUE,FALSE,TRUE,1);
+        EnterCell2(Row-1,NextColumn,'EINGABE',TRUE,FALSE,FALSE,1);
+        ColRangeStart2 := NextColumn;
+        ColRangeEnd2 := NextColumn;
+         EnterCell(Row,NextColumn,'Rest Fremdleistung',TRUE,FALSE,TRUE,1);
+         EnterCell(Row,NextColumn,'Rest Fremdl. inkl MGK',TRUE,FALSE,TRUE,1);
+         ColRangeStart3 := NextColumn;
+         EnterCell2(Row-1,NextColumn,'EINGABE',TRUE,FALSE,FALSE,1);
+         EnterCell(Row,NextColumn,'Rest Eigenleistung',TRUE,FALSE,TRUE,1);
+         ColRangeEnd3 := NextColumn;
+         EnterCell2(Row-1,NextColumn,'EINGABE',TRUE,FALSE,FALSE,1);
+         EnterCell(Row,NextColumn,'Rest ILV',TRUE,FALSE,TRUE,1);
+         EnterCell(Row,NextColumn,'Forecast SK',TRUE,FALSE,TRUE,1);
+         EnterCell(Row,NextColumn,'Ist-Wert SK',TRUE,FALSE,TRUE,1);
+         EnterCell(Row,NextColumn,'Gesamt SK',TRUE,FALSE,TRUE,1);
+         EnterCell(Row,NextColumn,'Plan Auftragswert',TRUE,FALSE,TRUE,1);
+         EnterCell(Row,NextColumn,'Fakturiert',TRUE,FALSE,TRUE,1);
+         EnterCell(Row,NextColumn,'Gewinn geplant',TRUE,FALSE,TRUE,1);
+         EnterCell(Row,NextColumn,'Gewinn geplant %',TRUE,FALSE,TRUE,1);
+         EnterCell(Row,NextColumn,'Abwertung gesamt',TRUE,FALSE,TRUE,1);
+         EnterCell(Row,NextColumn,'Fertigstellungstermin',TRUE,FALSE,TRUE,1);
+         EnterCell(Row,NextColumn,'Kommentar',TRUE,FALSE,TRUE,1);
+
+      END;
+      ColRangeEndHL := NextColumn-1;
+    END;
+
+    LOCAL PROCEDURE EnterFormula@8(RowNo@1000 : Integer;VAR ColumnNo@1001 : Integer;CellValue@1002 : Text[250];Bold@1005 : Boolean;UnderLine@1006 : Boolean;NumberFormat@1003 : Text[30]);
+    BEGIN
+      ExcelBuf.INIT;
+      ExcelBuf.VALIDATE("Row No.",RowNo);
+      ExcelBuf.VALIDATE("Column No.",ColumnNo);
+      ExcelBuf."Cell Value as Text" := '';
+      ExcelBuf.Formula := CellValue; // is converted to formula later.
+      ExcelBuf.Bold := Bold;
+      ExcelBuf.Underline := UnderLine;
+      ExcelBuf.NumberFormat := NumberFormat;
+      ExcelBuf.INSERT;
+      ColumnNo += 1;
+    END;
+
+    LOCAL PROCEDURE GetxColID@60001(pColumn@60000 : Integer) pXColID : Text[10];
+    VAR
+      x@60005 : Integer;
+      i@60004 : Integer;
+      y@60003 : Integer;
+      c@60002 : Char;
+      t@60001 : Text[30];
+    BEGIN
+      pXColID := '';
+      x := pColumn;
+      WHILE x > 26 DO BEGIN
+        y := x MOD 26;
+        IF y = 0 THEN
+          y := 26;
+        c := 64 + y;
+        i := i + 1;
+        t[i] := c;
+        x := (x - y) DIV 26;
+      END;
+      IF x > 0 THEN BEGIN
+        c := 64 + x;
+        i := i + 1;
+        t[i] := c;
+      END;
+      FOR x := 1 TO i DO
+        pXColID[x] := t[1 + i - x];
+    END;
+
+    LOCAL PROCEDURE CalcOpenOrderValueLCY@60002(pJobNo@60000 : Code[20]) : Decimal;
+    VAR
+      rPurchLine@60001 : Record 39;
+    BEGIN
+
+      rPurchLine.SETRANGE("Document Type",rPurchLine."Document Type"::Order);
+      rPurchLine.SETRANGE("Job No.",pJobNo);
+      rPurchLine.SETFILTER("Outstanding Qty. (Base)",'<>%1',0);
+      rPurchLine.SETFILTER(Type,'<>%1',0);
+      rPurchLine.CALCSUMS("Outst. Amt. w. OH Lvl 2 (LCY)");
+      EXIT(rPurchLine."Outst. Amt. w. OH Lvl 2 (LCY)");
+    END;
+
+    LOCAL PROCEDURE EnterCell2@60003(RowNo@1000 : Integer;ColumnNo@1001 : Integer;CellValue@1002 : Text[250];Bold@1003 : Boolean;Itallic@60000 : Boolean;UnderLine@1004 : Boolean;CellType@60001 : 'Number,Text,Date,Time');
+    BEGIN
+      ExcelBuf.INIT;
+      ExcelBuf.VALIDATE("Row No.",RowNo);
+      ExcelBuf.VALIDATE("Column No.",ColumnNo);
+      ExcelBuf."Cell Value as Text" := CellValue;
+      ExcelBuf.Formula := '';
+      ExcelBuf.Bold := Bold;
+      ExcelBuf.Underline := UnderLine;
+      ExcelBuf.Italic := Itallic;
+      IF CellType = CellType::Number THEN
+        ExcelBuf.NumberFormat := tNumFormat;
+      ExcelBuf."Cell Type" := CellType;
+      ExcelBuf.INSERT;
+    END;
+
+    LOCAL PROCEDURE SetGLIntegration@60005(pJobNo@60000 : Code[20]);
+    VAR
+      GLIntegration@60001 : Record 5025991;
+      i@60002 : Integer;
+      j@60003 : Integer;
+      Job@60004 : Record 167;
+    BEGIN
+      IF NOT bShowGLFields THEN
+        EXIT;
+      IF NOT Job.GET(pJobNo) THEN
+        EXIT;
+      i:= i_Global;
+      j := j_Global;
+
+      GLIntegration.SETCURRENTKEY("Job Reporting Order");
+      GLIntegration.SETRANGE("Print in Job Reporting",TRUE);
+      IF GLIntegration.FINDSET THEN REPEAT
+        ColumnValuesDisplayed[i,j] := GetValueFromJobEvaluationEntry(Job,GLIntegration.Code);
+        //ColumnTextDisplayed[i,j] := GLIntegration.Description;
+          IF i = 10 THEN BEGIN
+            j+=1;
+            i:=1;
+          END ELSE
+            i+=1;
+      UNTIL GLIntegration.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS033  2020-01-02  DAKO                 Object created.
+      002 HIS062  2020-02-12  DAKO                 Actual Result % by Plan
+
+
+      // CellType Option: Number,Text,Date,Time
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

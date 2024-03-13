@@ -1,0 +1,898 @@
+OBJECT Table 951 Time Sheet Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.03.23;
+    Time=16:19:52;
+    Version List=NAVW114.05,PSA14.00,KVS14.26;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5200=r;
+    OnInsert=VAR
+               Resource@1000 : Record 156;
+             BEGIN
+               GetTimeSheetResource(Resource);
+               CheckResourcePrivacyBlocked(Resource);
+               Resource.TESTFIELD(Blocked,FALSE);
+
+               UpdateApproverID;
+               "Time Sheet Starting Date" := TimeSheetHeader."Starting Date";
+             END;
+
+    OnModify=VAR
+               Resource@1000 : Record 156;
+             BEGIN
+               GetTimeSheetResource(Resource);
+               CheckResourcePrivacyBlocked(Resource);
+               Resource.TESTFIELD(Blocked,FALSE);
+
+               UpdateDetails;
+             END;
+
+    OnDelete=VAR
+               TimeSheetCommentLine@1000 : Record 953;
+               Resource@1001 : Record 156;
+             BEGIN
+               TestStatus;
+
+               GetTimeSheetResource(Resource);
+               CheckResourcePrivacyBlocked(Resource);
+               Resource.TESTFIELD(Blocked,FALSE);
+
+               TimeSheetDetail.SETRANGE("Time Sheet No.","Time Sheet No.");
+               TimeSheetDetail.SETRANGE("Time Sheet Line No.","Line No.");
+               TimeSheetDetail.DELETEALL;
+
+               TimeSheetCommentLine.SETRANGE("No.","Time Sheet No.");
+               TimeSheetCommentLine.SETRANGE("Time Sheet Line No.","Line No.");
+               TimeSheetCommentLine.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Arbeitszeitnachweiszeile;
+               ENU=Time Sheet Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Time Sheet No.      ;Code20        ;TableRelation="Time Sheet Header";
+                                                   CaptionML=[DEU=Arbeitszeitnachweis-Nr.;
+                                                              ENU=Time Sheet No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Time Sheet Starting Date;Date      ;CaptionML=[DEU=Arbeitszeitnachweis - Startdatum;
+                                                              ENU=Time Sheet Starting Date];
+                                                   Editable=No }
+    { 5   ;   ;Type                ;Option        ;OnValidate=BEGIN
+                                                                TestStatus;
+                                                                IF Type = Type::"Assembly Order" THEN
+                                                                  FIELDERROR(Type);
+                                                                IF Type <> xRec.Type THEN BEGIN
+                                                                  TimeSheetDetail.SETRANGE("Time Sheet No.","Time Sheet No.");
+                                                                  TimeSheetDetail.SETRANGE("Time Sheet Line No.","Line No.");
+                                                                  IF NOT TimeSheetDetail.ISEMPTY THEN
+                                                                    TimeSheetDetail.DELETEALL;
+                                                                  "Job No." := '';
+                                                                  "Job Task No." := '';
+                                                                  "Service Order No." := '';
+                                                                  "Service Order Line No." := 0;
+                                                                  "Cause of Absence Code" := '';
+                                                                  Description := '';
+                                                                  "Assembly Order No." := '';
+                                                                  "Assembly Order Line No." := 0;
+                                                                  UpdateApproverID;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Ressource,Projekt,Service,Abwesenheit,Montageauftrag";
+                                                                    ENU=" ,Resource,Job,Service,Absence,Assembly Order"];
+                                                   OptionString=[ ,Resource,Job,Service,Absence,Assembly Order] }
+    { 6   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   OnValidate=BEGIN
+                                                                IF "Job No." <> '' THEN BEGIN
+                                                                  TESTFIELD(Type,Type::Job);
+                                                                  Job.GET("Job No.");
+                                                                  IF Job.Blocked = Job.Blocked::All THEN
+                                                                    Job.TestBlocked;
+                                                                END;
+                                                                VALIDATE("Job Task No.",'');
+                                                                UpdateApproverID;
+                                                                UpdateJobId;
+                                                              END;
+
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+    { 7   ;   ;Job Task No.        ;Code20        ;TableRelation="Job Task"."Job Task No." WHERE (Job No.=FIELD(Job No.));
+                                                   OnValidate=BEGIN
+                                                                IF "Job Task No." <> '' THEN BEGIN
+                                                                  TESTFIELD(Type,Type::Job);
+                                                                  JobTask.GET("Job No.","Job Task No.");
+                                                                  JobTask.TESTFIELD("Job Task Type",JobTask."Job Task Type"::Posting);
+                                                                  Description := JobTask.Description;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Projektaufgabennr.;
+                                                              ENU=Job Task No.] }
+    { 9   ;   ;Cause of Absence Code;Code10       ;TableRelation="Cause of Absence";
+                                                   OnValidate=VAR
+                                                                Resource@1002 : Record 156;
+                                                                Employee@1001 : Record 5200;
+                                                                CauseOfAbsence@1000 : Record 5206;
+                                                              BEGIN
+                                                                IF "Cause of Absence Code" <> '' THEN BEGIN
+                                                                  TESTFIELD(Type,Type::Absence);
+                                                                  CauseOfAbsence.GET("Cause of Absence Code");
+                                                                  Description := CauseOfAbsence.Description;
+                                                                  TimeSheetHeader.GET("Time Sheet No.");
+                                                                  Resource.GET(TimeSheetHeader."Resource No.");
+                                                                  Resource.TESTFIELD("Base Unit of Measure");
+                                                                  Resource.TESTFIELD(Type,Resource.Type::Person);
+                                                                  Employee.RESET;
+                                                                  Employee.SETRANGE("Resource No.",TimeSheetHeader."Resource No.");
+                                                                  IF Employee.ISEMPTY THEN
+                                                                    ERROR(Text001,TimeSheetHeader."Resource No.");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Code Abwesenheitsgrund;
+                                                              ENU=Cause of Absence Code] }
+    { 10  ;   ;Description         ;Text100       ;OnValidate=BEGIN
+                                                                TestStatus;
+                                                              END;
+
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 11  ;   ;Work Type Code      ;Code10        ;TableRelation="Work Type";
+                                                   OnValidate=BEGIN
+                                                                IF ("Work Type Code" <> xRec."Work Type Code") AND ("Work Type Code" <> '') THEN
+                                                                  CheckWorkType;
+                                                              END;
+
+                                                   CaptionML=[DEU=Arbeitstypencode;
+                                                              ENU=Work Type Code] }
+    { 12  ;   ;Approver ID         ;Code50        ;TableRelation="User Setup";
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Genehmiger-ID;
+                                                              ENU=Approver ID];
+                                                   Editable=No }
+    { 13  ;   ;Service Order No.   ;Code20        ;TableRelation=IF (Posted=CONST(No)) "Service Header".No. WHERE (Document Type=CONST(Order));
+                                                   OnValidate=VAR
+                                                                ServiceHeader@1000 : Record 5900;
+                                                              BEGIN
+                                                                IF "Service Order No." <> '' THEN BEGIN
+                                                                  TESTFIELD(Type,Type::Service);
+                                                                  ServiceHeader.GET(ServiceHeader."Document Type"::Order,"Service Order No.");
+                                                                  Description := COPYSTR(
+                                                                      STRSUBSTNO(Text003,"Service Order No.",ServiceHeader."Customer No."),
+                                                                      1,
+                                                                      MAXSTRLEN(Description));
+                                                                END ELSE
+                                                                  Description := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Serviceauftragsnr.;
+                                                              ENU=Service Order No.] }
+    { 14  ;   ;Service Order Line No.;Integer     ;CaptionML=[DEU=Serviceauftragszeilennr.;
+                                                              ENU=Service Order Line No.] }
+    { 15  ;   ;Total Quantity      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Time Sheet Detail".Quantity WHERE (Time Sheet No.=FIELD(Time Sheet No.),
+                                                                                                       Time Sheet Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Gesamtmenge;
+                                                              ENU=Total Quantity];
+                                                   Editable=No }
+    { 17  ;   ;Chargeable          ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Fakturierbar;
+                                                              ENU=Chargeable] }
+    { 18  ;   ;Assembly Order No.  ;Code20        ;TableRelation=IF (Posted=CONST(No)) "Assembly Header".No. WHERE (Document Type=CONST(Order));
+                                                   CaptionML=[DEU=Montageauftragsnr.;
+                                                              ENU=Assembly Order No.];
+                                                   Editable=No }
+    { 19  ;   ;Assembly Order Line No.;Integer    ;CaptionML=[DEU=Montageauftragszeilennr.;
+                                                              ENU=Assembly Order Line No.];
+                                                   Editable=No }
+    { 20  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,öbermittelt,Abgelehnt,Genehmigt,,,,,Gebucht;
+                                                                    ENU=Open,Submitted,Rejected,Approved,,,,,Posted];
+                                                   OptionString=Open,Submitted,Rejected,Approved,,,,,Posted;
+                                                   Description=PSA005;
+                                                   Editable=No }
+    { 21  ;   ;Approved By         ;Code50        ;TableRelation="User Setup";
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Genehmigt von;
+                                                              ENU=Approved By];
+                                                   Editable=No }
+    { 22  ;   ;Approval Date       ;Date          ;CaptionML=[DEU=Genehmigungsdatum;
+                                                              ENU=Approval Date];
+                                                   Editable=No }
+    { 23  ;   ;Posted              ;Boolean       ;CaptionML=[DEU=Gebucht;
+                                                              ENU=Posted];
+                                                   Editable=No }
+    { 26  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Time Sheet Comment Line" WHERE (No.=FIELD(Time Sheet No.),
+                                                                                                      Time Sheet Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 8002;   ;Job Id              ;GUID          ;CaptionML=[DEU=Einzelvorgangs-ID;
+                                                              ENU=Job Id] }
+    { 50000;  ;Expenses            ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Work Package" WHERE (Code=FIELD(Work Package Code),
+                                                                                           Gen. Prod. Posting Group=FILTER(<>'')));
+                                                   CaptionML=[DEU=Spesen;
+                                                              ENU=Expenses] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Sheet Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 5025850;;Phase Code          ;Code10        ;TableRelation=Phase;
+                                                   CaptionML=[DEU=HauptaktivitÑtscode;
+                                                              ENU=Phase Code] }
+    { 5025851;;Task Code           ;Code10        ;TableRelation=Task;
+                                                   CaptionML=[DEU=UnteraktivitÑtscode;
+                                                              ENU=Task Code] }
+    { 5025852;;Step Code           ;Code10        ;TableRelation=Step.Code WHERE (Job No.=FIELD(Job No.));
+                                                   CaptionML=[DEU=TeilaktivitÑtscode;
+                                                              ENU=Step Code] }
+    { 5025853;;Work Package Code   ;Code20        ;TableRelation="Work Package";
+                                                   OnValidate=VAR
+                                                                WorkPackageLoc@5025850 : Record 5026269;
+                                                              BEGIN
+                                                                // Start psa01.dde
+                                                                IF ("Work Package Code" <> '') AND
+                                                                   WorkPackageLoc.GET("Work Package Code")
+                                                                THEN
+                                                                  "Work Type Code" := WorkPackageLoc."Work Type Code";
+
+                                                                ConnectWithBudgetLine;
+                                                                // Stop psa01.dde
+                                                              END;
+
+                                                   CaptionML=[DEU=Arbeitspaketcode;
+                                                              ENU=Work Package Code] }
+    { 5025855;;To-Do No.           ;Code10        ;OnValidate=BEGIN
+                                                                // START PSA020.stw
+                                                                PSATimeMgt.GetBudgetLineByToDoNoTimeSheet(Rec,xRec);
+                                                                // STOP PSA020.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=Aufgabennr.;
+                                                              ENU=To-Do No.] }
+    { 5025860;;Budget Line No.     ;Integer       ;OnValidate=VAR
+                                                                FindPSPAndBudgetLineLoc@5025850 : Codeunit 5026226;
+                                                                PSAJobBudgLineLoc@5025851 : Record 5026261;
+                                                              BEGIN
+                                                                // Start psa01.dde
+                                                                CALCFIELDS("Resource No.");
+                                                                IF "Budget Line No." <> 0 THEN BEGIN
+                                                                  IF NOT FindPSPAndBudgetLineLoc.TestConnectedBudget(
+                                                                    "Job No.","Work Package Code","Phase Code","Task Code","Step Code","Budget Line No.",
+                                                                    FIELDCAPTION("Resource No."),
+                                                                    PSAJobBudgLineLoc.Type::Resource, "Resource No.", '',
+                                                                    PSAJobBudgLineLoc,
+                                                                    ErrorText)
+                                                                  THEN
+                                                                    ERROR(ErrorText);
+
+                                                                  VALIDATE("Invoicing Type", PSAJobBudgLineLoc."Invoicing Type");
+                                                                END;
+                                                                // Stop psa01.dde
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              FindPSPAndBudgetLineLoc@5025850 : Codeunit 5026226;
+                                                              PSAJobBudgLineLoc@5025851 : Record 5026261;
+                                                              PSPLineLoc@5025852 : Record 5026264;
+                                                            BEGIN
+                                                              // Start psa01.dde
+                                                              CALCFIELDS("Resource No.");
+                                                              IF NOT FindPSPAndBudgetLineLoc.FindJobAndPSPLine(
+                                                                "Job No.","Work Package Code","Phase Code","Task Code","Step Code",Job,PSPLineLoc,ErrorText)
+                                                              THEN
+                                                                ERROR(ErrorText);
+
+                                                              IF FindPSPAndBudgetLineLoc.ChooseBudgLineForPSPLine(
+                                                                PSPLineLoc,
+                                                                PSAJobBudgLineLoc.Type::Resource, "Resource No.", '',
+                                                                "Budget Line No.",
+                                                                PSAJobBudgLineLoc)
+                                                              THEN
+                                                                VALIDATE("Budget Line No.", PSAJobBudgLineLoc."Line No.");
+                                                              // Stop psa01.dde
+                                                            END;
+
+                                                   CaptionML=[DEU=Budgetzeilennr.;
+                                                              ENU=Budget Line No.] }
+    { 5025861;;Invoicing Type      ;Option        ;CaptionML=[DEU=Abrechnungsart;
+                                                              ENU=Invoicing Type];
+                                                   OptionCaptionML=[DEU=" ,nach Aufwand,Festpreis,ohne Berechnung,Meilenstein,Fortschritt,RK-Pauschale,Paketabrechnung";
+                                                                    ENU=" ,on Cost,Fixed Price,without Calc.,Milestone,POC,TC Fixed Rate,Package Invoice"];
+                                                   OptionString=[ ,on Cost,Fixed Price,without Calc.,Milestone,POC,TC Fixed Rate,Package Invoice];
+                                                   Editable=No }
+    { 5025865;;Resource No.        ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Sheet Header"."Resource No." WHERE (No.=FIELD(Time Sheet No.)));
+                                                   TableRelation=Resource;
+                                                   CaptionML=[DEU=Ressourcennr.;
+                                                              ENU=Resource No.];
+                                                   Editable=No }
+    { 5025870;;To-Do Progress      ;Integer       ;OnValidate=BEGIN
+                                                                // START PSA004.stw
+                                                                "Qty. to Complete" := 0;
+                                                                // STOP PSA004.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=Aufgabenfortschritt %;
+                                                              ENU=To-Do Progress %];
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   Description=PSA004 }
+    { 5025871;;Qty. to Complete    ;Decimal       ;OnValidate=BEGIN
+                                                                // START PSA004.stw
+                                                                "To-Do Progress" := 0;
+                                                                // STOP PSA004.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge zur Fertigstellung;
+                                                              ENU=Qty. to Complete];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   Description=PSA004 }
+    { 5025872;;25er Progress       ;Option        ;OnValidate=BEGIN
+                                                                //Start psa025.dm
+                                                                CASE "25er Progress" OF
+                                                                  "25er Progress"::"0" :
+                                                                    VALIDATE("To-Do Progress",0);
+                                                                  "25er Progress"::"25" :
+                                                                    VALIDATE("To-Do Progress",25);
+                                                                  "25er Progress"::"50" :
+                                                                    VALIDATE("To-Do Progress",50);
+                                                                  "25er Progress"::"75" :
+                                                                    VALIDATE("To-Do Progress",75);
+                                                                  "25er Progress"::"100" :
+                                                                    VALIDATE("To-Do Progress",100);
+                                                                END;
+                                                                //Stop psa025.dm
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=25er Fertigstellungsgrad;
+                                                              ENU=25er Progess];
+                                                   OptionCaptionML=[DEU=0,25,50,75,100;
+                                                                    ENU=0,25,50,75,100];
+                                                   OptionString=0,25,50,75,100 }
+    { 5025875;;uncreated Job-Time Ledg. Entry;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Time Sheet Detail" WHERE (Time Sheet No.=FIELD(Time Sheet No.),
+                                                                                                Time Sheet Line No.=FIELD(Line No.),
+                                                                                                Job-Time Ledger Entry Created=FILTER(No)));
+                                                   CaptionML=[DEU=nicht erstellte Projektzeitposten;
+                                                              ENU=uncreated Job-Time Ledg. Entry];
+                                                   Editable=No }
+    { 5025876;;created Job-Time Ledg. Entry;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Time Sheet Detail" WHERE (Time Sheet No.=FIELD(Time Sheet No.),
+                                                                                                Time Sheet Line No.=FIELD(Line No.),
+                                                                                                Job-Time Ledger Entry Created=FILTER(Yes)));
+                                                   CaptionML=[DEU=erstellte Projektzeitposten;
+                                                              ENU=created Job-Time Ledg. Entry];
+                                                   Editable=No }
+    { 5025877;;uncreated Job Ledg. Entry;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Time Sheet Detail" WHERE (Time Sheet No.=FIELD(Time Sheet No.),
+                                                                                                Time Sheet Line No.=FIELD(Line No.),
+                                                                                                Job Ledger Entry Created=FILTER(No)));
+                                                   CaptionML=[DEU=nicht erstellte Projektposten;
+                                                              ENU=uncreated Job Ledg. Entry];
+                                                   Editable=No }
+    { 5025878;;created Job Ledg. Entry;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Time Sheet Detail" WHERE (Time Sheet No.=FIELD(Time Sheet No.),
+                                                                                                Time Sheet Line No.=FIELD(Line No.),
+                                                                                                Job Ledger Entry Created=FILTER(Yes)));
+                                                   CaptionML=[DEU=erstellte Projektposten;
+                                                              ENU=created Job Ledg. Entry];
+                                                   Editable=No }
+    { 5025880;;Posted Time Sheet Detail Lines;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Time Sheet Detail" WHERE (Time Sheet No.=FIELD(Time Sheet No.),
+                                                                                                Time Sheet Line No.=FIELD(Line No.),
+                                                                                                Posted=FILTER(Yes)));
+                                                   CaptionML=[DEU=Anzahl gebuchte Arbeitszeittabellendetails Zeilen;
+                                                              ENU=No. of Posted Time Sheet Detail Lines];
+                                                   Editable=No }
+    { 5025881;;Unposted Time Sheet Det. Lines;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Time Sheet Detail" WHERE (Time Sheet No.=FIELD(Time Sheet No.),
+                                                                                                Time Sheet Line No.=FIELD(Line No.),
+                                                                                                Posted=FILTER(No)));
+                                                   CaptionML=[DEU=Anzahl ungebuchte Arbeitszeittabellendetails Zeilen;
+                                                              ENU=No. of Unposted Time Sheet Detail Lines];
+                                                   Editable=No }
+    { 5025885;;Job Description     ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Job.Description WHERE (No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projekt Beschreibung;
+                                                              ENU=Job Description];
+                                                   Editable=No }
+    { 5025886;;Error Message       ;Text250       ;CaptionML=[DEU=Fehlermeldung;
+                                                              ENU=Error Message];
+                                                   Description=PSA022;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Time Sheet No.,Line No.                 ;Clustered=Yes }
+    {    ;Type                                     }
+    {    ;Time Sheet No.,Status,Posted             }
+    {    ;Type,Job No.                             }
+    {    ;Job No.,Work Package Code,Phase Code,Task Code,Step Code,Budget Line No. }
+    {    ;To-Do No.                                }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      ResourcesSetup@1005 : Record 314;
+      Job@1001 : Record 167;
+      JobTask@1000 : Record 1001;
+      TimeSheetHeader@1004 : Record 950;
+      TimeSheetDetail@1003 : Record 952;
+      Text001@1002 : TextConst 'DEU=Mit der Ressource ''%1'' ist kein Mitarbeiter verknÅpft.;ENU=There is no employee linked with resource %1.';
+      Text002@1006 : TextConst 'DEU="Der Status muss ''Offen'' oder ''Abgelehnt'' in der Zeile mit der Arbeitszeitnachweisnummer=''%1'', Zeilennr.=''%2'' sein.";ENU="Status must be Open or Rejected in line with Time Sheet No.=''%1'', Line No.=''%2''."';
+      Text003@1007 : TextConst 'DEU=Serviceauftrag %1 fÅr Debitor %2;ENU=Service order %1 for customer %2';
+      Text005@1009 : TextConst 'DEU=WÑhlen Sie vor dem Eingeben der AktivitÑt eine Art aus.;ENU=Select a type before you enter an activity.';
+      PrivacyBlockedErr@1008 : TextConst '@@@="%1=resource no.";DEU=Sie kînnen die Ressource %1 nicht verwenden, weil sie als aus DatenschutzgrÅnden gesperrt markiert ist.;ENU=You cannot use resource %1 because they are marked as blocked due to privacy.';
+      C_PSA_TimeSheetTypeUnknownErr@5025858 : TextConst 'DEU=Die Art der Arbeitszeittabellenzeile muss angegeben werden.;ENU=The type of time sheet line cannot be empty.';
+      _PSA_@5025852 : Boolean;
+      JobSetup@5025853 : Record 315;
+      PSATimeMgt@5025859 : Codeunit 5025870;
+      ErrorText@5025851 : Text[250];
+      C_PSA_NoFreeLineNoFoundErr@5025855 : TextConst 'DEU=Keine freie Zeilennr. gefunden. Zeile kann nicht eingefÅgt werden.;ENU=No free Line No. found. Line can''t be inserted.';
+
+    [External]
+    PROCEDURE TestStatus@3();
+    BEGIN
+      IF NOT (Status IN [Status::Open,Status::Rejected]) THEN
+        ERROR(
+          Text002,
+          "Time Sheet No.",
+          "Line No.");
+    END;
+
+    LOCAL PROCEDURE UpdateDetails@1();
+    VAR
+      TimeSheetDetail@1000 : Record 952;
+    BEGIN
+      TimeSheetDetail.SETRANGE("Time Sheet No.","Time Sheet No.");
+      TimeSheetDetail.SETRANGE("Time Sheet Line No.","Line No.");
+      IF TimeSheetDetail.FINDSET(TRUE) THEN
+        REPEAT
+          TimeSheetDetail.CopyFromTimeSheetLine(Rec);
+          TimeSheetDetail.MODIFY;
+        UNTIL TimeSheetDetail.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetTimeSheetResource@9(VAR Resource@1000 : Record 156);
+    BEGIN
+      TimeSheetHeader.GET("Time Sheet No.");
+      Resource.GET(TimeSheetHeader."Resource No.");
+    END;
+
+    LOCAL PROCEDURE GetJobApproverID@6() : Code[50];
+    VAR
+      Resource@1000 : Record 156;
+    BEGIN
+      Job.GET("Job No.");
+      Job.TESTFIELD("Person Responsible");
+      Resource.GET(Job."Person Responsible");
+      Resource.TESTFIELD("Time Sheet Owner User ID");
+      EXIT(Resource."Time Sheet Owner User ID");
+    END;
+
+    [External]
+    PROCEDURE UpdateApproverID@2();
+    VAR
+      Resource@1001 : Record 156;
+      _PSALoc_@5025850 : Boolean;
+      JobsSetupLoc@5025851 : Record 315;
+    BEGIN
+      ResourcesSetup.GET;
+      GetTimeSheetResource(Resource);
+      IF (Type = Type::Job) AND ("Job No." <> '') AND
+         (((Resource.Type = Resource.Type::Person) AND
+           (ResourcesSetup."Time Sheet by Job Approval" = ResourcesSetup."Time Sheet by Job Approval"::Always)) OR
+          ((Resource.Type = Resource.Type::Machine) AND
+           (ResourcesSetup."Time Sheet by Job Approval" IN [ResourcesSetup."Time Sheet by Job Approval"::"Machine Only",
+                                                            ResourcesSetup."Time Sheet by Job Approval"::Always])))
+      THEN
+        "Approver ID" := GetJobApproverID
+      ELSE BEGIN
+        // Start psa01.dde
+        JobsSetupLoc.GET;
+        IF JobsSetupLoc."Time Sheet Approval by Manager" THEN
+        // Stop psa01.dde
+        Resource.TESTFIELD("Time Sheet Approver User ID");
+        "Approver ID" := Resource."Time Sheet Approver User ID";
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckWorkType@5();
+    VAR
+      Resource@1001 : Record 156;
+      WorkType@1000 : Record 200;
+    BEGIN
+      IF WorkType.GET("Work Type Code") THEN BEGIN
+        GetTimeSheetResource(Resource);
+        WorkType.TESTFIELD("Unit of Measure Code",Resource."Base Unit of Measure");
+      END;
+    END;
+
+    [External]
+    PROCEDURE ShowLineDetails@4(ManagerRole@1004 : Boolean);
+    VAR
+      TimeSheetLineResDetail@1000 : Page 965;
+      TimeSheetLineJobDetail@1003 : Page 966;
+      TimeSheetLineServiceDetail@1005 : Page 967;
+      TimeSheetLineAssembDetail@1006 : Page 968;
+      TimeSheetLineAbsenceDetail@1007 : Page 969;
+    BEGIN
+      CASE Type OF
+        Type::Resource:
+          BEGIN
+            TimeSheetLineResDetail.SetParameters(Rec,ManagerRole);
+            IF TimeSheetLineResDetail.RUNMODAL = ACTION::OK THEN
+              TimeSheetLineResDetail.GETRECORD(Rec);
+          END;
+        Type::Job:
+          BEGIN
+            TimeSheetLineJobDetail.SetParameters(Rec,ManagerRole);
+            IF TimeSheetLineJobDetail.RUNMODAL = ACTION::OK THEN
+              TimeSheetLineJobDetail.GETRECORD(Rec);
+          END;
+        Type::Absence:
+          BEGIN
+            TimeSheetLineAbsenceDetail.SetParameters(Rec,ManagerRole);
+            IF TimeSheetLineAbsenceDetail.RUNMODAL = ACTION::OK THEN
+              TimeSheetLineAbsenceDetail.GETRECORD(Rec);
+          END;
+        Type::Service:
+          BEGIN
+            TimeSheetLineServiceDetail.SetParameters(Rec,ManagerRole);
+            IF TimeSheetLineServiceDetail.RUNMODAL = ACTION::OK THEN
+              TimeSheetLineServiceDetail.GETRECORD(Rec);
+          END;
+        Type::"Assembly Order":
+          BEGIN
+            TimeSheetLineAssembDetail.SetParameters(Rec);
+            IF TimeSheetLineAssembDetail.RUNMODAL = ACTION::OK THEN
+              TimeSheetLineAssembDetail.GETRECORD(Rec);
+          END;
+        ELSE
+          ERROR(Text005);
+      END;
+      MODIFY;
+    END;
+
+    [External]
+    PROCEDURE GetAllowEdit@8(FldNo@1001 : Integer;ManagerRole@1000 : Boolean) : Boolean;
+    BEGIN
+      IF ManagerRole THEN
+        EXIT((FldNo IN [FIELDNO("Work Type Code"),FIELDNO(Chargeable)]) AND (Status = Status::Submitted));
+
+      EXIT(Status IN [Status::Open,Status::Rejected]);
+    END;
+
+    LOCAL PROCEDURE CheckResourcePrivacyBlocked@7(Resource@1000 : Record 156);
+    BEGIN
+      IF Resource."Privacy Blocked" THEN
+        ERROR(PrivacyBlockedErr,Resource."No.");
+    END;
+
+    PROCEDURE UpdateJobId@10();
+    VAR
+      Job@1000 : Record 167;
+    BEGIN
+      IF "Job No." = '' THEN BEGIN
+        CLEAR("Job Id");
+        EXIT;
+      END;
+
+      IF NOT Job.GET("Job No.") THEN
+        EXIT;
+
+      "Job Id" := Job.Id;
+    END;
+
+    PROCEDURE _PSAF_@5025851();
+    BEGIN
+    END;
+
+    PROCEDURE ConnectWithBudgetLine@5025853();
+    VAR
+      FindPSPAndBudgetLineLoc@5025850 : Codeunit 5026226;
+      PSAJobBudgLineLoc@5025851 : Record 5026261;
+      EmptyPSAJobBudgetLineLoc@5025852 : Record 5026261;
+    BEGIN
+      // Start psa01.dde + PSA023.stw
+      CALCFIELDS("Resource No.");
+      IF ("Job No." <> '') AND
+         ("Work Package Code" <> '') AND
+         ("Resource No." <> '') AND
+         ("Budget Line No." = 0)
+      THEN BEGIN
+        IF FindPSPAndBudgetLineLoc.FindUniqueBudgetLine(
+             "Job No.","Work Package Code","Phase Code","Task Code","Step Code",PSAJobBudgLineLoc.Type::Resource,"Resource No.",'',
+             PSAJobBudgLineLoc)
+        THEN BEGIN
+          "Budget Line No." := PSAJobBudgLineLoc."Line No.";
+          VALIDATE("Invoicing Type",PSAJobBudgLineLoc."Invoicing Type");
+          FindPSPAndBudgetLineLoc.OnAfterConnectTimeSheetLineWithBudgetLine(Rec,TRUE,PSAJobBudgLineLoc);
+        END ELSE BEGIN
+          "Budget Line No." := 0;
+          FindPSPAndBudgetLineLoc.OnAfterConnectTimeSheetLineWithBudgetLine(Rec,FALSE,EmptyPSAJobBudgetLineLoc);
+        END;
+      END;
+      // Stop psa01.dde + PSA023.stw
+    END;
+
+    PROCEDURE ValidateText@5025852(VAR TextDataVar@5025858 : ARRAY [32] OF BigText;ColumnNoPar@5025850 : Integer;IsPrintCustomerDocTextPar@5025851 : Boolean);
+    VAR
+      _PSALoc_@5025860 : Boolean;
+      TimeSheetHeaderLoc@5025852 : Record 950;
+      TimeSheetCommentLineLoc@5025854 : Record 953;
+      TextArrayLoc@5025855 : ARRAY [1000] OF Text[1000];
+      DateLoc@5025853 : Date;
+      iLoc@5025856 : Integer;
+      NextLineNoLoc@5025857 : Integer;
+    BEGIN
+      // START PSA002.stw
+      // PSA021 New Parameter IsPrintCustomerdocText
+      IF (TextDataVar[ColumnNoPar].LENGTH <> 0) AND
+         (Type = Type::" ")
+      THEN
+        ERROR(C_PSA_TimeSheetTypeUnknownErr);
+
+      // START PSA021.stw
+      PSATimeMgt.CheckTextLength(TextDataVar[ColumnNoPar]);
+      // STOP PSA021.stw
+
+      TimeSheetHeaderLoc.GET("Time Sheet No.");
+      TimeSheetHeaderLoc.TESTFIELD("Starting Date");
+
+      DateLoc := TimeSheetHeaderLoc."Starting Date" + ColumnNoPar - 1;
+
+      TimeSheetCommentLineLoc.RESET;
+      TimeSheetCommentLineLoc.SETRANGE("No.","Time Sheet No.");
+      TimeSheetCommentLineLoc.SETRANGE("Time Sheet Line No.","Line No.");
+      TimeSheetCommentLineLoc.SETRANGE(Date,DateLoc);
+      // START PSA021.stw
+      TimeSheetCommentLineLoc.SETRANGE("Print in Customer Doc.",IsPrintCustomerDocTextPar);
+      // STOP PSA021.stw
+      TimeSheetCommentLineLoc.DELETEALL(FALSE);
+
+      IF TextDataVar[ColumnNoPar].LENGTH <> 0 THEN BEGIN
+        TimeSheetCommentLineLoc.RESET;
+        TimeSheetCommentLineLoc.SETRANGE("No.","Time Sheet No.");
+        TimeSheetCommentLineLoc.SETRANGE("Time Sheet Line No.","Line No.");
+        IF TimeSheetCommentLineLoc.FINDLAST THEN BEGIN
+          NextLineNoLoc := TimeSheetCommentLineLoc."Line No.";
+        END;
+        NextLineNoLoc := NextLineNoLoc + 10000;
+        // START PSA021.stw
+        FOR iLoc := 1 TO PSATimeMgt.SplitBigText(TextDataVar[ColumnNoPar],TextArrayLoc,MAXSTRLEN(TimeSheetCommentLineLoc.Comment)) DO BEGIN
+        // STOP PSA021.stw
+          TimeSheetCommentLineLoc.INIT;
+          TimeSheetCommentLineLoc."No." := "Time Sheet No.";
+          TimeSheetCommentLineLoc."Time Sheet Line No." := "Line No.";
+          TimeSheetCommentLineLoc."Line No." := NextLineNoLoc + ((iLoc-1)*10000);
+          TimeSheetCommentLineLoc.Date := DateLoc;
+          TimeSheetCommentLineLoc.Code := '';
+          TimeSheetCommentLineLoc.Comment := TextArrayLoc[iLoc];
+          // START PSA021.stw
+          TimeSheetCommentLineLoc."Print in Customer Doc." := IsPrintCustomerDocTextPar;
+          // STOP PSA021.stw
+          TimeSheetCommentLineLoc.INSERT;
+        END;
+      END;
+      // STOP PSA002.stw
+    END;
+
+    PROCEDURE GetText@5025850(DatePar@5025851 : Date;VAR CustomerBigTextVar@5025850 : BigText;VAR InternalBigTextVar@5025854 : BigText);
+    VAR
+      TimeSheetCommentLineLoc@5025852 : Record 953;
+      BigTextLoc@5025856 : BigText;
+      i@5025855 : Integer;
+      PrintCustomerDocLoc@5025857 : Boolean;
+    BEGIN
+      // START PSA002.stw + PSA021.stw
+      // PSA012: Loop, Change BigtextVar to Local Variable
+
+      CLEAR(CustomerBigTextVar);
+      CLEAR(InternalBigTextVar);
+      FOR i := 1 TO 2 DO BEGIN
+        PrintCustomerDocLoc := i = 1;
+        CLEAR(BigTextLoc);
+        TimeSheetCommentLineLoc.RESET;
+        TimeSheetCommentLineLoc.SETRANGE("No.","Time Sheet No.");
+        TimeSheetCommentLineLoc.SETRANGE("Time Sheet Line No.","Line No.");
+        TimeSheetCommentLineLoc.SETRANGE(Date,DatePar);
+        TimeSheetCommentLineLoc.SETRANGE("Print in Customer Doc.",PrintCustomerDocLoc);
+        IF TimeSheetCommentLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            PSATimeMgt.AddTextToBigText(BigTextLoc,TimeSheetCommentLineLoc.Comment);
+          UNTIL TimeSheetCommentLineLoc.NEXT = 0;
+        END;
+        IF PrintCustomerDocLoc THEN BEGIN
+          CustomerBigTextVar := BigTextLoc;
+        END ELSE BEGIN
+          InternalBigTextVar := BigTextLoc;
+        END;
+      END;
+      // STOP PSA002.stw + PSA021.stw
+    END;
+
+    PROCEDURE GetActivity@5025854();
+    VAR
+      GetActLoc@5025851 : Codeunit 5026220;
+    BEGIN
+      // START PSA015.stw
+      IF NOT (Status IN
+         [Status::Open,Status::Rejected])
+      THEN BEGIN
+        FIELDERROR(Status);
+      END;
+
+      GetActLoc.GetActForTimeSheetLine(Rec);
+      // STOP PSA015.stw
+    END;
+
+    PROCEDURE InsertNewLine@5025920(VAR TimeSheetLineVar@5025850 : Record 951;InsertLineBeforePar@5025855 : Boolean);
+    VAR
+      TimeSheetLineLoc@5025851 : Record 951;
+      TimeSheetLinePrevLoc@5025852 : Record 951;
+      TimeSheetLineNextLoc@5025853 : Record 951;
+      NewLineNoLoc@5025854 : Integer;
+    BEGIN
+      // Start PSA019.dde
+      TimeSheetLineLoc := TimeSheetLineVar;
+      IF InsertLineBeforePar THEN BEGIN
+        //Insert Before
+        //-> Find Line Before
+        TimeSheetLinePrevLoc := TimeSheetLineLoc;
+        TimeSheetLinePrevLoc.SETRECFILTER;
+        TimeSheetLinePrevLoc.SETRANGE("Line No.");
+
+        IF TimeSheetLinePrevLoc.NEXT(-1) = 0 THEN
+          TimeSheetLinePrevLoc."Line No." := 0;
+
+        //->Use Current Line
+        TimeSheetLineNextLoc := TimeSheetLineLoc;
+      END ELSE BEGIN
+        //Insert After
+        //-> Use Current Line
+        TimeSheetLinePrevLoc := TimeSheetLineLoc;
+        //-> Find Next Line
+        TimeSheetLineNextLoc := TimeSheetLineLoc;
+        TimeSheetLineNextLoc.SETRECFILTER;
+        TimeSheetLineNextLoc.SETRANGE("Line No.");
+        IF TimeSheetLineNextLoc.NEXT = 0 THEN
+          TimeSheetLineNextLoc."Line No." := TimeSheetLineLoc."Line No." + 20000;
+      END;
+
+      IF TimeSheetLineNextLoc."Line No." = 0 THEN BEGIN
+        NewLineNoLoc := 10000;
+      END ELSE BEGIN
+        NewLineNoLoc := TimeSheetLinePrevLoc."Line No." + ROUND((TimeSheetLineNextLoc."Line No." - TimeSheetLinePrevLoc."Line No.") / 2,1);
+      END;
+      IF NewLineNoLoc = TimeSheetLineNextLoc."Line No." THEN
+        ERROR(C_PSA_NoFreeLineNoFoundErr);
+
+      TimeSheetLineVar.INIT;
+      TimeSheetLineVar.VALIDATE("Time Sheet No.",TimeSheetLineLoc."Time Sheet No.");
+      TimeSheetLineVar.VALIDATE(Type,TimeSheetLineVar.Type::Job);
+      TimeSheetLineVar."Line No." := NewLineNoLoc;
+      TimeSheetLineVar.INSERT(TRUE);
+      // Stop PSA019.dde
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50001();
+    BEGIN
+    END;
+
+    PROCEDURE StartPersPlanningT@50002();
+    VAR
+      EmployeeTLoc@50000 : Record 5056260;
+      EmployeePlanningTNETLoc@50001 : Page 5056420;
+    BEGIN
+      // START KVS001.stw
+      EmployeeTLoc.SETRANGE("Employee No. - Resource",Rec."Resource No.");
+      IF EmployeeTLoc.FINDFIRST THEN BEGIN
+        EmployeePlanningTNETLoc.Def(EmployeeTLoc."No.",EmployeeTLoc."ID No.",EmployeeTLoc.Name,0D,FALSE);
+        EmployeePlanningTNETLoc.RUN;
+      END;
+      // STOP KVS001.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Time Sheet Line
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      stw  Stephan Weidmann
+      mr   Michael Romano
+      dm   David Maravic
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 04.04.13    dde  128          New fields:
+                                         - 5025850 "Phase Code"
+                                         - 5025851 "Task Code"
+                                         - 5025852 "Step Code"
+                                         - 5025853 "Work Package Code"
+                                         - 5025855 "To-Do No."
+                                         - 5025860 "Budget Line No."
+                                         - 5025861 "Invoicing Type"
+                                         - 5025865 "Resource No."
+                                         - 5025875 "uncreated Job-Time Ledg. Entry"
+                                         - 5025876 "created Job-Time Ledg. Entry"
+                                         - 5025877 "uncreated Job Ledg. Entry"
+                                         - 5025878 "created Job Ledg. Entry"
+      002 2014-05-16  stw  467          Optimize Texthandling
+      003 2014-06-10  stw  469          Job Team Filter
+      004 2014-07-21  stw  513          New Fields To-Do Progress, Qty. to Complete
+      005 2014-08-01  stw  533          New Status-Option
+      006 2014-08-25  stw               Bugfix: Calcfields
+      007 2014-08-27  dde               New fields:
+                                         - 5025880 "Posted Time Sheet Detail Lines"
+                                         - 5025881 "Unposted Time Sheet Det. Lines"
+      008 2014-10-01  dde               Delete PSP-Line-Fields if deleting JobToDoNo
+      009 2014-10-23  mr   599          Transfer WT from Budgetline if ToDoNo is inserted
+      010 2015-01-30  stw               New Key: Job No.,Work Package Code,Phase Code,Task Code,Step Code,Budget Line No.
+                                        Bugfix
+      011 2015-02-03  mr   698          BugFix: Clear PSP-Line + BudgetLine Reference by changing the job no.
+      012 2015-02-13  stw               perform GetActivity on Rec (Timestamp Problem?)
+      013 2015-06-12  dde  790          new field:
+                                         - 5025885 "Job Description"
+      014 2015-07-16  mr   796          new key "To-Do No."
+      015 2015-10-20  stw  903          Combine Codeunits Get Activity
+      016 2015-12-30  mr                German Caption changed of some fields
+      017 2016-01-20  stw  QA           Delete OnLookup from Job No. OnLookup (must be in Page)
+      018 2016-02-04  dde  1077         increase field length from Code10 to Code20 for field 5025853 "Work Package Code"
+      019 2016-03-18  dde  1074         new function "InsertNewLine"
+      020 2016-03-30  stw  981          Centralize ToDoNoValidation
+      021 2017-07-17  stw  1378         Adapt Functions ValidateText/GetText to two fields: Customer Comment, Internal Comment
+      022 2017-09-20  dm   1624         New Field: "Error Message" - Editable=No
+      023 2017-09-29  stw  1717         New Publisher On Connect With BudgetLine
+      024 2018-02-22  dm   1885         Multiple lines of code moved to subscriber object (CU 5025972)
+      025 2018-06-08  dm   1970         New field: 5025872 "25er Progress"
+      026 2019-06-14  dm   2238         Increased field length for fields:
+                                        - Job Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     215          Start Personal Planning (tempvision)
+                              195          New Field 90000 "Job No. Filter" Code20
+
+
+      HIS.DAKO  2023-03-20  New Field "Expenses"
+    }
+    END.
+  }
+}
+

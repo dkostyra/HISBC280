@@ -1,0 +1,357 @@
+OBJECT Table 9057 Job Cue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.00,PSA14.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektstapel;
+               ENU=Job Cue];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=PrimÑrschlÅssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Jobs w/o Resource   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Scheduled Res. Qty.=FILTER(0)));
+                                                   CaptionML=[DEU=Projekt ohne Ressource;
+                                                              ENU=Jobs w/o Resource];
+                                                   Editable=No }
+    { 3   ;   ;Upcoming Invoices   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Status=FILTER(<>Completed&<>Lost),
+                                                                                Next Invoice Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Anstehende Rechnungen;
+                                                              ENU=Upcoming Invoices];
+                                                   Description=KVS extend Status with Lost;
+                                                   Editable=No }
+    { 4   ;   ;Invoices Due - Not Created;Integer ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Status=CONST(Open),
+                                                                                Next Invoice Date=FIELD(Date Filter2)));
+                                                   CaptionML=[DEU=FÑllige Rechnungen - Nicht erstellt;
+                                                              ENU=Invoices Due - Not Created];
+                                                   Editable=No }
+    { 5   ;   ;WIP Not Posted      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (WIP Entries Exist=CONST(Yes)));
+                                                   CaptionML=[DEU=WIP nicht gebucht;
+                                                              ENU=WIP Not Posted];
+                                                   Editable=No }
+    { 6   ;   ;Completed - WIP Not Calculated;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Status=FILTER(Completed|Lost),
+                                                                                WIP Completion Calculated=CONST(No),
+                                                                                WIP Completion Posted=CONST(No)));
+                                                   CaptionML=[DEU=Abgeschlossen - WIP nicht berechnet;
+                                                              ENU=Completed - WIP Not Calculated];
+                                                   Description=KVS Extend Filter with Lost;
+                                                   Editable=No }
+    { 7   ;   ;Available Resources ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Resource WHERE (Qty. on Order (Job)=FILTER(0),
+                                                                                     Qty. Quoted (Job)=FILTER(0),
+                                                                                     Qty. on Service Order=FILTER(0),
+                                                                                     Date Filter=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=VerfÅgbare Ressourcen;
+                                                              ENU=Available Resources];
+                                                   Editable=No }
+    { 8   ;   ;Unassigned Resource Groups;Integer ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Resource Group" WHERE (No. of Resources Assigned=FILTER(0)));
+                                                   CaptionML=[DEU=Nicht zugewiesene Ressourcengruppen;
+                                                              ENU=Unassigned Resource Groups];
+                                                   Editable=No }
+    { 9   ;   ;Jobs Over Budget    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Over Budget=FILTER(=Yes)));
+                                                   CaptionML=[DEU=Projekte Åber dem Budget;
+                                                              ENU=Jobs Over Budget];
+                                                   Editable=No }
+    { 20  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter];
+                                                   Editable=No }
+    { 21  ;   ;Date Filter2        ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter2;
+                                                              ENU=Date Filter2];
+                                                   Editable=No }
+    { 22  ;   ;User ID Filter      ;Code50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Benutzer-ID-Filter;
+                                                              ENU=User ID Filter] }
+    { 50500;  ;Lost Jobs as PM     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Status=CONST(Lost),
+                                                                                Person Responsible=FIELD(Resource Filter)));
+                                                   AccessByPermission=TableData 167=R;
+                                                   CaptionML=[DEU=Verlorene Projekte als PL;
+                                                              ENU=Lost Jobs as PM];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50600;  ;Open Forecasts      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Job Forecast Header" WHERE (Forecast Status=CONST(Open),
+                                                                                                  Job Person Responsible=FIELD(Resource Filter)));
+                                                   AccessByPermission=TableData 5026100=R;
+                                                   CaptionML=[DEU=Offene Forecasts;
+                                                              ENU=Open Forecasts];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 5025850;;Planned Jobs as PM  ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Status=CONST(Planning),
+                                                                                Person Responsible=FIELD(Resource Filter)));
+                                                   AccessByPermission=TableData 167=R;
+                                                   CaptionML=[DEU=Geplante Projekte als PL;
+                                                              ENU=Planned Jobs as PM];
+                                                   Editable=No }
+    { 5025851;;Quoted Jobs as PM   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Status=CONST(Quote),
+                                                                                Person Responsible=FIELD(Resource Filter)));
+                                                   AccessByPermission=TableData 167=R;
+                                                   CaptionML=[DEU=Angebotsprojekte als PL;
+                                                              ENU=Quoted Jobs as PM];
+                                                   Editable=No }
+    { 5025852;;Order Jobs as PM    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Status=CONST(Open),
+                                                                                Person Responsible=FIELD(Resource Filter)));
+                                                   AccessByPermission=TableData 167=R;
+                                                   CaptionML=[DEU=Auftragsprojekte als PL;
+                                                              ENU=Order Jobs as PM];
+                                                   Editable=No }
+    { 5025853;;Completed Jobs as PM;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Status=CONST(Completed),
+                                                                                Person Responsible=FIELD(Resource Filter)));
+                                                   AccessByPermission=TableData 167=R;
+                                                   CaptionML=[DEU=Abgeschlossene Projekte als PL;
+                                                              ENU=Completed Jobs as PM];
+                                                   Editable=No }
+    { 5025854;;JobTimeLedger to Transfer CM;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Job-Time Ledger Entry" WHERE (Transfered into Job=CONST(No),
+                                                                                                    Correction=CONST(No),
+                                                                                                    Correction of Entry No.=CONST(0),
+                                                                                                    Person Responsible=FIELD(Resource Filter),
+                                                                                                    Posting Date=FIELD(Date Filter)));
+                                                   AccessByPermission=TableData 5025854=R;
+                                                   CaptionML=[DEU=Akt. Monat Zeitposten;
+                                                              ENU=Current Month Time Ledger];
+                                                   Editable=No }
+    { 5025855;;JobTimeLedger to Transfer LM;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Job-Time Ledger Entry" WHERE (Transfered into Job=CONST(No),
+                                                                                                    Correction=CONST(No),
+                                                                                                    Correction of Entry No.=CONST(0),
+                                                                                                    Person Responsible=FIELD(Resource Filter),
+                                                                                                    Posting Date=FIELD(Date Filter2)));
+                                                   AccessByPermission=TableData 5025854=R;
+                                                   CaptionML=[DEU=Letzter Monat Zeitposten;
+                                                              ENU=Last Month Time Ledger];
+                                                   Editable=No }
+    { 5025856;;JobTimeLedger to Transfer Old;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Job-Time Ledger Entry" WHERE (Transfered into Job=CONST(No),
+                                                                                                    Correction=CONST(No),
+                                                                                                    Correction of Entry No.=CONST(0),
+                                                                                                    Person Responsible=FIELD(Resource Filter),
+                                                                                                    Posting Date=FIELD(Date Filter3)));
+                                                   AccessByPermission=TableData 5025854=R;
+                                                   CaptionML=[DEU=éltere Zeitposten;
+                                                              ENU=old Time Ledger];
+                                                   Editable=No }
+    { 5025857;;Invoice Plan CM     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Job Payment Planning Entry" WHERE (Refer to Sales=CONST(No),
+                                                                                                         Invoice No.=FILTER(''),
+                                                                                                         Invoice Date (Planned)=FIELD(Date Filter),
+                                                                                                         Job Responsible=FIELD(Resource Filter)));
+                                                   AccessByPermission=TableData 5025881=R;
+                                                   CaptionML=[DEU=Akt. Monat Zahlungsplan;
+                                                              ENU=Current Month Invoice Plan];
+                                                   Editable=No }
+    { 5025858;;Invoice Plan LM     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Job Payment Planning Entry" WHERE (Refer to Sales=CONST(No),
+                                                                                                         Invoice No.=FILTER(''),
+                                                                                                         Invoice Date (Planned)=FIELD(Date Filter2),
+                                                                                                         Job Responsible=FIELD(Resource Filter)));
+                                                   AccessByPermission=TableData 5025881=R;
+                                                   CaptionML=[DEU=Letzter Monat Zahlungsplan;
+                                                              ENU=Last Month Invoice Plan];
+                                                   Editable=No }
+    { 5025859;;Invoice Plan Old    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Job Payment Planning Entry" WHERE (Refer to Sales=CONST(No),
+                                                                                                         Invoice No.=FILTER(''),
+                                                                                                         Invoice Date (Planned)=FIELD(Date Filter3),
+                                                                                                         Job Responsible=FIELD(Resource Filter)));
+                                                   AccessByPermission=TableData 5025881=R;
+                                                   CaptionML=[DEU=élterer Zahlungsplan;
+                                                              ENU=Old Invoice Plan];
+                                                   Editable=No }
+    { 5025860;;Job Ledger to Invoice CM;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Job Ledger Entry" WHERE (Entry Type=CONST(Usage),
+                                                                                               Invoicing Type=CONST(on Cost),
+                                                                                               Invoiced=CONST(No),
+                                                                                               Chargeable=CONST(Yes),
+                                                                                               Person Responsible=FIELD(Resource Filter),
+                                                                                               Posting Date=FIELD(Date Filter)));
+                                                   AccessByPermission=TableData 169=R;
+                                                   CaptionML=[DEU=Akt. Monat Projektposten;
+                                                              ENU=Current Month Job Ledger];
+                                                   Editable=No }
+    { 5025861;;Job Ledger to Invoice LM;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Job Ledger Entry" WHERE (Entry Type=CONST(Usage),
+                                                                                               Invoicing Type=CONST(on Cost),
+                                                                                               Invoiced=CONST(No),
+                                                                                               Chargeable=CONST(Yes),
+                                                                                               Person Responsible=FIELD(Resource Filter),
+                                                                                               Posting Date=FIELD(Date Filter2)));
+                                                   AccessByPermission=TableData 169=R;
+                                                   CaptionML=[DEU=Letzter Monat Projektposten;
+                                                              ENU=Last Month Job Ledger];
+                                                   Editable=No }
+    { 5025862;;Job Ledger to Invoice Old;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Job Ledger Entry" WHERE (Entry Type=CONST(Usage),
+                                                                                               Invoicing Type=CONST(on Cost),
+                                                                                               Invoiced=CONST(No),
+                                                                                               Chargeable=CONST(Yes),
+                                                                                               Person Responsible=FIELD(Resource Filter),
+                                                                                               Posting Date=FIELD(Date Filter3)));
+                                                   AccessByPermission=TableData 169=R;
+                                                   CaptionML=[DEU=éltere Projektposten;
+                                                              ENU=Old Job Ledger];
+                                                   Editable=No }
+    { 5025870;;Resource Filter     ;Code20        ;FieldClass=FlowFilter;
+                                                   TableRelation=Resource;
+                                                   CaptionML=[DEU=Ressourcenfilter;
+                                                              ENU=Resource Filter] }
+    { 5025871;;Date Filter3        ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter3;
+                                                              ENU=Date Filter3] }
+    { 5025880;;Budget ToDos Prio A ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("PSA Job Budget Line" WHERE (Active=FILTER(Yes),
+                                                                                                  Type=FILTER(Resource),
+                                                                                                  No.=FIELD(Resource Filter),
+                                                                                                  Priority=FILTER(High),
+                                                                                                  Status=FILTER(Not Started|In Progress),
+                                                                                                  PSP-Line Work Status=FILTER(' '|open|in progress)));
+                                                   AccessByPermission=TableData 5026261=R;
+                                                   CaptionML=[DEU=Budgetzeilenaufgaben Prio A;
+                                                              ENU=Budget ToDos Prio A];
+                                                   Editable=No }
+    { 5025881;;Budget ToDos Prio B ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("PSA Job Budget Line" WHERE (Active=FILTER(Yes),
+                                                                                                  Type=FILTER(Resource),
+                                                                                                  No.=FIELD(Resource Filter),
+                                                                                                  Priority=FILTER(Normal),
+                                                                                                  Status=FILTER(Not Started|In Progress),
+                                                                                                  PSP-Line Work Status=FILTER(' '|open|in progress)));
+                                                   AccessByPermission=TableData 5026261=R;
+                                                   CaptionML=[DEU=Budgetzeilenaufgaben Prio B;
+                                                              ENU=Budget ToDos Prio B];
+                                                   Editable=No }
+    { 5025882;;Budget ToDos Prio C ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("PSA Job Budget Line" WHERE (Active=FILTER(Yes),
+                                                                                                  Type=FILTER(Resource),
+                                                                                                  No.=FIELD(Resource Filter),
+                                                                                                  Priority=FILTER(Low),
+                                                                                                  Status=FILTER(Not Started|In Progress),
+                                                                                                  PSP-Line Work Status=FILTER(' '|open|in progress)));
+                                                   AccessByPermission=TableData 5026261=R;
+                                                   CaptionML=[DEU=Budgetzeilenaufgaben Prio C;
+                                                              ENU=Budget ToDos Prio C];
+                                                   Editable=No }
+    { 5025883;;Budget ToDos Prio D ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("PSA Job Budget Line" WHERE (Active=FILTER(Yes),
+                                                                                                  Type=FILTER(Resource),
+                                                                                                  No.=FIELD(Resource Filter),
+                                                                                                  Status=FILTER(Waiting|Postponed),
+                                                                                                  PSP-Line Work Status=FILTER(' '|open|in progress)));
+                                                   AccessByPermission=TableData 5026261=R;
+                                                   CaptionML=[DEU=Budgetzeilenaufgaben gestoppt;
+                                                              ENU=Budget ToDos on hold];
+                                                   Editable=No }
+    { 5025884;;Orders Released For Invoicing;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Release for Inv.=CONST(Yes),
+                                                                                           Document Type=FILTER(Order|Invoice)));
+                                                   CaptionML=[DEU=Zur Faktura freig. Belege;
+                                                              ENU=Released for Invoicing;
+                                                              DEA=Zur Faktura freig. Belege];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Job Cue
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde Daniel Detzel
+      mr  Michael Romano
+      msc Michael Schmidt
+      stw Stephan Weidmann
+      fab Fabian Krîll
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  2008-08-12  mr                new fields
+                                          5025850 My Planned Jobs
+                                          5025851 My Quoted Jobs
+                                          5025852 My Order Jobs
+                                          5025853 My Completed Jobs
+                                          5025854 Job Time Ledger to Transfer
+                                          5025854 JobTimeLedger to Transfer CM
+                                          5025855 JobTimeLedger to Transfer LM
+                                          5025856 JobTimeLedger to Transfer old
+                                          5025857 Invoice Plan CM
+                                          5025858 Invoice Plan LM
+                                          5025859 Invoice Plan Old
+                                          5025860 Job Ledger to Invoice CM
+                                          5025861 Job Ledger to Invoice LM
+                                          5025862 Job Ledger to Invoice Old
+                                          5025870 Resource Filter
+                                          5025871 Date Filter3
+      02  2011-07-01  mr                3362 FilterField changed to "Invoiced" in this fields:
+                                          5025860 Job Ledger to Invoice CMInteger
+                                          5025861 Job Ledger to Invoice LMInteger
+                                          5025862 Job Ledger to Invoice OldInteger
+      03  2012-03-23  dde  30           new fields:
+                                          5025880 "Budget ToDos Prio A"
+                                          5025881 "Budget ToDos Prio B"
+                                          5025882 "Budget ToDos Prio C"
+                                          5025883 "Budget ToDos Prio D"
+      04  2012-04-23  mr   BugFix       CalcFormula corrected in fields
+                                          5025854 JobTimeLedger to Transfer CM
+                                          5025855 JobTimeLedger to Transfer LM
+                                          5025856 JobTimeLedger to Transfer Old
+      05  2012-10-24  stw  89           Merge 2013
+      06  2013-07-05  mr   192          FlowFields "Job Ledger to Invoice ..." enlarged by ChargeableFilter
+      07  2013-07-24  mr                Caption for BudgetToDo Prio D changed
+      08  2014-09-15  msc  47           new fields
+                                          5025884 My Open TasksInteger
+                                          5025885 My Open Tasks as Job Resp.Integer
+      09  2014-12-22  mr   650          new field "Created Tasks"
+                                        Filter changed in all Task fields to <> completed
+      010 2014-12-22  stw               enhance Budget ToDo with PSP Work Status Filter ' '|open|in progress
+      011 2016-09-12  stw               Access By Permission added in all PSA Fields
+      012 2018-04-03  stw  1910         Delete LOP-Fields
+      013 2019-07-03  fab  2264         Adding flow-fields
+                                        - 5025884'Orders Released For Invoicing'
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-10  stw     153          New field to count lost jobs, Changed TR of several other fields, Open Forecasts
+    }
+    END.
+  }
+}
+

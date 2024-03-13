@@ -1,0 +1,195 @@
+OBJECT Page 50063 Guarantee Statement List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVSECM14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=BÅrgschaftsliste;
+               ENU=Guarantee Statement List];
+    SourceTable=Table50034;
+    PageType=List;
+    CardPageID=Guarantee Statement Card;
+    OnOpenPage=VAR
+                 ECMManagementLoc@50001 : Codeunit 50052;
+                 CDCContiniaLicenseMgt@50000 : Codeunit 6192771;
+               BEGIN
+                 // START ECM001.stw
+                 FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Guarantee Statement",2);
+                 // STOP ECM001.stw
+                 // Start KVS001.TEN
+                 IF CDCContiniaLicenseMgt.HasLicenseAccessToDC THEN BEGIN
+                   CurrPage.DocumentFilesFactbox.PAGE.SetDocument(DATABASE::"Guarantee Statement",0,"No.",0,FALSE);
+                 END;
+                 // Stop KVS001.TEN
+               END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           // START ECM001.stw
+                           IF FilePlanActive THEN BEGIN
+                             CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,TRUE,CurrPage.OBJECTID);
+                             CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+                           END;
+                           // STOP ECM001.stw
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 50024;2  ;Field     ;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Cust. Vend. No.";
+                ImplicitType=Code20 }
+
+    { 50023;2  ;Field     ;
+                SourceExpr="Cust. Vend. Name";
+                ImplicitType=Text50 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Guarantee Number";
+                ImplicitType=Text80 }
+
+    { 50025;2  ;Field     ;
+                SourceExpr="Guarantor Name";
+                ImplicitType=Text50 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr=Guarantor;
+                ImplicitType=Code20 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Guarantee Type";
+                ImplicitType=Code20 }
+
+    { 50027;2  ;Field     ;
+                SourceExpr="Correspondence Type";
+                ImplicitType=Option }
+
+    { 50026;2  ;Field     ;
+                SourceExpr=Consumption;
+                ImplicitType=Decimal }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Order Value";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Guarantee Value";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Percent of Order Value";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Begin Date";
+                ImplicitType=Date }
+
+    { 50012;2  ;Field     ;
+                SourceExpr=Duration;
+                ImplicitType=DateFormula }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Ending Date";
+                ImplicitType=Date }
+
+    { 50014;2  ;Field     ;
+                SourceExpr=Limited;
+                ImplicitType=Boolean }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="Use attached Text";
+                ImplicitType=Boolean }
+
+    { 50016;2  ;Field     ;
+                SourceExpr="Sample Text of the Insurer";
+                ImplicitType=Boolean }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="Without Deposit";
+                ImplicitType=Boolean }
+
+    { 50018;2  ;Field     ;
+                SourceExpr="On first request";
+                ImplicitType=Boolean }
+
+    { 50019;2  ;Field     ;
+                SourceExpr="without a reduction clause";
+                ImplicitType=Boolean }
+
+    { 50020;2  ;Field     ;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 50021;0  ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 50029;1  ;Part      ;
+                Name=DocumentFilesFactbox;
+                PagePartID=Page6085759;
+                PartType=Page }
+
+    { 50022;1  ;Part      ;
+                Name=FilePlan;
+                CaptionML=[DEU=Aktenplan;
+                           ENU=File Plan];
+                Description=KVS Visible TRUE;
+                PagePartID=Page5408929;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 50028;1  ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      FilePlanActive@50000 : Boolean;
+      GeneralLib@50001 : Codeunit 5048750;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     1594         Implemented ECM Back Again
+          2022-02-09  mfe     1596         add FilePlan
+                      TEN                  Continia Files Factbox
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,634 @@
+OBJECT Page 5056712 Soft-Terminal Passwort Cha./T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.05.19;
+    Time=17:09:25;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Soft-Terminal Passwort Žnd.;
+               ENU=Soft Terminal Change Password];
+    PageType=NavigatePage;
+    OnOpenPage=VAR
+                 LdBegActYear@1113500000 : Date;
+                 LdEndActYear@1113500001 : Date;
+                 LbNot@1113500002 : Boolean;
+               BEGIN
+                 GrSetup.GET('1');
+                 GrSetup2.GET('1');
+
+                 GbGIDPASSOLDINPVisible := TRUE;
+                 GbGIDEMPLPASSOLDINPVisible := TRUE;
+                 GbGIDEMPLINPVisible := TRUE;
+                 GbGIDEMPLTEXTINPVisible := TRUE;
+                 GbGIDSEARCHINPVisible := TRUE;
+                 GbGIDSEARCHTEXTINPVisible := TRUE;
+
+                 GbGIDEMPLPASSOLDINPVisible := FALSE;
+                 GbGIDPASSOLDINPVisible := TRUE;
+                 GbGIDEMPLINPVisible := FALSE;
+                 GbGIDEMPLTEXTINPVisible := FALSE;
+                 GbGIDSEARCHINPVisible := FALSE;
+                 GbGIDSEARCHTEXTINPVisible := FALSE;
+                 IF GrSetup2."CC/Soft-Term. with Empl-No." THEN BEGIN
+                   GbGIDEMPLPASSOLDINPVisible := TRUE;
+                   GbGIDPASSOLDINPVisible := FALSE;
+                   GbGIDEMPLINPVisible := TRUE;
+                   GbGIDEMPLTEXTINPVisible := TRUE;
+                 END;
+                 IF GrSetup2."CC/Soft-Term. with Search Item" THEN BEGIN
+                   GbGIDEMPLPASSOLDINPVisible := TRUE;
+                   GbGIDPASSOLDINPVisible := FALSE;
+                   GbGIDSEARCHINPVisible := TRUE;
+                   GbGIDSEARCHTEXTINPVisible := TRUE;
+                 END;
+               END;
+
+    OnAfterGetRecord=VAR
+                       LdBegActYear@1113500000 : Date;
+                       LdEndActYear@1113500001 : Date;
+                       LiI@1113500002 : Integer;
+                       LtByte@1113500003 : Text[1];
+                       LbPreName@1113500004 : Boolean;
+                       LiNumPreName@1113500005 : Integer;
+                       LiNumPastName@1113500006 : Integer;
+                       LtPreName@1113500007 : Text[30];
+                       LtPastName@1113500008 : Text[30];
+                     BEGIN
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000000;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 124     ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Personal;
+                                 ENU=E&mployee] }
+      { 1113500001;2 ;Action    ;
+                      Name=BtnOK;
+                      CaptionML=[DEU=OK;
+                                 ENU=OK];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdFrDate@1113500002 : Date;
+                                 LdToDate@1113500001 : Date;
+                               BEGIN
+                                 IF (GrSetup2."CC/Soft-Term. with Empl-No." = FALSE) AND
+                                    (GrSetup2."CC/Soft-Term. with Search Item" = FALSE) THEN BEGIN
+                                   IF GtPasswordNew <> '' THEN BEGIN
+                                     GrEmployee.RESET;
+                                     GrEmployee.SETCURRENTKEY(GrEmployee."Soft Terminal Password");
+                                     GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",GtPasswordNew);
+                                     IF GrEmployee.FIND('-') THEN BEGIN
+                                       GtPasswordNew := '';
+                                       GtPasswordYes := '';
+                                       ERROR(TgText002);
+                                     END;
+                                   END;
+                                 END;
+
+                                 IF (GtPasswordOld <> '') AND (GtPasswordNew <> '') AND (GtPasswordNew <> GtPasswordYes) THEN BEGIN
+                                   GtPasswordYes := '';
+                                   ERROR(TgText003);
+                                 END;
+
+                                 ClockSave;
+                               END;
+                                }
+      { 1113500000;2 ;Action    ;
+                      Name=BtnCancel;
+                      CaptionML=[DEU=Abbrechen;
+                                 ENU=Cancel];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Cancel;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdFrDate@1113500002 : Date;
+                                 LdToDate@1113500001 : Date;
+                               BEGIN
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000010;0;Container;
+                ContainerType=ContentArea }
+
+    { 1113500007;1;Field  ;
+                Name=GtClockText;
+                CaptionML=[DEU=Ausgew„hlte Buchung;
+                           ENU=Selected Clocking];
+                ApplicationArea=#All;
+                SourceExpr=GtClockText;
+                Editable=FALSE }
+
+    { 1113500006;1;Field  ;
+                Name=GIDSEARCHINP;
+                CaptionML=[DEU=Suchbegriff;
+                           ENU=Search Item];
+                ApplicationArea=#All;
+                SourceExpr=GcMatchcodeInp;
+                Visible=GbGIDSEARCHINPVisible;
+                OnValidate=BEGIN
+                             GtName := '';
+                             GcEmplNoEmplNoInp := '';
+                             IF GcMatchcodeInp <> '' THEN BEGIN
+                               GrEmployee.RESET;
+                               GrEmployee.SETCURRENTKEY(GrEmployee."Search Item");
+                               GrEmployee.SETRANGE(GrEmployee."Search Item",GcMatchcodeInp);
+                               IF GrEmployee.FIND('-') THEN BEGIN
+                                 GtName := GrEmployee.Name;
+                                 GcEmplNoEmplNoInp := GrEmployee."No.";
+                               END ELSE BEGIN
+                                 GcEmplNoInp := '';
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 1113500005;1;Field  ;
+                Name=GIDEMPLINP;
+                CaptionML=[DEU=Pers-Nr;
+                           ENU=Empl-No];
+                ApplicationArea=#All;
+                SourceExpr=GcEmplNoInp;
+                Visible=GbGIDEMPLINPVisible;
+                OnValidate=BEGIN
+                             GtName := '';
+                             GcEmplNoEmplNoInp := '';
+                             IF GcEmplNoInp <> '' THEN BEGIN
+                               IF GrEmployee.GET(GcEmplNoInp) THEN BEGIN
+                                 GtName := GrEmployee.Name;
+                                 GcEmplNoEmplNoInp := GrEmployee."No.";
+                               END ELSE BEGIN
+                                 GcEmplNoInp := '';
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 1113500011;1;Field  ;
+                Name=GIDPASSOLDINP;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Passwort Alt;
+                           ENU=Old Password];
+                ApplicationArea=#All;
+                SourceExpr=GtPasswordOld;
+                Visible=GbGIDPASSOLDINPVisible;
+                OnValidate=VAR
+                             LbFlag@1113500000 : Boolean;
+                           BEGIN
+                             GtName := '';
+                             IF GtPasswordOld <> '' THEN BEGIN
+                               IF VerifyPassword(GtPasswordOld) THEN BEGIN
+                                 GrEmployee.RESET;
+                                 GrEmployee.SETCURRENTKEY(GrEmployee."Soft Terminal Password");
+                                 GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",GtPasswordOld);
+                                 IF GrEmployee.FIND('-') THEN BEGIN
+                                   LbFlag := TRUE;
+                                   IF GrEmployee."All Modules Inactive" THEN BEGIN
+                                     MESSAGE(TgError002);
+                                     LbFlag := FALSE;
+                                   END;
+                                   IF (GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > TODAY) THEN BEGIN
+                                     MESSAGE(TgError003);
+                                     LbFlag := FALSE;
+                                   END;
+                                   IF (GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < TODAY) THEN BEGIN
+                                     MESSAGE(TgError004);
+                                     LbFlag := FALSE;
+                                   END;
+                                   IF LbFlag THEN BEGIN
+                                     GtName := GrEmployee.Name;
+                                   END ELSE BEGIN
+                                     GtPasswordOld := '';
+                                   END;
+                                 END ELSE BEGIN
+                                   GtPasswordOld := '';
+                                 END;
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 1113500008;1;Field  ;
+                Name=GIDEMPLPASSOLDINP;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Passwort Alt;
+                           ENU=Old Password];
+                ApplicationArea=#All;
+                SourceExpr=GtPasswordOld;
+                Visible=GbGIDEMPLPASSOLDINPVisible;
+                OnValidate=VAR
+                             LbFlag@1113500000 : Boolean;
+                           BEGIN
+                             GtName := '';
+                             GcPasswordEmplNoInp := '';
+                             IF GtPasswordOld <> '' THEN BEGIN
+                               IF VerifyPassword(GtPasswordOld) THEN BEGIN
+                                 GrEmployee.RESET;
+                                 GrEmployee.SETRANGE(GrEmployee."No.",GcEmplNoEmplNoInp);
+                                 GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",GtPasswordOld);
+                                 IF GrEmployee.FIND('-') THEN BEGIN
+                                   GcPasswordEmplNoInp := GrEmployee."No.";
+                                   IF GcEmplNoEmplNoInp = GcPasswordEmplNoInp THEN BEGIN
+                                     LbFlag := TRUE;
+                                     IF GrEmployee."All Modules Inactive" THEN BEGIN
+                                       MESSAGE(TgError002);
+                                       LbFlag := FALSE;
+                                     END;
+                                     IF (GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > TODAY) THEN BEGIN
+                                       MESSAGE(TgError003);
+                                       LbFlag := FALSE;
+                                     END;
+                                     IF (GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < TODAY) THEN BEGIN
+                                       MESSAGE(TgError004);
+                                       LbFlag := FALSE;
+                                     END;
+                                     IF LbFlag THEN BEGIN
+                                       GtName := GrEmployee.Name;
+                                     END ELSE BEGIN
+                                       GtPasswordOld := '';
+                                     END;
+                                   END;
+                                 END ELSE BEGIN
+                                   GtPasswordOld := '';
+                                 END;
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 1113500009;1;Field  ;
+                Name=GIDPASSNEWINP;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Passwort Neu;
+                           ENU=New Password];
+                ApplicationArea=#All;
+                SourceExpr=GtPasswordNew;
+                OnValidate=BEGIN
+                             IF (GrSetup2."CC/Soft-Term. with Empl-No." = FALSE) AND
+                                (GrSetup2."CC/Soft-Term. with Search Item" = FALSE) THEN BEGIN
+                               IF GtPasswordNew <> '' THEN BEGIN
+                                 GrEmployee.RESET;
+                                 GrEmployee.SETCURRENTKEY(GrEmployee."Soft Terminal Password");
+                                 GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",GtPasswordNew);
+                                 IF GrEmployee.FIND('-') THEN BEGIN
+                                   GtPasswordNew := '';
+                                   MESSAGE(TgText002);
+                                 END;
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 1113500010;1;Field  ;
+                Name=GIDPASSCONINP;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Passwort Best„tigung;
+                           ENU=Confirm Password];
+                ApplicationArea=#All;
+                SourceExpr=GtPasswordYes;
+                OnValidate=BEGIN
+                             IF (GtPasswordOld <> '') AND (GtPasswordNew <> '') AND (GtPasswordNew <> GtPasswordYes) THEN BEGIN
+                               GtPasswordYes := '';
+                               MESSAGE(TgText003);
+                             END;
+                           END;
+                            }
+
+    { 1113500004;1;Field  ;
+                Name=GtName;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr=GtName;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      GfTimeClockList@1113500026 : Page 5056372;
+      GrSetup@1113500025 : Record 5056250;
+      GrSetup2@1113500024 : Record 5056318;
+      GrUserLine@1113500023 : Record 5056251;
+      GrUser@1113500022 : Record 5056252;
+      GrEmployee@1113500021 : Record 5056260;
+      GrServerDateTime@1113500020 : Record 5056252;
+      GrTimeClock@1113500019 : Record 5056323;
+      GwWindowSoftTerm@1113500018 : Dialog;
+      GcEmplNo@1113500017 : Code[20];
+      GoClock@1113500016 : 'Kom,Geh,Die,Pau,Kost,Auftrag,P.Info,P.Akte,Antr.stellen,Antr.genehmigen,Pass.„ndern,ZV,Korr,Abw,BDE-Auftrag,BDE-A.Beginn,BDE-A.Ende,BDE-Arb.Vorrat,BDE-Menge,BDE-Beendet,BDE-Sammel-Beg.,BDE-Sammel-Ende';
+      GcRecType@1113500015 : Code[2];
+      GiKey@1113500014 : Integer;
+      GtClockText@1113500013 : Text[20];
+      GtPasswordOld@1113500012 : Text[20];
+      GtPasswordNew@1113500011 : Text[20];
+      GtPasswordYes@1113500010 : Text[20];
+      GtName@1113500009 : Text[50];
+      GdDate@1113500008 : Date;
+      GzTime@1113500007 : Time;
+      GcInput@1113500006 : Code[10];
+      GcEmplNoInp@1113500005 : Code[20];
+      GcMatchcodeInp@1113500004 : Code[30];
+      GcPasswordEmplNoInp@1113500003 : Code[20];
+      GcEmplNoEmplNoInp@1113500002 : Code[20];
+      GcInputField@1113500001 : Code[20];
+      TgText001@1113500035 : TextConst 'DEU=Passwort ungltig ! Bitte wiederholen;ENU=Password incorrect! Please repeat entry.';
+      TgText002@1113500034 : TextConst 'DEU=Passwort wurde bereits vergeben ! Bitte wiederholen;ENU=Password already assigned! Please repeat entry.';
+      TgText003@1113500033 : TextConst 'DEU=Das neue Passwort wurde nicht korrekt best„tigt ! Bitte wiederholen;ENU=The new password was not confirmed correctly! Please repeat entry.';
+      TgText004@1113500032 : TextConst 'DEU=Das Passwort wurde erfolgreich ge„ndert;ENU=Password changed successfully!';
+      TgText005@1113500031 : TextConst 'DEU=Passwort „ndern;ENU=Change Password';
+      TgError001@1113500030 : TextConst 'DEU=Passwort-Funktion nicht freigegeben;ENU=Password-Function not available';
+      TgError002@1113500029 : TextConst 'DEU=Fehlerhafte Buchung -> Mitarbeiter ist inaktiv;ENU=Clocking not correct -> Employee is inactive';
+      TgError003@1113500028 : TextConst 'DEU=Fehlerhafte Buchung -> Buchungsdatum kleiner Eintrittsdatum;ENU=Clocking not correct -> Clocking Status smaller than Date of Employment';
+      TgError004@1113500027 : TextConst 'DEU=Fehlerhafte Buchung -> Buchungsdatum gr”áer Austrittsdatum;ENU=Clocking not correct -> Clocking Status greater than Leaving Date';
+      GbGIDPASSOLDINPVisible@1113500036 : Boolean INDATASET;
+      GbGIDEMPLPASSOLDINPVisible@1113500039 : Boolean INDATASET;
+      GbGIDEMPLINPVisible@1113500040 : Boolean INDATASET;
+      GbGIDEMPLTEXTINPVisible@1113500041 : Boolean INDATASET;
+      GbGIDSEARCHINPVisible@1113500042 : Boolean INDATASET;
+      GbGIDSEARCHTEXTINPVisible@1113500043 : Boolean INDATASET;
+
+    PROCEDURE Parameter@2(PcEmplNo@1113500000 : Code[20];PoClock@1113500001 : 'Kom,Geh,Die,Pau,Kost,Auftrag,P.Info,P.Akte,Antr.stellen,Antr.genehmigen,Pass.„ndern,ZV,Korr,Abw,BDE-Auftrag,BDE-A.Beginn,BDE-A.Ende,BDE-Arb.Vorrat,BDE-Menge,BDE-Beendet,BDE-Sammel-Beg.,BDE-Sammel-Ende');
+    BEGIN
+      GcEmplNo := PcEmplNo;
+      GoClock := PoClock;
+
+      CASE GoClock OF
+        GoClock::"Pass.„ndern":
+          BEGIN
+            GtClockText := TgText005;
+            GcRecType := '';
+            GiKey := 0;
+          END;
+      END;
+    END;
+
+    PROCEDURE ServerDateTime@1();
+    BEGIN
+      {XXX
+      GrServerDateTime.RESET;
+      IF GrServerDateTime.FIND('-') THEN BEGIN
+        EVALUATE(GdDate,COPYSTR(FORMAT(GrServerDateTime.ActualUTCDateTime),1,8));
+        EVALUATE(GzTime,COPYSTR(FORMAT(GrServerDateTime.ActualUTCDateTime),10,5));
+      END;
+      }
+    END;
+
+    PROCEDURE ClockSave@3();
+    VAR
+      LbWork@1113500000 : Boolean;
+    BEGIN
+      LbWork := FALSE;
+      IF (GtPasswordOld <> '') AND (GtPasswordNew <> '') AND (GtPasswordNew = GtPasswordYes) THEN BEGIN
+        IF (GrSetup2."CC/Soft-Term. with Empl-No." = TRUE) OR (GrSetup2."CC/Soft-Term. with Search Item" = TRUE) THEN BEGIN
+          IF (GcEmplNoEmplNoInp <> '') AND (GcPasswordEmplNoInp <> '') THEN BEGIN
+            IF GcEmplNoEmplNoInp = GcPasswordEmplNoInp THEN BEGIN
+              LbWork := TRUE;
+            END;
+          END;
+        END ELSE BEGIN
+          LbWork := TRUE;
+        END;
+      END;
+      IF LbWork THEN BEGIN
+        IF (GrSetup2."CC/Soft-Term. with Empl-No." = TRUE) OR (GrSetup2."CC/Soft-Term. with Search Item" = TRUE) THEN BEGIN
+          GrEmployee.RESET;
+          GrEmployee.SETRANGE(GrEmployee."No.",GcEmplNoEmplNoInp);
+          GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",GtPasswordOld);
+          IF GrEmployee.FIND('-') THEN BEGIN
+            IF GrEmployee."Soft-Term. Passw. Inactive" THEN BEGIN
+              MESSAGE(TgError001);
+            END ELSE BEGIN
+              GrEmployee.VALIDATE(GrEmployee."Soft Terminal Password",GtPasswordNew);
+              GrEmployee.MODIFY;
+              MESSAGE(TgText004);
+            END;
+          END;
+        END ELSE BEGIN
+          GrEmployee.RESET;
+          GrEmployee.SETCURRENTKEY(GrEmployee."Soft Terminal Password");
+          GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",GtPasswordOld);
+          IF GrEmployee.FIND('-') THEN BEGIN
+            IF GrEmployee."Soft-Term. Passw. Inactive" THEN BEGIN
+              MESSAGE(TgError001);
+            END ELSE BEGIN
+              GrEmployee.VALIDATE(GrEmployee."Soft Terminal Password",GtPasswordNew);
+              GrEmployee.MODIFY;
+              MESSAGE(TgText004);
+            END;
+          END;
+        END;
+      END ELSE BEGIN
+        MESSAGE(TgText001);
+      END;
+
+      CurrPage.CLOSE;
+    END;
+
+    PROCEDURE InputNumberBlock@4(PtInput@1113500000 : Text[1]);
+    VAR
+      LiInput@1113500001 : Integer;
+    BEGIN
+      IF PtInput = 'E' THEN BEGIN
+        CASE GcInputField OF
+          'EMPL':
+            BEGIN
+              GtName := '';
+              GcEmplNoEmplNoInp := '';
+              IF GcEmplNoInp <> '' THEN BEGIN
+                IF GrEmployee.GET(GcEmplNoInp) THEN BEGIN
+                  GtName := GrEmployee.Name;
+                  GcEmplNoEmplNoInp := GrEmployee."No.";
+                END ELSE BEGIN
+                  GcEmplNoInp := '';
+                END;
+              END;
+              IF GbGIDPASSOLDINPVisible THEN BEGIN
+                //CurrPage.GIDPASSOLDINP.ACTIVATE;
+              END ELSE BEGIN
+                //CurrPage.GIDEMPLPASSOLDINP.ACTIVATE;
+              END;
+            END;
+          'POLD':
+            BEGIN
+              IF GbGIDPASSOLDINPVisible THEN BEGIN
+                GtName := '';
+                IF GtPasswordOld <> '' THEN BEGIN
+                  GrEmployee.RESET;
+                  GrEmployee.SETCURRENTKEY(GrEmployee."Soft Terminal Password");
+                  GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",GtPasswordOld);
+                  IF GrEmployee.FIND('-') THEN BEGIN
+                    GtName := GrEmployee.Name;
+                  END ELSE BEGIN
+                    GtPasswordOld := '';
+                  END;
+                END;
+              END ELSE BEGIN
+                GtName := '';
+                GcPasswordEmplNoInp := '';
+                IF GtPasswordOld <> '' THEN BEGIN
+                  GrEmployee.RESET;
+                  GrEmployee.SETRANGE(GrEmployee."No.",GcEmplNoEmplNoInp);
+                  GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",GtPasswordOld);
+                  IF GrEmployee.FIND('-') THEN BEGIN
+                    GcPasswordEmplNoInp := GrEmployee."No.";
+                    IF GcEmplNoEmplNoInp = GcPasswordEmplNoInp THEN BEGIN
+                      GtName := GrEmployee.Name;
+                    END;
+                  END ELSE BEGIN
+                    GtPasswordOld := '';
+                  END;
+                END;
+              END;
+              //CurrPage.GIDPASSNEWINP.ACTIVATE;
+            END;
+          'PNEW':
+            BEGIN
+              IF (GrSetup2."CC/Soft-Term. with Empl-No." = FALSE) AND
+                 (GrSetup2."CC/Soft-Term. with Search Item" = FALSE) THEN BEGIN
+                IF GtPasswordNew <> '' THEN BEGIN
+                  GrEmployee.RESET;
+                  GrEmployee.SETCURRENTKEY(GrEmployee."Soft Terminal Password");
+                  GrEmployee.SETRANGE(GrEmployee."Soft Terminal Password",GtPasswordNew);
+                  IF GrEmployee.FIND('-') THEN BEGIN
+                    GtPasswordNew := '';
+                    MESSAGE(TgText002);
+                  END;
+                END;
+              END;
+              //CurrPage.GIDPASSCONINP.ACTIVATE;
+            END;
+          'PCON':
+            BEGIN
+              IF (GtPasswordOld <> '') AND (GtPasswordNew <> '') AND (GtPasswordNew <> GtPasswordYes) THEN BEGIN
+                GtPasswordYes := '';
+                MESSAGE(TgText003);
+              END;
+              //CurrPage.GIDOK.ACTIVATE;
+            END;
+        END;
+        EXIT;
+      END;
+
+      IF PtInput = 'd' THEN BEGIN
+        CASE GcInputField OF
+          'EMPL':
+            BEGIN
+              IF STRLEN(GcEmplNo) > 0 THEN BEGIN
+                GcEmplNo := PADSTR(GcEmplNo,STRLEN(GcEmplNo) - 1);
+              END;
+            END;
+          'POLD':
+            BEGIN
+              IF STRLEN(GtPasswordOld) > 0 THEN BEGIN
+                GtPasswordOld := PADSTR(GtPasswordOld,STRLEN(GtPasswordOld) - 1);
+              END;
+            END;
+          'PNEW':
+            BEGIN
+              IF STRLEN(GtPasswordNew) > 0 THEN BEGIN
+                GtPasswordNew := PADSTR(GtPasswordNew,STRLEN(GtPasswordNew) - 1);
+              END;
+            END;
+          'PCON':
+            BEGIN
+              IF STRLEN(GtPasswordYes) > 0 THEN BEGIN
+                GtPasswordYes := PADSTR(GtPasswordYes,STRLEN(GtPasswordYes) - 1);
+              END;
+            END;
+        END;
+        EXIT;
+      END;
+
+      IF PtInput = 'D' THEN BEGIN
+        CASE GcInputField OF
+          'EMPL':
+            BEGIN
+              GcEmplNoInp := '';
+            END;
+          'POLD':
+            BEGIN
+              GtPasswordOld := '';
+            END;
+          'PNEW':
+            BEGIN
+              GtPasswordNew := '';
+            END;
+          'PCON':
+            BEGIN
+              GtPasswordYes := '';
+            END;
+        END;
+        EXIT;
+      END;
+
+      IF (PtInput = '1') OR (PtInput = '2') OR (PtInput = '3') OR (PtInput = '4') OR (PtInput = '5') OR
+         (PtInput = '6') OR (PtInput = '7') OR (PtInput = '8') OR (PtInput = '9') OR (PtInput = '0') THEN BEGIN
+        EVALUATE(LiInput,PtInput);
+        CASE GcInputField OF
+          'EMPL':
+            BEGIN
+              IF STRLEN(GcEmplNoInp) < 20 THEN BEGIN
+                GcEmplNoInp := GcEmplNoInp + PtInput;
+              END;
+            END;
+          'POLD':
+            BEGIN
+              IF STRLEN(GtPasswordOld) < 20 THEN BEGIN
+                GtPasswordOld := GtPasswordOld + PtInput;
+              END;
+            END;
+          'PNEW':
+            BEGIN
+              IF STRLEN(GtPasswordNew) < 20 THEN BEGIN
+                GtPasswordNew := GtPasswordNew + PtInput;
+              END;
+            END;
+          'PCON':
+            BEGIN
+              IF STRLEN(GtPasswordYes) < 20 THEN BEGIN
+                GtPasswordYes := GtPasswordYes + PtInput;
+              END;
+            END;
+        END;
+      END;
+    END;
+
+    PROCEDURE VerifyPassword@27(VAR Password@1113500000 : Text[20]) : Boolean;
+    BEGIN
+      EXIT(TRUE);
+
+      {XXX NAV2013
+      IF GrSetup2."GE/ST Password-Encryption" THEN BEGIN
+        GrUser.INIT;
+        GrUser."User ID" := 'TEMPRAS';
+        GrUser.VALIDATE(GrUser.Password,Password);
+        Password := GrUser.Password;
+        IF GrUser.Password = Password THEN BEGIN
+          EXIT(TRUE);
+        END;
+        EXIT(FALSE);
+      END ELSE BEGIN
+        EXIT(TRUE);
+      END;
+      }
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

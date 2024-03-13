@@ -1,0 +1,166 @@
+OBJECT Codeunit 50300 Purch. Header Permission
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 2000000053=r;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_KVS_PurchHeaderCrErr@50001 : TextConst 'DEU=Sie dÅrfen eine Einkaufs-%1 nur als SUPER-Benutzer oder als Mitglied der Gruppe %2 anlegen.;ENU=You are only allowed to create a purchase %1 as a SUPER-User or as a member of group %2.';
+      C_KVS_NoPostingWithDummyVendorErr@50000 : TextConst 'DEU=Mit dem Dummykreditor darf nicht gebucht werden.;ENU=The dummy vendor must not be posted.';
+
+    [EventSubscriber(Table,38,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE CheckPermissionBeforeInsertPurchHeaderOrder@50001(VAR Rec@50000 : Record 38;RunTrigger@50001 : Boolean);
+    VAR
+      PurchSetupLoc@50002 : Record 312;
+      PermSetLoc@50003 : Code[20];
+    BEGIN
+      PurchSetupLoc.GET;
+      CASE Rec."Document Type" OF
+        Rec."Document Type"::Quote:
+          BEGIN
+            PermSetLoc := PurchSetupLoc."Cr. Purch. Quo. Perm. RoleID";
+          END;
+        Rec."Document Type"::Order:
+          BEGIN
+            PermSetLoc := PurchSetupLoc."Cr. Purch. Ord. Perm. RoleID";
+          END;
+        Rec."Document Type"::Invoice:
+          BEGIN
+            PermSetLoc := PurchSetupLoc."Cr. Purch. Inv. Perm. RoleID";
+          END;
+        Rec."Document Type"::"Credit Memo":
+          BEGIN
+            PermSetLoc := PurchSetupLoc."Cr. Purch. CrMe. Perm. RoleID";
+          END;
+        Rec."Document Type"::"Blanket Order":
+          BEGIN
+            PermSetLoc := PurchSetupLoc."Cr. Purch. BlOrd. Perm. RoleID";
+          END;
+        Rec."Document Type"::"Return Order":
+          BEGIN
+            PermSetLoc := PurchSetupLoc."Cr. Purch. RetO. Perm. RoleID";
+          END;
+        ELSE
+          Rec.FIELDERROR("Document Type");
+      END;
+      IF NOT UserHasPermission(PermSetLoc) THEN BEGIN
+        ERROR(C_KVS_PurchHeaderCrErr,Rec."Document Type",PurchSetupLoc."Cr. Purch. Quo. Perm. RoleID");
+      END;
+    END;
+
+    LOCAL PROCEDURE UserHasPermission@50005(PermSetPar@50000 : Code[20]) : Boolean;
+    BEGIN
+      IF PermSetPar = '' THEN BEGIN
+        EXIT(TRUE);
+      END;
+
+      IF UserIsSuper THEN BEGIN
+        EXIT(TRUE);
+      END;
+
+      IF UserIsInRole(PermSetPar) THEN BEGIN
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE UserIsSuper@50002() : Boolean;
+    BEGIN
+      EXIT(UserIsInRole('SUPER'));
+    END;
+
+    LOCAL PROCEDURE UserIsInRole@50003(PermSetPar@50000 : Code[20]) : Boolean;
+    VAR
+      AccessControlLoc@50001 : Record 2000000053;
+    BEGIN
+      AccessControlLoc.RESET;
+      AccessControlLoc.SETRANGE("User Security ID",USERSECURITYID);
+      AccessControlLoc.SETRANGE("Role ID",PermSetPar);
+      AccessControlLoc.SETFILTER("Company Name",'%1|%2','',COMPANYNAME);
+      EXIT(NOT AccessControlLoc.ISEMPTY);
+    END;
+
+    [EventSubscriber(Table,2000000004,OnAfterRenameEvent)]
+    LOCAL PROCEDURE UpdatePurchSetupsOnRenamePermissionSet@50000(VAR Rec@50000 : Record 2000000004;VAR xRec@50001 : Record 2000000004;RunTrigger@50002 : Boolean);
+    VAR
+      CompanyLoc@50003 : Record 2000000006;
+      PurchasesPayablesSetupLoc@50004 : Record 312;
+      PurchasesPayablesSetup2Loc@50005 : Record 312;
+    BEGIN
+      // Rename of Permission Sets is not allowed by the system, but who knows :D
+      CompanyLoc.FINDSET;
+      REPEAT
+        CLEAR(PurchasesPayablesSetupLoc);
+        PurchasesPayablesSetupLoc.CHANGECOMPANY(CompanyLoc.Name);
+        IF PurchasesPayablesSetupLoc.GET THEN BEGIN
+          PurchasesPayablesSetup2Loc := PurchasesPayablesSetupLoc;
+          IF PurchasesPayablesSetupLoc."Cr. Purch. Quo. Perm. RoleID" = xRec."Role ID" THEN BEGIN
+            PurchasesPayablesSetupLoc."Cr. Purch. Quo. Perm. RoleID" := Rec."Role ID";
+          END;
+          IF PurchasesPayablesSetupLoc."Cr. Purch. Ord. Perm. RoleID" = xRec."Role ID" THEN BEGIN
+            PurchasesPayablesSetupLoc."Cr. Purch. Ord. Perm. RoleID" := Rec."Role ID";
+          END;
+          IF PurchasesPayablesSetupLoc."Cr. Purch. Inv. Perm. RoleID" = xRec."Role ID" THEN BEGIN
+            PurchasesPayablesSetupLoc."Cr. Purch. Inv. Perm. RoleID" := Rec."Role ID";
+          END;
+          IF PurchasesPayablesSetupLoc."Cr. Purch. CrMe. Perm. RoleID" = xRec."Role ID" THEN BEGIN
+            PurchasesPayablesSetupLoc."Cr. Purch. CrMe. Perm. RoleID" := Rec."Role ID";
+          END;
+          IF PurchasesPayablesSetupLoc."Cr. Purch. BlOrd. Perm. RoleID" = xRec."Role ID" THEN BEGIN
+            PurchasesPayablesSetupLoc."Cr. Purch. BlOrd. Perm. RoleID" := Rec."Role ID";
+          END;
+          IF PurchasesPayablesSetupLoc."Cr. Purch. RetO. Perm. RoleID" = xRec."Role ID" THEN BEGIN
+            PurchasesPayablesSetupLoc."Cr. Purch. RetO. Perm. RoleID" := Rec."Role ID";
+          END;
+          IF FORMAT(PurchasesPayablesSetupLoc) <> FORMAT(PurchasesPayablesSetup2Loc) THEN BEGIN
+            PurchasesPayablesSetupLoc.MODIFY(FALSE);
+          END;
+        END;
+      UNTIL CompanyLoc.NEXT = 0;
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforePostPurchaseDoc)]
+    LOCAL PROCEDURE CheckForDummyVendorBeforePostPurch@50004(VAR PurchaseHeader@50000 : Record 38);
+    VAR
+      PurchSetupLoc@50001 : Record 312;
+    BEGIN
+      WITH PurchaseHeader DO BEGIN
+        PurchSetupLoc.GET;
+        IF PurchSetupLoc."Dummy Vendor No." = '' THEN BEGIN
+          EXIT;
+        END;
+        PurchSetupLoc.TESTFIELD("Dummy Vendor No.");
+        IF ("Buy-from Vendor No." = PurchSetupLoc."Dummy Vendor No.") OR
+           ("Pay-to Vendor No." = PurchSetupLoc."Dummy Vendor No.")
+        THEN BEGIN
+          ERROR(C_KVS_NoPostingWithDummyVendorErr);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     80           Created
+                              105          Check For Dummy Vendor before Post
+    }
+    END.
+  }
+}
+

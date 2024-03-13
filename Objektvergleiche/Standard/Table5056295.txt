@@ -1,0 +1,57 @@
+OBJECT Table 5056295 Algorithm Line/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.03.13;
+    Time=19:36:22;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Algorithmuszeile;
+               ENU=Algorithm Line];
+    Description=GrAlgoLine;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Algorithm No.       ;Code20        ;TableRelation=Algorithm/T.No.;
+                                                   CaptionML=[DEU=Algorithmusnr.;
+                                                              ENU=Algorithm No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes }
+    { 10  ;   ;Link                ;Option        ;CaptionML=[DEU=VerknÅpfung;
+                                                              ENU=Link];
+                                                   OptionCaptionML=[DEU=" ,plus,minus,geteilt,mal";
+                                                                    ENU=" ,plus,minus,divide,multiply"];
+                                                   OptionString=[ ,plus,minus,divide,multiply] }
+    { 11  ;   ;Time Account No.    ;Code10        ;TableRelation="Time Account/T".No.;
+                                                   CaptionML=[DEU=Zeitkontennr.;
+                                                              ENU=Time Account No.] }
+    { 12  ;   ;Time Account Descr. ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Account/T".Description WHERE (No.=FIELD(Time Account No.)));
+                                                   CaptionML=[DEU=Zeitkontenbeschr.;
+                                                              ENU=Time Account Descr.];
+                                                   Editable=No }
+    { 13  ;   ;Time Account Descr. 2;Text10       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Account/T"."Description 2" WHERE (No.=FIELD(Time Account No.)));
+                                                   CaptionML=[DEU=Zeitkontenbeschr.2;
+                                                              ENU=Time Account Descr. 2];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Algorithm No.,Line No.                  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,56 @@
+OBJECT Codeunit 50099 Ext. Sales Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.07.23;
+    Time=16:22:34;
+    Version List=KVS14.35;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,36,OnAfterUpdateSellToCust)]
+    LOCAL PROCEDURE OnUpdateSellToCust@50001(VAR SalesHeader@50000 : Record 36;Contact@50001 : Record 5050);
+    BEGIN
+      // HIS468.DAKO++
+      IF Contact.Type = Contact.Type::Company THEN
+        SalesHeader."Company Contact No." := Contact."No."
+      ELSE
+        SalesHeader."Company Contact No." := Contact."Company No.";
+      // HIS468.DAKO--
+    END;
+
+    [EventSubscriber(Table,36,OnBeforeSalesLineInsert)]
+    LOCAL PROCEDURE OnCreateSalesLine@50000(VAR SalesLine@50000 : Record 37;VAR TempSalesLine@50001 : TEMPORARY Record 37);
+    BEGIN
+      IF SalesLine.Type = SalesLine.Type::" " THEN
+        EXIT;
+      // HIS146.DAKO++
+      SalesLine."Customer Reference" := TempSalesLine."Customer Reference";
+      // HIS146.DAKO--
+      // HIS445.DAKO++
+      SalesLine."Entry No. Advance Entry" := TempSalesLine."Entry No. Advance Entry";
+      SalesLine."Entry No. Planning Entry" := TempSalesLine."Entry No. Planning Entry";
+      IF (SalesLine."Entry No. Planning Entry" <> 0) OR (SalesLine."Entry No. Advance Entry" <> 0) THEN BEGIN
+        SalesLine.Description := TempSalesLine.Description;
+        SalesLine."Description 2" := TempSalesLine."Description 2";
+      END;
+      // HIS445.DAKO--
+    END;
+
+    BEGIN
+    {
+      HIS.DAKO  2023-07-25 Object created
+      HIS.DAKO  2023-07-25 New Subsciber "OnUpdateSellToCust"
+      HIS.DAKO  2023-07-25 New Subscriber "OnCreateSalesLine"
+    }
+    END.
+  }
+}
+

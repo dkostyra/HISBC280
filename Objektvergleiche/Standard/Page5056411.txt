@@ -1,0 +1,1776 @@
+OBJECT Page 5056411 TP.Orders/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.17;
+    Time=15:44:37;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZV.Auftragsdaten;
+               ENU=TP.Order Data];
+    MultipleNewLines=No;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5056327;
+    DataCaptionExpr=GtTitle;
+    PageType=List;
+    OnInit=BEGIN
+             GIDHOURSEnable := TRUE;
+             GIDOPTIONEnable := TRUE;
+             GIDHOURSEditable := TRUE;
+             GIDOPTIONEditable := TRUE;
+             GIDERRVisible := TRUE;
+             GIDTIMEACCVisible := TRUE;
+             GIDSERIALLOTQUANTITYVisible := TRUE;
+             GIDLOTVisible := TRUE;
+             GIDSERIALVisible := TRUE;
+             GIDFINISHEDVisible := TRUE;
+             GIDSCRAPCODEVisible := TRUE;
+             GIDSCRAPVisible := TRUE;
+             GIDQUANTITYVisible := TRUE;
+             GIDDIMENSION4Visible := TRUE;
+             GIDDIMENSION3Visible := TRUE;
+             GIDDIMENSION2Visible := TRUE;
+             GIDDIMENSION1Visible := TRUE;
+             GIDTASKVisible := TRUE;
+             GIDORDERVisible := TRUE;
+             GIDHOURSVisible := TRUE;
+             GIDOPTIONVisible := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 GrSetup.GET('1');
+                 GrSetup2.GET('1');
+                 GtFDCTitle1 := TgField001;
+                 GtFDCTitle2 := TgField002;
+                 GtFDCTitle3 := TgField003;
+                 GtFDCTitle4 := TgField004;
+                 GtFDCTitle5 := TgField005;
+                 GtFDCTitle6 := TgField006;
+                 IF GrSetup2."TP/Default Text Order" <> '' THEN BEGIN
+                   GtFDCTitle1 := GrSetup2."TP/Default Text Order";
+                 END;
+                 IF GrSetup2."TP/Default Text Task" <> '' THEN BEGIN
+                   GtFDCTitle2 := GrSetup2."TP/Default Text Task";
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.1" <> '' THEN BEGIN
+                   GtFDCTitle3 := GrSetup2."TP/Default Text Dim.1";
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.2" <> '' THEN BEGIN
+                   GtFDCTitle4 := GrSetup2."TP/Default Text Dim.2";
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.3" <> '' THEN BEGIN
+                   GtFDCTitle5 := GrSetup2."TP/Default Text Dim.3";
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.4" <> '' THEN BEGIN
+                   GtFDCTitle6 := GrSetup2."TP/Default Text Dim.4";
+                 END;
+                 GIDOPTIONVisible := TRUE;
+                 GIDOPTIONEnable := TRUE;
+                 GIDHOURSVisible := TRUE;
+                 GIDHOURSEnable := TRUE;
+                 GIDORDERVisible := TRUE;
+                 GIDTASKVisible := TRUE;
+                 GIDDIMENSION1Visible := TRUE;
+                 GIDDIMENSION2Visible := TRUE;
+                 GIDDIMENSION3Visible := TRUE;
+                 GIDDIMENSION4Visible := TRUE;
+                 GIDQUANTITYVisible := FALSE;
+                 GIDSCRAPVisible := FALSE;
+                 GIDSCRAPCODEVisible := FALSE;
+                 GIDFINISHEDVisible := FALSE;
+                 GIDSERIALVisible := FALSE;
+                 GIDLOTVisible := FALSE;
+                 GIDSERIALLOTQUANTITYVisible := FALSE;
+                 GIDTIMEACCVisible := FALSE;
+                 IF GrSetup."TP/FDC Key Length Order No." = 0 THEN BEGIN
+                   GtFDCTitle1 := '';
+                   GIDORDERVisible := FALSE;
+                 END;
+                 IF GrSetup."TP/FDC Key Length Task No." = 0 THEN BEGIN
+                   GtFDCTitle2 := '';
+                   GIDTASKVisible := FALSE;
+                 END;
+                 IF GrSetup."TP/FDC Key Length Dimension 1" = 0 THEN BEGIN
+                   GtFDCTitle3 := '';
+                   GIDDIMENSION1Visible := FALSE;
+                 END;
+                 IF GrSetup."TP/FDC Key Length Dimension 2" = 0 THEN BEGIN
+                   GtFDCTitle4 := '';
+                   GIDDIMENSION2Visible := FALSE;
+                 END;
+                 IF GrSetup."TP/FDC Key Length Dimension 3" = 0 THEN BEGIN
+                   GtFDCTitle5 := '';
+                   GIDDIMENSION3Visible := FALSE;
+                 END;
+                 IF GrSetup."TP/FDC Key Length Dimension 4" = 0 THEN BEGIN
+                   GtFDCTitle6 := '';
+                   GIDDIMENSION4Visible := FALSE;
+                 END;
+                 IF GoOrderForm <> 2 THEN BEGIN
+                   GIDOPTIONEditable := FALSE;
+                   GIDHOURSEditable := FALSE;
+                 END;
+                 CASE GoOrderForm OF
+                   GoOrderForm::Alle:
+                     BEGIN
+                       IF GrSetup."CC/TA No. FDC Qty." <> '' THEN BEGIN
+                         GIDQUANTITYVisible := TRUE;
+                       END;
+                       IF GrSetup."CC/TA No. FDC Scrap" <> '' THEN BEGIN
+                         GIDSCRAPVisible := TRUE;
+                         GrTimeAcc.RESET;
+                         GrTimeAcc.SETFILTER(GrTimeAcc."FDC-Reference Scrap Code",'<>%1','');
+                         IF GrTimeAcc.FIND('-') THEN BEGIN
+                           GIDSCRAPCODEVisible := TRUE;
+                         END;
+                       END;
+                       IF GrSetup."CC/TA No. FDC Finished" <> '' THEN BEGIN
+                         GIDFINISHEDVisible := TRUE;
+                       END;
+                       IF GrSetup."CC/FDC-Serial No./Lot No." THEN BEGIN
+                         GIDSERIALVisible := TRUE;
+                         GIDLOTVisible := TRUE;
+                         GIDSERIALLOTQUANTITYVisible := TRUE;
+                       END;
+                       IF GrSetup."TP/FDC-Time Account" THEN BEGIN
+                         GIDTIMEACCVisible := TRUE;
+                       END;
+                     END;
+                   GoOrderForm::Menge:
+                     BEGIN
+                       IF GrSetup."CC/TA No. FDC Qty." <> '' THEN BEGIN
+                         GIDQUANTITYVisible := TRUE;
+                       END;
+                       IF GrSetup."CC/FDC-Serial No./Lot No." THEN BEGIN
+                         GIDSERIALVisible := TRUE;
+                         GIDLOTVisible := TRUE;
+                         GIDSERIALLOTQUANTITYVisible := TRUE;
+                       END;
+                     END;
+                   GoOrderForm::Ausschuss:
+                     BEGIN
+                       IF GrSetup."CC/TA No. FDC Scrap" <> '' THEN BEGIN
+                         GIDSCRAPVisible := TRUE;
+                         GrTimeAcc.RESET;
+                         GrTimeAcc.SETFILTER(GrTimeAcc."FDC-Reference Scrap Code",'<>%1','');
+                         IF GrTimeAcc.FIND('-') THEN BEGIN
+                           GIDSCRAPCODEVisible := TRUE;
+                         END;
+                       END;
+                     END;
+                   GoOrderForm::Beendet:
+                     BEGIN
+                       IF GrSetup."CC/TA No. FDC Finished" <> '' THEN BEGIN
+                         GIDFINISHEDVisible := TRUE;
+                       END;
+                     END;
+                   GoOrderForm::Zeitkonto:
+                     BEGIN
+                       IF GrSetup."TP/FDC-Time Account" THEN BEGIN
+                         GIDQUANTITYVisible := TRUE;
+                         GIDTIMEACCVisible := TRUE;
+                       END;
+                     END;
+                 END;
+                 GIDERRVisible := FALSE;
+                 IF GrSetup2."TP/Output FDC-Clocking invalid" THEN BEGIN
+                   GIDERRVisible := TRUE;
+                 END;
+                 GbOK := FALSE;
+                 VarRecCreate;
+               END;
+
+    OnClosePage=BEGIN
+                  Rec.RESET;
+                  Rec.FILTERGROUP(2);
+                  Rec.SETRANGE(Rec."Code 3",GcUserID);
+                  DELETEALL;
+                  FILTERGROUP(0);
+                END;
+
+    OnQueryClosePage=VAR
+                       LbFlag@1113500000 : Boolean;
+                       LiI@1113500001 : Integer;
+                     BEGIN
+                       IF CloseAction IN [ACTION::OK,ACTION::LookupOK] THEN
+                         OKOnPush;
+                       IF GbOK THEN BEGIN
+                         EXIT(TRUE);
+                       END;
+                       IF GrSetup."TP/Save Query" THEN BEGIN
+                         LbFlag := FALSE;
+                         IF GcOrd <> GcOrdOld THEN BEGIN
+                           LbFlag := TRUE;
+                         END;
+                         IF GcTask <> GcTaskOld THEN BEGIN
+                           LbFlag := TRUE;
+                         END;
+                         IF GcDim1 <> GcDim1Old THEN BEGIN
+                           LbFlag := TRUE;
+                         END;
+                         IF GcDim2 <> GcDim2Old THEN BEGIN
+                           LbFlag := TRUE;
+                         END;
+                         IF GcDim3 <> GcDim3Old THEN BEGIN
+                           LbFlag := TRUE;
+                         END;
+                         IF GcDim4 <> GcDim4Old THEN BEGIN
+                           LbFlag := TRUE;
+                         END;
+                         FOR LiI := 1 TO 160 DO BEGIN
+                           IF GomInpOptSplit[LiI] <> GomInpOptSplitOld[LiI] THEN BEGIN
+                             LbFlag := TRUE;
+                           END;
+                           IF GzmInpClocOrdSplit[LiI] <> GzmInpClocOrdSplitOld[LiI] THEN BEGIN
+                             LbFlag := TRUE;
+                           END;
+                           IF GcmInpBezOrdSplit[LiI] <> GcmInpBezOrdSplitOld[LiI] THEN BEGIN
+                             LbFlag := TRUE;
+                           END;
+                           IF GcmInpOrdSplit[LiI] <> GcmInpOrdSplitOld[LiI] THEN BEGIN
+                             LbFlag := TRUE;
+                           END;
+                           IF GcmInpTaskSplit[LiI] <> GcmInpTaskSplitOld[LiI] THEN BEGIN
+                             LbFlag := TRUE;
+                           END;
+                           IF GcmInpDim1Split[LiI] <> GcmInpDim1SplitOld[LiI] THEN BEGIN
+                             LbFlag := TRUE;
+                           END;
+                           IF GcmInpDim2Split[LiI] <> GcmInpDim2SplitOld[LiI] THEN BEGIN
+                             LbFlag := TRUE;
+                           END;
+                           IF GcmInpDim3Split[LiI] <> GcmInpDim3SplitOld[LiI] THEN BEGIN
+                             LbFlag := TRUE;
+                           END;
+                           IF GcmInpDim4Split[LiI] <> GcmInpDim4SplitOld[LiI] THEN BEGIN
+                             LbFlag := TRUE;
+                           END;
+                           IF GnmInpValOrdSplit[LiI] <> GnmInpValOrdSplitOld[LiI] THEN BEGIN
+                             LbFlag := TRUE;
+                           END;
+                           IF GbmInpDelOrdSplit[LiI] <> GbmInpDelOrdSplitOld[LiI] THEN BEGIN
+                             LbFlag := TRUE;
+                           END;
+                         END;
+                         IF LbFlag THEN BEGIN
+                           IF NOT CONFIRM(TgText001,FALSE) THEN BEGIN
+                             EXIT(FALSE);
+                           END;
+                         END;
+                       END;
+                       EXIT(TRUE);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000001;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1113500020;1 ;ActionGroup;
+                      Name=<Action50>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 55      ;2   ;Action    ;
+                      Name=<Action55>;
+                      CaptionML=[DEU=&Default;
+                                 ENU=Default];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LiI@1113500001 : Integer;
+                               BEGIN
+                                 IF GrSetup."TP/Def. Order No. unprod." <> '' THEN BEGIN
+                                   "TP.Orders Code 1" := GrSetup."TP/Def. Order No. unprod.";
+                                   "TP.Orders Code 2" := GrSetup."TP/Def. Task No. unprod.";
+                                   "TP.Orders Code 3" := GrSetup."TP/Def. Dimension 1 unprod.";
+                                   "TP.Orders Code 4" := GrSetup."TP/Def. Dimension 2 unprod.";
+                                   "TP.Orders Code 5" := GrSetup."TP/Def. Dimension 3 unprod.";
+                                   "TP.Orders Code 6" := GrSetup."TP/Def. Dimension 4 unprod.";
+                                   MODIFY;
+                                   LineUpdate(Rec."Integer 1");
+                                 END;
+                               END;
+                                }
+      { 63      ;2   ;Action    ;
+                      Name=<Action63>;
+                      CaptionML=[DEU=&Alle l”schen;
+                                 ENU=Delete all];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LiI@1113500001 : Integer;
+                               BEGIN
+                                 IF CONFIRM(TgText004,FALSE) THEN BEGIN
+                                   FOR LiI := 1 TO 160 DO BEGIN
+                                     GzmInpClocOrdSplit[LiI] := 0T;
+                                     GcmInpBezOrdSplit[LiI] := '';
+                                     GcmInpOrdSplit[LiI] := '';
+                                     GcmInpTaskSplit[LiI] := '';
+                                     GcmInpDim1Split[LiI] := '';
+                                     GcmInpDim2Split[LiI] := '';
+                                     GcmInpDim3Split[LiI] := '';
+                                     GcmInpDim4Split[LiI] := '';
+                                     GnmInpValOrdSplit[LiI] := 0;
+                                     GbmInpDelOrdSplit[LiI] := FALSE;
+                                     GnmInpQuantSplit[LiI] := 0;
+                                     GnmInpScrapSplit[LiI] := 0;
+                                     GcmInpScrapCodeSplit[LiI] := '';
+                                     GcmInpFinishSplit[LiI] := '';
+                                     GcmInpSerieSplit[LiI] := '';
+                                     GcmInpChargeSplit[LiI] := '';
+                                     GnmInpSerieChargeSplit[LiI] := 0;
+                                     GcmInpTimeAccSplit[LiI] := '';
+                                   END;
+                                   VarRecCreate;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000002;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1113500019;2;Field  ;
+                CaptionML=[DEU=Auftrag / Tag;
+                           ENU=Order/Day];
+                SourceExpr=GcOrd;
+                ImplicitType=Code20 }
+
+    { 1113500018;2;Field  ;
+                CaptionML=[DEU=Arbeitsgang / Tag;
+                           ENU=Task / Day];
+                SourceExpr=GcTask;
+                ImplicitType=Code20 }
+
+    { 1113500017;2;Field  ;
+                CaptionML=[DEU=Dimension 1 / Tag;
+                           ENU=Dimension 1 / Day];
+                SourceExpr=GcDim1;
+                ImplicitType=Code20 }
+
+    { 1113500016;2;Field  ;
+                CaptionML=[DEU=Dimension 2 / Tag;
+                           ENU=Dimension 2 / Day];
+                SourceExpr=GcDim2;
+                ImplicitType=Code20 }
+
+    { 1113500015;2;Field  ;
+                CaptionML=[DEU=Kommen Buchung 1;
+                           ENU=Coming Clocking 1];
+                SourceExpr=GzmClocOrig[1,1];
+                Editable=FALSE }
+
+    { 1113500014;2;Field  ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[1,1];
+                Editable=FALSE }
+
+    { 1113500013;2;Field  ;
+                CaptionML=[DEU=Kommen Buchung 2;
+                           ENU=Coming Clocking 2];
+                SourceExpr=GzmClocOrig[1,2];
+                Editable=FALSE }
+
+    { 1113500012;2;Field  ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[1,2];
+                Editable=FALSE }
+
+    { 1113500011;2;Field  ;
+                CaptionML=[DEU=Kommen Buchung 3;
+                           ENU=Coming Clocking 3];
+                SourceExpr=GzmClocOrig[1,3];
+                Editable=FALSE }
+
+    { 1113500010;2;Field  ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[1,3];
+                Editable=FALSE }
+
+    { 1113500009;2;Field  ;
+                CaptionML=[DEU=Kommen Buchung 4;
+                           ENU=Coming Clocking 4];
+                SourceExpr=GzmClocOrig[1,4];
+                Editable=FALSE }
+
+    { 1113500008;2;Field  ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[1,4];
+                Editable=FALSE }
+
+    { 1113500007;2;Field  ;
+                CaptionML=[DEU=Gehen Buchung 1;
+                           ENU=Leaving Clocking 1];
+                SourceExpr=GzmClocOrig[2,1];
+                Editable=FALSE }
+
+    { 1113500006;2;Field  ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[2,1];
+                Editable=FALSE }
+
+    { 1113500005;2;Field  ;
+                CaptionML=[DEU=Gehen Buchung 2;
+                           ENU=Leaving Clocking 2];
+                SourceExpr=GzmClocOrig[2,2];
+                Editable=FALSE }
+
+    { 1113500004;2;Field  ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[2,2];
+                Editable=FALSE }
+
+    { 1113500003;2;Field  ;
+                CaptionML=[DEU=Gehen Buchung 3;
+                           ENU=Leaving Clocking 3];
+                SourceExpr=GzmClocOrig[2,3];
+                Editable=FALSE }
+
+    { 1113500002;2;Field  ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[2,3];
+                Editable=FALSE }
+
+    { 1113500001;2;Field  ;
+                CaptionML=[DEU=Gehen Buchung 4;
+                           ENU=Leaving Clocking 4];
+                SourceExpr=GzmClocOrig[2,4];
+                Editable=FALSE }
+
+    { 1113500000;2;Field  ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[2,4];
+                Editable=FALSE }
+
+    { 5   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                Name=GIDOPTION;
+                CaptionML=[DEU=Buch-Art;
+                           ENU=Book-Type];
+                SourceExpr="Order-Option";
+                Visible=GIDOPTIONVisible;
+                Enabled=GIDOPTIONEnable;
+                Editable=GIDOPTIONEditable;
+                OnValidate=BEGIN
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                ImplicitType=Option }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Buchung;
+                           ENU=Clocking];
+                SourceExpr="Clocking 1";
+                OnValidate=BEGIN
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                ImplicitType=Time }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Bez;
+                           ENU=Ref];
+                SourceExpr="Reference 1";
+                OnValidate=BEGIN
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                ImplicitType=Code1 }
+
+    { 27  ;2   ;Field     ;
+                Name=GIDHOURS;
+                CaptionML=[DEU=Std.;
+                           ENU=Hrs.];
+                BlankZero=Yes;
+                SourceExpr="Decimal 1";
+                Visible=GIDHOURSVisible;
+                Enabled=GIDHOURSEnable;
+                Editable=GIDHOURSEditable;
+                OnValidate=BEGIN
+                             LineUpdate(Rec."Integer 1");
+                             PostProposal(Rec."Integer 1");
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 12  ;2   ;Field     ;
+                Name=GIDORDER;
+                CaptionML=[DEU=Auftrag;
+                           ENU=Order];
+                SourceExpr="TP.Orders Code 1";
+                CaptionClass=GtFDCTitle1;
+                Visible=GIDORDERVisible;
+                OnValidate=VAR
+                             LiI@1113500001 : Integer;
+                             LbFlag@1113500002 : Boolean;
+                           BEGIN
+                             IF xRec."TP.Orders Code 1" <> Rec."TP.Orders Code 1" THEN BEGIN
+                               "TP.Orders Code 2" := '';
+                               "TP.Orders Code 3" := '';
+                               "TP.Orders Code 4" := '';
+                               "TP.Orders Code 5" := '';
+                               "TP.Orders Code 6" := '';
+                             END;
+
+                             IF GrSetup."TP/FDC Splitting Dept Parallel" THEN BEGIN
+                               IF NOT GrDepartment.GET("TP.Orders Code 1",0) THEN BEGIN
+                                 ERROR(TgError003);
+                               END;
+                             END;
+
+                             LbFlag := FALSE;
+                             IF GrSetup2."PE/Reject Order-Matchcode" <> '' THEN BEGIN
+                               IF PADSTR("TP.Orders Code 1",STRLEN(GrSetup2."PE/Reject Order-Matchcode")) =
+                                  GrSetup2."PE/Reject Order-Matchcode" THEN BEGIN
+                                 LbFlag := TRUE;
+                                 "TP.Orders Code 1" := GrSetup."TP/Def. Order No. unprod.";
+                                 "TP.Orders Code 2" := GrSetup."TP/Def. Task No. unprod.";
+                                 "TP.Orders Code 3" := GrSetup."TP/Def. Dimension 1 unprod.";
+                                 "TP.Orders Code 4" := GrSetup."TP/Def. Dimension 2 unprod.";
+                                 "TP.Orders Code 5" := GrSetup."TP/Def. Dimension 3 unprod.";
+                                 "TP.Orders Code 6" := GrSetup."TP/Def. Dimension 4 unprod.";
+                               END;
+                             END;
+                             IF GrSetup."TP/Def. Order No. unprod." <> '' THEN BEGIN
+                               IF "TP.Orders Code 1" = GrSetup."TP/Def. Order No. unprod." THEN BEGIN
+                                 LbFlag := TRUE;
+                                 "TP.Orders Code 2" := GrSetup."TP/Def. Task No. unprod.";
+                                 "TP.Orders Code 3" := GrSetup."TP/Def. Dimension 1 unprod.";
+                                 "TP.Orders Code 4" := GrSetup."TP/Def. Dimension 2 unprod.";
+                                 "TP.Orders Code 5" := GrSetup."TP/Def. Dimension 3 unprod.";
+                                 "TP.Orders Code 6" := GrSetup."TP/Def. Dimension 4 unprod.";
+                               END;
+                             END;
+                             IF GrSetup2."TP/Def. Order No. Dummy" <> '' THEN BEGIN
+                               IF "TP.Orders Code 1" = GrSetup2."TP/Def. Order No. Dummy" THEN BEGIN
+                                 LbFlag := TRUE;
+                                 "TP.Orders Code 2" := GrSetup2."TP/Def. Task No. Dummy";
+                                 "TP.Orders Code 3" := GrSetup2."TP/Def. Dimension 1 Dummy";
+                                 "TP.Orders Code 4" := GrSetup2."TP/Def. Dimension 2 Dummy";
+                                 "TP.Orders Code 5" := GrSetup2."TP/Def. Dimension 3 Dummy";
+                                 "TP.Orders Code 6" := GrSetup2."TP/Def. Dimension 4 Dummy";
+                               END;
+                             END;
+                             IF GoOrderForm = 2 THEN BEGIN
+                               IF "Order-Option" = "Order-Option"::"End" THEN BEGIN
+                                 FOR LiI := 1 TO 160 DO BEGIN
+                                   IF "TP.Orders Code 1" = 'C' + FORMAT(LiI) THEN BEGIN
+                                     LbFlag := TRUE;
+                                     IF GrSetup."TP/FDC Key Length Task No." > 0 THEN BEGIN
+                                       "TP.Orders Code 2" := 'C' + FORMAT(LiI);
+                                     END;
+                                     IF GrSetup."TP/FDC Key Length Dimension 1" > 0 THEN BEGIN
+                                       "TP.Orders Code 3" := 'C' + FORMAT(LiI);
+                                     END;
+                                     IF GrSetup."TP/FDC Key Length Dimension 2" > 0 THEN BEGIN
+                                       "TP.Orders Code 4" := 'C' + FORMAT(LiI);
+                                     END;
+                                     IF GrSetup."TP/FDC Key Length Dimension 3" > 0 THEN BEGIN
+                                       "TP.Orders Code 5" := 'C' + FORMAT(LiI);
+                                     END;
+                                     IF GrSetup."TP/FDC Key Length Dimension 4" > 0 THEN BEGIN
+                                       "TP.Orders Code 6" := 'C' + FORMAT(LiI);
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             END;
+                             IF NOT LbFlag THEN BEGIN
+                               GrOrder.RESET;
+                               GrOrder.SETRANGE(GrOrder.Status,GrOrder.Status::Released);
+                               GrOrder.SETRANGE(GrOrder."No.","TP.Orders Code 1");
+                               IF NOT GrOrder.FIND('-') THEN BEGIN
+                                 ERROR(TgError003);
+                               END;
+                             END;
+
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                OnLookup=BEGIN
+                           IF GrSetup."TP/FDC Splitting Dept Parallel" THEN BEGIN
+                             GrDepartment.RESET;
+                             GrDepartment.SETRANGE(GrDepartment."Org-Form Type",0);
+                             IF PAGE.RUNMODAL(5056292,GrDepartment) = ACTION::LookupOK THEN BEGIN
+                               "TP.Orders Code 1" := GrDepartment."Org-Form Code";
+                             END;
+                           END;
+
+                           GrOrder.RESET;
+                           GrOrder.SETRANGE(GrOrder.Status,GrOrder.Status::Released);
+                           CLEAR(GfOrder);
+                           GfOrder.SETTABLEVIEW(GrOrder);
+                           IF GrOrder.GET(GrOrder.Status::Released,"TP.Orders Code 1") THEN BEGIN
+                             GfOrder.SETRECORD(GrOrder);
+                           END;
+                           GfOrder.LOOKUPMODE(TRUE);
+                           IF GfOrder.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfOrder.GETRECORD(GrOrder);
+                             "TP.Orders Code 1" := GrOrder."No.";
+                           END;
+
+                           IF xRec."TP.Orders Code 1" <> Rec."TP.Orders Code 1" THEN BEGIN
+                             "TP.Orders Code 2" := '';
+                             "TP.Orders Code 3" := '';
+                             "TP.Orders Code 4" := '';
+                             "TP.Orders Code 5" := '';
+                             "TP.Orders Code 6" := '';
+                           END;
+
+                           LineUpdate(Rec."Integer 1");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 17  ;2   ;Field     ;
+                Name=GIDTASK;
+                CaptionML=[DEU=Arbeitsgang;
+                           ENU=Task];
+                SourceExpr="TP.Orders Code 2";
+                CaptionClass=GtFDCTitle2;
+                Visible=GIDTASKVisible;
+                OnValidate=VAR
+                             LiI@1113500001 : Integer;
+                             LbFlag@1113500002 : Boolean;
+                             LiLineNumber@1113500003 : Integer;
+                           BEGIN
+                             IF xRec."TP.Orders Code 2" <> Rec."TP.Orders Code 2" THEN BEGIN
+                               "TP.Orders Code 3" := '';
+                               "TP.Orders Code 4" := '';
+                               "TP.Orders Code 5" := '';
+                               "TP.Orders Code 6" := '';
+                             END;
+
+                             LbFlag := FALSE;
+                             IF GrSetup2."PE/Reject Order-Matchcode" <> '' THEN BEGIN
+                               IF PADSTR("TP.Orders Code 1",STRLEN(GrSetup2."PE/Reject Order-Matchcode")) =
+                                  GrSetup2."PE/Reject Order-Matchcode" THEN BEGIN
+                                 LbFlag := TRUE;
+                               END;
+                             END;
+                             IF GoOrderForm = 2 THEN BEGIN
+                               IF "Order-Option" = "Order-Option"::"End" THEN BEGIN
+                                 FOR LiI := 1 TO 160 DO BEGIN
+                                   IF "TP.Orders Code 2" = 'C' + FORMAT(LiI) THEN BEGIN
+                                     LbFlag := TRUE;
+                                     IF GrSetup."TP/FDC Key Length Order No." > 0 THEN BEGIN
+                                       "TP.Orders Code 1" := 'C' + FORMAT(LiI);
+                                     END;
+                                     IF GrSetup."TP/FDC Key Length Dimension 1" > 0 THEN BEGIN
+                                       "TP.Orders Code 3" := 'C' + FORMAT(LiI);
+                                     END;
+                                     IF GrSetup."TP/FDC Key Length Dimension 2" > 0 THEN BEGIN
+                                       "TP.Orders Code 4" := 'C' + FORMAT(LiI);
+                                     END;
+                                     IF GrSetup."TP/FDC Key Length Dimension 3" > 0 THEN BEGIN
+                                       "TP.Orders Code 5" := 'C' + FORMAT(LiI);
+                                     END;
+                                     IF GrSetup."TP/FDC Key Length Dimension 4" > 0 THEN BEGIN
+                                       "TP.Orders Code 6" := 'C' + FORMAT(LiI);
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             END;
+                             IF NOT LbFlag THEN BEGIN
+                               IF GrSetup2."CC/ST FDC Item/Line-No" > 0 THEN BEGIN
+                                 GrPOLine.RESET;
+                                 GrPOLine.SETRANGE(GrPOLine.Status,GrPOLine.Status::Released);
+                                 GrPOLine.SETRANGE(GrPOLine."Prod. Order No.","TP.Orders Code 1");
+                                 CASE GrSetup2."CC/ST FDC Item/Line-No" OF
+                                   GrSetup2."CC/ST FDC Item/Line-No"::Item:
+                                     BEGIN
+                                       GrPOLine.SETRANGE(GrPOLine."Item No.","TP.Orders Code 2");
+                                     END;
+                                   GrSetup2."CC/ST FDC Item/Line-No"::"Line-No.":
+                                     BEGIN
+                                       EVALUATE(LiLineNumber,"TP.Orders Code 2");
+                                       GrPOLine.SETRANGE(GrPOLine."Line No.",LiLineNumber);
+                                     END;
+                                 END;
+                                 IF NOT GrPOLine.FIND('-') THEN BEGIN
+                                   ERROR(TgError004);
+                                 END;
+                               END ELSE BEGIN
+                                 GrPORoutLine.RESET;
+                                 GrPORoutLine.SETRANGE(GrPORoutLine.Status,GrPORoutLine.Status::Released);
+                                 GrPORoutLine.SETRANGE(GrPORoutLine."Prod. Order No.","TP.Orders Code 1");
+                                 GrPORoutLine.SETRANGE(GrPORoutLine."Operation No.","TP.Orders Code 2");
+                                 IF NOT GrPORoutLine.FIND('-') THEN BEGIN
+                                   ERROR(TgError005);
+                                 END ELSE BEGIN
+                                   IF GrSetup2."CC/ST FDC Work Center" > 0 THEN BEGIN
+                                     "TP.Orders Code 3" := GrPORoutLine."No.";
+
+                                     IF GrSetup2."CC/ST FDC Run/Setup Time" > 0 THEN BEGIN
+                                       "TP.Orders Code 4" := TgText005;
+                                     END;
+                                   END ELSE BEGIN
+                                     IF GrSetup2."CC/ST FDC Run/Setup Time" > 0 THEN BEGIN
+                                       "TP.Orders Code 3" := TgText005;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             END;
+
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                OnLookup=VAR
+                           LiLine@1140002 : Integer;
+                         BEGIN
+                           IF GrSetup2."CC/ST FDC Item/Line-No" > 0 THEN BEGIN
+                             GrPOLine.RESET;
+                             GrPOLine.SETRANGE(GrPOLine.Status,GrPOLine.Status::Released);
+                             GrPOLine.SETRANGE(GrPOLine."Prod. Order No.","TP.Orders Code 1");
+                             CLEAR(GfPOLine);
+                             GfPOLine.SETTABLEVIEW(GrPOLine);
+                             IF "TP.Orders Code 2" <> '' THEN BEGIN
+                               CASE GrSetup2."CC/ST FDC Item/Line-No" OF
+                                 GrSetup2."CC/ST FDC Item/Line-No"::Item:
+                                   BEGIN
+                                     IF GrPOLine.GET(GrPOLine.Status::Released,"TP.Orders Code 1",GrPOLine."Item No.") THEN BEGIN
+                                       GfPOLine.SETRECORD(GrPOLine);
+                                     END;
+                                   END;
+                                 GrSetup2."CC/ST FDC Item/Line-No"::"Line-No.":
+                                   BEGIN
+                                     EVALUATE(LiLine,"TP.Orders Code 2");
+                                     IF GrPOLine.GET(GrPOLine.Status::Released,"TP.Orders Code 1",LiLine) THEN BEGIN
+                                       GfPOLine.SETRECORD(GrPOLine);
+                                     END;
+                                   END;
+                               END;
+                             END;
+                             GfPOLine.LOOKUPMODE(TRUE);
+                             IF GfPOLine.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfPOLine.GETRECORD(GrPOLine);
+                               CASE GrSetup2."CC/ST FDC Item/Line-No" OF
+                                 GrSetup2."CC/ST FDC Item/Line-No"::Item:
+                                   BEGIN
+                                     "TP.Orders Code 2" := GrPOLine."Item No.";
+                                   END;
+                                 GrSetup2."CC/ST FDC Item/Line-No"::"Line-No.":
+                                   BEGIN
+                                     "TP.Orders Code 2" := FORMAT(GrPOLine."Line No.");
+                                   END;
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             GrPORoutLine.RESET;
+                             GrPORoutLine.SETRANGE(GrPORoutLine.Status,GrPORoutLine.Status::Released);
+                             GrPORoutLine.SETRANGE(GrPORoutLine."Prod. Order No.","TP.Orders Code 1");
+                             CLEAR(GfTask);
+                             GfTask.SETTABLEVIEW(GrPORoutLine);
+                             GfTask.LOOKUPMODE(TRUE);
+                             IF GfTask.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfTask.GETRECORD(GrPORoutLine);
+                               "TP.Orders Code 2" := GrPORoutLine."Operation No.";
+                               IF GrSetup2."CC/ST FDC Work Center" > 0 THEN BEGIN
+                                 "TP.Orders Code 3" := GrPORoutLine."No.";
+
+                                 IF GrSetup2."CC/ST FDC Run/Setup Time" > 0 THEN BEGIN
+                                   "TP.Orders Code 4" := TgText005;
+                                 END;
+                               END ELSE BEGIN
+                                 IF GrSetup2."CC/ST FDC Run/Setup Time" > 0 THEN BEGIN
+                                   "TP.Orders Code 3" := TgText005;
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                           LineUpdate(Rec."Integer 1");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 19  ;2   ;Field     ;
+                Name=GIDDIMENSION1;
+                CaptionML=[DEU=Dimension 1;
+                           ENU=Dimension 1];
+                SourceExpr="TP.Orders Code 3";
+                CaptionClass=GtFDCTitle3;
+                Visible=GIDDIMENSION1Visible;
+                OnValidate=VAR
+                             LiI@1113500001 : Integer;
+                             LbFlag@1113500002 : Boolean;
+                             LiLineNumber@1113500003 : Integer;
+                           BEGIN
+                             IF xRec."TP.Orders Code 3" <> Rec."TP.Orders Code 3" THEN BEGIN
+                               "TP.Orders Code 4" := '';
+                               "TP.Orders Code 5" := '';
+                               "TP.Orders Code 6" := '';
+                             END;
+
+                             IF GrSetup2."CC/ST FDC Item/Line-No" > 0 THEN BEGIN
+                               LbFlag := FALSE;
+                               IF GrSetup2."PE/Reject Order-Matchcode" <> '' THEN BEGIN
+                                 IF PADSTR("TP.Orders Code 1",STRLEN(GrSetup2."PE/Reject Order-Matchcode")) =
+                                    GrSetup2."PE/Reject Order-Matchcode" THEN BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                               END;
+                               IF GoOrderForm = 2 THEN BEGIN
+                                 IF "Order-Option" = "Order-Option"::"End" THEN BEGIN
+                                   FOR LiI := 1 TO 160 DO BEGIN
+                                     IF "TP.Orders Code 3" = 'C' + FORMAT(LiI) THEN BEGIN
+                                       LbFlag := TRUE;
+                                       IF GrSetup."TP/FDC Key Length Order No." > 0 THEN BEGIN
+                                         "TP.Orders Code 1" := 'C' + FORMAT(LiI);
+                                       END;
+                                       IF GrSetup."TP/FDC Key Length Task No." > 0 THEN BEGIN
+                                         "TP.Orders Code 2" := 'C' + FORMAT(LiI);
+                                       END;
+                                       IF GrSetup."TP/FDC Key Length Dimension 2" > 0 THEN BEGIN
+                                         "TP.Orders Code 4" := 'C' + FORMAT(LiI);
+                                       END;
+                                       IF GrSetup."TP/FDC Key Length Dimension 3" > 0 THEN BEGIN
+                                         "TP.Orders Code 5" := 'C' + FORMAT(LiI);
+                                       END;
+                                       IF GrSetup."TP/FDC Key Length Dimension 4" > 0 THEN BEGIN
+                                         "TP.Orders Code 6" := 'C' + FORMAT(LiI);
+                                       END;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                               IF NOT LbFlag THEN BEGIN
+                                 IF "TP.Orders Code 1" <> '' THEN BEGIN
+                                   GrPOLine.RESET;
+                                   GrPOLine.SETRANGE(GrPOLine.Status,GrPOLine.Status::Released);
+                                   GrPOLine.SETRANGE(GrPOLine."Prod. Order No.","TP.Orders Code 1");
+                                   CASE GrSetup2."CC/ST FDC Item/Line-No" OF
+                                     GrSetup2."CC/ST FDC Item/Line-No"::Item:
+                                       BEGIN
+                                         GrPOLine.SETRANGE(GrPOLine."Item No.","TP.Orders Code 2");
+                                       END;
+                                     GrSetup2."CC/ST FDC Item/Line-No"::"Line-No.":
+                                       BEGIN
+                                         EVALUATE(LiLineNumber,"TP.Orders Code 2");
+                                         GrPOLine.SETRANGE(GrPOLine."Line No.",LiLineNumber);
+                                       END;
+                                   END;
+                                   IF GrPOLine.FIND('-') THEN;
+                                 END;
+                                 GrPORoutLine.RESET;
+                                 GrPORoutLine.SETRANGE(GrPORoutLine.Status,GrPORoutLine.Status::Released);
+                                 GrPORoutLine.SETRANGE(GrPORoutLine."Prod. Order No.","TP.Orders Code 1");
+                                 GrPORoutLine.SETRANGE(GrPORoutLine."Routing Reference No.",GrPOLine."Routing Reference No.");
+                                 GrPORoutLine.SETRANGE(GrPORoutLine."Routing No.",GrPOLine."Routing No.");
+                                 GrPORoutLine.SETRANGE(GrPORoutLine."Operation No.","TP.Orders Code 3");
+                                 IF NOT GrPORoutLine.FIND('-') THEN BEGIN
+                                   ERROR(TgError005);
+                                 END ELSE BEGIN
+                                   IF GrSetup2."CC/ST FDC Work Center" > 0 THEN BEGIN
+                                     "TP.Orders Code 4" := GrPORoutLine."No.";
+
+                                     IF GrSetup2."CC/ST FDC Run/Setup Time" > 0 THEN BEGIN
+                                       "TP.Orders Code 5" := TgText005;
+                                     END;
+                                   END ELSE BEGIN
+                                     IF GrSetup2."CC/ST FDC Run/Setup Time" > 0 THEN BEGIN
+                                       "TP.Orders Code 4" := TgText005;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             END ELSE BEGIN
+                               IF NOT GrWorkCtr.GET("TP.Orders Code 3") THEN BEGIN
+                                 IF NOT GrMachineCtr.GET("TP.Orders Code 3") THEN BEGIN
+                                   ERROR(TgError008);
+                                 END;
+                               END;
+                             END;
+
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                OnLookup=VAR
+                           LiLineNumber@1113500002 : Integer;
+                         BEGIN
+                           IF GrSetup2."CC/ST FDC Item/Line-No" > 0 THEN BEGIN
+                             IF "TP.Orders Code 1" <> '' THEN BEGIN
+                               GrPOLine.RESET;
+                               GrPOLine.SETRANGE(GrPOLine.Status,GrPOLine.Status::Released);
+                               GrPOLine.SETRANGE(GrPOLine."Prod. Order No.","TP.Orders Code 1");
+                               CASE GrSetup2."CC/ST FDC Item/Line-No" OF
+                                 GrSetup2."CC/ST FDC Item/Line-No"::Item:
+                                   BEGIN
+                                     GrPOLine.SETRANGE(GrPOLine."Item No.","TP.Orders Code 2");
+                                   END;
+                                 GrSetup2."CC/ST FDC Item/Line-No"::"Line-No.":
+                                   BEGIN
+                                     EVALUATE(LiLineNumber,"TP.Orders Code 2");
+                                     GrPOLine.SETRANGE(GrPOLine."Line No.",LiLineNumber);
+                                   END;
+                               END;
+                               IF GrPOLine.FIND('-') THEN;
+                             END;
+                             GrPORoutLine.RESET;
+                             GrPORoutLine.SETRANGE(GrPORoutLine.Status,GrPORoutLine.Status::Released);
+                             GrPORoutLine.SETRANGE(GrPORoutLine."Prod. Order No.","TP.Orders Code 1");
+                             GrPORoutLine.SETRANGE(GrPORoutLine."Routing Reference No.",GrPOLine."Routing Reference No.");
+                             GrPORoutLine.SETRANGE(GrPORoutLine."Routing No.",GrPOLine."Routing No.");
+                             CLEAR(GfTask);
+                             GfTask.SETTABLEVIEW(GrPORoutLine);
+                             IF GrPORoutLine.GET(GrPORoutLine.Status::Released,"TP.Orders Code 1",GrPOLine."Routing Reference No.",GrPOLine."Routing No.",
+                                                   "TP.Orders Code 3") THEN BEGIN
+                               GfTask.SETRECORD(GrPORoutLine);
+                             END;
+                             GfTask.LOOKUPMODE(TRUE);
+                             IF GfTask.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfTask.GETRECORD(GrPORoutLine);
+                               "TP.Orders Code 3" := GrPORoutLine."Operation No.";
+                               IF GrSetup2."CC/ST FDC Work Center" > 0 THEN BEGIN
+                                 "TP.Orders Code 4" := GrPORoutLine."No.";
+
+                                 IF GrSetup2."CC/ST FDC Run/Setup Time" > 0 THEN BEGIN
+                                   "TP.Orders Code 5" := TgText005;
+                                 END;
+                               END ELSE BEGIN
+                                 IF GrSetup2."CC/ST FDC Run/Setup Time" > 0 THEN BEGIN
+                                   "TP.Orders Code 4" := TgText005;
+                                 END;
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF GrSetup2."CC/ST FDC Work Center" = GrSetup2."CC/ST FDC Work Center"::"Work Center" THEN BEGIN
+                               GrWorkCtr.RESET;
+                               CLEAR(GfWorkCtr);
+                               GfWorkCtr.SETTABLEVIEW(GrWorkCtr);
+                               GfWorkCtr.LOOKUPMODE(TRUE);
+                               IF GfWorkCtr.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                 GfWorkCtr.GETRECORD(GrWorkCtr);
+                                 "TP.Orders Code 3" := GrWorkCtr."No.";
+                               END;
+                             END;
+
+                             IF GrSetup2."CC/ST FDC Work Center" = GrSetup2."CC/ST FDC Work Center"::"Machine Center" THEN BEGIN
+                               GrMachineCtr.RESET;
+                               CLEAR(GfMachineCtr);
+                               GfMachineCtr.SETTABLEVIEW(GrMachineCtr);
+                               GfMachineCtr.LOOKUPMODE(TRUE);
+                               IF GfMachineCtr.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                 GfMachineCtr.GETRECORD(GrMachineCtr);
+                                 "TP.Orders Code 3" := GrMachineCtr."No.";
+                               END;
+                             END;
+                           END;
+
+                           LineUpdate(Rec."Integer 1");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 21  ;2   ;Field     ;
+                Name=GIDDIMENSION2;
+                CaptionML=[DEU=Dimension 2;
+                           ENU=Dimension 2];
+                SourceExpr="TP.Orders Code 4";
+                CaptionClass=GtFDCTitle4;
+                Visible=GIDDIMENSION2Visible;
+                OnValidate=BEGIN
+                             IF xRec."TP.Orders Code 4" <> Rec."TP.Orders Code 4" THEN BEGIN
+                               "TP.Orders Code 5" := '';
+                               "TP.Orders Code 6" := '';
+                             END;
+
+                             IF GrSetup2."CC/ST FDC Item/Line-No" > 0 THEN BEGIN
+                               IF GrSetup2."CC/ST FDC Work Center" > 0 THEN BEGIN
+                                 IF NOT GrWorkCtr.GET("TP.Orders Code 4") THEN BEGIN
+                                   IF NOT GrMachineCtr.GET("TP.Orders Code 4") THEN BEGIN
+                                     ERROR(TgError008);
+                                   END;
+                                 END;
+                               END;
+                             END;
+
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                OnLookup=BEGIN
+                           IF GrSetup2."CC/ST FDC Item/Line-No" > 0 THEN BEGIN
+                             IF GrSetup2."CC/ST FDC Work Center" > 0 THEN BEGIN
+                               IF GrSetup2."CC/ST FDC Work Center" = GrSetup2."CC/ST FDC Work Center"::"Work Center" THEN BEGIN
+                                 GrWorkCtr.RESET;
+                                 CLEAR(GfWorkCtr);
+                                 GfWorkCtr.SETTABLEVIEW(GrWorkCtr);
+                                 GfWorkCtr.LOOKUPMODE(TRUE);
+                                 IF GfWorkCtr.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   GfWorkCtr.GETRECORD(GrWorkCtr);
+                                   "TP.Orders Code 4" := GrWorkCtr."No.";
+                                 END;
+                               END;
+
+                               IF GrSetup2."CC/ST FDC Work Center" = GrSetup2."CC/ST FDC Work Center"::"Machine Center" THEN BEGIN
+                                 GrMachineCtr.RESET;
+                                 CLEAR(GfMachineCtr);
+                                 GfMachineCtr.SETTABLEVIEW(GrMachineCtr);
+                                 GfMachineCtr.LOOKUPMODE(TRUE);
+                                 IF GfMachineCtr.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   GfMachineCtr.GETRECORD(GrMachineCtr);
+                                   "TP.Orders Code 4" := GrMachineCtr."No.";
+                                 END;
+                               END;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 23  ;2   ;Field     ;
+                Name=GIDDIMENSION3;
+                CaptionML=[DEU=Dimension 3;
+                           ENU=Dimension 3];
+                SourceExpr="TP.Orders Code 5";
+                CaptionClass=GtFDCTitle5;
+                Visible=GIDDIMENSION3Visible;
+                OnValidate=BEGIN
+                             IF xRec."TP.Orders Code 5" <> Rec."TP.Orders Code 5" THEN BEGIN
+                               "TP.Orders Code 6" := '';
+                             END;
+
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 25  ;2   ;Field     ;
+                Name=GIDDIMENSION4;
+                CaptionML=[DEU=Dimension 4;
+                           ENU=Dimension 4];
+                SourceExpr="TP.Orders Code 6";
+                CaptionClass=GtFDCTitle6;
+                Visible=GIDDIMENSION4Visible;
+                OnValidate=BEGIN
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 31  ;2   ;Field     ;
+                Name=GIDERR;
+                CaptionML=[DEU=Fehler;
+                           ENU=Error];
+                SourceExpr="Boolean 2";
+                Visible=GIDERRVisible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 41  ;2   ;Field     ;
+                Name=GIDQUANTITY;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                BlankZero=Yes;
+                SourceExpr="Decimal 2";
+                Visible=GIDQUANTITYVisible;
+                OnValidate=BEGIN
+                             IF Rec."Decimal 2" > 0 THEN BEGIN
+                               IF Rec."Clocking 1" = 0T THEN BEGIN
+                                 Rec."Clocking 1" := GzmInpClocOrdSplit[1];
+                                 Rec."Reference 1" := GcmInpBezOrdSplit[1];
+                               END;
+                             END;
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 43  ;2   ;Field     ;
+                Name=GIDSCRAP;
+                CaptionML=[DEU=Ausschuss;
+                           ENU=Scrap];
+                BlankZero=Yes;
+                SourceExpr="Decimal 3";
+                Visible=GIDSCRAPVisible;
+                OnValidate=BEGIN
+                             IF Rec."Decimal 3" > 0 THEN BEGIN
+                               IF Rec."Clocking 1" = 0T THEN BEGIN
+                                 Rec."Clocking 1" := GzmInpClocOrdSplit[1];
+                                 Rec."Reference 1" := GcmInpBezOrdSplit[1];
+                               END;
+                             END;
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 47  ;2   ;Field     ;
+                Name=GIDSCRAPCODE;
+                CaptionML=[DEU=Ausschuss Code;
+                           ENU=Scrap Code];
+                SourceExpr="Code 9";
+                Visible=GIDSCRAPCODEVisible;
+                OnValidate=BEGIN
+                             IF Rec."Code 9" <> '' THEN BEGIN
+                               IF Rec."Clocking 1" = 0T THEN BEGIN
+                                 Rec."Clocking 1" := GzmInpClocOrdSplit[1];
+                                 Rec."Reference 1" := GcmInpBezOrdSplit[1];
+                               END;
+                               GrTimeAcc.RESET;
+                               GrTimeAcc.SETRANGE(GrTimeAcc."FDC-Reference Scrap Code",Rec."Code 9");
+                               IF NOT GrTimeAcc.FIND('-') THEN BEGIN
+                                 Rec."Code 9" := '';
+                                 MESSAGE(TgError006);
+                               END;
+                             END;
+
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETFILTER(GrTimeAcc."FDC-Reference Scrap Code",'<>%1','');
+                           CLEAR(GfTimeAcc);
+                           GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+                           GfTimeAcc.LOOKUPMODE(TRUE);
+                           IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfTimeAcc.GETRECORD(GrTimeAcc);
+                             Rec."Code 9" := GrTimeAcc."FDC-Reference Scrap Code";
+                           END;
+
+                           LineUpdate(Rec."Integer 1");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 53  ;2   ;Field     ;
+                Name=GIDFINISHED;
+                CaptionML=[DEU=Beendet;
+                           ENU=Completed];
+                SourceExpr="Code 10";
+                Visible=GIDFINISHEDVisible;
+                OnValidate=BEGIN
+                             IF Rec."Code 10" <> '' THEN BEGIN
+                               IF (Rec."Code 10" <> TgText002) AND (Rec."Code 10" <> TgText003) THEN BEGIN
+                                 Rec."Code 10" := '';
+                                 ERROR(TgError001);
+                               END;
+                               IF Rec."Clocking 1" = 0T THEN BEGIN
+                                 Rec."Clocking 1" := GzmInpClocOrdSplit[1];
+                                 Rec."Reference 1" := GcmInpBezOrdSplit[1];
+                               END;
+                             END;
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 37  ;2   ;Field     ;
+                Name=GIDSERIAL;
+                CaptionML=[DEU=Seriennummer;
+                           ENU=Serial-No.];
+                SourceExpr="Code 7";
+                Visible=GIDSERIALVisible;
+                OnValidate=BEGIN
+                             IF Rec."Code 7" <> '' THEN BEGIN
+                               IF Rec."Clocking 1" = 0T THEN BEGIN
+                                 Rec."Clocking 1" := GzmInpClocOrdSplit[1];
+                                 Rec."Reference 1" := GcmInpBezOrdSplit[1];
+                               END;
+                             END;
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 39  ;2   ;Field     ;
+                Name=GIDLOT;
+                CaptionML=[DEU=Chargennummer;
+                           ENU=Lot-No.];
+                SourceExpr="Code 8";
+                Visible=GIDLOTVisible;
+                OnValidate=BEGIN
+                             IF Rec."Code 8" <> '' THEN BEGIN
+                               IF Rec."Clocking 1" = 0T THEN BEGIN
+                                 Rec."Clocking 1" := GzmInpClocOrdSplit[1];
+                                 Rec."Reference 1" := GcmInpBezOrdSplit[1];
+                               END;
+                             END;
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 49  ;2   ;Field     ;
+                Name=GIDSERIALLOTQUANTITY;
+                CaptionML=[DEU=SC Menge;
+                           ENU=SL Quantity];
+                BlankZero=Yes;
+                SourceExpr="Decimal 4";
+                Visible=GIDSERIALLOTQUANTITYVisible;
+                OnValidate=BEGIN
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 13  ;2   ;Field     ;
+                Name=GIDTIMEACC;
+                CaptionML=[DEU=Zeitkonto;
+                           ENU=Time Account];
+                SourceExpr="TP.Time Account";
+                Visible=GIDTIMEACCVisible;
+                OnValidate=BEGIN
+                             IF GrTimeAcc.GET(Rec."TP.Time Account") THEN BEGIN
+                               IF NOT GrTimeAcc."FDC/Dept. Progwork protected" THEN BEGIN
+                                 ERROR(TgError002);
+                               END;
+                             END;
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 29  ;2   ;Field     ;
+                CaptionML=[DEU=L”schen;
+                           ENU=Delete];
+                SourceExpr="Boolean 1";
+                OnValidate=BEGIN
+                             LineUpdate(Rec."Integer 1");
+                           END;
+
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      GfOrder@1113500000 : Page 99000815;
+      GfPOLine@1113500001 : Page 5406;
+      GfTask@1113500075 : Page 99000817;
+      GfMachineCtr@1113500002 : Page 99000761;
+      GfWorkCtr@1113500003 : Page 99000755;
+      GfTimeAcc@1113500004 : Page 5056321;
+      GrOrder@1113500005 : Record 5405;
+      GrPOLine@1113500006 : Record 5406;
+      GrPORoutLine@1113500074 : Record 5409;
+      GrMachineCtr@1113500007 : Record 99000758;
+      GrWorkCtr@1113500008 : Record 99000754;
+      GuStdServices@1113500009 : Codeunit 5056250;
+      GuExpServices@1113500010 : Codeunit 5056251;
+      GrSetup@1113500011 : Record 5056250;
+      GrSetup2@1113500012 : Record 5056318;
+      GrDepartment@1113500013 : Record 5056316;
+      GrTimeAcc@1113500014 : Record 5056290;
+      GtTitle@1113500015 : Text[80];
+      GtFDCTitle1@1113500016 : Text[30];
+      GtFDCTitle2@1113500017 : Text[30];
+      GtFDCTitle3@1113500018 : Text[30];
+      GtFDCTitle4@1113500019 : Text[30];
+      GtFDCTitle5@1113500020 : Text[30];
+      GtFDCTitle6@1113500021 : Text[30];
+      GoOrderForm@1113500022 : 'Seriell,Parallel,Sammel,Alle,Menge,Ausschuss,Beendet,Zeitkonto';
+      GcUserID@1113500023 : Code[50];
+      GcEmplNo@1113500024 : Code[20];
+      GdDayDat@1113500025 : Date;
+      GcOrd@1113500026 : Code[20];
+      GcTask@1113500027 : Code[20];
+      GcDim1@1113500028 : Code[20];
+      GcDim2@1113500029 : Code[20];
+      GcDim3@1113500030 : Code[20];
+      GcDim4@1113500031 : Code[20];
+      GomInpOptSplit@1113500032 : ARRAY [160] OF 'Beginn,Ende';
+      GzmInpClocOrdSplit@1113500033 : ARRAY [160] OF Time;
+      GcmInpBezOrdSplit@1113500034 : ARRAY [160] OF Code[1];
+      GcmInpOrdSplit@1113500035 : ARRAY [160] OF Code[20];
+      GcmInpTaskSplit@1113500036 : ARRAY [160] OF Code[20];
+      GcmInpDim1Split@1113500037 : ARRAY [160] OF Code[20];
+      GcmInpDim2Split@1113500038 : ARRAY [160] OF Code[20];
+      GcmInpDim3Split@1113500039 : ARRAY [160] OF Code[20];
+      GcmInpDim4Split@1113500040 : ARRAY [160] OF Code[20];
+      GnmInpValOrdSplit@1113500041 : ARRAY [160] OF Decimal;
+      GbmInpDelOrdSplit@1113500042 : ARRAY [160] OF Boolean;
+      GnmInpQuantSplit@1113500043 : ARRAY [160] OF Decimal;
+      GnmInpScrapSplit@1113500044 : ARRAY [160] OF Decimal;
+      GcmInpScrapCodeSplit@1113500045 : ARRAY [160] OF Code[20];
+      GcmInpFinishSplit@1113500046 : ARRAY [160] OF Code[1];
+      GcmInpSerieSplit@1113500047 : ARRAY [160] OF Code[20];
+      GcmInpChargeSplit@1113500048 : ARRAY [160] OF Code[20];
+      GnmInpSerieChargeSplit@1113500049 : ARRAY [160] OF Decimal;
+      GcmInpTimeAccSplit@1113500050 : ARRAY [160] OF Code[10];
+      GcOrdOld@1113500051 : Code[20];
+      GcTaskOld@1113500052 : Code[20];
+      GcDim1Old@1113500053 : Code[20];
+      GcDim2Old@1113500054 : Code[20];
+      GcDim3Old@1113500055 : Code[20];
+      GcDim4Old@1113500056 : Code[20];
+      GomInpOptSplitOld@1113500057 : ARRAY [160] OF 'Beginn,Ende';
+      GzmInpClocOrdSplitOld@1113500058 : ARRAY [160] OF Time;
+      GcmInpBezOrdSplitOld@1113500059 : ARRAY [160] OF Code[1];
+      GcmInpOrdSplitOld@1113500060 : ARRAY [160] OF Code[20];
+      GcmInpTaskSplitOld@1113500061 : ARRAY [160] OF Code[20];
+      GcmInpDim1SplitOld@1113500062 : ARRAY [160] OF Code[20];
+      GcmInpDim2SplitOld@1113500063 : ARRAY [160] OF Code[20];
+      GcmInpDim3SplitOld@1113500064 : ARRAY [160] OF Code[20];
+      GcmInpDim4SplitOld@1113500065 : ARRAY [160] OF Code[20];
+      GnmInpValOrdSplitOld@1113500066 : ARRAY [160] OF Decimal;
+      GbmInpDelOrdSplitOld@1113500067 : ARRAY [160] OF Boolean;
+      GzmClocOrig@1113500068 : ARRAY [20,160] OF Time;
+      GcmBezOrig@1113500069 : ARRAY [20,160] OF Code[1];
+      GvBreakObj1@1113500070 : Record 5056306;
+      GvBreakObj2@1113500071 : Record 5056306;
+      GvBreakObj3@1113500072 : Record 5056306;
+      GvBreakObj4@1113500073 : Record 5056306;
+      GbOK@1113500076 : Boolean;
+      TgField001@1113500077 : TextConst 'DEU=Auftrag;ENU=Order';
+      TgField002@1113500078 : TextConst 'DEU=Arbeitsgang;ENU=Task';
+      TgField003@1113500079 : TextConst 'DEU=Dimension 1;ENU=Dimension 1';
+      TgField004@1113500080 : TextConst 'DEU=Dimension 2;ENU=Dimension 2';
+      TgField005@1113500081 : TextConst 'DEU=Dimension 3;ENU=Dimension 3';
+      TgField006@1113500082 : TextConst 'DEU=Dimension 4;ENU=Dimension 4';
+      TgText001@1113500083 : TextConst 'DEU=Der aktuelle Datensatz wurde bearbeitet - M”chten Sie ohne zu speichern fortfahren?;ENU=The current record has been modified - do you want to go on without saving?';
+      TgText002@1113500084 : TextConst 'DEU=B;ENU=F';
+      TgText003@1113500085 : TextConst 'DEU=U;ENU=I';
+      TgText004@1113500086 : TextConst 'DEU=Wollen Sie alle Daten l”schen?;ENU=Do you want to delete all data?';
+      TgText005@1113500087 : TextConst 'DEU=P;ENU=R';
+      TgError001@1113500088 : TextConst 'DEU=Eingabe Beendet ungltig;ENU=Entry Finished not correct';
+      TgError002@1113500089 : TextConst 'DEU="Auftragsbezogenes Zeitkonto nicht zur Bewertung vorgesehen ";ENU=Order-related time account not provided for evaluation';
+      TgError003@1113500090 : TextConst 'DEU=Auftrag ungltig;ENU=Order not correct';
+      TgError004@1113500091 : TextConst 'DEU=Artikel ungltig;ENU=Item invalid';
+      TgError005@1113500092 : TextConst 'DEU=Arbeitsgang ungltig;ENU=Task invalid';
+      TgError006@1113500093 : TextConst 'DEU=Ausschuss Code ungltig;ENU=Scrap Code invalid';
+      TgError007@1113500094 : TextConst 'DEU=Kostenstelle ungltig;ENU=Department invalid';
+      TgError008@1113500095 : TextConst 'DEU=Arbeitsplatz ungltig;ENU=Work Center not correct';
+      GIDOPTIONVisible@1113500096 : Boolean INDATASET;
+      GIDHOURSVisible@1113500097 : Boolean INDATASET;
+      GIDORDERVisible@1113500098 : Boolean INDATASET;
+      GIDTASKVisible@1113500099 : Boolean INDATASET;
+      GIDDIMENSION1Visible@1113500100 : Boolean INDATASET;
+      GIDDIMENSION2Visible@1113500101 : Boolean INDATASET;
+      GIDDIMENSION3Visible@1113500102 : Boolean INDATASET;
+      GIDDIMENSION4Visible@1113500103 : Boolean INDATASET;
+      GIDQUANTITYVisible@1113500104 : Boolean INDATASET;
+      GIDSCRAPVisible@1113500105 : Boolean INDATASET;
+      GIDSCRAPCODEVisible@1113500106 : Boolean INDATASET;
+      GIDFINISHEDVisible@1113500107 : Boolean INDATASET;
+      GIDSERIALVisible@1113500108 : Boolean INDATASET;
+      GIDLOTVisible@1113500109 : Boolean INDATASET;
+      GIDSERIALLOTQUANTITYVisible@1113500110 : Boolean INDATASET;
+      GIDTIMEACCVisible@1113500111 : Boolean INDATASET;
+      GIDERRVisible@1113500112 : Boolean INDATASET;
+      GIDOPTIONEditable@1113500113 : Boolean INDATASET;
+      GIDHOURSEditable@1113500114 : Boolean INDATASET;
+      GIDOPTIONEnable@1113500115 : Boolean INDATASET;
+      GIDHOURSEnable@1113500116 : Boolean INDATASET;
+
+    PROCEDURE Title@3(PtTitle@1113500000 : Text[80];PcEmplNo@1113500001 : Code[20];PdDayDat@1113500002 : Date);
+    VAR
+      LiI@1113500003 : Integer;
+      LiJ@1113500004 : Integer;
+    BEGIN
+      GtTitle := PtTitle;
+      GcEmplNo := PcEmplNo;
+      GdDayDat := PdDayDat;
+    END;
+
+    PROCEDURE Def@1(PcOrd@1113500000 : Code[20];PcTask@1113500001 : Code[20];PcDim1@1113500002 : Code[20];PcDim2@1113500003 : Code[20];PcDim3@1113500004 : Code[20];PcDim4@1113500005 : Code[20];PomInpOptSplit@1113500006 : ARRAY [160] OF 'Beginn,Ende';PzmInpClocOrdSplit@1113500007 : ARRAY [160] OF Time;PcmInpBezOrdSplit@1113500008 : ARRAY [160] OF Code[1];PcmInpOrdSplit@1113500009 : ARRAY [160] OF Code[20];PcmInpTaskSplit@1113500010 : ARRAY [160] OF Code[20];PcmInpDim1Split@1113500011 : ARRAY [160] OF Code[20];PcmInpDim2Split@1113500012 : ARRAY [160] OF Code[20];PcmInpDim3Split@1113500013 : ARRAY [160] OF Code[20];PcmInpDim4Split@1113500014 : ARRAY [160] OF Code[20];PnmInpValOrdSplit@1113500015 : ARRAY [160] OF Decimal;PbmInpDelOrdSplit@1113500016 : ARRAY [160] OF Boolean;PzmClocOrig@1113500017 : ARRAY [20,160] OF Time;PcmBezOrig@1113500018 : ARRAY [20,160] OF Code[1]);
+    VAR
+      LiI@1113500019 : Integer;
+      LiJ@1113500020 : Integer;
+    BEGIN
+      GcOrd := PcOrd;
+      GcTask := PcTask;
+      GcDim1 := PcDim1;
+      GcDim2 := PcDim2;
+      GcDim3 := PcDim3;
+      GcDim4 := PcDim4;
+      FOR LiI := 1 TO 160 DO BEGIN
+        GomInpOptSplit[LiI] := PomInpOptSplit[LiI];
+        GzmInpClocOrdSplit[LiI] := PzmInpClocOrdSplit[LiI];
+        GcmInpBezOrdSplit[LiI] := PcmInpBezOrdSplit[LiI];
+        GcmInpOrdSplit[LiI] := PcmInpOrdSplit[LiI];
+        GcmInpTaskSplit[LiI] := PcmInpTaskSplit[LiI];
+        GcmInpDim1Split[LiI] := PcmInpDim1Split[LiI];
+        GcmInpDim2Split[LiI] := PcmInpDim2Split[LiI];
+        GcmInpDim3Split[LiI] := PcmInpDim3Split[LiI];
+        GcmInpDim4Split[LiI] := PcmInpDim4Split[LiI];
+        GnmInpValOrdSplit[LiI] := PnmInpValOrdSplit[LiI];
+        GbmInpDelOrdSplit[LiI] := PbmInpDelOrdSplit[LiI];
+      END;
+      FOR LiI := 1 TO 20 DO BEGIN
+        FOR LiJ := 1 TO 160 DO BEGIN
+          GzmClocOrig[LiI,LiJ] := PzmClocOrig[LiI,LiJ];
+          GcmBezOrig[LiI,LiJ] := PcmBezOrig[LiI,LiJ];
+        END;
+      END;
+      IF GzmInpClocOrdSplit[1] = 0T THEN BEGIN
+        GzmInpClocOrdSplit[1] := GzmClocOrig[1,1];
+      END;
+
+      GcOrdOld := GcOrd;
+      GcTaskOld := GcTask;
+      GcDim1Old := GcDim1;
+      GcDim2Old := GcDim2;
+      GcDim3Old := GcDim3;
+      GcDim4Old := GcDim4;
+      FOR LiI := 1 TO 160 DO BEGIN
+        GomInpOptSplitOld[LiI] := GomInpOptSplit[LiI];
+        GzmInpClocOrdSplitOld[LiI] := GzmInpClocOrdSplit[LiI];
+        GcmInpBezOrdSplitOld[LiI] := GcmInpBezOrdSplit[LiI];
+        GcmInpOrdSplitOld[LiI] := GcmInpOrdSplit[LiI];
+        GcmInpTaskSplitOld[LiI] := GcmInpTaskSplit[LiI];
+        GcmInpDim1SplitOld[LiI] := GcmInpDim1Split[LiI];
+        GcmInpDim2SplitOld[LiI] := GcmInpDim2Split[LiI];
+        GcmInpDim3SplitOld[LiI] := GcmInpDim3Split[LiI];
+        GcmInpDim4SplitOld[LiI] := GcmInpDim4Split[LiI];
+        GnmInpValOrdSplitOld[LiI] := GnmInpValOrdSplit[LiI];
+        GbmInpDelOrdSplitOld[LiI] := GbmInpDelOrdSplit[LiI];
+      END;
+    END;
+
+    PROCEDURE Def1@4(PvBreakObj1@1113500000 : Record 5056306;PvBreakObj2@1113500001 : Record 5056306;PvBreakObj3@1113500002 : Record 5056306;PvBreakObj4@1113500003 : Record 5056306;PoOrderForm@1113500004 : 'Seriell,Parallel,Sammel,Alle,Menge,Ausschuss,Beendet,Zeitkonto';PnmInpQuantSplit@1113500005 : ARRAY [160] OF Decimal;PnmInpScrapSplit@1113500006 : ARRAY [160] OF Decimal;PcmInpScrapCodeSplit@1113500007 : ARRAY [160] OF Code[20];PcmInpFinishSplit@1113500008 : ARRAY [160] OF Code[1];PcmInpSerieSplit@1113500009 : ARRAY [160] OF Code[20];PcmInpChargeSplit@1113500010 : ARRAY [160] OF Code[20];PnmInpSerieChargeSplit@1113500011 : ARRAY [160] OF Decimal;PcmInpTimeAccSplit@1113500012 : ARRAY [160] OF Code[10]);
+    VAR
+      LiI@1113500013 : Integer;
+    BEGIN
+      GvBreakObj1 := PvBreakObj1;
+      GvBreakObj2 := PvBreakObj2;
+      GvBreakObj3 := PvBreakObj3;
+      GvBreakObj4 := PvBreakObj4;
+      GoOrderForm := PoOrderForm;
+      FOR LiI := 1 TO 160 DO BEGIN
+        GnmInpQuantSplit[LiI] := PnmInpQuantSplit[LiI];
+        GnmInpScrapSplit[LiI] := PnmInpScrapSplit[LiI];
+        GcmInpScrapCodeSplit[LiI] := PcmInpScrapCodeSplit[LiI];
+        GcmInpFinishSplit[LiI] := PcmInpFinishSplit[LiI];
+        GcmInpSerieSplit[LiI] := PcmInpSerieSplit[LiI];
+        GcmInpChargeSplit[LiI] := PcmInpChargeSplit[LiI];
+        GnmInpSerieChargeSplit[LiI] := PnmInpSerieChargeSplit[LiI];
+        GcmInpTimeAccSplit[LiI] := PcmInpTimeAccSplit[LiI];
+      END;
+    END;
+
+    PROCEDURE Back@2(VAR BcOrd@1113500000 : Code[20];VAR BcTask@1113500001 : Code[20];VAR BcDim1@1113500002 : Code[20];VAR BcDim2@1113500003 : Code[20];VAR BcDim3@1113500004 : Code[20];VAR BcDim4@1113500005 : Code[20];VAR BomInpOptSplit@1113500006 : ARRAY [160] OF 'Beginn,Ende';VAR BzmInpClocOrdSplit@1113500007 : ARRAY [160] OF Time;VAR BcmInpBezOrdSplit@1113500008 : ARRAY [160] OF Code[1];VAR BcmInpOrdSplit@1113500009 : ARRAY [160] OF Code[20];VAR BcmInpTaskSplit@1113500010 : ARRAY [160] OF Code[20];VAR BcmInpDim1Split@1113500011 : ARRAY [160] OF Code[20];VAR BcmInpDim2Split@1113500012 : ARRAY [160] OF Code[20];VAR BcmInpDim3Split@1113500013 : ARRAY [160] OF Code[20];VAR BcmInpDim4Split@1113500014 : ARRAY [160] OF Code[20];VAR BnmInpValOrdSplit@1113500015 : ARRAY [160] OF Decimal;VAR BbmInpDelOrdSplit@1113500016 : ARRAY [160] OF Boolean;VAR BzmClocOrig@1113500017 : ARRAY [20,160] OF Time;VAR BcmBezOrig@1113500018 : ARRAY [20,160] OF Code[1]);
+    VAR
+      LiI@1113500019 : Integer;
+      LiJ@1113500020 : Integer;
+    BEGIN
+      BcOrd := GcOrd;
+      BcTask := GcTask;
+      BcDim1 := GcDim1;
+      BcDim2 := GcDim2;
+      BcDim3 := GcDim3;
+      BcDim4 := GcDim4;
+      FOR LiI := 1 TO 160 DO BEGIN
+        BomInpOptSplit[LiI] := GomInpOptSplit[LiI];
+        BzmInpClocOrdSplit[LiI] := GzmInpClocOrdSplit[LiI];
+        BcmInpBezOrdSplit[LiI] := GcmInpBezOrdSplit[LiI];
+        BcmInpOrdSplit[LiI] := GcmInpOrdSplit[LiI];
+        BcmInpTaskSplit[LiI] := GcmInpTaskSplit[LiI];
+        BcmInpDim1Split[LiI] := GcmInpDim1Split[LiI];
+        BcmInpDim2Split[LiI] := GcmInpDim2Split[LiI];
+        BcmInpDim3Split[LiI] := GcmInpDim3Split[LiI];
+        BcmInpDim4Split[LiI] := GcmInpDim4Split[LiI];
+        BnmInpValOrdSplit[LiI] := GnmInpValOrdSplit[LiI];
+        BbmInpDelOrdSplit[LiI] := GbmInpDelOrdSplit[LiI];
+      END;
+      FOR LiI := 1 TO 20 DO BEGIN
+        FOR LiJ := 1 TO 160 DO BEGIN
+          BzmClocOrig[LiI,LiJ] := GzmClocOrig[LiI,LiJ];
+          BcmBezOrig[LiI,LiJ] := GcmBezOrig[LiI,LiJ];
+        END;
+      END;
+    END;
+
+    PROCEDURE Back1@9(VAR BnmInpQuantSplit@1113500000 : ARRAY [160] OF Decimal;VAR BnmInpScrapSplit@1113500001 : ARRAY [160] OF Decimal;VAR BcmInpScrapCodeSplit@1113500002 : ARRAY [160] OF Code[20];VAR BcmInpFinishSplit@1113500003 : ARRAY [160] OF Code[1];VAR BcmInpSerieSplit@1113500004 : ARRAY [160] OF Code[20];VAR BcmInpChargeSplit@1113500005 : ARRAY [160] OF Code[20];VAR BnmInpSerieChargeSplit@1113500006 : ARRAY [160] OF Decimal;VAR BcmInpTimeAccSplit@1113500007 : ARRAY [160] OF Code[10]);
+    VAR
+      LiI@1113500008 : Integer;
+    BEGIN
+      FOR LiI := 1 TO 160 DO BEGIN
+        BnmInpQuantSplit[LiI] := GnmInpQuantSplit[LiI];
+        BnmInpScrapSplit[LiI] := GnmInpScrapSplit[LiI];
+        BcmInpScrapCodeSplit[LiI] := GcmInpScrapCodeSplit[LiI];
+        BcmInpFinishSplit[LiI] := GcmInpFinishSplit[LiI];
+        BcmInpSerieSplit[LiI] := GcmInpSerieSplit[LiI];
+        BcmInpChargeSplit[LiI] := GcmInpChargeSplit[LiI];
+        BnmInpSerieChargeSplit[LiI] := GnmInpSerieChargeSplit[LiI];
+        BcmInpTimeAccSplit[LiI] := GcmInpTimeAccSplit[LiI];
+      END;
+    END;
+
+    PROCEDURE PostProposal@5(PiPosition@1113500000 : Integer);
+    VAR
+      LiBreak@1113500001 : Integer;
+      LiTim@1113500002 : Integer;
+      LzClock@1113500003 : Time;
+      LcRef@1113500004 : Code[1];
+    BEGIN
+      IF GrSetup2."TP/Dept.Entry/Order incl.Bre." THEN BEGIN
+        IF (GnmInpValOrdSplit[PiPosition] > 0) AND
+           (GzmInpClocOrdSplit[PiPosition] <> 0T) AND (PiPosition < 160) THEN BEGIN
+          LiTim := GuStdServices.TvTimeAbs(GzmInpClocOrdSplit[PiPosition],GcmInpBezOrdSplit[PiPosition]) +
+            ROUND((GnmInpValOrdSplit[PiPosition] * 60),1);
+          LiBreak := 0;
+          LzClock := GuStdServices.TvAbsTime(LiTim);
+          LcRef := GuStdServices.TvAbsRef(LiTim);
+          IF (GvBreakObj1."Break Begin Clocking" <> 0T) AND (GvBreakObj1."Break End Clocking" <> 0T) AND
+             (GvBreakObj1."Break Minutes" > 0) THEN BEGIN
+            IF GuStdServices.TvTimeDiff(GzmInpClocOrdSplit[PiPosition],GcmInpBezOrdSplit[PiPosition],
+               GvBreakObj1."Break End Clocking",GvBreakObj1."Break End Reference") <> 0 THEN BEGIN
+              IF (GuStdServices.TvTimeInner(LzClock,LcRef,
+                 GvBreakObj1."Break Begin Clocking",GvBreakObj1."Break Begin Reference",
+                 GvBreakObj1."Break End Clocking",GvBreakObj1."Break End Reference")) OR
+                 (GuStdServices.TvTimeInner(GvBreakObj1."Break Begin Clocking",GvBreakObj1."Break Begin Reference",
+                 GzmInpClocOrdSplit[PiPosition],GcmInpBezOrdSplit[PiPosition],LzClock,LcRef)) OR
+                 (GuStdServices.TvTimeInner(GvBreakObj1."Break End Clocking",GvBreakObj1."Break End Reference",
+                 GzmInpClocOrdSplit[PiPosition],GcmInpBezOrdSplit[PiPosition],LzClock,LcRef)) THEN BEGIN
+                LiBreak := LiBreak + GvBreakObj1."Break Minutes";
+              END;
+            END;
+          END;
+          IF (GvBreakObj2."Break Begin Clocking" <> 0T) AND (GvBreakObj2."Break End Clocking" <> 0T) AND
+             (GvBreakObj2."Break Minutes" > 0) THEN BEGIN
+            IF GuStdServices.TvTimeDiff(GzmInpClocOrdSplit[PiPosition],GcmInpBezOrdSplit[PiPosition],
+               GvBreakObj2."Break End Clocking",GvBreakObj2."Break End Reference") <> 0 THEN BEGIN
+              IF (GuStdServices.TvTimeInner(LzClock,LcRef,
+                 GvBreakObj2."Break Begin Clocking",GvBreakObj2."Break Begin Reference",
+                 GvBreakObj2."Break End Clocking",GvBreakObj2."Break End Reference")) OR
+                 (GuStdServices.TvTimeInner(GvBreakObj2."Break Begin Clocking",GvBreakObj2."Break Begin Reference",
+                 GzmInpClocOrdSplit[PiPosition],GcmInpBezOrdSplit[PiPosition],LzClock,LcRef)) OR
+                 (GuStdServices.TvTimeInner(GvBreakObj2."Break End Clocking",GvBreakObj2."Break End Reference",
+                 GzmInpClocOrdSplit[PiPosition],GcmInpBezOrdSplit[PiPosition],LzClock,LcRef)) THEN BEGIN
+                LiBreak := LiBreak + GvBreakObj2."Break Minutes";
+              END;
+            END;
+          END;
+          IF (GvBreakObj3."Break Begin Clocking" <> 0T) AND (GvBreakObj3."Break End Clocking" <> 0T) AND
+             (GvBreakObj3."Break Minutes" > 0) THEN BEGIN
+            IF GuStdServices.TvTimeDiff(GzmInpClocOrdSplit[PiPosition],GcmInpBezOrdSplit[PiPosition],
+               GvBreakObj3."Break End Clocking",GvBreakObj3."Break End Reference") <> 0 THEN BEGIN
+              IF (GuStdServices.TvTimeInner(LzClock,LcRef,
+                 GvBreakObj3."Break Begin Clocking",GvBreakObj3."Break Begin Reference",
+                 GvBreakObj3."Break End Clocking",GvBreakObj3."Break End Reference")) OR
+                 (GuStdServices.TvTimeInner(GvBreakObj3."Break Begin Clocking",GvBreakObj3."Break Begin Reference",
+                 GzmInpClocOrdSplit[PiPosition],GcmInpBezOrdSplit[PiPosition],LzClock,LcRef)) OR
+                 (GuStdServices.TvTimeInner(GvBreakObj3."Break End Clocking",GvBreakObj3."Break End Reference",
+                 GzmInpClocOrdSplit[PiPosition],GcmInpBezOrdSplit[PiPosition],LzClock,LcRef)) THEN BEGIN
+                LiBreak := LiBreak + GvBreakObj3."Break Minutes";
+              END;
+            END;
+          END;
+          IF (GvBreakObj4."Break Begin Clocking" <> 0T) AND (GvBreakObj4."Break End Clocking" <> 0T) AND
+             (GvBreakObj4."Break Minutes" > 0) THEN BEGIN
+            IF GuStdServices.TvTimeDiff(GzmInpClocOrdSplit[PiPosition],GcmInpBezOrdSplit[PiPosition],
+               GvBreakObj4."Break End Clocking",GvBreakObj4."Break End Reference") <> 0 THEN BEGIN
+              IF (GuStdServices.TvTimeInner(LzClock,LcRef,
+                 GvBreakObj4."Break Begin Clocking",GvBreakObj4."Break Begin Reference",
+                 GvBreakObj4."Break End Clocking",GvBreakObj4."Break End Reference")) OR
+                 (GuStdServices.TvTimeInner(GvBreakObj4."Break Begin Clocking",GvBreakObj4."Break Begin Reference",
+                 GzmInpClocOrdSplit[PiPosition],GcmInpBezOrdSplit[PiPosition],LzClock,LcRef)) OR
+                 (GuStdServices.TvTimeInner(GvBreakObj4."Break End Clocking",GvBreakObj4."Break End Reference",
+                 GzmInpClocOrdSplit[PiPosition],GcmInpBezOrdSplit[PiPosition],LzClock,LcRef)) THEN BEGIN
+                LiBreak := LiBreak + GvBreakObj4."Break Minutes";
+              END;
+            END;
+          END;
+          LiTim := LiTim + LiBreak;
+          GzmInpClocOrdSplit[PiPosition + 1] := GuStdServices.TvAbsTime(LiTim);
+          GcmInpBezOrdSplit[PiPosition + 1] := GuStdServices.TvAbsRef(LiTim);
+        END;
+      END ELSE BEGIN
+        IF (GnmInpValOrdSplit[PiPosition] > 0) AND
+           (GzmInpClocOrdSplit[PiPosition] <> 0T) AND (PiPosition < 160) THEN BEGIN
+          LiTim := GuStdServices.TvTimeAbs(GzmInpClocOrdSplit[PiPosition],GcmInpBezOrdSplit[PiPosition]);
+          LiTim := LiTim + ROUND((GnmInpValOrdSplit[PiPosition] * 60),1);
+          GzmInpClocOrdSplit[PiPosition + 1] := GuStdServices.TvAbsTime(LiTim);
+          GcmInpBezOrdSplit[PiPosition + 1] := GuStdServices.TvAbsRef(LiTim);
+        END;
+      END;
+      VarRecCreate;
+      Rec.SETRANGE(Rec."Integer 1",PiPosition);
+      Rec.FIND('-');
+      Rec.RESET;
+      Rec.SETCURRENTKEY(Rec."Integer 1");
+      Rec.SETRANGE(Rec."Code 3",GcUserID);
+    END;
+
+    PROCEDURE VarRecCreate@6();
+    VAR
+      LiI@1113500000 : Integer;
+    BEGIN
+      GcUserID := UPPERCASE(USERID);
+      IF GcUserID = '' THEN
+        GcUserID := '4711';
+
+      Rec.RESET;
+      Rec.FILTERGROUP(2);
+      Rec.SETRANGE(Rec."Code 3",GcUserID);
+      DELETEALL;
+      FILTERGROUP(0);
+
+      FOR LiI := 1 TO 160 DO BEGIN
+        Rec.INIT;
+        Rec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(LiI);
+        Rec.INSERT;
+        Rec."Code 3" := GcUserID;
+        Rec."Integer 1" := LiI;
+        Rec."Order-Option" := GomInpOptSplit[LiI];
+        Rec."Clocking 1" := GzmInpClocOrdSplit[LiI];
+        Rec."Reference 1" := GcmInpBezOrdSplit[LiI];
+        Rec."TP.Orders Code 1" := GcmInpOrdSplit[LiI];
+        Rec."TP.Orders Code 2" := GcmInpTaskSplit[LiI];
+        Rec."TP.Orders Code 3" := GcmInpDim1Split[LiI];
+        Rec."TP.Orders Code 4" := GcmInpDim2Split[LiI];
+        Rec."TP.Orders Code 5" := GcmInpDim3Split[LiI];
+        Rec."TP.Orders Code 6" := GcmInpDim4Split[LiI];
+        Rec."Decimal 1" := GnmInpValOrdSplit[LiI];
+        Rec."Boolean 1" := GbmInpDelOrdSplit[LiI];
+        Rec."Decimal 2" := GnmInpQuantSplit[LiI];
+        Rec."Decimal 3" := GnmInpScrapSplit[LiI];
+        Rec."Code 9" := GcmInpScrapCodeSplit[LiI];
+        Rec."Code 10" := GcmInpFinishSplit[LiI];
+        IF GoOrderForm = GoOrderForm::Beendet THEN BEGIN
+          IF Rec."Code 10" = '' THEN BEGIN
+            Rec."Code 10" := TgText002;
+            GcmInpFinishSplit[LiI] := TgText002;
+          END;
+        END;
+        Rec."Code 7" := GcmInpSerieSplit[LiI];
+        Rec."Code 8" := GcmInpChargeSplit[LiI];
+        Rec."Decimal 4" := GnmInpSerieChargeSplit[LiI];
+        Rec."TP.Time Account" := GcmInpTimeAccSplit[LiI];
+        IF GrSetup2."TP/Output FDC-Clocking invalid" THEN BEGIN
+          Rec."Boolean 2" := GuExpServices.FDCErrorCheckTP(
+            GcmInpOrdSplit[LiI],GcmInpTaskSplit[LiI],
+            GcmInpDim1Split[LiI],GcmInpDim2Split[LiI],
+            GcmInpDim3Split[LiI],GcmInpDim4Split[LiI]);
+        END;
+        Rec.MODIFY;
+      END;
+      Rec.RESET;
+      Rec.FILTERGROUP(2);
+      Rec.SETCURRENTKEY(Rec."Integer 1");
+      Rec.SETRANGE(Rec."Code 3",GcUserID);
+      Rec.FIND('-');
+      Rec.FILTERGROUP(0);
+    END;
+
+    PROCEDURE VarRecUpdate@8(PiPosition@1113500000 : Integer);
+    BEGIN
+      Rec.RESET;
+      Rec.SETRANGE(Rec."Code 3",GcUserID);
+      Rec.SETRANGE(Rec."Integer 1",PiPosition);
+      IF Rec.FIND('-') THEN BEGIN
+        Rec."Order-Option" := GomInpOptSplit[PiPosition];
+        Rec."Clocking 1" := GzmInpClocOrdSplit[PiPosition];
+        Rec."Reference 1" := GcmInpBezOrdSplit[PiPosition];
+        Rec."TP.Orders Code 1" := GcmInpOrdSplit[PiPosition];
+        Rec."TP.Orders Code 2" := GcmInpTaskSplit[PiPosition];
+        Rec."TP.Orders Code 3" := GcmInpDim1Split[PiPosition];
+        Rec."TP.Orders Code 4" := GcmInpDim2Split[PiPosition];
+        Rec."TP.Orders Code 5" := GcmInpDim3Split[PiPosition];
+        Rec."TP.Orders Code 6" := GcmInpDim4Split[PiPosition];
+        Rec."Decimal 1" := GnmInpValOrdSplit[PiPosition];
+        Rec."Boolean 1" := GbmInpDelOrdSplit[PiPosition];
+        Rec."Decimal 2" := GnmInpQuantSplit[PiPosition];
+        Rec."Decimal 3" := GnmInpScrapSplit[PiPosition];
+        Rec."Code 9" := GcmInpScrapCodeSplit[PiPosition];
+        Rec."Code 10" := GcmInpFinishSplit[PiPosition];
+        IF GoOrderForm = GoOrderForm::Beendet THEN BEGIN
+          IF Rec."Code 10" = '' THEN BEGIN
+            Rec."Code 10" := TgText002;
+            GcmInpFinishSplit[PiPosition] := TgText002;
+          END;
+        END;
+        Rec."Code 7" := GcmInpSerieSplit[PiPosition];
+        Rec."Code 8" := GcmInpChargeSplit[PiPosition];
+        Rec."Decimal 4" := GnmInpSerieChargeSplit[PiPosition];
+        Rec."TP.Time Account" := GcmInpTimeAccSplit[PiPosition];
+        IF GrSetup2."TP/Output FDC-Clocking invalid" THEN BEGIN
+          Rec."Boolean 2" := GuExpServices.FDCErrorCheckTP(
+            GcmInpOrdSplit[PiPosition],GcmInpTaskSplit[PiPosition],
+            GcmInpDim1Split[PiPosition],GcmInpDim2Split[PiPosition],
+            GcmInpDim3Split[PiPosition],GcmInpDim4Split[PiPosition]);
+        END;
+        Rec.MODIFY;
+      END;
+    END;
+
+    PROCEDURE LineUpdate@7(PiPosition@1113500000 : Integer);
+    BEGIN
+      GomInpOptSplit[PiPosition] := Rec."Order-Option";
+      GzmInpClocOrdSplit[PiPosition] := Rec."Clocking 1";
+      GcmInpBezOrdSplit[PiPosition] := Rec."Reference 1";
+      GcmInpOrdSplit[PiPosition] := Rec."TP.Orders Code 1";
+      GcmInpTaskSplit[PiPosition] := Rec."TP.Orders Code 2";
+      GcmInpDim1Split[PiPosition] := Rec."TP.Orders Code 3";
+      GcmInpDim2Split[PiPosition] := Rec."TP.Orders Code 4";
+      GcmInpDim3Split[PiPosition] := Rec."TP.Orders Code 5";
+      GcmInpDim4Split[PiPosition] := Rec."TP.Orders Code 6";
+      GnmInpValOrdSplit[PiPosition] := Rec."Decimal 1";
+      GbmInpDelOrdSplit[PiPosition] := Rec."Boolean 1";
+      GnmInpQuantSplit[PiPosition] := Rec."Decimal 2";
+      GnmInpScrapSplit[PiPosition] := Rec."Decimal 3";
+      GcmInpScrapCodeSplit[PiPosition] := Rec."Code 9";
+      GcmInpFinishSplit[PiPosition] := Rec."Code 10";
+      GcmInpSerieSplit[PiPosition] := Rec."Code 7";
+      GcmInpChargeSplit[PiPosition] := Rec."Code 8";
+      GnmInpSerieChargeSplit[PiPosition] := Rec."Decimal 4";
+      GcmInpTimeAccSplit[PiPosition] := Rec."TP.Time Account";
+      IF GrSetup2."TP/Output FDC-Clocking invalid" THEN BEGIN
+        Rec."Boolean 2" := GuExpServices.FDCErrorCheckTP(
+          GcmInpOrdSplit[PiPosition],GcmInpTaskSplit[PiPosition],
+          GcmInpDim1Split[PiPosition],GcmInpDim2Split[PiPosition],
+          GcmInpDim3Split[PiPosition],GcmInpDim4Split[PiPosition]);
+        Rec.MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE OKOnPush@1113500096();
+    BEGIN
+      GbOK := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

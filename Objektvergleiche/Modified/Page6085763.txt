@@ -1,0 +1,345 @@
+OBJECT Page 6085763 CDC Get Order Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW17.00.00.5.50,KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Bestellzeilen holen;
+               ENU=Get Order Lines];
+    Description=KVS Editable Yes;
+    SourceTable=Table39;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       "Document No.HideValue" := FALSE;
+                       DocumentNoOnFormat;
+                     END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction = ACTION::LookupOK THEN
+                         LookupOKOnPush;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;  ;ActionContainer;
+                      Name=RelatedInformation;
+                      ActionContainerType=RelatedInformation }
+      { 45      ;1   ;ActionGroup;
+                      Name=Line;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line] }
+      { 46      ;2   ;Action    ;
+                      Name=Show Document;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Beleg zeigen;
+                                 ENU=Show Document];
+                      ToolTipML=[DEU=ôffnet den Beleg, in dem die ausgewÑhlte Zeile vorhanden ist.;
+                                 ENU=Open the document that the selected line exists on.];
+                      Image=View;
+                      OnAction=BEGIN
+                                 PurchHeader.GET("Document Type","Document No.");
+                                 PAGE.RUN(PAGE::"Purchase Order",PurchHeader);
+                               END;
+                                }
+      { 47      ;2   ;Action    ;
+                      Name=Dimensions;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen kînnen, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      RunObject=Page 536;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;;Container;
+                Name=ContentArea;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                Name=Repeater;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                Name=Document No.;
+                ToolTipML=[DEU=Gibt die Nummer des Einkaufsbelegs an.;
+                           ENU=Specifies the number of the purchase document.];
+                Description=KVS Editable False;
+                SourceExpr="Document No.";
+                Editable=FALSE;
+                HideValue="Document No.HideValue";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                Name=Buy-from Vendor No.;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, der die Produkte liefert.;
+                           ENU=Specifies the number of the vendor who delivers the products.];
+                SourceExpr="Buy-from Vendor No.";
+                ImplicitType=Code20 }
+
+    { 6   ;2   ;Field     ;
+                Name=Type;
+                ToolTipML=[DEU=Gibt die Zeilenart an.;
+                           ENU=Specifies the line type.];
+                Description=KVS Editable FALSE;
+                SourceExpr=Type;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 8   ;2   ;Field     ;
+                Name=No.;
+                ToolTipML=[DEU=Gibt die Nummer eines Sachkontos, eines Artikels, eines Zu-/Abschlags oder einer Anlage an, je nach der Auswahl im Feld "Art".;
+                           ENU=Specifies the number of a general ledger account, item, additional cost, or fixed asset, depending on what you selected in the Type field.];
+                Description=KVS Editable FALSE;
+                SourceExpr="No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 10  ;2   ;Field     ;
+                Name=Variant Code;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                Description=KVS Editable FALSE;
+                SourceExpr="Variant Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Vendor Item No.";
+                Editable=FALSE;
+                ImplicitType=Text30 }
+
+    { 12  ;2   ;Field     ;
+                Name=Description;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens des zu kaufenden Produkts an. Um eine nicht transaktionale Textzeile hinzuzufÅgen, fÅllen Sie nur das Feld "Beschreibung" aus.;
+                           ENU=Specifies a description of the entry of the product to be purchased. To add a non-transactional text line, fill in the Description field only.];
+                Description=KVS Editable FALSE;
+                SourceExpr=Description;
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Description 2";
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 29  ;2   ;Field     ;
+                Name=Currency Code;
+                Lookup=No;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den WÑhrungscode der BetrÑge in den Einkaufszeilen an.;
+                           ENU=Specifies the code of the currency of the amounts on the purchase lines.];
+                SourceExpr="Currency Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 14  ;2   ;Field     ;
+                Name=Shortcut Dimension 1 Code;
+                ToolTipML=[DEU=Gibt den Code fÅr Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 16  ;2   ;Field     ;
+                Name=Shortcut Dimension 2 Code;
+                ToolTipML=[DEU=Gibt den Code fÅr Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 18  ;2   ;Field     ;
+                Name=Location Code;
+                ToolTipML=[DEU=Gibt einen Code fÅr den Lagerort an, an dem die Artikel nach dem Wareneingang gelagert werden sollen.;
+                           ENU=Specifies a code for the location where you want the items to be placed when they are received.];
+                SourceExpr="Location Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 24  ;2   ;Field     ;
+                Name=Unit of Measure Code;
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. StÅck oder Stunden). StandardmÑ·ig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefÅgt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                Description=KVS Editable FALSE;
+                SourceExpr="Unit of Measure Code";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 26  ;2   ;Field     ;
+                Name=Unit of Measure;
+                ToolTipML=[DEU=Gibt die Ma·einheit an.;
+                           ENU=Specifies the unit of measure.];
+                SourceExpr="Unit of Measure";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 32  ;2   ;Field     ;
+                Name=Appl.-to Item Entry;
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, auf den dieser Beleg oder diese Buch.-Blattzeile angewendet wird.;
+                           ENU=Specifies the number of the item ledger entry that the document or journal line is applied -to.];
+                SourceExpr="Appl.-to Item Entry";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1160040000;2;Field  ;
+                Name=Outstanding Quantity;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten in der Auftragszeile an, die noch nicht geliefert wurden.;
+                           ENU=Specifies how many units on the order line have not yet been received.];
+                SourceExpr="Outstanding Quantity";
+                ImplicitType=Decimal }
+
+    { 22  ;2   ;Field     ;
+                Name=Quantity;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des in der Zeile angegebenen Artikels an.;
+                           ENU=Specifies the number of units of the item specified on the line.];
+                Description=KVS Editable FALSE;
+                SourceExpr=Quantity;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Actual Quantity";
+                ImplicitType=Decimal }
+
+    { 34  ;2   ;Field     ;
+                Name=Job No.;
+                ToolTipML=[DEU=Gibt die Nummer des zugehîrigen Projekts an.;
+                           ENU=Specifies the number of the related job.];
+                SourceExpr="Job No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 36  ;2   ;Field     ;
+                Name=Prod. Order No.;
+                ToolTipML=[DEU=Gibt die Nummer des zugehîrigen Fertigungsauftrags an.;
+                           ENU=Specifies the number of the related production order.];
+                SourceExpr="Prod. Order No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 38  ;2   ;Field     ;
+                Name=Expected Receipt Date;
+                ToolTipML=[DEU="EnthÑlt das Datum, an dem die Artikel in Ihrem Lager voraussichtlich verfÅgbar sind. Wenn Sie das Feld leer lassen, wird es folgenderma·en berechnet: Geplantes Wareneingangsdatum + Sicherh.-Zuschl. Beschaff.-Zt. + Eingeh. Lagerdurchlaufzeit = Erwartetes Wareneingangsdatum.";
+                           ENU="Specifies the date you expect the items to be available in your warehouse. If you leave the field blank, it will be calculated as follows: Planned Receipt Date + Safety Lead Time + Inbound Warehouse Handling Time = Expected Receipt Date."];
+                SourceExpr="Expected Receipt Date";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 40  ;2   ;Field     ;
+                Name=Quantity Invoiced;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Zeile bereits als fakturiert gebucht wurden.;
+                           ENU=Specifies how many units of the item on the line have been posted as invoiced.];
+                SourceExpr="Quantity Invoiced";
+                ImplicitType=Decimal }
+
+    { 20  ;2   ;Field     ;
+                Name=Qty. Rcd. Not Invoiced;
+                ToolTipML=[DEU=Gibt die Menge des empfangenen Artikels an, der als eingegangen, aber noch nicht als fakturiert, gebucht wurde.;
+                           ENU=Specifies the quantity of the received item that has been posted as received but that has not yet been posted as invoiced.];
+                SourceExpr="Qty. Rcd. Not Invoiced";
+                ImplicitType=Decimal }
+
+    { 1900000007;;Container;
+                Name=FactBoxArea;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Name=RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Name=Notes;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PurchHeader@1001 : Record 38;
+      TempPurchLine@1002 : TEMPORARY Record 39;
+      GetOrders@1003 : Codeunit 6085762;
+      "Document No.HideValue"@19020538 : Boolean INDATASET;
+      "Document No.Emphasize"@19037394 : Boolean INDATASET;
+
+    PROCEDURE SetPurchHeader@1(VAR PurchHeader2@1000 : Record 38);
+    BEGIN
+      PurchHeader.GET(PurchHeader2."Document Type",PurchHeader2."No.");
+    END;
+
+    LOCAL PROCEDURE IsFirstDocLine@2() : Boolean;
+    VAR
+      PurchLine@1000 : Record 39;
+    BEGIN
+      TempPurchLine.RESET;
+      TempPurchLine.COPYFILTERS(Rec);
+      TempPurchLine.SETRANGE("Document Type","Document Type");
+      TempPurchLine.SETRANGE("Document No.","Document No.");
+      IF NOT TempPurchLine.FIND('-') THEN BEGIN
+        PurchLine.COPYFILTERS(Rec);
+        PurchLine.SETRANGE("Document Type","Document Type");
+        PurchLine.SETRANGE("Document No.","Document No.");
+        PurchLine.FIND('-');
+        TempPurchLine := PurchLine;
+        TempPurchLine.INSERT;
+      END;
+      IF "Line No." = TempPurchLine."Line No." THEN
+        EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE LookupOKOnPush@19031339();
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(Rec);
+      GetOrders.SetPurchHeader(PurchHeader);
+      GetOrders.CreateInvLines(Rec);
+    END;
+
+    LOCAL PROCEDURE DocumentNoOnFormat@19001080();
+    BEGIN
+      IF IsFirstDocLine THEN
+        "Document No.Emphasize" := TRUE
+      ELSE
+        "Document No.HideValue" := TRUE;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-22  stw     682          New Field "Acutal Quantity"
+                                           Changed Page Editable = True
+                                           Set Editable = False for some Fields
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSTECHNIK GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS249  2021-05-04 DAKO     200049968    New Fields "Description 2", "Vendor Item No."
+    }
+    END.
+  }
+}
+

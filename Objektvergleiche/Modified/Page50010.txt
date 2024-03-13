@@ -1,0 +1,180 @@
+OBJECT Page 50010 Assigned Attributes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zugeordnete Attribute;
+               ENU=Assigned Attributes];
+    SourceTable=Table50006;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 FILTERGROUP(0);
+                 SETRANGE("Table No.",gTableNo);
+                 SETRANGE(Reference,gReference);
+                 SETRANGE("Sub Reference",gSubReference);
+                 FILTERGROUP(2);
+               END;
+
+    OnNewRecord=BEGIN
+                  "Table No." := gTableNo;
+                  Reference := gReference;
+                  "Sub Reference" := gSubReference;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 60000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 60001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 60004;2  ;Field     ;
+                SourceExpr=Reference;
+                ImplicitType=Code20 }
+
+    { 50000;2  ;Field     ;
+                Name=Name;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=GetName }
+
+    { 60002;2  ;Field     ;
+                SourceExpr=Code;
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Individual Description";
+                ImplicitType=Text50 }
+
+    { 60003;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text30 }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="Description 2";
+                ImplicitType=Text30 }
+
+    { 50002;2  ;Field     ;
+                SourceExpr=Department;
+                ImplicitType=Code10 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Department Name";
+                ImplicitType=Text50 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Department Name 2";
+                ImplicitType=Text50 }
+
+  }
+  CODE
+  {
+    VAR
+      gTableNo@50002 : Integer;
+      gReference@50001 : Code[20];
+      gSubReference@50000 : Integer;
+
+    PROCEDURE SetReference@50001(pTableNo@50002 : Integer;pReference@50001 : Code[20];pSubReference@50000 : Integer);
+    BEGIN
+      gTableNo := pTableNo;
+      gReference := pReference;
+      gSubReference := pSubReference;
+    END;
+
+    LOCAL PROCEDURE GetName@50000() : Text[80];
+    VAR
+      RecRef@50000 : RecordRef;
+      FieldRef@50001 : FieldRef;
+      i@50002 : Integer;
+      NameFieldNo@50003 : Integer;
+      Vendor@50004 : Record 23;
+      Item@50005 : Record 27;
+      AssAtt@50007 : Record 50006;
+      Job@50006 : Record 167;
+    BEGIN
+      // HIS.DAKO++
+      AssAtt.SETRANGE("Table No.",gTableNo);
+      AssAtt.SETRANGE(Reference,gReference);
+      AssAtt.SETRANGE("Sub Reference",gSubReference);
+      IF NOT AssAtt.FINDFIRST THEN
+        EXIT('');
+      // HIS.DAKO--
+
+      // HIS169.DAKO++
+      IF "Table No." = DATABASE::Vendor THEN BEGIN
+        Vendor.GET(Reference);
+
+        RecRef.OPEN(DATABASE::Vendor);
+        RecRef.GET(Vendor.RECORDID);
+
+        NameFieldNo := 0;
+        FOR i := 1 TO RecRef.FIELDCOUNT DO BEGIN
+          FieldRef := RecRef.FIELDINDEX(i);
+          IF FieldRef.NAME = 'Name' THEN
+            NameFieldNo := i;
+        END;
+        IF NameFieldNo <> 0 THEN BEGIN
+          FieldRef := RecRef.FIELD(NameFieldNo);
+          EXIT(FieldRef.VALUE);
+        END;
+      END;
+      IF "Table No." = DATABASE::Item THEN BEGIN
+        Item.GET(Reference);
+
+        RecRef.OPEN(DATABASE::Item);
+        RecRef.GET(Item.RECORDID);
+        NameFieldNo := 0;
+        FOR i := 1 TO RecRef.FIELDCOUNT DO BEGIN
+          FieldRef := RecRef.FIELDINDEX(i);
+          IF FieldRef.NAME = 'Description' THEN
+            NameFieldNo := i;
+        END;
+        IF NameFieldNo <> 0 THEN BEGIN
+          FieldRef := RecRef.FIELD(NameFieldNo);
+          EXIT(FieldRef.VALUE);
+        END;
+      END;
+      IF "Table No." = DATABASE::Job THEN BEGIN
+        Job.GET(Reference);
+
+        RecRef.OPEN(DATABASE::Job);
+        RecRef.GET(Job.RECORDID);
+
+        NameFieldNo := 0;
+        FOR i := 1 TO RecRef.FIELDCOUNT DO BEGIN
+          FieldRef := RecRef.FIELDINDEX(i);
+          IF FieldRef.NAME = 'Description' THEN
+            NameFieldNo := i;
+        END;
+        IF NameFieldNo <> 0 THEN BEGIN
+          FieldRef := RecRef.FIELD(NameFieldNo);
+          EXIT(FieldRef.VALUE);
+        END;
+      END;
+      EXIT('');
+      // HIS169.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS027  2019-11-12  DAKO    100046691/947 New.
+      002 HIS169  2021-01-11  DAKO    200041157    New Function "GetName"
+      003 HIS     2022-07-14  DAKO                 New Fields "Department Name", "Department Name 2"
+    }
+    END.
+  }
+}
+

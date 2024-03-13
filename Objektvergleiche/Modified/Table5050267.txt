@@ -1,0 +1,91 @@
+OBJECT Table 5050267 CRK Permission Group
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.08.22;
+    Time=12:00:00;
+    Version List=CRK13.13.04.03;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               lTEEmployee@1113400001 : Record 5050250;
+               lTEPermGroupMember@1113400000 : Record 5050268;
+             BEGIN
+               lTEEmployee.SETRANGE("Permission Group",Code);
+               IF lTEEmployee.FINDFIRST THEN
+                 ERROR(Text001,lTEEmployee."No.");
+
+               lTEPermGroupMember.SETFILTER(Code,Code);
+               lTEPermGroupMember.DELETEALL;
+             END;
+
+    CaptionML=[DEU=RK-Genehmigungsgruppe;
+               ENU=TE-Permission Group];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;TableRelation="CRK Permission Group";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 11  ;   ;Group Description   ;Text30        ;CaptionML=[DEU=Gruppen Beschreibung;
+                                                              ENU=Group Description] }
+    { 13  ;   ;Distance Without Permission;Decimal;CaptionML=[DEU=Entfernung ohne Genehmigung;
+                                                              ENU=Distance Without Permission] }
+    { 14  ;   ;Days Without Permission;Integer    ;CaptionML=[DEU=Tage ohne Genehmigung;
+                                                              ENU=Days Without Permission] }
+    { 15  ;   ;Costs Without Permission;Decimal   ;CaptionML=[DEU=Kosten ohne Genehmigung;
+                                                              ENU=Costs Without Permission] }
+    { 16  ;   ;Range               ;Option        ;CaptionML=[DEU=Umfang;
+                                                              ENU=Range];
+                                                   OptionCaptionML=[DEU=Alles,Genehmigung Dienstreiseantrag,Sachliche PrÅfung Abrechnung;
+                                                                    ENU=Both,Grant,Proof];
+                                                   OptionString=Both,Grant,Proof;
+                                                   Description=wird nicht mehr verwendet }
+    { 17  ;   ;Permissions         ;Option        ;CaptionML=[DEU=Rechte;
+                                                              ENU=Permissions];
+                                                   OptionCaptionML=[DEU=Ohne EinschrÑnkung,,,Buchen,,,,Kein Buchen;
+                                                                    ENU=Unrestricted,,,Posting,,,,No Posting];
+                                                   OptionString=Unrestricted,,,Posting,,,,No Posting }
+    { 18  ;   ;Authorization       ;Option        ;CaptionML=[DEU=Genehmigung;
+                                                              ENU=Authorization];
+                                                   OptionCaptionML=[DEU=Undefiniert,Stufe 1,Stufe 2,Stufe 3,Stufe 4;
+                                                                    ENU=Undefined,Main,Vice,Human Resources,Trade Union];
+                                                   OptionString=Undefined,Step 1,Step 2,Step 3,Step 4 }
+    { 19  ;   ;Viewing Right       ;Boolean       ;CaptionML=[DEU=Ansichtsberechtigung;
+                                                              ENU=Viewing Right] }
+    { 20  ;   ;Maximum Permission  ;Decimal       ;CaptionML=[DEU=Maximale Genehmigungssumme;
+                                                              ENU=Maximum Permission] }
+    { 30  ;   ;E-Mail              ;Text80        ;ExtendedDatatype=E-Mail;
+                                                   CaptionML=[DEU=E-Mail;
+                                                              ENU=E-Mail];
+                                                   Description=wenn hier gefÅllt => nicht an E-Mail von Genehmiger }
+    { 101 ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;
+                                                              ENU=Last Date Modified];
+                                                   Editable=No }
+    { 102 ;   ;Last Time Modified  ;Time          ;CaptionML=[DEU=Korrigiert Uhrzeit;
+                                                              ENU=Last Time Modified];
+                                                   Editable=No }
+    { 103 ;   ;Modified By         ;Code50        ;CaptionML=[DEU=Korrigiert von;
+                                                              ENU=Modified By];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@1113400002 : TextConst 'DEU=Sie dÅrfen die Genehmigungsgruppe nicht lîschen, da bei Mitarbeiter %1 in Verwendung;ENU=Deletion of this group is not allowed, because of usage at employee %1';
+
+    BEGIN
+    END.
+  }
+}
+

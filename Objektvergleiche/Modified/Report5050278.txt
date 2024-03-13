@@ -1,0 +1,457 @@
+OBJECT Report 5050278 CRK Transfer Employee
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.01.22;
+    Time=12:00:00;
+    Version List=CRK13.13.03.07;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5050281=rim;
+    AccessByPermission=TableData 5050250=I;
+    CaptionML=[DEU=Reisekosten Mitarbeiter Abgleich;
+               ENU=TE-Transfer Employee];
+    ApplicationArea=#All;
+    ProcessingOnly=Yes;
+    OnInitReport=VAR
+                   lNapaIntegrationInstalled@1113400000 : Boolean;
+                   lSelectionText@1113400002 : Text;
+                   lSelection@1113400001 : Integer;
+                 BEGIN
+                   OnNapaIntegrationInstalled(lNapaIntegrationInstalled);
+                   IF lNapaIntegrationInstalled THEN
+                     lSelectionText := AdjustWhatNapaTxt
+                   ELSE
+                     lSelectionText := AdjustWhatTxt;
+                   lSelection := STRMENU(lSelectionText,1,SelectionInstructionTxt);
+
+                   IF lSelection <> 0 THEN BEGIN
+                     ActivityEntry."Entry No." := ActivityEntry.NewActivityEntry(ActivityEntry."Source Type"::Report,5050278,
+                                                  COPYSTR(STRSUBSTNO(AdjustEmployeeTxt,SELECTSTR(lSelection,lSelectionText)),1,MAXSTRLEN(ActivityEntry."Process Description")));
+                     COMMIT();
+                   END;
+
+                   CASE lSelection OF
+                     0: CurrReport.BREAK();
+                     1: FilterAndTransferEmployee();
+                     2: FilterAndTransferVendor();
+                     3: FilterAndTransferResource();
+                     4: FilterAndTransferNAPAEmployee();
+                   END;
+                 END;
+
+    OnPostReport=BEGIN
+                   IF ActivityEntry."Entry No." <> 0 THEN
+                     ActivityEntry.UpdateActivityEntry(ActivityEntry."Entry No.",STRSUBSTNO(FinishMessageTxt,InsEmployee,ChangeEmployee),NoOfRecsProcessed);
+                   MESSAGE(STRSUBSTNO(FinishMessageTxt,InsEmployee,ChangeEmployee));
+                 END;
+
+    UseRequestPage=No;
+    UsageCategory=Administration;
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      FormLetterMaleTxt@1003 : TextConst 'DEU=Sehr geehrter Herr;ENU=Dear Mr.';
+      FormAddressMaleTxt@1004 : TextConst 'DEU=Herr;ENU=Mr.';
+      FormLetterFemaleTxt@1005 : TextConst 'DEU=Sehr geehrte Frau;ENU=Dear Mrs.';
+      FormAddressFemaleTxt@1006 : TextConst 'DEU=Frau;ENU=Mrs.';
+      ActivityEntry@1113400005 : Record 5050281;
+      WindowDialog@1113400000 : Dialog;
+      ProgressTxt@1113400001 : TextConst 'DEU=Mitarbeiter-Nr.  #1##############;ENU=Employee-No.  #1##############';
+      InsEmployee@1113400002 : Integer;
+      ChangeEmployee@1113400003 : Integer;
+      FinishMessageTxt@1113400004 : TextConst 'DEU=%1 Mitarbeiter neu angelegt, %2 Mitarbeiter geÑndert;ENU=%1 Employees inserted, %2 Employees changed';
+      AdjustWhatTxt@1113400009 : TextConst 'DEU=Mitarbeiter,Kreditor,Resource;ENU=Employee,Vendor,Ressource';
+      AdjustWhatNapaTxt@1113400011 : TextConst 'DEU=Mitarbeiter,Kreditor,Resource,Napa Mitarbeiter;ENU=Employee,Vendor,Ressource,Napa Employee';
+      SelectionInstructionTxt@1113400010 : TextConst 'DEU=Aus welcher Quelle mîchten Sie die Mitarbeiter abgleichen?;ENU=From which source would you like to match the employees?';
+      AdjustConfirmationQst@1113400012 : TextConst 'DEU=%1 %2 (von %3) abgleichen?;ENU=Adjust %1 %2 (out of %3)?';
+      ProcessCancelledErr@1113400013 : TextConst 'DEU=Vorgang abgebrochen;ENU=Process cancelled';
+      AdjustEmployeeTxt@1113400007 : TextConst 'DEU=Reisekosten Mitarbeiter abgleichen aus Tabelle "%1";ENU=Adjust travel-expenses employees from table "%1"';
+      NoOfRecsProcessed@1113400006 : Integer;
+
+    LOCAL PROCEDURE CopyDefDimToDefDim@50(DefNo@1113400002 : Code[20];TableNo@1140000 : Integer);
+    VAR
+      FromDefDim@1113400001 : Record 352;
+      ToDefDim@1113400000 : Record 352;
+    BEGIN
+      FromDefDim.SETRANGE("Table ID",TableNo);
+      FromDefDim.SETRANGE("No.",DefNo);
+      IF FromDefDim.FIND('-') THEN
+        REPEAT
+          ToDefDim := FromDefDim;
+          ToDefDim."Table ID" := 5050250;
+          IF NOT ToDefDim.INSERT THEN
+            ToDefDim.MODIFY;
+        UNTIL FromDefDim.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE FilterAndTransferEmployee@1113400006();
+    VAR
+      lEmployee@1113400000 : Record 5200;
+      lFilterPageBuilder@1113400002 : FilterPageBuilder;
+      lEntityName@1113400001 : Text;
+      lEntityNoOfRecs@1113400003 : Integer;
+    BEGIN
+      lEntityName := lEmployee.TABLECAPTION();
+      lEntityNoOfRecs := lEmployee.COUNT();
+      lFilterPageBuilder.ADDRECORD(lEntityName,lEmployee);
+      lFilterPageBuilder.ADDFIELD(lEntityName,lEmployee."No.");
+      lFilterPageBuilder.ADDFIELD(lEntityName,lEmployee."Last Name");
+      lFilterPageBuilder.ADDFIELD(lEntityName,lEmployee.Status);
+      lFilterPageBuilder.RUNMODAL();
+      lEmployee.SETVIEW(lFilterPageBuilder.GETVIEW(lEntityName));
+      IF NOT CONFIRM(STRSUBSTNO(AdjustConfirmationQst,lEmployee.COUNT(),lEntityName,lEntityNoOfRecs)) THEN
+        ERROR(ProcessCancelledErr);
+      AdjustFromEmployees(lEmployee);
+    END;
+
+    LOCAL PROCEDURE FilterAndTransferVendor@1113400008();
+    VAR
+      lVendor@1113400001 : Record 23;
+      lFilterPageBuilder@1113400002 : FilterPageBuilder;
+      lEntityName@1113400000 : Text;
+      lEntityNoOfRecs@1113400003 : Integer;
+    BEGIN
+      lEntityName := lVendor.TABLECAPTION();
+      lEntityNoOfRecs := lVendor.COUNT();
+      lFilterPageBuilder.ADDRECORD(lEntityName,lVendor);
+      lFilterPageBuilder.ADDFIELD(lEntityName,lVendor."No.");
+      lFilterPageBuilder.ADDFIELD(lEntityName,lVendor.Name);
+      lFilterPageBuilder.ADDFIELD(lEntityName,lVendor."Gen. Bus. Posting Group");
+      lFilterPageBuilder.ADDFIELD(lEntityName,lVendor.Blocked);
+      lFilterPageBuilder.RUNMODAL();
+      lVendor.SETVIEW(lFilterPageBuilder.GETVIEW(lEntityName));
+      IF NOT CONFIRM(STRSUBSTNO(AdjustConfirmationQst,lVendor.COUNT(),lEntityName,lEntityNoOfRecs)) THEN
+        ERROR(ProcessCancelledErr);
+      AdjustFromVendors(lVendor);
+    END;
+
+    LOCAL PROCEDURE FilterAndTransferResource@1113400009();
+    VAR
+      lResource@1113400001 : Record 156;
+      lFilterPageBuilder@1113400002 : FilterPageBuilder;
+      lEntityName@1113400000 : Text;
+      lEntityNoOfRecs@1113400003 : Integer;
+    BEGIN
+      lEntityName := lResource.TABLECAPTION();
+      lEntityNoOfRecs := lResource.COUNT();
+      lFilterPageBuilder.ADDRECORD(lEntityName,lResource);
+      lFilterPageBuilder.ADDFIELD(lEntityName,lResource."No.");
+      lFilterPageBuilder.ADDFIELD(lEntityName,lResource.Name);
+      lFilterPageBuilder.ADDFIELD(lEntityName,lResource.Blocked);
+      lFilterPageBuilder.RUNMODAL();
+      lResource.SETVIEW(lFilterPageBuilder.GETVIEW(lEntityName));
+      IF NOT CONFIRM(STRSUBSTNO(AdjustConfirmationQst,lResource.COUNT(),lEntityName,lEntityNoOfRecs)) THEN
+        ERROR(ProcessCancelledErr);
+      AdjustFromResources(lResource);
+    END;
+
+    LOCAL PROCEDURE FilterAndTransferNAPAEmployee@1113400003();
+    BEGIN
+      OnFilterAndTransferNapaEmployee(InsEmployee,ChangeEmployee,NoOfRecsProcessed);
+    END;
+
+    LOCAL PROCEDURE AdjustFromEmployees@1113400018(VAR pFilteredEmployee@1113400000 : Record 5200);
+    VAR
+      lTESetup@1113400003 : Record 5050253;
+      lTEEmployee@1113400004 : Record 5050250;
+      lVendor@1113400001 : Record 23;
+      lNameTemp@1113400005 : Text[60];
+    BEGIN
+      InsEmployee := 0;
+      ChangeEmployee := 0;
+      NoOfRecsProcessed := pFilteredEmployee.COUNT();
+      lTESetup.GET();
+      WindowDialog.OPEN(ProgressTxt);
+      IF pFilteredEmployee.FINDSET() THEN
+        REPEAT
+          WindowDialog.UPDATE(1,pFilteredEmployee."No.");
+          lTEEmployee."No." := pFilteredEmployee."No.";
+          lTEEmployee.INIT();
+          IF lTEEmployee.GET(lTEEmployee."No.") THEN;
+          IF lTEEmployee.INSERT(TRUE) THEN
+            InsEmployee += 1
+          ELSE
+            ChangeEmployee += 1;
+
+          lNameTemp := pFilteredEmployee."First Name" + ' ' + pFilteredEmployee."Last Name";
+          IF STRLEN(lNameTemp) <= 50 THEN
+            lTEEmployee.Name := lNameTemp
+          ELSE
+            IF STRLEN(pFilteredEmployee."Last Name") < 48 THEN
+              lTEEmployee.Name := COPYSTR(pFilteredEmployee."First Name",1,1) + '. ' + pFilteredEmployee."Last Name"
+            ELSE BEGIN
+              lTEEmployee.Name := pFilteredEmployee."Last Name";
+              lTEEmployee."Name 2" := pFilteredEmployee."First Name";
+            END;
+          lTEEmployee.Title := pFilteredEmployee.Title;
+          IF pFilteredEmployee.Gender = pFilteredEmployee.Gender::Male THEN BEGIN
+            lTEEmployee."Address Form Letter" := COPYSTR (FormLetterMaleTxt + ' ' + pFilteredEmployee."Last Name",1,50);
+            IF pFilteredEmployee.Title <> '' THEN
+              lTEEmployee."Address Form Letter" := COPYSTR (FormLetterMaleTxt + ' ' + pFilteredEmployee.Title + ' ' + pFilteredEmployee."Last Name",1,50);
+            lTEEmployee."Address Form" := COPYSTR(FormAddressMaleTxt + ' ' + pFilteredEmployee.Title,1,40);
+          END;
+          IF pFilteredEmployee.Gender = pFilteredEmployee.Gender::Female THEN BEGIN
+            lTEEmployee."Address Form Letter" := COPYSTR(FormLetterFemaleTxt + ' ' + pFilteredEmployee."Last Name",1,50);
+            IF pFilteredEmployee.Title <> '' THEN
+              lTEEmployee."Address Form Letter" := COPYSTR (FormLetterFemaleTxt + ' ' + pFilteredEmployee.Title + ' ' + pFilteredEmployee."Last Name",1,50);
+            lTEEmployee."Address Form" := COPYSTR(FormAddressFemaleTxt + ' ' + pFilteredEmployee.Title,1,40);
+          END;
+          lTEEmployee."Search Name" := COPYSTR(pFilteredEmployee."Last Name" + ' ' + pFilteredEmployee."First Name",1,50);
+          lTEEmployee.Adress :=pFilteredEmployee.Address;
+          lTEEmployee."Adress 2" := pFilteredEmployee."Address 2";
+          lTEEmployee.City := pFilteredEmployee.City;
+          lTEEmployee."Post Code" := pFilteredEmployee."Post Code";
+          lTEEmployee."Phone No." := pFilteredEmployee."Phone No.";
+          lTEEmployee."E-Mail" := pFilteredEmployee."Company E-Mail";
+          lTEEmployee."Employment Date" := pFilteredEmployee."Employment Date";
+          lTEEmployee."Employee No. (Pay)" := pFilteredEmployee."No.";
+          lTEEmployee."Employee Authorization" := TRUE;
+          lTEEmployee."Shortcut Dimension 1 Code" := pFilteredEmployee."Global Dimension 1 Code";
+          lTEEmployee.VALIDATE("Shortcut Dimension 1 Code" );
+          lTEEmployee."Shortcut Dimension 2 Code" := pFilteredEmployee."Global Dimension 2 Code";
+          lTEEmployee.VALIDATE("Shortcut Dimension 2 Code" );
+          lTEEmployee."Ressource No." := pFilteredEmployee."Resource No.";
+          lTEEmployee."Termination Date" := pFilteredEmployee."Inactive Date";
+          IF (pFilteredEmployee."Termination Date" <= WORKDATE) AND (pFilteredEmployee."Termination Date" <> 0D) THEN
+            lTEEmployee.Blocked := TRUE;
+          IF lTEEmployee."Vendor No." = '' THEN BEGIN
+            lVendor.SETCURRENTKEY("Search Name") ;
+            lVendor.SETFILTER ("Search Name", COPYSTR(lNameTemp,1,50));
+            IF lVendor.FINDFIRST() THEN
+              lTEEmployee."Vendor No." := lVendor."No."
+            ELSE BEGIN // Holen Kreditorennummer Åber Namensgleichheit Nachname, Vorname
+              lNameTemp := pFilteredEmployee."Last Name" + ' ' + pFilteredEmployee."First Name";
+              lVendor.SETFILTER ("Search Name",COPYSTR(lNameTemp,1,50));
+              IF lVendor.FINDFIRST() THEN
+                lTEEmployee."Vendor No." := lVendor."No.";
+            END;
+          END;
+          lTEEmployee.MODIFY();
+          CopyDefDimToDefDim(lTEEmployee."No.",5200);
+
+          IF lTESetup."Vendor automatic" THEN
+            InsertUpdateVendorFromEmployee(lTEEmployee);
+        UNTIL pFilteredEmployee.NEXT() = 0;
+    END;
+
+    LOCAL PROCEDURE AdjustFromVendors@1113400004(VAR pFilteredVendor@1113400000 : Record 23);
+    VAR
+      lTESetup@1113400004 : Record 5050253;
+      lTEEmployee@1113400003 : Record 5050250;
+    BEGIN
+      InsEmployee := 0;
+      ChangeEmployee := 0;
+      NoOfRecsProcessed := pFilteredVendor.COUNT();
+      lTESetup.GET();
+      WindowDialog.OPEN(ProgressTxt);
+      IF pFilteredVendor.FINDSET() THEN
+        REPEAT
+          WindowDialog.UPDATE(1,pFilteredVendor."No.");
+          lTEEmployee."No." := pFilteredVendor."No.";
+          lTEEmployee.INIT();
+          IF lTEEmployee.GET(lTEEmployee."No.") THEN;
+          IF lTEEmployee.INSERT(TRUE) THEN
+            InsEmployee += 1
+          ELSE
+            ChangeEmployee += 1;
+          lTEEmployee.Name := pFilteredVendor.Name;
+          lTEEmployee."Search Name" := pFilteredVendor."Search Name";
+          lTEEmployee.Adress := pFilteredVendor.Address;
+          lTEEmployee."Adress 2" := pFilteredVendor."Address 2";
+          lTEEmployee.City := pFilteredVendor.City;
+          lTEEmployee."Post Code" := pFilteredVendor."Post Code";
+          lTEEmployee."E-Mail" := pFilteredVendor."E-Mail";
+          lTEEmployee."Phone No." := pFilteredVendor."Phone No.";
+          //lTEEmployee."Employee No. (Pay)" :=  pFilteredVendor."No.";
+          lTEEmployee."Employee Authorization" := TRUE;
+          lTEEmployee."Shortcut Dimension 1 Code" := pFilteredVendor."Global Dimension 1 Code";
+          lTEEmployee.VALIDATE("Shortcut Dimension 1 Code" );
+          lTEEmployee."Shortcut Dimension 2 Code" := pFilteredVendor."Global Dimension 2 Code";
+          lTEEmployee.VALIDATE("Shortcut Dimension 2 Code" );
+          lTEEmployee."Vendor No." := pFilteredVendor."No.";
+          lTEEmployee.MODIFY();
+          CopyDefDimToDefDim(lTEEmployee."No.",23);
+        UNTIL pFilteredVendor.NEXT() = 0;
+    END;
+
+    LOCAL PROCEDURE AdjustFromResources@1113400002(VAR pFilteredRessource@1113400000 : Record 156);
+    VAR
+      lTESetup@1113400001 : Record 5050253;
+      lTEEmployee@1113400002 : Record 5050250;
+      lVendor@1113400003 : Record 23;
+      lNameTemp@1113400004 : Text[60];
+    BEGIN
+      InsEmployee := 0;
+      ChangeEmployee := 0;
+      NoOfRecsProcessed := pFilteredRessource.COUNT();
+      lTESetup.GET();
+      WindowDialog.OPEN(ProgressTxt);
+      IF pFilteredRessource.FINDSET() THEN
+        REPEAT
+          WindowDialog.UPDATE(1,pFilteredRessource."No.");
+          lTEEmployee."No." := pFilteredRessource."No.";
+          lTEEmployee.INIT();
+          IF lTEEmployee.GET(lTEEmployee."No.") THEN;
+          IF lTEEmployee.INSERT(TRUE) THEN
+            InsEmployee += 1
+          ELSE
+            ChangeEmployee += 1;
+          lTEEmployee.Name := pFilteredRessource.Name;
+          lTEEmployee."Search Name" := pFilteredRessource."Search Name";
+          lTEEmployee.Adress := pFilteredRessource.Address;
+          lTEEmployee."Adress 2" := pFilteredRessource."Address 2";
+          lTEEmployee.City := pFilteredRessource.City;
+          lTEEmployee."Post Code" := pFilteredRessource."Post Code";
+          lTEEmployee."Employment Date" := pFilteredRessource."Employment Date";
+          lTEEmployee."Employee No. (Pay)" :=  pFilteredRessource."No.";
+          lTEEmployee."Employee Authorization" := TRUE;
+          lTEEmployee."Shortcut Dimension 1 Code" := pFilteredRessource."Global Dimension 1 Code";
+          lTEEmployee.VALIDATE("Shortcut Dimension 1 Code" );
+          lTEEmployee."Shortcut Dimension 2 Code" := pFilteredRessource."Global Dimension 2 Code";
+          lTEEmployee.VALIDATE("Shortcut Dimension 2 Code" );
+          lTEEmployee."Ressource No." := pFilteredRessource."No.";
+          IF lTEEmployee."Vendor No." = '' THEN BEGIN
+            lVendor.SETCURRENTKEY("Search Name") ;
+            lVendor.SETFILTER ("Search Name", lTEEmployee."Search Name");
+            IF lVendor.FIND('-') THEN
+              lTEEmployee."Vendor No." := lVendor."No."
+            ELSE BEGIN // Holen Kreditorennummer Åber Namensgleichheit Nachname, Vorname
+              lNameTemp := pFilteredRessource.Name ;
+              lVendor.SETFILTER ("Search Name",COPYSTR(lNameTemp,1,30));
+              IF lVendor.FIND('-') THEN
+                lTEEmployee."Vendor No." := lVendor."No.";
+            END;
+          END;
+
+          IF lTESetup."Vendor automatic" THEN
+            InsertUpdateVendorFromResource(lTEEmployee,pFilteredRessource);
+          lTEEmployee.MODIFY();
+
+          CopyDefDimToDefDim(lTEEmployee."No.",156);
+        UNTIL pFilteredRessource.NEXT() = 0;
+    END;
+
+    LOCAL PROCEDURE InsertUpdateVendorFromResource@1113400000(VAR pTEEmployee@1113400000 : Record 5050250;pResource@1113400001 : Record 156);
+    VAR
+      lTESetup@1113400004 : Record 5050253;
+      lVendor@1113400002 : Record 23;
+      lWagePostingFacade@1113400006 : Codeunit 5050280;
+      lNoSeriesMgt@1113400005 : Codeunit 396;
+    BEGIN
+      lTESetup.GET();
+      IF pTEEmployee."Vendor No." <> '' THEN BEGIN
+        IF NOT lVendor.GET(pTEEmployee."Vendor No.") THEN BEGIN
+          lVendor.INIT;
+          lVendor."No." := pTEEmployee."Vendor No.";
+          lVendor.INSERT(TRUE);
+        END;
+      END ELSE BEGIN
+        lVendor.INIT;
+        lVendor."No." := '';  //Nummernserie im Einkauf verwenden falls in der CRK-Einrichtung keine "Vendor No. Series" eingetragen ist
+        IF lTESetup."Vendor No. Series" <> '' THEN
+          lNoSeriesMgt.InitSeries(lTESetup."Vendor No. Series",lTESetup."Vendor No. Series",0D,lVendor."No.",lTESetup."Vendor No. Series");
+        lVendor.INSERT(TRUE);
+        pTEEmployee."Vendor No." := lVendor."No.";
+      END;
+      lVendor."VAT Bus. Posting Group" := lTESetup."VAT Bus. Posting Group Vendor";
+      lVendor."Gen. Bus. Posting Group" := lTESetup."Business Posting Group Vendor";
+      lVendor."Vendor Posting Group" := lTESetup."Vendor Posting Group";
+      lVendor."Payment Terms Code" := lTESetup."Payment Terms Vendor";
+      lVendor."Payment Method Code" := lTESetup."Payment Method Vendor";
+      lVendor.Name := pResource.Name;
+      lVendor."Name 2" := pResource."Name 2" ;
+      lVendor.Address := pResource.Address;
+      lVendor.City := pResource.City;
+      lVendor."Post Code" := pResource."Post Code";
+      lVendor."Search Name" := pResource."Search Name";
+      lVendor.MODIFY;
+      //öbername Bankkonto  nur bei Lessor Lohn
+      IF lTESetup."Transfer Bankaccount Lessor" THEN
+        lWagePostingFacade.TransferBankAccountToVendor(pTEEmployee."Vendor No.",pTEEmployee."Employee No. (Pay)");
+    END;
+
+    LOCAL PROCEDURE InsertUpdateVendorFromEmployee@1113400025(pTEEmployee@1113400000 : Record 5050250);
+    VAR
+      lTESetup@1113400004 : Record 5050253;
+      lVendor@1113400002 : Record 23;
+      lWagePostingFacade@1113400005 : Codeunit 5050280;
+      lNoSeriesMgt@1113400003 : Codeunit 396;
+    BEGIN
+      lTESetup.GET();
+      IF pTEEmployee."Vendor No." <> '' THEN BEGIN
+        IF NOT lVendor.GET(pTEEmployee."Vendor No.") THEN BEGIN
+          lVendor.INIT();
+          lVendor."No." := pTEEmployee."Vendor No.";
+          lVendor.INSERT(TRUE);
+        END;
+      //Anlegen Kreditor
+      END ELSE BEGIN
+        lVendor.INIT();
+        lVendor."No." := '';  //Nummernserie im Einkauf verwenden falls in der CRK-Einrichtung keine "Vendor No. Series" eingetragen ist
+        IF lTESetup."Vendor No. Series" <> '' THEN
+          lNoSeriesMgt.InitSeries(lTESetup."Vendor No. Series",lTESetup."Vendor No. Series",0D,lVendor."No.",lTESetup."Vendor No. Series");
+        lVendor.INSERT(TRUE);
+        pTEEmployee."Vendor No." := lVendor."No.";
+        pTEEmployee.MODIFY();
+      END;
+
+      lVendor."VAT Bus. Posting Group" := lTESetup."VAT Bus. Posting Group Vendor";
+      lVendor."Gen. Bus. Posting Group" := lTESetup."Business Posting Group Vendor";
+      lVendor."Vendor Posting Group" := lTESetup."Vendor Posting Group";
+      lVendor."Payment Terms Code" := lTESetup."Payment Terms Vendor";
+      lVendor."Payment Method Code" := lTESetup."Payment Method Vendor";
+      lVendor.Name := pTEEmployee.Name;
+      lVendor."Name 2" := pTEEmployee."Name 2" ;
+      lVendor.Address := pTEEmployee.Adress;
+      lVendor.City := pTEEmployee.City;
+      lVendor."Post Code" := pTEEmployee."Post Code";
+      lVendor."Phone No." := pTEEmployee."Phone No.";
+      lVendor."Fax No." := pTEEmployee."Fax No.";
+      lVendor."Home Page" := pTEEmployee."Home Page";
+      lVendor."Search Name" := pTEEmployee."Search Name";
+      lVendor.MODIFY;
+      //öbername Bankkonto  nur bei Lessor Lohn
+      IF lTESetup."Transfer Bankaccount Lessor" THEN
+        lWagePostingFacade.TransferBankAccountToVendor(pTEEmployee."Vendor No.",pTEEmployee."Employee No. (Pay)");
+    END;
+
+    LOCAL PROCEDURE "-- Publisher"@1113400020();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnNapaIntegrationInstalled@1113400021(VAR NAPAIntegrationInstalled@1113400000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFilterAndTransferNapaEmployee@1113400011(VAR NoOfEmployeesInserted@1113400000 : Integer;VAR NoOfEmployeesChanged@1113400001 : Integer;VAR NoOfRecsProcessed@1113400002 : Integer);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

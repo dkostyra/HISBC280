@@ -1,0 +1,396 @@
+OBJECT Page 5056406 TP.Breaks/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.01.20;
+    Time=19:55:32;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZV.Sollobjekte/Pausenobjekte;
+               ENU=TP Target Obj./Break Obj.];
+    DataCaptionExpr=GtTitle;
+    PageType=Card;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 23  ;2   ;Field     ;
+                CaptionML=[DEU=1. Pause durchgearbeitet;
+                           ENU=Worked through 1st Break];
+                ApplicationArea=#All;
+                SourceExpr=GbBreakThrou1 }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=2. Pause durchgearbeitet;
+                           ENU=Worked through 2nd Break];
+                ApplicationArea=#All;
+                SourceExpr=GbBreakThrou2 }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=3. Pause durchgearbeitet;
+                           ENU=Worked through 3rd Break];
+                ApplicationArea=#All;
+                SourceExpr=GbBreakThrou3 }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=4. Pause durchgearbeitet;
+                           ENU=Worked through 4th Break];
+                ApplicationArea=#All;
+                SourceExpr=GbBreakThrou4 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Pausenobjekt 1;
+                           ENU=Break Object 1];
+                ApplicationArea=#All;
+                SourceExpr=GcBreakObj1;
+                TableRelation="Break Object/T".No. }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Pausenobjekt 2;
+                           ENU=Break Object 2];
+                ApplicationArea=#All;
+                SourceExpr=GcBreakObj2;
+                TableRelation="Break Object/T".No. }
+
+    { 13  ;2   ;Field     ;
+                CaptionML=[DEU=Pausenobjekt 3;
+                           ENU=Break Object 3];
+                ApplicationArea=#All;
+                SourceExpr=GcBreakObj3;
+                TableRelation="Break Object/T".No. }
+
+    { 49  ;2   ;Field     ;
+                CaptionML=[DEU=Pausenobjekt 4;
+                           ENU=Break Object 4];
+                ApplicationArea=#All;
+                SourceExpr=GcBreakObj4;
+                TableRelation="Break Object/T".No. }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Pausenobjekt 1 bearbeitet;
+                           ENU=Break Object 1 edited];
+                ApplicationArea=#All;
+                SourceExpr=GbBreakDea1 }
+
+    { 63  ;2   ;Field     ;
+                CaptionML=[DEU=Pausenobjekt 2 bearbeitet;
+                           ENU=Break Object 2 edited];
+                ApplicationArea=#All;
+                SourceExpr=GbBreakDea2 }
+
+    { 65  ;2   ;Field     ;
+                CaptionML=[DEU=Pausenobjekt 3 bearbeitet;
+                           ENU=Break Object 3 edited];
+                ApplicationArea=#All;
+                SourceExpr=GbBreakDea3 }
+
+    { 67  ;2   ;Field     ;
+                CaptionML=[DEU=Pausenobjekt 4 bearbeitet;
+                           ENU=Break Object 4 edited];
+                ApplicationArea=#All;
+                SourceExpr=GbBreakDea4 }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Pausensaldo deaktiv;
+                           ENU=Break Balance inactive];
+                ApplicationArea=#All;
+                SourceExpr=GbBreBalDea }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=1. Sollpause Beginn;
+                           ENU=1. Target Break Begin];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockBreFr[1] }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezBreFr[1] }
+
+    { 44  ;2   ;Field     ;
+                CaptionML=[DEU=1. Sollpause Ende;
+                           ENU=1. Target Break End];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockBreTo[1];
+                OnValidate=BEGIN
+                             IF (GzmClockBreFr[1] <> 0T) AND (GzmClockBreTo[1] <> 0T) THEN BEGIN
+                               GimValBre[1] := GuStdServices.TvTimeDiff(GzmClockBreFr[1],GcmBezBreFr[1],
+                                 GzmClockBreTo[1],GcmBezBreTo[1]);
+                             END;
+                           END;
+                            }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezBreTo[1];
+                OnValidate=BEGIN
+                             IF (GzmClockBreFr[1] <> 0T) AND (GzmClockBreTo[1] <> 0T) THEN BEGIN
+                               GimValBre[1] := GuStdServices.TvTimeDiff(GzmClockBreFr[1],GcmBezBreFr[1],
+                                 GzmClockBreTo[1],GcmBezBreTo[1]);
+                             END;
+                           END;
+                            }
+
+    { 56  ;2   ;Field     ;
+                CaptionML=[DEU=Minuten;
+                           ENU=Minutes];
+                ApplicationArea=#All;
+                SourceExpr=GimValBre[1] }
+
+    { 31  ;2   ;Field     ;
+                CaptionML=[DEU=2. Sollpause Beginn;
+                           ENU=2. Target Break Begin];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockBreFr[2] }
+
+    { 35  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezBreFr[2] }
+
+    { 43  ;2   ;Field     ;
+                CaptionML=[DEU=2. Sollpause Ende;
+                           ENU=2. Target Break End];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockBreTo[2];
+                OnValidate=BEGIN
+                             IF (GzmClockBreFr[2] <> 0T) AND (GzmClockBreTo[2] <> 0T) THEN BEGIN
+                               GimValBre[2] := GuStdServices.TvTimeDiff(GzmClockBreFr[2],GcmBezBreFr[2],
+                                 GzmClockBreTo[2],GcmBezBreTo[2]);
+                             END;
+                           END;
+                            }
+
+    { 47  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezBreTo[2];
+                OnValidate=BEGIN
+                             IF (GzmClockBreFr[2] <> 0T) AND (GzmClockBreTo[2] <> 0T) THEN BEGIN
+                               GimValBre[2] := GuStdServices.TvTimeDiff(GzmClockBreFr[2],GcmBezBreFr[2],
+                                 GzmClockBreTo[2],GcmBezBreTo[2]);
+                             END;
+                           END;
+                            }
+
+    { 57  ;2   ;Field     ;
+                CaptionML=[DEU=Minuten;
+                           ENU=Minutes];
+                ApplicationArea=#All;
+                SourceExpr=GimValBre[2] }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=3. Sollpause Beginn;
+                           ENU=3. Target Break Begin];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockBreFr[3] }
+
+    { 33  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezBreFr[3] }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=3. Sollpause Ende;
+                           ENU=3. Target Break End];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockBreTo[3];
+                OnValidate=BEGIN
+                             IF (GzmClockBreFr[3] <> 0T) AND (GzmClockBreTo[3] <> 0T) THEN BEGIN
+                               GimValBre[3] := GuStdServices.TvTimeDiff(GzmClockBreFr[3],GcmBezBreFr[3],
+                                 GzmClockBreTo[3],GcmBezBreTo[3]);
+                             END;
+                           END;
+                            }
+
+    { 46  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezBreTo[3];
+                OnValidate=BEGIN
+                             IF (GzmClockBreFr[3] <> 0T) AND (GzmClockBreTo[3] <> 0T) THEN BEGIN
+                               GimValBre[3] := GuStdServices.TvTimeDiff(GzmClockBreFr[3],GcmBezBreFr[3],
+                                 GzmClockBreTo[3],GcmBezBreTo[3]);
+                             END;
+                           END;
+                            }
+
+    { 58  ;2   ;Field     ;
+                CaptionML=[DEU=Minuten;
+                           ENU=Minutes];
+                ApplicationArea=#All;
+                SourceExpr=GimValBre[3] }
+
+    { 29  ;2   ;Field     ;
+                CaptionML=[DEU=4. Sollpause Beginn;
+                           ENU=4. Target Break Begin];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockBreFr[4] }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezBreFr[4] }
+
+    { 41  ;2   ;Field     ;
+                CaptionML=[DEU=4. Sollpause Ende;
+                           ENU=4. Target Break End];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockBreTo[4];
+                OnValidate=BEGIN
+                             IF (GzmClockBreFr[4] <> 0T) AND (GzmClockBreTo[4] <> 0T) THEN BEGIN
+                               GimValBre[4] := GuStdServices.TvTimeDiff(GzmClockBreFr[4],GcmBezBreFr[4],
+                                 GzmClockBreTo[4],GcmBezBreTo[4]);
+                             END;
+                           END;
+                            }
+
+    { 45  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezBreTo[4];
+                OnValidate=BEGIN
+                             IF (GzmClockBreFr[4] <> 0T) AND (GzmClockBreTo[4] <> 0T) THEN BEGIN
+                               GimValBre[4] := GuStdServices.TvTimeDiff(GzmClockBreFr[4],GcmBezBreFr[4],
+                                 GzmClockBreTo[4],GcmBezBreTo[4]);
+                             END;
+                           END;
+                            }
+
+    { 59  ;2   ;Field     ;
+                CaptionML=[DEU=Minuten;
+                           ENU=Minutes];
+                ApplicationArea=#All;
+                SourceExpr=GimValBre[4] }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500000 : Codeunit 5056250;
+      GtTitle@1113500001 : Text[80];
+      GcBreakObj1@1113500002 : Code[10];
+      GcBreakObj2@1113500003 : Code[10];
+      GcBreakObj3@1113500004 : Code[10];
+      GcBreakObj4@1113500005 : Code[10];
+      GbBreakDea1@1113500006 : Boolean;
+      GbBreakDea2@1113500007 : Boolean;
+      GbBreakDea3@1113500008 : Boolean;
+      GbBreakDea4@1113500009 : Boolean;
+      GbBreakThrou1@1113500010 : Boolean;
+      GbBreakThrou2@1113500011 : Boolean;
+      GbBreakThrou3@1113500012 : Boolean;
+      GbBreakThrou4@1113500013 : Boolean;
+      GbBreBalDea@1113500014 : Boolean;
+      GzmClockBreFr@1113500015 : ARRAY [4] OF Time;
+      GcmBezBreFr@1113500016 : ARRAY [4] OF Code[1];
+      GzmClockBreTo@1113500017 : ARRAY [4] OF Time;
+      GcmBezBreTo@1113500018 : ARRAY [4] OF Code[1];
+      GimValBre@1113500019 : ARRAY [4] OF Integer;
+
+    PROCEDURE Title@3(PtTitle@1113500000 : Text[80]);
+    VAR
+      LiI@1113500001 : Integer;
+      LiJ@1113500002 : Integer;
+    BEGIN
+      GtTitle := PtTitle;
+    END;
+
+    PROCEDURE Def@1(PcBreakObj1@1113500000 : Code[10];PcBreakObj2@1113500001 : Code[10];PcBreakObj3@1113500002 : Code[10];PcBreakObj4@1113500003 : Code[10];PbBreakDea1@1113500004 : Boolean;PbBreakDea2@1113500005 : Boolean;PbBreakDea3@1113500006 : Boolean;PbBreakDea4@1113500007 : Boolean;PbBreakDurch1@1113500008 : Boolean;PbBreakDurch2@1113500009 : Boolean;PbBreakDurch3@1113500010 : Boolean;PbBreakDurch4@1113500011 : Boolean;PbBreSalDea@1113500012 : Boolean;PzmClockBreFr@1113500013 : ARRAY [4] OF Time;PcmBezBreFr@1113500014 : ARRAY [4] OF Code[1];PzmClockBreTo@1113500015 : ARRAY [4] OF Time;PcmBezBreTo@1113500016 : ARRAY [4] OF Code[1];PimValBre@1113500017 : ARRAY [4] OF Integer);
+    VAR
+      LiI@1113500018 : Integer;
+    BEGIN
+      GcBreakObj1 := PcBreakObj1;
+      GcBreakObj2 := PcBreakObj2;
+      GcBreakObj3 := PcBreakObj3;
+      GcBreakObj4 := PcBreakObj4;
+      GbBreakDea1 := PbBreakDea1;
+      GbBreakDea2 := PbBreakDea2;
+      GbBreakDea3 := PbBreakDea3;
+      GbBreakDea4 := PbBreakDea4;
+      GbBreakThrou1 := PbBreakDurch1;
+      GbBreakThrou2 := PbBreakDurch2;
+      GbBreakThrou3 := PbBreakDurch3;
+      GbBreakThrou4 := PbBreakDurch4;
+      GbBreBalDea := PbBreSalDea;
+      FOR LiI := 1 TO 4 DO BEGIN
+        GzmClockBreFr[LiI] := PzmClockBreFr[LiI];
+        GcmBezBreFr[LiI] := PcmBezBreFr[LiI];
+        GzmClockBreTo[LiI] := PzmClockBreTo[LiI];
+        GcmBezBreTo[LiI] := PcmBezBreTo[LiI];
+        GimValBre[LiI] := PimValBre[LiI];
+      END;
+    END;
+
+    PROCEDURE Back@2(VAR BcBreakObj1@1113500000 : Code[10];VAR BcBreakObj2@1113500001 : Code[10];VAR BcBreakObj3@1113500002 : Code[10];VAR BcBreakObj4@1113500003 : Code[10];VAR BbBreakDea1@1113500004 : Boolean;VAR BbBreakDea2@1113500005 : Boolean;VAR BbBreakDea3@1113500006 : Boolean;VAR BbBreakDea4@1113500007 : Boolean;VAR BbBreakThrou1@1113500008 : Boolean;VAR BbBreakThrou2@1113500009 : Boolean;VAR BbBreakThrou3@1113500010 : Boolean;VAR BbBreakThrou4@1113500011 : Boolean;VAR BbBreBalDea@1113500012 : Boolean;VAR BzmClockBreFr@1113500013 : ARRAY [4] OF Time;VAR BcmBezBreFr@1113500014 : ARRAY [4] OF Code[1];VAR BzmClockBreTo@1113500015 : ARRAY [4] OF Time;VAR BcmBezBreTo@1113500016 : ARRAY [4] OF Code[1];VAR BimValBre@1113500017 : ARRAY [4] OF Integer);
+    VAR
+      LiI@1113500018 : Integer;
+    BEGIN
+      BcBreakObj1 := GcBreakObj1;
+      BcBreakObj2 := GcBreakObj2;
+      BcBreakObj3 := GcBreakObj3;
+      BcBreakObj4 := GcBreakObj4;
+      BbBreakDea1 := GbBreakDea1;
+      BbBreakDea2 := GbBreakDea2;
+      BbBreakDea3 := GbBreakDea3;
+      BbBreakDea4 := GbBreakDea4;
+      BbBreakThrou1 := GbBreakThrou1;
+      BbBreakThrou2 := GbBreakThrou2;
+      BbBreakThrou3 := GbBreakThrou3;
+      BbBreakThrou4 := GbBreakThrou4;
+      BbBreBalDea := GbBreBalDea;
+      FOR LiI := 1 TO 4 DO BEGIN
+        BzmClockBreFr[LiI] := GzmClockBreFr[LiI];
+        BcmBezBreFr[LiI] := GcmBezBreFr[LiI];
+        BzmClockBreTo[LiI] := GzmClockBreTo[LiI];
+        BcmBezBreTo[LiI] := GcmBezBreTo[LiI];
+        BimValBre[LiI] := GimValBre[LiI];
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

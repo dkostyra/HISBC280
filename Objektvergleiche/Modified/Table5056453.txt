@@ -1,0 +1,69 @@
+OBJECT Table 5056453 Terminal Upload/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.20;
+    Time=12:52:31;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Terminal Upload;
+               ENU=Terminal Upload];
+    Description=GrTermUpload;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Zeilennr.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Terminal Interface  ;Option        ;CaptionML=[DEU=Terminal-Schnittstelle;
+                                                              ENU=Terminal Interface];
+                                                   OptionCaptionML=[DEU=" ,TempVision,KABA-Benzing,Hengstler,Adicom,SAP,TempVision variabel,PCS,Acticon,Rexroth,Viisage,Timelink XML,Navision,KK1,MS-Project,Vectron,Datafox,Tourenplanung,BDE-Buchungsart,Vectron 2,Kakom,Licence Check";
+                                                                    ENU=" ,TempVision,KABA-Benzing,Hengstler,Adicom,SAP,TempVision variable,PCS,Acticon,Rexroth,Viisage,Timelink XML,Navision,KK1,MS-Project,Vectron,Datafox,Tour Planning,FDC-Clocking Type,Vectron 2,Kakom,Licence Check"];
+                                                   OptionString=[ ,TempVision,KABA-Benzing,Hengstler,Adicom,SAP,TempVision variable,PCS,Acticon,Rexroth,Viisage,Timelink XML,Navision,KK1,MS-Project,Vectron,Datafox,Tour Planning,FDC-Clocking Type,Vectron 2,Kakom,Licence Check] }
+    { 10  ;   ;Record              ;Text250       ;CaptionML=[DEU=Record;
+                                                              ENU=Record] }
+    { 20  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=New,Processed,Error;
+                                                                    ENU=New,Processed,Error];
+                                                   OptionString=New,Processed,Error }
+    { 30  ;   ;Empl.Dat            ;Boolean       ;CaptionML=[DEU=Pers.Dat;
+                                                              ENU=Empl.Dat] }
+    { 31  ;   ;FDC-Scrap.Dat       ;Boolean       ;CaptionML=[DEU=BDE-Scrap.Dat;
+                                                              ENU=FDC-Scrap.Dat] }
+    { 32  ;   ;GARBAGE.DAT         ;Boolean       ;CaptionML=[DEU=GARBAGE.DAT;
+                                                              ENU=GARBAGE.DAT] }
+    { 50  ;   ;Source File         ;Text250       ;CaptionML=[DEU=Quelldatei;
+                                                              ENU=Source File] }
+    { 51  ;   ;Source Server       ;Text250       ;CaptionML=[DEU=Quelle Server;
+                                                              ENU=Source Server] }
+    { 100 ;   ;Entry Date          ;Date          ;CaptionML=[DEU=Erfassung Datum;
+                                                              ENU=Entry Date] }
+    { 101 ;   ;Entry Time          ;Time          ;CaptionML=[DEU=Erfassung Uhrzeit;
+                                                              ENU=Entry Time] }
+    { 102 ;   ;Entry User No.      ;Code50        ;CaptionML=[DEU=Erfassung User;
+                                                              ENU=Entry User No.] }
+    { 110 ;   ;Processed Date      ;Date          ;CaptionML=[DEU=Verarbeitung Datum;
+                                                              ENU=Processed Date] }
+    { 111 ;   ;Processed Time      ;Time          ;CaptionML=[DEU=Verarbeitung Uhrzeit;
+                                                              ENU=Processed Time] }
+    { 112 ;   ;Processed User No.  ;Code50        ;CaptionML=[DEU=Verarbeitung User;
+                                                              ENU=Processed User No.] }
+  }
+  KEYS
+  {
+    {    ;Line No.                                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

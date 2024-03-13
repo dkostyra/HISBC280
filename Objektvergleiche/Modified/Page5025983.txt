@@ -1,0 +1,273 @@
+OBJECT Page 5025983 Job Documents FB
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA10.00.40,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektbelege;
+               ENU=Job Documents];
+    SourceTable=Table167;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 5025856;1;Group     ;
+                CaptionML=[DEU=Verkaufsbelege;
+                           ENU=Sales Documents];
+                GroupType=Group }
+
+    { 5025850;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Sales Quotes Number";
+                DrillDownPageID=Sales Quotes;
+                ImplicitType=Integer }
+
+    { 5025851;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Sales Orders Number";
+                DrillDownPageID=Sales Order List;
+                ImplicitType=Integer }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Unp. Sales Invoices Number";
+                DrillDownPageID=Sales List;
+                ImplicitType=Integer }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Unp. Sales Cred.M. Number";
+                DrillDownPageID=Sales List;
+                ImplicitType=Integer }
+
+    { 5025865;1;Group     ;
+                CaptionML=[DEU=Geb. Verkaufsbelege;
+                           ENU=Posted Sales Documents];
+                GroupType=Group }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Post. Sales Inv. Number NA";
+                DrillDownPageID=Posted Sales Invoices;
+                ImplicitType=Integer }
+
+    { 5025866;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Post. Sales Inv. Number Adv.";
+                DrillDownPageID=Posted Advance Sales Invoices;
+                ImplicitType=Integer }
+
+    { 5025855;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Post. Sales Cred.M. Number NA";
+                DrillDownPageID=Posted Sales Credit Memos;
+                ImplicitType=Integer }
+
+    { 5025867;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Post. Adv. Sales Cred.M. Qty.";
+                DrillDownPageID=Posted Adv. Sales Credit Memos;
+                ImplicitType=Integer }
+
+    { 5025868;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Post. Adv. Sales Cl.Cr.M. Qty.";
+                DrillDownPageID=Post.Adv.SalesCl.Credit Memos;
+                ImplicitType=Integer }
+
+    { 5025863;1;Group     ;
+                CaptionML=[DEU=Einkaufs-/RK-Belege;
+                           ENU=Purchase / Travel Cost Documents];
+                GroupType=Group }
+
+    { 5025870;2;Field     ;
+                CaptionML=[DEU=Geb. Einkaufsrechnung ohne AZ;
+                           ENU=Posted Purchase Invoices Not Advance];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Post. Purchase Inv. Number";
+                ImplicitType=Integer }
+
+    { 5025881;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Post. Purch. Inv. Num. Adv.";
+                ImplicitType=Integer }
+
+    { 5025871;2;Field     ;
+                CaptionML=[DEU=Geb. Einkaufsgutschrift ohne AZ;
+                           ENU=Posted Purchase Credit Memos Not Advance];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Post. Purchase Cr. Memo Number";
+                ImplicitType=Integer }
+
+    { 5025882;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Post. Purch. Cr. Mem.Num. Adv";
+                ImplicitType=Integer }
+
+    { 5025857;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Purch. Quote Number";
+                DrillDownPageID=Purchase Quotes;
+                ImplicitType=Integer }
+
+    { 5025858;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Purch. Order Number";
+                DrillDownPageID=Purchase Order List;
+                ImplicitType=Integer }
+
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="No. of archived Purch. Orders";
+                ImplicitType=Integer }
+
+    { 5025869;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="TC Number";
+                ImplicitType=Integer }
+
+    { 5025864;1;Group     ;
+                CaptionML=[DEU=Projektbelege;
+                           ENU=Job Documents];
+                GroupType=Group }
+
+    { 5025859;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job Shipment Number";
+                DrillDownPageID=Job Shipment List;
+                ImplicitType=Integer }
+
+    { 5025860;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job Vendor Ship. Numb.";
+                DrillDownPageID=Job Vendor Shipment List;
+                ImplicitType=Integer }
+
+    { 5025861;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Post. Job Ship. Number";
+                DrillDownPageID=Posted Job Shipment List;
+                ImplicitType=Integer }
+
+    { 5025862;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Post. Job Vendor Ship. Number";
+                DrillDownPageID=Post. Job Vendor Shipment List;
+                ImplicitType=Integer }
+
+    { 5025872;1;Group     ;
+                CaptionML=[DEU=Servicebelege;
+                           ENU=Service Documents];
+                GroupType=Group }
+
+    { 5025873;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Service Contract Number";
+                OnDrillDown=VAR
+                              ServiceContractHeaderLoc@5025850 : Record 5965;
+                            BEGIN
+                              // ServiceContractHeaderLoc.SETRANGE(
+                              // Service Contract List
+                            END;
+
+                ImplicitType=Integer }
+
+    { 5025874;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Service Contract Quote Number";
+                ImplicitType=Integer }
+
+    { 5025875;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Service Quote Number";
+                ImplicitType=Integer }
+
+    { 5025876;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Service Order Number";
+                ImplicitType=Integer }
+
+    { 5025877;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Service Invoice Number";
+                ImplicitType=Integer }
+
+    { 5025878;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Service Credit Memo Number";
+                ImplicitType=Integer }
+
+    { 5025879;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Post. Service Invoice Number";
+                ImplicitType=Integer }
+
+    { 5025880;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Post. Service Cr. Memo Number";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Job Documents FB
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      dm   David Maravic (EverNear)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2010-07-06  mr   3295         Created
+      001 2010-10-27  mr                New fields
+                                        5026090 Purch. Quote Number
+                                        5026091 Purch. Order Number
+                                        5026092 Job Shipment Number
+                                        5026093 Job Vendor Ship. Numb.
+                                        5026094 Post. Job Ship. Number
+                                        5026095 Post. Job Vendor Ship. Number
+      002 2013-03-13  mr                New field <TC Number>
+      003 2017-03-04  stw  Q/A          DrilldownPAge IDs.
+                                        Notice: For Unposted Sales Documents, the General List (P45) has been chosen, since there is a "No Advance"Filter in Special Page.
+      004 2017-08-04  dm   1364         New fields:
+                                        - "Post. Purchase Inv. Number"
+                                        - "Post. Purchase Cr. Memo Number"
+                                        - "Post. Purch. Inv. Num. Adv."
+                                        - "Post. Purch. Cr. Mem.Num. Adv"
+                                        New Group "Service Documents" with new fields:
+                                        - "Service Contract Number"
+                                        - "Service Contract Quote Number"
+                                        - "Service Quote Number"
+                                        - "Service Order Number"
+                                        - "Service Invoice Number"
+                                        - "Service Credit Memo Number"
+                                        - "Post. Service Invoice Number"
+                                        - "Post. Service Cr. Memo Number"
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS122  2020-09-10  DAKO    100059501    New Field "No. of archived Purch. Orders"
+    }
+    END.
+  }
+}
+

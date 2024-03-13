@@ -1,0 +1,156 @@
+OBJECT Report 50602 Set Job Status to Completed
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 167=rm,
+                TableData 5026230=r;
+    CaptionML=[DEU=Projektstatus auf abgeschlossen setzen;
+               ENU=Set Job Status to Completed];
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   UserSetup.GET(USERID);
+                   IF NOT UserSetup."Set Job Status to Completed" THEN BEGIN
+                     ERROR(C_ErrorUserSetupErr);
+                   END;
+                 END;
+
+    OnPreReport=BEGIN
+                  IF EndDate = 0D THEN BEGIN
+                    ERROR(C_ErrorEndDateErr);
+                  END;
+
+                  Window.OPEN(C_ProgessBarDialogDlg);
+                  Window.UPDATE(1,C_ProgessBarUpdateTxt);
+                END;
+
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               DataItemTableView=SORTING(Status)
+                                 WHERE(Status=FILTER(Open),
+                                       Closing Invoice created=CONST(Yes));
+               OnPreDataItem=BEGIN
+                               SETFILTER("Postings Allowed Until",'<=%1',EndDate);
+
+                               IF COUNT > 0 THEN BEGIN
+                                 Factor := ROUND(9999 / COUNT,1);
+                               END;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  Counter += 1;
+                                  Window.UPDATE(2,"No.");
+                                  Window.UPDATE(3,(Counter * Factor) DIV 1);
+                                  IF CheckForOpenCustLedgEntries("Bill-to Customer No.","No.") THEN
+                                    CurrReport.SKIP;
+
+                                  EvalAmt := 0;
+                                  PostEvalAmt := 0;
+
+                                  JobEvalEntry.RESET;
+                                  JobEvalEntry.SETCURRENTKEY("Evaluation Type","Job No.","Evaluation Book Code","Integration GL","Date Progress Line");
+                                  JobEvalEntry.SETRANGE("Job No.","No.");
+                                  JobEvalEntry.SETRANGE("Evaluation Type",JobEvalEntry."Evaluation Type"::Activation);
+                                  JobEvalEntry.CALCSUMS("Evaluation Amount","Post. Evaluation Amount");
+                                  EvalAmt := JobEvalEntry."Evaluation Amount";
+                                  PostEvalAmt := JobEvalEntry."Post. Evaluation Amount";
+
+                                  JobEvalEntry.SETRANGE("Evaluation Type",JobEvalEntry."Evaluation Type"::Deactivation);
+                                  JobEvalEntry.CALCSUMS("Evaluation Amount","Post. Evaluation Amount");
+                                  EvalAmt := EvalAmt - JobEvalEntry."Evaluation Amount";
+                                  PostEvalAmt := PostEvalAmt - JobEvalEntry."Post. Evaluation Amount";
+
+                                  IF EvalAmt + PostEvalAmt = 0 THEN BEGIN
+                                    VALIDATE(Status,Status::Completed);
+                                    MODIFY;
+                                  END;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                Window.CLOSE;
+                              END;
+
+               ReqFilterFields=No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 50001;0  ;Container ;
+                  ContainerType=ContentArea }
+
+      { 50000;1  ;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 50002;2  ;Field     ;
+                  CaptionML=[DEU=Projekte abschlie·en bis Datum;
+                             ENU=Set Job Status to Completed until];
+                  SourceExpr=EndDate }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      JobEvalEntry@50000 : Record 5026230;
+      UserSetup@50008 : Record 91;
+      Factor@50001 : Integer;
+      Counter@50003 : Integer;
+      Window@50002 : Dialog;
+      EvalAmt@50004 : Decimal;
+      PostEvalAmt@50005 : Decimal;
+      C_ProgessBarDialogDlg@50007 : TextConst 'DEU=#1#################################\\Projekt  #2###### @3@@@@@@@@;ENU=#1#################################\\Job  #2###### @3@@@@@@@@';
+      C_ProgessBarUpdateTxt@50006 : TextConst 'DEU=Projekte werden geprÅft. Bitte warten!;ENU=Jobs will be checked. Please wait!';
+      C_ErrorUserSetupErr@50009 : TextConst 'DEU="Sie haben keine Berechtigung, um Projekte auf Status=Abgeschlossen zu setzen.";ENU="You don''t have permission to set Job Status = Completed."';
+      EndDate@50010 : Date;
+      C_ErrorEndDateErr@50011 : TextConst 'DEU=Sie mÅssen ein Datum eingeben.;ENU=You have to define a date.';
+
+    LOCAL PROCEDURE CheckForOpenCustLedgEntries@60000(pCustNo@60000 : Code[20];pJobNo@60001 : Code[20]) : Boolean;
+    VAR
+      irCustLEntry@60002 : Record 21;
+    BEGIN
+      irCustLEntry.SETRANGE("Customer No.",pCustNo);
+      irCustLEntry.SETRANGE("Job No.",pJobNo);
+      irCustLEntry.SETRANGE(Open,TRUE);
+      EXIT(NOT irCustLEntry.ISEMPTY);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-18  stw     922         created
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS071  2020-04-08  DAKO    100053525    Check for open Customer Ledger Entries
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

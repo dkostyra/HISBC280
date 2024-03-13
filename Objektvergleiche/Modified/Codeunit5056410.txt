@@ -1,0 +1,22 @@
+OBJECT Codeunit 5056410 LicenseManagement/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.10.20;
+    Time=15:58:15;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

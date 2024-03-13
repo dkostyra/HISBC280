@@ -1,0 +1,338 @@
+OBJECT Page 5408929 FilePlan
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.11.22;
+    Time=12:00:00;
+    Version List=ECM2.1.08,KVS14.07;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktenplan;
+               ENU=Fileplan];
+    SourceTable=Table5408911;
+    PageType=CardPart;
+    OnInit=BEGIN
+             //ECM001, start
+             EcmBridgeSetup.GET;
+             EcmBridgeActive := EcmBridgeSetup."Archiving Active";
+             //ECM001, stop
+           END;
+
+    OnOpenPage=BEGIN
+                 //ECM001, start
+                 //EcmBridgeSetup.GET;
+                 IF NOT EcmBridgeActive THEN
+                   EXIT;
+                 //ECM001, stop
+                 ECMBridge.SendCompany;
+               END;
+
+    OnClosePage=BEGIN
+                  IF EcmBridgeAddinInitialized THEN
+                    CurrPage.DocAddin.CleanUp;
+                END;
+
+    OnAfterGetRecord=BEGIN
+                       //ECM001, start
+                       //IF RecPosition <> '' THEN
+                       IF (RecPosition <> '') AND (EcmBridgeActive) THEN
+                         ArchiveActionFileplan;
+                       //ECM001, stop
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000002;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000003;1 ;Action    ;
+                      CaptionML=[DEU=aktualisieren;
+                                 ENU=refresh];
+                      Image=Refresh;
+                      OnAction=BEGIN
+                                 IF Initialised THEN CurrPage.DocAddin.Refresh;
+                               END;
+                                }
+      { 1000000004;1 ;Action    ;
+                      CaptionML=[DEU=Dokumente zÑhlen;
+                                 ENU=count documents];
+                      Image=NumberSetup;
+                      OnAction=BEGIN
+                                 //KVS003.kha start
+                                 IF Initialised THEN BEGIN
+                                   CurrPage.DocAddin.CountDocuments := TRUE;
+                                   CurrPage.DocAddin.Refresh();
+                                 END;
+                                 //KVS003.kha stop
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;;Container;
+                Name=FilePlan;
+                CaptionML=[DEU=ECMBridgeAktenplan;
+                           ENU=ECMBridgeFileplan];
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Field  ;
+                Name=DocAddin;
+                CaptionML=[DEU=Aktenplan-Addin;
+                           ENU=Fileplan-Addin];
+                ControlAddIn=[EcmBridge4Nav.AddIn.RecordTree;PublicKeyToken=feeafc8cfa1f94b1] }
+
+  }
+  CODE
+  {
+    VAR
+      TableNames@1000000001 : Text[250];
+      RecPosition@1000000002 : Text[1024];
+      ReturnValue@1000000000 : Text;
+      ECMBridge@1000000005 : Codeunit 5408907;
+      Text50001@1000000006 : TextConst 'DEU=Es ist kein Standard - Mapping fÅr Tabelle Nr. %1 mit Aktionstyp %2 vorhanden! Bitte definieren Sie ein Standard - Mapping.;ENU=No Default - Mapping for this table available! Please define a Default - Mapping.';
+      FieldMapNoQuery@1000000003 : Integer;
+      FieldMapNoArc@1000000004 : Integer;
+      Initialised@1000000007 : Boolean;
+      ContextId@1000000008 : Text;
+      EcmBridgeAddinInitialized@1000000009 : Boolean;
+      EcmBridgeSetup@1000000010 : Record 5408911;
+      SessionManager@1000000011 : Codeunit 5408912;
+      EcmBridgeActive@1000000012 : Boolean;
+      TableNameCurrent@1000000014 : Text;
+      RecPositionCurrent@1000000013 : Text;
+      _KVSV_@50000 : Integer;
+      Category@50001 : Text;
+      C_MissingExtDocNoErr@50002 : TextConst 'DEU=Es wurde keine Ext. Belegnummer eingetragen. Somit kann dieser Beleg nicht zur gebuchten Rechnung / Gutschrift archiviert werden. Die ext. Belegnummer muss vor dem Drag&Drop eingetragen worden sein.;ENU=No external Document No. has been entered. So, the document cannot be archived to the posted invoice/credit memo. The external document no. must be entered before Drag&Drop.';
+
+    PROCEDURE InitECMBridge@1000000000(TableNamePar@1000000001 : Text[250];RecPositionPar@1000000000 : Text[1024];FieldMapNoQueryPar@1000000003 : Integer;FieldMapNoArcPar@1000000004 : Integer;ForceInit@1000000005 : Boolean;ContextIdPar@1000000006 : Text);
+    VAR
+      CategoryLoc@1000000002 : Text[250];
+    BEGIN
+      //ECM001, start
+      IF NOT EcmBridgeActive THEN
+        EXIT;
+      //ECM001, stop
+      TableNames := TableNamePar;
+      RecPosition := RecPositionPar;
+      FieldMapNoQuery := FieldMapNoQueryPar;
+      FieldMapNoArc := FieldMapNoArcPar;
+      ContextId := ContextIdPar;
+      // Start ECM005.kha
+      //IF ForceInit THEN
+      IF (ForceInit) AND ((TableNamePar <> TableNameCurrent) OR (RecPositionPar <> RecPositionCurrent)) THEN
+        Initialised := FALSE;
+      // Stop ECM005.kha
+    END;
+
+    PROCEDURE ArchiveActionFileplan@1000000002();
+    VAR
+      RecRefLoc@1000000000 : RecordRef;
+      FieldMappingHeaderLoc@1000000001 : Record 5408912;
+      FieldMapNoLoc@1000000002 : Integer;
+      FieldMapNoLocString@1000000004 : Text[10];
+      ParameterBuilderLoc@1000000003 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder" RUNONCLIENT;
+    BEGIN
+      //ECM001, start
+      IF NOT EcmBridgeActive THEN
+        EXIT;
+      //ECM001, stop
+      RecRefLoc.OPEN(ECMBridge.GetTableID(TableNames));
+      RecRefLoc.SETPOSITION(RecPosition);
+      IF RecRefLoc.GET(RecRefLoc.RECORDID) THEN BEGIN
+        IF FieldMapNoQuery = 0 THEN
+          ReturnValue := ECMBridge.PerformDefaultMapping(2,RecRefLoc.NAME,RecRefLoc.GETPOSITION(FALSE))
+        ELSE
+          ReturnValue := ECMBridge.PerformMapping(2,RecRefLoc.NAME,RecRefLoc.GETPOSITION(FALSE),FieldMapNoQuery);
+        IF EcmBridgeAddinInitialized THEN BEGIN
+          IF NOT Initialised THEN BEGIN
+      //ECM003.kha start
+            CurrPage.DocAddin.CountDocuments := EcmBridgeSetup."Fileplan Counter";
+            IF EcmBridgeSetup."Fileplan Counter" THEN BEGIN
+              ParameterBuilderLoc := ParameterBuilderLoc.ParameterBuilder;
+              ParameterBuilderLoc.ParseParameterString(ReturnValue);
+              FieldMapNoLocString := ParameterBuilderLoc.GetPropertyByName('FldMappingNo');
+              // START KVS001.stw
+              Category := ParameterBuilderLoc.Category;
+              // STOP KVS001.stw
+              EVALUATE(FieldMapNoLoc, FieldMapNoLocString);
+              IF FieldMappingHeaderLoc.GET(FieldMapNoLoc) THEN
+                CurrPage.DocAddin.CountDocuments := FieldMappingHeaderLoc."Fileplan Counter";
+            END;
+      //ECM003.kha stop
+      //006.KV/kh start
+            CurrPage.DocAddin.DisassembleEMail := EcmBridgeSetup.DisassembleEMail;
+      //006.KV/kh end
+      //ECM004.kha start
+            CurrPage.DocAddin.ClientSession  := SessionManager.CreateSession();
+      //ECM004.kha end
+            CurrPage.DocAddin.SetFilter(ReturnValue);
+      // Start ECM005.kha
+            TableNameCurrent := TableNames;
+            RecPositionCurrent := RecPosition;
+      // Stop ECM005.kha
+            Initialised := TRUE;
+      //ECM002, start
+      //    END ELSE
+      //      CurrPage.DocAddin.Refresh;
+          END;
+      //ECM002, stop
+      //002.HAG/kh start
+      //003.HAG/kh start
+      //    CurrPage.DocAddin.CleanUp;
+      //003.HAG/kh end
+        END;
+        //CurrPage.DocAddin.CleanUp;
+      //002.HAG/kh end
+      END;
+    END;
+
+    PROCEDURE CheckDefaultMapping@1000000001() : Boolean;
+    VAR
+      FldMapHeadLoc@1000000003 : Record 5408912;
+      TableIDLoc@1000000002 : Integer;
+      ArchivingSetupLoc@1000000001 : Record 5408911;
+      CategoryLoc@1000000000 : Text[1024];
+    BEGIN
+      TableIDLoc := ECMBridge.GetTableID(TableNames);
+      FldMapHeadLoc.SETRANGE("Default Mapping",TRUE);
+      FldMapHeadLoc.SETRANGE(Hide,FALSE);
+      FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+      FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Archive);
+      IF NOT FldMapHeadLoc.FINDFIRST THEN
+        ERROR(Text50001,TableIDLoc,FldMapHeadLoc."Action Type"::Archive)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE IsActive@1000000006() : Boolean;
+    BEGIN
+      //ECM001, start
+      EXIT(EcmBridgeActive);
+      //ECM001, stop
+    END;
+
+    EVENT DocAddin@-1000000001::AddInReady@4(sender@1000000001 : Variant;e@1000000000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+      EcmBridgeAddinInitialized := TRUE;
+      //005.HAG/kh start
+      //ECM004.kha start
+      //CurrPage.DocAddin.ClientSession  := SessionManager.CreateSession();
+      //ECM004.kha end
+      //005.HAG/kh end
+    END;
+
+    EVENT DocAddin@-1000000001::FilesReceived@5(sender@1000000002 : Variant;category@1000000001 : Text;fileNames@1000000000 : Text);
+    VAR
+      ArchivingByFileplanLoc@1000000003 : Page 5408931;
+      _KVSLoc_@50000 : Boolean;
+      RecRefLoc@50001 : RecordRef;
+      FieldRefLoc@50002 : FieldRef;
+      DocTypeLoc@50003 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
+    BEGIN
+      IF CheckDefaultMapping THEN BEGIN
+        // START KVS001.stw
+        IF TableNames = 'Purchase Header' THEN BEGIN
+          RecRefLoc.OPEN(ECMBridge.GetTableID(TableNames));
+          RecRefLoc.SETPOSITION(RecPosition);
+          IF RecRefLoc.GET(RecRefLoc.RECORDID) THEN BEGIN
+            FieldRefLoc := RecRefLoc.FIELD(1);
+            DocTypeLoc := FieldRefLoc.VALUE;
+            CASE
+              DocTypeLoc OF
+                DocTypeLoc::Invoice: BEGIN
+                  IF category = 'PSA/Einkauf/Einkaufsrechnungen' THEN BEGIN
+                    FieldRefLoc := RecRefLoc.FIELD(68);
+                    IF FORMAT(FieldRefLoc.VALUE) = '' THEN
+                      ERROR(C_MissingExtDocNoErr);
+                    END;
+                  END;
+                DocTypeLoc::"Credit Memo": BEGIN
+                  IF category = 'PSA/Einkauf/Einkaufsgutschriften' THEN BEGIN
+                    FieldRefLoc := RecRefLoc.FIELD(69);
+                    IF FORMAT(FieldRefLoc.VALUE) = '' THEN
+                      ERROR(C_MissingExtDocNoErr);
+                    END;
+                  END;
+            END;
+          END;
+        END;
+        // STOP KVS001.stw
+        CLEAR(ArchivingByFileplanLoc);
+        ArchivingByFileplanLoc.InitECMBridge(TableNames,RecPosition,fileNames,category,FieldMapNoArc);
+        ArchivingByFileplanLoc.RUNMODAL;
+      END;
+    END;
+
+    EVENT DocAddin@-1000000001::QueryCategory@6(sender@1000000001 : Variant;category@1000000000 : Text);
+    VAR
+      ECMBridgeQueryLoc@1000000002 : Page 5408932;
+    BEGIN
+      CLEAR(ECMBridgeQueryLoc);
+      ECMBridgeQueryLoc.InitECMBridge(TableNames,RecPosition,category,FieldMapNoQuery,ContextId);
+      ECMBridgeQueryLoc.RUNMODAL;
+    END;
+
+    EVENT DocAddin@-1000000001::CreateDocument@7(sender@1000000001 : Variant;category@1000000000 : Text);
+    VAR
+      ArchivingByFileplanLoc@1000000002 : Page 5408931;
+    BEGIN
+      IF CheckDefaultMapping THEN BEGIN
+        CLEAR(ArchivingByFileplanLoc);
+        ArchivingByFileplanLoc.InitECMBridge(TableNames,RecPosition,'',category,FieldMapNoArc);
+        ArchivingByFileplanLoc.RUNMODAL;
+      END;
+    END;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge ()
+      ------------------------------------------------------------------------------
+      Page for FilePlan
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      HAG/kh    Klaus Haslach
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create page for FilePlan
+      001       2014-01-30  HAG/kh              refreh only if necessary
+      002       2015-06-08  HAG/kh              Perform CLeanup only if Addin is initialized
+      003       2015-08-10  HAG/kh              Perform Cleanup only on page close
+      004       2016-02-16  HAG/kh              CreateDocument Event added
+      005       2016-10-13  HAG/kh              Implement Client Session
+      006       2017-03-14  KV/kh               Set Disassemble EMail switch
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : ECM
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      kha Klaus Haslach
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2017-08-25  kha  J887         Check Setup-Flag "Archiving Active"
+      002 2018-03-08  kha               suppress Refresh to avoid collapsing
+      003 2018-07-02  kha  J988         set counter according to corresponding field in Fieldmapping Header
+      004 2018-08-29  kha               set ClientSession moved to ArchiveActionFileplan
+      005 2020-03-04  kha               avoid unforced collapsing (NAV Versionen 110 ff)
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-23  stw     620           Code commented out
+                              991           Only check for external document number if the appropriate category has been selected
+                              1594          Add some ECM Logic from KFW
+    }
+    END.
+  }
+}
+

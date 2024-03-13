@@ -1,0 +1,22 @@
+OBJECT Codeunit 5056413 ExtensionSwSServices/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.05.21;
+    Time=20:23:04;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

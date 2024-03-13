@@ -1,0 +1,164 @@
+OBJECT Page 5056762 TextProcessingCard/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.19;
+    Time=17:42:24;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Textverarbeitung Karte;
+               ENU=Text Processing Card];
+    SourceTable=Table5056418;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000003;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      ActionContainerType=ActionItems }
+      { 1000000002;1 ;ActionGroup;
+                      Name=<Action9>;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=F&unctions] }
+      { 1000000001;2 ;Action    ;
+                      Name=<Action16>;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=Kopieren nach;
+                                 ENU=&Copy to];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF Rec."No." <> '' THEN BEGIN
+                                   CLEAR(GfCopyTo);
+                                   IF GfCopyTo.RUNMODAL = ACTION::OK THEN BEGIN
+                                     IF GfCopyTo.CopyBack <> '' THEN BEGIN
+                                       IF GrTextProc.GET(GfCopyTo.CopyBack) THEN BEGIN
+                                         ERROR(TgText001);
+                                       END ELSE BEGIN
+                                         GrTextProc.COPY(Rec);
+                                         GrTextProc."No." := GfCopyTo.CopyBack;
+                                         GrTextProc.INSERT;
+                                         Rec.RESET;
+                                         Rec.SETRANGE(Rec."No.",GfCopyTo.CopyBack);
+                                         IF Rec.FIND('-') THEN;
+                                       END;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000009;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1113500002;2;Field  ;
+                Name=No.;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 1113500003;2;Field  ;
+                Name=Description;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 1000000000;2;Field  ;
+                Name=ApplStatusSetBatchProcessing;
+                CaptionML=[DEU=Bewerbung Status setzen bei Stapelverabeitung;
+                           ENU=Appl Status Set Batch Processing];
+                ApplicationArea=#All;
+                SourceExpr=ApplStatusSetBatchProcessing;
+                ImplicitType=Option }
+
+    { 1113500078;1;Group  ;
+                Name=Parameter;
+                CaptionML=[DEU=Parameter;
+                           ENU=Parameter];
+                GroupType=Group }
+
+    { 1113500073;2;Field  ;
+                Name=RecordDateModify;
+                CaptionML=[DEU=Datensatz Datum letzte énderung;
+                           ENU=Record Date Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordDateModify;
+                ImplicitType=Date }
+
+    { 1113500072;2;Field  ;
+                Name=RecordTimeModify;
+                CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                           ENU=Record Time Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordTimeModify;
+                ImplicitType=Time }
+
+    { 1113500071;2;Field  ;
+                Name=RecordUserNoModify;
+                CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                           ENU=Record UserNo Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordUserNoModify;
+                ImplicitType=Code50 }
+
+    { 1113500000;1;Part   ;
+                ApplicationArea=#All;
+                SubPageLink=Text Processing No.=FIELD(No.);
+                PagePartID=Page5056767;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      GfCopyTo@1000000000 : Page 5056503;
+      GuStdServices@1000000003 : Codeunit 5056250;
+      GuApplServices@1113500000 : Codeunit 5056255;
+      TgText001@1000000002 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+      GrTextProc@1000000001 : Record 5056418;
+      GoPermissionType@1000000005 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000004 : Boolean;
+      TgError999@1000000006 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

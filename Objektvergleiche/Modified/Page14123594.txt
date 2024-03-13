@@ -1,0 +1,81 @@
+OBJECT Page 14123594 ES License Permission Ranges
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Lizenz Zugriffsrecht Bereiche;
+               ENU=License Permission Ranges];
+    ApplicationArea=#All;
+    SourceTable=Table2000000044;
+    PageType=List;
+    UsageCategory=Lists;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520001;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520002;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Type";
+                ImplicitType=Option }
+
+    { 1240520004;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Index;
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520006;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=From;
+                ImplicitType=Integer }
+
+    { 1240520008;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="To";
+                ImplicitType=Integer }
+
+    { 1240520010;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Read Permission";
+                ImplicitType=Option }
+
+    { 1240520012;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Insert Permission";
+                ImplicitType=Option }
+
+    { 1240520014;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Modify Permission";
+                ImplicitType=Option }
+
+    { 1240520016;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Delete Permission";
+                ImplicitType=Option }
+
+    { 1240520018;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Execute Permission";
+                ImplicitType=Option }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

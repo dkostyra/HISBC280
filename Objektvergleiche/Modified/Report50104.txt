@@ -1,0 +1,130 @@
+OBJECT Report 50104 Calculate CashPool
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.07.23;
+    Time=14:59:53;
+    Version List=KVS14.36;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  "G/L Account".SETFILTER(Name,'Cash Pool*');
+                  GLJournal.SETRANGE("Journal Template Name",TemlateName);
+                  GLJournal.SETRANGE("Journal Batch Name",BatchName);
+                  IF GLJournal.FINDLAST THEN
+                    NextLineNo := GLJournal."Line No." + 10000
+                  ELSE
+                    NextLineNo := 10000;
+                END;
+
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;G/L Account         ;
+               DataItemTable=Table15;
+               DataItemTableView=WHERE(Account Type=CONST(Posting));
+               OnAfterGetRecord=BEGIN
+                                  "G/L Account".CALCFIELDS("G/L Account"."Balance at Date");
+                                  AmtForderung := "G/L Account"."Balance at Date";
+                                  AmtVerbindlichkeit := 0;
+                                END;
+
+               ReqFilterFields=Name,Date Filter;
+               CalcFields=Balance at Date }
+
+    { 50001;1  ;DataItem;G/L Account Mapping CshPool;
+               DataItemTable=Table50048;
+               OnAfterGetRecord=VAR
+                                  GLAcc@50000 : Record 15;
+                                  Saldo@50001 : Decimal;
+                                  Amt@50002 : Decimal;
+                                  PostFlag@50003 : Boolean;
+                                BEGIN
+                                  Amt := 0;
+                                  IF "G/L Account Mapping CshPool"."G/L Account Liability" <> '' THEN BEGIN
+                                    GLAcc.GET("G/L Account Mapping CshPool"."G/L Account Liability");
+                                    GLAcc.SETFILTER("Date Filter","G/L Account".GETFILTER("Date Filter"));
+                                    GLAcc.CALCFIELDS("Balance at Date");
+                                    AmtVerbindlichkeit := GLAcc."Balance at Date";
+                                    PostFlag := (AmtForderung > 0) AND (AmtVerbindlichkeit < 0);
+                                    IF (AmtForderung <> 0) AND (AmtVerbindlichkeit <> 0) THEN BEGIN
+                                      Saldo := AmtForderung + AmtVerbindlichkeit;
+                                      IF (PostFlag) AND (Saldo < 0) THEN BEGIN
+                                        Amt := -AmtForderung;
+                                        CreateGLJournalLine("G/L Account"."No.",GLAcc."No.",Amt);
+                                      END ELSE BEGIN
+                                        Amt := -AmtVerbindlichkeit;
+                                        CreateGLJournalLine(GLAcc."No.","G/L Account"."No.",Amt);
+                                      END;
+                                    END;
+                                  END;
+                                END;
+
+               DataItemLink=G/L Account Request=FIELD(No.) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      GLJournal@50000 : Record 81;
+      TemlateName@50001 : Code[20];
+      BatchName@50002 : Code[20];
+      NextLineNo@50003 : Integer;
+      AmtForderung@50004 : Decimal;
+      AmtVerbindlichkeit@50005 : Decimal;
+
+    LOCAL PROCEDURE CreateGLJournalLine@50005(pFordKto@50000 : Code[20];pVerbKto@50002 : Code[20];pAmount@50001 : Decimal);
+    VAR
+      dPostDate@60000 : Date;
+    BEGIN
+      WITH GLJournal DO BEGIN
+        INIT;
+        "Journal Template Name" := TemlateName;
+        "Journal Batch Name" := BatchName;
+        "Line No." := NextLineNo;
+        "Document No." := 'CASHPOOL';
+
+        dPostDate := "G/L Account".GETRANGEMAX("Date Filter");
+        IF dPostDate <> 0D THEN
+          "Posting Date" := dPostDate
+        ELSE
+          "Posting Date" := WORKDATE;
+        NextLineNo += 10000;
+        VALIDATE("Account Type","Account Type"::"G/L Account");
+        VALIDATE("Account No.",pFordKto);
+        VALIDATE(Amount,pAmount);
+        VALIDATE("Bal. Account Type","Bal. Account Type"::"G/L Account");
+        VALIDATE("Bal. Account No.",pVerbKto);
+        INSERT;
+
+      END;
+    END;
+
+    PROCEDURE SetJnlTemplateBatch@50006(pTempateName@50000 : Code[20];pBatchName@50001 : Code[20]);
+    BEGIN
+      TemlateName := pTempateName;
+      BatchName := pBatchName;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

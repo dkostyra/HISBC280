@@ -1,0 +1,54 @@
+OBJECT Table 5719 Nonstock Item Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW16.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Katalogartikel Einrichtung;
+               ENU=Nonstock Item Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=PrimÑrschlÅssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;No. Format          ;Option        ;CaptionML=[DEU=Nr. Format;
+                                                              ENU=No. Format];
+                                                   OptionCaptionML=[DEU=Kred.-Artikelnr.,Herst. + Kred.-Artikelnr.,Kred.-Artikelnr. + Herst.,Lfd. Nr.,,,Artikelnummernserie;
+                                                                    ENU=Vendor Item No.,Mfr. + Vendor Item No.,Vendor Item No. + Mfr.,Entry No.,,,Item No. Series];
+                                                   OptionString=Vendor Item No.,Mfr. + Vendor Item No.,Vendor Item No. + Mfr.,Entry No.,,,Item No. Series;
+                                                   Description=HIS: Extend OptionString + Caption }
+    { 3   ;   ;No. Format Separator;Code1         ;CaptionML=[DEU=Nr. Format Trennzeichen;
+                                                              ENU=No. Format Separator] }
+    { 50000;  ;Item Nos.           ;Code20        ;TableRelation="No. Series";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Artikelnummern;
+                                                              ENU=Item Nos.];
+                                                   Description=HIS New }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSTECHNIK GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS263  2021-05-18  DAKO    200050702    New Field "Item Nos." and new Option No. Format "Item No Series"
+    }
+    END.
+  }
+}
+

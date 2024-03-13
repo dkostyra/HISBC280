@@ -1,0 +1,391 @@
+OBJECT Codeunit 5050283 CRK Other Table Hooks
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.08.22;
+    Time=12:00:00;
+    Version List=CRK7.13.04.03;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5050373=ri,
+                TableData 5050375=rim;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      UserIdNotAssignedErr@1113400000 : TextConst 'DEU=Ihre User ID %1 ist noch keiner RK-Mitarbeiternr. zugeordnet. Wenden Sie sich an Ihren Administrator.;ENU=User ID %1 is not associated with an employee. Please contact your administrator.';
+      UserIdHasNoApprovalGroupErr@1113400001 : TextConst 'DEU=Ihre USER ID %1 hat keine Genehmigungsgruppe. Wenden Sie sich an Ihren Administrator.;ENU=Your User ID %1 is not connected with a Permissiongroup. Please contact your administrator.';
+      CommonHooks@1113400002 : Codeunit 5050277;
+      FunctionForStaffCarOnlyErr@1113400003 : TextConst 'DEU=Belegart ist "%1": die Funktion kann nur fÅr Belegart "%2" aufgerufen werden.;ENU=Voucher type is "%1": the function can only be called for voucher type "%2".';
+      OnDeleteStaffCarHasMileageErr@1113400004 : TextConst 'DEU=Dienstwagen "%1" kann nicht gelîscht werden, da bereits TachometerstÑnde erfasst wurden.;ENU=Staff car "%1" cannot be deleted because the odometer readings have already been recorded.';
+
+    LOCAL PROCEDURE "-- Table VoucherType"@1113400004();
+    BEGIN
+    END;
+
+    PROCEDURE CopyVoucherTypeFromVoucherType@1113400000(VAR pVoucherType@1113400000 : Record 5050251) rCopied : Boolean;
+    VAR
+      lVoucherTypeSelection@1113400001 : Record 5050251;
+      lTempVoucherTypeBackup@1113400002 : TEMPORARY Record 5050251;
+      lDefaultDim@1113400003 : Record 352;
+      lDefaultDimCopy@1113400004 : Record 352;
+    BEGIN
+      rCopied := FALSE;
+
+      lTempVoucherTypeBackup.TRANSFERFIELDS(pVoucherType);
+      lVoucherTypeSelection.SETFILTER("No.",'<>%1',pVoucherType."No.");
+      IF PAGE.RUNMODAL(0,lVoucherTypeSelection) = ACTION::LookupOK THEN BEGIN
+        pVoucherType.TRANSFERFIELDS(lVoucherTypeSelection,FALSE);
+        pVoucherType."No. Serie" := lTempVoucherTypeBackup."No. Serie";
+        rCopied := pVoucherType.MODIFY(TRUE);
+
+        //Dimensionen kopieren ...
+        lDefaultDim.SETRANGE("Table ID",DATABASE::"CRK Voucher Type");
+        lDefaultDim.SETRANGE("No.",lVoucherTypeSelection."No.");
+        IF lDefaultDim.FINDSET() THEN
+          REPEAT
+            lDefaultDimCopy := lDefaultDim;
+            lDefaultDimCopy."No." := pVoucherType."No.";
+            IF lDefaultDimCopy.INSERT() THEN;
+          UNTIL lDefaultDim.NEXT() = 0;
+      END;
+    END;
+
+    PROCEDURE LegalVoucherTypeIsPaymentInKind@1113400012(pVoucherType@1113400000 : Record 5050251) : Boolean;
+    BEGIN
+      EXIT(pVoucherType."Legal Voucher Type" IN [pVoucherType."Legal Voucher Type"::"Payment in Kind Breakfast",
+                                                 pVoucherType."Legal Voucher Type"::"Payment in Kind Dinner",
+                                                 pVoucherType."Legal Voucher Type"::"Payment in Kind Lunch"]);
+    END;
+
+    PROCEDURE GetLastMileageStaffCar@1113400015(pVoucherType@1113400000 : Record 5050251;pPartAccount@1113400003 : Record 5050255) rLastMileage : Decimal;
+    VAR
+      lPostedPartAccount@1113400001 : Record 5050265;
+      lPartAccount@1113400002 : Record 5050255;
+    BEGIN
+      rLastMileage := 0;
+
+      IF pVoucherType.Category <> pVoucherType.Category::"Staff Car" THEN
+        EXIT;   //ERROR(FunctionForStaffCarOnlyErr,pVoucherType.Category,pVoucherType.Category::"Staff Car");
+
+      lPostedPartAccount.SETCURRENTKEY("Staff Car","Tachometer Arrival");
+      lPostedPartAccount.SETFILTER("Staff Car",pVoucherType."No.");
+      IF lPostedPartAccount.FINDLAST() THEN
+        rLastMileage := lPostedPartAccount."Tachometer Arrival";
+
+      //jetzt noch in den ungebuchten nachschauen...
+      lPartAccount.SETCURRENTKEY("Staff Car","Tachometer Arrival");
+      lPartAccount.SETFILTER("Staff Car",pVoucherType."No.");
+      IF lPartAccount.FINDLAST() THEN BEGIN
+        rLastMileage := lPartAccount."Tachometer Arrival";
+        IF (lPartAccount."Account No." = pPartAccount."Account No.") AND (lPartAccount."Part Account No." = pPartAccount."Part Account No.") THEN
+          rLastMileage -= pPartAccount.Kilometers;
+      END;
+    END;
+
+    PROCEDURE ErrorIfStaffCarHasMileageOnDelete@1113400020(pVoucherType@1113400000 : Record 5050251);
+    VAR
+      lPartAccount@1113400001 : Record 5050255;
+    BEGIN
+      IF pVoucherType.Category <> pVoucherType.Category::"Staff Car" THEN
+        EXIT;
+
+      IF GetLastMileageStaffCar(pVoucherType,lPartAccount) <> 0 THEN
+        ERROR(OnDeleteStaffCarHasMileageErr,pVoucherType.Description);
+    END;
+
+    LOCAL PROCEDURE "--Table Staff Car Entry"@1113400021();
+    BEGIN
+    END;
+
+    PROCEDURE NewStaffCarEntryFromPartAccountLine@1113400024(pPartAccountLine@1113400000 : Record 5050256;pPosted@1113400003 : Boolean);
+    VAR
+      lVoucherType@1113400004 : Record 5050251;
+      lPartAccount@1113400001 : Record 5050255;
+      lStaffCarMileageEntry@1113400002 : Record 5050375;
+    BEGIN
+      IF pPartAccountLine."Staff Car" = '' THEN
+        EXIT;
+
+      lVoucherType.GET(pPartAccountLine."Staff Car");
+      IF lVoucherType.Category <> lVoucherType.Category::"Staff Car" THEN
+        EXIT;
+
+      lPartAccount.GET(pPartAccountLine."Account No.",pPartAccountLine."Part Account No.");
+      lStaffCarMileageEntry."Account No." := pPartAccountLine."Account No.";
+      lStaffCarMileageEntry."Part Account No." := pPartAccountLine."Part Account No.";
+      lStaffCarMileageEntry."Line No." := pPartAccountLine."Line No.";
+      lStaffCarMileageEntry.posted := pPosted;
+      lStaffCarMileageEntry."Employee No." := pPartAccountLine."Employee No.";
+      lStaffCarMileageEntry."Voucher Type" := pPartAccountLine."Voucher Type";
+      lStaffCarMileageEntry."Document Date" := pPartAccountLine.Date;
+      lStaffCarMileageEntry."Staff Car" := pPartAccountLine."Staff Car";
+      lStaffCarMileageEntry."Drive Type" := lPartAccount."Drive Type";
+      lStaffCarMileageEntry.Kilometers := lPartAccount.Kilometers;
+      lStaffCarMileageEntry."Mileage Departure" := lPartAccount."Tachometer Departure";
+      lStaffCarMileageEntry."Mileage Arrival" := lPartAccount."Tachometer Arrival";
+      lStaffCarMileageEntry.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE "-- Table Employee"@1113400003();
+    BEGIN
+    END;
+
+    PROCEDURE EmployeeHasMCertificateInPeriod@1113400001(pEmployeeNo@1113400000 : Code[20];pStartDate@1113400001 : Date;pEndDate@1113400004 : Date) rHasMCertificate : Boolean;
+    VAR
+      lDetailedLedgerEntry@1113400002 : Record 5050287;
+      lPostedAccount@1113400003 : Record 5050264;
+      lPostedPartAccountLine@1113400005 : Record 5050266;
+      lVoucherType@1113400006 : Record 5050251;
+    BEGIN
+      lDetailedLedgerEntry.SETCURRENTKEY("Employee No.","Entry Type","Account Date");
+      lDetailedLedgerEntry.SETRANGE("Employee No.",pEmployeeNo);
+      lDetailedLedgerEntry.SETRANGE("Entry Type",lDetailedLedgerEntry."Entry Type"::"M Certificate");
+      lDetailedLedgerEntry.SETRANGE("Account Date",pStartDate,pEndDate);
+      lDetailedLedgerEntry.CALCSUMS(Quantity);
+      rHasMCertificate := lDetailedLedgerEntry.Quantity > 0;
+
+      //alte Version ohne detaillierte Posten...
+      IF NOT rHasMCertificate THEN BEGIN
+        lPostedAccount.SETRANGE("Employee-No.",pEmployeeNo);
+        lPostedAccount.SETRANGE("Post Date",pStartDate,pEndDate);
+        IF lPostedAccount.FINDSET() THEN
+          REPEAT
+            lPostedPartAccountLine.SETRANGE("Account No.",lPostedAccount."No.");
+            IF lPostedPartAccountLine.FINDSET() THEN
+              REPEAT
+                IF lVoucherType.GET(lPostedPartAccountLine."Voucher Type") THEN
+                  IF (lVoucherType."Legal Voucher Type" = lVoucherType."Legal Voucher Type"::"Payment in Kind Breakfast") OR
+                     (lVoucherType."Legal Voucher Type" = lVoucherType."Legal Voucher Type"::"Payment in Kind Dinner") OR
+                     (lVoucherType."Legal Voucher Type" = lVoucherType."Legal Voucher Type"::"Payment in Kind Lunch")
+                  THEN
+                    rHasMCertificate := TRUE;
+              UNTIL (lPostedPartAccountLine.NEXT() = 0) OR rHasMCertificate;
+          UNTIL (lPostedAccount.NEXT() = 0) OR rHasMCertificate;
+      END;
+    END;
+
+    PROCEDURE AuthorizationAccAndEntry@1113400002(VAR pEmployeeNo@1113400000 : Code[20];VAR pGroupClassification@1113400001 : Code[20]) rReturnCode : Integer;
+    VAR
+      lTEEmployee@1113400003 : Record 5050250;
+      lTESetup@1113400002 : Record 5050253;
+    BEGIN
+      //Returncode entitlement (entitlement = Anspruch)
+      //1 no filter
+      //2 Employee
+      //3 Calculate employee entitlement
+      //4 calculate group entitlement
+      lTESetup.GET();
+      IF NOT lTEEmployee.GetEmployeeFromActiveUser(lTEEmployee) THEN
+        IF lTESetup.Authorization = lTESetup.Authorization::"without limit" THEN
+          EXIT(1)
+        ELSE
+          ERROR(UserIdNotAssignedErr,USERID);
+      pEmployeeNo := lTEEmployee."No.";
+      IF lTESetup.Authorization = lTESetup.Authorization::"without limit" THEN
+        EXIT(1);
+      IF lTEEmployee.Administrator THEN
+        EXIT(1);
+
+      pGroupClassification := lTEEmployee."Account Group";
+      IF lTEEmployee."Account Group" = '' THEN
+        EXIT(2);
+      CASE lTESetup.Authorization OF
+        lTESetup.Authorization::"according to table": EXIT(4);
+        lTESetup.Authorization::"Group authorization": EXIT(3);
+      END;
+    END;
+
+    PROCEDURE ApprovalAccess@3(VAR pEmployeeNo@1000 : Code[20];VAR pGroupClassification@1001 : Code[20];VAR pType@1113400000 : 'Grant,Proof') rHasApprovalGroup : Boolean;
+    VAR
+      lTEEmployee@1113400001 : Record 5050250;
+      lTESetup@1113400002 : Record 5050253;
+    BEGIN
+      IF NOT lTEEmployee.GetEmployeeFromActiveUser(lTEEmployee) THEN
+        ERROR(UserIdNotAssignedErr,USERID);
+
+      rHasApprovalGroup := TRUE;
+      IF lTEEmployee."Permission Group" = '' THEN BEGIN
+        lTESetup.GET();
+        IF lTESetup.ApprovalByJobManager THEN
+          EXIT(FALSE)
+        ELSE
+          ERROR(UserIdHasNoApprovalGroupErr,USERID);
+      END;
+      pEmployeeNo := lTEEmployee."No.";
+      pGroupClassification := lTEEmployee."Permission Group";
+    END;
+
+    PROCEDURE ShowJobSplitting@1113400005(pEmployee@1113400000 : Record 5050250);
+    VAR
+      lTEJobSplitt@1000 : Record 5050275;
+      lTEJobSplitting@1113400001 : Page 5050320;
+    BEGIN
+      pEmployee.TESTFIELD("No.");
+      lTEJobSplitt.SETRANGE("Table No.",DATABASE::"CRK Employee");
+      lTEJobSplitt.SETRANGE("Table-Type",lTEJobSplitt."Table-Type"::Splitting);
+      lTEJobSplitt.SETRANGE("Account No.",pEmployee."No.");
+      lTEJobSplitt.SETRANGE("Part Account No.",0);
+      lTEJobSplitt.SETRANGE("Line No.",0);
+      lTEJobSplitting.SETTABLEVIEW(lTEJobSplitt);
+      lTEJobSplitting.RUNMODAL;
+    END;
+
+    PROCEDURE GetEmployeePeriodStartDateCaption@1113400023(pEmployee@1113400001 : Record 5050250) rStartDate : Text;
+    BEGIN
+      rStartDate := GetPeriodStartDateCaption(pEmployee.Period,pEmployee.FIELDCAPTION(Period));
+    END;
+
+    PROCEDURE GetEmployeePeriodEndDateCaption@1113400022(pEmployee@1113400001 : Record 5050250) rEndDate : Text;
+    BEGIN
+      rEndDate := GetPeriodEndDateCaption(pEmployee.Period,pEmployee.FIELDCAPTION(Period),pEmployee.PeriodendFormula,pEmployee.FIELDCAPTION(PeriodendFormula));
+
+    END;
+
+    LOCAL PROCEDURE "-- Table Rate"@1113400006();
+    BEGIN
+    END;
+
+    PROCEDURE ShowStepsFromRate@1113400007(pRate@1113400000 : Record 5050252);
+    VAR
+      lRateStage@1113400001 : Record 5050288;
+    BEGIN
+      lRateStage.SETCURRENTKEY("TE Voucher Type","Expenses Group","TE Country","Valid From");
+      lRateStage.SETRANGE("TE Voucher Type",pRate."Voucher Type");
+      lRateStage.SETRANGE("Expenses Group",pRate."Expenses Group");
+      lRateStage.SETRANGE("TE Country",pRate.Country);
+      lRateStage.SETRANGE("Valid From",pRate."Valid From");
+      PAGE.RUN(PAGE::"CRK Rate Stage",lRateStage);
+    END;
+
+    LOCAL PROCEDURE "-- Table Payroll Transfer Entry"@1113400009();
+    BEGIN
+    END;
+
+    PROCEDURE InsertPayrollTransferEntry@1113400008(pPayrollVersion@1113400002 : ',Napa,Others,None';pPostedAccountNo@1113400001 : Code[20];pNoOfMCertificateTransferred@1113400000 : Integer);
+    VAR
+      lPayrollTransferEntry@1113400003 : Record 5050373;
+      lPostedAccount@1113400004 : Record 5050264;
+      lEmployee@1113400005 : Record 5050250;
+    BEGIN
+      lPostedAccount.GET(pPostedAccountNo);
+      lEmployee.GET(lPostedAccount."Employee-No.");
+      lPayrollTransferEntry."Payroll Version" := pPayrollVersion;
+      lPayrollTransferEntry."Employee-No." := lPostedAccount."Employee-No.";
+      lPayrollTransferEntry."Employee-No. Payroll" := lEmployee."Employee No. (Pay)";
+      lPayrollTransferEntry."Posted Account No." := pPostedAccountNo;
+      lPayrollTransferEntry."Account Date" := lPostedAccount."Account Date";
+      lPayrollTransferEntry."M-Certificate Transferred" := pNoOfMCertificateTransferred;
+      lPayrollTransferEntry.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE "-- Table Setup"@1113400010();
+    BEGIN
+    END;
+
+    PROCEDURE GetSetupPeriodStartDateCaption@1113400014(pSetup@1113400000 : Record 5050253) rStartDate : Text;
+    BEGIN
+      rStartDate := GetPeriodStartDateCaption(pSetup.Period,pSetup.FIELDCAPTION(Period));
+    END;
+
+    PROCEDURE GetSetupPeriodEndDateCaption@1113400011(pSetup@1113400000 : Record 5050253) rEndDate : Text;
+    BEGIN
+      rEndDate := GetPeriodEndDateCaption(pSetup.Period,pSetup.FIELDCAPTION(Period),pSetup.PeriodendFormula,pSetup.FIELDCAPTION(PeriodendFormula));
+    END;
+
+    PROCEDURE PayrollNeedPayTypes@1113400013() : Boolean;
+    VAR
+      lTESetup@1113400000 : Record 5050253;
+    BEGIN
+      lTESetup.GET();
+      EXIT(NOT (lTESetup."Payroll Version" IN [lTESetup."Payroll Version"::None,lTESetup."Payroll Version"::Others]));
+    END;
+
+    PROCEDURE PayrollNeedReversePayTypes@1113400016() : Boolean;
+    VAR
+      lTESetup@1113400000 : Record 5050253;
+    BEGIN
+      lTESetup.GET();
+      EXIT(lTESetup."Payroll Version" = lTESetup."Payroll Version"::Napa);
+    END;
+
+    LOCAL PROCEDURE "-- Table Entertainment"@1113400025();
+    BEGIN
+    END;
+
+    PROCEDURE GetEntertainmentAmounts@1113400026(pEntertainment@1113400001 : Record 5050283;VAR pAmountLCY@1113400002 : Decimal;VAR pAmount@1113400003 : Decimal;VAR pCurrencyCode@1113400004 : Code[10]);
+    VAR
+      lPartAccountLine@1113400000 : Record 5050256;
+      lPostedPartAccountLine@1113400005 : Record 5050266;
+    BEGIN
+      pAmountLCY := 0;
+      pAmount := 0;
+      pCurrencyCode := '';
+
+      IF lPartAccountLine.GET(pEntertainment."Account No.",pEntertainment."Part Account No.",pEntertainment."Part Account Line No.") THEN BEGIN
+        lPartAccountLine.SETRANGE("Account No.",pEntertainment."Account No.");
+        lPartAccountLine.SETRANGE("Part Account No.",pEntertainment."Part Account No.");
+        IF lPartAccountLine."Connected Line" = 0 THEN
+          lPartAccountLine.SETRANGE("Line No.",pEntertainment."Part Account Line No.")
+        ELSE
+          lPartAccountLine.SETRANGE("Connected Line",lPartAccountLine."Connected Line");
+
+        IF lPartAccountLine.FINDSET() THEN
+          REPEAT
+            pAmountLCY += lPartAccountLine."Amount (LCY)";
+            pAmount += lPartAccountLine.Amount;
+            pCurrencyCode := lPartAccountLine."Currency Code";
+          UNTIL lPartAccountLine.NEXT() = 0;
+
+        EXIT;
+      END;
+
+      //gebuchte Abrechnung...
+      IF lPostedPartAccountLine.GET(pEntertainment."Account No.",pEntertainment."Part Account No.",pEntertainment."Part Account Line No.") THEN BEGIN
+        lPostedPartAccountLine.SETRANGE("Account No.",pEntertainment."Account No.");
+        lPostedPartAccountLine.SETRANGE("Part Account No.",pEntertainment."Part Account No.");
+        IF lPostedPartAccountLine."Connected Line" = 0 THEN
+          lPostedPartAccountLine.SETRANGE("Line No.",pEntertainment."Part Account Line No.")
+        ELSE
+          lPostedPartAccountLine.SETRANGE("Connected Line",lPartAccountLine."Connected Line");
+
+        IF lPostedPartAccountLine.FINDSET() THEN
+          REPEAT
+            pAmountLCY += lPostedPartAccountLine."Amount (LCY)";
+            pAmount += lPostedPartAccountLine.Amount;
+            pCurrencyCode := lPostedPartAccountLine."Currency Code";
+          UNTIL lPostedPartAccountLine.NEXT() = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE "-- Helper"@1113400019();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetPeriodStartDateCaption@1113400018(pPeriod@1113400001 : DateFormula;pPeriodFieldCaption@1113400000 : Text) rStartDate : Text;
+    BEGIN
+      IF CommonHooks.CalcPeriodStartDate(pPeriod) = 0D THEN
+        rStartDate := pPeriodFieldCaption
+      ELSE
+        rStartDate := STRSUBSTNO('%1 (%2)',pPeriodFieldCaption,CommonHooks.CalcPeriodStartDate(pPeriod));
+    END;
+
+    LOCAL PROCEDURE GetPeriodEndDateCaption@1113400017(pPeriod@1113400002 : DateFormula;pPeriodFieldCaption@1113400001 : Text;pPeriodend@1113400003 : DateFormula;pPeriodendFieldCaption@1113400000 : Text) rEndDate : Text;
+    BEGIN
+      IF (DELCHR(FORMAT(pPeriod),'<>') = '') OR (DELCHR(FORMAT(pPeriodend),'<>') = '') THEN BEGIN
+        rEndDate := pPeriodendFieldCaption;
+        EXIT;
+      END;
+
+      rEndDate := STRSUBSTNO('%1 (%2)',pPeriodendFieldCaption,CALCDATE(pPeriodend,CommonHooks.CalcPeriodStartDate(pPeriod)));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

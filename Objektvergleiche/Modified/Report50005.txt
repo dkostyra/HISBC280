@@ -1,0 +1,79 @@
+OBJECT Report 50005 Create PSPs from Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erstelle PSPs aus Vorlagen;
+               ENU=Create PSPs from Template];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               DataItemTableView=SORTING(No.)
+                                 ORDER(Ascending)
+                                 WHERE(Copy PSP from Template=FILTER(<>''));
+               OnPreDataItem=BEGIN
+                               Window.OPEN('@@1@@@@@@@@');
+                               NoOfRecs := COUNT;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  CopyPSPTemplateManagementLoc@50000 : Codeunit 5026252;
+                                BEGIN
+                                  Counter += 1;
+                                  Window.UPDATE(1, (Counter * 10000 / NoOfRecs) DIV 1);
+
+                                  CopyPSPTemplateManagementLoc.SetHideMessage(TRUE);
+                                  CopyPSPTemplateManagementLoc.SetForceStartingDateFromJob(TRUE);
+                                  CopyPSPTemplateManagementLoc.InsertFirstPSPFromTemplate(Job);
+                                END;
+
+               OnPostDataItem=BEGIN
+                                Window.CLOSE;
+                              END;
+
+               ReqFilterFields=No.,Status,Bill-to Customer No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Window@50000 : Dialog;
+      NoOfRecs@50001 : Integer;
+      Counter@50002 : Integer;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-19  stw     128          Object created
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

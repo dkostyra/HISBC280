@@ -1,0 +1,69 @@
+OBJECT Codeunit 50001 Travel Expenses Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5050255,OnAfterInsertEvent)]
+    LOCAL PROCEDURE SetCountryCodeOnTEPartAccount@50001(VAR Rec@50000 : Record 5050255;RunTrigger@50001 : Boolean);
+    VAR
+      CRKSetupLoc@50002 : Record 5050253;
+    BEGIN
+      IF Rec.ISTEMPORARY OR NOT RunTrigger THEN BEGIN
+        EXIT;
+      END;
+      CRKSetupLoc.GET;
+      Rec."Country Code" := CRKSetupLoc."Country Code";
+    END;
+
+    PROCEDURE TEFixRates@50000(VAR CRKPartAccountVar@50000 : Record 5050255);
+    VAR
+      TEFixRatesLoc@50001 : Page 50000;
+    BEGIN
+      IF (CRKPartAccountVar."Departure Date" = 0D) OR
+         (CRKPartAccountVar."Arrival Date" = 0D)
+      THEN
+        EXIT;
+
+      CLEAR(TEFixRatesLoc);
+      TEFixRatesLoc.Parameter(CRKPartAccountVar."Departure Date",
+                              CRKPartAccountVar."Arrival Date",
+                              CRKPartAccountVar."Account No.",
+                              CRKPartAccountVar."Part Account No.",
+                              CRKPartAccountVar."Travel-Type");
+      TEFixRatesLoc.Berechnung(FALSE);
+      COMMIT;
+      TEFixRatesLoc.RUNMODAL;
+      TEFixRatesLoc.Parameter(CRKPartAccountVar."Departure Date",
+                              CRKPartAccountVar."Arrival Date",
+                              CRKPartAccountVar."Account No.",
+                              CRKPartAccountVar."Part Account No.",
+                              CRKPartAccountVar."Travel-Type");
+      TEFixRatesLoc.Abspeichern;
+      CLEAR(TEFixRatesLoc);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     217          Created
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,87 @@
+OBJECT Table 5056451 Permission Role/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.02.21;
+    Time=10:37:01;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnDelete=BEGIN
+               GrUserLine.RESET;
+               GrUserLine.SETRANGE(GrUserLine."Transfer from Permission Role","Permission Role No.");
+               IF GrUserLine.FIND('-') THEN
+                 ERROR(TgError001,GrUserLine.TABLECAPTION,GrUserLine."User No.",GrUserLine."Line No.");
+
+               GrPermRoleLine.RESET;
+               GrPermRoleLine.SETRANGE(GrPermRoleLine."Permission Role No.",Rec."Permission Role No.");
+               IF GrPermRoleLine.FIND('-') THEN BEGIN
+                 GrPermRoleLine.DELETEALL;
+               END;
+             END;
+
+    OnRename=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Berechtigung Rolle;
+               ENU=Permission Role];
+    Description=GrPermRole;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Permission Role No. ;Code20        ;CaptionML=[DEU=Berechtigung Rollennr.;
+                                                              ENU=Permission Role No.];
+                                                   NotBlank=Yes }
+    { 5000;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5010;   ;Description2        ;Text30        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description2] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte 始derung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte 始derung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte 始derung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Permission Role No.                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      TgError001@1113500006 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit den Zugriffsschl《seln %2 und %3 zugeordnet und daher nicht l敗chbar ";ENU=This record is still allocated to table %1 with the keys %2 and %3 and thus cannot be deleted.';
+      GrUserLine@1000000001 : Record 5056251;
+      GrUserLineTM@1000000000 : Record 5056261;
+      GrPermRoleLine@1000000003 : Record 5056452;
+      GrEmplAppl@1113500004 : Record 5056404;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,83 @@
+OBJECT Codeunit 50027 Guarantee Register Step1
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=ECM14.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=6085590;
+    OnRun=BEGIN
+            Document.COPY(Rec);
+            ArchiveDocument;
+            Rec := Document;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Document@1140000 : Record 6085590;
+
+    PROCEDURE ArchiveDocument@1140000();
+    VAR
+      ecmBridgeLoc@50000 : Codeunit 5408907;
+      returnParamLoc@50001 : Text;
+      archiveLoc@50003 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.IndexArchiving" RUNONCLIENT;
+      fieldmappingHeaderLoc@50002 : Record 5408912;
+      C_NoPurchDocFoundErrLoc@50004 : TextConst 'DEU=FÅr den DC-Beleg %1 wurde weder ein gebuchter noch eine ungebuchter Einkaufsbeleg mit der Nummer %2 gefunden.;ENU=Neither a posted nor an unposted Purchase Document with the No. %2 could be found for the DC-Document %1.';
+      EMailFileNameLoc@50007 : Text;
+      DCSetup@50008 : Record 6085573;
+      GuaranteeStatement@50005 : Record 50034;
+      FieldMappingID@50006 : Integer;
+      Template@50009 : Record 6085579;
+    BEGIN
+      IF Document."Created Doc. Table No." <> DATABASE::"Guarantee Statement" THEN
+        EXIT;
+
+      DCSetup.GET;
+      Template.GET(Document."Template No.");
+      IF Template."Source Record Table ID" = DATABASE::Vendor THEN BEGIN
+         DCSetup.TESTFIELD("Fieldmapping Guar. Vend.");
+        FieldMappingID := DCSetup."Fieldmapping Guar. Vend.";
+      END ELSE BEGIN
+        DCSetup.TESTFIELD("Fieldmapping Guar. Cust.");
+        FieldMappingID := DCSetup."Fieldmapping Guar. Cust.";
+      END;
+      GuaranteeStatement.GET(Document."Created Doc. No.");
+      //Archive Document
+      IF ecmBridgeLoc.ArchivingActive THEN BEGIN
+        IF ecmBridgeLoc.InitECMBridge <> '' THEN BEGIN
+          returnParamLoc := ecmBridgeLoc.PerformMapping(0, GuaranteeStatement.TABLENAME, GuaranteeStatement.GETPOSITION(FALSE),FieldMappingID);
+          archiveLoc := archiveLoc.IndexArchiving(ecmBridgeLoc.GetClientSession);
+          IF archiveLoc.IsConnected THEN BEGIN
+            archiveLoc.SetFieldValues(returnParamLoc);
+            archiveLoc.AddFile(Document.GetPdfFileName);
+            // Archive E-Mail to same DMS-File as the related pdf
+            IF Document.HasEmailFile THEN BEGIN
+              EMailFileNameLoc := Document.GetEMailFileName;
+              IF EMailFileNameLoc <> '' THEN BEGIN
+                archiveLoc.AddFile(EMailFileNameLoc);
+              END;
+            END;
+            archiveLoc.Save;
+          END;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000         2022-02-21  TEN     1622         Object created
+    }
+    END.
+  }
+}
+

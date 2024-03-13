@@ -1,0 +1,87 @@
+OBJECT Codeunit 50101 Ext. Sales Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.10.22;
+    Time=14:41:13;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DimensionManagement@50000 : Codeunit 408;
+
+    [EventSubscriber(Table,37,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE GetFAPostingDimBeforeInsertSalesLine@50001(VAR Rec@50000 : Record 37;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF NOT RunTrigger THEN BEGIN
+        EXIT;
+      END;
+
+      GetFAPostingDim(Rec);
+    END;
+
+    [EventSubscriber(Table,37,OnAfterValidateEvent,"No.")]
+    LOCAL PROCEDURE GetFAPostingDimAfterValidateNo@50000(VAR Rec@50000 : Record 37;VAR xRec@50001 : Record 37;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."No." = '' THEN BEGIN
+        EXIT;
+      END;
+
+      GetFAPostingDim(Rec);
+    END;
+
+    [EventSubscriber(Table,37,OnValidateTypeOnCopyFromTempSalesLine)]
+    LOCAL PROCEDURE KeepAdvanceEntryNoOnValidateTypeOnCopyFromTempSalesLine@50003(VAR SalesLine@50000 : Record 37;VAR TempSalesLine@50001 : TEMPORARY Record 37);
+    BEGIN
+      // HIS445.DAKO++
+      SalesLine."Entry No. Advance Entry" := TempSalesLine."Entry No. Advance Entry";
+      SalesLine."Entry No. Planning Entry" := TempSalesLine."Entry No. Planning Entry";
+      // HIS445.DAKO--
+    END;
+
+    [EventSubscriber(Table,37,OnValidateNoOnCopyFromTempSalesLine)]
+    LOCAL PROCEDURE KeepAdvanceEntryNoOnValidateNoOnCopyFromTempSalesLine@50008(VAR SalesLine@50000 : Record 37;VAR TempSalesLine@50001 : TEMPORARY Record 37);
+    BEGIN
+      // HIS445.DAKO++
+      SalesLine."Entry No. Advance Entry" := TempSalesLine."Entry No. Advance Entry";
+      SalesLine."Entry No. Planning Entry" := TempSalesLine."Entry No. Planning Entry";
+      // HIS445.DAKO--
+    END;
+
+    LOCAL PROCEDURE GetFAPostingDim@50002(VAR SalesLineVar@50000 : Record 37);
+    VAR
+      FAPostingDimLoc@50001 : Record 50001;
+    BEGIN
+      IF SalesLineVar.Type = SalesLineVar.Type::"Fixed Asset" THEN
+        FAPostingDimLoc.AssignFAPostingDim(FAPostingDimLoc."FA Posting Type"::Disposal,
+          FALSE,SalesLineVar."Dimension Set ID");
+      DimensionManagement.UpdateGlobalDimFromDimSetID(SalesLineVar."Dimension Set ID",SalesLineVar."Shortcut Dimension 1 Code",SalesLineVar."Shortcut Dimension 2 Code");
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-04  stw     272          new function GetFAPostingDim
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS445  2022-06-02  DAKO    HIS445       Keep Entry No. Planning Entry Info's.
+    }
+    END.
+  }
+}
+

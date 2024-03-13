@@ -1,0 +1,93 @@
+OBJECT Page 5408939 ECMBridge Filter
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ECMBridge Dokumentfilter;
+               ENU=ECMBridge Document Filter];
+    SourceTable=Table5408924;
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    OnNewRecord=BEGIN
+                  FilterHead.RESET;
+                  IF FilterHead.FINDLAST THEN
+                    "Entry No." := FilterHead."Entry No." + 1
+                  ELSE
+                    "Entry No." := 1;
+
+                  User := USERID;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1000000000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Group  ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 1000000002;2;Field  ;
+                SourceExpr="Entry No.";
+                ImplicitType=Integer }
+
+    { 1000000003;2;Field  ;
+                SourceExpr=Name;
+                ImplicitType=Code20 }
+
+    { 1000000004;2;Field  ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 1000000005;1;Group  ;
+                Name=Zuordnung;
+                Visible=False;
+                GroupType=Group }
+
+    { 1000000006;2;Field  ;
+                SourceExpr=ContextId;
+                Visible=False;
+                ImplicitType=Text100 }
+
+    { 1000000007;2;Field  ;
+                SourceExpr=User;
+                Editable=False;
+                ImplicitType=Text50 }
+
+    { 1000000008;1;Part   ;
+                CaptionML=[DEU=Filterkriterien;
+                           ENU=Filter Items];
+                SubPageLink=Entry No.=FIELD(Entry No.);
+                PagePartID=Page5408940;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      FilterHead@1000000000 : Record 5408924;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge ()
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/kh    Klaus Haslach
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2014-05-20  HAG/kh              Create page ...
+    }
+    END.
+  }
+}
+

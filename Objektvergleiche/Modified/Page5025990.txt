@@ -1,0 +1,847 @@
+OBJECT Page 5025990 Job Eval. Template List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA13.00,KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=ProjektbewertungsvorlagenÅbersicht;
+               ENU=Job Eval. Template List];
+    ApplicationArea=#KVSPSAEval;
+    SourceTable=Table5025986;
+    DataCaptionFields=Job No.;
+    PageType=List;
+    UsageCategory=Lists;
+    CardPageID=Job Evaluation Template;
+    OnOpenPage=BEGIN
+                 // START KVS001.stw
+                 GetEvalBook;
+                 SetHeadlines;
+                 // STOP KVS001.stw
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       // START KVS001.stw
+                       CalcJobEvalFields(Rec);
+                       // STOP KVS001.stw
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5025852 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025851 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Pro&jektvorlage;
+                                 ENU=&Job-Template];
+                      Image=Template }
+      { 5025850 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ApplicationArea=#KVSPSAEval;
+                      RunObject=Page 5025986;
+                      RunPageView=SORTING(Job No.,Evaluation Book Code,Posting Period);
+                      RunPageLink=Job No.=FIELD(Job No.),
+                                  Evaluation Book Code=FIELD(Evaluation Book Code),
+                                  Posting Period=FIELD(Posting Period);
+                      Image=EditLines }
+      { 50090   ;    ;ActionContainer;
+                      Description=KVS New;
+                      ActionContainerType=ActionItems }
+      { 50093   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Pro&jektvorlage;
+                                 ENU=&Job-Template];
+                      Description=KVS New;
+                      Image=Template }
+      { 50092   ;2   ;Action    ;
+                      CaptionML=[DEU=Projektbewertungsvorlagen lîschen;
+                                 ENU=Delete Job Eval. Templates];
+                      Description=KVS New;
+                      RunObject=Report 50012;
+                      Promoted=Yes;
+                      Image=Delete;
+                      PromotedCategory=Process }
+      { 50091   ;2   ;Action    ;
+                      Name=Excel Export;
+                      CaptionML=[DEU=Excel Export;
+                                 ENU=Excel Export];
+                      Description=KVS New;
+                      RunObject=Report 50039;
+                      Image=Excel }
+    }
+  }
+  CONTROLS
+  {
+    { 5025857;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025856;1;Group     ;
+                GroupType=Repeater }
+
+    { 5025855;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 50094;2  ;Field     ;
+                DrillDown=No;
+                Description=KVS New;
+                SourceExpr="Job Description";
+                ImplicitType=Text100 }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Evaluation Book Code";
+                ImplicitType=Code10 }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Posting Period";
+                ImplicitType=Date }
+
+    { 50095;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Responsibility Center";
+                ImplicitType=Code10 }
+
+    { 50105;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Value 1";
+                ImplicitType=Decimal }
+
+    { 50104;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Value 2";
+                ImplicitType=Decimal }
+
+    { 50103;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Value 3";
+                ImplicitType=Decimal }
+
+    { 50102;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Value 4";
+                ImplicitType=Decimal }
+
+    { 50101;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Value 5";
+                ImplicitType=Decimal }
+
+    { 50100;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Value 6";
+                ImplicitType=Decimal }
+
+    { 50099;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Value 7";
+                ImplicitType=Decimal }
+
+    { 50098;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Value 8";
+                ImplicitType=Decimal }
+
+    { 50097;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Value 9";
+                ImplicitType=Decimal }
+
+    { 50096;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Value 10";
+                ImplicitType=Decimal }
+
+    { 50089;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[1,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,1] }
+
+    { 50088;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[2,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,1] }
+
+    { 50087;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[3,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,1] }
+
+    { 50086;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[4,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,1] }
+
+    { 50085;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[5,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,1] }
+
+    { 50084;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[6,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,1] }
+
+    { 50083;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[7,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,1] }
+
+    { 50082;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[8,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,1] }
+
+    { 50081;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[9,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,1] }
+
+    { 50080;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[10,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,1] }
+
+    { 50079;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[1,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,2] }
+
+    { 50078;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[2,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,2] }
+
+    { 50077;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[3,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,2] }
+
+    { 50076;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[4,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,2] }
+
+    { 50075;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[5,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,2] }
+
+    { 50074;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[6,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,2] }
+
+    { 50073;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[7,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,2] }
+
+    { 50072;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[8,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,2] }
+
+    { 50071;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[9,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,2] }
+
+    { 50070;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[10,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,2] }
+
+    { 50069;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[1,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,3] }
+
+    { 50068;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[2,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,3] }
+
+    { 50067;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[3,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,3] }
+
+    { 50066;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[4,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,3] }
+
+    { 50065;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[5,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,3] }
+
+    { 50064;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[6,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,3] }
+
+    { 50063;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[7,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,3] }
+
+    { 50062;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[8,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,3] }
+
+    { 50061;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[9,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,3] }
+
+    { 50060;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[10,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,3] }
+
+    { 50059;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[1,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,4] }
+
+    { 50058;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[2,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,4] }
+
+    { 50057;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[3,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,4] }
+
+    { 50056;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[4,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,4] }
+
+    { 50055;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[5,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,4] }
+
+    { 50054;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[6,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,4] }
+
+    { 50053;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[7,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,4] }
+
+    { 50052;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[8,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,4] }
+
+    { 50051;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[9,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,4] }
+
+    { 50050;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[10,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,4] }
+
+    { 50049;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[1,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,5] }
+
+    { 50048;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[2,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,5] }
+
+    { 50047;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[3,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,5] }
+
+    { 50046;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[4,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,5] }
+
+    { 50045;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[5,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,5] }
+
+    { 50044;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[6,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,5] }
+
+    { 50043;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[7,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,5] }
+
+    { 50042;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[8,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,5] }
+
+    { 50041;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[9,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,5] }
+
+    { 50040;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[10,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,5] }
+
+    { 50039;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[1,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,6] }
+
+    { 50038;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[2,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,6] }
+
+    { 50037;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[3,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,6] }
+
+    { 50036;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[4,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,6] }
+
+    { 50035;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[5,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,6] }
+
+    { 50034;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[6,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,6] }
+
+    { 50033;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[7,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,6] }
+
+    { 50032;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[8,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,6] }
+
+    { 50031;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[9,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,6] }
+
+    { 50030;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[10,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,6] }
+
+    { 50029;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[1,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,7] }
+
+    { 50028;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[2,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,7] }
+
+    { 50027;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[3,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,7] }
+
+    { 50026;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[4,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,7] }
+
+    { 50025;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[5,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,7] }
+
+    { 50024;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[6,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,7] }
+
+    { 50023;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[7,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,7] }
+
+    { 50022;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[8,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,7] }
+
+    { 50021;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[9,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,7] }
+
+    { 50020;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[10,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,7] }
+
+    { 50019;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[1,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,8] }
+
+    { 50018;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[2,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,8] }
+
+    { 50017;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[3,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,8] }
+
+    { 50016;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[4,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,8] }
+
+    { 50015;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[5,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,8] }
+
+    { 50014;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[6,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,8] }
+
+    { 50013;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[7,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,8] }
+
+    { 50012;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[8,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,8] }
+
+    { 50011;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[9,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,8] }
+
+    { 50010;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[10,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,8] }
+
+    { 50009;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[1,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,9] }
+
+    { 50008;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[2,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,9] }
+
+    { 50007;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[3,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,9] }
+
+    { 50006;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[4,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,9] }
+
+    { 50005;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[5,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,9] }
+
+    { 50004;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[6,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,9] }
+
+    { 50003;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[7,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,9] }
+
+    { 50002;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[8,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,9] }
+
+    { 50001;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[9,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,9] }
+
+    { 50000;2  ;Field     ;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr=ColumnValuesDisplayed[10,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,9] }
+
+  }
+  CODE
+  {
+    VAR
+      _HIS_@50006 : Integer;
+      EvalTemplate@50000 : Record 5025985;
+      ColumnValuesDisplayed@50005 : ARRAY [10,10] OF Decimal;
+      ColumnTextDisplayed@50004 : ARRAY [10,10] OF Text;
+      EvalTemplateCode@50003 : Code[20];
+
+    LOCAL PROCEDURE GetEvalBook@60000();
+    BEGIN
+      // START KVS001.stw
+      EvalTemplate.SETRANGE("Show in Job Evaluation",TRUE);
+      IF EvalTemplate.FINDFIRST THEN BEGIN
+        EvalTemplateCode := EvalTemplate."Evaluation Book Code";
+      END;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE SetHeadlines@60001();
+    VAR
+      k@60000 : Integer;
+      JobEvalTemplLine@60001 : Record 5025987;
+      i@50001 : Integer;
+      j@50000 : Integer;
+    BEGIN
+      // START KVS001.stw
+      EvalTemplate.SETRANGE("Evaluation Book Code",EvalTemplateCode);
+      EvalTemplate.SETRANGE("Show in Job Evaluation",TRUE);
+
+      IF EvalTemplate.FINDSET THEN BEGIN
+        i := 1;
+        j := 1;
+        REPEAT
+          FOR k := 1 TO 4 DO BEGIN
+            IF k = 1 THEN
+              ColumnTextDisplayed[i,j] := JobEvalTemplLine.FIELDCAPTION("Input Amount") + ' ' + EvalTemplate.Description;
+            IF k = 2 THEN
+              ColumnTextDisplayed[i,j] := JobEvalTemplLine.FIELDCAPTION("Evaluation Amount") + ' ' + EvalTemplate.Description;
+            IF k = 3 THEN
+              ColumnTextDisplayed[i,j] := JobEvalTemplLine.FIELDCAPTION("Amount to Post") + ' ' + EvalTemplate.Description;
+            IF k = 4 THEN
+              ColumnTextDisplayed[i,j] := JobEvalTemplLine.FIELDCAPTION("Amount Posted Previous") + ' ' + EvalTemplate.Description;
+
+            IF i = 10 THEN BEGIN
+              i := 1;
+              j := j + 1;
+            END ELSE
+              i := i + 1;
+          END;
+        UNTIL EvalTemplate.NEXT = 0;
+      END;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE CalcJobEvalFields@60002(pJobEvalHeader@60000 : Record 5025986);
+    VAR
+      k@60002 : Integer;
+      JobEvalTemplLine@60001 : Record 5025987;
+      i@50001 : Integer;
+      j@50000 : Integer;
+    BEGIN
+      // START KVS001.stw
+      EvalTemplate.RESET;
+      EvalTemplate.SETRANGE("Evaluation Book Code",EvalTemplateCode);
+      EvalTemplate.SETRANGE("Show in Job Evaluation",TRUE);
+
+      IF EvalTemplate.FINDSET THEN BEGIN
+        i := 1;
+        j := 1;
+
+        REPEAT
+          JobEvalTemplLine.SETRANGE("Job No.",pJobEvalHeader."Job No.");
+          JobEvalTemplLine.SETRANGE("Evaluation Book Code",EvalTemplateCode);
+          JobEvalTemplLine.SETRANGE("Row No.",EvalTemplate."Row No.");
+          FOR k := 1 TO 4 DO BEGIN
+            IF k = 1 THEN
+              IF JobEvalTemplLine.FINDFIRST THEN
+                ColumnValuesDisplayed[i,j] := JobEvalTemplLine."Input Amount"
+              ELSE
+                ColumnValuesDisplayed[i,j] := 0;
+            IF k = 2 THEN
+              IF JobEvalTemplLine.FINDFIRST THEN
+                ColumnValuesDisplayed[i,j] := JobEvalTemplLine."Evaluation Amount"
+              ELSE
+                ColumnValuesDisplayed[i,j] := 0;
+            IF k = 3 THEN
+              IF JobEvalTemplLine.FINDFIRST THEN
+                ColumnValuesDisplayed[i,j] := JobEvalTemplLine."Amount to Post"
+              ELSE
+                ColumnValuesDisplayed[i,j] := 0;
+            IF k = 4 THEN
+              IF JobEvalTemplLine.FINDFIRST THEN
+                ColumnValuesDisplayed[i,j] := JobEvalTemplLine."Amount Posted Previous"
+              ELSE
+                ColumnValuesDisplayed[i,j] := 0;
+
+            IF i = 10 THEN BEGIN
+              i := 1;
+              j := j + 1;
+            END ELSE
+              i := i + 1;
+          END;
+        UNTIL EvalTemplate.NEXT = 0;
+      END;
+      // STOP KVS001.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project 600
+      ---------------------------------------------------------------
+      Extended Job Evaluation
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      stw Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  25.07.08    stw  3128         created
+      01  17.11.11    mr   3390         Menu enu caption changed
+      02  25.04.12    mr                German Page Caption changed
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-26  stw     187          show fields "Job Description" and "Value 1 - 10"
+                              214          Action added: Delete Delete Job Eval. Templates
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS104  2020-07-31  DAKO    100057732    New Field "Responsibility Center"
+      003 HIS086  2020-06-15  stw     1223         Implement KT1223 (HIS086)
+    }
+    END.
+  }
+}
+

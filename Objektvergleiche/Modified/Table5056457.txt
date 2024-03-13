@@ -1,0 +1,129 @@
+OBJECT Table 5056457 Absent Days Workflow/8
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.06.20;
+    Time=22:32:06;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               LcTimeAcc@1113500003 : Code[10];
+               LdBegActYear@1113500002 : Date;
+               LdEndActYear@1113500001 : Date;
+               LnRemVac@1113500000 : Decimal;
+               LbFlag@1113500004 : Boolean;
+             BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnRename=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Fehltage Workflow;
+               ENU=Absent Days Workflow];
+    Description=GrADWorkflow8;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Process No.         ;Integer       ;CaptionML=[DEU=Vorgangsnr.;
+                                                              ENU=Process No.];
+                                                   NotBlank=Yes }
+    { 10  ;   ;Employee No.        ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Personalnr.;
+                                                              ENU=Employee No.];
+                                                   NotBlank=Yes }
+    { 20  ;   ;Name                ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Employee No.)));
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Editable=No }
+    { 30  ;   ;From Date           ;Date          ;CaptionML=[DEU=Von Datum;
+                                                              ENU=From Date] }
+    { 40  ;   ;To Date             ;Date          ;CaptionML=[DEU=Bis Datum;
+                                                              ENU=To Date] }
+    { 100 ;   ;TA No. Absent Day 1 ;Code10        ;TableRelation="Time Account/T".No. WHERE (Class (Absent Days)=CONST(Application));
+                                                   CaptionML=[DEU=Zeitkontennr. Fehltag 1;
+                                                              ENU=TA No. Absent Day 1] }
+    { 110 ;   ;TA Descr. Absent Day 1;Text50      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Account/T".Description WHERE (No.=FIELD(TA No. Absent Day 1)));
+                                                   CaptionML=[DEU=Zeitkontenbeschr. Fehltag 1;
+                                                              ENU=TA Descr. Absent Day 1];
+                                                   Editable=No }
+    { 200 ;   ;TA No. Absent Day 2 ;Code10        ;TableRelation="Time Account/T".No. WHERE (Class (Absent Days)=CONST(Application));
+                                                   CaptionML=[DEU=Zeitkontennr. Fehltag 2;
+                                                              ENU=TA No. Absent Day 2] }
+    { 210 ;   ;TA Descr. Absent Day 2;Text50      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Account/T".Description WHERE (No.=FIELD(TA No. Absent Day 2)));
+                                                   CaptionML=[DEU=Zeitkontenbeschr. Fehltag 2;
+                                                              ENU=TA Descr. Absent Day 2];
+                                                   Editable=No }
+    { 500 ;   ;Dimension Code      ;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code;
+                                                              ENU=Dimension Code] }
+    { 510 ;   ;Dimension Value     ;Code20        ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(Dimension Code),
+                                                                                                         DimensionValue=FIELD(Dimension Value));
+                                                   CaptionML=[DEU=Dimension Wert;
+                                                              ENU=Dimension Value] }
+    { 520 ;   ;Dimension Value Description;Text250;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(Dimension Code),
+                                                                                                                    DimensionValue=FIELD(Dimension Value)));
+                                                   CaptionML=[DEU=Dimension Wert Beschreibung;
+                                                              ENU=Dimension Value Description];
+                                                   Editable=No }
+    { 600 ;   ;Status Workflow     ;Option        ;CaptionML=[DEU=Status Workflow;
+                                                              ENU=Status Workflow];
+                                                   OptionCaptionML=[DEU=" ,Offen,Abgelehnt,Genehmigt,Storniert,Dummy";
+                                                                    ENU=" ,Open,Rejected,Approved,Cancelled,Dummy"];
+                                                   OptionString=[ ,Open,Rejected,Approved,Cancelled,Dummy] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte Žnderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte Žnderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte Žnderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Process No.                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500008 : Codeunit 5056250;
+      GuExpServices@1113500004 : Codeunit 5056251;
+      GrSetup@1113500015 : Record 5056250;
+      GrSetup2@1113500003 : Record 5056318;
+      GrEmployee@1113500002 : Record 5056260;
+      GrEmplFieldLine@1113500005 : Record 5056262;
+      GrTimeAcc@1113500016 : Record 5056290;
+      GrTimeAcc1@1113500017 : Record 5056290;
+      GrTimePlan@1113500007 : Record 5056320;
+      GrATAppl@1113500001 : Record 5056321;
+      GiMTLineNo@1113500000 : Integer;
+
+    BEGIN
+    END.
+  }
+}
+

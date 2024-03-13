@@ -1,0 +1,95 @@
+OBJECT Codeunit 50203 SAP Execute Payroll Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_ParameterErr@1000000000 : TextConst 'DEU=Die Parameter DatePar und AccUnitPar mÅssen gefÅllt sein.;ENU=The Paramter DatePar and AccUnitPar must have a value';
+      C_XMLError@1000000001 : TextConst 'DEU=Die Åbergebene XML Struktur konnte nicht Åbergeben werden.;ENU=The imported XML structure could not be transfered.';
+      C_NoRecordsFoundError@1000000002 : TextConst 'DEU=Keine DatensÑtze zum Einlesen gefunden.;ENU=No records found for export';
+
+    [External]
+    PROCEDURE ExportPayrollData@50000(AccUnitPar@50001 : Code[10];DatePar@50000 : Text;VAR ExportPayrollDataVar@50002 : XMLport 50201) : Boolean;
+    VAR
+      SAPInterfaceSetupLoc@50003 : Record 50200;
+      SAPPayrollDataExpBufferLoc@50004 : Record 50202;
+      UserSetupLoc@1000000000 : Record 91;
+      DateLoc@50008 : Date;
+      DayLoc@50007 : Integer;
+      MonthLoc@50006 : Integer;
+      YearLoc@50005 : Integer;
+    BEGIN
+      IF (DatePar = '') OR
+         (DatePar = '000000') OR
+         (AccUnitPar = '')
+      THEN BEGIN
+        ERROR(C_ParameterErr);
+        EXIT(FALSE);
+      END;
+
+      SAPInterfaceSetupLoc.GET;
+      IF NOT SAPInterfaceSetupLoc."SAP Interface active" THEN BEGIN
+        SAPInterfaceSetupLoc.TESTFIELD("SAP Interface active",TRUE);
+        EXIT(FALSE);
+      END ELSE BEGIN
+        IF SAPInterfaceSetupLoc."Accounting Unit" <> AccUnitPar THEN BEGIN
+          SAPInterfaceSetupLoc.TESTFIELD("Accounting Unit",AccUnitPar);
+          EXIT(FALSE);
+        END;
+      END;
+
+      UserSetupLoc.GET(USERID);
+      IF NOT UserSetupLoc."SAP Interface Administrator" THEN BEGIN
+        UserSetupLoc.TESTFIELD("SAP Interface Administrator",TRUE);
+        EXIT(FALSE);
+      END;
+
+      // Convert DatePar from DataType text to date
+      // Format value for DatePar = MMYYYY
+      DayLoc := 1;
+      MonthLoc := 0;
+      YearLoc := 0;
+      EVALUATE(MonthLoc,COPYSTR(DatePar,1,2));
+      EVALUATE(YearLoc,COPYSTR(DatePar,3,6));
+      DateLoc := DMY2DATE(DayLoc,MonthLoc,YearLoc);
+
+      SAPPayrollDataExpBufferLoc.SETRANGE("In Period",DateLoc);
+      IF SAPPayrollDataExpBufferLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        ExportPayrollDataVar.SETTABLEVIEW(SAPPayrollDataExpBufferLoc);
+        IF ExportPayrollDataVar.EXPORT THEN BEGIN
+          EXIT(TRUE);
+        END ELSE BEGIN
+          ERROR(C_XMLError);
+          EXIT(FALSE);
+        END;
+      END ELSE BEGIN
+        ERROR(C_NoRecordsFoundError);
+        EXIT(FALSE);
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     132          Created
+                              534          Bugfix
+    }
+    END.
+  }
+}
+

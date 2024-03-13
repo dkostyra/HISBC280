@@ -1,0 +1,1675 @@
+OBJECT Page 6085600 CDC Document List With Image
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW17.00.00.8.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Belegjournal;
+               ENU=Document Journal];
+    InsertAllowed=No;
+    SourceTable=Table6085590;
+    PageType=Worksheet;
+    RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=0,Verarbeiten,2,Dokument,Vorlage,öbersetzungen,Kreditoren,Debitor;
+                                ENU=0,Process,2,Document,Template,Translations,Vendor,Customer];
+    OnOpenPage=VAR
+                 DocStatusCodes@1160040004 : Record 6085779;
+                 ContiniaCompanySetup@1160040006 : Record 6192773;
+                 UpgradeMgt@1160040000 : Codeunit 6085606;
+                 CODC@1160040001 : Codeunit 6085617;
+                 DCContiniaLicenseMgt@6085573 : Codeunit 6192771;
+                 CDCModuleLicense@6085574 : Codeunit 6086008;
+               BEGIN
+                 UpgradeMgt.CheckDataVersion;
+
+                 CODC.IsCompanyActive(FALSE);
+
+                 FILTERGROUP := 2;
+                 IF GETFILTER("Document Category Code") <> '' THEN
+                   CurrentDocCategory := GETRANGEMAX("Document Category Code");
+
+                 IF GETFILTER(Status) <> '' THEN
+                   StatusFilter := GETRANGEMAX(Status);
+                 FILTERGROUP := 0;
+
+                 IsUsingPurchOrders := PurchDocMgt.GetIsUsingPurchOrders;
+
+                 SetSourceNoNameVisibility;
+                 UpdateList;
+
+                 ShowStatusCode := NOT DocStatusCodes.ISEMPTY;
+                 ShowMoveToCompany := DCContiniaLicenseMgt.DiffCompaniesWithDC;
+                 ShowDocCard := CDCModuleLicense.IsAdvCaptureActivated(FALSE);
+                 ShowEventNotifier := NOT WebClientMgt.IsWebClient;
+
+                 Channel := CREATEGUID;
+                 IF WebClientMgt.IsWebClient THEN
+                   MessageBusSocket := MessageBusSocket.MessageBusSocket(Channel)
+                 ELSE
+                   EventNotifierSource.ADDTEXT(Channel);
+
+                 CurrPage.CaptureUI.PAGE.SetConfig(CurrPage.Header.PAGE.CAPTION,'',Channel);
+
+                 CDCModuleLicense.ShowAppNotifications;
+               END;
+
+    OnClosePage=BEGIN
+                  TempFileStorage.Clear;
+                END;
+
+    OnAfterGetRecord=VAR
+                       MessageBusSocket@6085574 : Codeunit 6085668;
+                       ApprovalMgt@6085576 : Codeunit 6085722;
+                       ContiniaUserMgt@6085578 : Codeunit 6085781;
+                       RecRef@6085577 : RecordRef;
+                       LastMessage@6085575 : Code[20];
+                       EmptyGuid@6085573 : GUID;
+                     BEGIN
+                       UpdateSearchTexts;
+                       HasOrderCrMemo := (PurchDocMgt.GetNoOfPurchOrders(Rec) <> 0) OR (PurchDocMgt.GetNoOfPurchReturnOrders(Rec) <> 0);
+                       ShowIncomingEmail := "E-Mail GUID" <> EmptyGuid;
+                       StatusIsOpen := Status = Status::Open;
+                       StatusIsRegistered := Status = Status::Registered;
+                       StatusIsRejected := Status = Status::Rejected;
+                       ShowForceRegister := ContiniaUserMgt.IsForceRegisterAllowed(FALSE);
+                       IF "No." <> '' THEN BEGIN
+                         IF Status = Status::Open THEN BEGIN
+                           RecRef.GETTABLE(Rec);
+                           NoOfAttachments := DocMgt.GetNoOfDocForRecRef(RecRef);
+                         END ELSE
+                           NoOfAttachments := DocMgt.GetNoOfDocForDoc("Created Doc. Table No.","Created Doc. Subtype","Created Doc. No.","Created Doc. Ref. No.");
+                       END ELSE
+                         NoOfAttachments := 0;
+
+                       IF WebClientMgt.IsWebClient THEN BEGIN
+                         LastMessage := MessageBusSocket.Pop();
+                         IF LastMessage <> '' THEN
+                           HandleSimpleCommand(LastMessage);
+                       END;
+
+                       ResetSkipConfirmMsg;
+                       //CALCFIELDS("TIFF Image File","PDF File","Misc. File","XML File","HTML File"); Needed in NAV2013
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           UpdateSearchTexts;
+                           ShowVendorCard := HasSourceID AND (GetSourceTableNo = DATABASE::Vendor);
+                           ShowXMLViewer := "File Type" = "File Type"::XML;
+                           ShowXMLAttachments := HasXmlAttachments;
+                           ShowSplitAndMerge := CanBeSplitOrMerged;
+                           ShowUOMTranslation := GetSourceTableNo = DATABASE::Vendor;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000028;  ;ActionContainer;
+                      Name=ActionItems;
+                      ActionContainerType=ActionItems }
+      { 6085600 ;1   ;ActionGroup;
+                      Name=RegisterGroup;
+                      CaptionML=[DEU=&Registrieren;
+                                 ENU=&Register] }
+      { 6085599 ;2   ;Action    ;
+                      Name=Register;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=&Registrieren;
+                                 ENU=&Register];
+                      ToolTipML=[DEU=Registriert das Dokument mit der Konfiguration der auf das Dokument angewendeten Vorlage.;
+                                 ENU=Register the document using the configuration of the template applied to the document.];
+                      Promoted=Yes;
+                      Enabled=HasDocuments AND StatusIsOpen;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Template@1000000001 : Record 6085579;
+                                 Doc@6085573 : Record 6085590;
+                               BEGIN
+                                 Doc := Rec;
+                                 Doc.RegisterYN;
+                                 CurrPage.UPDATE(FALSE);
+
+                                 IF ISEMPTY THEN BEGIN
+                                   CurrPage.CaptureUI.PAGE.ClearImage;
+                                   CurrPage.Header.PAGE.ClearPage;
+                                 END;
+                               END;
+                                }
+      { 6085610 ;2   ;Action    ;
+                      Name=ForceRegister;
+                      CaptionML=[DEU=Registrieren erzwingen;
+                                 ENU=Force Register];
+                      ToolTipML=[DEU=Erzwingt die Registrierung des Dokuments und ignoriert Fehler und Warnungen, die normalerweise die Registrierung unterbrechen wÅrden. Dies kann zu einem nur teilweise korrekten Dokument fÅhren. Wenn beispielsweise die Zeilenerkennung aktiviert ist und einige Zeilen unvollstÑndig sind, werden nur vollstÑndige Zeilen registriert und in das erstellte Dokument Åbertragen.;
+                                 ENU=Forces registration of the document ignoring errors and warnings that usually would interrupt the registration. This could result in a partly created document. E.g., if capturing lines and some lines are incomplete, only complete lines are registered and transferred to the created document.];
+                      Visible=ShowForceRegister;
+                      Enabled=[HasDocuments AND StatusIsOpen ];
+                      Image=EncryptionKeys;
+                      OnAction=VAR
+                                 Template@1000000001 : Record 6085579;
+                                 Doc@6085573 : Record 6085590;
+                               BEGIN
+                                 IF NOT CONFIRM(ForceRegisterQst,TRUE,TABLECAPTION,"No.") THEN
+                                   EXIT;
+
+                                 Doc := Rec;
+                                 Doc."Force Register" := TRUE;
+                                 Doc.RegisterYN;
+                                 CurrPage.UPDATE(FALSE);
+
+                                 IF ISEMPTY THEN BEGIN
+                                   CurrPage.CaptureUI.PAGE.ClearImage;
+                                   CurrPage.Header.PAGE.ClearPage;
+                                 END;
+                               END;
+                                }
+      { 6085598 ;2   ;Action    ;
+                      Name=Reject;
+                      CaptionML=[DEU=Ablehnen;
+                                 ENU=Re&ject];
+                      ToolTipML=[DEU=Das Dokument ablehnen und den Status in abgelehnt Ñndern.;
+                                 ENU=Reject the document, which changes the status to rejected.];
+                      Promoted=Yes;
+                      Enabled=HasDocuments AND StatusIsOpen;
+                      PromotedIsBig=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Doc@6085573 : Record 6085590;
+                               BEGIN
+                                 Doc := Rec;
+                                 Doc.Reject;
+                                 CurrPage.UPDATE(FALSE);
+
+                                 IF ISEMPTY THEN BEGIN
+                                   CurrPage.CaptureUI.PAGE.ClearImage;
+                                   CurrPage.Header.PAGE.ClearPage;
+                                 END;
+                               END;
+                                }
+      { 6085578 ;2   ;Action    ;
+                      Name=Reopen;
+                      CaptionML=[DEU=Stat&us zurÅcksetzen;
+                                 ENU=Re&open];
+                      ToolTipML=[DEU=Setzt das Dokument zurÅck auf den Status offen.;
+                                 ENU=Reopen the document again.];
+                      Promoted=Yes;
+                      Enabled=HasDocuments AND (StatusIsRegistered OR StatusIsRejected);
+                      PromotedIsBig=Yes;
+                      Image=ReOpen;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Doc@6085573 : Record 6085590;
+                               BEGIN
+                                 Doc := Rec;
+                                 Doc.Reopen;
+                                 CurrPage.UPDATE(FALSE);
+
+                                 IF ISEMPTY THEN BEGIN
+                                   CurrPage.CaptureUI.PAGE.ClearImage;
+                                   CurrPage.Header.PAGE.ClearPage;
+                                 END;
+                               END;
+                                }
+      { 6085579 ;2   ;Action    ;
+                      Name=RegisterBatch;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Stapel registrieren;
+                                 ENU=Register Batch];
+                      ToolTipML=[DEU=Registrieren Sie einen Stapel von Dokumenten. Dadurch werden nur Dokumente registriert, die keine Fehler oder Warnungen enthalten.;
+                                 ENU=Register a batch of documents. This will register only documents that does not contain any errors or warnings.];
+                      Promoted=Yes;
+                      Enabled=HasDocuments AND StatusIsOpen;
+                      Image=PostBatch;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Document@161024012 : Record 6085590;
+                               BEGIN
+                                 Document.COPY(Rec);
+                                 Document.MARKEDONLY(TRUE);
+                                 IF Document.ISEMPTY THEN BEGIN
+                                   CurrPage.SETSELECTIONFILTER(Document);
+                                   IF Document.COUNT < 2 THEN BEGIN
+                                     Document.MARKEDONLY(FALSE);
+                                     Document.COPYFILTERS(Rec);
+                                   END;
+                                 END;
+
+                                 IF NOT CONFIRM(Text002,TRUE,Document.COUNT) THEN
+                                   EXIT;
+
+                                 REPORT.RUNMODAL(REPORT::"CDC Batch Register Documents",FALSE,FALSE,Document);
+                                 CurrPage.UPDATE(FALSE);
+
+                                 IF ISEMPTY THEN BEGIN
+                                   CurrPage.CaptureUI.PAGE.ClearImage;
+                                   CurrPage.Header.PAGE.ClearPage;
+                                 END;
+                               END;
+                                }
+      { 6085573 ;2   ;Action    ;
+                      Name=Filter;
+                      CaptionML=[DEU=&Filter;
+                                 ENU=&Filter];
+                      ToolTipML=[DEU=ôffnet ein Fenster, um die Vorlagen in der Liste zu filtern.;
+                                 ENU=Open a window to filter the documents in the list.];
+                      Promoted=Yes;
+                      Visible=NOT IsSourceNoNameVisible;
+                      Enabled=HasDocuments;
+                      Image=FilterLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FilterSourceRecPage@6085573 : Page 6085609;
+                                 NewSourceRecTreeId@6085574 : Integer;
+                               BEGIN
+                                 IF "Document Category Code" <> '' THEN BEGIN
+                                   FilterSourceRecPage.SetValues("Document Category Code","Source Record ID Tree ID");
+                                   FilterSourceRecPage.LOOKUPMODE(TRUE);
+                                   IF FilterSourceRecPage.RUNMODAL = ACTION::LookupOK THEN
+                                     FilterSourceRecPage.GetValues(NewSourceRecTreeId);
+                                 END;
+
+                                 IF NewSourceRecTreeId <> 0 THEN
+                                   SETRANGE("Source Record ID Tree ID",NewSourceRecTreeId)
+                                 ELSE
+                                   SETRANGE("Source Record ID Tree ID");
+                               END;
+                                }
+      { 1000000026;1 ;ActionGroup;
+                      Name=Functions;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 6085576 ;2   ;Action    ;
+                      Name=Document Card;
+                      ShortCutKey=Shift+Ctrl+E;
+                      CaptionML=[DEU=&Dokumentenkarte;
+                                 ENU=&Document Card];
+                      ToolTipML=[DEU=ôffnet die Dokumentenkarte, in welcher man Zeilen erkennen und mit einem einzelnen Dokument arbeiten kann.;
+                                 ENU=Open the document card where you can recognize lines and work with a single document at the time.];
+                      RunObject=Page 6085594;
+                      RunPageView=SORTING(No.);
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Visible=ShowDocCard;
+                      PromotedIsBig=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Category4 }
+      { 161024022;2  ;Action    ;
+                      Name=Recognize Fields;
+                      ShortCutKey=Ctrl+F9;
+                      CaptionML=[DEU=Felder erkennen;
+                                 ENU=&Recognize Fields];
+                      ToolTipML=[DEU=Erkennen und erfassen Sie alle Felder im Dokument anhand der angewendeten Vorlage. Document Capture sucht nach dem Herkunftsdatensatz und der Vorlage, sofern dies nicht bereits im Dokument angegeben ist.;
+                                 ENU=Recognize and capture all fields on the document using the applied template. Document Capture will search for the source record and template if not already specified on the document.];
+                      Promoted=Yes;
+                      Enabled=HasDocuments AND StatusIsOpen;
+                      PromotedIsBig=Yes;
+                      Image=SuggestVendorBills;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Documents@161024013 : Record 6085590;
+                                 Document@161024014 : Record 6085590;
+                                 CaptureEngine@1000000000 : Codeunit 6085575;
+                                 SourceNo@1000000002 : Code[200];
+                                 UpdateHtml@1000 : Boolean;
+                               BEGIN
+                                 UpdateHtml := FALSE;
+
+                                 CurrPage.SETSELECTIONFILTER(Documents);
+                                 IF Documents.COUNT > 1 THEN BEGIN
+                                   IF NOT CONFIRM(Text001,TRUE,Documents.COUNT) THEN
+                                     ERROR('');
+
+                                   IF Documents.FINDSET THEN
+                                     REPEAT
+                                       Document := Documents;
+                                       CaptureEngine.CaptureDocument(Document);
+
+                                       IF Document."File Type" = Document."File Type"::XML THEN
+                                         IF Document.CreateHtmlFile(FALSE) THEN
+                                           UpdateHtml := TRUE;
+
+                                       COMMIT;
+                                     UNTIL Documents.NEXT = 0;
+                                 END ELSE BEGIN
+                                   SourceNo := GetSourceID;
+                                   CaptureEngine.SetHideWindow(WebClientMgt.IsWebClient);
+                                   CaptureEngine.CaptureDocument(Rec);
+
+                                   IF (GetSourceID = '') THEN
+                                     EXIT;
+
+                                   IF (GetSourceID = SourceNo) AND ("Template No." = '') THEN BEGIN
+                                     COMMIT;
+                                     VALIDATE("Template No.",GetDefaultTemplate(TRUE));
+                                     MODIFY(TRUE);
+                                     CaptureEngine.CaptureDocument(Rec);
+                                   END;
+
+                                   IF "File Type" = "File Type"::XML THEN
+                                     IF CreateHtmlFile(FALSE) THEN
+                                       UpdateHtml := TRUE;
+                                 END;
+
+                                 EnableFields;
+
+                                 CurrPage.Header.PAGE.UpdatePage; //RTC will drop the relationship between this page and the Header page
+                                 CurrPage.Comments.PAGE.UpdatePage; //RTC will drop the relationship between this page and the Comments page
+                                 CurrPage.UPDATE(FALSE); // This will restore the dropped relationship
+
+                                 CurrPage.CaptureUI.PAGE.RedrawValues;
+
+                                 IF UpdateHtml THEN BEGIN
+                                   CurrPage.CaptureUI.PAGE.ClearImage;
+                                   CurrPage.CaptureUI.PAGE.UpdateImage;
+                                 END;
+
+                                 CurrPage.CaptureUI.PAGE.SetSendAllPendingCommands(TRUE);
+
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 161024016;2  ;Action    ;
+                      Name=Match Lines;
+                      ShortCutKey=Ctrl+M;
+                      CaptionML=[DEU=Bestellabgleich;
+                                 ENU=&Match Lines];
+                      ToolTipML=[DEU=Mit dem Dokument abgestimmten Zeilen anzeigen oder bearbeiten.;
+                                 ENU=View or edit lines matched to the document.];
+                      Promoted=Yes;
+                      Visible=ShowMatchLines;
+                      Enabled=HasTemplate AND HasDocuments AND StatusIsOpen;
+                      PromotedIsBig=Yes;
+                      Image=Splitlines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Template@1000000001 : Record 6085579;
+                               BEGIN
+                                 TestSourceNoAndTemplNo;
+                                 TestStatus;
+
+                                 Template.GET("Template No.");
+                                 Template.TESTFIELD("Codeunit ID: Show Match");
+                                 CODEUNIT.RUN(Template."Codeunit ID: Show Match",Rec);
+                                 GET("No.");
+                                 ValidateDocument;
+                               END;
+                                }
+      { 161024018;2  ;Action    ;
+                      Name=Validate;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=&Validieren;
+                                 ENU=&Validate];
+                      ToolTipML=[DEU=öberprÅft das Dokument, die Felder und Zeilen mit der angewendeten Vorlage, um zu prÅfen, ob das Dokument registriert werden kann.;
+                                 ENU=Validate the document, fields, and lines, using the applied template, to check if the document can be registered.];
+                      Enabled=HasDocuments AND StatusIsOpen;
+                      Image=CheckRulesSyntax;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ValidateDocument;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 6085575 ;2   ;Action    ;
+                      Name=AutoDelegate;
+                      CaptionML=[DEU=Automatisch an Benutzer weiterleiten;
+                                 ENU=Auto Delegate To User];
+                      Image=Delegate;
+                      OnAction=VAR
+                                 AssignDocumentMgt@6085573 : Codeunit 6086019;
+                               BEGIN
+                                 AssignDocumentMgt.AutoDelegateDocument(Rec);
+                               END;
+                                }
+      { 6085591 ;2   ;Action    ;
+                      Name=Navigate;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Enabled=HasDocuments AND (StatusIsRegistered OR StatusIsRejected);
+                      PromotedIsBig=Yes;
+                      Image=MakeOrder;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ShowRegisteredDoc;
+                               END;
+                                }
+      { 161024017;2  ;Action    ;
+                      Name=Create/Select Template;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Erzeuge/WÑhle Vorlage;
+                                 ENU=Crea&te/Select Template];
+                      ToolTipML=[DEU=Erstellen Sie eine neue oder wÑhlen Sie eine vorhandene Vorlage aus, die auf das Dokument angewendet werden soll.;
+                                 ENU=Create a new or select an existing template to apply to the document.];
+                      Enabled=HasDocuments AND StatusIsOpen;
+                      Image=ApplyTemplate;
+                      OnAction=VAR
+                                 Template@161024014 : Record 6085579;
+                                 CaptureEngine@161024013 : Codeunit 6085575;
+                                 NewTemplateNo@161024012 : Code[20];
+                               BEGIN
+                                 TestStatus;
+
+                                 IF "File Type" = "File Type"::XML THEN
+                                   Template.GET("XML Master Template No.");
+
+                                 NewTemplateNo := Template.CreateNew("Document Category Code","Source Record ID Tree ID",FALSE);
+                                 IF (NewTemplateNo <> '') THEN BEGIN
+                                   VALIDATE("Template No.",NewTemplateNo);
+                                   MODIFY(TRUE);
+
+                                   CaptureEngine.CaptureDocument(Rec);
+                                   EnableFields;
+
+                                   CurrPage.Header.PAGE.UpdatePage; //RTC will drop the relationship between this page and the Header page
+                                   CurrPage.Comments.PAGE.UpdatePage; //RTC will drop the relationship between this page and the Comments page
+                                   CurrPage.UPDATE(FALSE); // This will restore the dropped relationship
+
+                                   EnableFields;
+
+                                   CurrPage.CaptureUI.PAGE.RedrawValues;
+                                   CurrPage.CaptureUI.PAGE.SetSendAllPendingCommands(TRUE);
+                                 END;
+                               END;
+                                }
+      { 6085582 ;2   ;Action    ;
+                      Name=Move to Company;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=In &Mandant verschieben;
+                                 ENU=Move to &Company];
+                      ToolTipML=[DEU=ôffnen ein Fenster, um einen anderen Mandanten auszuwÑhlen, in den das Dokument verschoben werden soll.;
+                                 ENU=Open a window to select another company to move the document to.];
+                      Promoted=Yes;
+                      Visible=ShowMoveToCompany;
+                      Enabled=HasDocuments AND StatusIsOpen;
+                      Image=Export;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 Documents@161024012 : Record 6085590;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(Documents);
+                                 CODEUNIT.RUN(CODEUNIT::"CDC Doc. - Move to Company",Documents);
+                               END;
+                                }
+      { 6085593 ;2   ;Action    ;
+                      Name=Split and Merge;
+                      CaptionML=[DEU=Teilen und zusammenfÅhren;
+                                 ENU=Split and Merge];
+                      ToolTipML=[DEU=ôffnet ein Fenster, um ein oder mehrere Dokumente zu teilen und zusammenzufÅhren.;
+                                 ENU=Open a window to split and merge one or more documents.];
+                      Promoted=Yes;
+                      Enabled=HasDocuments AND StatusIsOpen AND ShowSplitAndMerge;
+                      Image=Documents;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 DocModMgt@6085573 : Codeunit 6085613;
+                               BEGIN
+                                 DocModMgt.SplitAndMergeDocument(Rec,CurrentDocCategory);
+
+                                 IF NOT WebClientMgt.IsWebClient THEN BEGIN
+                                   CurrPage.UPDATE(FALSE);
+                                   IF FIND('=') THEN
+                                     CurrPage.CaptureUI.PAGE.UpdatePage;
+                                 END;
+                               END;
+                                }
+      { 6085577 ;2   ;Action    ;
+                      Name=Template Card;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=&Vorlagenkarte;
+                                 ENU=&Template Card];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten der auf das Dokument angewendeten Vorlage.;
+                                 ENU=View or edit the template applied to the document.];
+                      Promoted=Yes;
+                      Enabled=HasTemplate AND HasDocuments;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Category5;
+                      OnAction=VAR
+                                 TemplateCard@6085601 : Page 6085584;
+                                 Template@6085600 : Record 6085579;
+                               BEGIN
+                                 TemplateCard.SetDocumentNo("No.");
+
+                                 Template.SETRANGE("No.","Template No.");
+                                 Template.SETRANGE("Category Code","Document Category Code");
+                                 TemplateCard.SETTABLEVIEW(Template);
+
+                                 TemplateCard.RUN;
+                               END;
+                                }
+      { 6085581 ;2   ;Action    ;
+                      Name=Add Template Field;
+                      CaptionML=[DEU=Vorlagenfeld hinzufÅgen;
+                                 ENU=&Add Template Field];
+                      ToolTipML=[DEU=ôffnet ein Fenster, um ein Feld aus der Master-Vorlage auszuwÑhlen, das dem Dokument hinzugefÅgt werden soll.;
+                                 ENU=Open a window to select a field from the master template to add to the document.];
+                      Promoted=Yes;
+                      Enabled=HasTemplate AND HasDocuments AND StatusIsOpen;
+                      Image=Post;
+                      PromotedCategory=Category5;
+                      OnAction=VAR
+                                 Template@161024012 : Record 6085579;
+                               BEGIN
+                                 IF Template.GET("Template No.") THEN
+                                   IF Template.ManuallyAddTemplField("No.") THEN BEGIN
+                                     Template.ResetSortOrderOnTemplateFields("Template No.");
+                                     IF "File Type" = "File Type"::XML THEN BEGIN
+                                       AfterCapture;
+                                       ValidateDocument;
+                                     END;
+
+                                     EnableFields;
+                                     CurrPage.Header.PAGE.UpdatePage; //RTC will drop the relationship between this page and the Header page
+                                     CurrPage.Comments.PAGE.UpdatePage; //RTC will drop the relationship between this page and the Comments page
+                                     CurrPage.UPDATE(FALSE); // This will restore the dropped relationship
+
+                                     CurrPage.CaptureUI.PAGE.RedrawValues;
+                                     CurrPage.CaptureUI.PAGE.SetSendAllPendingCommands(TRUE);
+
+                                     CurrPage.UPDATE(FALSE);
+                                   END;
+                               END;
+                                }
+      { 1160040000;2 ;Action    ;
+                      Name=Remove Template Field;
+                      CaptionML=[DEU=&Lîsche Vorlagenfeld;
+                                 ENU=&Remove Template Field];
+                      ToolTipML=[DEU=ôffnet ein Fenster, um das Feld auszuwÑhlen, das aus der angewendeten Vorlage entfernt werden soll.;
+                                 ENU=Open a window to select and remove a field from the template applied to the document.];
+                      Promoted=Yes;
+                      Enabled=HasTemplate AND HasDocuments AND StatusIsOpen;
+                      Image=Delete;
+                      PromotedCategory=Category5;
+                      OnAction=VAR
+                                 Template@1160040000 : Record 6085579;
+                               BEGIN
+                                 IF Template.GET("Template No.") THEN
+                                   IF Template.ManuallyRemoveTemplField THEN BEGIN
+
+                                     EnableFields;
+
+                                     CurrPage.Header.PAGE.UpdatePage; //RTC will drop the relationship between this page and the Header page
+                                     CurrPage.Comments.PAGE.UpdatePage; //RTC will drop the relationship between this page and the Comments page
+                                     CurrPage.UPDATE(FALSE); // This will restore the dropped relationship
+
+                                     CurrPage.CaptureUI.PAGE.RedrawValues;
+                                     CurrPage.CaptureUI.PAGE.SetSendAllPendingCommands(TRUE);
+
+                                     CurrPage.UPDATE(FALSE);
+                                   END;
+                               END;
+                                }
+      { 1       ;2   ;ActionGroup;
+                      Name=TranslationsGr;
+                      CaptionML=[DEU=öbersetzungen;
+                                 ENU=&Translations];
+                      Enabled=HasTemplate AND HasDocuments AND StatusIsOpen;
+                      Image=Track }
+      { 4       ;3   ;Action    ;
+                      Name=Accounts for Amounts;
+                      ShortCutKey=Ctrl+T;
+                      CaptionML=[DEU=Buchungseinrichtung;
+                                 ENU=Accounts for Amounts];
+                      ToolTipML=[DEU=öbersetzungen fÅr Konten fÅr BetrÑge anzeigen oder bearbeiten.;
+                                 ENU=View or edit Account for Amounts translations of the template.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Track;
+                      PromotedCategory=Category6;
+                      OnAction=VAR
+                                 PurchSalesTransl@1001 : Codeunit 6085707;
+                               BEGIN
+                                 PurchSalesTransl.ShowAccountsForAmountsTrans(Rec);
+                               END;
+                                }
+      { 3       ;3   ;Action    ;
+                      Name=Salesperson/Purchaser;
+                      CaptionML=[DEU=VerkÑufer/EinkÑufer;
+                                 ENU=Salesperson/Purchaser];
+                      ToolTipML=[DEU=öbersetzungen fÅr VerkÑufer/EinkÑufer anzeigen oder bearbeiten.;
+                                 ENU=View or edit Salesperson/Purchaser translations of the template.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Track;
+                      PromotedCategory=Category6;
+                      OnAction=VAR
+                                 PurchSalesTransl@1001 : Codeunit 6085707;
+                               BEGIN
+                                 PurchSalesTransl.ShowSalespersonPurchaserTrans(Rec);
+                               END;
+                                }
+      { 5       ;3   ;Action    ;
+                      Name=NoTranslation;
+                      CaptionML=[DEU=Nr.;
+                                 ENU=No.];
+                      ToolTipML=[DEU=öbersetzungen fÅr Nr. anzeigen oder bearbeiten.;
+                                 ENU=View or edit No. translations of the template.];
+                      Image=Track;
+                      PromotedCategory=Category6;
+                      OnAction=VAR
+                                 PurchSalesTransl@1001 : Codeunit 6085707;
+                               BEGIN
+                                 PurchSalesTransl.ShowItemNoTrans(Rec);
+                               END;
+                                }
+      { 6       ;3   ;Action    ;
+                      Name=DescriptionTranslation;
+                      CaptionML=[DEU=Beschreibung;
+                                 ENU=Description];
+                      ToolTipML=[DEU=öbersetzungen fÅr Beschreibung anzeigen oder bearbeiten.;
+                                 ENU=View or edit Description translations of the template.];
+                      Image=Track;
+                      PromotedCategory=Category6;
+                      OnAction=VAR
+                                 PurchSalesTransl@1001 : Codeunit 6085707;
+                               BEGIN
+                                 PurchSalesTransl.ShowDescriptionTrans(Rec);
+                               END;
+                                }
+      { 2       ;3   ;Action    ;
+                      Name=UOM;
+                      CaptionML=[DEU=Einheit;
+                                 ENU=Unit of Measure];
+                      ToolTipML=[DEU=öbersetzungen fÅr Einheit anzeigen oder bearbeiten.;
+                                 ENU=View or edit Unit of Measure translations.];
+                      Visible=ShowUOMTranslation;
+                      Image=Track;
+                      PromotedCategory=Category6;
+                      OnAction=VAR
+                                 PurchSalesTransl@1001 : Codeunit 6085707;
+                               BEGIN
+                                 PurchSalesTransl.ShowUOMTrans(Rec,'');
+                               END;
+                                }
+      { 7       ;3   ;Action    ;
+                      Name=CrossReferences;
+                      CaptionML=[DEU=Re&ferenzen;
+                                 ENU=Cross Re&ferences];
+                      ToolTipML=[DEU=Richtet eine eigene öbersetzung des ausgewÑhlten Artikel fÅr den Debitor oder Kreditor ein. Artikelreferenzen auf die Artikelnummer des Debitors bedeuten, dass ihre Artikelnummer automatisch anstelle der von Ihnen verwendeten Nummer auf den Verkaufsbelegen angezeigt wird.;
+                                 ENU=Set up a customer's or vendor's own identification of the selected item. Cross-references to the customer's item number means that the item number is automatically shown on sales documents instead of the number that you use.];
+                      Image=Change;
+                      PromotedCategory=Category6;
+                      OnAction=VAR
+                                 ItemReferenceMgt@6085574 : Codeunit 6086026;
+                               BEGIN
+                                 ItemReferenceMgt.ShowItemReference("Source Record Table ID","Source Record No.");
+                               END;
+                                }
+      { 6085590 ;1   ;ActionGroup;
+                      Name=Vendor;
+                      CaptionML=[DEU=Kreditor;
+                                 ENU=Vendor] }
+      { 6085589 ;2   ;Action    ;
+                      Name=Vendor Card;
+                      CaptionML=[DEU=Kreditorenkarte;
+                                 ENU=Vendor Card];
+                      ToolTipML=[DEU=Den Kreditor anzeigen oder Ñndern, der dem Dokument zugewiesen wurde.;
+                                 ENU=View or edit the vendor assigned to the document.];
+                      Promoted=Yes;
+                      Visible=IsVendor AND ShowVendorCard;
+                      Enabled=HasDocuments;
+                      PromotedIsBig=Yes;
+                      Image=Vendor;
+                      PromotedCategory=Category7;
+                      OnAction=VAR
+                                 Vendor@1160040000 : Record 23;
+                               BEGIN
+                                 Vendor.GET(GetSourceID);
+                                 PAGE.RUN(PAGE::"Vendor Card",Vendor);
+                               END;
+                                }
+      { 6085587 ;2   ;Action    ;
+                      Name=Create Vendor;
+                      CaptionML=[DEU=Kreditor anlegen;
+                                 ENU=Create Vendor];
+                      ToolTipML=[DEU=Legt einen neuen Kreditor an und ordnet ihn dem Dokument zu.;
+                                 ENU=Create and assign a new vendor to the document.];
+                      Promoted=Yes;
+                      Visible=IsVendor AND NOT ShowVendorCard;
+                      Enabled=HasDocuments;
+                      PromotedIsBig=Yes;
+                      Image=Vendor;
+                      PromotedCategory=Category7;
+                      OnAction=VAR
+                                 Vendor@1160040000 : Record 23;
+                                 NewVendCustFromTempl@6085573 : Codeunit 6085798;
+                               BEGIN
+                                 NewVendCustFromTempl.SetAndCreateNewVendor(Rec);
+                               END;
+                                }
+      { 6085588 ;2   ;Action    ;
+                      Name=Unposted Documents;
+                      CaptionML=[DEU=Ungebuchte Belege;
+                                 ENU=&Unposted Documents];
+                      ToolTipML=[DEU=Zeigen Sie eine Liste aller nicht gebuchten Dokumente des Kreditors an, der dem Dokument zugewiesenen wurde.;
+                                 ENU=View a list of all unposted documents for the vendor assigned to the document.];
+                      Promoted=Yes;
+                      Visible=IsVendor;
+                      Enabled=HasSourceID AND HasDocuments;
+                      Image=Invoice;
+                      PromotedCategory=Category7;
+                      OnAction=VAR
+                                 PurchHeader@1160040000 : Record 38;
+                               BEGIN
+                                 PurchHeader.SETRANGE("Pay-to Vendor No.",GetSourceID);
+                                 PAGE.RUN(PAGE::"CDC Purchase Documents",PurchHeader);
+                               END;
+                                }
+      { 6085586 ;2   ;Action    ;
+                      Name=Ledger Entries;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigen Sie die Kreditorenposten fÅr den Kreditor an, der dem Dokument zugeordnet ist.;
+                                 ENU=View the vendor ledger entries for the vendor assigned to the document.];
+                      Promoted=Yes;
+                      Visible=IsVendor;
+                      Enabled=HasSourceID AND HasDocuments;
+                      Image=VendorLedger;
+                      PromotedCategory=Category7;
+                      OnAction=VAR
+                                 VendLedgEntry@1160040000 : Record 25;
+                               BEGIN
+                                 VendLedgEntry.SETCURRENTKEY("Vendor No.");
+                                 VendLedgEntry.SETRANGE("Vendor No.",GetSourceID);
+                                 PAGE.RUN(PAGE::"Vendor Ledger Entries",VendLedgEntry);
+                               END;
+                                }
+      { 6085585 ;1   ;ActionGroup;
+                      Name=Customer;
+                      CaptionML=[DEU=Debitor;
+                                 ENU=Customer] }
+      { 6085584 ;2   ;Action    ;
+                      Name=Customer Card;
+                      CaptionML=[DEU=&Debitorenkarte;
+                                 ENU=&Customer Card];
+                      ToolTipML=[DEU=Den Debitor anzeigen oder Ñndern, der dem Dokument zugewiesen wurde.;
+                                 ENU=View or edit the customer assigned to the document.];
+                      Promoted=Yes;
+                      Visible=IsCustomer;
+                      Enabled=HasDocuments;
+                      PromotedIsBig=Yes;
+                      Image=Customer;
+                      PromotedCategory=Category8;
+                      OnAction=VAR
+                                 Cust@1160040000 : Record 18;
+                                 NewVendCustfromTempl@6085573 : Codeunit 6085798;
+                               BEGIN
+                                 IF HasSourceID THEN BEGIN
+                                   Cust.GET(GetSourceID);
+                                   PAGE.RUN(PAGE::"Customer Card",Cust);
+                                 END ELSE
+                                   NewVendCustfromTempl.SetAndCreateNewCustomer(Rec);
+                               END;
+                                }
+      { 6085580 ;2   ;Action    ;
+                      Name=Ledger EntriesAction;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigen Sie die Debitorenposten fÅr den Debitor an, der dem Dokument zugeordnet ist.;
+                                 ENU=View the customer ledger entries for the customer assigned to the document.];
+                      Promoted=Yes;
+                      Visible=IsCustomer;
+                      Enabled=HasSourceID AND HasDocuments;
+                      Image=VendorLedger;
+                      PromotedCategory=Category8;
+                      OnAction=VAR
+                                 CustLedgEntry@1160040000 : Record 21;
+                               BEGIN
+                                 CustLedgEntry.SETCURRENTKEY("Customer No.");
+                                 CustLedgEntry.SETRANGE("Customer No.",GetSourceID);
+                                 PAGE.RUN(PAGE::"Customer Ledger Entries",CustLedgEntry);
+                               END;
+                                }
+      { 1160040005;1 ;ActionGroup;
+                      Name=Document;
+                      CaptionML=[DEU=Dokument;
+                                 ENU=Document];
+                      ActionContainerType=NewDocumentItems }
+      { 1160040007;2 ;Action    ;
+                      Name=CommentsAction;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigt oder ergÑnzt Bemerkungen fÅr das Dokument.;
+                                 ENU=View or add comments to the document.];
+                      Promoted=Yes;
+                      Enabled=HasDocuments;
+                      Image=ViewComments;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 DocumentCommentLine@6085573 : Record 6085577;
+                               BEGIN
+                                 DocumentCommentLine.FILTERGROUP(4);
+                                 DocumentCommentLine.SETRANGE("Table ID",DATABASE::"CDC Document");
+                                 DocumentCommentLine.SETRANGE("No.","No.");
+                                 DocumentCommentLine.FILTERGROUP(0);
+                                 PAGE.RUN(PAGE::"CDC Document Comment Sheet",DocumentCommentLine);
+                               END;
+                                }
+      { 1160040004;2 ;Action    ;
+                      Name=PDF File;
+                      ShortCutKey=Shift+Ctrl+P;
+                      CaptionML=[DEU=&PDF-Datei;
+                                 ENU=&PDF File];
+                      ToolTipML=[DEU=ôffnet die PDF-Datei, die zum Erstellen des Belegs verwendet wurde.;
+                                 ENU=Open the PDF file that was used to create the document.];
+                      Promoted=Yes;
+                      Enabled=HasDocuments AND NOT ShowXMLViewer;
+                      PromotedIsBig=Yes;
+                      Image=SendAsPDF;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 Document@1000000000 : Record 6085590;
+                               BEGIN
+                                 OpenPdfFile;
+                               END;
+                                }
+      { 6085606 ;2   ;Action    ;
+                      Name=Attachments;
+                      CaptionML=[DEU=AnhÑnge;
+                                 ENU=Attachments];
+                      ToolTipML=[DEU=Anzeigen oder HinzufÅgen von AnhÑngen zu diesem Dokument.;
+                                 ENU=View or add attachments to the document.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Attach;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ShowAttachedDocuments;
+                               END;
+                                }
+      { 6085607 ;2   ;Action    ;
+                      Name=Open Styled XML;
+                      CaptionML=[DEU=Formatiertes XML;
+                                 ENU=Styled XML];
+                      ToolTipML=[DEU=ôffnet das formatierte XML-Dokument in einem Browser.;
+                                 ENU=Opens the Styled XML Document in a browser.];
+                      Promoted=Yes;
+                      Enabled=ShowXMLViewer;
+                      PromotedIsBig=Yes;
+                      Image=XMLFile;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 OpenHtmlFile;
+                               END;
+                                }
+      { 6085604 ;2   ;Action    ;
+                      Name=XML Viewer;
+                      CaptionML=[DEU=XML Viewer;
+                                 ENU=XML Viewer];
+                      ToolTipML=[DEU=ôffnen Sie die XML-Datei, mit der das Dokument erstellt wurde, in einem XML-Viewer.;
+                                 ENU=Open the XML file that was used to create the document in a XML Viewer.];
+                      Promoted=Yes;
+                      Enabled=ShowXMLViewer;
+                      PromotedIsBig=Yes;
+                      Image=Worksheet;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 OpenXmlViewer;
+                               END;
+                                }
+      { 6085603 ;2   ;Action    ;
+                      Name=XML Attachments;
+                      CaptionML=[DEU=XML-AnhÑnge;
+                                 ENU=XML Attachments];
+                      ToolTipML=[DEU=Zeigen Sie die AnhÑnge im XML-Dokument an.;
+                                 ENU=View the Attachments inside the XML Document.];
+                      Promoted=Yes;
+                      Enabled=ShowXMLAttachments;
+                      PromotedIsBig=Yes;
+                      Image=SendAsPDF;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 OpenXmlAttachments;
+                               END;
+                                }
+      { 6085605 ;2   ;Action    ;
+                      Name=XML File;
+                      CaptionML=[DEU=XML-Datei;
+                                 ENU=XML File];
+                      ToolTipML=[DEU=ôffnet die XML-Datei, die zum Erstellen des Belegs verwendet wurde.;
+                                 ENU=Open the XML file that was used to create the document.];
+                      Enabled=ShowXMLViewer;
+                      Image=XMLFile;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 OpenXmlFile;
+                               END;
+                                }
+      { 6086200 ;2   ;Action    ;
+                      Name=Refresh HTML;
+                      CaptionML=[DEU=Ansicht aktualisieren;
+                                 ENU=Refresh View];
+                      ToolTipML=[DEU=Aktualisieren Sie die Ansicht des XML-Dokuments, um das neue Vorlagen-Stylesheet wiederzugeben. Diese Aktion kann verwendet werden, wenn das Vorlagen-Stylesheet geÑndert wurde.;
+                                 ENU=Refresh the view of the XML Document to reflect the new Template Stylesheet. This action can be used when the Template Stylesheet was changed.];
+                      Visible=ShowXMLViewer;
+                      Image=UpdateXML;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 CreateHtmlFile(TRUE);
+                                 CurrPage.CaptureUI.PAGE.UpdateImage;
+                                 CurrPage.CaptureUI.PAGE.SetSendAllPendingCommands(TRUE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 1160040003;2 ;Action    ;
+                      Name=Incoming E-Mail;
+                      CaptionML=[DEU=Eingehende E-Mail;
+                                 ENU=Incoming Email];
+                      ToolTipML=[DEU=ôffnet die E-Mail, welche die PDF-Datei enthielt, aus welcher der Beleg erstellt wurde.;
+                                 ENU=Open the incoming email that was received and contained the PDF file, used to create the document.];
+                      Promoted=Yes;
+                      Enabled=HasDocuments AND ShowIncomingEmail;
+                      PromotedIsBig=Yes;
+                      Image=Email;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 OpenEMailFile;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;;Container;
+                Name=ContentArea;
+                ContainerType=ContentArea }
+
+    { 1000000016;1;Group  ;
+                Name=Group1;
+                CaptionML=[DEU="";
+                           ENU=""];
+                GroupType=Group }
+
+    { 1000000017;2;Field  ;
+                Name=CurrentDocCategory;
+                CaptionML=[DEU=Belegkategorie;
+                           ENU=Document Category];
+                ToolTipML=[DEU=Gibt einen Filter an, um nur Dokumente innerhalb der ausgewÑhlten Belegkategorie anzuzeigen.;
+                           ENU=Specifies a filter to show only documents within the selected document category.];
+                SourceExpr=CurrentDocCategory;
+                OnValidate=BEGIN
+                             UpdateList;
+                             EnableFields;
+                             SetSourceNoNameVisibility;
+                           END;
+
+                OnLookup=VAR
+                           DocCat@1000000000 : Record 6085575;
+                         BEGIN
+                           IF DocCat.GET(CurrentDocCategory) THEN;
+                           IF PAGE.RUNMODAL(0,DocCat) = ACTION::LookupOK THEN BEGIN
+                             Text := DocCat.Code;
+                             EXIT(TRUE);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000018;2;Field  ;
+                Name=StatusFilter;
+                CaptionML=[DEU=Statusfilter;
+                           ENU=Status Filter];
+                ToolTipML=[DEU=Gibt einen Filter an, um nur Dokumente mit dem ausgewÑhlten Status anzuzeigen.;
+                           ENU=Specifies a filter to show only documents with the selected status.];
+                OptionCaptionML=[DEU=Offen,Registriert,Abgelehnt,Alle;
+                                 ENU=Open,Registered,Rejected,All];
+                SourceExpr=StatusFilter;
+                OnValidate=BEGIN
+                             UpdateList;
+                             SetSourceNoNameVisibility;
+
+                             IF ISEMPTY THEN BEGIN
+                               CurrPage.CaptureUI.PAGE.ClearImage;
+                               CurrPage.Header.PAGE.ClearPage;
+                             END;
+                           END;
+
+                ImplicitType=Option }
+
+    { 6085601;2;Group     ;
+                Name=Group20;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=ShowEventNotifier;
+                GroupType=Group }
+
+    { 1000000021;3;Field  ;
+                Name=EventNotifier;
+                SourceExpr=EventNotifierSource;
+                ControlAddIn=[Akeyto.DocumentCapture.Dynamics.Nav.EventNotifier;PublicKeyToken=0c53e51c0afe7001];
+                OnControlAddIn=BEGIN
+                                 IF Index = 0 THEN
+                                   HandleSimpleCommand(CaptureAddinLib.BigTextToText(Data))
+                               END;
+
+                ImplicitType=BigText }
+
+    { 1000000001;1;Group  ;
+                Name=Group2;
+                GroupType=Repeater }
+
+    { 1000000002;2;Field  ;
+                Name=No.;
+                ToolTipML=[DEU=Gibt die Nummer des Dokuments an.;
+                           ENU=Specifies the number of the document.];
+                SourceExpr="No.";
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              DocumentCard@1000 : Page 6085594;
+                            BEGIN
+                              IF ShowDocCard THEN BEGIN
+                                DocumentCard.EDITABLE(TRUE);
+                                DocumentCard.SETRECORD(Rec);
+                                DocumentCard.RUN;
+                              END;
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1000000003;2;Field  ;
+                Name=OK;
+                ToolTipML=[DEU=Gibt an, ob das Dokument gÅltig ist und registriert werden kann.;
+                           ENU=Specifies whether the document is valid and can be registered.];
+                SourceExpr=OK;
+                ImplicitType=Boolean }
+
+    { 6085592;2;Field     ;
+                Name=Match Status;
+                ToolTipML=[DEU=Gibt an, ob und wie das Dokument abgeglichen wurde.;
+                           ENU=Specifies whether the document has been matched and how.];
+                SourceExpr="Match Status";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1000000004;2;Field  ;
+                Name=Document Category Code;
+                ToolTipML=[DEU=Gibt den Code der Belegkategorie des Dokuments an.;
+                           ENU=Specifies the category code of the document.];
+                SourceExpr="Document Category Code";
+                Visible=FALSE;
+                Enabled=AllowEdit;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 1000000006;2;Field  ;
+                Name=SourceID;
+                ToolTipML=[DEU=Gibt den PrimÑrschlÅssel des Datensatzes an, zu dem dieses Dokument gehîrt.;
+                           ENU=Specifies the primary key of the record this document belong.];
+                SourceExpr=SourceID;
+                CaptionClass=GetSourceIDCaption;
+                Visible=NOT IsSourceNoNameVisible AND HasSourceTableNo;
+                Enabled=AllowEdit;
+                OnValidate=BEGIN
+                             OnSourceRecordNoValidate(SourceID);
+                           END;
+
+                OnLookup=BEGIN
+                           OnSourceRecordNoLookup(Text);
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1000000034;2;Field  ;
+                Name=Control1000000034;
+                ToolTipML=[DEU=Gibt den Namen des Datensatzes an, zu dem dieses Dokument gehîrt.;
+                           ENU=Specifies the name of the record this document belong.];
+                SourceExpr=GetSourceName;
+                CaptionClass=GetSourceNameCaption;
+                Visible=NOT IsSourceNoNameVisible AND HasSourceTableNo;
+                ImplicitType=Text1024 }
+
+    { 6085574;2;Field     ;
+                Name=Source Record No.;
+                ToolTipML=[DEU=Gibt den PrimÑrschlÅssel des Datensatzes an, zu dem dieses Dokument gehîrt. Bei Einkaufsdokumenten wird der Kreditorennummer angezeigt.;
+                           ENU=Specifies the primary key of the record this document belong. For purchase related documents this will show the number of the vendor.];
+                SourceExpr="Source Record No.";
+                CaptionClass=GetSourceIDCaption;
+                Visible=IsSourceNoNameVisible;
+                Editable=StatusIsOpen;
+                OnValidate=BEGIN
+                             OnSourceRecordNoValidate("Source Record No.");
+                           END;
+
+                OnLookup=BEGIN
+                           OnSourceRecordNoLookup(Text);
+                         END;
+
+                ImplicitType=Code50 }
+
+    { 6085583;2;Field     ;
+                Name=Source Record Name;
+                ToolTipML=[DEU=Gibt den Namen des Datensatzes an, zu dem dieses Dokument gehîrt. Bei Einkaufsdokumenten wird der Name des Lieferanten angezeigt.;
+                           ENU=Specifies the name of the record this document belong. For purchase related documents this will show the name of the vendor.];
+                SourceExpr="Source Record Name";
+                CaptionClass=GetSourceNameCaption;
+                Visible=IsSourceNoNameVisible;
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 1000000007;2;Field  ;
+                Name=Template No.;
+                ToolTipML=[DEU=Gibt die Vorlage an, die auf das Dokument angewendet wird.;
+                           ENU=Specifies the template applied to the document.];
+                SourceExpr="Template No.";
+                Enabled=AllowEdit;
+                OnValidate=VAR
+                             CaptureEngine@161024013 : Codeunit 6085575;
+                           BEGIN
+                             CurrPage.SAVERECORD;
+                             IF "Template No." <> '' THEN BEGIN
+                               COMMIT;
+                               CaptureEngine.CaptureDocument(Rec);
+                             END;
+                             EnableFields;
+
+                             CurrPage.UPDATE(FALSE);
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 1000000008;2;Field  ;
+                Name=Template Description;
+                ToolTipML=[DEU=Gibt die Beschreibung der Vorlage an, die auf das Dokument angewendet wird.;
+                           ENU=Specifies the description of the template applied to the document.];
+                SourceExpr="Template Description";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Text30 }
+
+    { 2000000000;2;Field  ;
+                Name=TemplSearchText;
+                CaptionML=[DEU=Identifikationstext;
+                           ENU=Search Text];
+                ToolTipML=[DEU=Gibt einen oder mehrere eindeutige Texte an, die beim Identifizieren der Vorlage fÅr ein Dokument verwendet werden. Wenn Sie das Feld auswÑhlen, kînnen Sie anschlie·end einen eindeutigen Wert im Dokument erfassen, der automatisch in das Feld Åbertragen wird und die Vorlage aktualisiert.;
+                           ENU=Specifies one or more unique texts used when identifying the template for a document. If you select the field, you can subsequently capture a unique value in the document that automatically transfers to the field and updates the template.];
+                SourceExpr=TemplSearchText;
+                Editable=SearchTextEditable;
+                OnValidate=VAR
+                             Template@1000000000 : Record 6085579;
+                           BEGIN
+                             IF Template.GET("Template No.") THEN BEGIN
+                               Template."Search Text" := COPYSTR(TemplSearchText,1,MAXSTRLEN(Template."Search Text"));
+                               Template.MODIFY(TRUE);
+
+                               CurrPage.UPDATE(FALSE);
+                             END;
+                           END;
+
+                OnDrillDown=VAR
+                              Template@6085573 : Record 6085579;
+                            BEGIN
+                              IF Template.GET("Template No.") THEN BEGIN
+                                Template.DrillDownSearchTexts;
+                                CurrPage.UPDATE(FALSE);
+                              END;
+                            END;
+
+                ImplicitType=Text200 }
+
+    { 1160040002;2;Field  ;
+                Name=Status Code;
+                ToolTipML=[DEU=Gibt einen Statuscode des Dokuments an, der zum Kategorisieren von Dokumenten verwendet werden kann, die noch nicht registriert werden kînnen/sollen.;
+                           ENU=Specifies a status code of the document, which can be used to categories documents which are not ready to be registered.];
+                SourceExpr="Status Code";
+                Visible=ShowStatusCode;
+                ImplicitType=Code10 }
+
+    { 1160040001;2;Field  ;
+                Name=Control1161140001;
+                CaptionML=[DEU=Bestellung / RÅcklieferung;
+                           ENU=Order/Return Order];
+                ToolTipML=[DEU=Dieses Feld gibt an ob es eine oder mehrere Bestellungen oder Reklamationen fÅr diese Kreditor an.;
+                           ENU=Specifies if one or more orders or return orders exist for the vendor of the document.];
+                SourceExpr=HasOrderCrMemo;
+                Visible=IsUsingPurchOrders;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 161024012;2;Field   ;
+                Name=Control161024012;
+                CaptionML=[DEU=Anz. Einkaufsbestellungen;
+                           ENU=No. of Purch. Orders];
+                ToolTipML=[DEU=Gibt die Anzahl der Bestellungen fÅr den Kreditor des aktuellen Dokuments an.;
+                           ENU=Specifies the number of purchase orders for the vendor of the document.];
+                BlankZero=Yes;
+                SourceExpr=PurchDocMgt.GetNoOfPurchOrders(Rec);
+                Visible=FALSE;
+                OnDrillDown=BEGIN
+                              PurchDocMgt.LookupNoOfPurchOrders(Rec);
+                            END;
+                             }
+
+    { 161024013;2;Field   ;
+                Name=Control161024013;
+                CaptionML=[DEU=Anz. Reklamationen;
+                           ENU=No. of Purch. Return Orders];
+                ToolTipML=[DEU=Gibt die Anzahl der Reklamationen fÅr den Kreditor des aktuellen Dokuments an.;
+                           ENU=Specifies the number of purchase return orders for the vendor of the document.];
+                BlankZero=Yes;
+                SourceExpr=PurchDocMgt.GetNoOfPurchReturnOrders(Rec);
+                Visible=FALSE;
+                OnDrillDown=BEGIN
+                              PurchDocMgt.LookupNoOfPurchReturnOrders(Rec);
+                            END;
+                             }
+
+    { 6085611;2;Field     ;
+                CaptionML=[DEU=AnhÑnge;
+                           ENU=Attachments];
+                SourceExpr=NoOfAttachments;
+                Visible=FALSE;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              DocumentFilesFactbox@6085574 : Page 6085759;
+                              RecRef@6085573 : RecordRef;
+                            BEGIN
+                              ShowAttachedDocuments;
+                            END;
+
+                ImplicitType=Integer }
+
+    { 6085594;2;Field     ;
+                Name=Document Status Text;
+                ToolTipML=[DEU=Gibt Informationen zum erstellten Dokument fÅr Dokumente an, die zu den Einkaufs- oder Verkaufskategorien gehîren.;
+                           ENU=Specifies information about the created document for documents belonging to the purchase or sales categories.];
+                SourceExpr="Document Status Text";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 1000000009;2;Field  ;
+                Name=Description;
+                ToolTipML=[DEU=Gibt die Beschreibung des Dokuments an.;
+                           ENU=Specifies the description of the document.];
+                SourceExpr=Description;
+                Visible=FALSE;
+                Enabled=AllowEdit;
+                ImplicitType=Text80 }
+
+    { 1000000010;2;Field  ;
+                Name=Status;
+                ToolTipML=[DEU=Gibt den aktuellen Status des Dokuments an. Dieses Feld wird automatisch aktualisiert, wenn ein Dokument registriert, abgelehnt oder erneut geîffnet wird.;
+                           ENU=Specifies the current status of the document. This field is updated automatically when a document is registered, rejected or reopened.];
+                SourceExpr=Status;
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 1000000011;2;Field  ;
+                Name=No. of Pages;
+                ToolTipML=[DEU=Gibt die Anzahl der Seiten im Dokument an.;
+                           ENU=Specifies the number of pages in the document.];
+                SourceExpr="No. of Pages";
+                ImplicitType=Integer }
+
+    { 6085596;2;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der das Dokument importiert hat.;
+                           ENU=Specifies the id of the user who imported the document.];
+                SourceExpr="Imported by";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 6085595;2;Field     ;
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit an, zu der das Dokument importiert wurde.;
+                           ENU=Specifies the date and time when the document was imported.];
+                SourceExpr="Imported Date-Time";
+                Visible=FALSE;
+                ImplicitType=DateTime }
+
+    { 6085597;2;Field     ;
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit an, zu der das Dokument registriert oder abgelehnt wurde.;
+                           ENU=Specifies the date and time when the document was registered or rejected.];
+                SourceExpr="Date-Time for Register/Reject";
+                Visible=FALSE;
+                ImplicitType=DateTime }
+
+    { 6085602;2;Field     ;
+                SourceExpr="Identified by";
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+    { 6085609;2;Field     ;
+                Name=XML Master Template No.;
+                ToolTipML=[DEU=Gibt die XML-Master-Vorlage an, mit der die auf das Dokument angewendete Vorlage erstellt wird.;
+                           ENU=Specifies the XML Master Template used to create the Template applied to the document.];
+                SourceExpr="XML Master Template No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 6085608;2;Field     ;
+                Name=XML Ident. Template No.;
+                ToolTipML=[DEU=Gibt die XML-Identifikationsvorlage an, mit der das XML-Format identifiziert wird.;
+                           ENU=Specifies the XML Identification Template used to identify the XML format.];
+                SourceExpr="XML Ident. Template No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Delegated To User ID";
+                Visible=TRUE;
+                ImplicitType=Code50 }
+
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="E-Mail Date";
+                ImplicitType=DateTime }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="E-Mail Subject";
+                ImplicitType=Text200 }
+
+    { 1000000014;1;Part   ;
+                Name=Header;
+                CaptionML=[DEU=Belegkopf;
+                           ENU=Document Header];
+                SubPageView=SORTING(Document No.,Sort Order);
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page6085595;
+                ShowFilter=No }
+
+    { 1000000033;1;Part   ;
+                Name=Comments;
+                CaptionML=[DEU=Bemerkungen;
+                           ENU=Comments];
+                SubPageView=SORTING(Document No.,Comment Type)
+                            ORDER(Descending);
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page6085599;
+                Editable=FALSE;
+                ShowFilter=No }
+
+    { 1000000013;;Container;
+                Name=FactBoxArea;
+                ContainerType=FactBoxArea }
+
+    { 1000000012;1;Part   ;
+                Name=CaptureUI;
+                CaptionML=[DEU=Dokument;
+                           ENU=Document];
+                SubPageView=SORTING(No.);
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page6085593 }
+
+  }
+  CODE
+  {
+    VAR
+      DCSetup@1000000013 : Record 6085573;
+      CaptureAddinLib@1000000011 : Codeunit 6085660;
+      DocMgt@6085592 : Codeunit 6085578;
+      WebClientMgt@6085573 : Codeunit 6085662;
+      PurchDocMgt@161024012 : Codeunit 6085709;
+      TempFileStorage@1000 : Codeunit 6085665;
+      MessageBusSocket@1001 : DotNet "'Continia.DocumentCapture.Dynamics.Nav.MessageBus, Version=8.0.0.0, Culture=neutral, PublicKeyToken=0c53e51c0afe7001'.Continia.DocumentCapture.Dynamics.Nav.MessageBus.MessageBusSocket" WITHEVENTS;
+      SourceID@161024015 : Text[250];
+      EventNotifierSource@1000000008 : BigText;
+      CurrentDocCategory@1000000017 : Code[20];
+      Channel@1002 : Code[50];
+      StatusFilter@1000000016 : 'Open,Registered,Rejected,All';
+      TemplSearchText@1000000019 : Text[200];
+      NoOfAttachments@6085591 : Integer;
+      AllowEdit@1000000005 : Boolean INDATASET;
+      Text001@161024014 : TextConst 'DEU=Mîchten Sie die Felderkennung auf %1 Belegen durchfÅhren?;ENU=Do you want to recognize fields on %1 documents?';
+      IsVendor@1160040000 : Boolean INDATASET;
+      IsCustomer@1160040001 : Boolean INDATASET;
+      Text002@1160040002 : TextConst 'DEU=Wollen Sie %1 Beleg(e) registrieren?;ENU=Do you want to register %1 document(s)?';
+      HasOrderCrMemo@1160040343 : Boolean;
+      IsUsingPurchOrders@1160044004 : Boolean INDATASET;
+      ShowMatchLines@1160040105 : Boolean INDATASET;
+      ShowStatusCode@1200040015 : Boolean INDATASET;
+      HasTemplate@1160040003 : Boolean INDATASET;
+      HasSourceID@1160040004 : Boolean INDATASET;
+      SourceIDText@1160040006 : TextConst 'DEU=Herkunfts-ID;ENU=Source ID';
+      SourceNameText@1160040005 : TextConst 'DEU=Herkunftsname;ENU=Source Name';
+      IsSourceNoNameVisible@6085574 : Boolean INDATASET;
+      ShowMoveToCompany@1160040007 : Boolean INDATASET;
+      ShowIncomingEmail@6085575 : Boolean INDATASET;
+      ShowVendorCard@6085578 : Boolean INDATASET;
+      ShowDocCard@6085584 : Boolean INDATASET;
+      ShowForceRegister@6085590 : Boolean;
+      HasDocuments@6085576 : Boolean INDATASET;
+      StatusIsOpen@6085577 : Boolean INDATASET;
+      StatusIsRegistered@6085579 : Boolean INDATASET;
+      TotalSearchTextsTxt@6085580 : TextConst 'DEU=(%1 Texte insgesamt);ENU=(%1 texts in total)';
+      StatusIsRejected@6085582 : Boolean INDATASET;
+      SearchTextEditable@6085581 : Boolean INDATASET;
+      ShowEventNotifier@6085583 : Boolean;
+      HasSourceTableNo@6085585 : Boolean INDATASET;
+      ShowXMLViewer@6085586 : Boolean INDATASET;
+      ShowXMLAttachments@6085587 : Boolean INDATASET;
+      ShowSplitAndMerge@6085588 : Boolean INDATASET;
+      ShowUOMTranslation@6085589 : Boolean INDATASET;
+      ForceRegisterQst@6085593 : TextConst 'DEU=Sie registrieren das Dokument und ignorieren dabei Fehler und Warnungen, die normalerweise die Registrierung unterbrechen wÅrden. Dies kann zu einem nur teilweise korrekten Dokument fÅhren. Wenn beispielsweise die Zeilenerkennung aktiviert ist und einige Zeilen unvollstÑndig sind, werden nur vollstÑndige Zeilen registriert und in das erstellte Dokument Åbertragen.\\Mîchten Sie die Registrierung von %1 %2 erzwingen?;ENU=You are about to register the document ignoring errors and warnings that usually would interrupt the registration. This could result in a partly created document. E.g., if capturing lines and some lines are incomplete, only complete lines are registered and transferred to the created document.\\Do you want to force the registration of %1 %2?';
+
+    LOCAL PROCEDURE EnableFields@1000000017();
+    BEGIN
+      AllowEdit := Status = Status::Open;
+      IsVendor := GetSourceTableNo = DATABASE::Vendor;
+      IsCustomer := GetSourceTableNo = DATABASE::Customer;
+      CurrPage.Header.PAGE.SetEditableFromParent(AllowEdit);
+    END;
+
+    LOCAL PROCEDURE HandleSimpleCommand@1000000006(Command@1000000000 : Text[1024]);
+    BEGIN
+      CASE Command OF
+        'UPDATEDOCUMENT',
+        'UPDATEHEADER':
+          BEGIN
+            FIND('=');
+            ValidateDocument;
+            UpdateSearchTexts;
+            CurrPage.Header.PAGE.UpdatePage; //RTC will drop the relationship between this page and the Header page
+            CurrPage.Comments.PAGE.UpdatePage; //RTC will drop the relationship between this page and the Comments page
+            CurrPage.UPDATE(FALSE); // This will restore the dropped relationship
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateSearchTexts@3();
+    VAR
+      Template@1000 : Record 6085579;
+      TemplateSearchText@6085573 : Record 6085588;
+    BEGIN
+      EnableFields;
+
+      SetManual(TRUE);
+      SourceID := GetSourceID;
+      HasTemplate := "Template No." <> '';
+      HasSourceID := SourceID <> '';
+
+      IF NOT Template.GET("Template No.") THEN BEGIN
+        TemplSearchText := '';
+        SearchTextEditable := FALSE;
+        CLEAR(Template)
+      END ELSE BEGIN
+        SearchTextEditable := AllowEdit;
+        TemplSearchText := Template."Search Text";
+        TemplateSearchText.SETRANGE("Template No.","Template No.");
+        IF NOT TemplateSearchText.ISEMPTY THEN BEGIN
+          SearchTextEditable := FALSE;
+          TemplateSearchText.FINDFIRST;
+          TemplSearchText := TemplateSearchText."Search Text" + ' ' + STRSUBSTNO(TotalSearchTextsTxt,TemplateSearchText.COUNT);
+        END;
+      END;
+
+      UpdateStatusText;
+    END;
+
+    [External]
+    PROCEDURE UpdateList@6085575();
+    VAR
+      DocCat@6085573 : Record 6085575;
+      Template@6085574 : Record 6085579;
+    BEGIN
+      FILTERGROUP := 2;
+
+      IF StatusFilter <> StatusFilter::All THEN BEGIN
+        IF CURRENTKEY = FIELDCAPTION("No.") THEN
+          SETCURRENTKEY("Document Category Code",Status);
+
+        SETRANGE(Status,StatusFilter);
+      END ELSE BEGIN
+        IF CURRENTKEY = STRSUBSTNO('%1,%2',FIELDCAPTION("Document Category Code"),FIELDCAPTION(Status)) THEN
+          SETCURRENTKEY("No.");
+
+        SETRANGE(Status);
+      END;
+
+      IF CurrentDocCategory <> '' THEN
+        SETRANGE("Document Category Code",CurrentDocCategory)
+      ELSE
+        SETRANGE("Document Category Code");
+
+      FILTERGROUP := 0;
+
+      ShowMatchLines := TRUE;
+      IF CurrentDocCategory <> '' THEN
+        IF DocCat.GET(CurrentDocCategory) THEN BEGIN
+          IF DocCat."Destination Header Table No." = DATABASE::"Purchase Header" THEN
+            ShowMatchLines := IsUsingPurchOrders
+          ELSE BEGIN
+            Template.SETCURRENTKEY("Category Code",Type);
+            Template.SETRANGE("Category Code",CurrentDocCategory);
+            Template.SETFILTER("Codeunit ID: Show Match",'<>%1',0);
+            ShowMatchLines := NOT Template.ISEMPTY;
+          END;
+        END;
+      HasDocuments := NOT ISEMPTY;
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE GetSourceIDCaption@1160040001() Caption : Text[250];
+    VAR
+      DocCat@1160040001 : Record 6085575;
+      AllObjWithCaption@1160040000 : Record 2000000058;
+      RecIDMgt@1160040002 : Codeunit 6085604;
+    BEGIN
+      Caption := SourceIDText;
+      IF DocCat.GET(CurrentDocCategory) THEN
+        IF DocCat."Source Table No." <> 0 THEN
+          Caption := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Table,DocCat."Source Table No.");
+    END;
+
+    LOCAL PROCEDURE GetSourceNameCaption@1160040002() Caption : Text[250];
+    VAR
+      DocCat@1160040002 : Record 6085575;
+      AllObjWithCaption@1160040001 : Record 2000000058;
+      RecIDMgt@1160040000 : Codeunit 6085604;
+    BEGIN
+      Caption := SourceNameText;
+      IF DocCat.GET(CurrentDocCategory) THEN
+        IF (DocCat."Source Table No." <> 0) AND (DocCat."Source Field No. (Name)" <> 0) THEN
+          Caption := RecIDMgt.GetFieldCaption(DocCat."Source Table No.",DocCat."Source Field No. (Name)");
+    END;
+
+    LOCAL PROCEDURE SetSourceNoNameVisibility@6085573();
+    VAR
+      DocCat@6085573 : Record 6085575;
+      Document@6085574 : Record 6085590;
+      RecIDMgt@6085575 : Codeunit 6085604;
+    BEGIN
+      IF DocCat.GET(CurrentDocCategory) THEN BEGIN
+        HasSourceTableNo := DocCat."Source Table No." <> 0;
+        IsSourceNoNameVisible := (DocCat."Source Table No." <> 0) AND (RecIDMgt.GetFieldCountInKey(DocCat."Source Table No.",1) = 1);
+        EXIT;
+      END;
+
+      FILTERGROUP(2);
+      Rec.COPYFILTER(Status,Document.Status);
+      FILTERGROUP(0);
+
+      IsSourceNoNameVisible := FALSE;
+      DocCat.SETRANGE("Source Table No.",0);
+      IF DocCat.FINDSET THEN
+        REPEAT
+          Document.SETCURRENTKEY("Document Category Code",Status);
+          Document.SETRANGE("Document Category Code",DocCat.Code);
+          IF NOT Document.ISEMPTY THEN
+            EXIT;
+        UNTIL DocCat.NEXT = 0;
+
+      IsSourceNoNameVisible := TRUE;
+    END;
+
+    LOCAL PROCEDURE OnSourceRecordNoValidate@6085574(SourceRecordNo@6085573 : Text[250]);
+    VAR
+      CaptureEngine@6085574 : Codeunit 6085575;
+    BEGIN
+      IF NOT CurrPage.EDITABLE THEN
+        EXIT;
+
+      IF Status <> Status::Open THEN
+        EXIT;
+
+      SetManual(TRUE);
+      SetSourceID(SourceRecordNo);
+
+      IF "Template No." = '' THEN
+        ValidateDocument
+      ELSE BEGIN
+        COMMIT;
+        CaptureEngine.CaptureDocument(Rec);
+      END;
+
+      EnableFields;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE OnSourceRecordNoLookup@6085597(VAR Text@6085575 : Text);
+    VAR
+      RecIDMgt@6085574 : Codeunit 6085604;
+      CaptureEngine@6085573 : Codeunit 6085575;
+    BEGIN
+      IF NOT RecIDMgt.LookupRecordID("Document Category Code",Text) THEN
+        EXIT;
+
+      IF NOT CurrPage.EDITABLE THEN
+        EXIT;
+
+      IF Status <> Status::Open THEN
+        EXIT;
+
+      SetManual(TRUE);
+      SetSourceID(Text);
+
+      IF "Template No." = '' THEN
+        ValidateDocument
+      ELSE BEGIN
+        COMMIT;
+        CaptureEngine.CaptureDocument(Rec);
+      END;
+
+      EnableFields;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    EVENT MessageBusSocket@1001::OnMessageReceived@11(type@1001 : Integer;message@1000 : Text);
+    BEGIN
+      IF (type = 0) THEN
+        HandleSimpleCommand(message);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS058  2020-02-04  DAKO    100050264    New Fields "E-Mail Subject", "E-Mail Date"
+    }
+    END.
+  }
+}
+

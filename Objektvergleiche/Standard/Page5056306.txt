@@ -1,0 +1,135 @@
+OBJECT Page 5056306 Organization Group Card/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.09.16;
+    Time=13:02:00;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Organisationsgruppenkarte;
+               ENU=Organization Group Card];
+    SourceTable=Table5056278;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserAccessCheck('F5056306');
+
+                 IF GcOGrNo <> '' THEN BEGIN
+                   RESET;
+                   SETRANGE("No.",GcOGrNo);
+                   IF FIND('-') THEN;
+                   RESET;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000000;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      CaptionML=DEU=<Action1900000000>;
+                      ActionContainerType=ActionItems }
+      { 10      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 13      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=&Kopieren nach;
+                                 ENU=&Copy to];
+                      Promoted=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "No." <> '' THEN BEGIN
+                                   CLEAR(GfCopyTo);
+                                   IF GfCopyTo.RUNMODAL = ACTION::OK THEN BEGIN
+                                     IF GfCopyTo.CopyBack <> '' THEN BEGIN
+                                       IF GrOrgGroup1.GET(GfCopyTo.CopyBack) THEN BEGIN
+                                         ERROR(TgText001);
+                                       END ELSE BEGIN
+                                         GrOrgGroup1.COPY(Rec);
+                                         GrOrgGroup1."No." := GfCopyTo.CopyBack;
+                                         GrOrgGroup1.INSERT;
+                                         GrOrgGrLine.RESET;
+                                         GrOrgGrLine.SETRANGE(GrOrgGrLine."Organization Group No.","No.");
+                                         IF GrOrgGrLine.FIND('-') THEN BEGIN
+                                           REPEAT
+                                             GrOrgGrLine1.COPY(GrOrgGrLine);
+                                             GrOrgGrLine1."Organization Group No." := GfCopyTo.CopyBack;
+                                             GrOrgGrLine1.INSERT;
+                                           UNTIL GrOrgGrLine.NEXT = 0;
+                                         END;
+                                         Rec.RESET;
+                                         Rec.SETRANGE(Rec."No.",GfCopyTo.CopyBack);
+                                         IF Rec.FIND('-') THEN;
+                                       END;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Description;
+                OnValidate=BEGIN
+                             IF "Description 2" = '' THEN BEGIN
+                               IF (STRLEN(Description) > 0) AND  (STRLEN(Description) <= 10) THEN BEGIN
+                                 "Description 2" := PADSTR(Description,STRLEN(Description));
+                               END ELSE BEGIN
+                                 "Description 2" := PADSTR(Description,10);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Text80 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                SourceExpr="Description 2";
+                ImplicitType=Text10 }
+
+    { 9   ;1   ;Part      ;
+                SubPageLink=Organization Group No.=FIELD(No.);
+                PagePartID=Page5056308 }
+
+  }
+  CODE
+  {
+    VAR
+      TgText001@1113500000 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+      GfCopyTo@1113500001 : Page 5056503;
+      GuStdServices@1113500002 : Codeunit 5056250;
+      GrOrgGroup1@1113500003 : Record 5056278;
+      GrOrgGrLine@1113500004 : Record 5056279;
+      GrOrgGrLine1@1113500005 : Record 5056279;
+      GcOGrNo@1113500006 : Code[10];
+
+    PROCEDURE Def@2(PcOGrNo@1113500000 : Code[10]);
+    BEGIN
+      GcOGrNo := PcOGrNo;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

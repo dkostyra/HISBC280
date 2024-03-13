@@ -1,0 +1,261 @@
+OBJECT XMLport 50008 Import TE Accounting HLG
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Reisekostenabrechnungsdaten importieren;
+               ENU=Import Travel Expense Accounting Data];
+    Direction=Import;
+    TextEncoding=WINDOWS;
+    OnPreXMLport=BEGIN
+                   GenJournalLine2.SETRANGE("Journal Template Name",GenJnlTemplName);
+                   GenJournalLine2.SETRANGE("Journal Batch Name",GenJnlBatchName);
+                   IF GenJournalLine2.FINDLAST THEN BEGIN
+                     LineNo := GenJournalLine2."Line No.";
+                   END ELSE BEGIN
+                     LineNo := 0;
+                   END;
+                 END;
+
+    Format=Variable Text;
+    FieldSeparator=[;];
+    RecordSeparator=<CR><LF>;
+    UseRequestPage=No;
+  }
+  ELEMENTS
+  {
+    { [{A09592CE-FA45-4228-949A-103C5EEEB3B9}];  ;Root                ;Element ;Text    ;
+                                                  MinOccurs=Zero }
+
+    { [{7D51599B-7F74-4F44-8202-022B0AEE0E60}];1 ;GenJournalLine      ;Element ;Table   ;
+                                                  SourceTable=Table81;
+                                                  Import::OnAfterInitRecord=BEGIN
+                                                                              KFZCode := '';
+                                                                            END;
+
+                                                  Import::OnBeforeInsertRecord=BEGIN
+
+                                                                                 "Gen. Journal Line"."Line No." := LineNo + 10000;
+                                                                                 LineNo := "Gen. Journal Line"."Line No.";
+                                                                                 "Gen. Journal Line"."Journal Template Name" := GenJnlTemplName;
+                                                                                 "Gen. Journal Line"."Journal Batch Name" := GenJnlBatchName;
+                                                                               END;
+
+                                                  Import::OnAfterInsertRecord=VAR
+                                                                                GetActivityLoc@60000 : Codeunit 5026220;
+                                                                                rWorkPackage@60001 : Record 5026269;
+                                                                                rPSPLine@60002 : Record 5026264;
+                                                                                rBudgetLine@60003 : Record 5026261;
+                                                                              BEGIN
+                                                                                // HIS137.DAKO++
+                                                                                IF "Gen. Journal Line"."Account Type" = "Gen. Journal Line"."Account Type"::"G/L Account" THEN BEGIN
+                                                                                  IF "Gen. Journal Line"."Shortcut Dimension 2 Code" <> '' THEN BEGIN
+                                                                                    "Gen. Journal Line".VALIDATE("Job No.","Gen. Journal Line"."Shortcut Dimension 2 Code");
+                                                                                    "Gen. Journal Line".VALIDATE("Job Quantity",1);
+                                                                                    "Gen. Journal Line"."Work Package Code" := 'S RK SONSTIGE EK';
+                                                                                    rWorkPackage.GET("Gen. Journal Line"."Work Package Code");
+                                                                                    rPSPLine.SETRANGE("Job No.","Gen. Journal Line"."Job No.");
+                                                                                    rPSPLine.SETRANGE(Type,rPSPLine.Type::"Work Package");
+                                                                                    rPSPLine.SETRANGE("No.","Gen. Journal Line"."Work Package Code");
+                                                                                    rPSPLine.SETRANGE(Active,TRUE);
+                                                                                    IF rPSPLine.FINDLAST THEN;
+                                                                                    rBudgetLine.SETRANGE("Job No.","Gen. Journal Line"."Job No.");
+                                                                                    rBudgetLine.SETRANGE("PSP Line No.",rPSPLine."Line No.");
+                                                                                    rBudgetLine.SETRANGE(Type,rBudgetLine.Type::"Account (G/L)");
+                                                                                    rBudgetLine.SETRANGE(Active,TRUE);
+                                                                                    IF rBudgetLine.FINDFIRST THEN;
+                                                                                    GetActivityLoc.SetHideDialogForms(TRUE);
+                                                                                    GetActivityLoc.SetChosenRecords(rWorkPackage,rPSPLine,rBudgetLine);
+                                                                                    GetActivityLoc.GetActForGenJnlLine("Gen. Journal Line");
+                                                                                    //"Gen. Journal Line".VALIDATE("Work Package Code",'S RK SONSTIGE EK');
+                                                                                    "Gen. Journal Line".VALIDATE("Work Package Code");
+                                                                                    "Gen. Journal Line".MODIFY;
+                                                                                  END;
+                                                                                END;
+                                                                                IF KFZCode <> '' THEN BEGIN
+                                                                                  CheckCostCenter(KFZCode);
+                                                                                  "Gen. Journal Line".MODIFY;
+                                                                                END;
+                                                                                // HIS137.DAKO--
+                                                                              END;
+                                                                               }
+
+    { [{6844D11D-4BBD-43A8-A185-A40BC602EF38}];2 ;PostingDate         ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=Gen. Journal Line::Posting Date }
+
+    { [{53B57260-B551-477D-9720-63346CF6612E}];2 ;DocType             ;Element ;Text    ;
+                                                  VariableName=DocTypeInput;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  CASE DocTypeInput OF
+                                                                                    'Rechnung':
+                                                                                      BEGIN
+                                                                                        "Gen. Journal Line"."Document Type" := "Gen. Journal Line"."Document Type"::Invoice;
+                                                                                      END;
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{ED012CF5-CC22-4443-BAE8-A0AE64AEB0BE}];2 ;empty               ;Element ;Text    ;
+                                                  VariableName=tympe }
+
+    { [{B84DBC2A-5CC0-4126-AA80-C66B94CC5F22}];2 ;DocDate             ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=Gen. Journal Line::Document Date }
+
+    { [{E70CB81C-E327-4AF6-A89D-5BA161CA24A5}];2 ;DocNo               ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Gen. Journal Line::Document No.;
+                                                  Import::OnAfterAssignField=BEGIN
+                                                                               "Gen. Journal Line"."External Document No." := 'HRWORKS-'+ "Gen. Journal Line"."Document No.";
+                                                                             END;
+                                                                              }
+
+    { [{53AFD796-318D-4485-A3B9-C78C21BBCFDB}];2 ;AccountType         ;Element ;Text    ;
+                                                  VariableName=AccountTypeInput;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  CASE AccountTypeInput OF
+                                                                                    'Kreditor':
+                                                                                      BEGIN
+                                                                                        "Gen. Journal Line"."Account Type" := "Gen. Journal Line"."Account Type"::Vendor;
+                                                                                      END;
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{5802BAB8-34A1-4496-98FE-2F01A7A3BC85}];2 ;AccountNo           ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Gen. Journal Line::Account No. }
+
+    { [{1BDB55D1-0B09-4AC2-8987-38FAE6A11767}];2 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Gen. Journal Line::Description }
+
+    { [{71E7F9C8-FD9D-47A3-A568-7325DBCEFA1F}];2 ;CostCenter          ;Element ;Text    ;
+                                                  VariableName=CostCenterCode;
+                                                  DataType=Code;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  CheckCostCenter(CostCenterCode);
+                                                                                END;
+                                                                                 }
+
+    { [{5D87C701-A849-421B-8CCF-1C527FFF698B}];2 ;AmountLCY           ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=Gen. Journal Line::Amount (LCY) }
+
+    { [{6E038D6E-E172-4E7E-B633-23B34741D9D6}];2 ;AmountLCY2          ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=Gen. Journal Line::Amount (LCY) }
+
+    { [{EAEDAFBE-0967-49E1-8044-9028FDE0E9AD}];2 ;EmptyLine2          ;Element ;Text    ;
+                                                  VariableName=EmptyLine2 }
+
+    { [{93F56F04-A508-4476-B1E5-77A1C30402BC}];2 ;EmptyLine3          ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Gen. Journal Line::VAT Bus. Posting Group }
+
+    { [{F72B8E0A-3C68-410A-A4CB-5EB451192BBE}];2 ;GenProdPostGroup    ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Gen. Journal Line::VAT Prod. Posting Group }
+
+    { [{DB0C0DE4-C9A9-41B6-A6E3-44A9BBA57997}];2 ;CostObject          ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  FieldValidate=Yes;
+                                                  SourceField=Gen. Journal Line::Shortcut Dimension 2 Code }
+
+    { [{A3E58AC5-FCBA-4B61-8B9A-555841DBA59C}];2 ;EmptyLine4          ;Element ;Text    ;
+                                                  VariableName=EmptyLine4;
+                                                  MinOccurs=Zero }
+
+    { [{00B95448-5437-4CE6-BF0A-227B41452AD4}];2 ;EmptyLine5          ;Element ;Text    ;
+                                                  VariableName=EmptyLine5;
+                                                  MinOccurs=Zero }
+
+    { [{1B6F07CA-3111-4D31-91B1-0154465AA000}];2 ;EmptyLine6          ;Element ;Text    ;
+                                                  VariableName=EmptyLine6;
+                                                  MinOccurs=Zero }
+
+    { [{7ECB21D3-04F6-4209-AE28-F53719EB7DDF}];2 ;EmptyLine7          ;Element ;Text    ;
+                                                  VariableName=EmptyLine7;
+                                                  MinOccurs=Zero }
+
+    { [{BB53D18A-442F-4337-97A7-8DE46FFFFB23}];2 ;EmptyLine8          ;Element ;Text    ;
+                                                  VariableName=EmptyLine8;
+                                                  MinOccurs=Zero }
+
+    { [{B8621257-EC5A-4CC0-9353-1204EBCB0230}];2 ;Correction          ;Element ;Text    ;
+                                                  VariableName=CorrectionInput;
+                                                  DataType=Boolean;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 "Gen. Journal Line".Correction := CorrectionInput = 'Ja';
+                                                                               END;
+                                                                                }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      GenJournalLine2@50002 : Record 81;
+      LineNo@50001 : Integer;
+      GenJnlTemplName@1000000000 : Code[10];
+      GenJnlBatchName@1000000001 : Code[10];
+      KFZCode@60000 : Text[20];
+
+    PROCEDURE SetGenJnlLineInfo@1000000000(GenJnlTemplNamePar@1000000000 : Code[10];GenJnlBatchNamePar@1000000001 : Code[10]);
+    BEGIN
+      GenJnlTemplName := GenJnlTemplNamePar;
+      GenJnlBatchName := GenJnlBatchNamePar;
+    END;
+
+    LOCAL PROCEDURE CheckCostCenter@50000(VAR pCostCenterCode@50000 : Text[20]);
+    VAR
+      DimVal@50001 : Record 349;
+    BEGIN
+      IF DimVal.GET('KFZ',pCostCenterCode) THEN BEGIN
+        KFZCode := pCostCenterCode;
+        DimVal.CALCFIELDS("Job No.","Job Cost center");
+        pCostCenterCode := '';
+        "Gen. Journal Line".VALIDATE("Job No.",DimVal."Job No.");
+        "Gen. Journal Line".VALIDATE("Shortcut Dimension 1 Code",DimVal."Job Cost center");
+        "Gen. Journal Line".VALIDATE("Work Package Code",'X-KOSTEN');
+        "Gen. Journal Line".VALIDATE("Job Quantity",1);
+        "Gen. Journal Line".VALIDATE("Shortcut Dimension 3 Code",DimVal.Code);
+      END ELSE BEGIN
+        "Gen. Journal Line".VALIDATE("Shortcut Dimension 1 Code",pCostCenterCode);
+        KFZCode := '';
+      END;
+    END;
+
+    BEGIN
+    {
+      Copy of XMLPort 50000
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS137  2020-10-14  DAKO    100061111    Transfer Job No.
+      002 HIS164  2020-12-15  DAKO    HIS164       KFZ Dimension
+    }
+    END.
+  }
+}
+

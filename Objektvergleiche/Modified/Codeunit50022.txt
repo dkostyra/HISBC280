@@ -1,0 +1,42 @@
+OBJECT Codeunit 50022 Guarantee - Val. Guarantee
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=6085593;
+    OnRun=VAR
+            Document@161024013 : Record 6085590;
+            GuaranteeMgt@161024012 : Codeunit 50018;
+          BEGIN
+            Document.GET("Document No.");
+
+            IF "Updated By User" THEN BEGIN
+              // Need to get Document again to prevent 'Another user has modified this record' error as CaptureMgt.UpdateFieldValue
+              // could have modified the Document
+              Document.GET("Document No.");
+              GuaranteeMgt.UpdateFieldsFromGuarantee(Document);
+            END;
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2022-02-01  TEN   1622        Guarantee Statements: Object created
+    }
+    END.
+  }
+}
+

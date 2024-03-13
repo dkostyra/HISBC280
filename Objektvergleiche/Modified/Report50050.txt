@@ -1,0 +1,185 @@
+OBJECT Report 50050 JQ Pmt. Import
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=No;
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Integer             ;
+               DataItemTable=Table2000000026;
+               MaxIteration=1;
+               OnAfterGetRecord=VAR
+                                  OPPOnPremisesTools@50000 : Codeunit 5157825;
+                                BEGIN
+                                  ImportDirectories(TRUE,0);
+                                  OPPOnPremisesTools.ImportDirectories(TRUE,0);
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      OPplusSetup@60002 : Record 5157802;
+      PmtInterface@60001 : Record 5157810;
+      FileMgt@60000 : Codeunit 419;
+      OPPTriggerMgt@60003 : Codeunit 5158001;
+      Text001@60004 : TextConst 'DEU=%1: Das Verzeichnis wurde nicht gefunden.;ENU=%1: No such Directory.';
+
+    PROCEDURE ImportDirectories@5157807(SetupDir@5157817 : Boolean;RecNo@5157818 : Integer);
+    VAR
+      PmtImportDir@5157822 : Record 5157813;
+      LicInfo@5157809 : Codeunit 5158000;
+      Window@5157816 : Dialog;
+      FilesToProcess@5157813 : Integer;
+      New@5157811 : Integer;
+      OldInterfaces@5157802 : Integer;
+      NewInterfaces@5157803 : Integer;
+      NewInterface@5157810 : Integer;
+      BackupFolder@5157808 : Text[1024];
+      ImportFolder@5157807 : Text[1024];
+      ImportFileName@5157806 : Text[1024];
+      MessageFilename@5157805 : Text[255];
+      Filemask@5157804 : Text[30];
+      HelpText@5157821 : Text[30];
+      Text10000@5157838 : TextConst 'DEU=Verzeichnis #1#################;ENU=Directory #1#################';
+      Text30000@5157836 : TextConst 'DEU=Interface   #3#################;ENU=Interface #3#################';
+      Text40000@5157835 : TextConst 'DEU=Datei       #2#################;ENU=File #2#################';
+      ErrorCode@5157812 : Text[30];
+      TextErrorBatch@5157814 : TextConst 'DEU=Bei der externen Verarbeitung ist ein Fehler aufgetreten. (Fehlercode %1).;ENU=Within external processing an error occured. (Errorcode %1).';
+      Text10002@5157819 : TextConst 'DEU=%1 von %2 Dateien verarbeitet.;ENU=Handled %1 of %2 files.';
+      FilesProcessed@5157820 : Integer;
+      CheckFileExists@5157823 : Boolean;
+      ZIPFileMask@5157824 : Text[30];
+    BEGIN
+      OPplusSetup.GET;
+
+      // Test Setup MT940 directory
+      IF SetupDir THEN BEGIN
+        IF RecNo = -1 THEN BEGIN
+          OPplusSetup.TESTFIELD("CAMT Import Path");
+          OPplusSetup.TESTFIELD("CAMT Backup Path");
+          IF OPPTriggerMgt.IsGUIAllowed THEN BEGIN
+            IF NOT FileMgt.ClientDirectoryExists(OPplusSetup."CAMT Import Path") THEN
+              ERROR(Text001,OPplusSetup."CAMT Import Path");
+            IF NOT FileMgt.ClientDirectoryExists(OPplusSetup."CAMT Backup Path") THEN
+              ERROR(Text001,OPplusSetup."CAMT Backup Path");
+          END ELSE BEGIN
+            IF NOT FileMgt.ServerDirectoryExists(OPplusSetup."CAMT Import Path") THEN
+              EXIT;
+            IF NOT FileMgt.ServerDirectoryExists(OPplusSetup."CAMT Backup Path") THEN
+              EXIT;
+          END;
+        END ELSE BEGIN
+          OPplusSetup.TESTFIELD("MT940 Import Path");
+          OPplusSetup.TESTFIELD("MT940 Backup Path");
+          IF OPPTriggerMgt.IsGUIAllowed THEN BEGIN
+            IF NOT FileMgt.ClientDirectoryExists(OPplusSetup."MT940 Import Path") THEN
+              ERROR(Text001,OPplusSetup."MT940 Import Path");
+            IF NOT FileMgt.ClientDirectoryExists(OPplusSetup."MT940 Backup Path") THEN
+              ERROR(Text001,OPplusSetup."MT940 Backup Path");
+          END ELSE BEGIN
+            IF NOT FileMgt.ServerDirectoryExists(OPplusSetup."MT940 Import Path") THEN
+              ERROR(Text001,OPplusSetup."MT940 Import Path");
+            IF NOT FileMgt.ServerDirectoryExists(OPplusSetup."MT940 Backup Path") THEN
+              ERROR(Text001,OPplusSetup."MT940 Backup Path");
+          END;
+        END;
+      END;
+
+    END;
+
+    BEGIN
+    {
+      HIS
+    }
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

@@ -1,0 +1,85 @@
+OBJECT Page 14123821 ES Field Level Sec.Con FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Feldebenensicherheitssteuerungen;
+               ENU=Field Level Security Controls];
+    ApplicationArea=#All;
+    SourceTable=Table14123807;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source Table ID";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Field Level Security Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Type";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object ID";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 1240520019;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=ID;
+                ImplicitType=Integer }
+
+    { 1240520021;2;Field  ;
+                CaptionML=[DEU=Titel;
+                           ENU=Caption];
+                ApplicationArea=#ALL;
+                SourceExpr=ControlCaption;
+                ImplicitType=Text250 }
+
+    { 1240520023;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Permission;
+                ImplicitType=Option }
+
+    { 1240520025;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Comment;
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

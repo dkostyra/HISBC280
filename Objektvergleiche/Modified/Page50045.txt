@@ -1,0 +1,545 @@
+OBJECT Page 50045 KDC Multiline Wizard
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Assistent fÅr mehrzeilige Felder;
+               ENU=Assistant for multiline Fields];
+    PageType=NavigatePage;
+    OnOpenPage=BEGIN
+                 InitPage;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000009;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000012;1 ;Action    ;
+                      Name=Back;
+                      CaptionML=[DEU=ZurÅck;
+                                 ENU=Back];
+                      Enabled=CurrentStep > 1;
+                      InFooterBar=Yes;
+                      Image=PreviousRecord;
+                      OnAction=BEGIN
+                                 TakeStep(FALSE);
+                               END;
+                                }
+      { 1000000010;1 ;Action    ;
+                      Name=Next;
+                      CaptionML=[DEU=Weiter;
+                                 ENU=Next];
+                      Enabled=CurrentStep < 5;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 TakeStep(TRUE);
+                               END;
+                                }
+      { 1000000011;1 ;Action    ;
+                      Name=Finished;
+                      CaptionML=[DEU=Fertigstellen;
+                                 ENU=Finish];
+                      Enabled=CurrentStep > 4;
+                      InFooterBar=Yes;
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 Save;
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;0;Container;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Step1;
+                Visible=CurrentStep = 1;
+                GroupType=Group }
+
+    { 50003;2  ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Dieser Assistent hilft Ihnen bei der Erfassung von mehrzeiligen Feldern.;
+                                     ENU=This assistent helps with setting up mulitline fields.] }
+
+    { 50002;2  ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Legen Sie zunÑchst fest, um welche Art von mehrzeiligem Feld es sich handelt:;
+                                     ENU=First assign the type of the multiline field:] }
+
+    { 50004;2  ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Befindet sich das Feld immer an der selben Stelle innerhalb einer Positition des Beleges? Beispielsweise immer in der zweiten Zeile jeder Position?;
+                                     ENU=Is the field located always on the same spot within a position of the document? E.g. always in the second line of each position?] }
+
+    { 50005;3  ;Field     ;
+                CaptionML=[DEU=Feste Stelle:;
+                           ENU=Fixed position:];
+                SourceExpr=FixedHeight }
+
+    { 50006;3  ;Field     ;
+                Name=ShowExampleStep1;
+                SourceExpr=C_ShowExampleLbl;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              MultilineRecognitionLibLoc@50000 : Codeunit 50012;
+                            BEGIN
+                              MultilineRecognitionLibLoc.ShowWizardExamples(1);
+                            END;
+
+                ShowCaption=No }
+
+    { 1000000001;1;Group  ;
+                Name=Step2;
+                Visible=CurrentStep = 2;
+                GroupType=Group }
+
+    { 1000000016;2;Group  ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wenn sich der gesuchte Wert nicht immer an der selben Stelle befindet, sucht NAV den Beleg systematisch nach diesem Wert ab. Damit dabei keine falschen Werte eingelesen werden, werden Regeln benîtigt, um die richtigen Werte zu identifizieren.;
+                                     ENU=If the searched value is not always located on the same spot NAV searches the document systematically for this value. In order to prevent assigning wrong values rules are necessary to identify the correct ones.] }
+
+    { 1000000019;2;Group  ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=" ";
+                                     ENU=" "] }
+
+    { 1000000017;2;Group  ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=EnthÑlt der eingelesene Wert eine Caption, anhand derer die richtigen Werte identifiziert werden kînnen, bspw. "Lieferdatum: ..."?;
+                                     ENU=Do the values contain a caption with witch they can be identified e.g. "Shipment Date: ..."?] }
+
+    { 1000000004;2;Field  ;
+                CaptionML=[DEU=EnthÑlt Caption;
+                           ENU=Contains caption];
+                SourceExpr=ContainsCaption }
+
+    { 1000000006;2;Field  ;
+                CaptionML=[DEU=Caption;
+                           ENU=Caption];
+                SourceExpr=NewCaption;
+                Editable=ContainsCaption }
+
+    { 50008;2  ;Field     ;
+                Name=ShowExampleStep2;
+                SourceExpr=C_ShowExampleLbl;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              MultilineRecognitionLibLoc@50000 : Codeunit 50012;
+                            BEGIN
+                              MultilineRecognitionLibLoc.ShowWizardExamples(2);
+                            END;
+
+                ShowCaption=No }
+
+    { 1000000002;1;Group  ;
+                Name=Step3;
+                Visible=CurrentStep = 3;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Kînnen die eingelesenen Werte anhand eines bestimmten Formats erkannt werden?;
+                                     ENU=Can the correct values be identified by their format?] }
+
+    { 1000000008;2;Field  ;
+                CaptionML=[DEU=Bestimmte Formatierung existiert;
+                           ENU=Certain format exists];
+                SourceExpr=ContainsRule }
+
+    { 1000000007;2;Field  ;
+                CaptionML=[DEU=Regel;
+                           ENU=Rule];
+                SourceExpr=NewRule;
+                Editable=ContainsRule }
+
+    { 50009;2  ;Field     ;
+                Name=ShowExampleStep3;
+                SourceExpr=C_ShowExampleLbl;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              MultilineRecognitionLibLoc@50000 : Codeunit 50012;
+                            BEGIN
+                              MultilineRecognitionLibLoc.ShowWizardExamples(3);
+                            END;
+
+                ShowCaption=No }
+
+    { 50000;1  ;Group     ;
+                Name=Step4;
+                Visible=CurrentStep = 4;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wird das Feld fÅr jede Position des Belegs angegeben oder Åber mehrere Positionen hinweg, z.B. eine gemeinsame Bestellnummer fÅr mehrere Positionen einer Sammelrechnung?;
+                                     ENU=Is the field located on each single position of the document or across multiple positions e.g. a common order no. for multiple positions of a collective invoice?] }
+
+    { 50007;2  ;Field     ;
+                CaptionML=[DEU=PositionsÅbergreifend:;
+                           ENU=Across positions:];
+                SourceExpr=AcrossPositions }
+
+    { 50010;2  ;Field     ;
+                Name=ShowExampleStep4;
+                SourceExpr=C_ShowExampleLbl;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              MultilineRecognitionLibLoc@50000 : Codeunit 50012;
+                            BEGIN
+                              MultilineRecognitionLibLoc.ShowWizardExamples(4);
+                            END;
+
+                ShowCaption=No }
+
+    { 1000000005;1;Group  ;
+                Name=Step5 - Finished;
+                CaptionML=[DEU=Fertig;
+                           ENU=Finished];
+                Visible=CurrentStep = 5;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Alle notwendigen Informationen wurden erfasst. WÑhlen Sie Fertigstellen, um das Feld mit den eingegebenen Daten als mehrzeilig festzulegen.;
+                                     ENU=All necessary Information has been assigned. Select Finish to assign the field with the given data as multiline.] }
+
+  }
+  CODE
+  {
+    VAR
+      TemplateField@1000000001 : Record 6085580;
+      DocValue@1000000000 : Record 6085593;
+      SeparateCaptionDocValue@50003 : Record 6085593;
+      SeparateCaptionExists@50004 : Boolean;
+      CurrentStep@1000000002 : Integer;
+      ContainsCaption@1000000003 : Boolean;
+      NewCaption@1000000004 : Text[249];
+      ContainsRule@1000000006 : Boolean;
+      NewRule@1000000005 : Text[250];
+      FixedHeight@50001 : Boolean;
+      IsBelowMainLine@50000 : Boolean;
+      AcrossPositions@50002 : Boolean;
+      C_ShowExampleLbl@50005 : TextConst 'DEU=Beispiele anzeigen;ENU=Show Examples';
+
+    PROCEDURE SetParameter@1000000002(TemplateFieldPar@1000000000 : Record 6085580;DocValuePar@1000000001 : Record 6085593;IsBelowMainLinePar@50000 : Boolean);
+    BEGIN
+      TemplateField := TemplateFieldPar;
+      DocValue := DocValuePar;
+      IsBelowMainLine := IsBelowMainLinePar;
+    END;
+
+    LOCAL PROCEDURE InitPage@50004();
+    VAR
+      MultilineRecognitionMgtLoc@50000 : Codeunit 50011;
+      RegExManagementLoc@1000000000 : Codeunit 6085585;
+    BEGIN
+      SetCurrentStep(1);
+      SeparateCaptionExists := MultilineRecognitionMgtLoc.TryGetSeparateCaptionDocValueForMultilineField(DocValue,SeparateCaptionDocValue);
+
+      IF SeparateCaptionExists THEN BEGIN
+        NewCaption := COPYSTR(TryFindCaptionFromCaptionRecord, 1, MAXSTRLEN(NewCaption));
+      END;
+
+      IF TemplateField."Data Type" = TemplateField."Data Type"::Text THEN BEGIN
+        NewRule := RegExManagementLoc.BuildPattern(DocValue."Value (Text)");
+      END;
+
+      ContainsCaption := NewCaption <> '';
+    END;
+
+    LOCAL PROCEDURE TakeStep@1000000010(ForwardPar@1000000000 : Boolean);
+    BEGIN
+      IF ForwardPar THEN BEGIN
+        CASE TRUE OF
+          CurrentStep = 1:
+            BEGIN
+              IF FixedHeight THEN BEGIN //other steps are not necessary in this case
+                SetCurrentStep(5);
+              END ELSE BEGIN
+                IF SeparateCaptionExists OR (TemplateField."Data Type" = TemplateField."Data Type"::Text) THEN BEGIN //Can have Caption
+                  SetCurrentStep(2);
+                END ELSE BEGIN
+                  SetCurrentStep(3);
+                END;
+              END;
+            END;
+          CurrentStep = 2:
+            BEGIN
+              IF (ContainsCaption AND (NewCaption <> '')) THEN BEGIN //Then we don't need step3
+                SetCurrentStep(4);
+              END ELSE BEGIN
+                SetCurrentStep(3);
+              END;
+            END;
+          CurrentStep = 3:
+            BEGIN
+              SetCurrentStep(4);
+            END;
+          CurrentStep = 4:
+            BEGIN
+              SetCurrentStep(5);
+            END;
+        END;
+      END ELSE BEGIN //backward
+        CASE TRUE OF
+          CurrentStep = 1:
+            BEGIN
+              EXIT;
+            END;
+          CurrentStep = 4:
+            BEGIN
+              IF (NOT ContainsRule OR (NewRule = '')) AND (ContainsCaption AND (NewCaption <> '')) THEN BEGIN
+                SetCurrentStep(2);
+              END ELSE BEGIN
+                SetCurrentStep(3);
+              END;
+            END;
+          CurrentStep = 3:
+            BEGIN
+              IF SeparateCaptionExists OR (TemplateField."Data Type" = TemplateField."Data Type"::Text) THEN BEGIN //Can have caption
+                SetCurrentStep(2);
+              END ELSE BEGIN
+                SetCurrentStep(1);
+              END;
+            END;
+          CurrentStep > 4:
+            BEGIN
+              IF FixedHeight THEN BEGIN
+                SetCurrentStep(1);
+              END ELSE BEGIN
+                SetCurrentStep(4);
+              END;
+            END;
+          ELSE
+            BEGIN
+              SetCurrentStep(CurrentStep - 1);
+            END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetCurrentStep@1000000013(NewStepPar@1000000000 : Integer);
+    BEGIN
+      CurrentStep := NewStepPar;
+    END;
+
+    LOCAL PROCEDURE _CaptionSearch_@50003();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE TryFindCaptionFromText@1000000014(TextPar@1000000000 : Text) : Text;
+    VAR
+      SplitPosLoc@1000000001 : Integer;
+    BEGIN
+      IF TextPar = '' THEN
+        EXIT('');
+
+      //Try to split via ':'
+      IF STRPOS(TextPar, ':') > 0 THEN BEGIN
+        EXIT(COPYSTR(TextPar, 1, STRPOS(TextPar, ':')));
+      END;
+
+      //Try to split by separator and see if left side contains no numbers while the right side does
+      SplitPosLoc := FindSplitPosition(TextPar, TRUE,FALSE);
+      IF SplitPosLoc = FindSplitPosition(TextPar, FALSE,FALSE) THEN BEGIN
+        EXIT(COPYSTR(TextPar, 1, SplitPosLoc - 1));
+      END;
+
+      //Try to split without separator and see if left side contains no numbers while the right side does
+      SplitPosLoc := FindSplitPosition(TextPar, TRUE,TRUE);
+      IF SplitPosLoc = FindSplitPosition(TextPar, FALSE,TRUE) - 1 THEN BEGIN
+        EXIT(COPYSTR(TextPar, 1, SplitPosLoc));
+      END;
+
+      EXIT('');
+    END;
+
+    LOCAL PROCEDURE TryFindCaptionFromCaptionRecord@50000() : Text;
+    VAR
+      CaptionLoc@50000 : Record 6085581;
+    BEGIN
+      CaptionLoc.SETRANGE("Template No.",TemplateField."Template No.");
+      CaptionLoc.SETRANGE(Type,CaptionLoc.Type::Line);
+      CaptionLoc.SETRANGE(Code,TemplateField.Code);
+      IF CaptionLoc.FINDFIRST THEN
+        EXIT(CaptionLoc.Caption);
+      EXIT('');
+    END;
+
+    LOCAL PROCEDURE CharIsNumber@1000000005(CharPar@1000000000 : Char) : Boolean;
+    BEGIN
+      EXIT(CharPar IN ['0', '1' .. '9']);
+    END;
+
+    LOCAL PROCEDURE CharIsLetter@1000000009(CharPar@1000000000 : Char) : Boolean;
+    BEGIN
+      EXIT(CharPar IN ['a' .. 'z', 'A' ..'Z']);
+    END;
+
+    LOCAL PROCEDURE CharIsSplittable@1000000016(CharPar@1000000000 : Char) : Boolean;
+    BEGIN
+      EXIT(CharPar IN [' ']);
+    END;
+
+    LOCAL PROCEDURE FindSplitPosition@1000000017(TextPar@1000000000 : Text;ForwardPar@1000000001 : Boolean;AllowSplitEverywherePar@50000 : Boolean) LastSplitPosRet : Integer;
+    VAR
+      CounterLoc@1000000002 : Integer;
+    BEGIN
+      IF ForwardPar THEN BEGIN
+        LastSplitPosRet := 1;
+        FOR CounterLoc := 1 TO STRLEN(TextPar) DO BEGIN
+          IF CharIsNumber(TextPar[CounterLoc]) THEN
+            EXIT(LastSplitPosRet);
+          IF AllowSplitEverywherePar OR CharIsSplittable(TextPar[CounterLoc]) THEN BEGIN
+            LastSplitPosRet := CounterLoc;
+          END;
+        END;
+      END ELSE BEGIN
+        LastSplitPosRet := STRLEN(TextPar);
+        FOR CounterLoc := STRLEN(TextPar) DOWNTO 1 DO BEGIN
+          IF CharIsLetter(TextPar[CounterLoc]) THEN
+            EXIT(LastSplitPosRet);
+          IF AllowSplitEverywherePar OR CharIsSplittable(TextPar[CounterLoc]) THEN BEGIN
+            LastSplitPosRet := CounterLoc;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE _Finish_@50005();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE Save@1000000000();
+    VAR
+      MultilineRecognitionMgtLoc@50000 : Codeunit 50011;
+    BEGIN
+      IF NOT FixedHeight THEN BEGIN
+        IF ContainsCaption AND (NewCaption <> '') THEN BEGIN
+          CreateCaption(NewCaption);
+        END;
+
+        IF ContainsRule AND (NewRule <> '') THEN BEGIN
+          CreateRule(NewRule);
+        END;
+      END;
+
+      TemplateField.FIND('=');
+      TemplateField.VALIDATE("Multiline Field",TRUE);
+      TemplateField.VALIDATE("Multiline has separate Caption",(NOT FixedHeight) AND ContainsCaption AND (NewCaption <> ''));
+      MultilineRecognitionMgtLoc.AutoAssignReferenceFieldByDocValue(TemplateField,DocValue,TRUE,TRUE);
+
+      IF NOT FixedHeight THEN BEGIN
+        IF IsBelowMainLine THEN BEGIN
+          TemplateField.VALIDATE("Multiline Variable Height",TemplateField."Multiline Variable Height"::"Below Main Line");
+        END ELSE BEGIN
+          TemplateField.VALIDATE("Multiline Variable Height",TemplateField."Multiline Variable Height"::"Above Main Line");
+        END;
+        TemplateField.VALIDATE("Multiline across Positions",AcrossPositions);
+      END ELSE BEGIN
+        TemplateField.VALIDATE("Multiline Variable Height",TemplateField."Multiline Variable Height"::" ");
+        TemplateField.VALIDATE("Multiline across Positions",FALSE);
+      END;
+
+      TemplateField.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateRule@1000000003(RuleTextPar@1000000000 : Text[250]);
+    VAR
+      FieldRuleLoc@1000000001 : Record 6085583;
+      NewEntryNoLoc@1000000002 : Integer;
+      C_CreatedByMLLoc@1000000003 : TextConst 'DEU=Durch Mehrzeiligkeitserkennung erstellt;ENU=Created by Mulitline Recognition';
+    BEGIN
+      WITH FieldRuleLoc DO BEGIN
+        SETRANGE("Template No.", TemplateField."Template No.");
+        SETRANGE(Type, Type::Line);
+        SETRANGE(Code, TemplateField.Code);
+        IF FINDLAST THEN BEGIN
+          NewEntryNoLoc := "Entry No.";
+        END;
+        NewEntryNoLoc += 1;
+
+        INIT;
+        "Template No." := TemplateField."Template No.";
+        Type := Type::Line;
+        Code := TemplateField.Code;
+        "Entry No." := NewEntryNoLoc;
+        VALIDATE(Rule, RuleTextPar);
+        VALIDATE(Description, C_CreatedByMLLoc);
+        VALIDATE("Created from Master Template", FALSE);
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateCaptionTranslation@1000000006(CaptionPar@1000000000 : Text[250]);
+    VAR
+      TranslationLoc@1000000001 : Record 6085582;
+      NewEntryNoLoc@1000000002 : Integer;
+    BEGIN
+      WITH TranslationLoc DO BEGIN
+        SETRANGE("Template No.", TemplateField."Template No.");
+        SETRANGE(Type, Type::Line);
+        SETRANGE(Code, TemplateField.Code);
+        IF FINDLAST THEN BEGIN
+          NewEntryNoLoc := "Entry No.";
+        END;
+        NewEntryNoLoc += 1;
+
+        INIT;
+        "Template No." := TemplateField."Template No.";
+        Type := Type::Line;
+        Code := TemplateField.Code;
+        "Entry No." := NewEntryNoLoc;
+        VALIDATE("Translate From", CaptionPar);
+        VALIDATE("Case-sensitive", FALSE);
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateCaption@50002(CaptionPar@50000 : Text[250]);
+    VAR
+      CaptionLoc@50001 : Record 6085581;
+      DocPageLoc@50003 : Record 6085591;
+      LastNoLoc@50002 : Integer;
+    BEGIN
+      CaptionLoc.SETRANGE("Template No.",TemplateField."Template No.");
+      CaptionLoc.SETRANGE(Type,CaptionLoc.Type::Line);
+      CaptionLoc.SETRANGE(Code,TemplateField.Code);
+      CaptionLoc.SETRANGE(Caption,CaptionPar);
+      IF NOT CaptionLoc.ISEMPTY THEN
+        EXIT;
+
+      CaptionLoc.SETRANGE(Caption);
+      IF CaptionLoc.FINDLAST THEN BEGIN
+        LastNoLoc := CaptionLoc."Line No.";
+      END;
+
+      DocPageLoc.GET(SeparateCaptionDocValue."Document No.",SeparateCaptionDocValue."Page No.");
+
+      CaptionLoc.INIT;
+      CaptionLoc."Template No." := TemplateField."Template No.";
+      CaptionLoc.Type := TemplateField.Type::Line;
+      CaptionLoc.Code := TemplateField.Code;
+      CaptionLoc."Line No." := LastNoLoc + 1;
+      CaptionLoc.Caption := CaptionPar;
+      CaptionLoc."Page No." := SeparateCaptionDocValue."Page No.";
+      CaptionLoc.Top := SeparateCaptionDocValue.Top;
+      CaptionLoc.Left := SeparateCaptionDocValue.Left;
+      CaptionLoc.DPI := DocPageLoc."TIFF Image Resolution";
+      CaptionLoc.INSERT(TRUE);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw                  MultiLine Recognition:
+                                           Object created
+    }
+    END.
+  }
+}
+

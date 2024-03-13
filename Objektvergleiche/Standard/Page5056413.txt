@@ -1,0 +1,867 @@
+OBJECT Page 5056413 DimensionCodeCard/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.17;
+    Time=15:23:20;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dimensionscode Karte;
+               ENU=Dimension Code Card];
+    SourceTable=Table5056270;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056413');
+
+                 GrSetupTM.GET('1');
+               END;
+
+    OnQueryClosePage=BEGIN
+                       GrEmployee.RESET;
+                       IF GrEmployee.FIND('-') THEN BEGIN
+                         REPEAT
+                           GuApplServices.SetUserAccessEmplTable(GrEmployee."No.");
+                         UNTIL GrEmployee.NEXT = 0;
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500087;  ;ActionContainer;
+                      Name=<Action1113500000>;
+                      CaptionML=DEU=<Action1113500000>;
+                      ActionContainerType=ActionItems }
+      { 1113500086;1 ;ActionGroup;
+                      Name=<Action1113500001>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      ActionContainerType=NewDocumentItems }
+      { 1113500085;2 ;Action    ;
+                      Name=<Action20>;
+                      ShortCutKey=Ctrl+D;
+                      CaptionML=[DEU=Diagnose;
+                                 ENU=&Diagnostics];
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GiRecordCounter := 0;
+                                 GcUserID := UPPERCASE(USERID);
+                                 IF GcUserID = '' THEN
+                                   GcUserID := '4711';
+
+                                 GrVarRec.RESET;
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     GrVarRec.DELETEALL;
+                                   UNTIL GrVarRec.NEXT = 0;
+                                 END;
+
+                                 GrEmployee.RESET;
+                                 GrEmployee.SETRANGE(GrEmployee.DimensionCodeAccess1,Rec."No.");
+                                 EmployeeCreate('DimensionCodeAccess1');
+
+                                 GrEmployee.RESET;
+                                 GrEmployee.SETRANGE(GrEmployee.DimensionCodeAccess2,Rec."No.");
+                                 EmployeeCreate('DimensionCodeAccess2');
+
+                                 GrEmployee.RESET;
+                                 GrEmployee.SETRANGE(GrEmployee.DimensionCodeAccess3,Rec."No.");
+                                 EmployeeCreate('DimensionCodeAccess3');
+
+                                 GrEmployee.RESET;
+                                 GrEmployee.SETRANGE(GrEmployee.DimensionCodeAccess4,Rec."No.");
+                                 EmployeeCreate('DimensionCodeAccess4');
+
+                                 GrSetupTM.RESET;
+                                 GrSetupTM.SETRANGE(GrSetupTM.DimensionCodeAccess1,Rec."No.");
+                                 SetupCreate('DimensionCodeAccess1');
+
+                                 GrSetupTM.RESET;
+                                 GrSetupTM.SETRANGE(GrSetupTM.DimensionCodeAccess2,Rec."No.");
+                                 SetupCreate('DimensionCodeAccess2');
+
+                                 GrSetupTM.RESET;
+                                 GrSetupTM.SETRANGE(GrSetupTM.DimensionCodeAccess3,Rec."No.");
+                                 SetupCreate('DimensionCodeAccess3');
+
+                                 GrSetupTM.RESET;
+                                 GrSetupTM.SETRANGE(GrSetupTM.DimensionCodeAccess4,Rec."No.");
+                                 SetupCreate('DimensionCodeAccess4');
+
+                                 GrUserLineTM.RESET;
+                                 GrUserLineTM.SETRANGE(GrUserLineTM.DimensionCode1,Rec."No.");
+                                 UserLineCreate('DimensionCode1');
+
+                                 GrUserLineTM.RESET;
+                                 GrUserLineTM.SETRANGE(GrUserLineTM.DimensionCode2,Rec."No.");
+                                 UserLineCreate('DimensionCode2');
+
+                                 GrUserLineTM.RESET;
+                                 GrUserLineTM.SETRANGE(GrUserLineTM.DimensionCodeCockpit,Rec."No.");
+                                 UserLineCreate('DimensionCodeCockpit');
+
+                                 GrDimValue.RESET;
+                                 GrDimValue.SETRANGE(GrDimValue.DimensionCode,Rec."No.");
+                                 DimValueCreate('DimensionCompGoalPotentCode1');
+
+                                 GrDimValue.RESET;
+                                 GrDimValue.SETRANGE(GrDimValue.DimensionCodeStructure,Rec."No.");
+                                 DimValueCreate('DimensionCodeStructure');
+
+                                 GrDimValue.RESET;
+                                 GrDimValue.SETRANGE(GrDimValue.DimensionCodeGrouping,Rec."No.");
+                                 DimValueCreate('DimensionCodeGrouping');
+
+                                 GrDimGroupLine.RESET;
+                                 GrDimGroupLine.SETRANGE(GrDimGroupLine.DimensionCode,Rec."No.");
+                                 DimGroupLineCreate('DimensionCode');
+
+                                 GrProperty.RESET;
+                                 GrProperty.SETRANGE(GrProperty.PropertyDimensionCode,Rec."No.");
+                                 PropertyCreate('PropertyDimensionCode');
+
+                                 GrJobDescr.RESET;
+                                 GrJobDescr.SETRANGE(GrJobDescr.DimensionCode,Rec."No.");
+                                 JobDescrCreate('PropertyDimensionCode');
+
+                                 GrJobAdvert.RESET;
+                                 GrJobAdvert.SETRANGE(GrJobAdvert.DimensionCode,Rec."No.");
+                                 JobAdvertCreate('PropertyDimensionCode');
+
+                                 GrJobCGPGroup.RESET;
+                                 GrJobCGPGroup.SETRANGE(GrJobCGPGroup.DimensionCode,Rec."No.");
+                                 JobCGPGroupCreate('DimensionCode');
+
+                                 GrJobCGPGroupLine.RESET;
+                                 GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.DimensionCode,Rec."No.");
+                                 JobCGPGroupLineCreate('DimensionCode');
+
+                                 GrJobPropGroup.RESET;
+                                 GrJobPropGroup.SETRANGE(GrJobPropGroup.DimensionCode,Rec."No.");
+                                 JobPropGroupCreate('DimensionCode');
+
+                                 GrJobPropGroupLine.RESET;
+                                 GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.DimensionCode,Rec."No.");
+                                 JobPropGroupLineCreate('DimensionCode');
+
+                                 GrEmplControl.RESET;
+                                 GrEmplControl.SETRANGE(GrEmplControl.DimensionCode,Rec."No.");
+                                 EmplControlCreate('DimensionCode');
+
+                                 GrEmplControl.RESET;
+                                 GrEmplControl.SETRANGE(GrEmplControl.GenInfoDisabledDimCode,Rec."No.");
+                                 EmplControlCreate('GenInfoDisabledDimCode');
+
+                                 GrEmplControlAdditive.RESET;
+                                 GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.DimensionCode,Rec."No.");
+                                 EmplControlAdditiveCreate('DimensionCode');
+
+                                 GrEmplControlAdditive.RESET;
+                                 GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.InterviewAttendEmplGroupNo,Rec."No.");
+                                 EmplControlAdditiveCreate('InterviewedByDimCode');
+
+                                 GrEmplCGPGroup.RESET;
+                                 GrEmplCGPGroup.SETRANGE(GrEmplCGPGroup.DimensionCode,Rec."No.");
+                                 EmplCGPGroupCreate('DimensionCode');
+
+                                 GrEmplCGPGroupLine.RESET;
+                                 GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.DimensionCode,Rec."No.");
+                                 EmplCGPGroupLineCreate('DimensionCode');
+
+                                 GrEmplPropGroup.RESET;
+                                 GrEmplPropGroup.SETRANGE(GrEmplPropGroup.DimensionCode,Rec."No.");
+                                 EmplPropGroupCreate('DimensionCode');
+
+                                 GrEmplPropGroupLine.RESET;
+                                 GrEmplPropGroupLine.SETRANGE(GrEmplPropGroupLine.DimensionCode,Rec."No.");
+                                 EmplPropGroupLineCreate('DimensionCode');
+
+                                 GrEmplComplaint.RESET;
+                                 GrEmplComplaint.SETRANGE(GrEmplComplaint.DimensionCode,Rec."No.");
+                                 EmplComplaintCreate('DimensionCode');
+
+                                 GrEmplAss.RESET;
+                                 GrEmplAss.SETRANGE(GrEmplAss.DimensionCodeAccess1,Rec."No.");
+                                 EmplAssCreate('DimensionCodeAccess1');
+
+                                 GrEmplAss.RESET;
+                                 GrEmplAss.SETRANGE(GrEmplAss.DimensionCodeAccess2,Rec."No.");
+                                 EmplAssCreate('DimensionCodeAccess2');
+
+                                 GrEmplAss.RESET;
+                                 GrEmplAss.SETRANGE(GrEmplAss.DimensionCodeAccess3,Rec."No.");
+                                 EmplAssCreate('DimensionCodeAccess3');
+
+                                 GrEmplAss.RESET;
+                                 GrEmplAss.SETRANGE(GrEmplAss.DimensionCodeAccess4,Rec."No.");
+                                 EmplAssCreate('DimensionCodeAccess4');
+
+                                 GrEmplAppl.RESET;
+                                 GrEmplAppl.SETRANGE(GrEmplAppl.DimensionCode,Rec."No.");
+                                 EmplApplCreate('DimensionCode');
+
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   CLEAR(GfCheckAnal);
+                                   GfCheckAnal.Def(5056320);
+                                   GfCheckAnal.RUN;
+                                 END ELSE BEGIN
+                                   MESSAGE(TgText001);
+                                 END;
+                               END;
+                                }
+      { 1113500016;2 ;Action    ;
+                      Name=<Action21>;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=Kopieren nach;
+                                 ENU=&Copy to];
+                      Promoted=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "No." <> '' THEN BEGIN
+                                   CLEAR(GfCopyTo);
+                                   IF GfCopyTo.RUNMODAL = ACTION::OK THEN BEGIN
+                                     IF GfCopyTo.CopyBack <> '' THEN BEGIN
+                                       IF GrDimCode1.GET(GfCopyTo.CopyBack) THEN BEGIN
+                                         ERROR(TgText002);
+                                       END ELSE BEGIN
+                                         GrDimCode1.COPY(Rec);
+                                         GrDimCode1."No." := GfCopyTo.CopyBack;
+                                         GrDimCode1.INSERT;
+                                         Rec.RESET;
+                                         Rec.SETRANGE(Rec."No.",GfCopyTo.CopyBack);
+                                         IF Rec.FIND('-') THEN;
+                                       END;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1113500131;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 1113500000;2;Field  ;
+                Name=No.;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 1113500088;2;Field  ;
+                Name=Description;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Description;
+                OnValidate=BEGIN
+                             IF Rec.Description2 = '' THEN BEGIN
+                               IF (STRLEN(Rec.Description) > 0) AND  (STRLEN(Rec.Description) <= 30) THEN BEGIN
+                                 Rec.Description2 := PADSTR(Rec.Description,STRLEN(Rec.Description));
+                               END ELSE BEGIN
+                                 Rec.Description2 := PADSTR(Rec.Description,30);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Text250 }
+
+    { 1113500089;2;Field  ;
+                Name=Description2;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description2];
+                SourceExpr=Description2;
+                ImplicitType=Text30 }
+
+    { 1113500140;2;Field  ;
+                Name=DimensionRefEmployeeTableOpt;
+                CaptionML=[DEU=Dimension Referenz Personal Tabelle Option;
+                           ENU=Dimension Ref Employee Table Opt];
+                SourceExpr=DimensionRefEmployeeTableOpt;
+                OnValidate=BEGIN
+                             IF Rec."No." <> '' THEN BEGIN
+                               GrEmplControl.RESET;
+                               GrEmplControl.SETRANGE(GrEmplControl.ProcessingType,GrEmplControl.ProcessingType::"Employee Dimension");
+                               GrEmplControl.SETRANGE(GrEmplControl.DimensionCode,Rec."No.");
+                               IF GrEmplControl.FIND('-') THEN BEGIN
+                                 REPEAT
+                                   IF GrEmplControl.DimensionRefEmployeeTableOpt <> Rec.DimensionRefEmployeeTableOpt THEN BEGIN
+                                     GrEmplControl.DimensionRefEmployeeTableOpt := Rec.DimensionRefEmployeeTableOpt;
+                                     GrEmplControl.MODIFY;
+                                   END;
+                                 UNTIL GrEmplControl.NEXT = 0;
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Option }
+
+    { 1113500143;2;Field  ;
+                Name=DimensionRefOrgFormTV;
+                CaptionML=[DEU=Dimension Referenz Organisationsform TV;
+                           ENU=Dimension Ref Org Form TV];
+                SourceExpr=DimensionRefOrgFormTV;
+                ImplicitType=Option }
+
+    { 1113500004;1;Group  ;
+                Name=Parameter;
+                CaptionML=[DEU=Parameter;
+                           ENU=Parameter];
+                GroupType=Group }
+
+    { 1113500003;2;Field  ;
+                Name=RecordDateModify;
+                CaptionML=[DEU=Datensatz Datum letzte Žnderung;
+                           ENU=Record Date Modify];
+                SourceExpr=RecordDateModify;
+                ImplicitType=Date }
+
+    { 1113500002;2;Field  ;
+                Name=RecordTimeModify;
+                CaptionML=[DEU=Datensatz Uhrzeit letzte Žnderung;
+                           ENU=Record Time Modify];
+                SourceExpr=RecordTimeModify;
+                ImplicitType=Time }
+
+    { 1113500001;2;Field  ;
+                Name=RecordUserNoModify;
+                CaptionML=[DEU=Datensatz Benutzernr. letzte Žnderung;
+                           ENU=Record UserNo Modify];
+                SourceExpr=RecordUserNoModify;
+                ImplicitType=Code50 }
+
+  }
+  CODE
+  {
+    VAR
+      GfCheckAnal@1113500014 : Page 5056251;
+      GfCopyTo@1113500013 : Page 5056503;
+      GfDimCodeList@1113500006 : Page 5056394;
+      GfDimValueList@1113500004 : Page 5056250;
+      GuApplServices@1113500020 : Codeunit 5056255;
+      GrEmployee@1113500023 : Record 5056260;
+      GrEmplFieldLine@1113500028 : Record 5056262;
+      GrVarRec@1113500027 : Record 5056327;
+      GrSetupTM@1113500011 : Record 5056275;
+      GrUserLineTM@1113500019 : Record 5056261;
+      GrDimCode@1113500015 : Record 5056270;
+      GrDimCode1@1113500005 : Record 5056270;
+      GrDimValue@1113500012 : Record 5056315;
+      GrDimGroupLine@1000000026 : Record 5056408;
+      GrCGPGroupLine@1000000025 : Record 5056274;
+      GrProperty@1113500008 : Record 5056400;
+      GrJobDescr@1113500003 : Record 5056401;
+      GrJobAdvert@1000000031 : Record 5056424;
+      GrJobCGPGroup@1000000030 : Record 5056422;
+      GrJobCGPGroupLine@1000000029 : Record 5056423;
+      GrJobPropGroup@1000000028 : Record 5056427;
+      GrJobPropGroupLine@1000000027 : Record 5056428;
+      GrEmplControl@1113500007 : Record 5056317;
+      GrEmplControlAdditive@1113500000 : Record 5056276;
+      GrEmplCGPGroup@1000000035 : Record 5056431;
+      GrEmplCGPGroupLine@1000000034 : Record 5056432;
+      GrEmplPropGroup@1000000033 : Record 5056433;
+      GrEmplPropGroupLine@1000000032 : Record 5056434;
+      GrEmplComplaint@1113500009 : Record 5056280;
+      GrEmplAss@1000000036 : Record 5056272;
+      GrEmplAppl@1113500010 : Record 5056404;
+      GrWorkflowLine@1000000000 : Record 5056277;
+      GcUserID@1113500002 : Code[50];
+      GiRecordCounter@1113500001 : Integer;
+      TgText001@1113500017 : TextConst 'DEU=Keine Datens„tze innerhalb der Funktion <Diagnose> gefunden;ENU=No records found in function <Diagnostics>';
+      TgText002@1113500016 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+
+    PROCEDURE EmployeeCreate@1000000021(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec."No.";
+          GrVarRec."Code 6" := GrEmployee."No.";
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrEmployee.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrEmployee.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE SetupCreate@1000000023(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrSetupTM.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec."No.";
+          GrVarRec."Code 6" := GrSetupTM."No.";
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrSetupTM.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrSetupTM.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE UserLineCreate@1(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrUserLineTM.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec."No.";
+          GrVarRec."Code 6" := GrUserLineTM."User No.";
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrUserLineTM.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrUserLineTM.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE DimValueCreate@1113500001(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrDimValue.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Code 6" := GrDimValue.DimensionCode;
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrDimValue.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrDimValue.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE DimGroupLineCreate@1000000022(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrDimGroupLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec."No.";
+          GrVarRec."Code 6" := GrDimGroupLine."Dimension Group No.";
+          GrVarRec."Code 8" := FORMAT(GrDimGroupLine."Line No.");
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrDimGroupLine.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrDimGroupLine.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE PropertyCreate@1113500003(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrProperty.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec."No.";
+          GrVarRec."Code 6" := GrProperty."No.";
+          GrVarRec."Code 8" := FORMAT(GrProperty."Line No.");
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrProperty.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrProperty.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE JobDescrCreate@1113500007(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrJobDescr.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Code 6" := GrJobDescr."No.";
+          GrVarRec."Code 8" := FORMAT(GrJobDescr."Line No.");
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrJobDescr.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrJobDescr.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE JobAdvertCreate@1000000028(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrJobAdvert.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Code 6" := GrJobAdvert."No.";
+          GrVarRec."Code 8" := FORMAT(GrJobAdvert."Line No.");
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrJobAdvert.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrJobAdvert.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE JobCGPGroupCreate@1000000027(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrJobCGPGroup.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Code 6" := GrJobCGPGroup.JobDescriptionNo;
+          GrVarRec."Code 8" := FORMAT(GrJobCGPGroup.JobDescriptionLineNo);
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrJobCGPGroup.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrJobCGPGroup.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE JobCGPGroupLineCreate@1000000026(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrJobCGPGroupLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Code 6" := GrJobCGPGroupLine.JobDescriptionNo;
+          GrVarRec."Code 8" := FORMAT(GrJobCGPGroupLine.JobDescriptionLineNo);
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrJobCGPGroupLine.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrJobCGPGroupLine.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE JobPropGroupCreate@1000000025(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrJobPropGroup.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Code 6" := GrJobPropGroup.JobDescriptionNo;
+          GrVarRec."Code 8" := FORMAT(GrJobPropGroup.JobDescriptionLineNo);
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrJobPropGroup.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrJobPropGroup.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE JobPropGroupLineCreate@1000000024(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrJobPropGroupLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Code 6" := GrJobPropGroupLine.JobDescriptionNo;
+          GrVarRec."Code 8" := FORMAT(GrJobPropGroupLine.JobDescriptionLineNo);
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrJobPropGroupLine.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrJobPropGroupLine.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE EmplControlCreate@1113500002(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrEmplControl.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec."No.";
+          GrVarRec."Code 6" := GrEmplControl."Employee No.";
+          GrVarRec."Code 8" := FORMAT(GrEmplControl."Line No.");
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrEmplControl.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrEmplControl.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE EmplControlAdditiveCreate@1113500004(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec."No.";
+          GrVarRec."Code 6" := GrEmplControlAdditive."Employee No.";
+          GrVarRec."Code 8" := FORMAT(GrEmplControlAdditive."Line No.");
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrEmplControlAdditive.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrEmplControlAdditive.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE EmplCGPGroupCreate@1000000032(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrEmplCGPGroup.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Code 6" := GrEmplCGPGroup."Employee No.";
+          GrVarRec."Code 8" := GrEmplCGPGroup.CompGoalPotGroupNo;
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrEmplCGPGroup.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrEmplCGPGroup.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE EmplCGPGroupLineCreate@1000000031(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrEmplCGPGroupLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Code 6" := GrEmplCGPGroupLine."Employee No.";
+          GrVarRec."Code 8" := GrEmplCGPGroupLine.CompGoalPotGroupNo;
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrEmplCGPGroupLine.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrEmplCGPGroupLine.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE EmplPropGroupCreate@1000000030(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrEmplPropGroup.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Code 6" := GrEmplPropGroup."Employee No.";
+          GrVarRec."Code 8" := GrEmplPropGroup.PropertyGroupNo;
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrEmplPropGroup.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrEmplPropGroup.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE EmplPropGroupLineCreate@1000000029(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrEmplPropGroupLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Code 6" := GrEmplPropGroupLine."Employee No.";
+          GrVarRec."Code 8" := GrEmplPropGroupLine.PropertyGroupNo;
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrEmplPropGroupLine.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrEmplPropGroupLine.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE EmplComplaintCreate@1113500005(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrEmplComplaint.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec."No.";
+          GrVarRec."Code 6" := GrEmplComplaint."Employee No.";
+          GrVarRec."Code 8" := FORMAT(GrEmplComplaint."Line No.");
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrEmplComplaint.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrEmplComplaint.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE EmplAssCreate@1000000033(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrEmplAss.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec."No.";
+          GrVarRec."Code 6" := GrEmplAss."Employee No.";
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrEmplAss.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrEmplAss.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE EmplApplCreate@1113500006(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrEmplAppl.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec."No.";
+          GrVarRec."Code 6" := GrEmplAppl."Employee No.";
+          GrVarRec."Code 8" := FORMAT(GrEmplAppl."Line No.");
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrEmplAppl.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrEmplAppl.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE WorkflowLineCreate@1000000000(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrWorkflowLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec."No.";
+          GrVarRec."Code 6" := GrWorkflowLine.EmployeeGroupNo;
+          GrVarRec."Code 8" := FORMAT(GrWorkflowLine.LineNo);
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrWorkflowLine.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrWorkflowLine.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,93 @@
+OBJECT Page 5056363 CASE-Procedures active/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.04.04;
+    Time=23:37:30;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=CASE-Prozeduren aktiv;
+               ENU=CASE Procedures active];
+    SourceTable=Table5056327;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=CASE-Nr.;
+                           ENU=CASE No.];
+                SourceExpr="Code 5";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr="Longtext 1";
+                ImplicitType=Text80 }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Dann ZK 1;
+                           ENU=Then TA 1];
+                SourceExpr="Code 6";
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Gleich Alg 1;
+                           ENU=To Alg 1];
+                SourceExpr="Code 7";
+                ImplicitType=Code20 }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Dann ZK 2;
+                           ENU=Then TA 2];
+                SourceExpr="Code 8";
+                ImplicitType=Code20 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Gleich Alg 2;
+                           ENU=Equal Alg. 2];
+                SourceExpr="Code 9";
+                ImplicitType=Code20 }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Dann ZK 3;
+                           ENU=Then TA 3];
+                SourceExpr="Code 10";
+                ImplicitType=Code20 }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=Gleich Alg 3;
+                           ENU=Equal Alg. 3];
+                SourceExpr="Code 11";
+                ImplicitType=Code20 }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=Mehrarbeit;
+                           ENU=Overtime];
+                SourceExpr="Code 12";
+                ImplicitType=Code20 }
+
+    { 23  ;2   ;Field     ;
+                CaptionML=[DEU=Zuschlag;
+                           ENU=Supplement];
+                SourceExpr="Code 13";
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

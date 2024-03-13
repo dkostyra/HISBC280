@@ -1,0 +1,130 @@
+OBJECT Report 50077 Aut. Create P.Ord. Conf. Rem.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.12.22;
+    Time=10:07:10;
+    Version List=HIS14.01,KVS14.12;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bestellbest„tigungsanmahnung erstellen;
+               ENU=Create P.Ord. Conf. Rem.];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  LastVendorNo := '';
+                  DateOfTheCurrentDay := WORKDATE;
+                  ReminderCounter := 0;
+                END;
+
+    OnPostReport=VAR
+                   NewPurchOrdConfRemHeader@50000 : Record 5048830;
+                   RegRem@50001 : Report 5048831;
+                 BEGIN
+                   IF PurchOrdConfRemHeader."Vendor No." <> '' THEN BEGIN
+                     CreatePurchOrdConfRem.HeaderReminderLevelRefresh(PurchOrdConfRemHeader);
+                     CreatePurchOrdConfRem.UpdateLines(PurchOrdConfRemHeader);
+                   END;
+                   COMMIT;
+                   PurchOrdConfRemHeader.RESET;
+                   IF PurchOrdConfRemHeader.FINDSET THEN BEGIN
+                     //NewPurchOrdConfRemHeader := PurchOrdConfRemHeader;
+                     //NewPurchOrdConfRemHeader.SETRECFILTER;
+                     RegRem.USEREQUESTPAGE(FALSE);
+                     RegRem.RUNMODAL;
+                     //     (REPORT::"Issue P.Ord. Conf. Rem.",TRUE,TRUE,NewPurchOrdConfRemHeader);
+                   END;
+                 END;
+
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+    { 4458;    ;DataItem;Purchase Header     ;
+               DataItemTable=Table38;
+               DataItemTableView=SORTING(Document Type,Buy-from Vendor No.,No.)
+                                 WHERE(Document Type=CONST(Order),
+                                       Purchase Order Type=FILTER(<>WERKVERTRA));
+               OnAfterGetRecord=BEGIN
+                                  IF NOT Vendor.GET("Buy-from Vendor No.") THEN
+                                    CurrReport.SKIP;
+                                  IF Vendor."P.Ord. Conf. Rem. Terms Code" = '' THEN
+                                    CurrReport.SKIP;
+
+                                  PurchOrdConfRemTerm.GET(Vendor."P.Ord. Conf. Rem. Terms Code");
+                                END;
+
+               ReqFilterFields=Buy-from Vendor No.,No. }
+
+    { 6547;1   ;DataItem;Purchase Line       ;
+               DataItemTable=Table39;
+               DataItemTableView=SORTING(Document Type,Document No.,Line No.)
+                                 WHERE(Outstanding Quantity=FILTER(<>0));
+               OnAfterGetRecord=BEGIN
+
+                                  VendorChanged := "Purchase Header"."Buy-from Vendor No." <> LastVendorNo;
+                                  IF VendorChanged THEN
+                                    CLEAR(CreatePurchOrdConfRem);
+                                  IF CreatePurchOrdConfRem.Remind(
+                                       "Purchase Header", "Purchase Line", PurchOrdConfRemTerm, PurchOrdConfRemLevel, DateOfTheCurrentDay)
+                                  THEN BEGIN
+                                    IF VendorChanged THEN BEGIN
+                                      IF PurchOrdConfRemHeader."Vendor No." <> '' THEN BEGIN
+                                        CreatePurchOrdConfRem.HeaderReminderLevelRefresh(PurchOrdConfRemHeader);
+                                        CreatePurchOrdConfRem.UpdateLines(PurchOrdConfRemHeader);
+                                      END;
+                                      CreatePurchOrdConfRem.CreatePurchOrdConRemHeader(
+                                        PurchOrdConfRemHeader, "Purchase Header", PurchOrdConfRemTerm, PurchOrdConfRemLevel, DateOfTheCurrentDay);
+                                      LastVendorNo := "Purchase Header"."Buy-from Vendor No.";
+                                      ReminderCounter := ReminderCounter + 1;
+                                    END;
+                                    CreatePurchOrdConfRem.CreatePurchOrdConRemLine(
+                                      PurchOrdConfRemHeader, "Purchase Header", "Purchase Line", PurchOrdConfRemTerm, PurchOrdConfRemLevel, DateOfTheCurrentDay);
+                                  END;
+                                END;
+
+               ReqFilterFields=Type,No.;
+               DataItemLink=Document Type=FIELD(Document Type),
+                            Document No.=FIELD(No.) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text1140000@1140000 : TextConst 'DEU=Bearbeite Bestellung   #1#########\;ENU=Changing P.Ord. Order   #1#########\';
+      Text1140001@1140001 : TextConst 'DEU=Bearbeite Zeile        #2######;ENU=Changing Line          #2######';
+      Text1140002@1140002 : TextConst 'DEU=Es wurden %1 Bestellbest„tigungsanmahnungen erzeugt.;ENU=%1 P.Ord. Conf. Rem.s had been created.';
+      PurchOrdConfRemHeader@1140003 : Record 5048830;
+      PurchOrdConfRemTerm@1140004 : Record 5048836;
+      PurchOrdConfRemLevel@1140005 : Record 5048837;
+      Vendor@1140006 : Record 23;
+      CreatePurchOrdConfRem@1140007 : Codeunit 5048831;
+      Window@1140008 : Dialog;
+      ReminderCounter@1140010 : Integer;
+      LastVendorNo@1140011 : Code[20];
+      VendorChanged@1140012 : Boolean;
+      DateOfTheCurrentDay@1140013 : Date;
+
+    BEGIN
+    {
+      HIS: Created (Probably Copy of 5048830)
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

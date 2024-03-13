@@ -1,0 +1,41 @@
+OBJECT Codeunit 50075 Ext. Purch.-Quote to Order
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,96,OnBeforeInsertPurchOrderHeader)]
+    LOCAL PROCEDURE x@50001(VAR PurchOrderHeader@50000 : Record 38;PurchQuoteHeader@50001 : Record 38);
+    VAR
+      JobPostingApprovalMgtLoc@50002 : Codeunit 50510;
+    BEGIN
+      // Check postings allowed
+      IF PurchOrderHeader."Job No." <> '' THEN BEGIN
+        JobPostingApprovalMgtLoc.IsJobPostingAllowed(PurchOrderHeader."Job No.",PurchOrderHeader."Posting Date");
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     540          Check posting date approval after handle posting date
+    }
+    END.
+  }
+}
+

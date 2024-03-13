@@ -1,0 +1,1581 @@
+OBJECT Table 5056262 Employee Field Line/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.05.18;
+    Time=10:43:53;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               WorkFlowLineCheck;
+               NewLineNumber;
+               "Line No." := GiLineNo;
+             END;
+
+    OnModify=VAR
+               LiKey@1000000004 : Integer;
+               LcRecType@1000000003 : Code[2];
+               LcEmplField@1000000019 : Code[20];
+               LcOldInput@1000000018 : Code[20];
+               LcOldOrder@1000000017 : Code[20];
+               LcOldTask@1000000016 : Code[20];
+               LcOldDimension1@1000000015 : Code[20];
+               LcOldDimension2@1000000014 : Code[20];
+               LcOldDimension3@1000000013 : Code[20];
+               LcOldDimension4@1000000012 : Code[20];
+               LcNewInput@1000000011 : Code[20];
+               LcNewOrder@1000000010 : Code[20];
+               LcNewTask@1000000009 : Code[20];
+               LcNewDimension1@1000000008 : Code[20];
+               LcNewDimension2@1000000007 : Code[20];
+               LcNewDimension3@1000000006 : Code[20];
+               LcNewDimension4@1000000005 : Code[20];
+               LcmAddOn@1000000002 : ARRAY [3] OF Code[20];
+               LnmAddOn@1000000001 : ARRAY [2] OF Decimal;
+               LbFlag@1000000000 : Boolean;
+               LbPreProc@1000000020 : Boolean;
+               LdDate@1000000021 : Date;
+             BEGIN
+               WorkFlowLineCheck;
+
+               IF "Workflow-Control" > 0 THEN BEGIN
+                 EXIT;
+               END;
+
+               IF ("W/Stand-In No. 1" <> '') OR ("W/Stand-In No. 2" <> '') OR
+                  ("W/Stand-In No. 3" <> '') OR ("W/Stand-In No. 4" <> '') OR
+                  ("W/Stand-In No. 5" <> '') OR ("W/Stand-In No. 6" <> '') OR
+                  ("W/Superior No. 1" <> '') OR ("W/Superior No. 2" <> '') OR
+                  ("W/Superior No. 3" <> '') OR ("W/Superior No. 4" <> '') OR
+                  ("W/Superior No. 5" <> '') OR ("W/Superior No. 6" <> '') THEN BEGIN
+                 IF ("W/Stand-In Confirmation y 1" <> xRec."W/Stand-In Confirmation y 1") OR
+                    ("W/Stand-In Confirmation n 1" <> xRec."W/Stand-In Confirmation n 1") OR
+                    ("W/Stand-In Confirmation y 2" <> xRec."W/Stand-In Confirmation y 2") OR
+                    ("W/Stand-In Confirmation n 2" <> xRec."W/Stand-In Confirmation n 2") OR
+                    ("W/Stand-In Confirmation y 3" <> xRec."W/Stand-In Confirmation y 3") OR
+                    ("W/Stand-In Confirmation n 3" <> xRec."W/Stand-In Confirmation n 3") OR
+                    ("W/Stand-In Confirmation y 4" <> xRec."W/Stand-In Confirmation y 4") OR
+                    ("W/Stand-In Confirmation n 4" <> xRec."W/Stand-In Confirmation n 4") OR
+                    ("W/Stand-In Confirmation y 5" <> xRec."W/Stand-In Confirmation y 5") OR
+                    ("W/Stand-In Confirmation n 5" <> xRec."W/Stand-In Confirmation n 5") OR
+                    ("W/Stand-In Confirmation y 6" <> xRec."W/Stand-In Confirmation y 6") OR
+                    ("W/Stand-In Confirmation n 6" <> xRec."W/Stand-In Confirmation n 6") OR
+                    ("W/Superior Confirmation y 1" <> xRec."W/Superior Confirmation y 1") OR
+                    ("W/Superior Confirmation n 1" <> xRec."W/Superior Confirmation n 1") OR
+                    ("W/Superior Confirmation y 2" <> xRec."W/Superior Confirmation y 2") OR
+                    ("W/Superior Confirmation n 2" <> xRec."W/Superior Confirmation n 2") OR
+                    ("W/Superior Confirmation y 3" <> xRec."W/Superior Confirmation y 3") OR
+                    ("W/Superior Confirmation n 3" <> xRec."W/Superior Confirmation n 3") OR
+                    ("W/Superior Confirmation y 4" <> xRec."W/Superior Confirmation y 4") OR
+                    ("W/Superior Confirmation n 4" <> xRec."W/Superior Confirmation n 4") OR
+                    ("W/Superior Confirmation y 5" <> xRec."W/Superior Confirmation y 5") OR
+                    ("W/Superior Confirmation n 5" <> xRec."W/Superior Confirmation n 5") OR
+                    ("W/Superior Confirmation y 6" <> xRec."W/Superior Confirmation y 6") OR
+                    ("W/Superior Confirmation n 6" <> xRec."W/Superior Confirmation n 6") OR
+                    ("W/Status Appl. Management" <> xRec."W/Status Appl. Management") OR
+                    (GbApplicationHasBeenApprovedOrRejected) THEN BEGIN
+                   GrATAppl.RESET;
+                   GrATAppl.SETRANGE(GrATAppl."Employee No.","W/Employee No.");
+                   GrATAppl.SETRANGE(GrATAppl."From Date","W/From Date");
+                   GrATAppl.SETRANGE(GrATAppl."To Date","W/To Date");
+                   GrATAppl.SETRANGE(GrATAppl."Process No.","W/Process No.");
+                   IF GrATAppl.FIND('-') THEN BEGIN
+                     GrATAppl."Stand-In Confirmation y 1" := "W/Stand-In Confirmation y 1";
+                     GrATAppl."Stand-In Confirmation n 1" := "W/Stand-In Confirmation n 1";
+                     GrATAppl."Comment on Stand-In 1" := "W/Comment on Stand-In 1";
+                     GrATAppl."Stand-In Date 1" := "W/Stand-In Date 1";
+                     GrATAppl."Stand-In Confirmation y 2" := "W/Stand-In Confirmation y 2";
+                     GrATAppl."Stand-In Confirmation n 2" := "W/Stand-In Confirmation n 2";
+                     GrATAppl."Comment on Stand-In 2" := "W/Comment on Stand-In 2";
+                     GrATAppl."Stand-In Date 2" := "W/Stand-In Date 2";
+                     GrATAppl."Stand-In Confirmation y 3" := "W/Stand-In Confirmation y 3";
+                     GrATAppl."Stand-In Confirmation n 3" := "W/Stand-In Confirmation n 3";
+                     GrATAppl."Comment on Stand-In 3" := "W/Comment on Stand-In 3";
+                     GrATAppl."Stand-In Date 3" := "W/Stand-In Date 3";
+                     GrATAppl."Stand-In Confirmation y 4" := "W/Stand-In Confirmation y 4";
+                     GrATAppl."Stand-In Confirmation n 4" := "W/Stand-In Confirmation n 4";
+                     GrATAppl."Comment on Stand-In 4" := "W/Comment on Stand-In 4";
+                     GrATAppl."Stand-In Date 4" := "W/Stand-In Date 4";
+                     GrATAppl."Stand-In Confirmation y 5" := "W/Stand-In Confirmation y 5";
+                     GrATAppl."Stand-In Confirmation n 5" := "W/Stand-In Confirmation n 5";
+                     GrATAppl."Comment on Stand-In 5" := "W/Comment on Stand-In 5";
+                     GrATAppl."Stand-In Date 5" := "W/Stand-In Date 5";
+                     GrATAppl."Stand-In Confirmation y 6" := "W/Stand-In Confirmation y 6";
+                     GrATAppl."Stand-In Confirmation n 6" := "W/Stand-In Confirmation n 6";
+                     GrATAppl."Comment on Stand-In 6" := "W/Comment on Stand-In 6";
+                     GrATAppl."Stand-In Date 6" := "W/Stand-In Date 6";
+                     GrATAppl."Superior Confirmation y 1" := "W/Superior Confirmation y 1";
+                     GrATAppl."Superior Confirmation n 1" := "W/Superior Confirmation n 1";
+                     GrATAppl."Comment on Superior 1" := "W/Comment on Superior 1";
+                     GrATAppl."Superior Date 1" := "W/Superior Date 1";
+                     GrATAppl."Superior Confirmation y 2" := "W/Superior Confirmation y 2";
+                     GrATAppl."Superior Confirmation n 2" := "W/Superior Confirmation n 2";
+                     GrATAppl."Comment on Superior 2" := "W/Comment on Superior 2";
+                     GrATAppl."Superior Date 2" := "W/Superior Date 2";
+                     GrATAppl."Superior Confirmation y 3" := "W/Superior Confirmation y 3";
+                     GrATAppl."Superior Confirmation n 3" := "W/Superior Confirmation n 3";
+                     GrATAppl."Comment on Superior 3" := "W/Comment on Superior 3";
+                     GrATAppl."Superior Date 3" := "W/Superior Date 3";
+                     GrATAppl."Superior Confirmation y 4" := "W/Superior Confirmation y 4";
+                     GrATAppl."Superior Confirmation n 4" := "W/Superior Confirmation n 4";
+                     GrATAppl."Comment on Superior 4" := "W/Comment on Superior 4";
+                     GrATAppl."Superior Date 4" := "W/Superior Date 4";
+                     GrATAppl."Superior Confirmation y 5" := "W/Superior Confirmation y 5";
+                     GrATAppl."Superior Confirmation n 5" := "W/Superior Confirmation n 5";
+                     GrATAppl."Comment on Superior 5" := "W/Comment on Superior 5";
+                     GrATAppl."Superior Date 5" := "W/Superior Date 5";
+                     GrATAppl."Superior Confirmation y 6" := "W/Superior Confirmation y 6";
+                     GrATAppl."Superior Confirmation n 6" := "W/Superior Confirmation n 6";
+                     GrATAppl."Comment on Superior 6" := "W/Comment on Superior 6";
+                     GrATAppl."Superior Date 6" := "W/Superior Date 6";
+                     GrATAppl."Status Appl. Management" := "W/Status Appl. Management";
+                     GrATAppl.MODIFY;
+                     LcEmplField := 'WORKFLOWLINE';
+                     IF "W/Clocking Type" > 0 THEN BEGIN
+                       LcEmplField := 'TIMECORRECTIONLINE';
+                     END;
+                     IF (GrATAppl."Stand-In No. 1" <> '') AND (GrATAppl."Stand-In No. 1" <> "Employee No.") THEN BEGIN
+                       WorkFlowLineUpdate(GrATAppl."Stand-In No. 1",LcEmplField);
+                     END;
+                     IF (GrATAppl."Stand-In No. 2" <> '') AND (GrATAppl."Stand-In No. 2" <> "Employee No.") THEN BEGIN
+                       WorkFlowLineUpdate(GrATAppl."Stand-In No. 2",LcEmplField);
+                     END;
+                     IF (GrATAppl."Stand-In No. 3" <> '') AND (GrATAppl."Stand-In No. 3" <> "Employee No.") THEN BEGIN
+                       WorkFlowLineUpdate(GrATAppl."Stand-In No. 3",LcEmplField);
+                     END;
+                     IF (GrATAppl."Stand-In No. 4" <> '') AND (GrATAppl."Stand-In No. 4" <> "Employee No.") THEN BEGIN
+                       WorkFlowLineUpdate(GrATAppl."Stand-In No. 4",LcEmplField);
+                     END;
+                     IF (GrATAppl."Stand-In No. 5" <> '') AND (GrATAppl."Stand-In No. 5" <> "Employee No.") THEN BEGIN
+                       WorkFlowLineUpdate(GrATAppl."Stand-In No. 5",LcEmplField);
+                     END;
+                     IF (GrATAppl."Stand-In No. 6" <> '') AND (GrATAppl."Stand-In No. 6" <> "Employee No.") THEN BEGIN
+                       WorkFlowLineUpdate(GrATAppl."Stand-In No. 6",LcEmplField);
+                     END;
+                     IF (GrATAppl."Superior No. 1" <> '') AND (GrATAppl."Superior No. 1" <> "Employee No.") THEN BEGIN
+                       WorkFlowLineUpdate(GrATAppl."Superior No. 1",LcEmplField);
+                     END;
+                     IF (GrATAppl."Superior No. 2" <> '') AND (GrATAppl."Superior No. 2" <> "Employee No.") THEN BEGIN
+                       WorkFlowLineUpdate(GrATAppl."Superior No. 2",LcEmplField);
+                     END;
+                     IF (GrATAppl."Superior No. 3" <> '') AND (GrATAppl."Superior No. 3" <> "Employee No.") THEN BEGIN
+                       WorkFlowLineUpdate(GrATAppl."Superior No. 3",LcEmplField);
+                     END;
+                     IF (GrATAppl."Superior No. 4" <> '') AND (GrATAppl."Superior No. 4" <> "Employee No.") THEN BEGIN
+                       WorkFlowLineUpdate(GrATAppl."Superior No. 4",LcEmplField);
+                     END;
+                     IF (GrATAppl."Superior No. 5" <> '') AND (GrATAppl."Superior No. 5" <> "Employee No.") THEN BEGIN
+                       WorkFlowLineUpdate(GrATAppl."Superior No. 5",LcEmplField);
+                     END;
+                     IF (GrATAppl."Superior No. 6" <> '') AND (GrATAppl."Superior No. 6" <> "Employee No.") THEN BEGIN
+                       WorkFlowLineUpdate(GrATAppl."Superior No. 6",LcEmplField);
+                     END;
+                     IF "W/Clocking Type" > 0 THEN BEGIN
+                       IF (("W/Status Appl. Management" <> xRec."W/Status Appl. Management") OR (GbApplicationHasBeenApprovedOrRejected)) AND
+                          ("W/Status Appl. Management" = xRec."W/Status Appl. Management"::Approved) THEN BEGIN
+                         LcmAddOn[1] := '';
+                         LcmAddOn[2] := '';
+                         LcmAddOn[3] := '';
+                         LnmAddOn[1] := 0;
+                         LnmAddOn[2] := 0;
+
+                         CASE "W/Clocking Type" OF
+                           1:
+                             BEGIN
+                               LiKey := 1;
+                               LcRecType := 'B1';
+                             END;
+                           2:
+                             BEGIN
+                               LiKey := 2;
+                               LcRecType := 'B2';
+                             END;
+                           3:
+                             BEGIN
+                               LiKey := 3;
+                               LcRecType := 'B3';
+                             END;
+                           4:
+                             BEGIN
+                               LiKey := 4;
+                               LcRecType := 'B4';
+                             END;
+                           5:
+                             BEGIN
+                               LiKey := 5;
+                               LcRecType := 'B5';
+                             END;
+                           6:
+                             BEGIN
+                               LiKey := 6;
+                               LcRecType := 'A0';
+                             END;
+                           8:
+                             BEGIN
+                               LiKey := 8;
+                               LcRecType := 'A2';
+                               LcOldInput := GrATAppl."Old Input";
+                               LcNewInput := GrATAppl."New Input";
+                             END;
+                           9:
+                             BEGIN
+                               LiKey := 9;
+                               LcRecType := 'FC';
+                               LcOldOrder := GrATAppl."Old Order No.";
+                               LcOldTask := GrATAppl."Old Task No.";
+                               LcOldDimension1 := GrATAppl."Old Dim.1";
+                               LcOldDimension2 := GrATAppl."Old Dim.2";
+                               LcOldDimension3 := GrATAppl."Old Dim.3";
+                               LcOldDimension4 := GrATAppl."Old Dim.4";
+                               LcNewOrder := GrATAppl."New Order No.";
+                               LcNewTask := GrATAppl."New Task No.";
+                               LcNewDimension1 := GrATAppl."New Dim.1";
+                               LcNewDimension2 := GrATAppl."New Dim.2";
+                               LcNewDimension3 := GrATAppl."New Dim.3";
+                               LcNewDimension4 := GrATAppl."New Dim.4";
+                             END;
+                         END;
+
+                         CASE "W/Clocking Function" OF
+                           1:
+                             BEGIN
+                               IF GuTermServices.TimeClockInsertEmplNo(
+                                  GrATAppl."Employee No.",LcRecType,LiKey,GrATAppl."From Date",GrATAppl."New Clocking",
+                                  GrATAppl."New Clocking Ref.",1,'',LcNewInput,LcNewOrder,LcNewTask,LcNewDimension1,LcNewDimension2,
+                                  LcNewDimension3,LcNewDimension4,LcmAddOn,LnmAddOn) THEN BEGIN
+                                 GuTermServices.TimePlanInsertEmplNo(GrATAppl."Employee No.",GrATAppl."From Date");
+                               END;
+                             END;
+                           2:
+                             BEGIN
+                               IF GuTermServices.TimeClockDeleteEmplNo(GrATAppl."Employee No.",LcRecType,LiKey,GrATAppl."From Date",
+                                  GrATAppl."Old Clocking",GrATAppl."Old Clocking Ref.",1,'',LcOldInput,LcOldOrder,LcOldTask,LcOldDimension1,
+                                  LcOldDimension2,LcOldDimension3,LcOldDimension4,LcmAddOn,LnmAddOn) THEN BEGIN
+                                 IF GuTermServices.TimeClockInsertEmplNo(
+                                    GrATAppl."Employee No.",LcRecType,LiKey,GrATAppl."From Date",GrATAppl."New Clocking",
+                                    GrATAppl."New Clocking Ref.",1,'',LcNewInput,LcNewOrder,LcNewTask,LcNewDimension1,LcNewDimension2,
+                                    LcNewDimension3,LcNewDimension4,LcmAddOn,LnmAddOn) THEN BEGIN
+                                   GuTermServices.TimePlanInsertEmplNo(GrATAppl."Employee No.",GrATAppl."From Date");
+                                 END;
+                               END;
+                             END;
+                           3:
+                             BEGIN
+                               IF GuTermServices.TimeClockDeleteEmplNo(GrATAppl."Employee No.",LcRecType,LiKey,GrATAppl."From Date",
+                                   GrATAppl."Old Clocking",GrATAppl."Old Clocking Ref.",1,'',LcOldInput,LcOldOrder,LcOldTask,LcOldDimension1,
+                                   LcOldDimension2,LcOldDimension3,LcOldDimension4,LcmAddOn,LnmAddOn) THEN BEGIN
+                                 GuTermServices.TimePlanInsertEmplNo(GrATAppl."Employee No.",GrATAppl."From Date");
+                               END;
+                             END;
+                         END;
+
+                         LbPreProc := TRUE;
+                       END;
+                     END ELSE IF "W/TA No. Workflow" <> '' THEN BEGIN
+                       IF (("W/Status Appl. Management" <> xRec."W/Status Appl. Management") OR
+                          (GbApplicationHasBeenApprovedOrRejected)) AND
+                          ("W/Status Appl. Management" = xRec."W/Status Appl. Management"::Approved) THEN BEGIN
+                         IF GrTimeAcc.GET(GrATAppl."TA No. Workflow") THEN BEGIN
+                           LdDate := GrATAppl."From Date";
+                           REPEAT
+                             GrTimeEntry.RESET;
+                             GrTimeEntry.SETRANGE(GrTimeEntry."Employee No.",GrATAppl."Employee No.");
+                             GrTimeEntry.SETRANGE(GrTimeEntry."Current Date",LdDate);
+                             GrTimeEntry.SETRANGE(GrTimeEntry."Time Account No.",GrTimeAcc."No.");
+                             IF NOT GrTimeEntry.FIND('-') THEN BEGIN
+                               GrEmployee.GET(GrATAppl."Employee No.");
+                               GrTimeEntry.RESET;
+                               GrTimeEntry.INIT;
+                               GrTimeEntry."Employee No." := GrATAppl."Employee No.";
+                               GrTimeEntry."Current Date" := LdDate;
+                               GrTimeEntry."Department No." := GrEmployee."Department No.";
+                               GrTimeEntry."Order No." := '';
+                               GrTimeEntry."Task No." := '';
+                               GrTimeEntry."Dimension 1" := '';
+                               GrTimeEntry."Dimension 2" := '';
+                               GrTimeEntry."Dimension 3" := '';
+                               GrTimeEntry."Dimension 4" := '';
+                               GrTimeEntry."Time Account No." := GrTimeAcc."No.";
+                               GrTimeEntry.INSERT;
+                             END;
+                             GrTimeEntry."Time Account Value" := GrATAppl."TA Value Workflow";
+                             GrTimeEntry."TA Class (General)" := GrTimeAcc."Class (General)";
+                             GrTimeEntry."TA Class (Statistics)" := GrTimeAcc."Class (Statistics)";
+                             GrTimeEntry."TA Class (Absent Days)" := GrTimeAcc."Class (Absent Days)";
+                             GrTimeEntry."TA Class (Time Processing)" := GrTimeAcc."Class (Time Processing)";
+                             GrTimeEntry."TA Class (Individual)" := GrTimeAcc."Class (Individual)";
+                             GrTimeEntry."TA Class (Employee Info)" := GrTimeAcc."Class (Employee Info)";
+                             GrTimeEntry."TA Class (Vacation Reduction)" := GrTimeAcc."Class (Vacation Reduction)";
+                             GrTimeEntry."TA Formatting" := GrTimeAcc.Formatting;
+                             GrTimeEntry."Generating Function" := GrTimeEntry."Generating Function"::"Period Evaluation";
+                             GrTimeEntry."Record protected" := TRUE;
+                             GrTimeEntry.MODIFY;
+
+                             LdDate := LdDate + 1;
+                           UNTIL LdDate > GrATAppl."To Date";
+                         END;
+
+                         LbPreProc := TRUE;
+                       END;
+                     END ELSE BEGIN
+                       IF (("W/Status Appl. Management" <> xRec."W/Status Appl. Management") OR
+                          (GbApplicationHasBeenApprovedOrRejected)) AND
+                          ("W/Status Appl. Management" = xRec."W/Status Appl. Management"::Rejected) THEN BEGIN
+                         GuStdServices.TimePlanApplCancel(
+                           GrATAppl."Employee No.",GrATAppl."From Date",GrATAppl."To Date",
+                           GrATAppl."TA No. Absent Day 1",GrATAppl."TA No. Absent Day 2",'','',1,FALSE);
+                       END;
+                       IF (("W/Status Appl. Management" <> xRec."W/Status Appl. Management") OR
+                          (GbApplicationHasBeenApprovedOrRejected)) AND
+                          ("W/Status Appl. Management" = xRec."W/Status Appl. Management"::Approved) THEN BEGIN
+                         GuStdServices.TimePlanApplSave(
+                           GrATAppl."Employee No.",GrATAppl."From Date",GrATAppl."To Date",
+                           GrATAppl."TA No. Absent Day 1",GrATAppl."TA No. Absent Day 2",'','',0,FALSE);
+                       END;
+
+                       LbPreProc := FALSE;
+                     END;
+
+                     IF LbPreProc THEN BEGIN
+                       IF GrATAppl."From Date" < TODAY THEN BEGIN
+                         GrSetup.GET('1');
+                         GrSetup2.GET('1');
+                         IF NOT GuStdServices.AutoPreprocSumValuesForEmpl(GrATAppl."Employee No.") THEN BEGIN
+                           GuProcServices.ExternalProcessing(GrATAppl."Employee No.",GrATAppl."From Date",
+                             GrATAppl."From Date",TRUE,TRUE,TRUE,TRUE,TRUE,FALSE);
+                         END ELSE BEGIN
+                           IF GrATAppl."From Date" < GrSetup."GE/Begin of Current Period" THEN BEGIN
+                             GuProcServices.ExternalProcessing(GrATAppl."Employee No.",GrATAppl."From Date",
+                               GuStdServices.TvGoMonth(GrATAppl."From Date",0,FALSE,TRUE),TRUE,TRUE,TRUE,TRUE,TRUE,FALSE);
+                           END ELSE BEGIN
+                             GuProcServices.ExternalProcessing(GrATAppl."Employee No.",GrATAppl."From Date",
+                               TODAY - 1,TRUE,TRUE,TRUE,TRUE,TRUE,FALSE);
+                           END;
+                         END;
+                         GuProcServices.CallRun;
+                       END;
+                     END;
+                   END;
+                 END;
+               END;
+
+               IF "Empl. Field No." = 'PLAN' THEN BEGIN
+                 GrEmplFieldLine.RESET;
+                 GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.","Employee No.");
+                 GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",'PLAN');
+                 IF GrEmplFieldLine.FIND('-') THEN BEGIN
+                   REPEAT
+                     IF (GrEmplFieldLine."From Date" <> 0D) AND (GrEmplFieldLine."To Date" <> 0D) AND
+                        ("From Date" <> 0D) AND ("To Date" <> 0D) THEN BEGIN
+                       IF (GrEmplFieldLine."From Date" <> "From Date") OR (GrEmplFieldLine."To Date" <> "To Date") THEN BEGIN
+                         IF (("From Date" >= GrEmplFieldLine."From Date") AND ("From Date" <= GrEmplFieldLine."To Date")) OR
+                            (("To Date" >= GrEmplFieldLine."From Date") AND ("To Date" <= GrEmplFieldLine."To Date")) THEN BEGIN
+                           IF NOT CONFIRM(TgError004,FALSE) THEN BEGIN
+                             "From Date" := 0D;
+                             "To Date" := 0D;
+                             "To Org-Form" := 0;
+                             "To Org-Value" := '';
+                           END;
+                         END;
+                       END;
+                     END;
+                   UNTIL GrEmplFieldLine.NEXT = 0;
+                 END;
+               END;
+
+               "Date of Last Change" := TODAY;
+               "Time of Last Change" := TIME;
+               "User No. of Last Change" := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Personalfeldzeile;
+               ENU=Employee Field Line];
+    Description=[GrEmplFieldLine                                                                                                                                                                                                                           ];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Employee No.        ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Personalnr.;
+                                                              ENU=Employee No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Empl. Field No.     ;Code20        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Employee Field));
+                                                   CaptionML=[DEU=Personalfeldnr.;
+                                                              ENU=Empl. Field No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Name                ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Employee No.)));
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Editable=No }
+    { 5   ;   ;Time Processing Modify;Boolean     ;CaptionML=[DEU=Zeitverarbeitung Modify;
+                                                              ENU=Time Processing Modify] }
+    { 10  ;   ;Stand-In No. 1      ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Vertreternr. 1;
+                                                              ENU=Stand-In No. 1] }
+    { 11  ;   ;Stand-In Name 1     ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Stand-In No. 1)));
+                                                   CaptionML=[DEU=Vertretername 1;
+                                                              ENU=Stand-In Name 1];
+                                                   Editable=No }
+    { 12  ;   ;Stand-In No. 1 mandatory;Boolean   ;CaptionML=[DEU=Vertreternr. 1 Muss;
+                                                              ENU=Stand-In No. 1 mandatory] }
+    { 13  ;   ;Stand-In No. 1 optional;Boolean    ;CaptionML=[DEU=Vertreternr. 1 Kann;
+                                                              ENU=Stand-In No. 1 optional] }
+    { 15  ;   ;Superior No. 1      ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Vorgesetztennr. 1;
+                                                              ENU=Superior No. 1] }
+    { 16  ;   ;Superior Name 1     ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Superior No. 1)));
+                                                   CaptionML=[DEU=Vorgesetztenname 1;
+                                                              ENU=Superior Name 1];
+                                                   Editable=No }
+    { 17  ;   ;Superior No. 1 mandatory;Boolean   ;CaptionML=[DEU=Vorgesetztennr. 1 Muss;
+                                                              ENU=Superior No. 1 mandatory] }
+    { 18  ;   ;Superior No. 1 optional;Boolean    ;CaptionML=[DEU=Vorgesetztennr. 1 Kann;
+                                                              ENU=Superior No. 1 optional] }
+    { 19  ;   ;Soft-Terminal Message;Text250      ;CaptionML=[DEU=Soft-Terminal Message;
+                                                              ENU=Soft-Terminal Message] }
+    { 20  ;   ;Decimal Value (Hrs/Day/Curr);Decimal;
+                                                   CaptionML=[DEU=Dezimalwert (Std/Tag/W„hrung);
+                                                              ENU=Decimal Value (Hrs/Day/Curr)];
+                                                   DecimalPlaces=2:5 }
+    { 21  ;   ;Period Begin        ;Date          ;CaptionML=[DEU=Periodenbeginn;
+                                                              ENU=Period Begin] }
+    { 22  ;   ;From Date           ;Date          ;CaptionML=[DEU=Von Datum;
+                                                              ENU=From Date] }
+    { 23  ;   ;To Date             ;Date          ;CaptionML=[DEU=Bis Datum;
+                                                              ENU=To Date] }
+    { 24  ;   ;Period End          ;Date          ;CaptionML=[DEU=Periodenende;
+                                                              ENU=Period End] }
+    { 25  ;   ;Terminal No.        ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Terminal));
+                                                   CaptionML=[DEU=Terminalnr.;
+                                                              ENU=Terminal No.] }
+    { 26  ;   ;Terminal Description;Text10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Org-Form/T."Description 2" WHERE (Org-Form Code=FIELD(Terminal No.),
+                                                                                                        Org-Form Type=CONST(Terminal)));
+                                                   CaptionML=[DEU=Terminalbeschr.;
+                                                              ENU=Terminal Description];
+                                                   Editable=No }
+    { 27  ;   ;Time Profile No.    ;Text2         ;CaptionML=[DEU=Zeitprofilnr.;
+                                                              ENU=Time Profile No.] }
+    { 28  ;   ;Terminal Deletion Status;Boolean   ;CaptionML=[DEU=Terminal L”schstatus;
+                                                              ENU=Terminal Deletion Status] }
+    { 30  ;   ;Stand-In No. 2      ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Vertreternr. 2;
+                                                              ENU=Stand-In No. 2] }
+    { 31  ;   ;Stand-In Name 2     ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Stand-In No. 2)));
+                                                   CaptionML=[DEU=Vertretername 2;
+                                                              ENU=Stand-In Name 2];
+                                                   Editable=No }
+    { 32  ;   ;Stand-In No. 2 mandatory;Boolean   ;CaptionML=[DEU=Vertreternr. 2 Muss;
+                                                              ENU=Stand-In No. 2 mandatory] }
+    { 33  ;   ;Stand-In No. 2 optional;Boolean    ;CaptionML=[DEU=Vertreternr. 2 Kann;
+                                                              ENU=Stand-In No. 2 optional] }
+    { 35  ;   ;Superior No. 2      ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Vorgesetztennr. 2;
+                                                              ENU=Superior No. 2] }
+    { 36  ;   ;Superior Name 2     ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Superior No. 2)));
+                                                   CaptionML=[DEU=Vorgesetztenname 2;
+                                                              ENU=Superior Name 2];
+                                                   Editable=No }
+    { 37  ;   ;Superior No. 2 mandatory;Boolean   ;CaptionML=[DEU=Vorgesetztennr. 2 Muss;
+                                                              ENU=Superior No. 2 mandatory] }
+    { 38  ;   ;Superior No. 2 optional;Boolean    ;CaptionML=[DEU=Vorgesetztennr. 2 Kann;
+                                                              ENU=Superior No. 2 optional] }
+    { 39  ;   ;Workflow-Control    ;Option        ;CaptionML=[DEU=Workflow-Steuerung;
+                                                              ENU=Workflow-Control];
+                                                   OptionCaptionML=[DEU=Fehlzeitenantr„ge,Zeitkorrekturen (nur Vorgesetzte);
+                                                                    ENU=Absent Time Applications,Time Corrections (only Superiors)];
+                                                   OptionString=Absent Time Applications,Time Corrections (only Superiors) }
+    { 40  ;   ;Version             ;Text1         ;InitValue=0;
+                                                   CaptionML=[DEU=Version;
+                                                              ENU=Version] }
+    { 41  ;   ;Permission for Errands;Boolean     ;InitValue=Yes;
+                                                   CaptionML=[DEU=Dienstgang berechtigt;
+                                                              ENU=Permission for Errands] }
+    { 42  ;   ;Permission for Corrections;Boolean ;CaptionML=[DEU=Korrektur berechtigt;
+                                                              ENU=Permission for Corrections] }
+    { 43  ;   ;Lock File Record    ;Boolean       ;CaptionML=[DEU=Stammsatz sperren;
+                                                              ENU=Lock File Record] }
+    { 44  ;   ;Do not check 1st clocking;Boolean  ;InitValue=Yes;
+                                                   CaptionML=[DEU=Prfung 1. Buchung nicht;
+                                                              ENU=Do not check 1st clocking] }
+    { 45  ;   ;No clocking check   ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Prfung Buchung generell nicht;
+                                                              ENU=No clocking check] }
+    { 46  ;   ;Pin Code            ;Text4         ;InitValue=FFFF;
+                                                   CaptionML=[DEU=Pin-Code;
+                                                              ENU=Pin Code] }
+    { 47  ;   ;Mailbox Text        ;Text1         ;InitValue=0;
+                                                   CaptionML=[DEU=Mailbox Text;
+                                                              ENU=Mailbox Text] }
+    { 48  ;   ;Fingerprint and 2. Reader;Boolean  ;CaptionML=[DEU=Fingerprint und 2. Leser;
+                                                              ENU=Fingerprint and 2. Reader] }
+    { 50  ;   ;Fingerprint ID No.  ;Boolean       ;CaptionML=[DEU=Fingerprint Identnr.;
+                                                              ENU=Fingerprint ID No.] }
+    { 51  ;   ;Time Profile No. Day Object;Code10 ;CaptionML=[DEU=Zeitprofil aus Tagesobjekt;
+                                                              ENU=Time Profile No. Day Object] }
+    { 60  ;   ;Company             ;Text30        ;TableRelation=Company.Name;
+                                                   CaptionML=[DEU=Mandant;
+                                                              ENU=Company] }
+    { 61  ;   ;Company Employee No.;Code20        ;CaptionML=[DEU=Mandant Personalnummer;
+                                                              ENU=Company Employee No.] }
+    { 68  ;   ;From Org-Form       ;Option        ;CaptionML=[DEU=Von Organisationsform;
+                                                              ENU=From Org-Form];
+                                                   OptionCaptionML=[DEU=" ,Kostenstelle,Abteilung,T„tigkeit,Firma,Abrechnungskreis,Gruppe 1,Gruppe 2,Gruppe 3,Zeitobjekt";
+                                                                    ENU=" ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object"];
+                                                   OptionString=[ ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object] }
+    { 69  ;   ;From Org-Value      ;Code20        ;TableRelation=IF (From Org-Form=CONST(Department)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department))
+                                                                 ELSE IF (From Org-Form=CONST(Division)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division))
+                                                                 ELSE IF (From Org-Form=CONST(Activity)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity))
+                                                                 ELSE IF (From Org-Form=CONST(Company)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company))
+                                                                 ELSE IF (From Org-Form=CONST(Pay Group)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group))
+                                                                 ELSE IF (From Org-Form=CONST(Group 1)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1))
+                                                                 ELSE IF (From Org-Form=CONST(Group 2)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2))
+                                                                 ELSE IF (From Org-Form=CONST(Group 3)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3))
+                                                                 ELSE IF (From Org-Form=CONST(Time Object)) "Time Object/T".No.;
+                                                   CaptionML=[DEU=Von Organisationswert;
+                                                              ENU=From Org-Value] }
+    { 70  ;   ;To Org-Form         ;Option        ;CaptionML=[DEU=An Organisationsform;
+                                                              ENU=To Org-Form];
+                                                   OptionCaptionML=[DEU=" ,Kostenstelle,Abteilung,T„tigkeit,Firma,Abrechnungskreis,Gruppe 1,Gruppe 2,Gruppe 3,Zeitobjekt";
+                                                                    ENU=" ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object"];
+                                                   OptionString=[ ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object] }
+    { 71  ;   ;To Org-Value        ;Code20        ;TableRelation=IF (To Org-Form=CONST(Department)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department))
+                                                                 ELSE IF (To Org-Form=CONST(Division)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division))
+                                                                 ELSE IF (To Org-Form=CONST(Activity)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity))
+                                                                 ELSE IF (To Org-Form=CONST(Company)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company))
+                                                                 ELSE IF (To Org-Form=CONST(Pay Group)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group))
+                                                                 ELSE IF (To Org-Form=CONST(Group 1)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1))
+                                                                 ELSE IF (To Org-Form=CONST(Group 2)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2))
+                                                                 ELSE IF (To Org-Form=CONST(Group 3)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3))
+                                                                 ELSE IF (To Org-Form=CONST(Time Object)) "Time Object/T".No.;
+                                                   CaptionML=[DEU=An Organisationswert;
+                                                              ENU=To Org-Value] }
+    { 80  ;   ;Activity No.        ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity));
+                                                   CaptionML=[DEU=T„tigkeitsnr.;
+                                                              ENU=Activity No.] }
+    { 81  ;   ;Activity Descr.     ;Text10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Org-Form/T."Description 2" WHERE (Org-Form Code=FIELD(Activity No.),
+                                                                                                        Org-Form Type=CONST(Activity)));
+                                                   CaptionML=[DEU=T„tigkeitsbeschr.;
+                                                              ENU=Activity Descr.];
+                                                   Editable=No }
+    { 82  ;   ;Qualification in Percent;Decimal   ;CaptionML=[DEU=Qualifikation in Prozent;
+                                                              ENU=Qualification in Percent] }
+    { 83  ;   ;Org-Form/Duty Sched.;Option        ;CaptionML=[DEU=Org-Form/Einsatzpl.;
+                                                              ENU=Org-Form/Duty Sched.];
+                                                   OptionCaptionML=[DEU=" ,Kostenstelle,Abteilung,T„tigkeit,Firma,Abrechnungskreis,Gruppe 1,Gruppe 2,Gruppe 3,Zeitobjekt";
+                                                                    ENU=" ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object"];
+                                                   OptionString=[ ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object] }
+    { 84  ;   ;Org-Value/Duty Sched.;Code10       ;TableRelation=IF (Org-Form/Duty Sched.=CONST(Department)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Division)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Activity)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Company)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Pay Group)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Group 1)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Group 2)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Group 3)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Time Object)) "Time Object/T".No.;
+                                                   CaptionML=[DEU=Org-Wert/Einsatzpl.;
+                                                              ENU=Org-Value/Duty Sched.] }
+    { 90  ;   ;Department No.      ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=Kostenstellennr.;
+                                                              ENU=Department No.] }
+    { 91  ;   ;Department Description;Text10      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Org-Form/T."Description 2" WHERE (Org-Form Code=FIELD(Department No.),
+                                                                                                        Org-Form Type=CONST(Department)));
+                                                   CaptionML=[DEU=Kostenstellenbeschr.;
+                                                              ENU=Department Description];
+                                                   Editable=No }
+    { 92  ;   ;Dept-Splitting in Percent;Decimal  ;CaptionML=[DEU=Kost-Verteilung in Prozent;
+                                                              ENU=Dept-Splitting in Percent] }
+    { 93  ;   ;Dept. Day Object No. planned;Code10;TableRelation="Day Object/T".No.;
+                                                   CaptionML=[DEU=Kost. Tagesobjektnr. geplant;
+                                                              ENU=Dept. Day Object No. planned] }
+    { 94  ;   ;Dept. Alternative No.;Code10       ;TableRelation=Alternative/T.No.;
+                                                   CaptionML=[DEU=Kost. Alternativennr.;
+                                                              ENU=Dept. Alternative No.] }
+    { 95  ;   ;Dept. from Date     ;Date          ;CaptionML=[DEU=Kost. von Datum;
+                                                              ENU=Dept. from Date] }
+    { 96  ;   ;Dept. to Date       ;Date          ;CaptionML=[DEU=Kost. bis Datum;
+                                                              ENU=Dept. to Date] }
+    { 101 ;   ;W/Employee No.      ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=W/Personalnr.;
+                                                              ENU=W/Employee No.] }
+    { 102 ;   ;W/From Date         ;Date          ;CaptionML=[DEU=W/Von Datum;
+                                                              ENU=W/From Date] }
+    { 103 ;   ;W/To Date           ;Date          ;CaptionML=[DEU=W/Bis Datum;
+                                                              ENU=W/To Date] }
+    { 104 ;   ;W/Line No.          ;Integer       ;CaptionML=[DEU=W/Zeilennr.;
+                                                              ENU=W/Line No.] }
+    { 105 ;   ;W/Name              ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(W/Employee No.)));
+                                                   CaptionML=[DEU=W/Name;
+                                                              ENU=W/Name];
+                                                   Editable=No }
+    { 106 ;   ;W/Process No.       ;Integer       ;CaptionML=[DEU=W/Vorgangsnr.;
+                                                              ENU=W/Process No.] }
+    { 107 ;   ;W/Division No.      ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division));
+                                                   CaptionML=[DEU=W/Abteilungsnr.;
+                                                              ENU=W/Division No.] }
+    { 110 ;   ;W/Time Acc. No. - Miss. Day 1;Code10;
+                                                   TableRelation="Time Account/T".No. WHERE (Class (Absent Days)=CONST(Application));
+                                                   CaptionML=[DEU=W/Zeitkontennr. Fehltag 1;
+                                                              ENU=W/Time Acc. No. - Miss. Day 1] }
+    { 111 ;   ;W/Time Acc. Des. - Miss. Day 1;Text50;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Account/T".Description WHERE (No.=FIELD(W/Time Acc. No. - Miss. Day 1)));
+                                                   CaptionML=[DEU=W/Zeitkontenbeschr./Fehltag 1;
+                                                              ENU=W/Time Acc. Des. - Miss. Day 1];
+                                                   Editable=No }
+    { 112 ;   ;W/Time Acc. No. - Miss. Day 2;Code10;
+                                                   TableRelation="Time Account/T".No. WHERE (Class (Absent Days)=CONST(Application));
+                                                   CaptionML=[DEU=W/Zeitkontennr. Fehltag 2;
+                                                              ENU=W/Time Acc. No. - Miss. Day 2] }
+    { 113 ;   ;W/Time Acc. Des. - Miss. Day 2;Text50;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Account/T".Description WHERE (No.=FIELD(W/Time Acc. No. - Miss. Day 2)));
+                                                   CaptionML=[DEU=W/Zeitkontenbeschr./Fehltag 2;
+                                                              ENU=W/Time Acc. Des. - Miss. Day 2];
+                                                   Editable=No }
+    { 115 ;   ;W/TA No. Workflow   ;Code10        ;CaptionML=[DEU=W/ZK-Nr. Workflow;
+                                                              ENU=W/TA No. Workflow] }
+    { 116 ;   ;W/TA Value Workflow ;Decimal       ;CaptionML=[DEU=W/ZK-Wert Workflow;
+                                                              ENU=W/TA Value Workflow] }
+    { 117 ;   ;W/TA Desc. Workflow ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Account/T".Description WHERE (No.=FIELD(W/TA No. Workflow)));
+                                                   CaptionML=[DEU=W/Zeitkontenbeschr. Workflow;
+                                                              ENU=W/TA Desc. Workflow] }
+    { 120 ;   ;W/Stand-In No. 1    ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=W/Vertreternr. 1;
+                                                              ENU=W/Stand-In No. 1] }
+    { 121 ;   ;W/Stand-In Name 1   ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(W/Stand-In No. 1)));
+                                                   CaptionML=[DEU=W/Vertretername 1;
+                                                              ENU=W/Stand-In Name 1];
+                                                   Editable=No }
+    { 122 ;   ;W/Stand-In Confirmation y 1;Boolean;CaptionML=[DEU=W/Vertreterbest„tigung j 1;
+                                                              ENU=W/Stand-In Confirmation y 1] }
+    { 123 ;   ;W/Stand-In Confirmation n 1;Boolean;CaptionML=[DEU=W/Vertreterbest„tigung n 1;
+                                                              ENU=W/Stand-In Confirmation n 1] }
+    { 124 ;   ;W/Comment on Stand-In 1;Text80     ;CaptionML=[DEU=W/Vertreterkommentar 1;
+                                                              ENU=W/Comment on Stand-In 1] }
+    { 125 ;   ;W/Stand-In Date 1   ;Date          ;CaptionML=[DEU=W/Vertreterdatum 1;
+                                                              ENU=W/Stand-In Date 1];
+                                                   Editable=No }
+    { 126 ;   ;W/Stand-In No. 2    ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=W/Vertreternr. 2;
+                                                              ENU=W/Stand-In No. 2] }
+    { 127 ;   ;W/Stand-In Name 2   ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(W/Stand-In No. 2)));
+                                                   CaptionML=[DEU=W/Vertretername 2;
+                                                              ENU=W/Stand-In Name 2];
+                                                   Editable=No }
+    { 128 ;   ;W/Stand-In Confirmation y 2;Boolean;CaptionML=[DEU=W/Vertreterbest„tigung j 2;
+                                                              ENU=W/Stand-In Confirmation y 2] }
+    { 129 ;   ;W/Stand-In Confirmation n 2;Boolean;CaptionML=[DEU=W/Vertreterbest„tigung n 2;
+                                                              ENU=W/Stand-In Confirmation n 2] }
+    { 130 ;   ;W/Comment on Stand-In 2;Text80     ;CaptionML=[DEU=W/Vertreterkommentar 2;
+                                                              ENU=W/Comment on Stand-In 2] }
+    { 131 ;   ;W/Stand-In Date 2   ;Date          ;CaptionML=[DEU=W/Vertreterdatum 2;
+                                                              ENU=W/Stand-In Date 2];
+                                                   Editable=No }
+    { 132 ;   ;W/Superior No. 1    ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=W/Vorgesetztennr. 1;
+                                                              ENU=W/Superior No. 1] }
+    { 133 ;   ;W/Superior Name 1   ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(W/Superior No. 1)));
+                                                   CaptionML=[DEU=W/Vorgesetztenname 1;
+                                                              ENU=W/Superior Name 1];
+                                                   Editable=No }
+    { 134 ;   ;W/Superior Confirmation y 1;Boolean;CaptionML=[DEU=W/Vorgesetztenbest„tigung j 1;
+                                                              ENU=W/Superior Confirmation y 1] }
+    { 135 ;   ;W/Superior Confirmation n 1;Boolean;CaptionML=[DEU=W/Vorgesetztenbest„tigung n 1;
+                                                              ENU=W/Superior Confirmation n 1] }
+    { 136 ;   ;W/Comment on Superior 1;Text80     ;CaptionML=[DEU=W/Vorgesetztenkommentar 1;
+                                                              ENU=W/Comment on Superior 1] }
+    { 137 ;   ;W/Superior Date 1   ;Date          ;CaptionML=[DEU=W/Vorgesetztendatum 1;
+                                                              ENU=W/Superior Date 1];
+                                                   Editable=No }
+    { 138 ;   ;W/Superior No. 2    ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=W/Vorgesetztennr. 2;
+                                                              ENU=W/Superior No. 2] }
+    { 139 ;   ;W/Superior Name 2   ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(W/Superior No. 2)));
+                                                   CaptionML=[DEU=W/Vorgesetztenname 2;
+                                                              ENU=W/Superior Name 2];
+                                                   Editable=No }
+    { 140 ;   ;W/Superior Confirmation y 2;Boolean;CaptionML=[DEU=W/Vorgesetztenbest„tigung j 2;
+                                                              ENU=W/Superior Confirmation y 2] }
+    { 141 ;   ;W/Superior Confirmation n 2;Boolean;CaptionML=[DEU=W/Vorgesetztenbest„tigung n 2;
+                                                              ENU=W/Superior Confirmation n 2] }
+    { 142 ;   ;W/Comment on Superior 2;Text80     ;CaptionML=[DEU=W/Vorgesetztenkommentar 2;
+                                                              ENU=W/Comment on Superior 2] }
+    { 143 ;   ;W/Superior Date 2   ;Date          ;CaptionML=[DEU=W/Vorgesetztendatum 2;
+                                                              ENU=W/Superior Date 2];
+                                                   Editable=No }
+    { 144 ;   ;W/Status Appl. Management;Option   ;CaptionML=[DEU=W/Status Antragsverwaltung;
+                                                              ENU=W/Status Appl. Management];
+                                                   OptionCaptionML=[DEU=" ,Offen,Abgelehnt,Genehmigt,Storniert,Info";
+                                                                    ENU=" ,Open,Rejected,Approved,Cancelled,Info"];
+                                                   OptionString=[ ,Open,Rejected,Approved,Cancelled,Info] }
+    { 145 ;   ;W/Source Employee Planning;Option  ;CaptionML=[DEU=W/Herkunft Personalplanung;
+                                                              ENU=W/Source Employee Planning];
+                                                   OptionCaptionML=[DEU=" ,Eingefgt,Gel”scht,Ver„ndert";
+                                                                    ENU=" ,Inserted,Deleted,Modified"];
+                                                   OptionString=[ ,Inserted,Deleted,Modified] }
+    { 146 ;   ;W/Entry Date        ;Date          ;CaptionML=[DEU=W/Datum Erfassung;
+                                                              ENU=W/Entry Date];
+                                                   Editable=No }
+    { 147 ;   ;W/Entry Time        ;Time          ;CaptionML=[DEU=W/Uhrzeit Erfassung;
+                                                              ENU=W/Entry Time];
+                                                   Editable=No }
+    { 148 ;   ;W/Entered by User No.;Code50       ;TableRelation="User Line/T"."User No.";
+                                                   CaptionML=[DEU=W/Benutzernr. Erfassung;
+                                                              ENU=W/Entered by User No.];
+                                                   Editable=No }
+    { 149 ;   ;W/Status Processing ;Boolean       ;CaptionML=[DEU=W/Status Bearbeitung;
+                                                              ENU=W/Status Processing] }
+    { 150 ;   ;W/Comment           ;Text80        ;CaptionML=[DEU=W/Bemerkung;
+                                                              ENU=W/Comment] }
+    { 160 ;   ;W/Stand-In No. 1 mandatory;Boolean ;CaptionML=[DEU=W/Vertreternr. 1 Muss;
+                                                              ENU=W/Stand-In No. 1 mandatory] }
+    { 161 ;   ;W/Stand-In No. 1 optional;Boolean  ;CaptionML=[DEU=W/Vertreternr. 1 Kann;
+                                                              ENU=W/Stand-In No. 1 optional] }
+    { 162 ;   ;W/Stand-In No. 2 mandatory;Boolean ;CaptionML=[DEU=W/Vertreternr. 2 Muss;
+                                                              ENU=W/Stand-In No. 2 mandatory] }
+    { 163 ;   ;W/Stand-In No. 2 optional;Boolean  ;CaptionML=[DEU=W/Vertreternr. 2 Kann;
+                                                              ENU=W/Stand-In No. 2 optional] }
+    { 164 ;   ;W/Superior No. 1 mandatory;Boolean ;CaptionML=[DEU=W/Vorgesetztennr. 1 Muss;
+                                                              ENU=W/Superior No. 1 mandatory] }
+    { 165 ;   ;W/Superior No. 1 optional;Boolean  ;CaptionML=[DEU=W/Vorgesetztennr. 1 Kann;
+                                                              ENU=W/Superior No. 1 optional] }
+    { 166 ;   ;W/Superior No. 2 mandatory;Boolean ;CaptionML=[DEU=W/Vorgesetztennr. 2 Muss;
+                                                              ENU=W/Superior No. 2 mandatory] }
+    { 167 ;   ;W/Superior No. 2 optional;Boolean  ;CaptionML=[DEU=W/Vorgesetztennr. 2 Kann;
+                                                              ENU=W/Superior No. 2 optional] }
+    { 200 ;   ;Org-Form History    ;Option        ;CaptionML=[DEU=Organisationsform Historie;
+                                                              ENU=Org-Form History];
+                                                   OptionCaptionML=[DEU=" ,Kostenstelle,Abteilung,T„tigkeit,Firma,Abrechnungskreis,Gruppe 1,Gruppe 2,Gruppe 3,Zeitobjekt";
+                                                                    ENU=" ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object"];
+                                                   OptionString=[ ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object] }
+    { 201 ;   ;Org-Value History   ;Code20        ;TableRelation=IF (Org-Form History=CONST(Department)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department))
+                                                                 ELSE IF (Org-Form History=CONST(Division)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division))
+                                                                 ELSE IF (Org-Form History=CONST(Activity)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity))
+                                                                 ELSE IF (Org-Form History=CONST(Company)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company))
+                                                                 ELSE IF (Org-Form History=CONST(Pay Group)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group))
+                                                                 ELSE IF (Org-Form History=CONST(Group 1)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1))
+                                                                 ELSE IF (Org-Form History=CONST(Group 2)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2))
+                                                                 ELSE IF (Org-Form History=CONST(Group 3)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3))
+                                                                 ELSE IF (Org-Form History=CONST(Time Object)) "Time Object/T".No.;
+                                                   CaptionML=[DEU=Organisationswert Historie;
+                                                              ENU=Org-Value History] }
+    { 202 ;   ;Org-Value from Date ;Date          ;CaptionML=[DEU=Organisationswert von Datum;
+                                                              ENU=Org-Value from Date] }
+    { 203 ;   ;Org-Value to Date   ;Date          ;CaptionML=[DEU=Organisationswert bis Datum;
+                                                              ENU=Org-Value to Date] }
+    { 210 ;   ;Vacation Field      ;Option        ;CaptionML=[DEU=Urlaubsfeld;
+                                                              ENU=Vacation Field];
+                                                   OptionCaptionML=[DEU=" ,Tarif,Behinderten,Sonder,Ausbezahlt,Zugang,šbertrag,š-Behinderten,š-Sonder,Tarif S,Behinderten S,Sonder S,šbertrag S,š-Behinderten S,š-Sonder S";
+                                                                    ENU=" ,Agreed,Handicap,Special,Payed,Additive,Carried fwd.,C-Handicap,C-Special,Agreed H,Handicap H,Special H,Carried fwd.H,C-Handicap H,C-Special H"];
+                                                   OptionString=[ ,Agreed,Handicap,Special,Payed,Additive,Carried fwd.,C-Handicap,C-Special,Agreed H,Handicap H,Special H,Carried fwd.H,C-Handicap H,C-Special H] }
+    { 211 ;   ;Vacation Value      ;Decimal       ;CaptionML=[DEU=Urlaubswert;
+                                                              ENU=Vacation Value] }
+    { 212 ;   ;Vacation Value from Date;Date      ;CaptionML=[DEU=Urlaubswert von Datum;
+                                                              ENU=Vacation Value from Date] }
+    { 213 ;   ;Vacation Value to Date;Date        ;CaptionML=[DEU=Urlaubswert bis Datum;
+                                                              ENU=Vacation Value to Date] }
+    { 220 ;   ;Date of Last Change ;Date          ;CaptionML=[DEU=Datum letzte Žnderung;
+                                                              ENU=Date of Last Change] }
+    { 221 ;   ;Time of Last Change ;Time          ;CaptionML=[DEU=Uhrzeit letzte Žnderung;
+                                                              ENU=Time of Last Change] }
+    { 222 ;   ;User No. of Last Change;Code50     ;TableRelation="User Line/T"."User No.";
+                                                   CaptionML=[DEU=Benutzernr. letzte Žnderung;
+                                                              ENU=User No. of Last Change] }
+    { 230 ;   ;Date Field          ;Option        ;CaptionML=[DEU=Datumsfeld;
+                                                              ENU=Date Field];
+                                                   OptionCaptionML=[DEU=" ,Eintrittsdatum,Austrittsdatum,Geburtsdatum,Ruhestandsbeginn voraussichtlich,Befristeter Vertrag bis,Beginn Probezeit,Ende Probezeit,Beginn Arbeitserlaubnis,Ende Arbeitserlaubnis,Begin Aufenthaltserlaubnis,Ende Aufenthaltserlaubnis,Betriebszugeh”rigkeitsdatum,Arbeitserlaubnis ausgestellt am,Aufenthaltserlaubnis ausgestellt am";
+                                                                    ENU=" ,Employment Date,Leaving Date,Date of Birth,BeginRetirementExpected,Fixed-term Contract until,Begin Time of Probation,End Time of Probation,Begin Work Permit,End Work Permit,BeginResidencePermit,EndResidencePermit,SeniorityDate,WorkPermitExposed,ResidencePermitExposed"];
+                                                   OptionString=[ ,Employment Date,Leaving Date,Date of Birth,BeginRetirementExpected,Fixed-term Contract until,Begin Time of Probation,End Time of Probation,Begin Work Permit,End Work Permit,BeginResidencePermit,EndResidencePermit,SeniorityDate,WorkPermitExposed,ResidencePermitExposed] }
+    { 231 ;   ;Date Value          ;Date          ;CaptionML=[DEU=Datumswert;
+                                                              ENU=Date Value] }
+    { 232 ;   ;Date Value from Date;Date          ;CaptionML=[DEU=Datumswert von Datum;
+                                                              ENU=Date Value from Date] }
+    { 233 ;   ;Date Value to Date  ;Date          ;CaptionML=[DEU=Datumswert bis Datum;
+                                                              ENU=Date Value to Date] }
+    { 235 ;   ;Text Field          ;Option        ;CaptionML=[DEU=Textfeld;
+                                                              ENU=Text Field];
+                                                   OptionCaptionML=[DEU=" ,Suchbegriff,Name,Nachname,Vorname,Straáe,Ort,Telefon dienstlich,Telefon privat,Fax,E-Mail,Homepage,Personalnummer Lohn,Ziel-Mandant Lohn,Ziel-Mandant Synchronisation,Passwort Soft-Terminal,Privat Mobiltelefonnr.,c/o,Beruf,Arbeitsvertrag Prozent,Initialen,Bundesregion,Firma Durchwahl,Firma Mobiltelefonnr.,Privat E-Mail,Privat Homepage,Gewnschter Standort,Sozialversicherungsnummer,Geburtsname,Geburtsort,Bro/Zimmer";
+                                                                    ENU=" ,Search Item,Name,Last Name,First Name,Street,City,Business Phone No.,Private Phone No.,Fax,E-Mail,Homepage,Employee No. - Payroll,Target Company - Payroll,Destination Company - Sync.,Soft Terminal Password,PrivateMobilePhoneNo,c/o,Profession,Contract Percent,Initials,County,CompanyPhoneNoExtension,CompanyMobilePhoneNo,PrivateEMail,PrivateHomepage,FavoredLocation,SocialSecurityNumber,NameOfBirth,PlaceOfBirth,OfficeRoom"];
+                                                   OptionString=[ ,Search Item,Name,Last Name,First Name,Street,City,Business Phone No.,Private Phone No.,Fax,E-Mail,Homepage,Employee No. - Payroll,Target Company - Payroll,Destination Company - Sync.,Soft Terminal Password,PrivateMobilePhoneNo,c/o,Profession,Contract Percent,Initials,County,CompanyPhoneNoExtension,CompanyMobilePhoneNo,PrivateEMail,PrivateHomepage,FavoredLocation,SocialSecurityNumber,NameOfBirth,PlaceOfBirth,OfficeRoom] }
+    { 236 ;   ;Text Value          ;Text80        ;CaptionML=[DEU=Textwert;
+                                                              ENU=Text Value] }
+    { 237 ;   ;Text Value from Date;Date          ;CaptionML=[DEU=Textwert von Datum;
+                                                              ENU=Text Value from Date] }
+    { 238 ;   ;Text Value to Date  ;Date          ;CaptionML=[DEU=Textwert bis Datum;
+                                                              ENU=Text Value to Date] }
+    { 240 ;   ;Decimal Field       ;Option        ;CaptionML=[DEU=Dezimalfeld;
+                                                              ENU=Decimal Field];
+                                                   OptionCaptionML=[DEU=" ,Tagewoche,Region,Urlaub/Wochen,Max. Zusatzurlaub Nachtarbeit,Familienstand,frei 1,Verlustrisiko,Verlustfolgen,Stunden/Woche,Verarbeitungsstatus,Alle Module inaktiv,Integration Lohn inaktiv,Integration Abwesend inaktiv,Integration Lohn/Abw inaktiv,Integration BDE inaktiv,Wahl zur Mitarbeitervertretung zugelassen,frei 2,Bereit zum Standortwechsel,Bewerberdaten unsichtbar,Mitarbeiterstatus,Anzahl Arbeitsvertr„ge,Fhrungskraft,Arbeitserlaubnis,Aufenthaltserlaubnis";
+                                                                    ENU=" ,Working Days / Week,State No.,Vacation/Weeks,Max. Vacation Add. Night Work,FamilyStatus,free 1,RiscOfLoss,ConsequencesOfLoss,HoursPerWeek,ProcessingStatus,All Modules Inactive,Payroll Integration Inactive,Absent Integration Inactive,Payroll/Absent Int. Inactive,Integration FDC Inactive,CommitteeElectionAccepted,free 2,ReadyForRelocation,ApplicantDataInvisible,EmployeeStatus,NumberOfContracts,Executive,WorkPermit,ResidencePermit"];
+                                                   OptionString=[ ,Working Days / Week,State No.,Vacation/Weeks,Max. Vacation Add. Night Work,FamilyStatus,free 1,RiscOfLoss,ConsequencesOfLoss,HoursPerWeek,ProcessingStatus,All Modules Inactive,Payroll Integration Inactive,Absent Integration Inactive,Payroll/Absent Int. Inactive,Integration FDC Inactive,CommitteeElectionAccepted,free 2,ReadyForRelocation,ApplicantDataInvisible,EmployeeStatus,NumberOfContracts,Executive,WorkPermit,ResidencePermit] }
+    { 241 ;   ;Decimal Value       ;Decimal       ;CaptionML=[DEU=Dezimalwert;
+                                                              ENU=Decimal Value] }
+    { 242 ;   ;Decimal Value from Date;Date       ;CaptionML=[DEU=Dezimalwert von Datum;
+                                                              ENU=Decimal Value from Date] }
+    { 243 ;   ;Decimal Value to Date;Date         ;CaptionML=[DEU=Dezimalwert bis Datum;
+                                                              ENU=Decimal Value to Date] }
+    { 245 ;   ;Code Field          ;Option        ;CaptionML=[DEU=Codefeld;
+                                                              ENU=Code Field];
+                                                   OptionCaptionML=[DEU=" ,Ident-Nr.,PLZ,Ziel-Buch.-blatt Lohn,Personalnummer Ressource,Tastenbezugsnr.,Personal UserID,Unique-ID Ausweis,Alternative Ident-Nr.,L„nder-/Regionscode,Sachbearbeiter Personal Nr. zust„ndig,Kontaktperson Notfall Personal Nr. 1,Kontaktperson Notfall Personal Nr. 2,Konfession Nr.,Tarifliche Einordnung,Vergtungsgruppe,Laufbahngruppe,Geburtsland L„nder-/Regionscode,Kurzzeichen,Sprachcode,Staatsangeh”rigkeitscode,Etnische Abstammung,Kreditor Referenz Nr.,Kontakt Referenz Nr.";
+                                                                    ENU=" ,ID No.,Post Code,Destination Journal - Payroll,Employee No. - Resource,Key Reference No.,Employee User ID,Unique-ID Badge,Alternative ID No.,CountryRegionCode,ProcessResponsibleEmplNo,ContactPersEmergeEmplNo1,ContactPersEmergeEmplNo2,DenominationNo,PayScaleAgreement,SalaryGroup,CareerGroup,CountryOfBirthCode,ShortSign,LanguageCode,NationalityCode,EthnicOrigin,VendorReferenceNo,ContactReferenceNo"];
+                                                   OptionString=[ ,ID No.,Post Code,Destination Journal - Payroll,Employee No. - Resource,Key Reference No.,Employee User ID,Unique-ID Badge,Alternative ID No.,CountryRegionCode,ProcessResponsibleEmplNo,ContactPersEmergeEmplNo1,ContactPersEmergeEmplNo2,DenominationNo,PayScaleAgreement,SalaryGroup,CareerGroup,CountryOfBirthCode,ShortSign,LanguageCode,NationalityCode,EthnicOrigin,VendorReferenceNo,ContactReferenceNo] }
+    { 246 ;   ;Code Value          ;Code50        ;CaptionML=[DEU=Codewert;
+                                                              ENU=Code Value] }
+    { 247 ;   ;Code Value from Date;Date          ;CaptionML=[DEU=Codewert von Datum;
+                                                              ENU=Code Value from Date] }
+    { 248 ;   ;Code Value to Date  ;Date          ;CaptionML=[DEU=Codewert bis Datum;
+                                                              ENU=Code Value to Date] }
+    { 251 ;   ;Department No. Reference;Code10    ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T."Department No." WHERE (No.=FIELD(W/Employee No.)));
+                                                   CaptionML=[DEU=Kostenstellennr. Referenz;
+                                                              ENU=Department No. Reference];
+                                                   Editable=No }
+    { 252 ;   ;Division No. Reference;Code10      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T."Division No." WHERE (No.=FIELD(W/Employee No.)));
+                                                   CaptionML=[DEU=Abteilungsnr. Referenz;
+                                                              ENU=Division No. Reference];
+                                                   Editable=No }
+    { 253 ;   ;Activity No. Reference;Code10      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T."Activity No." WHERE (No.=FIELD(W/Employee No.)));
+                                                   CaptionML=[DEU=T„tigkeitsnr. Referenz;
+                                                              ENU=Activity No. Reference];
+                                                   Editable=No }
+    { 254 ;   ;Pay Group No. Reference;Code10     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T."Pay Group No." WHERE (No.=FIELD(W/Employee No.)));
+                                                   CaptionML=[DEU=Abrechnungskreisnr. Referenz;
+                                                              ENU=Pay Group No. Reference];
+                                                   Editable=No }
+    { 255 ;   ;Company No. Reference;Code10       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T."Company No." WHERE (No.=FIELD(W/Employee No.)));
+                                                   CaptionML=[DEU=Firmennr. Referenz;
+                                                              ENU=Company No. Reference];
+                                                   Editable=No }
+    { 256 ;   ;Group No. 1 Reference;Code10       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T."Group No. 1" WHERE (No.=FIELD(W/Employee No.)));
+                                                   CaptionML=[DEU=Gruppennr. 1 Referenz;
+                                                              ENU=Group No. 1 Reference];
+                                                   Editable=No }
+    { 257 ;   ;Group No. 2 Reference;Code10       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T."Group No. 2" WHERE (No.=FIELD(W/Employee No.)));
+                                                   CaptionML=[DEU=Gruppennr. 2 Referenz;
+                                                              ENU=Group No. 2 Reference];
+                                                   Editable=No }
+    { 258 ;   ;Group No. 3 Reference;Code10       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T."Group No. 3" WHERE (No.=FIELD(W/Employee No.)));
+                                                   CaptionML=[DEU=Gruppennr. 3 Referenz;
+                                                              ENU=Group No. 3 Reference];
+                                                   Editable=No }
+    { 259 ;   ;Time Object No. Reference;Code10   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T."Time Object No." WHERE (No.=FIELD(W/Employee No.)));
+                                                   CaptionML=[DEU=Zeitobjektnr. Referenz;
+                                                              ENU=Time Object No. Reference];
+                                                   Editable=No }
+    { 300 ;   ;Stand-In No. 3      ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Vertreternr. 3;
+                                                              ENU=Stand-In No. 3] }
+    { 301 ;   ;Stand-In Name 3     ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Stand-In No. 3)));
+                                                   CaptionML=[DEU=Vertretername 3;
+                                                              ENU=Stand-In Name 3];
+                                                   Editable=No }
+    { 302 ;   ;Stand-In No. 3 mandatory;Boolean   ;CaptionML=[DEU=Vertreternr. 3 Muss;
+                                                              ENU=Stand-In No. 3 mandatory] }
+    { 303 ;   ;Stand-In No. 3 optional;Boolean    ;CaptionML=[DEU=Vertreternr. 3 Kann;
+                                                              ENU=Stand-In No. 3 optional] }
+    { 304 ;   ;Superior No. 3      ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Vorgesetztennr. 3;
+                                                              ENU=Superior No. 3] }
+    { 305 ;   ;Superior Name 3     ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Superior No. 3)));
+                                                   CaptionML=[DEU=Vorgesetztenname 3;
+                                                              ENU=Superior Name 3];
+                                                   Editable=No }
+    { 306 ;   ;Superior No. 3 mandatory;Boolean   ;CaptionML=[DEU=Vorgesetztennr. 3 Muss;
+                                                              ENU=Superior No. 3 mandatory] }
+    { 307 ;   ;Superior No. 3 optional;Boolean    ;CaptionML=[DEU=Vorgesetztennr. 3 Kann;
+                                                              ENU=Superior No. 3 optional] }
+    { 310 ;   ;Stand-In No. 4      ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Vertreternr. 4;
+                                                              ENU=Stand-In No. 4] }
+    { 311 ;   ;Stand-In Name 4     ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Stand-In No. 4)));
+                                                   CaptionML=[DEU=Vertretername 4;
+                                                              ENU=Stand-In Name 4];
+                                                   Editable=No }
+    { 312 ;   ;Stand-In No. 4 mandatory;Boolean   ;CaptionML=[DEU=Vertreternr. 4 Muss;
+                                                              ENU=Stand-In No. 4 mandatory] }
+    { 313 ;   ;Stand-In No. 4 optional;Boolean    ;CaptionML=[DEU=Vertreternr. 4 Kann;
+                                                              ENU=Stand-In No. 4 optional] }
+    { 314 ;   ;Superior No. 4      ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Vorgesetztennr. 4;
+                                                              ENU=Superior No. 4] }
+    { 315 ;   ;Superior Name 4     ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Superior No. 4)));
+                                                   CaptionML=[DEU=Vorgesetztenname 4;
+                                                              ENU=Superior Name 4];
+                                                   Editable=No }
+    { 316 ;   ;Superior No. 4 mandatory;Boolean   ;CaptionML=[DEU=Vorgesetztennr. 4 Muss;
+                                                              ENU=Superior No. 4 mandatory] }
+    { 317 ;   ;Superior No. 4 optional;Boolean    ;CaptionML=[DEU=Vorgesetztennr. 4 Kann;
+                                                              ENU=Superior No. 4 optional] }
+    { 320 ;   ;Stand-In No. 5      ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Vertreternr. 5;
+                                                              ENU=Stand-In No. 5] }
+    { 321 ;   ;Stand-In Name 5     ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Stand-In No. 5)));
+                                                   CaptionML=[DEU=Vertretername 5;
+                                                              ENU=Stand-In Name 5];
+                                                   Editable=No }
+    { 322 ;   ;Stand-In No. 5 mandatory;Boolean   ;CaptionML=[DEU=Vertreternr. 5 Muss;
+                                                              ENU=Stand-In No. 5 mandatory] }
+    { 323 ;   ;Stand-In No. 5 optional;Boolean    ;CaptionML=[DEU=Vertreternr. 5 Kann;
+                                                              ENU=Stand-In No. 5 optional] }
+    { 324 ;   ;Superior No. 5      ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Vorgesetztennr. 5;
+                                                              ENU=Superior No. 5] }
+    { 325 ;   ;Superior Name 5     ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Superior No. 5)));
+                                                   CaptionML=[DEU=Vorgesetztenname 5;
+                                                              ENU=Superior Name 5];
+                                                   Editable=No }
+    { 326 ;   ;Superior No. 5 mandatory;Boolean   ;CaptionML=[DEU=Vorgesetztennr. 5 Muss;
+                                                              ENU=Superior No. 5 mandatory] }
+    { 327 ;   ;Superior No. 5 optional;Boolean    ;CaptionML=[DEU=Vorgesetztennr. 5 Kann;
+                                                              ENU=Superior No. 5 optional] }
+    { 330 ;   ;Stand-In No. 6      ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Vertreternr. 6;
+                                                              ENU=Stand-In No. 6] }
+    { 331 ;   ;Stand-In Name 6     ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Stand-In No. 6)));
+                                                   CaptionML=[DEU=Vertretername 6;
+                                                              ENU=Stand-In Name 6];
+                                                   Editable=No }
+    { 332 ;   ;Stand-In No. 6 mandatory;Boolean   ;CaptionML=[DEU=Vertreternr. 6 Muss;
+                                                              ENU=Stand-In No. 6 mandatory] }
+    { 333 ;   ;Stand-In No. 6 optional;Boolean    ;CaptionML=[DEU=Vertreternr. 6 Kann;
+                                                              ENU=Stand-In No. 6 optional] }
+    { 334 ;   ;Superior No. 6      ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Vorgesetztennr. 6;
+                                                              ENU=Superior No. 6] }
+    { 335 ;   ;Superior Name 6     ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Superior No. 6)));
+                                                   CaptionML=[DEU=Vorgesetztenname 6;
+                                                              ENU=Superior Name 6];
+                                                   Editable=No }
+    { 336 ;   ;Superior No. 6 mandatory;Boolean   ;CaptionML=[DEU=Vorgesetztennr. 6 Muss;
+                                                              ENU=Superior No. 6 mandatory] }
+    { 337 ;   ;Superior No. 6 optional;Boolean    ;CaptionML=[DEU=Vorgesetztennr. 6 Kann;
+                                                              ENU=Superior No. 6 optional] }
+    { 400 ;   ;W/Stand-In No. 3    ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=W/Vertreternr. 3;
+                                                              ENU=W/Stand-In No. 3] }
+    { 401 ;   ;W/Stand-In Name 3   ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(W/Stand-In No. 3)));
+                                                   CaptionML=[DEU=W/Vertretername 3;
+                                                              ENU=W/Stand-In Name 3];
+                                                   Editable=No }
+    { 402 ;   ;W/Stand-In Confirmation y 3;Boolean;CaptionML=[DEU=W/Vertreterbest„tigung j 3;
+                                                              ENU=W/Stand-In Confirmation y 3] }
+    { 403 ;   ;W/Stand-In Confirmation n 3;Boolean;CaptionML=[DEU=W/Vertreterbest„tigung n 3;
+                                                              ENU=W/Stand-In Confirmation n 3] }
+    { 404 ;   ;W/Comment on Stand-In 3;Text80     ;CaptionML=[DEU=W/Vertreterkommentar 3;
+                                                              ENU=W/Comment on Stand-In 3] }
+    { 405 ;   ;W/Stand-In Date 3   ;Date          ;CaptionML=[DEU=W/Vertreterdatum 3;
+                                                              ENU=W/Stand-In Date 3];
+                                                   Editable=No }
+    { 410 ;   ;W/Superior No. 3    ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=W/Vorgesetztennr. 3;
+                                                              ENU=W/Superior No. 3] }
+    { 411 ;   ;W/Superior Name 3   ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(W/Superior No. 3)));
+                                                   CaptionML=[DEU=W/Vorgesetztenname 3;
+                                                              ENU=W/Superior Name 3];
+                                                   Editable=No }
+    { 412 ;   ;W/Superior Confirmation y 3;Boolean;CaptionML=[DEU=W/Vorgesetztenbest„tigung j 3;
+                                                              ENU=W/Superior Confirmation y 3] }
+    { 413 ;   ;W/Superior Confirmation n 3;Boolean;CaptionML=[DEU=W/Vorgesetztenbest„tigung n 3;
+                                                              ENU=W/Superior Confirmation n 3] }
+    { 414 ;   ;W/Comment on Superior 3;Text80     ;CaptionML=[DEU=W/Vorgesetztenkommentar 3;
+                                                              ENU=W/Comment on Superior 3] }
+    { 415 ;   ;W/Superior Date 3   ;Date          ;CaptionML=[DEU=W/Vorgesetztendatum 3;
+                                                              ENU=W/Superior Date 3];
+                                                   Editable=No }
+    { 420 ;   ;W/Stand-In No. 4    ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=W/Vertreternr. 4;
+                                                              ENU=W/Stand-In No. 4] }
+    { 421 ;   ;W/Stand-In Name 4   ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(W/Stand-In No. 4)));
+                                                   CaptionML=[DEU=W/Vertretername 4;
+                                                              ENU=W/Stand-In Name 4];
+                                                   Editable=No }
+    { 422 ;   ;W/Stand-In Confirmation y 4;Boolean;CaptionML=[DEU=W/Vertreterbest„tigung j 4;
+                                                              ENU=W/Stand-In Confirmation y 4] }
+    { 423 ;   ;W/Stand-In Confirmation n 4;Boolean;CaptionML=[DEU=W/Vertreterbest„tigung n 4;
+                                                              ENU=W/Stand-In Confirmation n 4] }
+    { 424 ;   ;W/Comment on Stand-In 4;Text80     ;CaptionML=[DEU=W/Vertreterkommentar 4;
+                                                              ENU=W/Comment on Stand-In 4] }
+    { 425 ;   ;W/Stand-In Date 4   ;Date          ;CaptionML=[DEU=W/Vertreterdatum 4;
+                                                              ENU=W/Stand-In Date 4];
+                                                   Editable=No }
+    { 430 ;   ;W/Superior No. 4    ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=W/Vorgesetztennr. 4;
+                                                              ENU=W/Superior No. 4] }
+    { 431 ;   ;W/Superior Name 4   ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(W/Superior No. 4)));
+                                                   CaptionML=[DEU=W/Vorgesetztenname 4;
+                                                              ENU=W/Superior Name 4];
+                                                   Editable=No }
+    { 432 ;   ;W/Superior Confirmation y 4;Boolean;CaptionML=[DEU=W/Vorgesetztenbest„tigung j 4;
+                                                              ENU=W/Superior Confirmation y 4] }
+    { 433 ;   ;W/Superior Confirmation n 4;Boolean;CaptionML=[DEU=W/Vorgesetztenbest„tigung n 4;
+                                                              ENU=W/Superior Confirmation n 4] }
+    { 434 ;   ;W/Comment on Superior 4;Text80     ;CaptionML=[DEU=W/Vorgesetztenkommentar 4;
+                                                              ENU=W/Comment on Superior 4] }
+    { 435 ;   ;W/Superior Date 4   ;Date          ;CaptionML=[DEU=W/Vorgesetztendatum 4;
+                                                              ENU=W/Superior Date 4];
+                                                   Editable=No }
+    { 440 ;   ;W/Stand-In No. 5    ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=W/Vertreternr. 5;
+                                                              ENU=W/Stand-In No. 5] }
+    { 441 ;   ;W/Stand-In Name 5   ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(W/Stand-In No. 5)));
+                                                   CaptionML=[DEU=W/Vertretername 5;
+                                                              ENU=W/Stand-In Name 5];
+                                                   Editable=No }
+    { 442 ;   ;W/Stand-In Confirmation y 5;Boolean;CaptionML=[DEU=W/Vertreterbest„tigung j 5;
+                                                              ENU=W/Stand-In Confirmation y 5] }
+    { 443 ;   ;W/Stand-In Confirmation n 5;Boolean;CaptionML=[DEU=W/Vertreterbest„tigung n 5;
+                                                              ENU=W/Stand-In Confirmation n 5] }
+    { 444 ;   ;W/Comment on Stand-In 5;Text80     ;CaptionML=[DEU=W/Vertreterkommentar 5;
+                                                              ENU=W/Comment on Stand-In 5] }
+    { 445 ;   ;W/Stand-In Date 5   ;Date          ;CaptionML=[DEU=W/Vertreterdatum 5;
+                                                              ENU=W/Stand-In Date 5];
+                                                   Editable=No }
+    { 450 ;   ;W/Superior No. 5    ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=W/Vorgesetztennr. 5;
+                                                              ENU=W/Superior No. 5] }
+    { 451 ;   ;W/Superior Name 5   ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(W/Superior No. 5)));
+                                                   CaptionML=[DEU=W/Vorgesetztenname 5;
+                                                              ENU=W/Superior Name 5];
+                                                   Editable=No }
+    { 452 ;   ;W/Superior Confirmation y 5;Boolean;CaptionML=[DEU=W/Vorgesetztenbest„tigung j 5;
+                                                              ENU=W/Superior Confirmation y 5] }
+    { 453 ;   ;W/Superior Confirmation n 5;Boolean;CaptionML=[DEU=W/Vorgesetztenbest„tigung n 5;
+                                                              ENU=W/Superior Confirmation n 5] }
+    { 454 ;   ;W/Comment on Superior 5;Text80     ;CaptionML=[DEU=W/Vorgesetztenkommentar 5;
+                                                              ENU=W/Comment on Superior 5] }
+    { 455 ;   ;W/Superior Date 5   ;Date          ;CaptionML=[DEU=W/Vorgesetztendatum 5;
+                                                              ENU=W/Superior Date 5];
+                                                   Editable=No }
+    { 460 ;   ;W/Stand-In No. 6    ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=W/Vertreternr. 6;
+                                                              ENU=W/Stand-In No. 6] }
+    { 461 ;   ;W/Stand-In Name 6   ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(W/Stand-In No. 6)));
+                                                   CaptionML=[DEU=W/Vertretername 6;
+                                                              ENU=W/Stand-In Name 6];
+                                                   Editable=No }
+    { 462 ;   ;W/Stand-In Confirmation y 6;Boolean;CaptionML=[DEU=W/Vertreterbest„tigung j 6;
+                                                              ENU=W/Stand-In Confirmation y 6] }
+    { 463 ;   ;W/Stand-In Confirmation n 6;Boolean;CaptionML=[DEU=W/Vertreterbest„tigung n 6;
+                                                              ENU=W/Stand-In Confirmation n 6] }
+    { 464 ;   ;W/Comment on Stand-In 6;Text80     ;CaptionML=[DEU=W/Vertreterkommentar 6;
+                                                              ENU=W/Comment on Stand-In 6] }
+    { 465 ;   ;W/Stand-In Date 6   ;Date          ;CaptionML=[DEU=W/Vertreterdatum 6;
+                                                              ENU=W/Stand-In Date 6];
+                                                   Editable=No }
+    { 470 ;   ;W/Superior No. 6    ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=W/Vorgesetztennr. 6;
+                                                              ENU=W/Superior No. 6] }
+    { 471 ;   ;W/Superior Name 6   ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(W/Superior No. 6)));
+                                                   CaptionML=[DEU=W/Vorgesetztenname 6;
+                                                              ENU=W/Superior Name 6];
+                                                   Editable=No }
+    { 472 ;   ;W/Superior Confirmation y 6;Boolean;CaptionML=[DEU=W/Vorgesetztenbest„tigung j 6;
+                                                              ENU=W/Superior Confirmation y 6] }
+    { 473 ;   ;W/Superior Confirmation n 6;Boolean;CaptionML=[DEU=W/Vorgesetztenbest„tigung n 6;
+                                                              ENU=W/Superior Confirmation n 6] }
+    { 474 ;   ;W/Comment on Superior 6;Text80     ;CaptionML=[DEU=W/Vorgesetztenkommentar 6;
+                                                              ENU=W/Comment on Superior 6] }
+    { 475 ;   ;W/Superior Date 6   ;Date          ;CaptionML=[DEU=W/Vorgesetztendatum 6;
+                                                              ENU=W/Superior Date 6];
+                                                   Editable=No }
+    { 500 ;   ;W/Stand-In No. 3 mandatory;Boolean ;CaptionML=[DEU=W/Vertreternr. 3 Muss;
+                                                              ENU=W/Stand-In No. 3 mandatory] }
+    { 501 ;   ;W/Stand-In No. 3 optional;Boolean  ;CaptionML=[DEU=W/Vertreternr. 3 Kann;
+                                                              ENU=W/Stand-In No. 3 optional] }
+    { 502 ;   ;W/Stand-In No. 4 mandatory;Boolean ;CaptionML=[DEU=W/Vertreternr. 4 Muss;
+                                                              ENU=W/Stand-In No. 4 mandatory] }
+    { 503 ;   ;W/Stand-In No. 4 optional;Boolean  ;CaptionML=[DEU=W/Vertreternr. 4 Kann;
+                                                              ENU=W/Stand-In No. 4 optional] }
+    { 504 ;   ;W/Stand-In No. 5 mandatory;Boolean ;CaptionML=[DEU=W/Vertreternr. 5 Muss;
+                                                              ENU=W/Stand-In No. 5 mandatory] }
+    { 505 ;   ;W/Stand-In No. 5 optional;Boolean  ;CaptionML=[DEU=W/Vertreternr. 5 Kann;
+                                                              ENU=W/Stand-In No. 5 optional] }
+    { 506 ;   ;W/Stand-In No. 6 mandatory;Boolean ;CaptionML=[DEU=W/Vertreternr. 6 Muss;
+                                                              ENU=W/Stand-In No. 6 mandatory] }
+    { 507 ;   ;W/Stand-In No. 6 optional;Boolean  ;CaptionML=[DEU=W/Vertreternr. 6 Kann;
+                                                              ENU=W/Stand-In No. 6 optional] }
+    { 510 ;   ;W/Superior No. 3 mandatory;Boolean ;CaptionML=[DEU=W/Vorgesetztennr. 3 Muss;
+                                                              ENU=W/Superior No. 3 mandatory] }
+    { 511 ;   ;W/Superior No. 3 optional;Boolean  ;CaptionML=[DEU=W/Vorgesetztennr. 3 Kann;
+                                                              ENU=W/Superior No. 3 optional] }
+    { 512 ;   ;W/Superior No. 4 mandatory;Boolean ;CaptionML=[DEU=W/Vorgesetztennr. 4 Muss;
+                                                              ENU=W/Superior No. 4 mandatory] }
+    { 513 ;   ;W/Superior No. 4 optional;Boolean  ;CaptionML=[DEU=W/Vorgesetztennr. 4 Kann;
+                                                              ENU=W/Superior No. 4 optional] }
+    { 514 ;   ;W/Superior No. 5 mandatory;Boolean ;CaptionML=[DEU=W/Vorgesetztennr. 5 Muss;
+                                                              ENU=W/Superior No. 5 mandatory] }
+    { 515 ;   ;W/Superior No. 5 optional;Boolean  ;CaptionML=[DEU=W/Vorgesetztennr. 5 Kann;
+                                                              ENU=W/Superior No. 5 optional] }
+    { 516 ;   ;W/Superior No. 6 mandatory;Boolean ;CaptionML=[DEU=W/Vorgesetztennr. 6 Muss;
+                                                              ENU=W/Superior No. 6 mandatory] }
+    { 517 ;   ;W/Superior No. 6 optional;Boolean  ;CaptionML=[DEU=W/Vorgesetztennr. 6 Kann;
+                                                              ENU=W/Superior No. 6 optional] }
+    { 520 ;   ;W/Old Clocking      ;Time          ;CaptionML=[DEU=Alte Buchung;
+                                                              ENU=Old Clocking] }
+    { 521 ;   ;W/Old Clocking Ref. ;Code1         ;CaptionML=[DEU=Alte Buchung Ref.;
+                                                              ENU=Old Clocking Ref.];
+                                                   CharAllowed=VVFFvvff }
+    { 522 ;   ;W/New Clocking      ;Time          ;CaptionML=[DEU=Neue Buchung;
+                                                              ENU=New Clocking] }
+    { 523 ;   ;W/New Clocking Ref. ;Code1         ;CaptionML=[DEU=Neue Buchung Ref.;
+                                                              ENU=New Clocking Ref.];
+                                                   CharAllowed=VVFFvvff }
+    { 524 ;   ;W/Clocking Type     ;Option        ;CaptionML=[DEU=Satzart;
+                                                              ENU=Clocking Type];
+                                                   OptionCaptionML=[DEU=" ,Kommen,Gehen,Dienstgang,Kostenstelle,Pause,Zugang,Abfrage,Info,Auftragsbeginn Seriell";
+                                                                    ENU=" ,Coming,Leaving,Errand,Department,Break,Access,Inquiry,Info,Order Begin Serial"];
+                                                   OptionString=,Coming,Leaving,Errand,Department,Break,Access,Inquiry,Info,Order Begin Serial }
+    { 525 ;   ;W/Clocking Function ;Option        ;CaptionML=[DEU=Buchung Funktion;
+                                                              ENU=Clocking Function];
+                                                   OptionCaptionML=[DEU=" ,Einfgen,Žndern,L”schen";
+                                                                    ENU=" ,Insert,Change,Delete"];
+                                                   OptionString=[ ,Insert,Change,Delete] }
+    { 526 ;   ;W/Old Input         ;Code20        ;CaptionML=[DEU=Alte Eingabe;
+                                                              ENU=Old Input] }
+    { 527 ;   ;W/New Input         ;Code20        ;CaptionML=[DEU=Neue Eingabe;
+                                                              ENU=New Input] }
+    { 530 ;   ;W/Old Order No.     ;Code20        ;CaptionML=[DEU=Alte Auftragsnr.;
+                                                              ENU=Old Order No.] }
+    { 531 ;   ;W/Old Task No.      ;Code20        ;CaptionML=[DEU=Alte Arbeitsgangnr.;
+                                                              ENU=Old Task No.] }
+    { 532 ;   ;W/Old Dim.1         ;Code20        ;CaptionML=[DEU=Alte Dim.1;
+                                                              ENU=Old Dim.1] }
+    { 533 ;   ;W/Old Dim.2         ;Code20        ;CaptionML=[DEU=Alte Dim.2;
+                                                              ENU=Old Dim.2] }
+    { 534 ;   ;W/Old Dim.3         ;Code20        ;CaptionML=[DEU=Alte Dim.3;
+                                                              ENU=Old Dim.3] }
+    { 535 ;   ;W/Old Dim.4         ;Code20        ;CaptionML=[DEU=Alte Dim.4;
+                                                              ENU=Old Dim.4] }
+    { 540 ;   ;W/New Order No.     ;Code20        ;CaptionML=[DEU=Neue Auftragsnr.;
+                                                              ENU=New Order No.] }
+    { 541 ;   ;W/New Task No.      ;Code20        ;CaptionML=[DEU=Neue Arbeitsgangnr.;
+                                                              ENU=New Task No.] }
+    { 542 ;   ;W/New Dim.1         ;Code20        ;CaptionML=[DEU=Neue Dim.1;
+                                                              ENU=New Dim.1] }
+    { 543 ;   ;W/New Dim.2         ;Code20        ;CaptionML=[DEU=Neue Dim.2;
+                                                              ENU=New Dim.2] }
+    { 544 ;   ;W/New Dim.3         ;Code20        ;CaptionML=[DEU=Neue Dim.3;
+                                                              ENU=New Dim.3] }
+    { 545 ;   ;W/New Dim.4         ;Code20        ;CaptionML=[DEU=Neue Dim.4;
+                                                              ENU=New Dim.4] }
+  }
+  KEYS
+  {
+    {    ;Employee No.,Empl. Field No.,Line No.   ;Clustered=Yes }
+    {    ;W/From Date                              }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500004 : Codeunit 5056250;
+      GuTermServices@1000000000 : Codeunit 5056253;
+      GuProcServices@1000000001 : Codeunit 5056254;
+      GrSetup@1000000002 : Record 5056250;
+      GrSetup2@1000000003 : Record 5056318;
+      GrEmployee@1000000007 : Record 5056260;
+      GrTimeAcc@1000000005 : Record 5056290;
+      GrEmplFieldLine@1113500003 : Record 5056262;
+      GrEmplFieldLine1@1113500006 : Record 5056262;
+      GrTimeEntry@1000000006 : Record 5056324;
+      GrATAppl@1113500002 : Record 5056321;
+      TgError001@1113500005 : TextConst 'DEU=Es kann ein Vertreter/Vorgesetzter nur einmal zugeordnet werden;ENU=Reference to Substitute/Superior only possible once';
+      TgError002@1113500001 : TextConst 'DEU=Es wurde keine Muss/Kann-Definition getroffen;ENU=The input of the Must/Can-Definition is necessary';
+      TgError003@1113500000 : TextConst 'DEU=Es darf nur eine Muss/Kann-Definition getroffen werden;ENU=Must/Can-Definition only possible once';
+      GiLineNo@1113500007 : Integer;
+      TgError004@1113500008 : TextConst 'DEU=Es ist nicht vorgesehen, dass ein Mitarbeiter mehrfach innerhalb eines Zeitraums verliehen werden kann - M”chten Sie trotzdem fortfahren?;ENU=An employee should not be rented multiple in one period - do you want to continue?';
+      GbApplicationHasBeenApprovedOrRejected@1000000004 : Boolean;
+
+    PROCEDURE WorkFlowLineCheck@1113500000();
+    BEGIN
+      IF "Workflow-Control" > 0 THEN BEGIN
+        EXIT;
+      END;
+
+      IF "Stand-In No. 1" <> '' THEN BEGIN
+        IF ("Stand-In No. 1 mandatory" = FALSE) AND ("Stand-In No. 1 optional" = FALSE) THEN BEGIN
+          ERROR(TgError002);
+        END;
+        IF ("Stand-In No. 1 mandatory" = TRUE) AND ("Stand-In No. 1 optional" = TRUE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF ("Stand-In No. 1" = "Stand-In No. 2") OR
+           ("Stand-In No. 1" = "Stand-In No. 3") OR
+           ("Stand-In No. 1" = "Stand-In No. 4") OR
+           ("Stand-In No. 1" = "Stand-In No. 5") OR
+           ("Stand-In No. 1" = "Stand-In No. 6") OR
+           ("Stand-In No. 1" = "Superior No. 1") OR
+           ("Stand-In No. 1" = "Superior No. 2") OR
+           ("Stand-In No. 1" = "Superior No. 3") OR
+           ("Stand-In No. 1" = "Superior No. 4") OR
+           ("Stand-In No. 1" = "Superior No. 5") OR
+           ("Stand-In No. 1" = "Superior No. 6") THEN BEGIN
+          ERROR(TgError001);
+        END;
+      END;
+      IF "Stand-In No. 2" <> '' THEN BEGIN
+        IF ("Stand-In No. 2 mandatory" = FALSE) AND ("Stand-In No. 2 optional" = FALSE) THEN BEGIN
+          ERROR(TgError002);
+        END;
+        IF ("Stand-In No. 2 mandatory" = TRUE) AND ("Stand-In No. 2 optional" = TRUE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF ("Stand-In No. 2" = "Stand-In No. 1") OR
+           ("Stand-In No. 2" = "Stand-In No. 3") OR
+           ("Stand-In No. 2" = "Stand-In No. 4") OR
+           ("Stand-In No. 2" = "Stand-In No. 5") OR
+           ("Stand-In No. 2" = "Stand-In No. 6") OR
+           ("Stand-In No. 2" = "Superior No. 1") OR
+           ("Stand-In No. 2" = "Superior No. 2") OR
+           ("Stand-In No. 2" = "Superior No. 3") OR
+           ("Stand-In No. 2" = "Superior No. 4") OR
+           ("Stand-In No. 2" = "Superior No. 5") OR
+           ("Stand-In No. 2" = "Superior No. 6") THEN BEGIN
+          ERROR(TgError001);
+        END;
+      END;
+      IF "Stand-In No. 3" <> '' THEN BEGIN
+        IF ("Stand-In No. 3 mandatory" = FALSE) AND ("Stand-In No. 3 optional" = FALSE) THEN BEGIN
+          ERROR(TgError002);
+        END;
+        IF ("Stand-In No. 3 mandatory" = TRUE) AND ("Stand-In No. 3 optional" = TRUE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF ("Stand-In No. 3" = "Stand-In No. 1") OR
+           ("Stand-In No. 3" = "Stand-In No. 2") OR
+           ("Stand-In No. 3" = "Stand-In No. 4") OR
+           ("Stand-In No. 3" = "Stand-In No. 5") OR
+           ("Stand-In No. 3" = "Stand-In No. 6") OR
+           ("Stand-In No. 3" = "Superior No. 1") OR
+           ("Stand-In No. 3" = "Superior No. 2") OR
+           ("Stand-In No. 3" = "Superior No. 3") OR
+           ("Stand-In No. 3" = "Superior No. 4") OR
+           ("Stand-In No. 3" = "Superior No. 5") OR
+           ("Stand-In No. 3" = "Superior No. 6") THEN BEGIN
+          ERROR(TgError001);
+        END;
+      END;
+      IF "Stand-In No. 4" <> '' THEN BEGIN
+        IF ("Stand-In No. 4 mandatory" = FALSE) AND ("Stand-In No. 4 optional" = FALSE) THEN BEGIN
+          ERROR(TgError002);
+        END;
+        IF ("Stand-In No. 4 mandatory" = TRUE) AND ("Stand-In No. 4 optional" = TRUE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF ("Stand-In No. 4" = "Stand-In No. 1") OR
+           ("Stand-In No. 4" = "Stand-In No. 2") OR
+           ("Stand-In No. 4" = "Stand-In No. 3") OR
+           ("Stand-In No. 4" = "Stand-In No. 5") OR
+           ("Stand-In No. 4" = "Stand-In No. 6") OR
+           ("Stand-In No. 4" = "Superior No. 1") OR
+           ("Stand-In No. 4" = "Superior No. 2") OR
+           ("Stand-In No. 4" = "Superior No. 3") OR
+           ("Stand-In No. 4" = "Superior No. 4") OR
+           ("Stand-In No. 4" = "Superior No. 5") OR
+           ("Stand-In No. 4" = "Superior No. 6") THEN BEGIN
+          ERROR(TgError001);
+        END;
+      END;
+      IF "Stand-In No. 5" <> '' THEN BEGIN
+        IF ("Stand-In No. 5 mandatory" = FALSE) AND ("Stand-In No. 5 optional" = FALSE) THEN BEGIN
+          ERROR(TgError002);
+        END;
+        IF ("Stand-In No. 5 mandatory" = TRUE) AND ("Stand-In No. 5 optional" = TRUE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF ("Stand-In No. 5" = "Stand-In No. 1") OR
+           ("Stand-In No. 5" = "Stand-In No. 2") OR
+           ("Stand-In No. 5" = "Stand-In No. 3") OR
+           ("Stand-In No. 5" = "Stand-In No. 4") OR
+           ("Stand-In No. 5" = "Stand-In No. 6") OR
+           ("Stand-In No. 5" = "Superior No. 1") OR
+           ("Stand-In No. 5" = "Superior No. 2") OR
+           ("Stand-In No. 5" = "Superior No. 3") OR
+           ("Stand-In No. 5" = "Superior No. 4") OR
+           ("Stand-In No. 5" = "Superior No. 5") OR
+           ("Stand-In No. 5" = "Superior No. 6") THEN BEGIN
+          ERROR(TgError001);
+        END;
+      END;
+      IF "Stand-In No. 6" <> '' THEN BEGIN
+        IF ("Stand-In No. 6 mandatory" = FALSE) AND ("Stand-In No. 6 optional" = FALSE) THEN BEGIN
+          ERROR(TgError002);
+        END;
+        IF ("Stand-In No. 6 mandatory" = TRUE) AND ("Stand-In No. 6 optional" = TRUE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF ("Stand-In No. 6" = "Stand-In No. 1") OR
+           ("Stand-In No. 6" = "Stand-In No. 2") OR
+           ("Stand-In No. 6" = "Stand-In No. 3") OR
+           ("Stand-In No. 6" = "Stand-In No. 4") OR
+           ("Stand-In No. 6" = "Stand-In No. 5") OR
+           ("Stand-In No. 6" = "Superior No. 1") OR
+           ("Stand-In No. 6" = "Superior No. 2") OR
+           ("Stand-In No. 6" = "Superior No. 3") OR
+           ("Stand-In No. 6" = "Superior No. 4") OR
+           ("Stand-In No. 6" = "Superior No. 5") OR
+           ("Stand-In No. 6" = "Superior No. 6") THEN BEGIN
+          ERROR(TgError001);
+        END;
+      END;
+      IF "Superior No. 1" <> '' THEN BEGIN
+        IF ("Superior No. 1 mandatory" = FALSE) AND ("Superior No. 1 optional" = FALSE) THEN BEGIN
+          ERROR(TgError002);
+        END;
+        IF ("Superior No. 1 mandatory" = TRUE) AND ("Superior No. 1 optional" = TRUE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF ("Superior No. 1" = "Stand-In No. 1") OR
+           ("Superior No. 1" = "Stand-In No. 2") OR
+           ("Superior No. 1" = "Stand-In No. 3") OR
+           ("Superior No. 1" = "Stand-In No. 4") OR
+           ("Superior No. 1" = "Stand-In No. 5") OR
+           ("Superior No. 1" = "Stand-In No. 6") OR
+           ("Superior No. 1" = "Superior No. 2") OR
+           ("Superior No. 1" = "Superior No. 3") OR
+           ("Superior No. 1" = "Superior No. 4") OR
+           ("Superior No. 1" = "Superior No. 5") OR
+           ("Superior No. 1" = "Superior No. 6") THEN BEGIN
+          ERROR(TgError001);
+        END;
+      END;
+      IF "Superior No. 2" <> '' THEN BEGIN
+        IF ("Superior No. 2 mandatory" = FALSE) AND ("Superior No. 2 optional" = FALSE) THEN BEGIN
+          ERROR(TgError002);
+        END;
+        IF ("Superior No. 2 mandatory" = TRUE) AND ("Superior No. 2 optional" = TRUE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF ("Superior No. 2" = "Stand-In No. 1") OR
+           ("Superior No. 2" = "Stand-In No. 2") OR
+           ("Superior No. 2" = "Stand-In No. 3") OR
+           ("Superior No. 2" = "Stand-In No. 4") OR
+           ("Superior No. 2" = "Stand-In No. 5") OR
+           ("Superior No. 2" = "Stand-In No. 6") OR
+           ("Superior No. 2" = "Superior No. 1") OR
+           ("Superior No. 2" = "Superior No. 3") OR
+           ("Superior No. 2" = "Superior No. 4") OR
+           ("Superior No. 2" = "Superior No. 5") OR
+           ("Superior No. 2" = "Superior No. 6") THEN BEGIN
+          ERROR(TgError001);
+        END;
+      END;
+      IF "Superior No. 3" <> '' THEN BEGIN
+        IF ("Superior No. 3 mandatory" = FALSE) AND ("Superior No. 3 optional" = FALSE) THEN BEGIN
+          ERROR(TgError002);
+        END;
+        IF ("Superior No. 3 mandatory" = TRUE) AND ("Superior No. 3 optional" = TRUE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF ("Superior No. 3" = "Stand-In No. 1") OR
+           ("Superior No. 3" = "Stand-In No. 2") OR
+           ("Superior No. 3" = "Stand-In No. 3") OR
+           ("Superior No. 3" = "Stand-In No. 4") OR
+           ("Superior No. 3" = "Stand-In No. 5") OR
+           ("Superior No. 3" = "Stand-In No. 6") OR
+           ("Superior No. 3" = "Superior No. 1") OR
+           ("Superior No. 3" = "Superior No. 2") OR
+           ("Superior No. 3" = "Superior No. 4") OR
+           ("Superior No. 3" = "Superior No. 5") OR
+           ("Superior No. 3" = "Superior No. 6") THEN BEGIN
+          ERROR(TgError001);
+        END;
+      END;
+      IF "Superior No. 4" <> '' THEN BEGIN
+        IF ("Superior No. 4 mandatory" = FALSE) AND ("Superior No. 4 optional" = FALSE) THEN BEGIN
+          ERROR(TgError002);
+        END;
+        IF ("Superior No. 4 mandatory" = TRUE) AND ("Superior No. 4 optional" = TRUE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF ("Superior No. 4" = "Stand-In No. 1") OR
+           ("Superior No. 4" = "Stand-In No. 2") OR
+           ("Superior No. 4" = "Stand-In No. 3") OR
+           ("Superior No. 4" = "Stand-In No. 4") OR
+           ("Superior No. 4" = "Stand-In No. 5") OR
+           ("Superior No. 4" = "Stand-In No. 6") OR
+           ("Superior No. 4" = "Superior No. 1") OR
+           ("Superior No. 4" = "Superior No. 2") OR
+           ("Superior No. 4" = "Superior No. 3") OR
+           ("Superior No. 4" = "Superior No. 5") OR
+           ("Superior No. 4" = "Superior No. 6") THEN BEGIN
+          ERROR(TgError001);
+        END;
+      END;
+      IF "Superior No. 5" <> '' THEN BEGIN
+        IF ("Superior No. 5 mandatory" = FALSE) AND ("Superior No. 5 optional" = FALSE) THEN BEGIN
+          ERROR(TgError002);
+        END;
+        IF ("Superior No. 5 mandatory" = TRUE) AND ("Superior No. 5 optional" = TRUE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF ("Superior No. 5" = "Stand-In No. 1") OR
+           ("Superior No. 5" = "Stand-In No. 2") OR
+           ("Superior No. 5" = "Stand-In No. 3") OR
+           ("Superior No. 5" = "Stand-In No. 4") OR
+           ("Superior No. 5" = "Stand-In No. 5") OR
+           ("Superior No. 5" = "Stand-In No. 6") OR
+           ("Superior No. 5" = "Superior No. 1") OR
+           ("Superior No. 5" = "Superior No. 2") OR
+           ("Superior No. 5" = "Superior No. 3") OR
+           ("Superior No. 5" = "Superior No. 4") OR
+           ("Superior No. 5" = "Superior No. 6") THEN BEGIN
+          ERROR(TgError001);
+        END;
+      END;
+      IF "Superior No. 6" <> '' THEN BEGIN
+        IF ("Superior No. 6 mandatory" = FALSE) AND ("Superior No. 6 optional" = FALSE) THEN BEGIN
+          ERROR(TgError002);
+        END;
+        IF ("Superior No. 6 mandatory" = TRUE) AND ("Superior No. 6 optional" = TRUE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF ("Superior No. 6" = "Stand-In No. 1") OR
+           ("Superior No. 6" = "Stand-In No. 2") OR
+           ("Superior No. 6" = "Stand-In No. 3") OR
+           ("Superior No. 6" = "Stand-In No. 4") OR
+           ("Superior No. 6" = "Stand-In No. 5") OR
+           ("Superior No. 6" = "Stand-In No. 6") OR
+           ("Superior No. 6" = "Superior No. 1") OR
+           ("Superior No. 6" = "Superior No. 2") OR
+           ("Superior No. 6" = "Superior No. 3") OR
+           ("Superior No. 6" = "Superior No. 4") OR
+           ("Superior No. 6" = "Superior No. 5") THEN BEGIN
+          ERROR(TgError001);
+        END;
+      END;
+    END;
+
+    PROCEDURE WorkFlowLineUpdate@1113500001(PcEmplNo@1113500000 : Code[20];PcEmplField@1000000000 : Code[20]);
+    BEGIN
+      GrEmplFieldLine.RESET;
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",PcEmplNo);
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",PcEmplField);
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."W/Employee No.",GrATAppl."Employee No.");
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."W/From Date",GrATAppl."From Date");
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."W/To Date",GrATAppl."To Date");
+      GrEmplFieldLine.SETRANGE(GrEmplFieldLine."W/Process No.",GrATAppl."Process No.");
+      IF GrEmplFieldLine.FIND('-') THEN BEGIN
+        GrEmplFieldLine."W/Stand-In Confirmation y 1" := GrATAppl."Stand-In Confirmation y 1";
+        GrEmplFieldLine."W/Stand-In Confirmation n 1" := GrATAppl."Stand-In Confirmation n 1";
+        GrEmplFieldLine."W/Comment on Stand-In 1" := GrATAppl."Comment on Stand-In 1";
+        GrEmplFieldLine."W/Stand-In Date 1" := GrATAppl."Stand-In Date 1";
+        GrEmplFieldLine."W/Stand-In Confirmation y 2" := GrATAppl."Stand-In Confirmation y 2";
+        GrEmplFieldLine."W/Stand-In Confirmation n 2" := GrATAppl."Stand-In Confirmation n 2";
+        GrEmplFieldLine."W/Comment on Stand-In 2" := GrATAppl."Comment on Stand-In 2";
+        GrEmplFieldLine."W/Stand-In Date 2" := GrATAppl."Stand-In Date 2";
+        GrEmplFieldLine."W/Stand-In Confirmation y 3" := GrATAppl."Stand-In Confirmation y 3";
+        GrEmplFieldLine."W/Stand-In Confirmation n 3" := GrATAppl."Stand-In Confirmation n 3";
+        GrEmplFieldLine."W/Comment on Stand-In 3" := GrATAppl."Comment on Stand-In 3";
+        GrEmplFieldLine."W/Stand-In Date 3" := GrATAppl."Stand-In Date 3";
+        GrEmplFieldLine."W/Stand-In Confirmation y 4" := GrATAppl."Stand-In Confirmation y 4";
+        GrEmplFieldLine."W/Stand-In Confirmation n 4" := GrATAppl."Stand-In Confirmation n 4";
+        GrEmplFieldLine."W/Comment on Stand-In 4" := GrATAppl."Comment on Stand-In 4";
+        GrEmplFieldLine."W/Stand-In Date 4" := GrATAppl."Stand-In Date 4";
+        GrEmplFieldLine."W/Stand-In Confirmation y 5" := GrATAppl."Stand-In Confirmation y 5";
+        GrEmplFieldLine."W/Stand-In Confirmation n 5" := GrATAppl."Stand-In Confirmation n 5";
+        GrEmplFieldLine."W/Comment on Stand-In 5" := GrATAppl."Comment on Stand-In 5";
+        GrEmplFieldLine."W/Stand-In Date 5" := GrATAppl."Stand-In Date 5";
+        GrEmplFieldLine."W/Stand-In Confirmation y 6" := GrATAppl."Stand-In Confirmation y 6";
+        GrEmplFieldLine."W/Stand-In Confirmation n 6" := GrATAppl."Stand-In Confirmation n 6";
+        GrEmplFieldLine."W/Comment on Stand-In 6" := GrATAppl."Comment on Stand-In 6";
+        GrEmplFieldLine."W/Stand-In Date 6" := GrATAppl."Stand-In Date 6";
+        GrEmplFieldLine."W/Superior Confirmation y 1" := GrATAppl."Superior Confirmation y 1";
+        GrEmplFieldLine."W/Superior Confirmation n 1" := GrATAppl."Superior Confirmation n 1";
+        GrEmplFieldLine."W/Comment on Superior 1" := GrATAppl."Comment on Superior 1";
+        GrEmplFieldLine."W/Superior Date 1" := GrATAppl."Superior Date 1";
+        GrEmplFieldLine."W/Superior Confirmation y 2" := GrATAppl."Superior Confirmation y 2";
+        GrEmplFieldLine."W/Superior Confirmation n 2" := GrATAppl."Superior Confirmation n 2";
+        GrEmplFieldLine."W/Comment on Superior 2" := GrATAppl."Comment on Superior 2";
+        GrEmplFieldLine."W/Superior Date 2" := GrATAppl."Superior Date 2";
+        GrEmplFieldLine."W/Superior Confirmation y 3" := GrATAppl."Superior Confirmation y 3";
+        GrEmplFieldLine."W/Superior Confirmation n 3" := GrATAppl."Superior Confirmation n 3";
+        GrEmplFieldLine."W/Comment on Superior 3" := GrATAppl."Comment on Superior 3";
+        GrEmplFieldLine."W/Superior Date 3" := GrATAppl."Superior Date 3";
+        GrEmplFieldLine."W/Superior Confirmation y 4" := GrATAppl."Superior Confirmation y 4";
+        GrEmplFieldLine."W/Superior Confirmation n 4" := GrATAppl."Superior Confirmation n 4";
+        GrEmplFieldLine."W/Comment on Superior 4" := GrATAppl."Comment on Superior 4";
+        GrEmplFieldLine."W/Superior Date 4" := GrATAppl."Superior Date 4";
+        GrEmplFieldLine."W/Superior Confirmation y 5" := GrATAppl."Superior Confirmation y 5";
+        GrEmplFieldLine."W/Superior Confirmation n 5" := GrATAppl."Superior Confirmation n 5";
+        GrEmplFieldLine."W/Comment on Superior 5" := GrATAppl."Comment on Superior 5";
+        GrEmplFieldLine."W/Superior Date 5" := GrATAppl."Superior Date 5";
+        GrEmplFieldLine."W/Superior Confirmation y 6" := GrATAppl."Superior Confirmation y 6";
+        GrEmplFieldLine."W/Superior Confirmation n 6" := GrATAppl."Superior Confirmation n 6";
+        GrEmplFieldLine."W/Comment on Superior 6" := GrATAppl."Comment on Superior 6";
+        GrEmplFieldLine."W/Superior Date 6" := GrATAppl."Superior Date 6";
+        GrEmplFieldLine."W/Status Appl. Management" := GrATAppl."Status Appl. Management";
+        GrEmplFieldLine."W/Status Processing" := "W/Status Processing";
+        GrEmplFieldLine.MODIFY;
+      END;
+    END;
+
+    PROCEDURE NewLineNumber@3();
+    BEGIN
+      GiLineNo := 0;
+      GrEmplFieldLine1.RESET;
+      GrEmplFieldLine1.SETRANGE(GrEmplFieldLine1."Employee No.","Employee No.");
+      IF GrEmplFieldLine1.FIND('-') THEN BEGIN
+        REPEAT
+          IF GrEmplFieldLine1."Line No." > GiLineNo THEN BEGIN
+            GiLineNo := GrEmplFieldLine1."Line No.";
+          END;
+        UNTIL GrEmplFieldLine1.NEXT = 0;
+      END;
+      GiLineNo := GiLineNo + 10000;
+    END;
+
+    PROCEDURE ApplicationHasBeenApprovedOrRejected@1000000000(PbApplicationHasBeenApprovedOrRejected@1000000000 : Boolean);
+    BEGIN
+      GbApplicationHasBeenApprovedOrRejected := PbApplicationHasBeenApprovedOrRejected;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

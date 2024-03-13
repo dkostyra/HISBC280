@@ -1,0 +1,245 @@
+OBJECT Table 5050252 CRK Rate
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.09.22;
+    Time=12:00:00;
+    Version List=CRK13.13.03.07,PSA13.00.10;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               "Voucher Type" := GETFILTER ("Voucher Type");
+               TEVouchType.GET("Voucher Type");
+               "Liable To Tax" := TEVouchType."Liable To Tax";
+               TEVouchType.TESTFIELD("Proposed Pay Amount",0);
+               TEVouchType.TESTFIELD("Taxfree Amount",0);
+               TEVouchType.TESTFIELD("Amount To Charge",0);
+               TEVouchType.TESTFIELD(TEVouchType."Maximum Amount",0);
+             END;
+
+    OnModify=BEGIN
+               "Last Date Modified" := TODAY;
+               "Modified By" := USERID;
+             END;
+
+    OnDelete=BEGIN
+               TEStep.RESET();
+               TEStep.SETCURRENTKEY("TE Voucher Type","Expenses Group","TE Country","Valid From");
+               TEStep.SETRANGE("TE Voucher Type","Voucher Type");
+               TEStep.SETRANGE("Expenses Group","Expenses Group");
+               TEStep.SETRANGE("TE Country",Country);
+               TEStep.SETRANGE("Valid From","Valid From");
+               TEStep.DELETEALL();
+             END;
+
+    OnRename=BEGIN
+               TEStep.RESET();
+               TEStep.SETCURRENTKEY("TE Voucher Type","Expenses Group","TE Country","Valid From");
+               TEStep.SETRANGE("TE Voucher Type",xRec."Voucher Type");
+               TEStep.SETRANGE("Expenses Group",xRec."Expenses Group");
+               TEStep.SETRANGE("TE Country",xRec.Country);
+               TEStep.SETRANGE("Valid From",xRec."Valid From");
+               IF TEStep.FINDSET() THEN
+                 REPEAT
+                   TEStep.DELETE();
+                   TEStep2 := TEStep;
+                   TEStep2."TE Voucher Type" := "Voucher Type";
+                   TEStep2."Expenses Group" := "Expenses Group";
+                   TEStep2."TE Country" := Country;
+                   TEStep2."Valid From" := "Valid From";
+                   TEStep2.INSERT();
+                 UNTIL TEStep.NEXT() = 0;
+             END;
+
+    CaptionML=[DEU=RK-Satz;
+               ENU=TE-Rate];
+    LookupPageID=Page5050262;
+    DrillDownPageID=Page5050262;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Voucher Type        ;Code20        ;TableRelation="CRK Voucher Type";
+                                                   CaptionML=[DEU=Belegart;
+                                                              ENU=Voucher Type];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Expenses Group      ;Code20        ;TableRelation="CRK Expenses Group";
+                                                   CaptionML=[DEU=Spesengruppe;
+                                                              ENU=Expenses Group] }
+    { 3   ;   ;Country             ;Code10        ;TableRelation="CRK Country";
+                                                   CaptionML=[DEU=Reiseland;
+                                                              ENU=Country] }
+    { 4   ;   ;Valid From          ;Date          ;CaptionML=[DEU=GÅltig ab;
+                                                              ENU=Valid From] }
+    { 5   ;   ;Big City            ;Option        ;CaptionML=[DEU=Gro·stadt;
+                                                              ENU=Big City];
+                                                   OptionCaptionML=[DEU=Unerheblich,Gro·stadt,Kleinstadt;
+                                                                    ENU=Irrelevant,Big City,Small City];
+                                                   OptionString=Irrelevant,Big City,Small City }
+    { 6   ;   ;Remark              ;Text60        ;CaptionML=[DEU=Bemerkung;
+                                                              ENU=Remark] }
+    { 10  ;   ;Proposed Pay Amount ;Decimal       ;CaptionML=[DEU=Betragsvorgabe Auszahlung (MW);
+                                                              ENU=Proposed Pay Amount];
+                                                   DecimalPlaces=2:5 }
+    { 11  ;   ;Taxfree Amount      ;Decimal       ;OnValidate=BEGIN
+                                                                IF (NOT "Liable To Tax") AND ("Taxfree Amount" <> 0) THEN
+                                                                  ERROR(Text000+
+                                                                        Text001);
+                                                              END;
+
+                                                   CaptionML=[DEU=Steuerfreier Betrag (MW);
+                                                              ENU=Taxfree Amount];
+                                                   DecimalPlaces=2:5 }
+    { 12  ;   ;Customer Amount     ;Decimal       ;CaptionML=[DEU=Projektweiterverr.Betrag (MW);
+                                                              ENU=Customer Amount];
+                                                   DecimalPlaces=2:5;
+                                                   Description=PSA: Caption Changed }
+    { 13  ;   ;Maximum Amount      ;Decimal       ;CaptionML=[DEU=Hîchstbetrag;
+                                                              ENU=Maximum Amount] }
+    { 14  ;   ;Liable To Tax       ;Boolean       ;CaptionML=[DEU=Steuerpflichtig relevant;
+                                                              ENU=Liable To Tax];
+                                                   Editable=No }
+    { 15  ;   ;Related Amounts     ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("CRK Rate Stage" WHERE (TE Voucher Type=FIELD(Voucher Type),
+                                                                                             Expenses Group=FIELD(Expenses Group),
+                                                                                             TE Country=FIELD(Country),
+                                                                                             Valid From=FIELD(Valid From)));
+                                                   CaptionML=[DEU=AbhÑngige BetrÑge;
+                                                              ENU=Related Amounts];
+                                                   Editable=No }
+    { 20  ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;
+                                                              ENU=Last Date Modified];
+                                                   Editable=No }
+    { 21  ;   ;Modified By         ;Code50        ;CaptionML=[DEU=Korrigiert von;
+                                                              ENU=Modified By];
+                                                   Editable=No }
+    { 30  ;   ;Lodging 1.Step (Hours);Integer     ;CaptionML=[DEU=Verpfl. 1.Stufe (Std);
+                                                              ENU=Lodging 1.Step (Hours)] }
+    { 31  ;   ;Lodging 2.Step (Hours);Integer     ;CaptionML=[DEU=Verpfl. 2.Stufe (Std);
+                                                              ENU=Lodging 2.Step (Hours)] }
+    { 32  ;   ;Lodging 3.Step (Hours);Integer     ;CaptionML=[DEU=Verpfl. 3.Stufe (Std);
+                                                              ENU=Lodging 3.Step (Hours)] }
+    { 33  ;   ;Lodging 4.Step (Hours);Integer     ;CaptionML=[DEU=Verpfl. 4.Stufe (Std);
+                                                              ENU=Lodging 4.Step (Hours)] }
+    { 34  ;   ;Lodging 1.Step (%)  ;Decimal       ;CaptionML=[DEU=Verpfl. 1.Stufe (%);
+                                                              ENU=Lodging 1.Step (%)];
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 35  ;   ;Lodging 2.Step (%)  ;Decimal       ;CaptionML=[DEU=Verpfl. 2.Stufe (%);
+                                                              ENU=Lodging 2.Step (%)];
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 36  ;   ;Lodging 3.Step (%)  ;Decimal       ;CaptionML=[DEU=Verpfl. 3.Stufe (%);
+                                                              ENU=Lodging 3.Step (%)];
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 37  ;   ;Lodging 4.Step (%)  ;Decimal       ;CaptionML=[DEU=Verpfl. 4.Stufe (%);
+                                                              ENU=Lodging 4.Step (%)];
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 38  ;   ;Lodging 1.Step (surcharge);Decimal ;CaptionML=[DEU=Verpfl. 1.Stufe (Aufschlag);
+                                                              ENU=Lodging 1.Step (surcharge)];
+                                                   AutoFormatType=1 }
+    { 39  ;   ;Lodging 2.Step (surcharge);Decimal ;CaptionML=[DEU=Verpfl. 2.Stufe (Aufschlag);
+                                                              ENU=Lodging 2.Step (surcharge)];
+                                                   AutoFormatType=1 }
+    { 40  ;   ;Lodging 3.Step (surcharge);Decimal ;CaptionML=[DEU=Verpfl. 3.Stufe (Aufschlag);
+                                                              ENU=Lodging 3.Step (surcharge)];
+                                                   AutoFormatType=1 }
+    { 41  ;   ;Lodging 4.Step (surcharge);Decimal ;CaptionML=[DEU=Verpfl. 4.Stufe (Aufschlag);
+                                                              ENU=Lodging 4.Step (surcharge)];
+                                                   AutoFormatType=1 }
+    { 42  ;   ;Lodging 5.Step (Hours);Integer     ;CaptionML=[DEU=Verpfl. 5.Stufe (Std);
+                                                              ENU=Lodging 5.Step (Hours)] }
+    { 43  ;   ;Lodging 5.Step (%)  ;Decimal       ;CaptionML=[DEU=Verpfl. 5.Stufe (%);
+                                                              ENU=Lodging 5.Step (%)];
+                                                   DecimalPlaces=2:2 }
+    { 44  ;   ;Lodging 5.Step (surcharge);Decimal ;CaptionML=[DEU=Verpfl. 5.Stufe (Aufschlag);
+                                                              ENU=Lodging 5.Step (surcharge)];
+                                                   AutoFormatType=1 }
+    { 45  ;   ;Abroad              ;Boolean       ;FieldClass=Normal;
+                                                   CaptionML=[DEU=Ausland;
+                                                              ENU=Abroad];
+                                                   Editable=No }
+    { 46  ;   ;Display             ;Boolean       ;FieldClass=Normal;
+                                                   CaptionML=[DEU=Anzeige;
+                                                              ENU=Display];
+                                                   Editable=No }
+    { 47  ;   ;Day Rate            ;Decimal       ;CaptionML=[DEU=Tagespauschale;
+                                                              ENU=Day Rate] }
+    { 48  ;   ;Maximum Day Rate    ;Decimal       ;CaptionML=[DEU=Maximale Tagespauschale;
+                                                              ENU=Maximum Day Rate] }
+    { 61  ;   ;Job Item            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Projekt Artikel;
+                                                              ENU=Job Item] }
+    { 62  ;   ;Job Item Variant Code;Code10       ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Job Item));
+                                                   CaptionML=[DEU=Projektartikel Varianten Code;
+                                                              ENU=Job Item Variant Code] }
+  }
+  KEYS
+  {
+    {    ;Voucher Type,Expenses Group,Country,Valid From,Big City;
+                                                   Clustered=Yes }
+    {    ;Abroad,Display,Voucher Type,Expenses Group,Country,Valid From }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000@1003 : TextConst 'DEU=Steuerfreier Betrag darf nur eingegeben werden,;ENU=Tax free amount can only be entered';
+      Text001@1004 : TextConst 'DEU=wenn die RK-Belegart steuerpflichtig relevant ist;ENU=if TE-Vouch Type is liable to tax';
+      TEVouchType@1113400002 : Record 5050251;
+      TEStep@1113400000 : Record 5050288;
+      TEStep2@1113400001 : Record 5050288;
+
+    PROCEDURE "AttachAbroad/Display"@1(ParVouchtype@1000 : Code[20]);
+    VAR
+      TERate@1113400001 : Record 5050252;
+      TECountry@1113400000 : Record 5050261;
+    BEGIN
+      TERate.SETFILTER("Voucher Type",ParVouchtype);
+      IF TERate.FIND ('-') THEN
+        REPEAT
+          IF TECountry.GET(TERate.Country) THEN BEGIN
+            TERate.Abroad := TECountry.Abroad;
+            TERate.Display := TECountry.Show;
+            TERate.MODIFY;
+          END;
+          IF TERate.Country = '' THEN BEGIN
+            TERate.Abroad := FALSE;
+            TERate.Display := TRUE;
+            TERate.MODIFY;
+          END;
+        UNTIL TERate.NEXT = 0;
+    END;
+
+    PROCEDURE ShowSteps@1113400000();
+    VAR
+      lOtherTableHooks@1113400000 : Codeunit 5050283;
+    BEGIN
+      lOtherTableHooks.ShowStepsFromRate(Rec);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      CRK Rate
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-05-28  stw  2237         Merge in new Version
+                                        Caption Changed Field 12
+    }
+    END.
+  }
+}
+

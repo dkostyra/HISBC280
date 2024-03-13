@@ -1,0 +1,84 @@
+OBJECT Page 5056807 Time Account Group Select/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.08.15;
+    Time=12:42:51;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeitkontengruppen;
+               ENU=Time Account Groups];
+    SourceTable=Table5056291;
+    PageType=List;
+    CardPageID=Time Account Group Card/T;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserAccessCheck('F5056322');
+
+                 IF GcTAGrNo <> '' THEN BEGIN
+                   RESET;
+                   SETRANGE("No.",GcTAGrNo);
+                   IF FIND('-') THEN;
+                   RESET;
+                 END;
+
+                 FILTERGROUP(4);
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     IF GrUserLine."Filter Time Account Groups" <> '' THEN BEGIN
+                       Rec.SETFILTER(Rec."No.",GrUserLine."Filter Time Account Groups");
+                     END;
+                   END;
+                 END;
+                 FILTERGROUP(0);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                ImplicitType=Code10 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                SourceExpr="Description 2";
+                ImplicitType=Text10 }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500001 : Codeunit 5056250;
+      GrUserLine@1113500000 : Record 5056251;
+      GcTAGrNo@1113500002 : Code[10];
+
+    PROCEDURE Def@3(PcTAGrNo@1113500000 : Code[10]);
+    BEGIN
+      GcTAGrNo := PcTAGrNo;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

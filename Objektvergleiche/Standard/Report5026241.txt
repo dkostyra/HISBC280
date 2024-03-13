@@ -1,0 +1,56 @@
+OBJECT Report 5026241 R5026241
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.11.18;
+    Time=12:00:00;
+    Version List=DELETED PSA11.00.20;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      TE-Account to ECM
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2015-07-04  mr   1121         created to Archive the unposted TravelAccounts
+      001 2016-04-05  stw  1122         Docu Header
+      002 2017-09-07  dm   1694         OMA Tool suggestions applied
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

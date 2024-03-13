@@ -1,0 +1,156 @@
+OBJECT Table 5056301 Time Object Line/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.12.12;
+    Time=16:00:55;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               GiWeek := ROUND((("Line No." / 70000)+0.4),1);
+               GiI := ("Line No." / 10000) MOD 7;
+               CASE GiI OF
+                 1:
+                   BEGIN
+                     GtWeekday := TgText001;
+                   END;
+                 2:
+                   BEGIN
+                     GtWeekday := TgText002;
+                   END;
+                 3:
+                   BEGIN
+                     GtWeekday := TgText003;
+                   END;
+                 4:
+                   BEGIN
+                     GtWeekday := TgText004;
+                   END;
+                 5:
+                   BEGIN
+                     GtWeekday := TgText005;
+                   END;
+                 6:
+                   BEGIN
+                     GtWeekday := TgText006;
+                   END;
+                 ELSE
+                   BEGIN
+                     GtWeekday := TgText007;
+                   END;
+               END;
+               Week := GiWeek;
+               Weekday := GtWeekday;
+               "Weekday Number" := GiI;
+               IF "Weekday Number" = 0 THEN BEGIN
+                 "Weekday Number" := 7;
+               END;
+
+               GrTObjLine1.RESET;
+               GrTObjLine1.SETRANGE(GrTObjLine1."Time Object No.","Time Object No.");
+               GrTObjLine1.SETRANGE(GrTObjLine1."Line No.",1,"Line No." - 10000);
+               IF GrTObjLine1.FIND('-') THEN BEGIN
+                 REPEAT
+                   "Target Hrs. Sum" := "Target Hrs. Sum" + GrTObjLine1."Target Hrs. Day";
+                 UNTIL GrTObjLine1.NEXT = 0;
+               END;
+
+               GrDayObj.RESET;
+               GrTargetObj.RESET;
+               IF GrDayObj.GET("Day Object No.") THEN BEGIN
+                 IF GrTargetObj.GET(GrDayObj."Target Object No. 1") THEN BEGIN
+                   "Target Hrs. Day" := GrTargetObj."Target Time Hrs.";
+                   "Target Hrs. Sum" := "Target Hrs. Sum" + GrTargetObj."Target Time Hrs.";
+                 END;
+                 IF GrTargetObj.GET(GrDayObj."Target Object No. 2") THEN BEGIN
+                   "Target Hrs. Day" := "Target Hrs. Day" + GrTargetObj."Target Time Hrs.";
+                   "Target Hrs. Sum" := "Target Hrs. Sum" + GrTargetObj."Target Time Hrs.";
+                 END;
+               END;
+             END;
+
+    CaptionML=[DEU=Zeitobjektzeile;
+               ENU=Time Object Line];
+    Description=GrTObjLine;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Time Object No.     ;Code10        ;TableRelation="Time Object/T".No.;
+                                                   CaptionML=[DEU=Zeitobjektnr.;
+                                                              ENU=Time Object No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Week                ;Integer       ;CaptionML=[DEU=Woche;
+                                                              ENU=Week];
+                                                   Editable=No }
+    { 4   ;   ;Weekday             ;Text10        ;CaptionML=[DEU=Wochentag;
+                                                              ENU=Weekday];
+                                                   Editable=No }
+    { 5   ;   ;Target Hrs. Day     ;Decimal       ;CaptionML=[DEU=Sollstunden Tag;
+                                                              ENU=Target Hrs. Day];
+                                                   Editable=No }
+    { 6   ;   ;Target Hrs. Sum     ;Decimal       ;CaptionML=[DEU=Sollstunden Summe;
+                                                              ENU=Target Hrs. Sum];
+                                                   Editable=No }
+    { 7   ;   ;Weekday Number      ;Integer       ;CaptionML=[DEU=Wochentag Nummer;
+                                                              ENU=Weekday Number];
+                                                   Editable=No }
+    { 10  ;   ;Day Object No.      ;Code10        ;TableRelation="Day Object/T".No.;
+                                                   CaptionML=[DEU=Tagesobjektnr.;
+                                                              ENU=Day Object No.] }
+    { 11  ;   ;Day Object Description;Text50      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Day Object/T".Description WHERE (No.=FIELD(Day Object No.)));
+                                                   CaptionML=[DEU=Tagesobjektbeschr.;
+                                                              ENU=Day Object Description];
+                                                   Editable=No }
+    { 12  ;   ;Alternative No.     ;Code10        ;TableRelation=Alternative/T.No.;
+                                                   CaptionML=[DEU=Alternativennr.;
+                                                              ENU=Alternative No.] }
+    { 13  ;   ;Alternative Description;Text50     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Alternative/T.Description WHERE (No.=FIELD(Alternative No.)));
+                                                   CaptionML=[DEU=Alternativenbeschr.;
+                                                              ENU=Alternative Description];
+                                                   Editable=No }
+    { 14  ;   ;Day Object No. Plan B;Code10       ;TableRelation="Day Object/T".No.;
+                                                   CaptionML=[DEU=Tagesobjektnr. Plan B;
+                                                              ENU=Day Object No. Plan B] }
+    { 15  ;   ;Day Object Description Plan B;Text50;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Day Object/T".Description WHERE (No.=FIELD(Day Object No. Plan B)));
+                                                   CaptionML=[DEU=Tagesobjektbeschr. Plan B;
+                                                              ENU=Day Object Description Plan B];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Time Object No.,Line No.                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrDayObj@1113500000 : Record 5056304;
+      GrTargetObj@1113500001 : Record 5056305;
+      GrTObjLine1@1113500002 : Record 5056301;
+      GiWeek@1113500003 : Integer;
+      GiI@1113500004 : Integer;
+      GtWeekday@1113500005 : Text[10];
+      TgText001@1113500012 : TextConst 'DEU=Montag;ENU=Monday';
+      TgText002@1113500011 : TextConst 'DEU=Dienstag;ENU=Tuesday';
+      TgText003@1113500010 : TextConst 'DEU=Mittwoch;ENU=Wednesday';
+      TgText004@1113500009 : TextConst 'DEU=Donnerstag;ENU=Thursday';
+      TgText005@1113500008 : TextConst 'DEU=Freitag;ENU=Friday';
+      TgText006@1113500007 : TextConst 'DEU=Samstag;ENU=Saturday';
+      TgText007@1113500006 : TextConst 'DEU=Sonntag;ENU=Sunday';
+
+    BEGIN
+    END.
+  }
+}
+

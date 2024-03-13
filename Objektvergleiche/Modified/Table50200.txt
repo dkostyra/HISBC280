@@ -1,0 +1,141 @@
+OBJECT Table 50200 SAP Interface Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    OnModify=VAR
+               UserSetupLoc@50000 : Record 91;
+             BEGIN
+               UserSetupLoc.GET(USERID);
+               UserSetupLoc.TESTFIELD("SAP Interface Administrator",TRUE);
+             END;
+
+    CaptionML=[DEU=SAP Schnittstelle Einrichtung;
+               ENU=SAP Interface Setup];
+    LookupPageID=Page50200;
+    DrillDownPageID=Page50200;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=PrimÑrschlÅssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;SAP Interface active;Boolean       ;OnValidate=VAR
+                                                                UserSetupLoc@50000 : Record 91;
+                                                              BEGIN
+                                                                UserSetupLoc.GET(USERID);
+                                                                UserSetupLoc.TESTFIELD("SAP Interface Administrator",TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=SAP Schnittstelle aktiv;
+                                                              ENU=SAP Interface active] }
+    { 3   ;   ;Accounting Unit     ;Code10        ;CaptionML=[DEU=Buchungskreis;
+                                                              ENU=Accounting Unit] }
+    { 4   ;   ;G/L Data Import Jnl. Tmp. Name;Code10;
+                                                   TableRelation="Gen. Journal Template";
+                                                   CaptionML=[DEU=FiBu Datenimport Buch.-Blatt Vorlage;
+                                                              ENU=G/L Data Import Jnl. Tmp. Name] }
+    { 5   ;   ;G/L Data Import Jnl. Batch;Code10  ;TableRelation="Gen. Journal Batch".Name WHERE (Journal Template Name=FIELD(G/L Data Import Jnl. Tmp. Name));
+                                                   CaptionML=[DEU=FiBu Datenimport Buch.-Blatt Name;
+                                                              ENU=G/L Data Import Jnl. Batch] }
+    { 6   ;   ;Jnl. Tmp. Name f. bal. Vend.;Code10;TableRelation="Gen. Journal Template";
+                                                   CaptionML=[DEU=Buch.-Blattvorlage fÅr Kreditorenausgleich;
+                                                              ENU=Journal Template Name for balance Vendor Ledger Entries] }
+    { 7   ;   ;Jnl. Batch f. bal. Vend;Code10     ;TableRelation="Gen. Journal Batch".Name WHERE (Journal Template Name=FIELD(Jnl. Tmp. Name f. bal. Vend.));
+                                                   CaptionML=[DEU=Buch.-Blattname fÅr Kreditorenausgleich;
+                                                              ENU=Journal Batch Name for balance Vendor Ledger Entries] }
+    { 8   ;   ;SAP Source Code     ;Code10        ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=SAP Herkunftscode;
+                                                              ENU=SAP Source Code] }
+    { 9   ;   ;No. Series Incoming G/L Data;Code10;TableRelation="No. Series" }
+    { 10  ;   ;SAP Payment Method Code;Code10     ;TableRelation="Payment Method";
+                                                   CaptionML=[DEU=SAP Zahlungsformcode;
+                                                              ENU=SAP Payment Method Code] }
+    { 11  ;   ;Auto close Vend. Ledg. Entry;Boolean;
+                                                   CaptionML=[DEU=Kreditorenposten automatisch schlie·en;
+                                                              ENU=Auto close Vend. Ledg. Entry] }
+    { 12  ;   ;Sanction check active;Boolean      ;CaptionML=[DEU=SanktionsprÅfung aktiv;
+                                                              ENU=Sanction check active] }
+    { 13  ;   ;S. Check Endpoint Address;Text250  ;ExtendedDatatype=URL;
+                                                   CaptionML=[DEU=SanktionsprÅfung Endpunkt Adresse;
+                                                              ENU=Sanction Check Endpoint Address] }
+    { 14  ;   ;Sanction Check Username;Text50     ;CaptionML=[DEU=SanktionsprÅfung Benutzername;
+                                                              ENU=Sanction Check Username] }
+    { 15  ;   ;Sanction Check Password;Text50     ;ExtendedDatatype=Masked;
+                                                   CaptionML=[DEU=SanktionsprÅfung Passwort;
+                                                              ENU=Sanction Check Password] }
+    { 16  ;   ;Save Response in Database;Boolean  ;CaptionML=[DEU=Antwort in Datenbank speichern;
+                                                              ENU=Save Response in Database] }
+    { 17  ;   ;Transation Nos.     ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Vorgangsnummern;
+                                                              ENU=Transation Nos.] }
+    { 18  ;   ;Inc. G/L Acc. for TE Postings;Code20;
+                                                   TableRelation="G/L Account";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Eingehendes Sachkonto fÅr Reisekostenbuchungen;
+                                                              ENU=Incoming G/L Account for Travel Expenses Postings] }
+    { 19  ;   ;Clearing account for TE Post.;Code20;
+                                                   TableRelation="G/L Account";
+                                                   CaptionML=[DEU=Verechnungskonto fÅr Reisekostenbuchungen;
+                                                              ENU=Clearing account for Travel Expenses Postings] }
+    { 20  ;   ;S. Check E-Mail Recipient;Text250  ;OnValidate=VAR
+                                                                MailManagementLoc@50000 : Codeunit 9520;
+                                                              BEGIN
+                                                                MailManagementLoc.CheckValidEmailAddresses("S. Check E-Mail Recipient");
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
+                                                   CaptionML=[DEU=SanktionsprÅfung EmpfÑnger E-Mail;
+                                                              ENU=S. Check E-Mail Recipient] }
+    { 21  ;   ;E-Mail Subject      ;Text250       ;CaptionML=[DEU=E-Mail Betreff;
+                                                              ENU=E-Mail Subject] }
+    { 22  ;   ;E-Mail Body Text Code;Code20       ;TableRelation="Standard Text";
+                                                   CaptionML=[DEU=E-Mail Text Code;
+                                                              ENU=E-Mail Body Text Code] }
+    { 50000;  ;S. Check Endpoint Address 2;Text250;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=S. Check Endpoint Address 2;
+                                                              ENU=S. Check Endpoint Address 2];
+                                                   Description=DAKO }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     0131         Created
+                              0209         New Fields:
+                                            - "Sanction check active"
+                                            - "S. Check Endpoint Address"
+                                            - "Sanction Check Username"
+                                            - "Sanction Check Password"
+                                            - "Save Response in Database"
+                                            - "S. Check E-Mail Recipient"
+                                            - "E-Mail Subject"
+                                            - "E-Mail Body Text"
+                              0134         New Fields:
+                                            - "Clearing account for TE Post."
+                                            - "Inc. G/L Acc. for TE Postings"
+
+      HIS:
+      001 2022-10-17  dako                 New Field "S. Check Endpoint Address 2"
+    }
+    END.
+  }
+}
+

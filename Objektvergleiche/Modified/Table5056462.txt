@@ -1,0 +1,138 @@
+OBJECT Table 5056462 Employee Workflow Line/8
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.06.20;
+    Time=20:37:26;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=VAR
+               LiKey@1000000004 : Integer;
+               LcRecType@1000000003 : Code[2];
+               LcEmplField@1000000019 : Code[20];
+               LcOldInput@1000000018 : Code[20];
+               LcOldOrder@1000000017 : Code[20];
+               LcOldTask@1000000016 : Code[20];
+               LcOldDimension1@1000000015 : Code[20];
+               LcOldDimension2@1000000014 : Code[20];
+               LcOldDimension3@1000000013 : Code[20];
+               LcOldDimension4@1000000012 : Code[20];
+               LcNewInput@1000000011 : Code[20];
+               LcNewOrder@1000000010 : Code[20];
+               LcNewTask@1000000009 : Code[20];
+               LcNewDimension1@1000000008 : Code[20];
+               LcNewDimension2@1000000007 : Code[20];
+               LcNewDimension3@1000000006 : Code[20];
+               LcNewDimension4@1000000005 : Code[20];
+               LcmAddOn@1000000002 : ARRAY [3] OF Code[20];
+               LnmAddOn@1000000001 : ARRAY [2] OF Decimal;
+               LbFlag@1000000000 : Boolean;
+               LbPreProc@1000000020 : Boolean;
+               LdDate@1000000021 : Date;
+             BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnRename=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Personal Workflow Zeile;
+               ENU=Employee Workflow Line];
+    Description=GrEmplWorkflowLine8;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Employee No.        ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Personalnr.;
+                                                              ENU=Employee No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Workflow No.        ;Code20        ;TableRelation=Workflow/8."Workflow No.";
+                                                   CaptionML=[DEU=Workflow Nr.;
+                                                              ENU=Workflow No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Fehltage,Fehltage/Stunden,Zeitkorrekturen,Fehlzeiten,Mehrarbeiten,StammdatenÑnderungen,Bewerbungen,AusgabebestÑtigung SachbezÅge,TeilnahmebestÑtigung Schulungen,ErhaltsbestÑtigung von offiziellen Informationen,Freie Zuweisung von ToDo's";
+                                                                    ENU=" ,Absent Days,Absent Days/Hours,Time Corrections,Missing Times,Overtimes,Modifying File Data,Applications,Confirmation of handing out equipment,Confirmation of participating training courses,Confirmation of receiving official informations,Free assignment of ToDo's"];
+                                                   OptionString=[ ,Absent Days,Absent Days/Hours,Time Corrections,Missing Times,Overtimes,Modifying File Data,Applications,Confirmation of handing out equipment,Confirmation of participating training courses,Confirmation of receiving official informations,Free assignment of ToDo's];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Dimension Code      ;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code;
+                                                              ENU=Dimension Code] }
+    { 5   ;   ;Dimension Value     ;Code20        ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(Dimension Code),
+                                                                                                         DimensionValue=FIELD(Dimension Value));
+                                                   CaptionML=[DEU=Dimension Wert;
+                                                              ENU=Dimension Value] }
+    { 6   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes }
+    { 100 ;   ;Name                ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Employee No.)));
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Editable=No }
+    { 110 ;   ;Dimension Value Description;Text250;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(Dimension Code),
+                                                                                                                    DimensionValue=FIELD(Dimension Value)));
+                                                   CaptionML=[DEU=Dimension Wert Beschreibung;
+                                                              ENU=Dimension Value Description];
+                                                   Editable=No }
+    { 120 ;   ;Workflow Description;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Workflow/8.Description WHERE (Workflow No.=FIELD(Workflow No.)));
+                                                   CaptionML=[DEU=Workflow Beschreibung;
+                                                              ENU=Workflow Description];
+                                                   Editable=No }
+    { 130 ;   ;Workflow Description 2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Workflow/8."Description 2" WHERE (Workflow No.=FIELD(Workflow No.)));
+                                                   CaptionML=[DEU=Workflow Beschreibung 2;
+                                                              ENU=Workflow Description 2];
+                                                   Editable=No }
+    { 200 ;   ;From Date           ;Date          ;CaptionML=[DEU=Von Datum;
+                                                              ENU=From Date] }
+    { 210 ;   ;To Date             ;Date          ;CaptionML=[DEU=Bis Datum;
+                                                              ENU=To Date] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte énderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Employee No.,Workflow No.,Type,Dimension Code,Dimension Value,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500004 : Codeunit 5056250;
+      GrSetup@1000000002 : Record 5056250;
+      GrSetup2@1000000003 : Record 5056318;
+
+    BEGIN
+    END.
+  }
+}
+

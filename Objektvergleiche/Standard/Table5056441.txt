@@ -1,0 +1,46 @@
+OBJECT Table 5056441 Access Group Line/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.05.16;
+    Time=16:12:59;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zutrittsgruppe Zeile;
+               ENU=Access Group Line];
+    Description=GrAccessGroupLine;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Access Group No.    ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Access Group));
+                                                   CaptionML=[DEU=Zutrittsgruppennr.;
+                                                              ENU=Access Group No.] }
+    { 10  ;   ;Terminal No.        ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Terminal));
+                                                   CaptionML=[DEU=Terminalnr.;
+                                                              ENU=Terminal No.] }
+    { 11  ;   ;Terminal Description;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Org-Form/T.Description WHERE (Org-Form Code=FIELD(Terminal No.),
+                                                                                                    Org-Form Type=CONST(Terminal)));
+                                                   CaptionML=[DEU=Terminalbeschr.;
+                                                              ENU=Terminal Description];
+                                                   Editable=No }
+    { 20  ;   ;Time Profile No.    ;Text2         ;CaptionML=[DEU=Zeitprofilnr.;
+                                                              ENU=Time Profile No.] }
+  }
+  KEYS
+  {
+    {    ;Access Group No.,Terminal No.           ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

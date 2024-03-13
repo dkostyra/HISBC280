@@ -1,0 +1,544 @@
+OBJECT Page 5056825 EmployeeToDoList1/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.05.20;
+    Time=18:06:04;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Personal To-Do's öbersicht 1;
+               ENU=Employee To-Do's List 1];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5056438;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Repeater }
+
+    { 1000000020;2;Field  ;
+                Name=Employee No.;
+                CaptionML=[DEU=Personalnr.;
+                           ENU=Employee No.];
+                ApplicationArea=#All;
+                SourceExpr="Employee No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 1000000019;2;Field  ;
+                Name=Line No.;
+                CaptionML=[DEU=Zeile Nr.;
+                           ENU=Line No.];
+                ApplicationArea=#All;
+                SourceExpr="Line No.";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 1000000018;2;Field  ;
+                Name=Name;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1000000015;2;Field  ;
+                Name=CockpitToDoNo;
+                CaptionML=[DEU=To-Do Nr.;
+                           ENU=ToDo No];
+                ApplicationArea=#All;
+                SourceExpr=CockpitToDoNo;
+                Editable=FALSE;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.CockpitToDoDescr);
+                           END;
+
+                OnLookup=BEGIN
+                           GrCockToDo.RESET;
+                           CLEAR(GfCockToDoList);
+                           GfCockToDoList.SETTABLEVIEW(GrCockToDo);
+                           GfCockToDoList.LOOKUPMODE(TRUE);
+                           IF GfCockToDoList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfCockToDoList.GETRECORD(GrCockToDo);
+                             Rec.CockpitToDoNo := GrCockToDo."No.";
+                             Rec.CALCFIELDS(Rec.CockpitToDoDescr);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000014;2;Field  ;
+                Name=CockpitToDoDescr;
+                CaptionML=[DEU=To-Do Beschreibung;
+                           ENU=ToDo Descr];
+                ApplicationArea=#All;
+                SourceExpr=CockpitToDoDescr;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000010;2;Field  ;
+                Name=RCCockpitToDoLineNo;
+                CaptionML=[DEU=RC Cockpit To-Do Zeile Nr.;
+                           ENU=RC Cockpit ToDo LineNo];
+                ApplicationArea=#All;
+                SourceExpr=RCCockpitToDoLineNo;
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 1000000009;2;Field  ;
+                Name=RCCockpitToDoLineDescription;
+                CaptionML=[DEU=RC Cockpit To-Do Zeile Beschreibung;
+                           ENU=RC Cockpit ToDo Line Description];
+                ApplicationArea=#All;
+                SourceExpr=RCCockpitToDoLineDescription;
+                ImplicitType=Text250 }
+
+    { 1000000008;2;Field  ;
+                Name=RCCockpitToDoLineDescription2;
+                CaptionML=[DEU=RC Cockpit To-Do Zeile Beschreibung 2;
+                           ENU=RC Cockpit ToDo Line Description 2];
+                ApplicationArea=#All;
+                SourceExpr=RCCockpitToDoLineDescription2;
+                ImplicitType=Text30 }
+
+    { 1000000016;2;Field  ;
+                Name=FinishedEmplNo;
+                CaptionML=[DEU=Erledigt Pers.Nr.;
+                           ENU=Finished EmplNo];
+                ApplicationArea=#All;
+                SourceExpr=FinishedEmplNo;
+                OnValidate=BEGIN
+                             IF Rec.FinishedEmplNo <> '' THEN BEGIN
+                               Rec.Finished := TRUE;
+                               Rec.FinishedDate := TODAY;
+                               Rec.FinishedTime := TIME;
+                             END ELSE BEGIN
+                               Rec.Finished := FALSE;
+                               Rec.FinishedDate := 0D;
+                               Rec.FinishedTime := 0T;
+                             END;
+                             Rec.CALCFIELDS(Rec.FinishedEmplName);
+                           END;
+
+                OnLookup=BEGIN
+                           CLEAR(GfEmployeeList1TM);
+                           GfEmployeeList1TM.Def(TRUE,TRUE,FALSE,FALSE);
+                           GfEmployeeList1TM.LOOKUPMODE(TRUE);
+                           IF GfEmployeeList1TM.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfEmployeeList1TM.GETRECORD(GrEmployee);
+                             Rec.FinishedEmplNo := GrEmployee."No.";
+                             IF Rec.FinishedEmplNo <> '' THEN BEGIN
+                               Rec.Finished := TRUE;
+                               Rec.FinishedDate := TODAY;
+                               Rec.FinishedTime := TIME;
+                             END ELSE BEGIN
+                               Rec.Finished := FALSE;
+                               Rec.FinishedDate := 0D;
+                               Rec.FinishedTime := 0T;
+                             END;
+                             Rec.CALCFIELDS(Rec.FinishedEmplName);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000017;2;Field  ;
+                Name=FinishedEmplName;
+                CaptionML=[DEU=Erledigt Name;
+                           ENU=Finished Name];
+                ApplicationArea=#All;
+                SourceExpr=FinishedEmplName;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1000000002;2;Field  ;
+                Name=FinishedEmplGroupNo;
+                CaptionML=[DEU=Erledigt Pers.Grp.Nr.;
+                           ENU=Finished Empl Group No];
+                ApplicationArea=#All;
+                SourceExpr=FinishedEmplGroupNo;
+                OnValidate=BEGIN
+                             IF Rec.FinishedEmplGroupNo <> '' THEN BEGIN
+                               Rec.Finished := TRUE;
+                               Rec.FinishedDate := TODAY;
+                               Rec.FinishedTime := TIME;
+                             END ELSE BEGIN
+                               Rec.Finished := FALSE;
+                               Rec.FinishedDate := 0D;
+                               Rec.FinishedTime := 0T;
+                             END;
+                             Rec.CALCFIELDS(Rec.FinishedEmplGroupDescr);
+                             IF (Rec.FinishedEmplGroupNo <> '') AND (Rec.FinishedEmplNo = '') THEN BEGIN
+                               GrEmplGroupLine.RESET;
+                               GrEmplGroupLine.SETRANGE(GrEmplGroupLine.EmployeeGroupNo,Rec.FinishedEmplGroupNo);
+                               IF GrEmplGroupLine.FIND('-') THEN BEGIN
+                                 Rec.FinishedEmplNo := GrEmplGroupLine.EmployeeNo;
+                                 Rec.CALCFIELDS(Rec.FinishedEmplName);
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrEmplGroup.RESET;
+                           CLEAR(GfEmplGroupList);
+                           GfEmplGroupList.SETTABLEVIEW(GrEmplGroup);
+                           GfEmplGroupList.LOOKUPMODE(TRUE);
+                           IF GfEmplGroupList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfEmplGroupList.GETRECORD(GrEmplGroup);
+                             Rec.FinishedEmplGroupNo := GrEmplGroup.EmployeeGroupNo;
+                             IF Rec.FinishedEmplGroupNo <> '' THEN BEGIN
+                               Rec.Finished := TRUE;
+                               Rec.FinishedDate := TODAY;
+                               Rec.FinishedTime := TIME;
+                             END ELSE BEGIN
+                               Rec.Finished := FALSE;
+                               Rec.FinishedDate := 0D;
+                               Rec.FinishedTime := 0T;
+                             END;
+                             Rec.CALCFIELDS(Rec.FinishedEmplGroupDescr);
+                             IF (Rec.FinishedEmplGroupNo <> '') AND (Rec.FinishedEmplNo = '') THEN BEGIN
+                               GrEmplGroupLine.RESET;
+                               GrEmplGroupLine.SETRANGE(GrEmplGroupLine.EmployeeGroupNo,Rec.FinishedEmplGroupNo);
+                               IF GrEmplGroupLine.FIND('-') THEN BEGIN
+                                 Rec.FinishedEmplNo := GrEmplGroupLine.EmployeeNo;
+                                 Rec.CALCFIELDS(Rec.FinishedEmplName);
+                               END;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000000;2;Field  ;
+                Name=FinishedEmplGroupDescr;
+                CaptionML=[DEU=Beschreibung (Erl);
+                           ENU=Finished Empl Group Descr];
+                ApplicationArea=#All;
+                SourceExpr=FinishedEmplGroupDescr;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000033;2;Field  ;
+                Name=Finished;
+                CaptionML=[DEU=Erledigt;
+                           ENU=Finished];
+                ApplicationArea=#All;
+                SourceExpr=Finished;
+                ImplicitType=Boolean }
+
+    { 1000000034;2;Field  ;
+                Name=FinishedDate;
+                CaptionML=[DEU=Erledigt Datum;
+                           ENU=Finished Date];
+                ApplicationArea=#All;
+                SourceExpr=FinishedDate;
+                ImplicitType=Date }
+
+    { 1000000035;2;Field  ;
+                Name=FinishedTime;
+                CaptionML=[DEU=Erledigt Uhrzeit;
+                           ENU=Finished Time];
+                ApplicationArea=#All;
+                SourceExpr=FinishedTime;
+                ImplicitType=Time }
+
+    { 1000000001;2;Field  ;
+                Name=RCEmployeeDateType;
+                CaptionML=[DEU=RC Personal Datum Typ;
+                           ENU=RC Employee Date Type];
+                ApplicationArea=#All;
+                SourceExpr=RCEmployeeDateType;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 1000000003;2;Field  ;
+                Name=RCEmployeeDatePriority;
+                CaptionML=[DEU=RC Personal Datum PrioritÑt;
+                           ENU=RC Employee Date Priority];
+                ApplicationArea=#All;
+                SourceExpr=RCEmployeeDatePriority;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 1000000004;2;Field  ;
+                Name=RCEmployeeDateCheck;
+                CaptionML=[DEU=RC Personal Datum Check;
+                           ENU=RC Employee Date Check];
+                ApplicationArea=#All;
+                SourceExpr=RCEmployeeDateCheck;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 1000000005;2;Field  ;
+                Name=RCEmployeeDateYears;
+                CaptionML=[DEU=RC Personal Datum Jahre;
+                           ENU=RC Employee Date Years];
+                ApplicationArea=#All;
+                SourceExpr=RCEmployeeDateYears;
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 1000000006;2;Field  ;
+                Name=RCEmployeeDateComment;
+                CaptionML=[DEU=RC Personal Datum Kommentar;
+                           ENU=RC Employee Date Comment];
+                ApplicationArea=#All;
+                SourceExpr=RCEmployeeDateComment;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 1000000007;2;Field  ;
+                Name=RCPropertyType;
+                CaptionML=[DEU=RC Eigenschaft Art;
+                           ENU=RC Property Type];
+                ApplicationArea=#All;
+                SourceExpr=RCPropertyType;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 1000000027;2;Field  ;
+                Name=RCPropertySubType;
+                CaptionML=[DEU=RC Eigenschaft Sub-Art;
+                           ENU=RC Property Sub Type];
+                ApplicationArea=#All;
+                SourceExpr=RCPropertySubType;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 1000000031;2;Field  ;
+                Name=RCPropertyPriority;
+                CaptionML=[DEU=RC Eigenschaft PrioritÑt;
+                           ENU=RC Property Priority];
+                ApplicationArea=#All;
+                SourceExpr=RCPropertyPriority;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 1000000032;2;Field  ;
+                Name=RCPropertyNo;
+                CaptionML=[DEU=RC Eigenschaft Nr.;
+                           ENU=RC Property No];
+                ApplicationArea=#All;
+                SourceExpr=RCPropertyNo;
+                Editable=FALSE;
+                OnValidate=BEGIN
+                             IF Rec.RCPropertyNo = '' THEN BEGIN
+                               Rec.RCPropertyLineNo := 0;
+                               Rec.RCPropertyType := 0;
+                               Rec.CALCFIELDS(Rec.RCPropertyDescr);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := Rec.RCPropertyType;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PropertyNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.RCPropertyNo := GrProperty."No.";
+                             Rec.RCPropertyLineNo := GrProperty."Line No.";
+                             Rec.RCPropertyType := GrProperty.PropertyType;
+                             Rec.CALCFIELDS(Rec.RCPropertyDescr);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000039;2;Field  ;
+                Name=RCPropertyLineNo;
+                CaptionML=[DEU=RC Eigenschaft Zeile Nr.;
+                           ENU=RC Property LineNo];
+                ApplicationArea=#All;
+                SourceExpr=RCPropertyLineNo;
+                Editable=FALSE;
+                OnValidate=BEGIN
+                             IF GrProperty.GET(Rec.RCPropertyNo,Rec.RCPropertyLineNo) THEN BEGIN
+                               Rec.RCPropertyType := GrProperty.PropertyType;
+                               Rec.CALCFIELDS(Rec.RCPropertyDescr);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := Rec.RCPropertyType;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PropertyNo',Rec.RCPropertyNo,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.RCPropertyNo := GrProperty."No.";
+                             Rec.RCPropertyLineNo := GrProperty."Line No.";
+                             Rec.RCPropertyType := GrProperty.PropertyType;
+                             Rec.CALCFIELDS(Rec.RCPropertyDescr);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000040;2;Field  ;
+                Name=RCPropertyDescr;
+                CaptionML=[DEU=RC Eigenschaft Beschreibung;
+                           ENU=RC Property Descr];
+                ApplicationArea=#All;
+                SourceExpr=RCPropertyDescr;
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000041;2;Field  ;
+                Name=RCPropertyDateCheck;
+                CaptionML=[DEU=RC Eigenschaft Datum Check;
+                           ENU=RC Property Date Check];
+                ApplicationArea=#All;
+                SourceExpr=RCPropertyDateCheck;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 1000000042;2;Field  ;
+                Name=RCPropertyComment;
+                CaptionML=[DEU=RC Eigenschaft Kommentar;
+                           ENU=RC Property Comment];
+                ApplicationArea=#All;
+                SourceExpr=RCPropertyComment;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 1000000012;2;Field  ;
+                Name=ProcessingType;
+                CaptionML=[DEU=Verarbeitung Art;
+                           ENU=ProcessingType];
+                ApplicationArea=#All;
+                SourceExpr=ProcessingType;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 1000000013;2;Field  ;
+                Name=Comment;
+                CaptionML=[DEU=Kommentar;
+                           ENU=Comment];
+                ApplicationArea=#All;
+                SourceExpr=Comment;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 1000000038;2;Field  ;
+                Name=RecordDateModify;
+                CaptionML=[DEU=Datensatz Datum letzte énderung;
+                           ENU=Record Date Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordDateModify;
+                ImplicitType=Date }
+
+    { 1000000037;2;Field  ;
+                Name=RecordTimeModify;
+                CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                           ENU=Record Time Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordTimeModify;
+                ImplicitType=Time }
+
+    { 1000000036;2;Field  ;
+                Name=RecordUserNoModify;
+                CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                           ENU=Record UserNo Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordUserNoModify;
+                ImplicitType=Code50 }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList1TM@1000000007 : Page 5056800;
+      GfPropertyList@1000000005 : Page 5056361;
+      GfEmplGroupList@1000000003 : Page 5056768;
+      GfCockToDoList@1000000009 : Page 5056752;
+      GuStdServices@1000000011 : Codeunit 5056250;
+      GuApplServices@1113500000 : Codeunit 5056255;
+      GrEmployee@1000000008 : Record 5056260;
+      GrSetupTM@1113500003 : Record 5056275;
+      TgError001@1000000001 : TextConst 'DEU=UngÅltige Datumseingabe;ENU=Date invalid';
+      GrUserLineTM@1113500002 : Record 5056261;
+      GrProperty@1000000000 : Record 5056400;
+      GrEmplGroup@1000000004 : Record 5056331;
+      GrEmplGroupLine@1000000002 : Record 5056277;
+      GrCockToDo@1000000010 : Record 5056415;
+      GoPermissionType@1000000013 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000012 : Boolean;
+      GoRelatedInformation1@1000000006 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,All,Job Matrix';
+      TgError999@1000000014 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

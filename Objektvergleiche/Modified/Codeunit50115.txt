@@ -1,0 +1,388 @@
+OBJECT Codeunit 50115 Ext. HR Cockpit
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.11.22;
+    Time=16:01:12;
+    Version List=KVS14.09;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_KVS_EffortTypesDifferingMsg@50000 : TextConst 'DEU=Achtung, in %1 %2 ist %3 %4 hinterlegt, diese unterscheidet sich von %3 %5 aus %6 %7.;ENU=In %1 %2 %3 %4 is entered, this differs from %3 %5 from %6 %7.';
+      C_KVS_ModuleDeactivatedErr@50002 : TextConst 'DEU=Die Verwendung des Moduls %2 ist in %1 nicht vorgesehen.;ENU=The usage of the module %2 is not defined in %1.';
+      C_KVS_ModuleAwF@50001 : TextConst 'DEU=Agiles Workflow;ENU=Agiles Workflow';
+      C_KVS_NameChangeQst@50003 : TextConst 'DEU=Der %1 weicht vom Name des Mitarbeiters ab. Der %1 wird mit dem Mitarbeitername Åberschrieben. Wollen Sie die Auswahl beibehalten?;ENU=%1 is different to the employee name. The employee name will be used as %1. Do you want to go on with your selection?';
+      C_KVS_AwfEmployeeNameQst@50004 : TextConst 'DEU=AWF-Mitarbeitername;ENU=AWF employee name';
+      C_KVS_ConnectionLossQst@50005 : TextConst 'DEU=Durch das Lîschen des Feldes wird der referenzierte Datensatz nicht mehr aktualisiert. Mit dem Datenabgleich wird die Verbindung dauerhaft getrennt. Sind Sie sicher, dass Sie das so wollen?;ENU=If you delete this field the corresponding data will not be updated any more. The connection will be deleted with the data update function. Are you sure to do so?';
+
+    [EventSubscriber(Table,5025891,OnAfterValidateEvent,"Resource Group No.")]
+    LOCAL PROCEDURE CheckEffortTypeCombinationAfterValidateResGroupNo@50000(VAR Rec@50000 : Record 5025891;VAR xRec@50001 : Record 5025891;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CheckEffortTypeCombination(Rec);
+    END;
+
+    [EventSubscriber(Table,5025891,OnAfterValidateEvent,"Effort Type Code")]
+    LOCAL PROCEDURE CheckEffortTypeCombinationAfterValidateEffortType@50001(VAR Rec@50000 : Record 5025891;VAR xRec@50001 : Record 5025891;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CheckEffortTypeCombination(Rec);
+    END;
+
+    LOCAL PROCEDURE CheckEffortTypeCombination@50003(VAR HRCockpitVar@50000 : Record 5025891);
+    VAR
+      ResourceGroupLoc@50002 : Record 152;
+    BEGIN
+      IF HRCockpitVar."Resource Group No." = '' THEN BEGIN
+        EXIT;
+      END;
+      ResourceGroupLoc.GET(HRCockpitVar."Resource Group No.");
+      IF ResourceGroupLoc."Effort Type Code" = '' THEN BEGIN
+        EXIT;
+      END;
+      IF HRCockpitVar."Effort Type Code" = '' THEN BEGIN
+        HRCockpitVar."Effort Type Code" := ResourceGroupLoc."Effort Type Code";
+      END ELSE BEGIN
+        IF HRCockpitVar."Effort Type Code" <> ResourceGroupLoc."Effort Type Code" THEN BEGIN
+          MESSAGE(C_KVS_EffortTypesDifferingMsg,
+            ResourceGroupLoc.TABLECAPTION,ResourceGroupLoc."No.",
+            ResourceGroupLoc.FIELDCAPTION("Effort Type Code"),ResourceGroupLoc."Effort Type Code",
+            HRCockpitVar."Effort Type Code",HRCockpitVar.TABLECAPTION,HRCockpitVar."Employee No.");
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5025891,OnInitNewEmployee)]
+    LOCAL PROCEDURE FillEffortTypeOnInitNewEmployee@5025854(VAR HRCockpitVar@5025850 : Record 5025891;VAR HRCockpitSetupVar@5025851 : Record 5025890);
+    BEGIN
+      HRCockpitVar."Effort Type Code" := HRCockpitSetupVar."Default Effort Type Code";
+    END;
+
+    [EventSubscriber(Table,5025891,OnFillFieldsFromResource)]
+    LOCAL PROCEDURE TransferOwnFieldsOnFillFieldsFromResource@50002(VAR HRCockpitVar@50000 : Record 5025891;ResourcePar@50001 : Record 156);
+    BEGIN
+      HRCockpitVar."Effort Type Code" := ResourcePar."Effort Type Code";
+      IF HRCockpitVar."Employee Type" = HRCockpitVar."Employee Type"::External THEN BEGIN
+        HRCockpitVar."First Name" := ResourcePar.Name;
+        HRCockpitVar."Last Name" := ResourcePar."Name 2";
+        HRCockpitVar.Address := ResourcePar.Address;
+        HRCockpitVar."Address 2" := ResourcePar."Address 2";
+        HRCockpitVar."Post Code" := ResourcePar."Post Code";
+        HRCockpitVar.City := ResourcePar.City;
+        HRCockpitVar."Country/Region Code" := ResourcePar."Country/Region Code";
+        HRCockpitVar.County := ResourcePar.County;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5026232,OnFillFieldsFromVendor)]
+    LOCAL PROCEDURE TransferOwnFieldsOnFillFieldsFromVendor@50006(VAR HRCockpitVar@50000 : Record 5025891;VendorPar@50001 : Record 23);
+    VAR
+      ContactLoc@50002 : Record 5050;
+    BEGIN
+      IF HRCockpitVar."Employee Type" = HRCockpitVar."Employee Type"::External THEN BEGIN
+        IF HRCockpitVar."E-Mail Business" = '' THEN
+          HRCockpitVar."E-Mail Business" := VendorPar."E-Mail";
+        IF HRCockpitVar."Phone No. Business" = '' THEN
+          HRCockpitVar."Phone No. Business" := VendorPar."Phone No.";
+        IF ContactLoc.GET(VendorPar."Primary Contact No.") THEN BEGIN
+          HRCockpitVar.VALIDATE("First Name",ContactLoc."First Name");
+          HRCockpitVar.VALIDATE("Last Name",ContactLoc.Surname);
+          HRCockpitVar.Abbreviation := ContactLoc.Initials;
+          HRCockpitVar."Phone No. Business" := ContactLoc."Phone No.";
+          HRCockpitVar.Address := ContactLoc.Address;
+          HRCockpitVar."Address 2" := ContactLoc."Address 2";
+          HRCockpitVar."Post Code" := ContactLoc."Post Code";
+          HRCockpitVar.City := ContactLoc.City;
+          HRCockpitVar."E-Mail Business" := ContactLoc."E-Mail";
+          HRCockpitVar."E-Mail Privat" := ContactLoc."E-Mail 2";
+          HRCockpitVar."Country/Region Code" := ContactLoc."Country/Region Code";
+          HRCockpitVar."Mobile Phone No." := ContactLoc."Mobile Phone No.";
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5025891,OnUpsertUserSetup)]
+    LOCAL PROCEDURE CopyCompanyLocationOnUpsertUserSetup@50004(VAR HRCockpitVar@50000 : Record 5025891;VAR UserSetupVar@50001 : Record 91);
+    BEGIN
+      IF HRCockpitVar."Employee Type" <> HRCockpitVar."Employee Type"::Internal THEN BEGIN
+        UserSetupVar."Employee No." := '';
+      END;
+      UserSetupVar."Company Location Code" := HRCockpitVar."Company Location Code" ;
+    END;
+
+    [EventSubscriber(Table,5025891,OnUpsertResource)]
+    LOCAL PROCEDURE TransferOwnFieldsOnUpsertResource@50005(VAR HRCockpitVar@50000 : Record 5025891;VAR ResourceVar@50001 : Record 156);
+    VAR
+      ShortCutDimArrLoc@50002 : ARRAY [8] OF Code[20];
+    BEGIN
+      ResourceVar.VALIDATE("Effort Type Code",HRCockpitVar."Effort Type Code");
+      CLEAR(ShortCutDimArrLoc);
+      HRCockpitVar.ShowShortcutDimCode(ShortCutDimArrLoc);
+      ResourceVar.VALIDATE("Global Dimension 1 Code",ShortCutDimArrLoc[1]);
+      ResourceVar.VALIDATE("Global Dimension 2 Code",ShortCutDimArrLoc[2]);
+       // HIS240.DAKO++
+      IF HRCockpitVar."Employee Type" = HRCockpitVar."Employee Type"::External THEN BEGIN
+        ResourceVar.Type := ResourceVar.Type::Extern;
+      END;
+      IF HRCockpitVar."Vendor No." <> '' THEN
+        ResourceVar.VALIDATE("Vendor No.",HRCockpitVar."Vendor No.");
+
+       // HIS240.DAKO--
+    END;
+
+    [EventSubscriber(Table,5025891,OnUpsertEmployee)]
+    LOCAL PROCEDURE TransferOwnFieldsOnUpsertEmployee@50011(VAR HRCockpitVar@50000 : Record 5025891;VAR EmployeeVar@50001 : Record 5200);
+    VAR
+      ShortCutDimArrLoc@50002 : ARRAY [8] OF Code[20];
+    BEGIN
+      CLEAR(ShortCutDimArrLoc);
+      HRCockpitVar.ShowShortcutDimCode(ShortCutDimArrLoc);
+      EmployeeVar.VALIDATE("Global Dimension 1 Code",ShortCutDimArrLoc[1]);
+      EmployeeVar.VALIDATE("Global Dimension 2 Code",ShortCutDimArrLoc[2]);
+    END;
+
+    [EventSubscriber(Codeunit,5026232,OnUpsertCRKEmployee)]
+    LOCAL PROCEDURE TransferOwnFieldsOnUpsertTEEmployee@50013(VAR HRCockpitVar@50000 : Record 5025891;VAR TEEmployeeVar@50001 : Record 5050250);
+    VAR
+      ShortCutDimArrLoc@50002 : ARRAY [8] OF Code[20];
+    BEGIN
+      CLEAR(ShortCutDimArrLoc);
+      HRCockpitVar.ShowShortcutDimCode(ShortCutDimArrLoc);
+      TEEmployeeVar.VALIDATE("Shortcut Dimension 1 Code",ShortCutDimArrLoc[1]);
+      TEEmployeeVar.VALIDATE("Shortcut Dimension 2 Code",ShortCutDimArrLoc[2]);
+    END;
+
+    [EventSubscriber(Codeunit,5026232,OnUpsertVendor)]
+    LOCAL PROCEDURE UpdateContactOnUpsertVendor@50007(VAR HRCockpitVar@50000 : Record 5025891;VAR VendorVar@50001 : Record 23);
+    VAR
+      ContactLoc@50002 : Record 5050;
+    BEGIN
+      // HIS240.DAKO++
+      IF HRCockpitVar."Employee Type" = HRCockpitVar."Employee Type"::External THEN
+        IF HRCockpitVar."Create Vendor" THEN BEGIN
+          VendorVar.VALIDATE(Contact,HRCockpitVar.GetFullName(50));
+        END;
+        IF ContactLoc.GET(VendorVar."Primary Contact No.") THEN BEGIN
+          ContactLoc.VALIDATE("First Name",HRCockpitVar."First Name");
+          ContactLoc.VALIDATE(Surname,HRCockpitVar."Last Name");
+          ContactLoc.VALIDATE(ContactLoc.Initials,HRCockpitVar.Abbreviation);
+          ContactLoc."Phone No." := HRCockpitVar."Phone No. Business";
+          ContactLoc.Address := HRCockpitVar.Address;
+          ContactLoc."Address 2" := HRCockpitVar."Address 2";
+          ContactLoc."Post Code" := HRCockpitVar."Post Code";
+          ContactLoc.City := HRCockpitVar.City;
+          ContactLoc."E-Mail" := HRCockpitVar."E-Mail Business";
+          ContactLoc."E-Mail 2" := HRCockpitVar."E-Mail Privat";
+          ContactLoc."Country/Region Code" := HRCockpitVar."Country/Region Code";
+          ContactLoc."Mobile Phone No." := HRCockpitVar."Mobile Phone No.";
+          ContactLoc.MODIFY(TRUE);
+        END;
+      // HIS240.DAKO--
+    END;
+
+    [EventSubscriber(Codeunit,5026230,OnUpsertEmployeeT)]
+    LOCAL PROCEDURE FillOwnFieldsOnUpsertTVEmployee@50008(VAR HRCockpitVar@50000 : Record 5025891;VAR EmployeeTVar@50001 : Record 5056260);
+    BEGIN
+      EmployeeTVar.VALIDATE("Date of Birth",HRCockpitVar."Birth Date");
+      EmployeeTVar.VALIDATE("Employment Date",HRCockpitVar."Employment Date");
+    END;
+
+    [EventSubscriber(Table,5025891,OnInitExistingEmployee)]
+    LOCAL PROCEDURE GetAWfEmployeeOnInitExistingAWFEmployee@50015(VAR HRCockpitVar@50000 : Record 5025891;VAR HRCockpitSetupVar@50001 : Record 5025890);
+    BEGIN
+      GetAWfEmployee(HRCockpitVar);
+    END;
+
+    [EventSubscriber(Table,5025891,OnUpsertData)]
+    LOCAL PROCEDURE UpsertAWFEmployeeOnUpsertData@50016(VAR HRCockpitVar@50000 : Record 5025891;EmployeePar@50001 : Record 5200);
+    BEGIN
+      UpsertAWFEmployee(HRCockpitVar);
+    END;
+
+    [EventSubscriber(Table,5025891,OnBeforeValidateEvent,"Create aWF Employee")]
+    LOCAL PROCEDURE CheckAWFActivatedOnBeforeValidateCreateAWFEmployee@50017(VAR Rec@50000 : Record 5025891;VAR xRec@50001 : Record 5025891;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Create aWF Employee" THEN BEGIN
+        CheckAWFActivated;
+        Rec."aWF Employee No." := Rec."Employee No.";
+      END;
+    END;
+
+    [EventSubscriber(Table,5025891,OnBeforeValidateEvent,"aWF Employee No.")]
+    LOCAL PROCEDURE ValidationOfBeforeValidateAWFEmployeENo@50018(VAR Rec@50000 : Record 5025891;VAR xRec@50001 : Record 5025891;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec.Type = Rec.Type::New THEN BEGIN
+        IF Rec."aWF Employee No." <> '' THEN BEGIN
+          CheckAWFActivated;
+        END;
+        IF NOT TestAWFEmployeeName(Rec) THEN BEGIN
+          Rec."aWF Employee No." := '';
+        END;
+      END ELSE BEGIN
+        IF (Rec."aWF Employee No." = '') AND
+           (xRec."aWF Employee No." <> '')
+        THEN BEGIN
+          IF NOT CONFIRM(C_KVS_ConnectionLossQst,FALSE) THEN BEGIN
+            Rec."aWF Employee No." := xRec."aWF Employee No.";
+          END;
+        END ELSE BEGIN
+          IF Rec."aWF Employee No." <> '' THEN BEGIN
+            IF NOT TestAWFEmployeeName(Rec) THEN BEGIN
+              Rec."aWF Employee No." := xRec."aWF Employee No.";
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckAWFActivated@50014();
+    VAR
+      HumanResourcesSetupLoc@50001 : Record 5218;
+      aWFStatusLevel@50000 : Record 5128015;
+    BEGIN
+      HumanResourcesSetupLoc.GET;
+      IF NOT HumanResourcesSetupLoc."Use Agiles Workflow" THEN BEGIN
+        ERROR(C_KVS_ModuleDeactivatedErr,HumanResourcesSetupLoc.TABLECAPTION,C_KVS_ModuleAwF);
+      END;
+      HumanResourcesSetupLoc.CheckAWFSetup;
+    END;
+
+    LOCAL PROCEDURE TestAWFEmployeeName@50012(VAR HRCockpitVar@50000 : Record 5025891) : Boolean;
+    VAR
+      AWFEmployeeLoc@5025850 : Record 5128075;
+    BEGIN
+      AWFEmployeeLoc.GET(HRCockpitVar."aWF Employee No.");
+      IF AWFEmployeeLoc.Name <> HRCockpitVar.GetFullName(MAXSTRLEN(AWFEmployeeLoc.Name)) THEN BEGIN
+        EXIT(CONFIRM(C_KVS_NameChangeQst,FALSE,C_KVS_AwfEmployeeNameQst));
+      END;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE GetAWfEmployee@50010(VAR HRCockpitVar@50002 : Record 5025891);
+    VAR
+      HumanResourcesSetupLoc@50001 : Record 5218;
+      AWFEmployeeLoc@50000 : Record 5128075;
+    BEGIN
+      HumanResourcesSetupLoc.GET;
+      IF NOT HumanResourcesSetupLoc."Use Agiles Workflow" THEN BEGIN
+        EXIT;
+      END;
+      HumanResourcesSetupLoc.CheckAWFSetup;
+      IF AWFEmployeeLoc.GET(HRCockpitVar."Employee No.") THEN BEGIN
+        HRCockpitVar."aWF Employee No." := AWFEmployeeLoc.Code;
+        EXIT;
+      END;
+      HRCockpitVar."aWF Employee No." := HRCockpitVar."Employee No.";
+      // Stop KVS012.LUDU
+    END;
+
+    LOCAL PROCEDURE UpsertAWFEmployee@50009(VAR HRCockpitVar@50001 : Record 5025891);
+    VAR
+      HumanResourcesSetupLoc@50000 : Record 5218;
+      aWFEmployeeLoc@5025851 : Record 5128075;
+      CockpitSetup@50002 : Record 5025890;
+    BEGIN
+      // Stop KVS012.LUDU
+      HumanResourcesSetupLoc.GET;
+      IF NOT HumanResourcesSetupLoc."Use Agiles Workflow" THEN BEGIN
+        EXIT;
+      END;
+      HumanResourcesSetupLoc.CheckAWFSetup;
+      IF HRCockpitVar.Type = HRCockpitVar.Type::New THEN BEGIN
+        aWFEmployeeLoc.INIT;
+        aWFEmployeeLoc.Code := HRCockpitVar."Employee No.";
+        aWFEmployeeLoc.INSERT(FALSE);
+      END ELSE BEGIN
+        IF NOT aWFEmployeeLoc.GET(HRCockpitVar."Employee No.") THEN BEGIN
+          aWFEmployeeLoc.INIT;
+          aWFEmployeeLoc.Code := HRCockpitVar."Employee No.";
+          aWFEmployeeLoc.INSERT(FALSE);
+        END;
+      END;
+      // HIS.DAKO++
+      IF NOT CockpitSetup.GET(USERID) THEN
+        IF NOT CockpitSetup.GET('') THEN
+          CockpitSetup.INIT;
+
+      IF CockpitSetup."Name Format" = CockpitSetup."Name Format"::"First Last Name" THEN
+      // HIS.DAKO--
+        aWFEmployeeLoc.Name := HRCockpitVar."First Name" + ' ' + DELSTR(HRCockpitVar."Last Name",MAXSTRLEN(aWFEmployeeLoc.Name) - STRLEN(HRCockpitVar."First Name") + 1)
+      // HIS.DAKO++
+      ELSE
+        aWFEmployeeLoc.Name := HRCockpitVar."Last Name" + ', ' + DELSTR(HRCockpitVar."First Name",MAXSTRLEN(aWFEmployeeLoc.Name) - STRLEN(HRCockpitVar."Last Name") + 1);
+      aWFEmployeeLoc.VALIDATE("E-Mail",HRCockpitVar."E-Mail Business");
+      aWFEmployeeLoc.VALIDATE("Salesperson/Purchaser Code",HRCockpitVar."Salesperson Code");
+      aWFEmployeeLoc.VALIDATE("Resource No.",HRCockpitVar."Resource No.");
+      aWFEmployeeLoc.VALIDATE("User ID",HRCockpitVar."User ID");
+      aWFEmployeeLoc.VALIDATE("Employee No.",HRCockpitVar."Employee No.");
+      aWFEmployeeLoc.MODIFY(TRUE);
+
+      HRCockpitVar.CopyDefaultDim(DATABASE::"HR Cockpit",HRCockpitVar."Employee No.",DATABASE::"aWF - Employee",HRCockpitVar."Employee No.");
+    END;
+
+    [EventSubscriber(Page,5026204,OnAfterActionEvent,Action5025864)]
+    LOCAL PROCEDURE FinishVendorAfterTransfer@50019(VAR Rec@50000 : Record 5025891);
+    VAR
+      VendorLoc@50001 : Record 23;
+      MandatoryFieldsLibLoc@50002 : Codeunit 5048783;
+    BEGIN
+      // Start HIS011.DAKO
+      IF (Rec."Vendor No." <> '') AND
+         (Rec."Vendor Background Release")
+      THEN BEGIN
+        COMMIT;
+        IF VendorLoc.GET(Rec."Vendor No.") THEN BEGIN
+          MandatoryFieldsLibLoc.FinishVend(VendorLoc);
+        END;
+      END;
+      // Stop HIS011.DAKO
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw                  Created
+                              59           Effort Type Inserted
+                              54           Moved Filling of Gen. Prod. Grp before Filling Direct Unit Cost
+                              Mail         Transfer Birthdate, Entry Date to TV
+                              131          Functions added:
+                                            - HideInsertConfirm
+                                            - InsertWithoutConfrim
+                                            - CheckSAPInterfaceActive
+                                            Code added in:
+                                            - OnInsert
+                                            - checkEmptyField
+                                            - upsertTables
+                                            - Employee No. - OnValidate()
+                              193          Fill both mail-address fields in TE-Employee
+                              208          create TV Employee
+                              529          new Fields:
+                                            - "Create aWF Employee"
+                                            - "aWF Employee No."
+                                            Code added to handle agiles workflow employee in base functionality
+                              711          Fill Shortcutdim. on upsert resource
+                              906          New Field: "Company Location Code"; upsert to user setup
+                              1400         Update Vendor Always, not only on creation
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS011  2019-10-04  DAKO                 New Field "Vendor Background Release"
+      002 HIS240  2021-04-22  DAKO    100060867    No TESTFIELD on Field "Superior No. 2"
+      002 HIS240  2021-04-22  DAKO    100061265    New prim. Key Field "Employee Type"
+    }
+    END.
+  }
+}
+

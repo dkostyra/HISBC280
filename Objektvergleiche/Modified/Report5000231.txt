@@ -1,0 +1,403 @@
+OBJECT Report 5000231 Transfer Res.Perf. to ProjAcc.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=CO11.03.00.24232,KVS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 203=r,
+                TableData 50100=r;
+    CaptionML=[DEU=Ressourcenleistung in Ktr.-konto Åbern.;
+               ENU=Transfer Resource Performance to Proj. Acc.];
+    Description=KVS Add Permission Ref. Unit Posting Setup;
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  IF SystCreatedEntry = FALSE THEN
+                    Window.OPEN(
+                      Text1105000000 +
+                      Text1105000001 )
+                  ELSE
+                    Window.OPEN(
+                      Text1105000000 +
+                      Text1105000001 +
+                      Text1105000002);
+
+                  SourceCodeSetup.GET;
+                  ProjectAccSetup.GET;
+                END;
+
+  }
+  DATASET
+  {
+    { 1105100000;;DataItem;Res. Ledger Entry ;
+               DataItemTable=Table203;
+               DataItemTableView=SORTING(Entry Type,Chargeable,Unit of Measure Code,Resource No.,Posting Date)
+                                 WHERE(Entry Type=CONST(Usage));
+               OnPreDataItem=BEGIN
+                               NoOfData := COUNT;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  // Only Entries with Projects were transferred
+                                  IF ("Global Dimension 2 Code" = '') AND NOT ProjectAccSetup."Suggest Entries w/t GlobDim2" THEN
+                                    CurrReport.SKIP;
+
+                                  Pointer := Pointer + 1;
+                                  IF Pointer MOD 100=0 THEN BEGIN
+                                    Window.UPDATE(1,Pointer);
+                                    Window.UPDATE(2,ROUND(Pointer / NoOfData * 10000,1));
+                                  END;
+
+                                  ProjAccLedgEntry.RESET;
+                                  ProjAccLedgEntry.SETCURRENTKEY("Performance Source Type",ProjAccLedgEntry."Entry No. Performance Source");
+                                  ProjAccLedgEntry.SETRANGE("Performance Source Type",ProjAccLedgEntry."Performance Source Type"::Resource);
+                                  ProjAccLedgEntry.SETRANGE("Entry No. Performance Source","Entry No.");
+                                  ProjAccLedgEntry.SETRANGE(Correction,FALSE);
+                                  IF NOT ProjAccLedgEntry.FIND('-') THEN BEGIN
+                                    ProjAccJnlLine.RESET;
+                                    ProjAccJnlLine.SETCURRENTKEY("Performance Source Type","Entry No. Performance Source");
+                                    ProjAccJnlLine.SETRANGE("Performance Source Type",ProjAccJnlLine."Performance Source Type"::Resource);
+                                    ProjAccJnlLine.SETRANGE("Entry No. Performance Source","Entry No.");
+                                    IF NOT ProjAccJnlLine.FIND('-') THEN BEGIN
+                                      Pointer2 := Pointer2 + 1;
+                                      IF Pointer2 MOD 100=0 THEN
+                                      Window.UPDATE(3,Pointer2);
+                                      SourceType := SourceType::Resource;
+                                      InsertProjJournalLine(SourceType);
+                                    END;
+                                  END;
+                                END;
+
+               ReqFilterFields=Resource No.,Posting Date }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text1105000000@1105000000 : TextConst 'DEU=Leistungsposten prÅfen        #1###### @2@@@@@@@@@@@@@ \;ENU=Check Performance Entries       #1###### @2@@@@@@@@@@@@@ \';
+      Text1105000001@1105000001 : TextConst 'DEU=Leistungsposten Åbernehmen    #3###### \;ENU=Transfer Performance Entries    #3###### \';
+      Text1105000002@1105000002 : TextConst 'DEU=Zeilen buchen                      #4###### @5@@@@@@@@@@@@@;ENU=Post Lines                      #4###### @5@@@@@@@@@@@@@';
+      Text1105000003@1105000003 : TextConst 'DEU=Es sind keine Leistungsposten zur öbernahme vorhanden.;ENU=There are no performance entries to transfer.';
+      Text1105000004@1105000004 : TextConst 'DEU=Die Leistungsposten wurden Åbernommen und gebucht.;ENU=The performance entries were transfered and posted.';
+      Text1105000005@1105000005 : TextConst 'DEU=Die Leistungsposten wurden Åbernommen.;ENU=The perfromance entries were transfered.';
+      Text1105000006@1105000006 : TextConst 'DEU=%1 Buch.-Blatt;ENU=%1 Journal';
+      SourceCodeSetup@1002 : Record 242;
+      ProjectAccSetup@1015 : Record 5000221;
+      ProjAccLedgEntry@1004 : Record 5000203;
+      ProjAccJnlTemplate2@1005 : Record 5000200;
+      ProjAccJnlName2@1006 : Record 5000201;
+      ProjAccJnlLine@1008 : Record 5000202;
+      ProjAccJnlLine2@1009 : Record 5000202;
+      Dimension@1030 : Record 348;
+      DimensionValue@1031 : Record 349;
+      Resource@1025 : Record 156;
+      UnitOfMeasure@1028 : Record 204;
+      PostProjAccJnlLine@1011 : Codeunit 5000201;
+      DimManagement@1010 : Codeunit 408;
+      AutomaticCAPosting@1000 : Codeunit 5000099;
+      Window@1013 : Dialog;
+      NoOfData@1024 : Integer;
+      Pointer@1023 : Integer;
+      Pointer2@1022 : Integer;
+      SystCreatedEntry@1021 : Boolean;
+      LastData@1012 : Integer;
+      SourceType@1014 : ' ,Resource,Machine Centers,Work Centers';
+
+    PROCEDURE ActJournal@2(VAR ProjAccJnlLine3@1000 : Record 5000202);
+    BEGIN
+      ProjAccJnlLine2 := ProjAccJnlLine3;
+      ProjAccJnlTemplate2.GET(ProjAccJnlLine3."Journal Template Name");
+      ProjAccJnlName2.GET(ProjAccJnlLine3."Journal Template Name",ProjAccJnlLine3."Journal Batch Name");
+      SystCreatedEntry := FALSE;
+      IF ProjAccJnlLine3.FIND('+')THEN
+        LastData := ProjAccJnlLine3."Line No."
+      ELSE
+        LastData := 0;
+    END;
+
+    PROCEDURE WithoutJournal@4();
+    BEGIN
+      ProjAccJnlTemplate2.SETRANGE(Type,0);
+      IF NOT ProjAccJnlTemplate2.FIND('-') THEN BEGIN
+        ProjAccJnlTemplate2.INIT;
+        ProjAccJnlTemplate2.Type := 0;
+        ProjAccJnlTemplate2.Name := FORMAT(ProjAccJnlTemplate2.Type,MAXSTRLEN(ProjAccJnlTemplate2.Name));
+        ProjAccJnlTemplate2.Description := STRSUBSTNO(Text1105000006,ProjAccJnlTemplate2.Type);
+        ProjAccJnlTemplate2.VALIDATE(Type);
+        ProjAccJnlTemplate2.INSERT;
+        COMMIT;
+      END;
+      SystCreatedEntry := TRUE;
+    END;
+
+    PROCEDURE InsertProjJournalLine@1(VAR SourceType@1000 : ' ,Resource,Machine Centers,Work Centers');
+    VAR
+      WorkType@1001 : Record 200;
+    BEGIN
+      WITH ProjAccJnlLine DO BEGIN
+        INIT;
+        "Line No." := LastData + 10000;
+        "Journal Template Name" := ProjAccJnlTemplate2.Name;
+        IF NOT SystCreatedEntry THEN BEGIN
+          "Journal Batch Name" := ProjAccJnlLine2."Journal Batch Name";
+          "Reason Code" := ProjAccJnlName2."Reason Code";
+        END;
+        "Posting Type" := "Posting Type"::"Reference Unit";
+
+        "Performance Source Type" := SourceType;
+        "Entry No. Performance Source" := "Res. Ledger Entry"."Entry No.";
+        "Posting Date" := "Res. Ledger Entry"."Posting Date";
+        "Shortcut Dimension 2 Code" := "Res. Ledger Entry"."Global Dimension 2 Code";
+        Quantity := "Res. Ledger Entry".Quantity;
+        // Find the Project Account No.
+        IF "Res. Ledger Entry"."Work Type Code" <> '' THEN BEGIN
+          WorkType.GET("Res. Ledger Entry"."Work Type Code");
+          "Project Account No." := WorkType."Project Account No.";
+          VALIDATE("Project Account No.");
+        END;
+        IF ("Project Account No." = '') THEN BEGIN
+          "Project Account No." := ProjectAccSetup."Project Account No.";
+          VALIDATE("Project Account No.");
+        END;
+
+        // find the Reference Unit for Posting
+        IF ("Res. Ledger Entry"."Unit of Measure Code" <> '') THEN BEGIN
+          IF UnitOfMeasure.GET("Res. Ledger Entry"."Unit of Measure Code") THEN BEGIN
+            IF (UnitOfMeasure."Reference Unit Code" <> '') THEN
+              "Reference Unit Code" := UnitOfMeasure."Reference Unit Code";
+          END ELSE BEGIN
+            IF Resource.GET("Res. Ledger Entry"."Resource No.") THEN
+              IF (Resource."Base Unit of Measure" <> '') THEN
+                IF UnitOfMeasure.GET(Resource."Base Unit of Measure") THEN
+                  IF (UnitOfMeasure."Reference Unit Code" <> '') THEN
+                    "Reference Unit Code" := UnitOfMeasure."Reference Unit Code";
+          END;
+          VALIDATE("Reference Unit Code");
+        END ELSE BEGIN
+          IF Resource.GET("Res. Ledger Entry"."Resource No.") THEN BEGIN
+            IF (Resource."Base Unit of Measure" <> '') THEN
+              IF UnitOfMeasure.GET(Resource."Base Unit of Measure") THEN
+                IF (UnitOfMeasure."Reference Unit Code" <> '') THEN
+                  "Reference Unit Code" := UnitOfMeasure."Reference Unit Code";
+          END;
+          VALIDATE("Reference Unit Code");
+        END;
+        IF ("Reference Unit Code" = '') THEN BEGIN
+          IF (ProjectAccSetup."Reference Unit Code" <> '') THEN
+            "Reference Unit Code" := ProjectAccSetup."Reference Unit Code";
+          VALIDATE("Reference Unit Code");
+        END;
+
+        "Source Code" := SourceCodeSetup."Trans. Perfo. to Proj. Account";
+        "Document No." := "Res. Ledger Entry"."Document No.";
+        "Gen. Bus. Posting Group" := "Res. Ledger Entry"."Gen. Bus. Posting Group";
+        "Gen. Prod. Posting Group" := "Res. Ledger Entry"."Gen. Prod. Posting Group";
+        Description := "Res. Ledger Entry".Description;
+        "Dimension Set ID" := "Res. Ledger Entry"."Dimension Set ID";
+        IF "Res. Ledger Entry"."Resource No." <> '' THEN BEGIN
+          Resource.GET("Res. Ledger Entry"."Resource No.");
+          VALIDATE("Shortcut Dimension 1 Code",Resource."Global Dimension 1 Code");
+        END;
+
+        AutomaticCAPosting.CreateDimProjAcc(ProjAccJnlLine,SourceCodeSetup."Trans. Perfo. to Proj. Account");
+
+        // START KVS001.stw
+        IF NOT InsertPerformanceRefUnitPostSetup THEN
+        // STOP KVS001.stw
+          InsertResPerformanceSourceValues("Res. Ledger Entry",LastData);
+
+        "User ID" := USERID;
+        "Document Date" := TODAY;
+        "Operational Amount Var" := ROUND("Operational Amount Var");
+        "Tax Amount Var" := ROUND("Tax Amount Var");
+        "Operational Amount" := ROUND("Operational Amount");
+        "Tax Amount" := ROUND("Tax Amount");
+        "Operational Amount Fix" := ROUND("Operational Amount Fix");
+        "Tax Amount Fix" := ROUND("Tax Amount Fix");
+        // START KVS001.stw
+        IF "Operational Amount" + "Tax Amount" <> 0 THEN BEGIN
+        // STOP KVS001.stw
+          INSERT;
+          LastData := "Line No.";
+        // START KVS001.stw
+        END;
+        // STOP KVS001.stw
+      END;
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE InsertPerformanceRefUnitPostSetup@50001() : Boolean;
+    VAR
+      RefUnitPostingSetupLoc@50000 : Record 50100;
+    BEGIN
+      // START KVS001.stw
+      WITH ProjAccJnlLine DO BEGIN
+        IF NOT RefUnitPostingSetupLoc.GetRefUnitPostingSetup(
+            "Reference Unit Code",
+            "Posting Date",
+            "Res. Ledger Entry"."Resource Group No.",
+            "Shortcut Dimension 1 Code",
+            "Shortcut Dimension 2 Code",
+            RefUnitPostingSetupLoc)
+        THEN
+          EXIT(FALSE);
+
+        VALIDATE("Cost Rate Fix",0);
+        VALIDATE("Cost Rate Var",0);
+
+        IF RefUnitPostingSetupLoc."Proj. Acc. Direct Cost" <> RefUnitPostingSetupLoc."Proj. Acc. Overhead Cost" THEN BEGIN
+          // use direct cost values for first line and insert that line
+          IF RefUnitPostingSetupLoc."Proj. Acc. Direct Cost" <> '' THEN BEGIN
+            "Project Account No." := RefUnitPostingSetupLoc."Proj. Acc. Direct Cost";
+            VALIDATE("Project Account No.");
+          END;
+          CASE RefUnitPostingSetupLoc."Cost Type Direct Cost" OF
+            RefUnitPostingSetupLoc."Cost Type Direct Cost"::Fix:
+              VALIDATE("Cost Rate Fix","Res. Ledger Entry"."Direct Unit Cost" - RefUnitPostingSetupLoc."Car Share");
+            RefUnitPostingSetupLoc."Cost Type Direct Cost"::Variable:
+              VALIDATE("Cost Rate Var","Res. Ledger Entry"."Direct Unit Cost" - RefUnitPostingSetupLoc."Car Share");
+            RefUnitPostingSetupLoc."Cost Type Direct Cost"::"Mixed %":
+              BEGIN
+                VALIDATE("Cost Rate Fix",ROUND(("Res. Ledger Entry"."Direct Unit Cost" - RefUnitPostingSetupLoc."Car Share") * RefUnitPostingSetupLoc."Fix % Direct Cost" / 100));
+                VALIDATE("Cost Rate Var","Res. Ledger Entry"."Direct Unit Cost" - RefUnitPostingSetupLoc."Car Share" - "Cost Rate Fix");
+              END;
+          END;
+
+          "User ID" := USERID;
+          "Document Date" := TODAY;
+          "Operational Amount Var" := ROUND("Operational Amount Var");
+          "Tax Amount Var" := ROUND("Tax Amount Var");
+          "Operational Amount" := ROUND("Operational Amount");
+          "Tax Amount" := ROUND("Tax Amount");
+          "Operational Amount Fix" := ROUND("Operational Amount Fix");
+          "Tax Amount Fix" := ROUND("Tax Amount Fix");
+          IF ("Operational Amount" + "Tax Amount" <> 0) THEN BEGIN
+            INSERT;
+            LastData := "Line No.";
+          END;
+
+          // Change to overhead cost values for second line
+          "Line No." := LastData + 10000;
+          "Second Split Line Perf. Source" := TRUE;
+
+          IF RefUnitPostingSetupLoc."Proj. Acc. Overhead Cost" <> '' THEN BEGIN
+            "Project Account No." := RefUnitPostingSetupLoc."Proj. Acc. Overhead Cost";
+            VALIDATE("Project Account No.");
+          END;
+
+          VALIDATE("Cost Rate Fix",0);
+          VALIDATE("Cost Rate Var",0);
+
+          CASE RefUnitPostingSetupLoc."Cost Type Overhead Cost" OF
+            RefUnitPostingSetupLoc."Cost Type Overhead Cost"::Fix:
+              VALIDATE("Cost Rate Fix","Res. Ledger Entry"."Unit Cost" - "Res. Ledger Entry"."Direct Unit Cost");
+            RefUnitPostingSetupLoc."Cost Type Overhead Cost"::Variable:
+              VALIDATE("Cost Rate Var","Res. Ledger Entry"."Unit Cost" - "Res. Ledger Entry"."Direct Unit Cost");
+            RefUnitPostingSetupLoc."Cost Type Overhead Cost"::"Mixed %":
+              BEGIN
+                VALIDATE("Cost Rate Fix",ROUND(
+                  ("Res. Ledger Entry"."Unit Cost" - "Res. Ledger Entry"."Direct Unit Cost") * RefUnitPostingSetupLoc."Fix % Overhead Cost" / 100));
+                VALIDATE("Cost Rate Var",
+                  "Res. Ledger Entry"."Unit Cost" - "Res. Ledger Entry"."Direct Unit Cost" - "Cost Rate Fix");
+              END;
+          END;
+        END ELSE BEGIN
+          // Use unit cost values
+          IF RefUnitPostingSetupLoc."Proj. Acc. Direct Cost" <> '' THEN BEGIN
+            "Project Account No." := RefUnitPostingSetupLoc."Proj. Acc. Direct Cost";
+            VALIDATE("Project Account No.");
+          END;
+          CASE RefUnitPostingSetupLoc."Cost Type Direct Cost" OF
+            RefUnitPostingSetupLoc."Cost Type Direct Cost"::Fix:
+              VALIDATE("Cost Rate Fix","Res. Ledger Entry"."Unit Cost" - RefUnitPostingSetupLoc."Car Share");
+            RefUnitPostingSetupLoc."Cost Type Direct Cost"::Variable:
+              VALIDATE("Cost Rate Var","Res. Ledger Entry"."Unit Cost" - RefUnitPostingSetupLoc."Car Share");
+            RefUnitPostingSetupLoc."Cost Type Direct Cost"::"Mixed %":
+              BEGIN
+                VALIDATE("Cost Rate Fix",ROUND(("Res. Ledger Entry"."Unit Cost"  - RefUnitPostingSetupLoc."Car Share") * RefUnitPostingSetupLoc."Fix % Direct Cost" / 100));
+                VALIDATE("Cost Rate Var","Res. Ledger Entry"."Unit Cost" - RefUnitPostingSetupLoc."Car Share" - "Cost Rate Fix");
+              END;
+          END;
+        END;
+        "User ID" := USERID;
+        "Document Date" := TODAY;
+        "Operational Amount Var" := ROUND("Operational Amount Var");
+        "Tax Amount Var" := ROUND("Tax Amount Var");
+        "Operational Amount" := ROUND("Operational Amount");
+        "Tax Amount" := ROUND("Tax Amount");
+        "Operational Amount Fix" := ROUND("Operational Amount Fix");
+        "Tax Amount Fix" := ROUND("Tax Amount Fix");
+        IF ("Operational Amount" + "Tax Amount" <> 0) AND
+           (RefUnitPostingSetupLoc."Car Share" <> 0)
+        THEN BEGIN
+          INSERT;
+          LastData := "Line No.";
+        END;
+
+        // Change to car share values for third line
+        IF RefUnitPostingSetupLoc."Car Share" <> 0 THEN BEGIN
+          "Line No." := LastData + 10000;
+          "Second Split Line Perf. Source" := TRUE;
+
+          IF RefUnitPostingSetupLoc."Proj. Acc. Car Share" <> '' THEN BEGIN
+            "Project Account No." := RefUnitPostingSetupLoc."Proj. Acc. Car Share";
+            VALIDATE("Project Account No.");
+          END;
+
+          VALIDATE("Cost Rate Fix",0);
+          VALIDATE("Cost Rate Var",0);
+
+          CASE RefUnitPostingSetupLoc."Cost Type Car Share" OF
+            RefUnitPostingSetupLoc."Cost Type Car Share"::Fix:
+              VALIDATE("Cost Rate Fix",RefUnitPostingSetupLoc."Car Share");
+            RefUnitPostingSetupLoc."Cost Type Car Share"::Variable:
+              VALIDATE("Cost Rate Var",RefUnitPostingSetupLoc."Car Share");
+            RefUnitPostingSetupLoc."Cost Type Car Share"::"Mixed %":
+              BEGIN
+                VALIDATE("Cost Rate Fix",ROUND(
+                  RefUnitPostingSetupLoc."Car Share" * RefUnitPostingSetupLoc."Fix % Car Share" / 100));
+                VALIDATE("Cost Rate Var",
+                  RefUnitPostingSetupLoc."Car Share" - "Cost Rate Fix");
+              END;
+          END;
+        END;
+
+        EXIT(TRUE);
+      END;
+      // STOP KVS001.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-18  stw     1015         get Proj. Accs. from new table 50100 Ref. Unit Posting Setup
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

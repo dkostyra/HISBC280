@@ -1,0 +1,313 @@
+OBJECT Page 5056746 CockpitOpenEntriesTime/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.05.20;
+    Time=13:44:24;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Cockpit Offene Posten Zeitwirtschaft;
+               ENU=Cockpit Open Entries Time];
+    SourceTable=Table5056327;
+    PageType=ListPart;
+    OnOpenPage=VAR
+                 LbFlag@1000000000 : Boolean;
+               BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetup.GET('1');
+                 IF NOT GrSetupTM.GET('1') THEN BEGIN
+                   GrSetupTM.INIT;
+                   GrSetupTM."No." := '1';
+                   GrSetupTM.INSERT;
+                 END;
+
+                 IF GrSetup."GE/Number Days Open Entries" > 0 THEN BEGIN
+                   GdFrDate := TODAY - GrSetup."GE/Number Days Open Entries";
+                   IF GdFrDate < GrSetup."GE/Begin of Current Period" THEN BEGIN
+                     GdFrDate := GrSetup."GE/Begin of Current Period";
+                   END;
+                   GdToDate := TODAY - 1;
+                   GbUnfinished := TRUE;
+                   GbDeviating := TRUE;
+                   VarRecCreate;
+                 END;
+               END;
+
+    OnFindRecord=BEGIN
+                   GvVarRec := Rec;
+                   IF NOT GvVarRec.FIND(Which) THEN
+                     EXIT(FALSE);
+                   Rec := GvVarRec;
+                   EXIT(TRUE);
+                 END;
+
+    OnNextRecord=BEGIN
+                   GvVarRec := Rec;
+                   GiCurrentSteps := GvVarRec.NEXT(Steps);
+                   IF GiCurrentSteps <> 0 THEN
+                     Rec := GvVarRec;
+                   EXIT(GiCurrentSteps);
+                 END;
+
+  }
+  CONTROLS
+  {
+    { 1900000003;0;Container;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                Name=<Pers-Nr.>;
+                CaptionML=[DEU=Pers-Nr.;
+                           ENU=Employee No.];
+                ApplicationArea=#All;
+                SourceExpr="Code 2";
+                OnAssistEdit=BEGIN
+                               IF GrEmployee.GET(Rec."Code 2") THEN BEGIN
+                                 CLEAR(GfTimeProcessing);
+                                 GfTimeProcessing.Def(GrEmployee."No.",Rec."Date 1",TRUE,FALSE);
+                                 GfTimeProcessing.RUNMODAL;
+                                 VarRecCreate;
+                               END;
+                             END;
+
+                ImplicitType=Code20 }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr="Longtext 1";
+                ImplicitType=Text80 }
+
+    { 9   ;2   ;Field     ;
+                CaptionML=[DEU=Datum;
+                           ENU=Date];
+                ApplicationArea=#All;
+                SourceExpr="Date 1";
+                ImplicitType=Date }
+
+    { 58  ;2   ;Field     ;
+                CaptionML=[DEU=Buchungsstatus;
+                           ENU=Clocking Status];
+                ApplicationArea=#All;
+                SourceExpr="Longtext 2";
+                ImplicitType=Text80 }
+
+    { 13  ;2   ;Field     ;
+                CaptionML=[DEU=Grund der Abweichung;
+                           ENU=Cause of Deviation];
+                ApplicationArea=#All;
+                SourceExpr="Remark 1";
+                ImplicitType=Text80 }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Kommentar;
+                           ENU=Remark];
+                ApplicationArea=#All;
+                SourceExpr="Remark 2";
+                ImplicitType=Text80 }
+
+    { 56  ;2   ;Field     ;
+                CaptionML=[DEU=Boolean 1;
+                           ENU=Boolean 1];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 1";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      GfTimeProcessing@1113500000 : Page 5056400;
+      GfEmployeeList1@1113500001 : Page 5056276;
+      GfEmployeeList2@1113500002 : Page 5056291;
+      GuStdServices@1113500003 : Codeunit 5056250;
+      GrInteger@1113500004 : Record 2000000026;
+      GvVarRec@1113500005 : TEMPORARY Record 5056327;
+      GrSetup@1113500006 : Record 5056250;
+      GrEmployee@1113500007 : Record 5056260;
+      GrEmployee1@1113500008 : Record 5056260;
+      GvEmployee@1113500009 : TEMPORARY Record 5056260;
+      GrTimePlan@1113500010 : Record 5056320;
+      GrSetupTM@1113500042 : Record 5056275;
+      GrSetupCock@1000000001 : Record 5056429;
+      GrUserCock@1000000000 : Record 5056430;
+      GoPermissionType@1000000003 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000002 : Boolean;
+      GwWindowVarRec@1113500011 : Dialog;
+      GiCurrentSteps@1113500012 : Integer;
+      GtFilterEmployee@1113500013 : Text[30];
+      GtFilterDepartment@1113500014 : Text[30];
+      GtFilterDivision@1113500015 : Text[30];
+      GtFilterActivity@1113500016 : Text[30];
+      GtFilterComp@1113500017 : Text[30];
+      GtFilterPayGroup@1113500018 : Text[30];
+      GtFilterGroup1@1113500019 : Text[30];
+      GtFilterGroup2@1113500020 : Text[30];
+      GtFilterGroup3@1113500021 : Text[30];
+      GtFilterTimeObj@1113500022 : Text[30];
+      TgField001@1113500023 : TextConst 'DEU=Personalnummer: ##############1#\;ENU=Employee No.: ##############1#\';
+      TgField002@1113500024 : TextConst 'DEU=Name:           ##############2#\;ENU=Name:           ##############2#\';
+      GdFrDate@1113500025 : Date;
+      GdToDate@1113500026 : Date;
+      GbUnfinished@1113500027 : Boolean;
+      GbDeviating@1113500028 : Boolean;
+      GbOK@1113500029 : Boolean;
+      GbProcessed@1113500030 : Boolean;
+      GbManual@1113500031 : Boolean;
+      GbDevCause@1113500032 : Boolean;
+      GiRecCount@1113500033 : Integer;
+      GtClockStat@1113500034 : Text[30];
+      TgField003@1113500035 : TextConst 'DEU=Unbearbeitet;ENU=Unfinished';
+      TgField004@1113500036 : TextConst 'DEU=Abweichend;ENU=Deviating';
+      TgField005@1113500037 : TextConst 'DEU=OK;ENU=OK';
+      TgField006@1113500038 : TextConst 'DEU=Bearbeitet;ENU=Processed';
+      TgField007@1113500039 : TextConst 'DEU=Manuell;ENU=Manual';
+      GbSortEmpl@1113500040 : Boolean;
+      GiNumUnfDev@1113500041 : Integer;
+
+    PROCEDURE VarRecCreate@3();
+    VAR
+      LbLoop@1113500000 : Boolean;
+      LdFrDate@1113500001 : Date;
+      LdToDate@1113500002 : Date;
+    BEGIN
+      GwWindowVarRec.OPEN(TgField001 + TgField002);
+
+      GvVarRec.RESET;
+      IF GvVarRec.FIND('-') THEN BEGIN
+        GvVarRec.DELETEALL;
+      END;
+
+      GiRecCount := 100000;
+      GiNumUnfDev := 0;
+
+      GvVarRec.INIT;
+      GvVarRec."Code 1" := FORMAT(GiRecCount);
+      GvVarRec.INSERT;
+      GvVarRec."Code 2" := 'INFO';
+      GvVarRec.MODIFY;
+
+      GrEmployee.RESET;
+      IF GbSortEmpl THEN BEGIN
+        GrEmployee.SETCURRENTKEY(GrEmployee."No.");
+      END ELSE BEGIN
+        GrEmployee.SETCURRENTKEY(GrEmployee.Name);
+      END;
+      IF GtFilterEmployee <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."No.",GtFilterEmployee);
+      IF GtFilterDepartment <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Department No.",GtFilterDepartment);
+      IF GtFilterDivision <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Division No.",GtFilterDivision);
+      IF GtFilterActivity <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Activity No.",GtFilterActivity);
+      IF GtFilterComp <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Company No.",GtFilterComp);
+      IF GtFilterPayGroup <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Pay Group No.",GtFilterPayGroup);
+      IF GtFilterGroup1 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 1",GtFilterGroup1);
+      IF GtFilterGroup2 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 2",GtFilterGroup2);
+      IF GtFilterGroup3 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 3",GtFilterGroup3);
+      IF GtFilterTimeObj <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Time Object No.",GtFilterTimeObj);
+
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          LdFrDate := GdFrDate;
+          LdToDate := GdToDate;
+          LbLoop := FALSE;
+          IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+             (GrEmployee."All Modules Inactive" = TRUE) OR (GrEmployee."Time Processing Inactive" = TRUE) OR
+             ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdToDate)) OR
+             ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdFrDate)) THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            IF (GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > LdFrDate) THEN BEGIN
+              LdFrDate := GrEmployee."Employment Date";
+            END;
+            IF (GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < LdToDate) THEN BEGIN
+              LdToDate := GrEmployee."Leaving Date";
+            END;
+            GwWindowVarRec.UPDATE(1,GrEmployee."No.");
+            GwWindowVarRec.UPDATE(2,GrEmployee.Name);
+            GrTimePlan.RESET;
+            GrTimePlan.SETRANGE(GrTimePlan."Employee No.",GrEmployee."No.");
+            GrTimePlan.SETRANGE(GrTimePlan."Current Date",LdFrDate,LdToDate);
+            IF GrTimePlan.FIND('-') THEN BEGIN
+              REPEAT
+                GtClockStat := '';
+                IF (GbUnfinished = TRUE) AND
+                   (GrTimePlan."TP/Clocking Status" = GrTimePlan."TP/Clocking Status"::Unfinished) THEN BEGIN
+                  GtClockStat := TgField003;
+                END;
+                IF (GbDeviating = TRUE) AND
+                   (GrTimePlan."TP/Clocking Status" = GrTimePlan."TP/Clocking Status"::Deviating) THEN BEGIN
+                  GtClockStat := TgField004;
+                END;
+                IF (GbOK = TRUE) AND
+                   (GrTimePlan."TP/Clocking Status" = GrTimePlan."TP/Clocking Status"::OK) THEN BEGIN
+                  GtClockStat := TgField005;
+                END;
+                IF (GbProcessed = TRUE) AND
+                   (GrTimePlan."TP/Clocking Status" = GrTimePlan."TP/Clocking Status"::Processed) THEN BEGIN
+                  GtClockStat := TgField006;
+                END;
+                IF (GbManual = TRUE) AND
+                   (GrTimePlan."TP/Clocking Status" = GrTimePlan."TP/Clocking Status"::Manual) THEN BEGIN
+                  GtClockStat := TgField007;
+                END;
+                IF ((GtClockStat <> '') AND (GrTimePlan."TP/Cause of Deviation" <> '') AND (GbDevCause = TRUE)) OR
+                   ((GtClockStat <> '') AND (GbDevCause = FALSE)) THEN BEGIN
+                  IF (GbUnfinished = TRUE) AND
+                     (GrTimePlan."TP/Clocking Status" = GrTimePlan."TP/Clocking Status"::Unfinished) THEN BEGIN
+                    GiNumUnfDev := GiNumUnfDev + 1;
+                  END;
+                  IF (GbDeviating = TRUE) AND
+                     (GrTimePlan."TP/Clocking Status" = GrTimePlan."TP/Clocking Status"::Deviating) THEN BEGIN
+                    GiNumUnfDev := GiNumUnfDev + 1;
+                  END;
+                  GiRecCount := GiRecCount + 1;
+                  GvVarRec.INIT;
+                  GvVarRec."Code 1" := FORMAT(GiRecCount);
+                  GvVarRec.INSERT;
+                  GvVarRec."Code 2" := GrEmployee."No.";
+                  GvVarRec."Longtext 1" := GrEmployee.Name;
+                  GvVarRec."Date 1" := GrTimePlan."Current Date";
+                  GvVarRec."Longtext 2" := GtClockStat;
+                  GvVarRec."Remark 1" := GrTimePlan."TP/Cause of Deviation";
+                  GvVarRec."Remark 2" := GrTimePlan."TP/Remark";
+                  GvVarRec.MODIFY;
+                END;
+              UNTIL GrTimePlan.NEXT = 0
+            END;
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+      GvVarRec.FIND('-');
+      GwWindowVarRec.CLOSE();
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

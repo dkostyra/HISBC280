@@ -1,0 +1,227 @@
+OBJECT Report 5025865 Create Requistion from PSP
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.18;
+    Time=12:00:00;
+    Version List=PSA11.00.20;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 337=rim;
+    CaptionML=[DEU=Bestellvorschlag aus PSP erstellen;
+               ENU=Create Requistion from PSP];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 5025851; ;DataItem;<PSA Job PSP-Header>;
+               DataItemTable=Table5026266;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.);
+               OnAfterGetRecord=BEGIN
+                                  Job.GET(JobCode);
+
+                                  ResEntry.LOCKTABLE;
+                                  IF ResEntry.FINDLAST THEN
+                                    NextResEntryNo := ResEntry."Entry No." + 1
+                                  ELSE
+                                    NextResEntryNo := 1;
+
+                                  ReqLine2.SETRANGE("Worksheet Template Name",StandardReqWhseTemplate);
+                                  ReqLine2.SETRANGE("Journal Batch Name",StandardReqWhseName);
+                                  //start psa03.mr
+                                  IF ReqLine2.FINDLAST THEN
+                                    NextLineNo := ReqLine2."Line No." + 10000
+                                  ELSE
+                                    NextLineNo := 10000;
+                                  //stop psa03.mr
+                                END;
+                                 }
+
+    { 5025850;1;DataItem;PSA Job Budget Line ;
+               DataItemTable=Table5026261;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.,PSP Line No.,Line No.)
+                                 WHERE(Transfer to Purchase=CONST(Yes));
+               OnAfterGetRecord=BEGIN
+                                  ReqLine.INIT;
+                                  ReqLine.VALIDATE("Worksheet Template Name",StandardReqWhseTemplate);
+                                  ReqLine.VALIDATE("Journal Batch Name",StandardReqWhseName);
+                                  ReqLine."Line No." := NextLineNo;
+                                  NextLineNo := NextLineNo + 10000;
+
+                                  CASE Type OF
+                                    Type::Item:
+                                      BEGIN
+                                        ReqLine.VALIDATE(Type,ReqLine.Type::Item);
+                                        Item.GET("No.");
+                                      END;
+                                    Type::"Account (G/L)":
+                                      ReqLine.VALIDATE(Type,ReqLine.Type::"G/L Account");
+                                    ELSE
+                                      ERROR(Text002,FIELDCAPTION(Type),FORMAT(Type));
+                                  END;
+
+                                  ReqLine.VALIDATE("No.","No.");
+                                  ReqLine."Action Message" := ReqLine."Action Message"::New;
+                                  ReqLine.VALIDATE("Due Date",WORKDATE);
+                                  ReqLine.VALIDATE("Location Code","Location Code");
+                                  ReqLine.VALIDATE("Unit of Measure Code","Unit of Measure Code");
+                                  ReqLine.VALIDATE(Quantity,"Order Qty.");
+                                  //start psa02.mr
+                                  IF NOT "Purchase without Job No." THEN BEGIN
+                                  //stop psa02.mr
+                                    ReqLine.VALIDATE("Job No.","Job No.");
+                                    ReqLine."Phase Code" := "Phase Code";
+                                    ReqLine."Task Code" := "Task Code";
+                                    ReqLine."Step Code" := "Step Code";
+                                    ReqLine.VALIDATE("Work Package Code","Work Package Code");
+                                    ReqLine."Budget Line No." := "Line No.";
+                                  //start psa02.mr
+                                  END;
+                                  //stop psa02.mr
+                                  IF (ReqLine."Vendor No." <> "Purchase By Vendor") AND
+                                     ("Purchase By Vendor" <> '')
+                                  THEN BEGIN
+                                    ReqLine.VALIDATE("Vendor No.","Purchase By Vendor");
+                                  END;
+
+                                  ReqLine.INSERT;
+
+                                  IF Type = Type::Item THEN
+                                    CreateReservation;
+                                END;
+
+               CalcFields=Quantity (Base);
+               DataItemLinkReference=<PSA Job PSP-Header>;
+               DataItemLink=Job No.=FIELD(Job No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Version No.=FIELD(Version No.) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Job@5025861 : Record 167;
+      Item@5025862 : Record 27;
+      ResEntry@5025859 : Record 337;
+      ReqLine@5025850 : Record 246;
+      ReqLine2@5025851 : Record 246;
+      JobCode@5025854 : Code[20];
+      StandardReqWhseTemplate@5025853 : Code[20];
+      StandardReqWhseName@5025852 : Code[20];
+      DocType@5025857 : '0,1';
+      NextLineNo@5025856 : Integer;
+      Text002@5025855 : TextConst 'DEU=%1 %2 kann nicht in Einkauf Åbernommen werden;ENU=It is not possible to transfer %1 %2 into Requisition';
+      NextResEntryNo@5025860 : Integer;
+      UseJobAdress@5025858 : Boolean;
+
+    PROCEDURE DefVendor@5025851(DefJobNo@5025852 : Code[20];DefDocType@5025853 : '0,1';DefJobAdress@5025854 : Boolean;ReqWhseTemplate@5025850 : Code[20];ReqWhseName@5025851 : Code[20]);
+    BEGIN
+      JobCode := DefJobNo;
+      DocType := DefDocType;
+      UseJobAdress := DefJobAdress;
+      StandardReqWhseTemplate := ReqWhseTemplate;
+      StandardReqWhseName := ReqWhseName;
+    END;
+
+    PROCEDURE CreateReservation@5025850();
+    BEGIN
+      //start psa04.mr
+      IF ResEntry.GET(NextResEntryNo,TRUE) AND
+         (ResEntry."Item No." = "PSA Job Budget Line"."No.") AND
+         (ResEntry."Reservation Status" = ResEntry."Reservation Status"::Surplus)
+      THEN
+        ResEntry.DELETE;
+      //stop psa04.mr
+
+      ResEntry.INIT;
+      ResEntry."Entry No." := NextResEntryNo;
+      ResEntry.Positive := FALSE;
+      ResEntry."Item No." := "PSA Job Budget Line"."No.";
+      ResEntry."Location Code" := "PSA Job Budget Line"."Location Code";
+      ResEntry."Quantity (Base)" := -ReqLine."Quantity (Base)";
+      ResEntry."Reservation Status" := ResEntry."Reservation Status"::Reservation;
+      ResEntry."Creation Date" := TODAY;
+      ResEntry."Source Type" := 5026261;
+      ResEntry."Source Subtype" := "PSA Job Budget Line"."Version No. Option";
+      ResEntry."Source ID" := "PSA Job Budget Line"."Job No.";
+      ResEntry."Source Batch Name" := "PSA Job Budget Line"."Job Budget Name";
+      ResEntry."Source Prod. Order Line" := "PSA Job Budget Line"."PSP Line No.";
+      ResEntry."Source Ref. No." := "PSA Job Budget Line"."Line No.";
+      ResEntry."Expected Receipt Date" := "PSA Job Budget Line"."Starting Date";
+      ResEntry."Shipment Date" := "PSA Job Budget Line"."Starting Date";
+      ResEntry."Created By" := USERID;
+      ResEntry."Qty. per Unit of Measure" := ReqLine."Qty. per Unit of Measure";
+      ResEntry.Quantity := -ReqLine.Quantity;
+      ResEntry.Binding := ResEntry.Binding::"Order-to-Order";
+      ResEntry."Planning Flexibility" := ResEntry."Planning Flexibility"::Unlimited;
+      ResEntry.INSERT;
+
+      ResEntry.INIT;
+      ResEntry."Entry No." := NextResEntryNo;
+      NextResEntryNo := NextResEntryNo + 1;
+      ResEntry.Positive := TRUE;
+      ResEntry."Item No." := "PSA Job Budget Line"."No.";
+      ResEntry."Location Code" := "PSA Job Budget Line"."Location Code";
+      ResEntry."Quantity (Base)" := ReqLine."Quantity (Base)";
+      ResEntry."Reservation Status" := ResEntry."Reservation Status"::Reservation;
+      ResEntry."Creation Date" := TODAY;
+      ResEntry."Source Type" := 246;
+      //ResEntry."Source Subtype" := ReqLine."Document Type";
+      ResEntry."Source ID" := ReqLine."Worksheet Template Name";
+      ResEntry."Source Batch Name" := ReqLine."Journal Batch Name";
+      ResEntry."Source Prod. Order Line" := 0;
+      ResEntry."Source Ref. No." := ReqLine."Line No.";
+      ResEntry."Expected Receipt Date" := "PSA Job Budget Line"."Starting Date";
+      ResEntry."Shipment Date" := "PSA Job Budget Line"."Starting Date";
+      ResEntry."Created By" := USERID;
+      ResEntry."Qty. per Unit of Measure" := "PSA Job Budget Line"."Qty. per Unit of Measure";
+      ResEntry.Quantity := ReqLine.Quantity;
+      ResEntry.Binding := ResEntry.Binding::"Order-to-Order";
+      ResEntry."Planning Flexibility" := ResEntry."Planning Flexibility"::Unlimited;
+      ResEntry.INSERT;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Create Requistion from PSP
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      kpk
+      mr   Michael Romano
+      rd
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  2007-12-04  kpk  3092         Created
+      02  2008-04-28  mr   3112         New field "Purchase without Job No." in BudgetLine
+      03  2008-10-14  rd   3144         removed unused variables.
+      04  2009-07-22  stw  3218         Delete unused Code for Unused Fields
+      05  2010-06-02  mr   3307         Use field "Transfer into Purchase" as Filter
+      006 2018-08-17  stw  2016         Apply Guidelines, (LineBreaks, IDs)
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

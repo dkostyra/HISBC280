@@ -1,0 +1,4549 @@
+OBJECT Codeunit 7000 Sales Price Calc. Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.06,ZPE14.00.30,PSA14.00.30,KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GLSetup@1017 : Record 98;
+      Item@1000 : Record 27;
+      ResPrice@1009 : Record 201;
+      Res@1026 : Record 156;
+      Currency@1007 : Record 4;
+      Text000@1023 : TextConst 'DEU=%1 ist geringer als %2 in der Tabelle %3.;ENU=%1 is less than %2 in the %3.';
+      Text010@1006 : TextConst 'DEU=Preise inkl. MwSt. kînnen nicht berechnet werden, wenn %1 %2 ist.;ENU=Prices including VAT cannot be calculated when %1 is %2.';
+      TempSalesPrice@1002 : TEMPORARY Record 7002;
+      TempSalesLineDisc@1015 : TEMPORARY Record 7004;
+      LineDiscPerCent@1022 : Decimal;
+      Qty@1021 : Decimal;
+      AllowLineDisc@1019 : Boolean;
+      AllowInvDisc@1020 : Boolean;
+      VATPerCent@1012 : Decimal;
+      PricesInclVAT@1008 : Boolean;
+      VATCalcType@1004 : 'Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax';
+      VATBusPostingGr@1003 : Code[20];
+      QtyPerUOM@1016 : Decimal;
+      PricesInCurrency@1014 : Boolean;
+      CurrencyFactor@1013 : Decimal;
+      ExchRateDate@1011 : Date;
+      Text018@1018 : TextConst 'DEU=%1 %2 ist grî·er als %3 und wurde auf %4 geÑndert.;ENU=%1 %2 is greater than %3 and was adjusted to %4.';
+      FoundSalesPrice@1024 : Boolean;
+      Text001@1025 : TextConst 'DEU=Der %1 in der Tabelle %2 muss dem aus der Tabelle %3 entsprechen.;ENU=The %1 in the %2 must be same as in the %3.';
+      TempTableErr@1010 : TextConst 'DEU=Die als Parameter Åbergebene Tabelle muss temporÑr sein.;ENU=The table passed as a parameter must be temporary.';
+      HideResUnitPriceMessage@1005 : Boolean;
+      DateCaption@1001 : Text[30];
+      _KFW_@5048750 : Boolean;
+      TempSalesCondLinePrice@5048756 : TEMPORARY Record 5048871;
+      TempSalesCondLineLineDisc@5048757 : TEMPORARY Record 5048871;
+      TempSalesPriceDiscCalcLine0@5048758 : TEMPORARY Record 5048872;
+      SalesLib@5048754 : Codeunit 5048873;
+      SalesPriceLib@5048755 : Codeunit 5048879;
+      SalesPriceCalcLib@5048751 : Codeunit 5048878;
+      ServPriceCalcLib@5048753 : Codeunit 5048893;
+      DocLocationCode@5048752 : Code[10];
+      CalledRecursiveForItemPriceGr@5048760 : Boolean;
+      QtyItemPriceGrp@5048761 : Decimal;
+      QtyItemDiscGrp@5048762 : Decimal;
+      QtyItemPriceGrpIsSet@5048763 : Boolean;
+      QtyItemDiscGrpIsSet@5048764 : Boolean;
+      UseHierarchyLevel@5048765 : Boolean;
+      HierarchyLevel@5048766 : Integer;
+
+    [External]
+    PROCEDURE FindSalesLinePrice@2(SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37;CalledByFieldNo@1002 : Integer);
+    VAR
+      IsHandled@1003 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeFindSalesLinePrice(SalesLine,SalesHeader,CalledByFieldNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH SalesLine DO BEGIN
+        SetCurrency(
+          SalesHeader."Currency Code",SalesHeader."Currency Factor",SalesHeaderExchDate(SalesHeader));
+        SetVAT(SalesHeader."Prices Including VAT","VAT %","VAT Calculation Type","VAT Bus. Posting Group");
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+        SetLineDisc("Line Discount %","Allow Line Disc.","Allow Invoice Disc.");
+
+        TESTFIELD("Qty. per Unit of Measure");
+        IF PricesInCurrency THEN
+          SalesHeader.TESTFIELD("Currency Factor");
+
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              Item.GET("No.");
+              SalesLinePriceExists(SalesHeader,SalesLine,FALSE);
+              // Start kfw025.wme
+              QtyItemPriceGrp := SalesPriceCalcLib.GetTotalItemPriceGrpQty(SalesHeader,SalesLine);
+              QtyItemPriceGrpIsSet := TRUE;
+              // Stop kfw025.wme
+
+              // Start KFW17.tm
+              // CalcBestUnitPrice(TempSalesPrice);
+              CalcBestUnitPrice(TempSalesPrice,SalesHeader."Do not Find Best Price");
+              // Stop KFW17.tm
+              OnAfterFindSalesLineItemPrice(SalesLine,TempSalesPrice,FoundSalesPrice);
+              IF FoundSalesPrice OR
+                 NOT ((CalledByFieldNo = FIELDNO(Quantity)) OR
+                      (CalledByFieldNo = FIELDNO("Variant Code")))
+              THEN BEGIN
+                "Allow Line Disc." := TempSalesPrice."Allow Line Disc.";
+                "Allow Invoice Disc." := TempSalesPrice."Allow Invoice Disc.";
+                "Unit Price" := TempSalesPrice."Unit Price";
+
+                // Start kfw01.MS + kfw02.MS + KFW026.DM + kfw025.wme
+                SalesLib.CopyPriceUnitFromSalesPriceToSalesLine(TempSalesPrice,SalesLine);
+                SalesLib.SetSalesLinePriceOriginFromSalesPrice(SalesLine,TempSalesPrice);
+                // Stop kfw01.MS + kfw02.MS + KFW026.DM + kfw025.wme
+
+                // start kfw04.MS + KFW08.MS + KFW026.DM
+                SalesPriceLib.TransferSalesCondLinesToT37(
+                  SalesLine,
+                  TempSalesCondLinePrice,
+                  TempSalesPrice."Sales Condition No.",TempSalesPrice."Reference No.",
+                  0); // 0: salesPriceDiscLine."Line Type"::Price
+                SalesPriceLib.GetTempSalesPriceDiscCalcLine0(
+                  TempSalesPriceDiscCalcLine0,
+                  0); // 0: salesPriceDiscLine."Line Type"::Price
+                // stop kfw04.MS + KFW08.MS + KFW026.DM
+
+              END;
+              IF NOT "Allow Line Disc." THEN
+                "Line Discount %" := 0;
+
+              // Start kfw025.wme
+              QtyItemPriceGrp := 0;
+              QtyItemPriceGrpIsSet := FALSE;
+              // Stop kfw025.wme
+            END;
+          Type::Resource:
+            BEGIN
+
+              // start KFW026.DM
+              // SetResPrice("No.","Work Type Code","Currency Code");
+              SetResPrice("No.","Work Type Code","Currency Code","Sell-to Customer No.",SalesHeader."Posting Date",(NOT SalesHeader."Do not Find Best Price"));
+              // start psa05.mr
+              ResPrice.Type := ResPrice.Type::Resource;
+              // stop psa05.mr
+              // start psa24.mr
+              IF SalesHeader."Order Date" <> 0D THEN
+                ResPrice."Starting Date" := SalesHeader."Order Date"
+              ELSE
+                ResPrice."Starting Date" := SalesHeader."Posting Date";
+              // stop psa24.mr
+              // ResFindUnitPrice.SetFindBestPrice(NOT SalesHeader."Do not Find Best Price");
+              // stop KFW026.DM
+              CODEUNIT.RUN(CODEUNIT::"Resource-Find Price",ResPrice);
+              OnAfterFindSalesLineResPrice(SalesLine,ResPrice);
+              ConvertPriceToVAT(FALSE,'','',ResPrice."Unit Price");
+              ConvertPriceLCYToFCY(ResPrice."Currency Code",ResPrice."Unit Price");
+              "Unit Price" := ResPrice."Unit Price" * "Qty. per Unit of Measure";
+            END;
+        END;
+        OnAfterFindSalesLinePrice(SalesLine,SalesHeader,TempSalesPrice,ResPrice,CalledByFieldNo);
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindItemJnlLinePrice@3(VAR ItemJnlLine@1000 : Record 83;CalledByFieldNo@1001 : Integer);
+    VAR
+      IsHandled@1002 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeFindItemJnlLinePrice(ItemJnlLine,CalledByFieldNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH ItemJnlLine DO BEGIN
+        SetCurrency('',0,0D);
+        SetVAT(FALSE,0,0,'');
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+
+        // Start kfw025.wme
+        // Location code is necessary for calculating condition lines in function FindSalesPrice
+        SetDocLocationCode("Location Code");
+        // Stop kfw025.wme
+
+        TESTFIELD("Qty. per Unit of Measure");
+        Item.GET("Item No.");
+
+        FindSalesPrice(
+          TempSalesPrice,'','','','',"Item No.","Variant Code",
+          "Unit of Measure Code",'',"Posting Date",FALSE,
+
+          // Start kfw03.MS + kfw04.MS + KFW18.tm + kfw025.wme
+          '', // Responsibility Center
+          TempSalesCondLinePrice,'', // Sales Order Type
+          Item."Sales Price Group","Item Category Code");
+          // Stop kfw03.MS + kfw04.MS + KFW18.tm + kfw025.wme
+
+        // Start KFW17.tm
+        // CalcBestUnitPrice(TempSalesPrice);
+        CalcBestUnitPrice(TempSalesPrice,FALSE);
+        // Stop KFW17.tm
+
+        IF FoundSalesPrice OR
+           NOT ((CalledByFieldNo = FIELDNO(Quantity)) OR
+                (CalledByFieldNo = FIELDNO("Variant Code")))
+        THEN
+          VALIDATE("Unit Amount",TempSalesPrice."Unit Price");
+        OnAfterFindItemJnlLinePrice(ItemJnlLine,TempSalesPrice,CalledByFieldNo,FoundSalesPrice);
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindServLinePrice@10(ServHeader@1004 : Record 5900;VAR ServLine@1000 : Record 5902;CalledByFieldNo@1001 : Integer);
+    VAR
+      ServCost@1002 : Record 5905;
+      Res@1003 : Record 156;
+      IsHandled@1005 : Boolean;
+      _TRD_@5157102 : Integer;
+      ServiceMgtSetupLoc@5157103 : Record 5911;
+      CustomerLoc@5157104 : Record 18;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeFindServLinePrice(ServLine,ServHeader,CalledByFieldNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH ServLine DO BEGIN
+        ServHeader.GET("Document Type","Document No.");
+        IF Type <> Type::" " THEN BEGIN
+          SetCurrency(
+            ServHeader."Currency Code",ServHeader."Currency Factor",ServHeaderExchDate(ServHeader));
+          SetVAT(ServHeader."Prices Including VAT","VAT %","VAT Calculation Type","VAT Bus. Posting Group");
+          SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+          SetLineDisc("Line Discount %","Allow Line Disc.",FALSE);
+
+          TESTFIELD("Qty. per Unit of Measure");
+          IF PricesInCurrency THEN
+            ServHeader.TESTFIELD("Currency Factor");
+        END;
+
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              ServLinePriceExists(ServHeader,ServLine,FALSE);
+
+              // Start kfw025.wme
+              IF IsQtySummedOnPriceCalc THEN BEGIN
+                QtyItemPriceGrp := ServPriceCalcLib.GetTotalItemPriceGrpQty(ServHeader,ServLine);
+                QtyItemPriceGrpIsSet := TRUE;
+              END;
+              // Stop kfw025.wme
+
+              // Start KFW17.tm
+              // CalcBestUnitPrice(TempSalesPrice);
+              CalcBestUnitPrice(TempSalesPrice,ServHeader."Do not Find Best Price");
+              // Stop KFW17.tm
+
+              IF FoundSalesPrice OR
+                 NOT ((CalledByFieldNo = FIELDNO(Quantity)) OR
+                      (CalledByFieldNo = FIELDNO("Variant Code")))
+              THEN BEGIN
+                IF "Line Discount Type" = "Line Discount Type"::"Line Disc." THEN
+                  "Allow Line Disc." := TempSalesPrice."Allow Line Disc.";
+                "Unit Price" := TempSalesPrice."Unit Price";
+              END;
+              IF NOT "Allow Line Disc." AND ("Line Discount Type" = "Line Discount Type"::"Line Disc.") THEN
+                "Line Discount %" := 0;
+
+              // Start kfw025.wme
+              QtyItemPriceGrp := 0;
+              QtyItemPriceGrpIsSet := FALSE;
+              // Stop kfw025.wme
+            END;
+          Type::Resource:
+            BEGIN
+              // start KFW026.DM
+              // SetResPrice("No.","Work Type Code","Currency Code");
+              SetResPrice("No.","Work Type Code","Currency Code","Customer No.","Posting Date",NOT ServHeader."Do not Find Best Price");
+              // start psa05.mr
+              ResPrice.Type := ResPrice.Type::Resource;
+              // stop psa05.mr
+              // start psa24.mr
+              IF ServHeader."Order Date" <> 0D THEN
+                ResPrice."Starting Date" := ServHeader."Order Date"
+              ELSE
+                ResPrice."Starting Date" := ServHeader."Posting Date";
+              // stop psa24.mr
+              // ResFindUnitPrice.SetFindBestPrice(NOT ServHeader."Do not Find Best Price");
+              // stop KFW026.DM
+              CODEUNIT.RUN(CODEUNIT::"Resource-Find Price",ResPrice);
+              OnAfterFindServLineResPrice(ServLine,ResPrice);
+              ConvertPriceToVAT(FALSE,'','',ResPrice."Unit Price");
+              ResPrice."Unit Price" := ResPrice."Unit Price" * "Qty. per Unit of Measure";
+              ConvertPriceLCYToFCY(ResPrice."Currency Code",ResPrice."Unit Price");
+              IF (ResPrice."Unit Price" > ServHeader."Max. Labor Unit Price") AND
+                 (ServHeader."Max. Labor Unit Price" <> 0)
+              THEN BEGIN
+                Res.GET("No.");
+                "Unit Price" := ServHeader."Max. Labor Unit Price";
+                IF (HideResUnitPriceMessage = FALSE) AND
+                   (CalledByFieldNo <> FIELDNO(Quantity))
+                THEN
+                  MESSAGE(
+                    STRSUBSTNO(
+                      Text018,
+                      Res.TABLECAPTION,FIELDCAPTION("Unit Price"),
+                      ServHeader.FIELDCAPTION("Max. Labor Unit Price"),
+                      ServHeader."Max. Labor Unit Price"));
+                HideResUnitPriceMessage := TRUE;
+              END ELSE
+                "Unit Price" := ResPrice."Unit Price";
+            END;
+          Type::Cost:
+            BEGIN
+              ServCost.GET("No.");
+
+              ConvertPriceToVAT(FALSE,'','',ServCost."Default Unit Price");
+              ConvertPriceLCYToFCY('',ServCost."Default Unit Price");
+              "Unit Price" := ServCost."Default Unit Price";
+            END;
+        END;
+
+        // start KFW026.DM
+        ServiceMgtSetupLoc.GET;
+        IF ServiceMgtSetupLoc."Internal Orders" THEN BEGIN
+          IF CustomerLoc.GET(ServHeader."Customer No.") THEN BEGIN
+            IF CustomerLoc.Internal THEN BEGIN
+              "Unit Price" := 0;
+            END;
+          END;
+        END;
+        // stop KFW026.DM
+
+        OnAfterFindServLinePrice(ServLine,ServHeader,TempSalesPrice,ResPrice,ServCost,CalledByFieldNo);
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindSalesLineLineDisc@14(SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37);
+    VAR
+      IsHandled@1002 : Boolean;
+      _KFWLoc_@5048757 : Boolean;
+      TotalItemQtyLoc@5048755 : Decimal;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeFindSalesLineLineDisc(SalesLine,SalesHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH SalesLine DO BEGIN
+
+        // start kfw04.MS
+        // SetCurrency(SalesHeader."Currency Code",0,0D);
+        SetCurrency(SalesHeader."Currency Code",SalesHeader."Currency Factor",SalesHeaderExchDate(SalesHeader));
+        // stop kfw04.MS
+
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+
+        TESTFIELD("Qty. per Unit of Measure");
+
+        IsHandled := FALSE;
+        OnFindSalesLineLineDiscOnBeforeCalcLineDisc(SalesHeader,SalesLine,TempSalesLineDisc,Qty,QtyPerUOM,IsHandled);
+        IF NOT IsHandled THEN
+        IF Type = Type::Item THEN BEGIN
+          SalesLineLineDiscExists(SalesHeader,SalesLine,FALSE);
+
+          // Start kfw025.wme
+          TotalItemQtyLoc := SalesPriceCalcLib.GetTotalItemQty(SalesHeader,SalesLine);
+          SetUoM(ABS(TotalItemQtyLoc),"Qty. per Unit of Measure");
+          QtyItemDiscGrp := SalesPriceCalcLib.GetTotalItemDiscGrpQty(SalesHeader,SalesLine);
+          QtyItemDiscGrpIsSet := TRUE;
+          // Stop kfw025.wme
+
+          // Start KFW17.tm
+          // CalcBestLineDisc(TempSalesLineDisc);
+          CalcBestLineDisc(TempSalesLineDisc,SalesHeader."Do not Find Best Price");
+          // Stop KFW17.tm
+
+          "Line Discount %" := TempSalesLineDisc."Line Discount %";
+
+          // start kfw07.MS + KFW026.DM
+          SalesLib.SetSalesLineLineDiscOriginFromSalesLineDisc(SalesLine,TempSalesLineDisc);
+          // stop kfw07.MS + KFW026.DM
+
+          // start kfw04.MS + kfw08.MS + KFW026.DM
+          SalesPriceLib.TransferSalesCondLinesToT37(
+            SalesLine,
+            TempSalesCondLineLineDisc,
+            TempSalesLineDisc."Sales Condition No.", TempSalesLineDisc."Reference No.",
+            1); // 1: salesPriceDiscLine."Line Type"::"Line Discount"
+          SalesPriceLib.GetTempSalesPriceDiscCalcLine0(
+            TempSalesPriceDiscCalcLine0,
+            1); // 1: salesPriceDiscLine."Line Type"::"Line Discount"
+          // stop kfw04.MS + KFW08.MS + KFW026.DM
+
+          // Start kfw025.wme
+          QtyItemDiscGrp := 0;
+          QtyItemDiscGrpIsSet := FALSE;
+          // Stop kfw025.wme
+        END;
+        OnAfterFindSalesLineLineDisc(SalesLine,SalesHeader,TempSalesLineDisc);
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindServLineDisc@24(ServHeader@1001 : Record 5900;VAR ServLine@1000 : Record 5902);
+    VAR
+      IsHandled@1002 : Boolean;
+      _KFWLoc_@5048750 : Boolean;
+      TotalItemQtyLoc@5048751 : Decimal;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeFindServLineDisc(ServHeader,ServLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH ServLine DO BEGIN
+
+        // start kfw04.MS
+        // SetCurrency(ServHeader."Currency Code",0,0D);
+        SetCurrency(ServHeader."Currency Code",ServHeader."Currency Factor",ServHeaderExchDate(ServHeader));
+        // stop kfw04.MS
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+
+        TESTFIELD("Qty. per Unit of Measure");
+
+        IF Type = Type::Item THEN BEGIN
+          Item.GET("No.");
+          FindSalesLineDisc(
+            TempSalesLineDisc,"Bill-to Customer No.",ServHeader."Contact No.",
+
+            // Start kfw025.wme
+            // "Customer Disc. Group",'',"No.",Item."Item Disc. Group","Variant Code",
+            "Customer Disc. Group",'',"No.","Item Disc. Group","Variant Code",
+            // Stop kfw025.wme
+
+            "Unit of Measure Code",ServHeader."Currency Code",ServHeader."Order Date",FALSE
+
+            // start kfw03.MS + kfw04.MS + kfw028.dm
+            , "Responsibility Center",
+            TempSalesCondLineLineDisc,
+            ServLine."Unit Price"
+            // stop kfw03.MS + kfw04.MS + kfw028.dm
+
+            // Start KFW18.tm
+            ,'' // Sales Order Type
+            // Stop KFW18.tm
+
+            );
+
+          // Start kfw025.wme + kfw028.dm
+          IF IsQtySummedOnPriceCalc THEN BEGIN
+            TotalItemQtyLoc := ServPriceCalcLib.GetTotalItemQty(ServHeader,ServLine);
+            SetUoM(ABS(TotalItemQtyLoc),"Qty. per Unit of Measure");
+            QtyItemDiscGrp := ServPriceCalcLib.GetTotalItemDiscGrpQty(ServHeader,ServLine);
+            QtyItemDiscGrpIsSet := TRUE;
+          END;
+          // Stop kfw025.wme + kfw028.dm
+
+          // Start KFW17.tm
+          // CalcBestLineDisc(TempSalesLineDisc);
+          CalcBestLineDisc(TempSalesLineDisc,ServHeader."Do not Find Best Price");
+          // Stop KFW17.tm
+
+          "Line Discount %" := TempSalesLineDisc."Line Discount %";
+
+          // Start kfw025.wme
+          QtyItemDiscGrp := 0;
+          QtyItemDiscGrpIsSet := FALSE;
+          // Stop kfw025.wme
+        END;
+        IF Type IN [Type::Resource,Type::Cost,Type::"G/L Account"] THEN BEGIN
+          "Line Discount %" := 0;
+          "Line Discount Amount" :=
+            ROUND(
+              ROUND(CalcChargeableQty * "Unit Price",Currency."Amount Rounding Precision") *
+              "Line Discount %" / 100,Currency."Amount Rounding Precision");
+          "Inv. Discount Amount" := 0;
+          "Inv. Disc. Amount to Invoice" := 0;
+        END;
+        OnAfterFindServLineDisc(ServLine,ServHeader,TempSalesLineDisc);
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindStdItemJnlLinePrice@36(VAR StdItemJnlLine@1000 : Record 753;CalledByFieldNo@1001 : Integer);
+    VAR
+      IsHandled@1002 : Boolean;
+    BEGIN
+      IsHandled := TRUE;
+      OnBeforeFindStdItemJnlLinePrice(StdItemJnlLine,CalledByFieldNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH StdItemJnlLine DO BEGIN
+        SetCurrency('',0,0D);
+        SetVAT(FALSE,0,0,'');
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+
+        // Start kfw025.wme
+        // Location code is necessary for calculating condition lines in function FindSalesPrice
+        SetDocLocationCode("Location Code");
+        // Stop kfw025.wme
+
+        TESTFIELD("Qty. per Unit of Measure");
+        Item.GET("Item No.");
+
+        FindSalesPrice(
+          TempSalesPrice,'','','','',"Item No.","Variant Code",
+          "Unit of Measure Code",'',WORKDATE,FALSE,
+
+          // Start kfw03.MS + kfw04.MS + KFW18.tm + kfw025.wme
+          '', // Responsibility Center
+          TempSalesCondLinePrice,'', // Sales Order Type
+          Item."Sales Price Group","Item Category Code");
+          // Stop kfw03.MS + kfw04.MS + KFW18.tm + kfw025.wme
+
+        // Start KFW17.tm
+        // CalcBestUnitPrice(TempSalesPrice);
+        CalcBestUnitPrice(TempSalesPrice,FALSE);
+        // Stop KFW17.tm
+
+        IF FoundSalesPrice OR
+           NOT ((CalledByFieldNo = FIELDNO(Quantity)) OR
+                (CalledByFieldNo = FIELDNO("Variant Code")))
+        THEN
+          VALIDATE("Unit Amount",TempSalesPrice."Unit Price");
+        OnAfterFindStdItemJnlLinePrice(StdItemJnlLine,TempSalesPrice,CalledByFieldNo);
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindAnalysisReportPrice@30(ItemNo@1000 : Code[20];Date@1001 : Date) : Decimal;
+    VAR
+      UnitPrice@1002 : Decimal;
+      IsHandled@1003 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeFindAnalysisReportPrice(ItemNo,Date,UnitPrice,IsHandled);
+      IF IsHandled THEN
+        EXIT(UnitPrice);
+
+      SetCurrency('',0,0D);
+      SetVAT(FALSE,0,0,'');
+      SetUoM(0,1);
+
+      // Start kfw025.wme
+      SetDocLocationCode('');
+      // Stop kfw025.wme
+
+      Item.GET(ItemNo);
+
+      FindSalesPrice(TempSalesPrice,'','','','',ItemNo,'','','',Date,FALSE,
+
+      // Start kfw03.MS + kfw04.MS + KFW18.tm + kfw025.wme
+      '', // Responsibility Center
+      TempSalesCondLinePrice,'', // Sales Order Type
+      Item."Sales Price Group",Item."Item Category Code");
+      // stop kfw03.MS + kfw04.MS + KFW18.tm + kfw025.wme
+
+      // Start KFW17.tm
+      // CalcBestUnitPrice(TempSalesPrice);
+      CalcBestUnitPrice(TempSalesPrice,FALSE);
+      // Stop KFW17.tm
+
+      IF FoundSalesPrice THEN
+        EXIT(TempSalesPrice."Unit Price");
+      EXIT(Item."Unit Price");
+    END;
+
+    [External]
+    PROCEDURE CalcBestUnitPrice@1(VAR SalesPrice@1000 : Record 7002;DoNotFindBestPricePar@5048750 : Boolean);
+    VAR
+      BestSalesPrice@1002 : Record 7002;
+      _KFWLoc_@5048751 : Integer;
+      BestPriceSetLoc@5048752 : Boolean;
+      MinQtyOKLoc@5048753 : Boolean;
+      BestSalesPriceFound@1001 : Boolean;
+    BEGIN
+      OnBeforeCalcBestUnitPrice(SalesPrice);
+
+      WITH SalesPrice DO BEGIN
+        FoundSalesPrice := FINDSET;
+
+        // start kfw12.SHI
+        BestPriceSetLoc := FALSE;
+        // stop kfw12.SHI
+
+        IF FoundSalesPrice THEN
+          REPEAT
+            // Start KFW026.DM + kfw025.wme
+            // IF IsInMinQty("Unit of Measure Code","Minimum Quantity") THEN BEGIN
+            IF (Type = Type::"Item Price Group") AND QtyItemPriceGrpIsSet THEN BEGIN
+              // Price is for item price group and total quantity of item price group is set
+              MinQtyOKLoc := IsInPriceGrpMinQty("Unit of Measure Code","Minimum Quantity");
+            END ELSE BEGIN
+              MinQtyOKLoc := IsInMinQty("Unit of Measure Code","Minimum Quantity");
+            END;
+            IF MinQtyOKLoc THEN BEGIN
+            // Stop KFW026.DM + kfw025.wme
+
+              ConvertPriceToVAT(
+                "Price Includes VAT",Item."VAT Prod. Posting Group",
+                "VAT Bus. Posting Gr. (Price)","Unit Price");
+              ConvertPriceToUoM("Unit of Measure Code","Unit Price");
+              ConvertPriceLCYToFCY("Currency Code","Unit Price");
+
+              // start kfw04.MS
+              IF "Sales Condition No." <> '' THEN BEGIN
+                "Unit Price" := "Unit Price (Calc.)";
+              END;
+              // stop kfw04.MS
+
+              CASE TRUE OF
+
+                // start kfw12.SHI + KFW13.MS + KFW17.tm + KFW19.wme + KFW026.DM + kfw025.wme
+                // First price
+                (NOT BestPriceSetLoc):
+                  BEGIN
+                    BestSalesPrice := SalesPrice;
+                    BestPriceSetLoc := TRUE;
+                    // Start ZPE001.stw
+                    BestSalesPriceFound := TRUE;
+                    // Stop ZPE001.stw
+                  END;
+                // Do not find best price
+                DoNotFindBestPricePar:
+                  BEGIN
+                    ReplacePriceIfMoreSpecific(SalesPrice,BestSalesPrice);
+                    // Start ZPE001.stw
+                    BestSalesPriceFound := TRUE;
+                    // Stop ZPE001.stw
+                  END;
+                // Find best price
+                // Stop kfw12.SHI + KFW13.MS + KFW17.tm + KFW19.wme + KFW026.DM + kfw025.wme
+
+                ((BestSalesPrice."Currency Code" = '') AND ("Currency Code" <> '')) OR
+                ((BestSalesPrice."Variant Code" = '') AND ("Variant Code" <> '')):
+                  BEGIN
+                    BestSalesPrice := SalesPrice;
+                    BestSalesPriceFound := TRUE;
+                  END;
+                ((BestSalesPrice."Currency Code" = '') OR ("Currency Code" <> '')) AND
+                ((BestSalesPrice."Variant Code" = '') OR ("Variant Code" <> '')):
+                  IF (BestSalesPrice."Unit Price" = 0) OR
+                     (CalcLineAmount(BestSalesPrice) > CalcLineAmount(SalesPrice))
+                  THEN BEGIN
+                    BestSalesPrice := SalesPrice;
+                    BestSalesPriceFound := TRUE;
+                  END;
+              END;
+            END;
+          UNTIL NEXT = 0;
+      END;
+
+      OnAfterCalcBestUnitPrice(SalesPrice);
+
+      // No price found in agreement
+      IF NOT BestSalesPriceFound THEN BEGIN
+        ConvertPriceToVAT(
+          Item."Price Includes VAT",Item."VAT Prod. Posting Group",
+          Item."VAT Bus. Posting Gr. (Price)",Item."Unit Price");
+        ConvertPriceToUoM('',Item."Unit Price");
+        ConvertPriceLCYToFCY('',Item."Unit Price");
+
+        CLEAR(BestSalesPrice);
+        BestSalesPrice."Unit Price" := Item."Unit Price";
+        BestSalesPrice."Allow Line Disc." := AllowLineDisc;
+        BestSalesPrice."Allow Invoice Disc." := AllowInvDisc;
+
+        // start kfw02.MS
+        BestSalesPrice."Price Descended From Item" := TRUE;
+        // stop KFW02.MS
+
+        OnAfterCalcBestUnitPriceAsItemUnitPrice(BestSalesPrice,Item);
+      END;
+
+      SalesPrice := BestSalesPrice;
+    END;
+
+    [External]
+    PROCEDURE CalcBestLineDisc@11(VAR SalesLineDisc@1000 : Record 7004;DoNotFindBestPricePar@5048750 : Boolean);
+    VAR
+      BestSalesLineDisc@1002 : Record 7004;
+      _KFWLoc_@5048751 : Boolean;
+      BestLineDiscSetLoc@5048752 : Boolean;
+      MinQtyOKLoc@5048753 : Boolean;
+    BEGIN
+      WITH SalesLineDisc DO BEGIN
+
+        // start kfw12.SHI
+        BestLineDiscSetLoc := FALSE;
+        // stop kfw12.SHI
+
+        // Start kfw027.wme
+        BestSalesLineDisc."Discount Descended From Item" := TRUE;
+        // Stop kfw027.wme
+
+        IF FINDSET THEN
+          REPEAT
+
+            // Start KFW026.DM + kfw025.wme
+            // IF IsInMinQty("Unit of Measure Code","Minimum Quantity") THEN
+            IF (Type = Type::"Item Disc. Group") AND QtyItemDiscGrpIsSet THEN BEGIN
+              // Line discount is for item disc. group and total quantity of item disc. group is set
+              MinQtyOKLoc := IsInDiscGrpMinQty("Unit of Measure Code","Minimum Quantity");
+            END ELSE BEGIN
+              MinQtyOKLoc := IsInMinQty("Unit of Measure Code","Minimum Quantity");
+            END;
+            IF MinQtyOKLoc THEN BEGIN
+            // Stop KFW026.DM + kfw025.wme
+
+              // start kfw04.MS
+              IF "Sales Condition No." <> '' THEN BEGIN
+                "Line Discount %" := "Line Discount % (Calc.)";
+              END;
+              // stop kfw04.MS
+
+              CASE TRUE OF
+
+                // start kfw12.SHI + KFW17.tm + KFW19.wme + KFW026.DM + kfw025.wme
+                // First line discount
+                (NOT BestLineDiscSetLoc):
+                  BEGIN
+                    BestSalesLineDisc := SalesLineDisc;
+                    BestLineDiscSetLoc := TRUE;
+                  END;
+                // Do not find best discount
+                DoNotFindBestPricePar:
+                  BEGIN
+                    ReplaceLineDiscIfMoreSpecific(SalesLineDisc,BestSalesLineDisc);
+                  END;
+                // Find best discount
+                // Stop kfw12.SHI + KFW17.tm + KFW19.wme + KFW026.DM + kfw025.wme
+
+                ((BestSalesLineDisc."Currency Code" = '') AND ("Currency Code" <> '')) OR
+                ((BestSalesLineDisc."Variant Code" = '') AND ("Variant Code" <> '')):
+                  BestSalesLineDisc := SalesLineDisc;
+                ((BestSalesLineDisc."Currency Code" = '') OR ("Currency Code" <> '')) AND
+                ((BestSalesLineDisc."Variant Code" = '') OR ("Variant Code" <> '')):
+                  IF BestSalesLineDisc."Line Discount %" < "Line Discount %" THEN
+                    BestSalesLineDisc := SalesLineDisc;
+              END;
+
+            // Start KFW026.DM
+            END;
+            // Stop KFW026.DM
+
+          UNTIL NEXT = 0;
+      END;
+
+      // Start kfw07.MS + kfw027.wme
+      // CODE DELETED
+      // Stop kfw07.MS + kfw027.wme
+
+      SalesLineDisc := BestSalesLineDisc;
+    END;
+
+    [External]
+    PROCEDURE FindSalesPrice@16(VAR ToSalesPrice@1003 : Record 7002;CustNo@1000 : Code[20];ContNo@1006 : Code[20];CustPriceGrCode@1001 : Code[10];CampaignNo@1007 : Code[20];ItemNo@1012 : Code[20];VariantCode@1011 : Code[10];UOM@1010 : Code[10];CurrencyCode@1009 : Code[10];StartingDate@1008 : Date;ShowAll@1004 : Boolean;respCenterCodePar@5048755 : Code[10];VAR toSalesCondLineVar@5048757 : Record 5048871;salesOrderTypeCodePar@5048750 : Code[10];ItemPriceGrCodePar@5048751 : Code[10];ItemCategoryCodePar@5048752 : Code[20]);
+    VAR
+      FromSalesPrice@1002 : Record 7002;
+      TempTargetCampaignGr@1005 : TEMPORARY Record 7030;
+    BEGIN
+      // Note: Parameter list of this function enlarged
+      //   KFW03.MS    new parameter: respCenterCodePar
+      //   KFW04.MS    new parameter: toSalesCondLineVar
+      //   KFW18.tm    new parameter: salesOrderTypeCodePar
+      //   kfw025.wme  new parameter: ItemPriceGrCodePar
+      //   kfw025.wme  new parameter: ItemCategoryCodePar
+
+      IF NOT ToSalesPrice.ISTEMPORARY THEN
+        ERROR(TempTableErr);
+
+      ToSalesPrice.RESET;
+
+      // start KFW14.MS + ZPE005.tme
+      IF (NOT ToSalesPrice.ISEMPTY) AND (NOT CalledRecursiveForItemPriceGr) THEN
+      // stop KFW14.MS + ZPE005.tme
+        ToSalesPrice.DELETEALL;
+
+      OnBeforeFindSalesPrice(
+        ToSalesPrice,FromSalesPrice,QtyPerUOM,Qty,CustNo,ContNo,CustPriceGrCode,CampaignNo,
+        ItemNo,VariantCode,UOM,CurrencyCode,StartingDate,ShowAll);
+
+      WITH FromSalesPrice DO BEGIN
+        SETRANGE("Item No.",ItemNo);
+        SETFILTER("Variant Code",'%1|%2',VariantCode,'');
+        SETFILTER("Ending Date",'%1|>=%2',0D,StartingDate);
+        IF NOT ShowAll THEN BEGIN
+          SETFILTER("Currency Code",'%1|%2',CurrencyCode,'');
+          IF UOM <> '' THEN
+            SETFILTER("Unit of Measure Code",'%1|%2',UOM,'');
+          SETRANGE("Starting Date",0D,StartingDate);
+        END;
+
+        // Start KFW03.MS
+        SETFILTER("Responsibility Center", '%1|%2', respCenterCodePar, '');
+        // Stop KFW03.MS
+
+        // Start KFW18.tm
+        SETFILTER("Sales Order Type", '%1|%2', salesOrderTypeCodePar, '');
+        // Stop KFW18.tm
+
+        // start KFW10.MS + kfw025.wme
+        IF CalledRecursiveForItemPriceGr THEN BEGIN
+          // Function has been called again (recursively) to add the sales prices
+          // of the item price group to the temporary table ToSalesPrice (see below)
+          SETRANGE("Item No.");
+          SETRANGE("Variant Code");
+          SETRANGE(Type,Type::"Item Price Group");
+          SETRANGE(Code,ItemPriceGrCodePar);
+        END;
+        // stop KFW10.MS + kfw025.wme
+
+        // start KFW10.MS
+        IF NOT CalledRecursiveForItemPriceGr THEN BEGIN // only delete temp. variables, if fct. was not called recursively
+        // stop KFW10.MS
+
+          // start kfw04.MS + KFW14.MS
+          toSalesCondLineVar.RESET;
+          IF NOT toSalesCondLineVar.ISEMPTY THEN
+            toSalesCondLineVar.DELETEALL;
+          // stop kfw04.MS + KFW14.MS
+
+        // start KFW10.MS
+        END;
+        // stop KFW10.MS
+
+        SETRANGE("Sales Type","Sales Type"::"All Customers");
+        SETRANGE("Sales Code");
+
+        // start KFW04.MS + KFW10.MS + kfw025.wme
+        // CopySalesPriceToSalesPrice(FromSalesPrice,ToSalesPrice);
+        CopySalesPriceToSalesPrice(
+          FromSalesPrice,ToSalesPrice,
+          UOM,
+          ItemNo,VariantCode,
+          toSalesCondLineVar);
+        // stop kfw04.MS + KFW10.MS + kfw025.wme
+
+        IF CustNo <> '' THEN BEGIN
+          SETRANGE("Sales Type","Sales Type"::Customer);
+          SETRANGE("Sales Code",CustNo);
+
+          // start kfw04.MS + KFW10.MS + kfw025.wme
+          // CopySalesPriceToSalesPrice(FromSalesPrice,ToSalesPrice);
+          CopySalesPriceToSalesPrice(
+            FromSalesPrice,ToSalesPrice,
+             UOM,
+             ItemNo,VariantCode,
+             toSalesCondLineVar);
+          // stop kfw04.MS + kfw10.MS + kfw025.wme
+
+          // Start kfw03.MS + kfw04.ms + KFW10.MS + kfw025.wme + KFW026.DM
+          SalesPriceLib.AddSalesPricesHierachCU7000(
+            FromSalesPrice,ToSalesPrice,toSalesCondLineVar,
+            CustNo,
+            Currency,CurrencyFactor,ExchRateDate,
+            UOM,QtyPerUOM,Qty,
+            ItemNo,ItemCategoryCodePar,VariantCode,
+            DocLocationCode);
+          // Stop kfw03.MS + kfw04.ms + KFW10.MS + kfw025.wme + KFW026.DM
+
+        END;
+
+        IF CustPriceGrCode <> '' THEN BEGIN
+          SETRANGE("Sales Type","Sales Type"::"Customer Price Group");
+          SETRANGE("Sales Code",CustPriceGrCode);
+
+          // start kfw04.MS + kfw10.MS + kfw025.wme
+          // CopySalesPriceToSalesPrice(FromSalesPrice,ToSalesPrice);
+          CopySalesPriceToSalesPrice(
+            FromSalesPrice,ToSalesPrice,
+            UOM,
+            ItemNo,VariantCode,
+            toSalesCondLineVar);
+          // stop kfw04.MS + kfw10.MS + kfw025.wme
+
+        END;
+
+        IF NOT ((CustNo = '') AND (ContNo = '') AND (CampaignNo = '')) THEN BEGIN
+          SETRANGE("Sales Type","Sales Type"::Campaign);
+          IF ActivatedCampaignExists(TempTargetCampaignGr,CustNo,ContNo,CampaignNo) THEN
+            REPEAT
+              SETRANGE("Sales Code",TempTargetCampaignGr."Campaign No.");
+
+              // start kfw04.MS + kfw10.MS + kfw025.wme
+              // CopySalesPriceToSalesPrice(FromSalesPrice,ToSalesPrice);
+              CopySalesPriceToSalesPrice(
+                FromSalesPrice,ToSalesPrice,
+                UOM,
+                ItemNo,VariantCode,
+                toSalesCondLineVar);
+              // stop kfw04.MS + kfw10.MS + kfw025.wme
+
+            UNTIL TempTargetCampaignGr.NEXT = 0;
+        END;
+      END;
+
+      // Start KFW10.MS + kfw11.MS + KFW18.tm + kfw025.wme
+      IF NOT CalledRecursiveForItemPriceGr THEN BEGIN
+        IF ItemPriceGrCodePar <> '' THEN BEGIN
+          // Call the same function recursively once again with the same parameters to add the
+          // sales prices of the item price group to the temporary table ToSalesPrice (see also top)
+          CalledRecursiveForItemPriceGr := TRUE;
+          FindSalesPrice(
+            ToSalesPrice,
+            CustNo,ContNo,CustPriceGrCode,CampaignNo,ItemNo,VariantCode,UOM,CurrencyCode,StartingDate,ShowAll,
+            respCenterCodePar,toSalesCondLineVar,salesOrderTypeCodePar,
+            ItemPriceGrCodePar,ItemCategoryCodePar);
+          CalledRecursiveForItemPriceGr := FALSE;
+        END;
+      END;
+      // Stop KFW10.MS + kfw11.MS + KFW18.tm + kfw025.wme
+
+      OnAfterFindSalesPrice(
+        ToSalesPrice,FromSalesPrice,QtyPerUOM,Qty,CustNo,ContNo,CustPriceGrCode,CampaignNo,
+        ItemNo,VariantCode,UOM,CurrencyCode,StartingDate,ShowAll);
+    END;
+
+    [External]
+    PROCEDURE FindSalesLineDisc@12(VAR ToSalesLineDisc@1006 : Record 7004;CustNo@1003 : Code[20];ContNo@1001 : Code[20];CustDiscGrCode@1002 : Code[20];CampaignNo@1010 : Code[20];ItemNo@1004 : Code[20];ItemDiscGrCode@1005 : Code[20];VariantCode@1014 : Code[10];UOM@1013 : Code[10];CurrencyCode@1012 : Code[10];StartingDate@1011 : Date;ShowAll@1000 : Boolean;respCenterCodePar@5048755 : Code[10];VAR toSalesCondLineVar@5048758 : Record 5048871;initialPricePar@5048759 : Decimal;salesOrderTypeCodePar@5157102 : Code[10]);
+    VAR
+      FromSalesLineDisc@1007 : Record 7004;
+      TempCampaignTargetGr@1009 : TEMPORARY Record 7030;
+      InclCampaigns@1008 : Boolean;
+    BEGIN
+      // Note :      parameter list of this function enlarged
+      //   KFW03.MS  added new parameter: respCenterCodePar
+      //   KFW04.MS  added new parameter: toSalesCondLineVar, initialPricePar
+      //   KFW18.tm  added new parameter: salesOrderTypeCodePar
+
+      OnBeforeFindSalesLineDisc(
+        ToSalesLineDisc,CustNo,ContNo,CustDiscGrCode,CampaignNo,ItemNo,ItemDiscGrCode,VariantCode,UOM,
+        CurrencyCode,StartingDate,ShowAll);
+
+      WITH FromSalesLineDisc DO BEGIN
+        SETFILTER("Ending Date",'%1|>=%2',0D,StartingDate);
+        SETFILTER("Variant Code",'%1|%2',VariantCode,'');
+        OnFindSalesLineDiscOnAfterSetFilters(FromSalesLineDisc);
+        IF NOT ShowAll THEN BEGIN
+          SETRANGE("Starting Date",0D,StartingDate);
+          SETFILTER("Currency Code",'%1|%2',CurrencyCode,'');
+          IF UOM <> '' THEN
+            SETFILTER("Unit of Measure Code",'%1|%2',UOM,'');
+        END;
+
+        // Start KFW03.MS
+        SETFILTER("Responsibility Center", '%1|%2', respCenterCodePar, '');
+        // Stop KFW03.MS
+
+        // Start KFW18.tm + kfw021.dde + kfw023.wme
+        SETFILTER("Sales Order Type",'%1|%2',salesOrderTypeCodePar,'');
+        // Stop KFW18.tm + kfw021.dde + kfw023.wme
+
+        ToSalesLineDisc.RESET;
+
+        // start KFW14.MS
+        IF NOT ToSalesLineDisc.ISEMPTY THEN
+        // stop KFW14.MS
+
+          ToSalesLineDisc.DELETEALL;
+
+        // start kfw04.MS + KFW14.MS
+        toSalesCondLineVar.RESET;
+        IF NOT toSalesCondLineVar.ISEMPTY THEN
+          toSalesCondLineVar.DELETEALL;
+        // stop kfw04.MS + KFW14.MS
+
+        FOR "Sales Type" := "Sales Type"::Customer TO "Sales Type"::Campaign DO
+          IF ("Sales Type" = "Sales Type"::"All Customers") OR
+             (("Sales Type" = "Sales Type"::Customer) AND (CustNo <> '')) OR
+             (("Sales Type" = "Sales Type"::"Customer Disc. Group") AND (CustDiscGrCode <> '')) OR
+             (("Sales Type" = "Sales Type"::Campaign) AND
+              NOT ((CustNo = '') AND (ContNo = '') AND (CampaignNo = '')))
+          THEN BEGIN
+            InclCampaigns := FALSE;
+
+            SETRANGE("Sales Type","Sales Type");
+            CASE "Sales Type" OF
+              "Sales Type"::"All Customers":
+                SETRANGE("Sales Code");
+              "Sales Type"::Customer:
+                SETRANGE("Sales Code",CustNo);
+              "Sales Type"::"Customer Disc. Group":
+                SETRANGE("Sales Code",CustDiscGrCode);
+              "Sales Type"::Campaign:
+                BEGIN
+                  InclCampaigns := ActivatedCampaignExists(TempCampaignTargetGr,CustNo,ContNo,CampaignNo);
+                  SETRANGE("Sales Code",TempCampaignTargetGr."Campaign No.");
+                END;
+            END;
+
+            REPEAT
+              SETRANGE(Type,Type::Item);
+              SETRANGE(Code,ItemNo);
+
+              // start kfw04.MS
+              // CopySalesDiscToSalesDisc(FromSalesLineDisc,ToSalesLineDisc);
+              CopySalesDiscToSalesDisc(
+                FromSalesLineDisc,ToSalesLineDisc,
+                UOM,
+                ItemNo,
+                initialPricePar,
+                toSalesCondLineVar);
+              // stop kfw04.MS
+
+              // start kfw03.MS + kfw04.MS + KFW026.DM
+              IF "Sales Type" = "Sales Type"::Customer THEN BEGIN
+                SalesPriceLib.AddSalesLineDiscHierachCU7000(
+                  FromSalesLineDisc, ToSalesLineDisc,
+                  toSalesCondLineVar,
+                  CustNo,
+                  Currency, CurrencyFactor, ExchRateDate,
+                  UOM, QtyPerUOM, Qty,
+                  ItemNo,
+                  initialPricePar);
+              END;
+              // stop kfw03.MS + kfw04.MS + KFW026.DM
+
+              IF ItemDiscGrCode <> '' THEN BEGIN
+                SETRANGE(Type,Type::"Item Disc. Group");
+                SETRANGE(Code,ItemDiscGrCode);
+
+                // start KFW04.MS
+                // CopySalesDiscToSalesDisc(FromSalesLineDisc,ToSalesLineDisc);
+                CopySalesDiscToSalesDisc(
+                  FromSalesLineDisc,ToSalesLineDisc,
+                  UOM,
+                  ItemNo,
+                  initialPricePar,
+                  toSalesCondLineVar);
+                // stop kfw04.MS
+
+                // start kfw03.MS + KFW04.MS + KFW026.DM
+                IF "Sales Type" = "Sales Type"::Customer THEN BEGIN
+                  SalesPriceLib.AddSalesLineDiscHierachCU7000(
+                    FromSalesLineDisc, ToSalesLineDisc,
+                    toSalesCondLineVar,
+                    CustNo,
+                    Currency, CurrencyFactor, ExchRateDate,
+                    UOM, QtyPerUOM, Qty,
+                    ItemNo,
+                    initialPricePar);
+                END;
+                // stop kfw03.MS + KFW04.MS + KFW026.DM
+              END;
+
+              IF InclCampaigns THEN BEGIN
+                InclCampaigns := TempCampaignTargetGr.NEXT <> 0;
+                SETRANGE("Sales Code",TempCampaignTargetGr."Campaign No.");
+              END;
+            UNTIL NOT InclCampaigns;
+          END;
+      END;
+
+      OnAfterFindSalesLineDisc(
+        ToSalesLineDisc,CustNo,ContNo,CustDiscGrCode,CampaignNo,ItemNo,ItemDiscGrCode,VariantCode,UOM,
+        CurrencyCode,StartingDate,ShowAll);
+    END;
+
+    [External]
+    PROCEDURE CopySalesPrice@32(VAR SalesPrice@1000 : Record 7002);
+    BEGIN
+      // start KFW14.MS
+      IF NOT SalesPrice.ISEMPTY THEN
+      // stop KFW14.MS
+        SalesPrice.DELETEALL;
+
+      // start kfw04.MS + KFW10.MS + kfw025.wme
+      // CopySalesPriceToSalesPrice(TempSalesPrice,SalesPrice);
+      CopySalesPriceToSalesPrice(
+        TempSalesPrice,SalesPrice,
+        '',
+        '',
+        '',
+        TempSalesCondLinePrice);
+      // stop kfw04.MS + KFW10.MS + kfw025.wme
+    END;
+
+    LOCAL PROCEDURE CopySalesPriceToSalesPrice@13(VAR FromSalesPrice@1000 : Record 7002;VAR ToSalesPrice@1001 : Record 7002;uOMCodePar@5048757 : Code[10];itemNoPar@5048755 : Code[20];VariantCodePar@5048750 : Code[10];VAR toSalesCondLineVar@5048761 : Record 5048871);
+    BEGIN
+      // Note : parameter list of this function enlarged
+      //   KFW04.MS    new parameter: toSalesCondLineVar
+      //                              uOMCodePar
+      //   KFW10.MS    new parameter: itemNoPar
+      //   kfw025.wme  new parameter: VariantCodePar
+
+      WITH ToSalesPrice DO BEGIN
+        IF FromSalesPrice.FINDSET THEN
+          REPEAT
+            // start kfw04.MS + KFW10.MS + kfw025.wme + KFW026.DM
+            SalesPriceLib.CopySalesCondLinesPriceCU7000(
+              FromSalesPrice,toSalesCondLineVar,
+              itemNoPar,VariantCodePar,DocLocationCode,
+              Currency,CurrencyFactor,ExchRateDate,
+              uOMCodePar,QtyPerUOM,Qty);
+            // stop kfw04.MS + KFW10.MS + kfw025.wme + KFW026.DM
+
+            // Start ZPE002.tme
+            IF FromSalesPrice."Unit Price" <> 0 THEN BEGIN
+            // Stop ZPE002.tme
+              ToSalesPrice := FromSalesPrice;
+              // start KFW026.DM
+              // INSERT;
+              SetPriceHierarchyLevel(ToSalesPrice);
+              IF INSERT THEN;
+              // stop KFW026.DM
+
+            // Start ZPE002.tme
+            END;
+            // Stop ZPE002.tme
+          UNTIL FromSalesPrice.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopySalesDiscToSalesDisc@17(VAR FromSalesLineDisc@1000 : Record 7004;VAR ToSalesLineDisc@1001 : Record 7004;uOMCodePar@5048758 : Code[10];itemNoPar@5048757 : Code[20];initialPricePar@5048756 : Decimal;VAR toSalesCondLineVar@5048755 : Record 5048871);
+    BEGIN
+      // Note :      parameter list of this function enlarged
+      //   KFW04.MS  added new parameter: itemNoPar, initialPricePar ..., toSalesCondLineVar
+
+      WITH ToSalesLineDisc DO BEGIN
+        IF FromSalesLineDisc.FINDSET THEN
+          REPEAT
+
+            // start kfw04.MS + kfw025.wme + KFW026.DM
+            SalesPriceLib.CopySalesCondLinesLDiscCU7000(
+              FromSalesLineDisc,toSalesCondLineVar,
+              itemNoPar,
+              initialPricePar,
+              Currency,CurrencyFactor,ExchRateDate,
+              uOMCodePar,QtyPerUOM);
+            // stop kfw04.MS + kfw025.wme + KFW026.DM
+
+            ToSalesLineDisc := FromSalesLineDisc;
+
+            // start kfw026.dm
+            SetLineDiscHierarchyLevel(ToSalesLineDisc);
+            // stop kfw026.dm
+
+            // start KFW03.MS
+            // INSERT; // The ToSalesLineDisc can be already inserted by another customer of the hierarchy
+            IF INSERT THEN;
+            // stop KFW03.MS
+
+          UNTIL FromSalesLineDisc.NEXT = 0;
+      END;
+    END;
+
+    [External]
+    PROCEDURE SetResPrice@28(Code2@1006 : Code[20];WorkTypeCode@1005 : Code[10];CurrencyCode@1003 : Code[10];SalesCodePar@5157103 : Code[20];StartingDatePar@5157104 : Date;SetBestPricePar@5157102 : Boolean);
+    BEGIN
+      WITH ResPrice DO BEGIN
+        INIT;
+        Code := Code2;
+        "Work Type Code" := WorkTypeCode;
+        "Currency Code" := CurrencyCode;
+
+        // start KFW026.DM
+        // added new parameters
+        "Sales Code" := SalesCodePar;
+        "Starting Date" := StartingDatePar;
+        // stop KFW026.DM
+
+        // start KFW026.DM
+        ResPrice.FindBestPriceSet := SetBestPricePar;
+        // stop KFW026.DM
+      END;
+    END;
+
+    LOCAL PROCEDURE SetCurrency@18(CurrencyCode2@1003 : Code[10];CurrencyFactor2@1001 : Decimal;ExchRateDate2@1002 : Date);
+    BEGIN
+      PricesInCurrency := CurrencyCode2 <> '';
+      IF PricesInCurrency THEN BEGIN
+        Currency.GET(CurrencyCode2);
+        Currency.TESTFIELD("Unit-Amount Rounding Precision");
+        CurrencyFactor := CurrencyFactor2;
+        ExchRateDate := ExchRateDate2;
+
+      // Start kfw025.wme
+      // END ELSE
+      //   GLSetup.GET;
+      END ELSE BEGIN
+        GLSetup.GET;
+        // Global variable Currency is transferred to SalesPriceLib
+        CLEAR(Currency);
+      END;
+      // Stop kfw025.wme
+    END;
+
+    LOCAL PROCEDURE SetVAT@22(PriceInclVAT2@1003 : Boolean;VATPerCent2@1002 : Decimal;VATCalcType2@1001 : Option;VATBusPostingGr2@1000 : Code[20]);
+    BEGIN
+      PricesInclVAT := PriceInclVAT2;
+      VATPerCent := VATPerCent2;
+      VATCalcType := VATCalcType2;
+      VATBusPostingGr := VATBusPostingGr2;
+    END;
+
+    LOCAL PROCEDURE SetUoM@23(Qty2@1000 : Decimal;QtyPerUoM2@1001 : Decimal);
+    BEGIN
+      Qty := Qty2;
+      QtyPerUOM := QtyPerUoM2;
+    END;
+
+    LOCAL PROCEDURE SetLineDisc@29(LineDiscPerCent2@1000 : Decimal;AllowLineDisc2@1001 : Boolean;AllowInvDisc2@1002 : Boolean);
+    BEGIN
+      LineDiscPerCent := LineDiscPerCent2;
+      AllowLineDisc := AllowLineDisc2;
+      AllowInvDisc := AllowInvDisc2;
+    END;
+
+    LOCAL PROCEDURE IsInMinQty@7(UnitofMeasureCode@1003 : Code[10];MinQty@1000 : Decimal) : Boolean;
+    BEGIN
+      IF UnitofMeasureCode = '' THEN
+        EXIT(MinQty <= QtyPerUOM * Qty);
+      EXIT(MinQty <= Qty);
+    END;
+
+    LOCAL PROCEDURE ConvertPriceToVAT@4(FromPricesInclVAT@1006 : Boolean;FromVATProdPostingGr@1000 : Code[20];FromVATBusPostingGr@1002 : Code[20];VAR UnitPrice@1004 : Decimal);
+    VAR
+      VATPostingSetup@1007 : Record 325;
+    BEGIN
+      IF FromPricesInclVAT THEN BEGIN
+        VATPostingSetup.GET(FromVATBusPostingGr,FromVATProdPostingGr);
+        OnBeforeConvertPriceToVAT(VATPostingSetup);
+
+        CASE VATPostingSetup."VAT Calculation Type" OF
+          VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT":
+            VATPostingSetup."VAT %" := 0;
+          VATPostingSetup."VAT Calculation Type"::"Sales Tax":
+            ERROR(
+              Text010,
+              VATPostingSetup.FIELDCAPTION("VAT Calculation Type"),
+              VATPostingSetup."VAT Calculation Type");
+        END;
+
+        CASE VATCalcType OF
+          VATCalcType::"Normal VAT",
+          VATCalcType::"Full VAT",
+          VATCalcType::"Sales Tax":
+            BEGIN
+              IF PricesInclVAT THEN BEGIN
+                IF VATBusPostingGr <> FromVATBusPostingGr THEN
+                  UnitPrice := UnitPrice * (100 + VATPerCent) / (100 + VATPostingSetup."VAT %");
+              END ELSE
+                UnitPrice := UnitPrice / (1 + VATPostingSetup."VAT %" / 100);
+            END;
+          VATCalcType::"Reverse Charge VAT":
+            UnitPrice := UnitPrice / (1 + VATPostingSetup."VAT %" / 100);
+        END;
+      END ELSE
+        IF PricesInclVAT THEN
+          UnitPrice := UnitPrice * (1 + VATPerCent / 100);
+    END;
+
+    LOCAL PROCEDURE ConvertPriceToUoM@5(UnitOfMeasureCode@1002 : Code[10];VAR UnitPrice@1001 : Decimal);
+    BEGIN
+      IF UnitOfMeasureCode = '' THEN
+        UnitPrice := UnitPrice * QtyPerUOM;
+    END;
+
+    LOCAL PROCEDURE ConvertPriceLCYToFCY@6(CurrencyCode@1005 : Code[10];VAR UnitPrice@1001 : Decimal);
+    VAR
+      CurrExchRate@1000 : Record 330;
+    BEGIN
+      IF PricesInCurrency THEN BEGIN
+        IF CurrencyCode = '' THEN
+          UnitPrice :=
+            CurrExchRate.ExchangeAmtLCYToFCY(ExchRateDate,Currency.Code,UnitPrice,CurrencyFactor);
+        UnitPrice := ROUND(UnitPrice,Currency."Unit-Amount Rounding Precision");
+      END ELSE
+        UnitPrice := ROUND(UnitPrice,GLSetup."Unit-Amount Rounding Precision");
+    END;
+
+    LOCAL PROCEDURE CalcLineAmount@15(SalesPrice@1000 : Record 7002) : Decimal;
+    BEGIN
+      WITH SalesPrice DO BEGIN
+        IF "Allow Line Disc." THEN
+          EXIT("Unit Price" * (1 - LineDiscPerCent / 100));
+        EXIT("Unit Price");
+      END;
+    END;
+
+    [External]
+    PROCEDURE GetSalesLinePrice@19(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
+    VAR
+      _KFWLoc_@5048755 : Boolean;
+      tempSalesCondLineLoc@5048757 : TEMPORARY Record 5048871;
+      PageGetSalesPriceKFWLoc@5048750 : Page 5048874;
+    BEGIN
+      SalesLinePriceExists(SalesHeader,SalesLine,TRUE);
+
+      WITH SalesLine DO
+
+        // start kfw04.MS
+        // IF PAGE.RUNMODAL(PAGE::"Get Sales Price",TempSalesPrice) = ACTION::LookupOK THEN BEGIN
+      BEGIN
+        // Note: It is necessary to use a page variable here (page has property "SourceTableTemporary" = YES)
+        PageGetSalesPriceKFWLoc.LOOKUPMODE(TRUE);
+        PageGetSalesPriceKFWLoc.Set(TempSalesPrice,TempSalesCondLinePrice);
+        IF PageGetSalesPriceKFWLoc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+          PageGetSalesPriceKFWLoc.GetCondition(TempSalesPrice,tempSalesCondLineLoc);
+          // stop kfw04.MS
+
+          SetVAT(
+            SalesHeader."Prices Including VAT","VAT %","VAT Calculation Type","VAT Bus. Posting Group");
+
+          // start KFW15.MS (already done while running function SalesLinePriceExists; see top)
+          // SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+          // stop KFW15.MS
+
+          // Start kfw025.wme
+          // NOTE:
+          // For finding sales price, "Quantity (Original)" is relevant, not "Quantity"
+          // Stop kfw025.wme
+
+          SetCurrency(
+            SalesHeader."Currency Code",SalesHeader."Currency Factor",SalesHeaderExchDate(SalesHeader));
+
+          IF NOT IsInMinQty(TempSalesPrice."Unit of Measure Code",TempSalesPrice."Minimum Quantity") THEN
+            ERROR(
+              Text000,
+              // Start kfw025.wme
+              // FIELDCAPTION(Quantity),
+              FIELDCAPTION("Quantity (Original)"),
+              // Stop kfw025.wme
+              TempSalesPrice.FIELDCAPTION("Minimum Quantity"),
+              TempSalesPrice.TABLECAPTION);
+          IF NOT (TempSalesPrice."Currency Code" IN ["Currency Code",'']) THEN
+            ERROR(
+              Text001,
+              FIELDCAPTION("Currency Code"),
+              TABLECAPTION,
+              TempSalesPrice.TABLECAPTION);
+          IF NOT (TempSalesPrice."Unit of Measure Code" IN ["Unit of Measure Code",'']) THEN
+            ERROR(
+              Text001,
+              FIELDCAPTION("Unit of Measure Code"),
+              TABLECAPTION,
+              TempSalesPrice.TABLECAPTION);
+          IF TempSalesPrice."Starting Date" > SalesHeaderStartDate(SalesHeader,DateCaption) THEN
+            ERROR(
+              Text000,
+              DateCaption,
+              TempSalesPrice.FIELDCAPTION("Starting Date"),
+              TempSalesPrice.TABLECAPTION);
+
+          ConvertPriceToVAT(
+            TempSalesPrice."Price Includes VAT",Item."VAT Prod. Posting Group",
+            TempSalesPrice."VAT Bus. Posting Gr. (Price)",TempSalesPrice."Unit Price");
+          ConvertPriceToUoM(TempSalesPrice."Unit of Measure Code",TempSalesPrice."Unit Price");
+          ConvertPriceLCYToFCY(TempSalesPrice."Currency Code",TempSalesPrice."Unit Price");
+
+          "Allow Invoice Disc." := TempSalesPrice."Allow Invoice Disc.";
+          "Allow Line Disc." := TempSalesPrice."Allow Line Disc.";
+          IF NOT "Allow Line Disc." THEN
+            "Line Discount %" := 0;
+
+          // Start kfw025.wme
+          SalesLib.CopyPriceUnitFromSalesPriceToSalesLine(TempSalesPrice,SalesLine);
+          // Stop kfw025.wme
+
+          // start kfw04.MS + kfw09.MS
+          // VALIDATE("Unit Price",TempSalesPrice."Unit Price");
+          SalesLine.SuspendUpdSalesPriceDisc(TRUE);
+          IF TempSalesPrice."Sales Condition No." = '' THEN
+            VALIDATE("Unit Price", TempSalesPrice."Unit Price")
+          ELSE
+            VALIDATE("Unit Price", TempSalesPrice."Unit Price (Calc.)");
+          // stop kfw04.MS + kfw09.MS
+
+          // start kfw07.MS
+          VALIDATE("Price Origin", "Price Origin"::Manual);
+          // stop kfw07.MS
+
+          // start kfw04.MS + KFW026.DM
+          SalesPriceLib.TransferSalesCondLinesToT37(
+            SalesLine,
+            tempSalesCondLineLoc,
+            TempSalesPrice."Sales Condition No.", TempSalesPrice."Reference No.",
+            0); // 0: salesPriceDiscLine."Line Type"::Price
+          // stop kfw04.MS + KFW026.DM
+
+          // start kfw09.MS + KFW026.DM
+          SalesPriceLib.GetTempSalesPriceDiscCalcLine0(
+            TempSalesPriceDiscCalcLine0,
+            0); // 0: LineType::Prices
+          SalesPriceLib.UpdSalesPriceDiscCalcLineTab37(
+            SalesLine,
+            TempSalesPriceDiscCalcLine0,
+            0); // 0: LineType::Prices
+          SalesLine.SuspendUpdSalesPriceDisc(FALSE);
+          // stop kfw09.MS + KFW026.DM
+        END;
+
+      // start kfw04.MS
+      END;
+      // stop kfw04.MS
+      OnAfterGetSalesLinePrice(SalesHeader,SalesLine,TempSalesPrice);
+    END;
+
+    [External]
+    PROCEDURE GetSalesLineLineDisc@20(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
+    VAR
+      _KFWLoc_@5048757 : Boolean;
+      tempSalesCondLineLoc@5048755 : TEMPORARY Record 5048871;
+      PageGetSalesLineDiscKFWLoc@5048756 : Page 5048875;
+    BEGIN
+      OnBeforeGetSalesLineLineDisc(SalesHeader,SalesLine);
+
+      SalesLineLineDiscExists(SalesHeader,SalesLine,TRUE);
+
+      WITH SalesLine DO
+
+        // start kfw04.MS
+        // IF PAGE.RUNMODAL(PAGE::"Get Sales Line Disc.",TempSalesLineDisc) = ACTION::LookupOK THEN
+        // BEGIN
+      BEGIN
+        // Note: It is necessary to use a page variable here (page has property "SourceTableTemporary" = YES)
+        PageGetSalesLineDiscKFWLoc.LOOKUPMODE(TRUE);
+        PageGetSalesLineDiscKFWLoc.Set(TempSalesLineDisc,TempSalesCondLineLineDisc);
+        IF PageGetSalesLineDiscKFWLoc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+          PageGetSalesLineDiscKFWLoc.GetCondition(TempSalesLineDisc,tempSalesCondLineLoc);
+          // stop kfw04.MS
+
+          // start kfw04.MS
+          // SetCurrency(SalesHeader."Currency Code",0,0D);
+          SetCurrency(SalesHeader."Currency Code",SalesHeader."Currency Factor",SalesHeaderExchDate(SalesHeader));
+          // stop kfw04.MS
+
+          // start KFW15.MS (already done while running function SalesLineLineDiscExists; see top)
+          // SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+          // stop KFW15.MS
+
+          // Start kfw025.wme
+          // NOTE:
+          // For finding sales line discount, "Quantity (Original)" is relevant, not "Quantity"
+          // Stop kfw025.wme
+
+          IF NOT IsInMinQty(TempSalesLineDisc."Unit of Measure Code",TempSalesLineDisc."Minimum Quantity")
+          THEN
+            ERROR(
+
+              // Start kfw025.wme
+              // Text000,FIELDCAPTION(Quantity),
+              Text000,FIELDCAPTION("Quantity (Original)"),
+              // Stop kfw025.wme
+
+              TempSalesLineDisc.FIELDCAPTION("Minimum Quantity"),
+              TempSalesLineDisc.TABLECAPTION);
+          IF NOT (TempSalesLineDisc."Currency Code" IN ["Currency Code",'']) THEN
+            ERROR(
+              Text001,
+              FIELDCAPTION("Currency Code"),
+              TABLECAPTION,
+              TempSalesLineDisc.TABLECAPTION);
+          IF NOT (TempSalesLineDisc."Unit of Measure Code" IN ["Unit of Measure Code",'']) THEN
+            ERROR(
+              Text001,
+              FIELDCAPTION("Unit of Measure Code"),
+              TABLECAPTION,
+              TempSalesLineDisc.TABLECAPTION);
+          IF TempSalesLineDisc."Starting Date" > SalesHeaderStartDate(SalesHeader,DateCaption) THEN
+            ERROR(
+              Text000,
+              DateCaption,
+              TempSalesLineDisc.FIELDCAPTION("Starting Date"),
+              TempSalesLineDisc.TABLECAPTION);
+
+          TESTFIELD("Allow Line Disc.");
+
+          // Start kfw04.MS + kfw09.MS + kfw025.wme
+          // VALIDATE("Line Discount %",TempSalesLineDisc."Line Discount %");
+          SalesLine.SuspendUpdSalesPriceDisc(TRUE);
+          IF TempSalesLineDisc."Sales Condition No." = '' THEN
+            VALIDATE("Line Discount %",TempSalesLineDisc."Line Discount %")
+          ELSE
+            VALIDATE("Line Discount %",TempSalesLineDisc."Line Discount % (Calc.)");
+          // Stop kfw04.MS + kfw09.MS + kfw025.wme
+
+          // start kfw07.MS
+          VALIDATE("Line Discount Origin", "Line Discount Origin"::Manual);
+          // stop kfw07.MS
+
+          // start kfw04.MS + KFW026.DM
+          SalesPriceLib.TransferSalesCondLinesToT37(
+            SalesLine,
+            tempSalesCondLineLoc,
+            TempSalesLineDisc."Sales Condition No.", TempSalesLineDisc."Reference No.",
+            1); // 1: salesPriceDiscLine."Line Type"::"Line Discount"
+          // stop kfw04.MS + KFW026.DM
+
+          // start kfw09.MS + KFW026.DM
+          SalesPriceLib.GetTempSalesPriceDiscCalcLine0(
+            TempSalesPriceDiscCalcLine0,
+            1); // 1: LineType::LineDisc
+          SalesPriceLib.UpdSalesPriceDiscCalcLineTab37(
+            SalesLine,
+            TempSalesPriceDiscCalcLine0,
+            1); // 1: LineType::LineDisc
+          SalesLine.SuspendUpdSalesPriceDisc(FALSE);
+          // stop kfw09.MS + KFW026.DM
+
+        END;
+      // start kfw04.MS
+      END;
+      // stop kfw04.MS
+
+      OnAfterGetSalesLineLineDisc(SalesLine,TempSalesLineDisc);
+    END;
+
+    [External]
+    PROCEDURE SalesLinePriceExists@45(VAR SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37;ShowAll@1002 : Boolean) : Boolean;
+    VAR
+      _KFWLoc_@5048750 : Boolean;
+      QtyTotalItemLoc@5048751 : Decimal;
+      IsHandled@1003 : Boolean;
+    BEGIN
+      // Start kfw04.MS + kfw13.MS + kfw025.wme + KFW026.DM
+      // Currency and quantity data, and location are necessary for calculating
+      // condition lines in function FindSalesPrice
+      SetCurrency(
+        SalesHeader."Currency Code",SalesHeader."Currency Factor",SalesHeaderExchDate(SalesHeader));
+      QtyTotalItemLoc := SalesPriceCalcLib.GetTotalItemQty(SalesHeader,SalesLine);
+      SetUoM(ABS(QtyTotalItemLoc),SalesLine."Qty. per Unit of Measure");
+      SetDocLocationCode(SalesLine."Location Code");
+      // Stop kfw04.MS + kfw13.MS+ kfw025.wme + KFW026.DM
+
+      WITH SalesLine DO
+        IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
+          IsHandled := FALSE;
+          OnBeforeSalesLinePriceExists(
+            SalesLine,SalesHeader,TempSalesPrice,Currency,CurrencyFactor,
+            SalesHeaderStartDate(SalesHeader,DateCaption),Qty,QtyPerUOM,ShowAll,IsHandled);
+          IF NOT IsHandled THEN BEGIN
+            FindSalesPrice(
+              TempSalesPrice,GetCustNoForSalesHeader(SalesHeader),SalesHeader."Bill-to Contact No.",
+            // Start kfw025.wme
+            // "Customer Price Group",'',"No.","Variant Code","Unit of Measure Code",
+            "Customer Price Group",SalesHeader."Campaign No.","No.","Variant Code","Unit of Measure Code",
+            // Stop kfw025.wme
+              SalesHeader."Currency Code",SalesHeaderStartDate(SalesHeader,DateCaption),ShowAll,
+
+            // Start kfw03.MS + kfw04.MS + KFW18.tm + kfw025.wme
+            "Responsibility Center",
+            TempSalesCondLinePrice,
+            SalesHeader."Sales Order Type",
+            "Item Price Group","Item Category Code");
+            // Stop kfw03.MS + kfw04.MS + KFW18.tm + kfw025.wme
+
+            OnAfterSalesLinePriceExists(SalesLine,SalesHeader,TempSalesPrice,ShowAll);
+          END;
+          EXIT(TempSalesPrice.FINDFIRST);
+        END;
+      EXIT(FALSE);
+    END;
+
+    [External]
+    PROCEDURE SalesLineLineDiscExists@44(VAR SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37;ShowAll@1002 : Boolean) : Boolean;
+    VAR
+      IsHandled@1003 : Boolean;
+    BEGIN
+      // Start kfw04.MS + kfw13.MS + KFW026.DM + kfw025.wme
+      // Currency and unit of measure data are necessary for calculating condition lines in function FindSalesLineDisc
+      SetCurrency(
+        SalesHeader."Currency Code",SalesHeader."Currency Factor",SalesHeaderExchDate(SalesHeader));
+
+      // NOTE:
+      // For finding sales line discount, "Quantity (Original)" is relevant, not "Quantity"
+      SetUoM(ABS(SalesLine."Quantity (Original)"),SalesLine."Qty. per Unit of Measure");
+      // Stop kfw04.MS + kfw13.MS + KFW026.DM + kfw025.wme
+
+      WITH SalesLine DO
+        IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
+          IsHandled := FALSE;
+          OnBeforeSalesLineLineDiscExists(
+            SalesLine,SalesHeader,TempSalesLineDisc,SalesHeaderStartDate(SalesHeader,DateCaption),
+            Qty,QtyPerUOM,ShowAll,IsHandled);
+          IF NOT IsHandled THEN BEGIN
+            FindSalesLineDisc(
+              TempSalesLineDisc,GetCustNoForSalesHeader(SalesHeader),SalesHeader."Bill-to Contact No.",
+            // Start kfw025.wme
+            // "Customer Disc. Group",'',"No.",Item."Item Disc. Group","Variant Code","Unit of Measure Code",
+            "Customer Disc. Group",SalesHeader."Campaign No.","No.","Item Disc. Group","Variant Code","Unit of Measure Code",
+            // Stop kfw025.wme
+
+              SalesHeader."Currency Code",SalesHeaderStartDate(SalesHeader,DateCaption),ShowAll
+
+            // start kfw03.MS, kfw04.MS
+            , "Responsibility Center",
+            TempSalesCondLineLineDisc,
+            SalesLine."Unit Price"
+            // stop kfw03.MS, kfw04.MS
+
+            // Start KFW18.tm
+            ,SalesHeader."Sales Order Type" // Sales Order Type
+            // Stop KFW18.tm
+
+            );
+
+            OnAfterSalesLineLineDiscExists(SalesLine,SalesHeader,TempSalesLineDisc,ShowAll);
+          END;
+          EXIT(TempSalesLineDisc.FINDFIRST);
+        END;
+      EXIT(FALSE);
+    END;
+
+    [External]
+    PROCEDURE GetServLinePrice@34(ServHeader@1000 : Record 5900;VAR ServLine@1001 : Record 5902);
+    BEGIN
+      ServLinePriceExists(ServHeader,ServLine,TRUE);
+
+      WITH ServLine DO
+        IF PAGE.RUNMODAL(PAGE::"Get Sales Price",TempSalesPrice) = ACTION::LookupOK THEN BEGIN
+          SetVAT(
+            ServHeader."Prices Including VAT","VAT %","VAT Calculation Type","VAT Bus. Posting Group");
+          SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+          SetCurrency(
+            ServHeader."Currency Code",ServHeader."Currency Factor",ServHeaderExchDate(ServHeader));
+
+          IF NOT IsInMinQty(TempSalesPrice."Unit of Measure Code",TempSalesPrice."Minimum Quantity") THEN
+            ERROR(
+              Text000,
+              FIELDCAPTION(Quantity),
+              TempSalesPrice.FIELDCAPTION("Minimum Quantity"),
+              TempSalesPrice.TABLECAPTION);
+          IF NOT (TempSalesPrice."Currency Code" IN ["Currency Code",'']) THEN
+            ERROR(
+              Text001,
+              FIELDCAPTION("Currency Code"),
+              TABLECAPTION,
+              TempSalesPrice.TABLECAPTION);
+          IF NOT (TempSalesPrice."Unit of Measure Code" IN ["Unit of Measure Code",'']) THEN
+            ERROR(
+              Text001,
+              FIELDCAPTION("Unit of Measure Code"),
+              TABLECAPTION,
+              TempSalesPrice.TABLECAPTION);
+          IF TempSalesPrice."Starting Date" > ServHeaderStartDate(ServHeader,DateCaption) THEN
+            ERROR(
+              Text000,
+              DateCaption,
+              TempSalesPrice.FIELDCAPTION("Starting Date"),
+              TempSalesPrice.TABLECAPTION);
+
+          ConvertPriceToVAT(
+            TempSalesPrice."Price Includes VAT",Item."VAT Prod. Posting Group",
+            TempSalesPrice."VAT Bus. Posting Gr. (Price)",TempSalesPrice."Unit Price");
+          ConvertPriceToUoM(TempSalesPrice."Unit of Measure Code",TempSalesPrice."Unit Price");
+          ConvertPriceLCYToFCY(TempSalesPrice."Currency Code",TempSalesPrice."Unit Price");
+
+          "Allow Invoice Disc." := TempSalesPrice."Allow Invoice Disc.";
+          "Allow Line Disc." := TempSalesPrice."Allow Line Disc.";
+          IF NOT "Allow Line Disc." THEN
+            "Line Discount %" := 0;
+
+          VALIDATE("Unit Price",TempSalesPrice."Unit Price");
+          ConfirmAdjPriceLineChange;
+        END;
+    END;
+
+    [External]
+    PROCEDURE GetServLineLineDisc@33(ServHeader@1000 : Record 5900;VAR ServLine@1001 : Record 5902);
+    BEGIN
+      ServLineLineDiscExists(ServHeader,ServLine,TRUE);
+
+      WITH ServLine DO
+        IF PAGE.RUNMODAL(PAGE::"Get Sales Line Disc.",TempSalesLineDisc) = ACTION::LookupOK THEN BEGIN
+
+          // start kfw04.MS
+          // SetCurrency(ServHeader."Currency Code",0,0D);
+          SetCurrency(ServHeader."Currency Code",ServHeader."Currency Factor",ServHeaderExchDate(ServHeader));
+          // stop kfw04.MS
+
+          SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+
+          IF NOT IsInMinQty(TempSalesLineDisc."Unit of Measure Code",TempSalesLineDisc."Minimum Quantity")
+          THEN
+            ERROR(
+              Text000,FIELDCAPTION(Quantity),
+              TempSalesLineDisc.FIELDCAPTION("Minimum Quantity"),
+              TempSalesLineDisc.TABLECAPTION);
+          IF NOT (TempSalesLineDisc."Currency Code" IN ["Currency Code",'']) THEN
+            ERROR(
+              Text001,
+              FIELDCAPTION("Currency Code"),
+              TABLECAPTION,
+              TempSalesLineDisc.TABLECAPTION);
+          IF NOT (TempSalesLineDisc."Unit of Measure Code" IN ["Unit of Measure Code",'']) THEN
+            ERROR(
+              Text001,
+              FIELDCAPTION("Unit of Measure Code"),
+              TABLECAPTION,
+              TempSalesLineDisc.TABLECAPTION);
+          IF TempSalesLineDisc."Starting Date" > ServHeaderStartDate(ServHeader,DateCaption) THEN
+            ERROR(
+              Text000,
+              DateCaption,
+              TempSalesLineDisc.FIELDCAPTION("Starting Date"),
+              TempSalesLineDisc.TABLECAPTION);
+
+          TESTFIELD("Allow Line Disc.");
+          CheckLineDiscount(TempSalesLineDisc."Line Discount %");
+          VALIDATE("Line Discount %",TempSalesLineDisc."Line Discount %");
+          ConfirmAdjPriceLineChange;
+        END;
+    END;
+
+    LOCAL PROCEDURE GetCustNoForSalesHeader@52(SalesHeader@1000 : Record 36) : Code[20];
+    VAR
+      CustNo@1001 : Code[20];
+    BEGIN
+      CustNo := SalesHeader."Bill-to Customer No.";
+      OnGetCustNoForSalesHeader(SalesHeader,CustNo);
+      EXIT(CustNo);
+    END;
+
+    LOCAL PROCEDURE ServLinePriceExists@37(ServHeader@1001 : Record 5900;VAR ServLine@1000 : Record 5902;ShowAll@1002 : Boolean) : Boolean;
+    VAR
+      _KFWLoc_@5048750 : Boolean;
+      QtyTotalItemLoc@5048751 : Decimal;
+      IsHandled@1003 : Boolean;
+    BEGIN
+      // Start kfw025.wme
+      // Currency and quantity data, and location are necessary for calculating
+      // condition lines in function FindSalesPrice
+      SetCurrency(
+        ServHeader."Currency Code",ServHeader."Currency Factor",ServHeaderExchDate(ServHeader));
+
+      IF ServLine.IsQtySummedOnPriceCalc THEN BEGIN
+        QtyTotalItemLoc := ServPriceCalcLib.GetTotalItemQty(ServHeader,ServLine);
+        SetUoM(ABS(QtyTotalItemLoc),ServLine."Qty. per Unit of Measure");
+      END ELSE BEGIN
+        SetUoM(ABS(ServLine.Quantity),ServLine."Qty. per Unit of Measure");
+      END;
+
+      SetDocLocationCode(ServLine."Location Code");
+      // Stop kfw025.wme
+
+      WITH ServLine DO
+        IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
+          IsHandled := FALSE;
+          OnBeforeServLinePriceExists(ServLine,ServHeader,TempSalesPrice,ShowAll,IsHandled);
+          IF NOT IsHandled THEN
+            FindSalesPrice(
+              TempSalesPrice,"Bill-to Customer No.",ServHeader."Bill-to Contact No.",
+              "Customer Price Group",'',"No.","Variant Code","Unit of Measure Code",
+              ServHeader."Currency Code",ServHeaderStartDate(ServHeader,DateCaption),ShowAll,
+
+              // Start kfw03.MS + kfw04.MS + KFW18.tm + kfw025.wme
+              "Responsibility Center",
+              TempSalesCondLinePrice,'', // Sales Order Type
+              "Item Price Group","Item Category Code");
+              // Stop kfw03.MS + kfw04.MS + KFW18.tm + kfw025.wme
+
+          OnAfterServLinePriceExists(ServLine);
+          EXIT(TempSalesPrice.FIND('-'));
+        END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE ServLineLineDiscExists@35(ServHeader@1001 : Record 5900;VAR ServLine@1000 : Record 5902;ShowAll@1002 : Boolean) : Boolean;
+    BEGIN
+      // Start kfw025.wme
+      SetCurrency(
+        ServHeader."Currency Code",ServHeader."Currency Factor",ServHeaderExchDate(ServHeader));
+      SetUoM(ABS(ServLine.Quantity),ServLine."Qty. per Unit of Measure");
+      // Stop kfw025.wme
+
+      WITH ServLine DO
+        IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
+          OnBeforeServLineLineDiscExists(ServLine,ServHeader);
+          FindSalesLineDisc(
+            TempSalesLineDisc,"Bill-to Customer No.",ServHeader."Bill-to Contact No.",
+
+            // Start kfw025.wme
+            // "Customer Disc. Group",'',"No.",Item."Item Disc. Group","Variant Code","Unit of Measure Code",
+            "Customer Disc. Group",'',"No.","Item Disc. Group","Variant Code","Unit of Measure Code",
+            // Stop kfw025.wme
+
+            ServHeader."Currency Code",ServHeaderStartDate(ServHeader,DateCaption),ShowAll
+
+            // start kfw03.MS
+            , "Responsibility Center",
+            TempSalesCondLineLineDisc,
+            ServLine."Unit Price"
+            // stop kfw03.MS
+
+            // Start KFW18.tm
+            ,'' // Sales Order Type
+            // Stop KFW18.tm
+
+            );
+          OnAfterServLineLineDiscExists(ServLine);
+          EXIT(TempSalesLineDisc.FIND('-'));
+        END;
+      EXIT(FALSE);
+    END;
+
+    [External]
+    PROCEDURE ActivatedCampaignExists@21(VAR ToCampaignTargetGr@1001 : Record 7030;CustNo@1000 : Code[20];ContNo@1002 : Code[20];CampaignNo@1004 : Code[20]) : Boolean;
+    VAR
+      FromCampaignTargetGr@1003 : Record 7030;
+      Cont@1005 : Record 5050;
+    BEGIN
+      IF NOT ToCampaignTargetGr.ISTEMPORARY THEN
+        ERROR(TempTableErr);
+
+      WITH FromCampaignTargetGr DO BEGIN
+        ToCampaignTargetGr.RESET;
+
+        // start KFW14.MS
+        IF NOT ToCampaignTargetGr.ISEMPTY THEN
+        // stop KFW14.MS
+
+          ToCampaignTargetGr.DELETEALL;
+
+        IF CampaignNo <> '' THEN BEGIN
+          ToCampaignTargetGr."Campaign No." := CampaignNo;
+          ToCampaignTargetGr.INSERT;
+        END ELSE BEGIN
+          SETRANGE(Type,Type::Customer);
+          SETRANGE("No.",CustNo);
+          IF FINDSET THEN
+            REPEAT
+              ToCampaignTargetGr := FromCampaignTargetGr;
+              ToCampaignTargetGr.INSERT;
+            UNTIL NEXT = 0
+          ELSE
+            IF Cont.GET(ContNo) THEN BEGIN
+              SETRANGE(Type,Type::Contact);
+              SETRANGE("No.",Cont."Company No.");
+              IF FINDSET THEN
+                REPEAT
+                  ToCampaignTargetGr := FromCampaignTargetGr;
+                  ToCampaignTargetGr.INSERT;
+                UNTIL NEXT = 0;
+            END;
+          END;
+        EXIT(ToCampaignTargetGr.FINDFIRST);
+      END;
+    END;
+
+    LOCAL PROCEDURE SalesHeaderExchDate@25(SalesHeader@1000 : Record 36) : Date;
+    BEGIN
+      WITH SalesHeader DO BEGIN
+        IF "Posting Date" <> 0D THEN
+          EXIT("Posting Date");
+        EXIT(WORKDATE);
+      END;
+    END;
+
+    LOCAL PROCEDURE SalesHeaderStartDate@31(VAR SalesHeader@1000 : Record 36;VAR DateCaption@1001 : Text[30]) : Date;
+    BEGIN
+      WITH SalesHeader DO
+        IF "Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"] THEN BEGIN
+          DateCaption := FIELDCAPTION("Posting Date");
+          EXIT("Posting Date")
+        END ELSE BEGIN
+          DateCaption := FIELDCAPTION("Order Date");
+          EXIT("Order Date");
+        END;
+    END;
+
+    LOCAL PROCEDURE ServHeaderExchDate@65(ServHeader@1000 : Record 5900) : Date;
+    BEGIN
+      WITH ServHeader DO BEGIN
+        IF ("Document Type" = "Document Type"::Quote) AND
+           ("Posting Date" = 0D)
+        THEN
+          EXIT(WORKDATE);
+        EXIT("Posting Date");
+      END;
+    END;
+
+    LOCAL PROCEDURE ServHeaderStartDate@66(ServHeader@1000 : Record 5900;VAR DateCaption@1001 : Text[30]) : Date;
+    BEGIN
+      WITH ServHeader DO
+        IF "Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"] THEN BEGIN
+          DateCaption := FIELDCAPTION("Posting Date");
+          EXIT("Posting Date")
+        END ELSE BEGIN
+          DateCaption := FIELDCAPTION("Order Date");
+          EXIT("Order Date");
+        END;
+    END;
+
+    [External]
+    PROCEDURE NoOfSalesLinePrice@27(VAR SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37;ShowAll@1002 : Boolean) : Integer;
+    BEGIN
+      IF SalesLinePriceExists(SalesHeader,SalesLine,ShowAll) THEN
+        EXIT(TempSalesPrice.COUNT);
+    END;
+
+    [External]
+    PROCEDURE NoOfSalesLineLineDisc@26(VAR SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37;ShowAll@1002 : Boolean) : Integer;
+    BEGIN
+      IF SalesLineLineDiscExists(SalesHeader,SalesLine,ShowAll) THEN
+        EXIT(TempSalesLineDisc.COUNT);
+    END;
+
+    [External]
+    PROCEDURE NoOfServLinePrice@41(ServHeader@1001 : Record 5900;VAR ServLine@1000 : Record 5902;ShowAll@1002 : Boolean) : Integer;
+    BEGIN
+      IF ServLinePriceExists(ServHeader,ServLine,ShowAll) THEN
+        EXIT(TempSalesPrice.COUNT);
+    END;
+
+    [External]
+    PROCEDURE NoOfServLineLineDisc@40(ServHeader@1001 : Record 5900;VAR ServLine@1000 : Record 5902;ShowAll@1002 : Boolean) : Integer;
+    BEGIN
+      IF ServLineLineDiscExists(ServHeader,ServLine,ShowAll) THEN
+        EXIT(TempSalesLineDisc.COUNT);
+    END;
+
+    [External]
+    PROCEDURE FindJobPlanningLinePrice@61(VAR JobPlanningLine@1000 : Record 1003;CalledByFieldNo@1001 : Integer);
+    VAR
+      Job@1002 : Record 167;
+      IsHandled@1004 : Boolean;
+      _TRDLoc_@5157102 : Boolean;
+      CustLoc@5157103 : Record 18;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeFindJobPlanningLinePrice(JobPlanningLine,CalledByFieldNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH JobPlanningLine DO BEGIN
+        SetCurrency("Currency Code","Currency Factor","Planning Date");
+        SetVAT(FALSE,0,0,'');
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+        SetLineDisc(0,TRUE,TRUE);
+
+        // Start kfw025.wme
+        // Location code is necessary for calculating condition lines in function FindSalesPrice
+        SetDocLocationCode("Location Code");
+        // Stop kfw025.wme
+
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              // START PSA021.stw
+              TESTFIELD("Job No.");
+              // STOP PSA021.stw
+              Job.GET("Job No.");
+              Item.GET("No.");
+              TESTFIELD("Qty. per Unit of Measure");
+              FindSalesPrice(
+                TempSalesPrice,Job."Bill-to Customer No.",Job."Bill-to Contact No.",
+
+                // Start kfw025.wme
+                // Job."Customer Price Group",'',"No.","Variant Code","Unit of Measure Code",
+                "Customer Price Group",'',"No.","Variant Code","Unit of Measure Code",
+                // Stop kfw025.wme
+
+                Job."Currency Code","Planning Date",FALSE,
+
+                // Start kfw03.MS + kfw04.MS + KFW18.tm + kfw025.wme
+                '', // because field Job."Responsibility Center" is not defined in Standard NAV500 SP1
+                TempSalesCondLinePrice,'', // Sales Order Type
+                Item."Sales Price Group",Item."Item Category Code");
+                // stop kfw03.MS + kfw04.MS + KFW18.tm + kfw025.wme
+
+              // Start KFW17.tm
+              // CalcBestUnitPrice(TempSalesPrice);
+              CalcBestUnitPrice(TempSalesPrice,FALSE);
+              // Stop KFW17.tm
+
+              IF FoundSalesPrice OR
+                 NOT ((CalledByFieldNo = FIELDNO(Quantity)) OR
+                      (CalledByFieldNo = FIELDNO("Location Code")) OR
+                      (CalledByFieldNo = FIELDNO("Variant Code")))
+              THEN BEGIN
+                "Unit Price" := TempSalesPrice."Unit Price";
+                AllowLineDisc := TempSalesPrice."Allow Line Disc.";
+              END;
+            END;
+          Type::Resource:
+            BEGIN
+              // START PSA021.stw
+              TESTFIELD("Job No.");
+              // STOP PSA021.stw
+              Job.GET("Job No.");
+
+              // start KFW026.DM
+              // SetResPrice("No.","Work Type Code","Currency Code");
+              // SetResPrice("No.","Work Type Code","Currency Code",Job."Bill-to Customer No.","Planning Date");
+              IF CustLoc.GET(Job."Bill-to Customer No.") THEN
+                // ResFindUnitPrice.SetFindBestPrice(NOT CustLoc."Do not Find Best Price")
+                SetResPrice("No.","Work Type Code","Currency Code",Job."Bill-to Customer No.","Planning Date",NOT CustLoc."Do not Find Best Price")
+              ELSE
+                // ResFindUnitPrice.SetFindBestPrice(FALSE);
+                SetResPrice("No.","Work Type Code","Currency Code",Job."Bill-to Customer No.","Planning Date", FALSE);
+              // stop KFW026.DM
+
+              // start psa05.mr
+              ResPrice.Type := ResPrice.Type::Resource;
+              // stop psa05.mr
+              CODEUNIT.RUN(CODEUNIT::"Resource-Find Price",ResPrice);
+              OnAfterFindJobPlanningLineResPrice(JobPlanningLine,ResPrice);
+              ConvertPriceLCYToFCY(ResPrice."Currency Code",ResPrice."Unit Price");
+              "Unit Price" := ResPrice."Unit Price" * "Qty. per Unit of Measure";
+            END;
+        END;
+      END;
+      JobPlanningLineFindJTPrice(JobPlanningLine);
+    END;
+
+    [External]
+    PROCEDURE JobPlanningLineFindJTPrice@64(VAR JobPlanningLine@1000 : Record 1003);
+    VAR
+      JobItemPrice@1001 : Record 1013;
+      JobResPrice@1002 : Record 1012;
+      JobGLAccPrice@1003 : Record 1014;
+      IsHandled@1004 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeJobPlanningLineFindJTPrice(JobPlanningLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH JobPlanningLine DO
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              JobItemPrice.SETRANGE("Job No.","Job No.");
+              JobItemPrice.SETRANGE("Item No.","No.");
+              JobItemPrice.SETRANGE("Variant Code","Variant Code");
+              JobItemPrice.SETRANGE("Unit of Measure Code","Unit of Measure Code");
+              JobItemPrice.SETRANGE("Currency Code","Currency Code");
+              JobItemPrice.SETRANGE("Job Task No.","Job Task No.");
+              IF JobItemPrice.FINDFIRST THEN
+                CopyJobItemPriceToJobPlanLine(JobPlanningLine,JobItemPrice)
+              ELSE BEGIN
+                JobItemPrice.SETRANGE("Job Task No.",' ');
+                IF JobItemPrice.FINDFIRST THEN
+                  CopyJobItemPriceToJobPlanLine(JobPlanningLine,JobItemPrice);
+              END;
+
+              IF JobItemPrice.ISEMPTY OR (NOT JobItemPrice."Apply Job Discount") THEN
+                FindJobPlanningLineLineDisc(JobPlanningLine);
+            END;
+          Type::Resource:
+            BEGIN
+              Res.GET("No.");
+              JobResPrice.SETRANGE("Job No.","Job No.");
+              JobResPrice.SETRANGE("Currency Code","Currency Code");
+              JobResPrice.SETRANGE("Job Task No.","Job Task No.");
+              CASE TRUE OF
+                JobPlanningLineFindJobResPrice(JobPlanningLine,JobResPrice,JobResPrice.Type::Resource):
+                  CopyJobResPriceToJobPlanLine(JobPlanningLine,JobResPrice);
+                JobPlanningLineFindJobResPrice(JobPlanningLine,JobResPrice,JobResPrice.Type::"Group(Resource)"):
+                  CopyJobResPriceToJobPlanLine(JobPlanningLine,JobResPrice);
+                JobPlanningLineFindJobResPrice(JobPlanningLine,JobResPrice,JobResPrice.Type::All):
+                  CopyJobResPriceToJobPlanLine(JobPlanningLine,JobResPrice);
+                ELSE
+                  BEGIN
+                  JobResPrice.SETRANGE("Job Task No.",'');
+                  CASE TRUE OF
+                    JobPlanningLineFindJobResPrice(JobPlanningLine,JobResPrice,JobResPrice.Type::Resource):
+                      CopyJobResPriceToJobPlanLine(JobPlanningLine,JobResPrice);
+                    JobPlanningLineFindJobResPrice(JobPlanningLine,JobResPrice,JobResPrice.Type::"Group(Resource)"):
+                      CopyJobResPriceToJobPlanLine(JobPlanningLine,JobResPrice);
+                    JobPlanningLineFindJobResPrice(JobPlanningLine,JobResPrice,JobResPrice.Type::All):
+                      CopyJobResPriceToJobPlanLine(JobPlanningLine,JobResPrice);
+                  END;
+                END;
+              END;
+            END;
+          Type::"G/L Account":
+            BEGIN
+              JobGLAccPrice.SETRANGE("Job No.","Job No.");
+              JobGLAccPrice.SETRANGE("G/L Account No.","No.");
+              JobGLAccPrice.SETRANGE("Currency Code","Currency Code");
+              JobGLAccPrice.SETRANGE("Job Task No.","Job Task No.");
+              IF JobGLAccPrice.FINDFIRST THEN
+                CopyJobGLAccPriceToJobPlanLine(JobPlanningLine,JobGLAccPrice)
+              ELSE BEGIN
+                JobGLAccPrice.SETRANGE("Job Task No.",'');
+                IF JobGLAccPrice.FINDFIRST THEN;
+                CopyJobGLAccPriceToJobPlanLine(JobPlanningLine,JobGLAccPrice);
+              END;
+            END;
+        END;
+    END;
+
+    LOCAL PROCEDURE CopyJobItemPriceToJobPlanLine@63(VAR JobPlanningLine@1000 : Record 1003;JobItemPrice@1001 : Record 1013);
+    BEGIN
+      WITH JobPlanningLine DO BEGIN
+        IF JobItemPrice."Apply Job Price" THEN BEGIN
+          "Unit Price" := JobItemPrice."Unit Price";
+          "Cost Factor" := JobItemPrice."Unit Cost Factor";
+        END;
+        IF JobItemPrice."Apply Job Discount" THEN
+          "Line Discount %" := JobItemPrice."Line Discount %";
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyJobResPriceToJobPlanLine@62(VAR JobPlanningLine@1000 : Record 1003;JobResPrice@1001 : Record 1012);
+    BEGIN
+      WITH JobPlanningLine DO BEGIN
+        IF JobResPrice."Apply Job Price" THEN BEGIN
+          "Unit Price" := JobResPrice."Unit Price" * "Qty. per Unit of Measure";
+          "Cost Factor" := JobResPrice."Unit Cost Factor";
+        END;
+        IF JobResPrice."Apply Job Discount" THEN
+          "Line Discount %" := JobResPrice."Line Discount %";
+      END;
+    END;
+
+    LOCAL PROCEDURE JobPlanningLineFindJobResPrice@67(VAR JobPlanningLine@1002 : Record 1003;VAR JobResPrice@1000 : Record 1012;PriceType@1001 : 'Resource,Group(Resource),All') : Boolean;
+    BEGIN
+      CASE PriceType OF
+        PriceType::Resource:
+          BEGIN
+            JobResPrice.SETRANGE(Type,JobResPrice.Type::Resource);
+            JobResPrice.SETRANGE("Work Type Code",JobPlanningLine."Work Type Code");
+            JobResPrice.SETRANGE(Code,JobPlanningLine."No.");
+            EXIT(JobResPrice.FIND('-'));
+          END;
+        PriceType::"Group(Resource)":
+          BEGIN
+            JobResPrice.SETRANGE(Type,JobResPrice.Type::"Group(Resource)");
+            JobResPrice.SETRANGE(Code,Res."Resource Group No.");
+            EXIT(FindJobResPrice(JobResPrice,JobPlanningLine."Work Type Code"));
+          END;
+        PriceType::All:
+          BEGIN
+            JobResPrice.SETRANGE(Type,JobResPrice.Type::All);
+            JobResPrice.SETRANGE(Code);
+            EXIT(FindJobResPrice(JobResPrice,JobPlanningLine."Work Type Code"));
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyJobGLAccPriceToJobPlanLine@38(VAR JobPlanningLine@1001 : Record 1003;JobGLAccPrice@1000 : Record 1014);
+    BEGIN
+      WITH JobPlanningLine DO BEGIN
+        "Unit Cost" := JobGLAccPrice."Unit Cost";
+        "Unit Price" := JobGLAccPrice."Unit Price" * "Qty. per Unit of Measure";
+        "Cost Factor" := JobGLAccPrice."Unit Cost Factor";
+        "Line Discount %" := JobGLAccPrice."Line Discount %";
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindJobJnlLinePrice@60(VAR JobJnlLine@1000 : Record 210;CalledByFieldNo@1001 : Integer);
+    VAR
+      Job@1002 : Record 167;
+      IsHandled@1003 : Boolean;
+      _TRDLoc_@5157102 : Boolean;
+      CustLoc@5157103 : Record 18;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeFindJobJnlLinePrice(JobJnlLine,CalledByFieldNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH JobJnlLine DO BEGIN
+      // start psa16.mr
+      //  SetCurrency("Currency Code","Currency Factor","Posting Date");
+        SetCurrency("Invoice Currency Code","Invoice Currency Factor","Posting Date");
+      // stop psa16.mr
+        SetVAT(FALSE,0,0,'');
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+
+        // Start kfw025.wme
+        // Location code is necessary for calculating condition lines in function FindSalesPrice
+        SetDocLocationCode("Location Code");
+        // Stop kfw025.wme
+
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              // START PSA021.stw
+              TESTFIELD("Job No.");
+              // STOP PSA021.stw
+
+              Item.GET("No.");
+              // start psa18.ms
+              //TESTFIELD("Qty. per Unit of Measure");
+              TESTFIELD("Invoicing Qty. per UOM");
+              // stop psa18.ms
+              Job.GET("Job No.");
+
+              FindSalesPrice(
+                TempSalesPrice,Job."Bill-to Customer No.",Job."Bill-to Contact No.",
+                // start psa18.ms
+                // "Customer Price Group",'',"No.","Variant Code","Unit of Measure Code",
+                "Customer Price Group",'',"No.","Variant Code","Invoicing Unit of Measure Code",
+                // stop psa18.ms
+                // start psa16.mr
+                //"Currency Code","Posting Date",FALSE);
+                "Invoice Currency Code","Posting Date",FALSE,
+                // stop psa16.mr
+
+                // Start kfw03.MS + kfw04.MS + KFW18.tm + kfw025.wme
+                '', // because field Job."Responsibility Center" is not defined in Standard NAV500SP1
+                TempSalesCondLinePrice,'', // Sales Order Type
+                Item."Sales Price Group",Item."Item Category Code");
+                // Stop kfw03.MS + kfw04.MS + KFW18.tm + kfw025.wme
+
+              // Start KFW17.tm
+              // CalcBestUnitPrice(TempSalesPrice);
+              CalcBestUnitPrice(TempSalesPrice,FALSE);
+              // Stop KFW17.tm
+
+              IF FoundSalesPrice OR
+                 NOT ((CalledByFieldNo = FIELDNO(Quantity)) OR
+                      (CalledByFieldNo = FIELDNO("Variant Code")))
+              THEN
+                "Unit Price" := TempSalesPrice."Unit Price";
+            END;
+          Type::Resource:
+            BEGIN
+              // START PSA021.stw
+              TESTFIELD("Job No.");
+              // STOP PSA021.stw
+              Job.GET("Job No.");
+              // start psa25.mr
+              IF Job."Use Res. Prices of PSP" AND FindResJobPSPPrice(JobJnlLine) THEN
+                EXIT;
+              // stop psa25.mr
+              // start kfw014.she + KFW026.DM + psa16.mr
+              // SetResPrice("No.","Work Type Code","Currency Code");
+              // SetResPrice("No.","Work Type Code","Currency Code",Job."Sell-to Customer No.", "Posting Date");
+              IF CustLoc.GET(Job."Bill-to Customer No.") THEN
+                // ResFindUnitPrice.SetFindBestPrice(NOT CustLoc."Do not Find Best Price")
+                SetResPrice("No.","Work Type Code","Invoice Currency Code",Job."Sell-to Customer No.", "Posting Date",NOT CustLoc."Do not Find Best Price")
+              ELSE
+                // ResFindUnitPrice.SetFindBestPrice(FALSE);
+                SetResPrice("No.","Work Type Code","Invoice Currency Code",Job."Sell-to Customer No.", "Posting Date",FALSE);
+              // stop kfw014.she + KFW026.DM + psa16.mr
+
+              // start psa05.mr
+              ResPrice.Type := ResPrice.Type::Resource;
+              // stop psa05.mr
+              // start psa24.mr
+              IF JobJnlLine."Efficiency Date" <> 0D THEN
+                ResPrice."Starting Date" := JobJnlLine."Efficiency Date"
+              ELSE
+                ResPrice."Starting Date" := JobJnlLine."Posting Date";
+              // stop psa24.mr
+
+              CODEUNIT.RUN(CODEUNIT::"Resource-Find Price",ResPrice);
+              OnAfterFindJobJnlLineResPrice(JobJnlLine,ResPrice);
+              ConvertPriceLCYToFCY(ResPrice."Currency Code",ResPrice."Unit Price");
+              // start psa18.ms
+              // "Unit Price" := ResPrice."Unit Price (Base)" * "Qty. per Unit of Measure";
+              "Unit Price" := ResPrice."Unit Price" * "Invoicing Qty. per UOM";
+              // stop psa18.ms
+            END;
+        END;
+      END;
+      JobJnlLineFindJTPrice(JobJnlLine);
+    END;
+
+    LOCAL PROCEDURE JobJnlLineFindJobResPrice@46(VAR JobJnlLine@1008 : Record 210;VAR JobResPrice@1007 : Record 1012;PriceType@1006 : 'Resource,Group(Resource),All') : Boolean;
+    BEGIN
+      CASE PriceType OF
+        PriceType::Resource:
+          BEGIN
+            JobResPrice.SETRANGE(Type,JobResPrice.Type::Resource);
+            JobResPrice.SETRANGE("Work Type Code",JobJnlLine."Work Type Code");
+            JobResPrice.SETRANGE(Code,JobJnlLine."No.");
+            // start psa24.mr
+            //EXIT(JobResPrice.FIND('-'));
+            EXIT(JobResPrice.FINDLAST);
+            // stop psa24.mr
+          END;
+        PriceType::"Group(Resource)":
+          BEGIN
+            JobResPrice.SETRANGE(Type,JobResPrice.Type::"Group(Resource)");
+            JobResPrice.SETRANGE(Code,Res."Resource Group No.");
+            EXIT(FindJobResPrice(JobResPrice,JobJnlLine."Work Type Code"));
+          END;
+        PriceType::All:
+          BEGIN
+            JobResPrice.SETRANGE(Type,JobResPrice.Type::All);
+            JobResPrice.SETRANGE(Code);
+            EXIT(FindJobResPrice(JobResPrice,JobJnlLine."Work Type Code"));
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyJobResPriceToJobJnlLine@47(VAR JobJnlLine@1000 : Record 210;JobResPrice@1001 : Record 1012);
+    BEGIN
+      WITH JobJnlLine DO BEGIN
+        IF JobResPrice."Apply Job Price" THEN BEGIN
+
+          // start psa18.ms   // Note: consider also "Invoicing Qty. per UOM" (see same in fct. FindJobJnlLinePrice
+          //"Unit Price" := JobResPrice."Unit Price (Base)" * "Qty. per Unit of Measure";
+          "Unit Price" := JobResPrice."Unit Price" * "Invoicing Qty. per UOM";
+          // stop psa18.ms
+
+          // START KVS001.stw
+          JobResPrice.TESTFIELD("Unit Cost Factor",0);
+          // STOP KVS001.stw
+
+          "Cost Factor" := JobResPrice."Unit Cost Factor";
+        END;
+        IF JobResPrice."Apply Job Discount" THEN
+          "Line Discount %" := JobResPrice."Line Discount %";
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyJobGLAccPriceToJobJnlLine@48(VAR JobJnlLine@1001 : Record 210;JobGLAccPrice@1000 : Record 1014);
+    BEGIN
+      WITH JobJnlLine DO BEGIN
+        "Unit Cost" := JobGLAccPrice."Unit Cost";
+        "Unit Price" := JobGLAccPrice."Unit Price" * "Qty. per Unit of Measure";
+        // START KVS001.stw
+        JobGLAccPrice.TESTFIELD("Unit Cost Factor",0);
+        // STOP KVS001.stw
+        "Cost Factor" := JobGLAccPrice."Unit Cost Factor";
+        "Line Discount %" := JobGLAccPrice."Line Discount %";
+      END;
+    END;
+
+    LOCAL PROCEDURE JobJnlLineFindJTPrice@42(VAR JobJnlLine@1000 : Record 210);
+    VAR
+      JobItemPrice@1003 : Record 1013;
+      JobResPrice@1002 : Record 1012;
+      JobGLAccPrice@1001 : Record 1014;
+    BEGIN
+      WITH JobJnlLine DO
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              JobItemPrice.SETRANGE("Job No.","Job No.");
+              JobItemPrice.SETRANGE("Item No.","No.");
+              JobItemPrice.SETRANGE("Variant Code","Variant Code");
+              JobItemPrice.SETRANGE("Unit of Measure Code","Unit of Measure Code");
+      // start psa16.mr
+      //        JobItemPrice.SETRANGE("Currency Code","Currency Code");
+              JobItemPrice.SETRANGE("Currency Code","Invoice Currency Code");
+      // stop psa16.mr
+              JobItemPrice.SETRANGE("Job Task No.","Job Task No.");
+              IF JobItemPrice.FINDFIRST THEN
+                CopyJobItemPriceToJobJnlLine(JobJnlLine,JobItemPrice)
+              ELSE BEGIN
+                JobItemPrice.SETRANGE("Job Task No.",' ');
+                IF JobItemPrice.FINDFIRST THEN
+                  CopyJobItemPriceToJobJnlLine(JobJnlLine,JobItemPrice);
+              END;
+              IF JobItemPrice.ISEMPTY OR (NOT JobItemPrice."Apply Job Discount") THEN
+                FindJobJnlLineLineDisc(JobJnlLine);
+              OnAfterJobJnlLineFindJTPriceItem(JobJnlLine);
+            END;
+          Type::Resource:
+            BEGIN
+              Res.GET("No.");
+              JobResPrice.SETRANGE("Job No.","Job No.");
+              // start psa16.mr + psa24.mr
+              // standard:
+              //JobResPrice.SETRANGE("Currency Code","Currency Code");
+              JobResPrice.SETRANGE("Currency Code","Invoice Currency Code");
+              JobResPrice.SETFILTER("Ending Date",'%1|>=%2',0D,JobJnlLine."Posting Date");
+              JobResPrice.SETRANGE("Starting Date",0D,JobJnlLine."Posting Date");
+              // stop psa16.mr + psa24.mr
+              JobResPrice.SETRANGE("Job Task No.","Job Task No.");
+              CASE TRUE OF
+                JobJnlLineFindJobResPrice(JobJnlLine,JobResPrice,JobResPrice.Type::Resource):
+                  CopyJobResPriceToJobJnlLine(JobJnlLine,JobResPrice);
+                JobJnlLineFindJobResPrice(JobJnlLine,JobResPrice,JobResPrice.Type::"Group(Resource)"):
+                  CopyJobResPriceToJobJnlLine(JobJnlLine,JobResPrice);
+                JobJnlLineFindJobResPrice(JobJnlLine,JobResPrice,JobResPrice.Type::All):
+                  CopyJobResPriceToJobJnlLine(JobJnlLine,JobResPrice);
+                ELSE
+                  BEGIN
+                  JobResPrice.SETRANGE("Job Task No.",'');
+                  CASE TRUE OF
+                    JobJnlLineFindJobResPrice(JobJnlLine,JobResPrice,JobResPrice.Type::Resource):
+                      CopyJobResPriceToJobJnlLine(JobJnlLine,JobResPrice);
+                    JobJnlLineFindJobResPrice(JobJnlLine,JobResPrice,JobResPrice.Type::"Group(Resource)"):
+                      CopyJobResPriceToJobJnlLine(JobJnlLine,JobResPrice);
+                    JobJnlLineFindJobResPrice(JobJnlLine,JobResPrice,JobResPrice.Type::All):
+                      CopyJobResPriceToJobJnlLine(JobJnlLine,JobResPrice);
+                  END;
+                END;
+              END;
+              OnAfterJobJnlLineFindJTPriceResource(JobJnlLine);
+            END;
+          Type::"G/L Account":
+            BEGIN
+              JobGLAccPrice.SETRANGE("Job No.","Job No.");
+              JobGLAccPrice.SETRANGE("G/L Account No.","No.");
+      // start psa16.mr
+      //        JobGLAccPrice.SETRANGE("Currency Code","Currency Code");
+              JobGLAccPrice.SETRANGE("Currency Code","Invoice Currency Code");
+      // stop psa16.mr
+              JobGLAccPrice.SETRANGE("Job Task No.","Job Task No.");
+              IF JobGLAccPrice.FINDFIRST THEN
+                CopyJobGLAccPriceToJobJnlLine(JobJnlLine,JobGLAccPrice)
+              ELSE BEGIN
+                JobGLAccPrice.SETRANGE("Job Task No.",'');
+                IF JobGLAccPrice.FINDFIRST THEN;
+                CopyJobGLAccPriceToJobJnlLine(JobJnlLine,JobGLAccPrice);
+              END;
+              OnAfterJobJnlLineFindJTPriceGLAccount(JobJnlLine);
+            END;
+        END;
+    END;
+
+    LOCAL PROCEDURE CopyJobItemPriceToJobJnlLine@43(VAR JobJnlLine@1001 : Record 210;JobItemPrice@1000 : Record 1013);
+    BEGIN
+      WITH JobJnlLine DO BEGIN
+        IF JobItemPrice."Apply Job Price" THEN BEGIN
+          "Unit Price" := JobItemPrice."Unit Price";
+          // START KVS001.stw
+          JobItemPrice.TESTFIELD("Unit Cost Factor",0);
+          // STOP KVS001.stw
+          "Cost Factor" := JobItemPrice."Unit Cost Factor";
+        END;
+        IF JobItemPrice."Apply Job Discount" THEN
+          "Line Discount %" := JobItemPrice."Line Discount %";
+      END;
+    END;
+
+    LOCAL PROCEDURE FindJobPlanningLineLineDisc@39(VAR JobPlanningLine@1000 : Record 1003);
+    BEGIN
+      WITH JobPlanningLine DO BEGIN
+        SetCurrency("Currency Code","Currency Factor","Planning Date");
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+        TESTFIELD("Qty. per Unit of Measure");
+        IF Type = Type::Item THEN BEGIN
+          JobPlanningLineLineDiscExists(JobPlanningLine,FALSE);
+
+          // Start KFW17.tm
+          // CalcBestLineDisc(TempSalesLineDisc);
+          CalcBestLineDisc(TempSalesLineDisc,FALSE);
+          // Stop KFW17.tm
+
+          IF AllowLineDisc THEN
+            "Line Discount %" := TempSalesLineDisc."Line Discount %"
+          ELSE
+            "Line Discount %" := 0;
+        END;
+      END;
+
+      OnAfterFindJobPlanningLineLineDisc(JobPlanningLine,TempSalesLineDisc);
+    END;
+
+    LOCAL PROCEDURE JobPlanningLineLineDiscExists@49(VAR JobPlanningLine@1000 : Record 1003;ShowAll@1002 : Boolean) : Boolean;
+    VAR
+      Job@1001 : Record 167;
+    BEGIN
+      WITH JobPlanningLine DO
+        IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
+          // START PSA021.stw
+          TESTFIELD("Job No.");
+          // STOP PSA021.stw
+
+          Job.GET("Job No.");
+          OnBeforeJobPlanningLineLineDiscExists(JobPlanningLine);
+          FindSalesLineDisc(
+            TempSalesLineDisc,Job."Bill-to Customer No.",Job."Bill-to Contact No.",
+            Job."Customer Disc. Group",'',"No.",Item."Item Disc. Group","Variant Code","Unit of Measure Code",
+            "Currency Code",JobPlanningLineStartDate(JobPlanningLine,DateCaption),ShowAll
+
+            // start kfw03.MS
+            ,'', // because field Job."Responsibility Center" not defined in Standard NAV500SP1
+            TempSalesCondLineLineDisc,
+            JobPlanningLine."Unit Price"
+            // stop kfw03.MS
+
+            // Start KFW18.tm
+            ,'' // Sales Order Type
+            // Stop KFW18.tm
+
+            );
+
+          OnAfterJobPlanningLineLineDiscExists(JobPlanningLine);
+          EXIT(TempSalesLineDisc.FIND('-'));
+        END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE JobPlanningLineStartDate@51(JobPlanningLine@1000 : Record 1003;VAR DateCaption@1001 : Text[30]) : Date;
+    BEGIN
+      DateCaption := JobPlanningLine.FIELDCAPTION("Planning Date");
+      EXIT(JobPlanningLine."Planning Date");
+    END;
+
+    LOCAL PROCEDURE FindJobJnlLineLineDisc@58(VAR JobJnlLine@1000 : Record 210);
+    BEGIN
+      WITH JobJnlLine DO BEGIN
+      // start psa16.mr
+      //  SetCurrency("Currency Code","Currency Factor","Posting Date");
+        SetCurrency("Invoice Currency Code","Invoice Currency Factor","Posting Date");
+      // stop psa16.mr
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+        TESTFIELD("Qty. per Unit of Measure");
+        IF Type = Type::Item THEN BEGIN
+          JobJnlLineLineDiscExists(JobJnlLine,FALSE);
+
+          // Start KFW17.tm
+          // CalcBestLineDisc(TempSalesLineDisc);
+          CalcBestLineDisc(TempSalesLineDisc,FALSE);
+          // Stop KFW17.tm
+
+          "Line Discount %" := TempSalesLineDisc."Line Discount %";
+        END;
+      END;
+
+      OnAfterFindJobJnlLineLineDisc(JobJnlLine,TempSalesLineDisc);
+    END;
+
+    LOCAL PROCEDURE JobJnlLineLineDiscExists@57(VAR JobJnlLine@1000 : Record 210;ShowAll@1002 : Boolean) : Boolean;
+    VAR
+      Job@1001 : Record 167;
+    BEGIN
+      WITH JobJnlLine DO
+        IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
+          // START PSA021.stw
+          TESTFIELD("Job No.");
+          // STOP PSA021.stw
+
+          Job.GET("Job No.");
+          OnBeforeJobJnlLineLineDiscExists(JobJnlLine);
+          FindSalesLineDisc(
+            TempSalesLineDisc,Job."Bill-to Customer No.",Job."Bill-to Contact No.",
+            Job."Customer Disc. Group",'',"No.",Item."Item Disc. Group","Variant Code","Unit of Measure Code",
+      // start psa16.mr
+      //      "Currency Code",JobJnlLineStartDate(JobJnlLine,DateCaption),ShowAll);
+            "Invoice Currency Code",JobJnlLineStartDate(JobJnlLine,DateCaption),ShowAll
+      // stop psa16.mr
+
+            // start kfw03.MS
+            ,'', // because field Job."Responsibility Center" not defined in Standard NAV500SP1
+            TempSalesCondLineLineDisc,
+            JobJnlLine."Unit Price"
+            // stop kfw03.MS
+
+            // Start KFW18.tm
+            ,'' // Sales Order Type
+            // Stop KFW18.tm
+
+          );
+          OnAfterJobJnlLineLineDiscExists(JobJnlLine);
+          EXIT(TempSalesLineDisc.FIND('-'));
+        END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE JobJnlLineStartDate@55(JobJnlLine@1000 : Record 210;VAR DateCaption@1001 : Text[30]) : Date;
+    BEGIN
+      DateCaption := JobJnlLine.FIELDCAPTION("Posting Date");
+      EXIT(JobJnlLine."Posting Date");
+    END;
+
+    LOCAL PROCEDURE FindJobResPrice@70(VAR JobResPrice@1000 : Record 1012;WorkTypeCode@1001 : Code[10]) : Boolean;
+    BEGIN
+      JobResPrice.SETRANGE("Work Type Code",WorkTypeCode);
+      // start psa24.mr
+      //IF JobResPrice.FINDFIRST THEN
+      IF JobResPrice.FINDLAST THEN  //newest Price
+      // stop psa24.mr
+        EXIT(TRUE);
+
+      // start psa24.mr
+      // standard deactivated: BLANK WorkType is not a default!
+      //JobResPrice.SETRANGE("Work Type Code",'');
+      //EXIT(JobResPrice.FINDFIRST);
+      // stop psa24.mr
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcBestUnitPrice@108(VAR SalesPrice@1000 : Record 7002);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcBestUnitPriceAsItemUnitPrice@96(VAR SalesPrice@1000 : Record 7002;VAR Item@1001 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindItemJnlLinePrice@54(VAR ItemJournalLine@1000 : Record 83;VAR SalesPrice@1001 : Record 7002;CalledByFieldNo@1002 : Integer;FoundSalesPrice@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindJobJnlLineResPrice@93(VAR JobJournalLine@1000 : Record 210;VAR ResourcePrice@1001 : Record 201);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindJobJnlLineLineDisc@97(VAR JobJournalLine@1000 : Record 210;VAR TempSalesLineDisc@1001 : TEMPORARY Record 7004);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindJobPlanningLineLineDisc@92(VAR JobPlanningLine@1000 : Record 1003;VAR TempSalesLineDisc@1001 : TEMPORARY Record 7004);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindJobPlanningLineResPrice@89(VAR JobPlanningLine@1000 : Record 1003;VAR ResourcePrice@1001 : Record 201);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindStdItemJnlLinePrice@69(VAR StdItemJnlLine@1001 : Record 753;VAR SalesPrice@1002 : Record 7002;CalledByFieldNo@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindSalesLinePrice@8(VAR SalesLine@1001 : Record 37;VAR SalesHeader@1002 : Record 36;VAR SalesPrice@1003 : Record 7002;VAR ResourcePrice@1004 : Record 201;CalledByFieldNo@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindSalesLineLineDisc@9(VAR SalesLine@1001 : Record 37;VAR SalesHeader@1000 : Record 36;VAR SalesLineDiscount@1002 : Record 7004);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindSalesPrice@56(VAR ToSalesPrice@1010 : Record 7002;VAR FromSalesPrice@1011 : Record 7002;QtyPerUOM@1012 : Decimal;Qty@1013 : Decimal;CustNo@1009 : Code[20];ContNo@1008 : Code[20];CustPriceGrCode@1007 : Code[10];CampaignNo@1006 : Code[20];ItemNo@1005 : Code[20];VariantCode@1004 : Code[10];UOM@1003 : Code[10];CurrencyCode@1002 : Code[10];StartingDate@1001 : Date;ShowAll@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindSalesLineItemPrice@107(VAR SalesLine@1000 : Record 37;VAR TempSalesPrice@1001 : TEMPORARY Record 7002;VAR FoundSalesPrice@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindSalesLineResPrice@86(VAR SalesLine@1000 : Record 37;VAR ResPrice@1001 : Record 201);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindSalesLineDisc@85(VAR ToSalesLineDisc@1011 : Record 7004;CustNo@1010 : Code[20];ContNo@1009 : Code[20];CustDiscGrCode@1008 : Code[20];CampaignNo@1007 : Code[20];ItemNo@1006 : Code[20];ItemDiscGrCode@1005 : Code[20];VariantCode@1004 : Code[10];UOM@1003 : Code[10];CurrencyCode@1002 : Code[10];StartingDate@1001 : Date;ShowAll@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindServLinePrice@50(VAR ServiceLine@1000 : Record 5902;VAR ServiceHeader@1001 : Record 5900;VAR SalesPrice@1002 : Record 7002;VAR ResourcePrice@1003 : Record 201;VAR ServiceCost@1004 : Record 5905;CalledByFieldNo@1005 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindServLineResPrice@90(VAR ServiceLine@1000 : Record 5902;VAR ResPrice@1001 : Record 201);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindServLineDisc@59(VAR ServiceLine@1001 : Record 5902;VAR ServiceHeader@1000 : Record 5900;VAR SalesLineDiscount@1002 : Record 7004);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetSalesLinePrice@68(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;VAR TempSalesPrice@1002 : TEMPORARY Record 7002);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetSalesLineLineDisc@91(VAR SalesLine@1000 : Record 37;VAR SalesLineDiscount@1001 : Record 7004);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterJobJnlLineFindJTPriceGLAccount@105(VAR JobJournalLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterJobJnlLineFindJTPriceItem@98(VAR JobJournalLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterJobJnlLineFindJTPriceResource@102(VAR JobJournalLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterJobJnlLineLineDiscExists@103(VAR JobJournalLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterJobPlanningLineLineDiscExists@95(VAR JobPlanningLine@1000 : Record 1003);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSalesLineLineDiscExists@72(VAR SalesLine@1000 : Record 37;VAR SalesHeader@1003 : Record 36;VAR TempSalesLineDisc@1002 : TEMPORARY Record 7004;ShowAll@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSalesLinePriceExists@75(VAR SalesLine@1000 : Record 37;VAR SalesHeader@1001 : Record 36;VAR TempSalesPrice@1002 : TEMPORARY Record 7002;ShowAll@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterServLinePriceExists@80(VAR ServiceLine@1000 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterServLineLineDiscExists@84(VAR ServiceLine@1000 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcBestUnitPrice@112(VAR SalesPrice@1000 : Record 7002);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeConvertPriceToVAT@104(VAR VATPostingSetup@1000 : Record 325);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindAnalysisReportPrice@81(ItemNo@1000 : Code[20];Date@1001 : Date;VAR UnitPrice@1002 : Decimal;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindItemJnlLinePrice@74(VAR ItemJournalLine@1000 : Record 83;CalledByFieldNo@1002 : Integer;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindJobJnlLinePrice@88(VAR JobJournalLine@1000 : Record 210;CalledByFieldNo@1002 : Integer;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindJobPlanningLinePrice@87(VAR JobPlanningLine@1000 : Record 1003;CalledByFieldNo@1002 : Integer;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindSalesPrice@71(VAR ToSalesPrice@1010 : Record 7002;VAR FromSalesPrice@1011 : Record 7002;VAR QtyPerUOM@1012 : Decimal;VAR Qty@1013 : Decimal;VAR CustNo@1009 : Code[20];VAR ContNo@1008 : Code[20];VAR CustPriceGrCode@1007 : Code[10];VAR CampaignNo@1006 : Code[20];VAR ItemNo@1005 : Code[20];VAR VariantCode@1004 : Code[10];VAR UOM@1003 : Code[10];VAR CurrencyCode@1002 : Code[10];VAR StartingDate@1001 : Date;VAR ShowAll@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindSalesLinePrice@109(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36;CalledByFieldNo@1002 : Integer;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindSalesLineDisc@82(VAR ToSalesLineDisc@1011 : Record 7004;CustNo@1010 : Code[20];ContNo@1009 : Code[20];CustDiscGrCode@1008 : Code[20];CampaignNo@1007 : Code[20];ItemNo@1006 : Code[20];ItemDiscGrCode@1005 : Code[20];VariantCode@1004 : Code[10];UOM@1003 : Code[10];CurrencyCode@1002 : Code[10];StartingDate@1001 : Date;ShowAll@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindSalesLineLineDisc@110(VAR SalesLine@1000 : Record 37;VAR SalesHeader@1001 : Record 36;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindServLinePrice@111(VAR ServiceLine@1000 : Record 5902;ServiceHeader@1001 : Record 5900;CalledByFieldNo@1002 : Integer;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindServLineDisc@78(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindStdItemJnlLinePrice@79(VAR StandardItemJournalLine@1000 : Record 753;CalledByFieldNo@1002 : Integer;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetSalesLineLineDisc@100(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeJobJnlLineLineDiscExists@101(VAR JobJournalLine@1000 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeJobPlanningLineLineDiscExists@94(VAR JobPlanningLine@1000 : Record 1003);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeJobPlanningLineFindJTPrice@113(VAR JobPlanningLine@1000 : Record 1003;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesLineLineDiscExists@73(VAR SalesLine@1000 : Record 37;VAR SalesHeader@1001 : Record 36;VAR TempSalesLineDisc@1002 : TEMPORARY Record 7004;StartingDate@1005 : Date;Qty@1003 : Decimal;QtyPerUOM@1004 : Decimal;ShowAll@1006 : Boolean;VAR IsHandled@1007 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesLinePriceExists@76(VAR SalesLine@1000 : Record 37;VAR SalesHeader@1001 : Record 36;VAR TempSalesPrice@1002 : TEMPORARY Record 7002;Currency@1003 : Record 4;CurrencyFactor@1004 : Decimal;StartingDate@1005 : Date;Qty@1006 : Decimal;QtyPerUOM@1007 : Decimal;ShowAll@1008 : Boolean;VAR InHandled@1009 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServLinePriceExists@77(VAR ServiceLine@1000 : Record 5902;VAR ServiceHeader@1001 : Record 5900;VAR TempSalesPrice@1002 : TEMPORARY Record 7002;ShowAll@1003 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServLineLineDiscExists@83(VAR ServiceLine@1000 : Record 5902;VAR ServiceHeader@1001 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetCustNoForSalesHeader@53(VAR SalesHeader@1000 : Record 36;VAR CustomerNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindSalesLineDiscOnAfterSetFilters@99(VAR SalesLineDiscount@1000 : Record 7004);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindSalesLineLineDiscOnBeforeCalcLineDisc@106(VAR SalesHeader@1000 : Record 36;SalesLine@1001 : Record 37;VAR TempSalesLineDiscount@1002 : TEMPORARY Record 7004;Qty@1003 : Decimal;QtyPerUOM@1004 : Decimal;VAR IsHandled@1005 : Boolean);
+    BEGIN
+    END;
+
+    PROCEDURE _KFWF_@5048767();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetDocLocationCode@5048977(DocLocationCodePar@5048750 : Code[10]);
+    BEGIN
+      // Start kfw025.wme
+      DocLocationCode := DocLocationCodePar;
+      // Stop kfw025.wme
+    END;
+
+    LOCAL PROCEDURE IsInPriceGrpMinQty@5048787(UnitofMeasureCodePar@5048750 : Code[10];MinQtyPar@5048751 : Decimal) : Boolean;
+    BEGIN
+      // start kfw025.wme + KFW026.DM
+      IF UnitofMeasureCodePar = '' THEN
+        EXIT(MinQtyPar <= QtyPerUOM * QtyItemPriceGrp);
+      EXIT(MinQtyPar <= QtyItemPriceGrp);
+      // stop kfw025.wme + KFW026.DM
+    END;
+
+    LOCAL PROCEDURE IsInDiscGrpMinQty@5048788(unitOfMeasureCodePar@5048750 : Code[10];minQtyPar@5048751 : Decimal) : Boolean;
+    BEGIN
+      // Start kfw025.wme + KFW026.DM
+      IF unitOfMeasureCodePar = '' THEN
+        EXIT(minQtyPar <= QtyPerUOM * QtyItemDiscGrp);
+      EXIT(minQtyPar <= QtyItemDiscGrp);
+      // Stop kfw025.wme + KFW026.DM
+    END;
+
+    PROCEDURE CopySalesPriceToSalesPricePubl@5048766(VAR fromSalesPriceVar@5048756 : Record 7002;VAR toSalesPriceVar@5048755 : Record 7002;VAR toSalesCondLineVar@5048757 : Record 5048871;docCurrencyPar@5048758 : Record 4;docCurrencyFactorPar@5048759 : Decimal;docExchRateDatePar@5048760 : Date;docUOMCodePar@5048761 : Code[10];docQtyPerUOMPar@5048762 : Decimal;docQtyPar@5048763 : Decimal;docItemNoPar@5048764 : Code[20];DocVariantCodePar@5048765 : Code[10];DocLocationCodePar@5048766 : Code[10];HierarchyLevelPar@5157102 : Integer);
+    BEGIN
+      // This function is used in codeunit 5048879 ("Sales Price Lib").
+
+      // The function calls only the standard-function CopySalesPriceToSalesPrice with the same parameter like itself.
+      // The function is necessary to use the standard-function from outside of this codeunit, because the standard-function
+      // has the property Local = Yes
+
+      // KFW10.MS - Note: new parameter docItemNoPar added
+      // kfw025.wme:      new parameter DocVariantCodePar
+      //                                DocLocationCodePar
+      // KFW026.DM - Note: new parameter HierarchyLevelPar added
+
+      // Start kfw03.MS + kfw04.MS + KFW10.MS + kfw025.wme + KFW026.DM
+      SetCurrency(docCurrencyPar.Code,docCurrencyFactorPar,docExchRateDatePar);
+      SetUoM(ABS(docQtyPar),docQtyPerUOMPar);
+      SetDocLocationCode(DocLocationCodePar);
+
+      HierarchyLevel := HierarchyLevelPar;
+      UseHierarchyLevel := TRUE;
+
+      CopySalesPriceToSalesPrice(
+        fromSalesPriceVar,toSalesPriceVar,
+        docUOMCodePar,
+        docItemNoPar,DocVariantCodePar,
+        toSalesCondLineVar);
+
+      HierarchyLevel := 0;
+      UseHierarchyLevel := FALSE;
+      // Stop KFW03.MS + kfw04.MS + KFW10.MS + kfw025.wme + KFW026.DM
+    END;
+
+    PROCEDURE CopySalesDiscToSalesDiscPublic@5048765(VAR fromSalesLineDiscVar@5048756 : Record 7004;VAR toSalesLineDiscVar@5048755 : Record 7004;itemNoPar@5048759 : Code[20];initialPricePar@5048758 : Decimal;VAR toSalesCondLineVar@5048757 : Record 5048871;docCurrencyPar@5048765 : Record 4;docCurrencyFactorPar@5048764 : Decimal;docExchRateDatePar@5048763 : Date;docUOMCodePar@5048762 : Code[10];docQtyPerUOMPar@5048761 : Decimal;docQtyPar@5048760 : Decimal;HierarchyLevelPar@5157102 : Integer);
+    BEGIN
+      // This function is used in codeunit 5048879 ("Sales Price Lib").
+
+      // The function calls only the standard-function CopySalesDiscToSalesDisc with the same parameter like itself.
+      // The function is necessary to use the standard-function from outside of this codeunit, because the standard-function
+      // has the property Local = Yes
+
+      // KFW026.DM - Note: new parameter HierarchyLevelPar added
+
+      // Start kfw03.MS + kfw04.MS + kfw025.wme + KFW026.DM
+      SetCurrency(docCurrencyPar.Code,docCurrencyFactorPar,docExchRateDatePar);
+      SetUoM(ABS(docQtyPar),docQtyPerUOMPar);
+
+      HierarchyLevel := HierarchyLevelPar;
+      UseHierarchyLevel := TRUE;
+
+      CopySalesDiscToSalesDisc(
+        fromSalesLineDiscVar,toSalesLineDiscVar,
+        docUOMCodePar,
+        itemNoPar,
+        initialPricePar,
+        toSalesCondLineVar);
+
+      HierarchyLevel := 0;
+      UseHierarchyLevel := FALSE;
+      // Stop KFW03.MS + kfw04.MS + kfw025.wme + KFW026.DM
+    END;
+
+    PROCEDURE GetTempSalesPriceDiscCalcLine0@5048783(VAR salesPriceDiscCalcLineVar@5048755 : Record 5048872;salesPriceDiscCalcLineTypePar@5048756 : 'Price,Line Discount');
+    BEGIN
+      // start kfw08.MS + KFW14.MS
+
+      // This function is called in table 37.
+      // It gives back the records of the temporary variable TempSalesPriceDiscCalcLine0 (global of this codeunit here)
+      // to table 37
+
+      salesPriceDiscCalcLineVar.RESET;
+      salesPriceDiscCalcLineVar.SETRANGE("Line Type", salesPriceDiscCalcLineTypePar);
+      IF NOT salesPriceDiscCalcLineVar.ISEMPTY THEN
+        salesPriceDiscCalcLineVar.DELETEALL;
+
+      TempSalesPriceDiscCalcLine0.RESET;
+      TempSalesPriceDiscCalcLine0.SETRANGE("Line Type", salesPriceDiscCalcLineTypePar);
+      IF TempSalesPriceDiscCalcLine0.FINDSET THEN REPEAT
+        salesPriceDiscCalcLineVar := TempSalesPriceDiscCalcLine0;
+        salesPriceDiscCalcLineVar.INSERT;
+      UNTIL TempSalesPriceDiscCalcLine0.NEXT = 0;
+
+      salesPriceDiscCalcLineVar.RESET;
+      // stop kfw08.MS + KFW14.MS
+    END;
+
+    LOCAL PROCEDURE ReplacePriceIfMoreSpecific@5048785(salesPricePar@5048750 : Record 7002;VAR bestSalesPriceVar@5048751 : Record 7002);
+    VAR
+      salesTypePriorityLoc@5048752 : Integer;
+      bestSalesTypePriorityLoc@5048753 : Integer;
+    BEGIN
+      // Replace bestSalesPriceVar with salesPricePar if the latter is more specific.
+      // The priority is:
+      // 1. "Hierarchy Level (Price Calc.)": Lower hierarchy level means higher priority
+      // 2. "Sales Type": Campaign, Customer, Customer Price Group, All Customers
+      // 3. "Sales Order Type": Filled, Blank
+      // 4. "Type": Item, Item Price Group
+      // 5. "Variant Code": Filled, Blank
+      // 6. "Unit of Measure Code": Filled, Blank
+      // 7. "Currency Code": Filled, Blank
+      // 8. "Responsibility Center": Filled, Blank
+      // 9. "Minimum Quantity": High, Low
+      // 10. "Starting Date": New, Old, Blank
+
+      // Start KFW19.wme + KFW020.wme + kfw025.wme + KFW026.DM
+      // 1. "Hierarchy Level (Price Calc.)": Lower hierarchy level means higher priority
+      IF salesPricePar."Hierarchy Level (Price Calc.)" <> bestSalesPriceVar."Hierarchy Level (Price Calc.)" THEN BEGIN
+        IF salesPricePar."Hierarchy Level (Price Calc.)" < bestSalesPriceVar."Hierarchy Level (Price Calc.)" THEN BEGIN
+          bestSalesPriceVar := salesPricePar;
+        END;
+        EXIT;
+      END;
+
+      // 2. "Sales Type": Campaign, Customer, Customer Price Group, All Customers
+      CASE salesPricePar."Sales Type" OF
+        salesPricePar."Sales Type"::Campaign:
+          BEGIN
+            salesTypePriorityLoc := 1;
+          END;
+        salesPricePar."Sales Type"::Customer:
+          BEGIN
+            salesTypePriorityLoc := 2;
+          END;
+        salesPricePar."Sales Type"::"Customer Price Group":
+          BEGIN
+            salesTypePriorityLoc := 3;
+          END;
+        salesPricePar."Sales Type"::"All Customers":
+          BEGIN
+            salesTypePriorityLoc := 4;
+          END;
+        ELSE
+          salesPricePar.FIELDERROR("Sales Type");
+      END;
+
+      CASE bestSalesPriceVar."Sales Type" OF
+        bestSalesPriceVar."Sales Type"::Campaign:
+          BEGIN
+            bestSalesTypePriorityLoc := 1;
+          END;
+        bestSalesPriceVar."Sales Type"::Customer:
+          BEGIN
+            bestSalesTypePriorityLoc := 2;
+          END;
+        bestSalesPriceVar."Sales Type"::"Customer Price Group":
+          BEGIN
+            bestSalesTypePriorityLoc := 3;
+          END;
+        bestSalesPriceVar."Sales Type"::"All Customers":
+          BEGIN
+            bestSalesTypePriorityLoc := 4;
+          END;
+        ELSE
+          bestSalesPriceVar.FIELDERROR("Sales Type");
+      END;
+
+      IF salesTypePriorityLoc <> bestSalesTypePriorityLoc THEN BEGIN
+        IF salesTypePriorityLoc < bestSalesTypePriorityLoc THEN BEGIN
+          bestSalesPriceVar := salesPricePar;
+        END;
+        EXIT;
+      END;
+
+      // 3. "Sales Order Type": Filled, Blank
+      IF (salesPricePar."Sales Order Type" <> '') <> (bestSalesPriceVar."Sales Order Type" <> '') THEN BEGIN
+        IF salesPricePar."Sales Order Type" <> '' THEN BEGIN
+          bestSalesPriceVar := salesPricePar;
+        END;
+        EXIT;
+      END;
+
+      // 4. "Type": Item, Item Price Group
+      IF salesPricePar.Type <> bestSalesPriceVar.Type THEN BEGIN
+        IF salesPricePar.Type < bestSalesPriceVar.Type THEN BEGIN
+          bestSalesPriceVar := salesPricePar;
+        END;
+        EXIT;
+      END;
+
+      // 5. "Variant Code": Filled, Blank
+      IF (salesPricePar."Variant Code" <> '') <> (bestSalesPriceVar."Variant Code" <> '') THEN BEGIN
+        IF salesPricePar."Variant Code" <> '' THEN BEGIN
+          bestSalesPriceVar := salesPricePar;
+        END;
+        EXIT;
+      END;
+
+      // 6. "Unit of Measure Code": Filled, Blank
+      IF (salesPricePar."Unit of Measure Code" <> '') <> (bestSalesPriceVar."Unit of Measure Code" <> '') THEN BEGIN
+        IF salesPricePar."Unit of Measure Code" <> '' THEN BEGIN
+          bestSalesPriceVar := salesPricePar;
+        END;
+        EXIT;
+      END;
+
+      // 7. "Currency Code": Filled, Blank
+      IF (salesPricePar."Currency Code" <> '') <> (bestSalesPriceVar."Currency Code" <> '') THEN BEGIN
+        IF salesPricePar."Currency Code" <> '' THEN BEGIN
+          bestSalesPriceVar := salesPricePar;
+        END;
+        EXIT;
+      END;
+
+      // 8. "Responsibility Center": Filled, Blank
+      IF (salesPricePar."Responsibility Center" <> '') <> (bestSalesPriceVar."Responsibility Center" <> '') THEN BEGIN
+        IF salesPricePar."Responsibility Center" <> '' THEN BEGIN
+          bestSalesPriceVar := salesPricePar;
+        END;
+        EXIT;
+      END;
+
+      // 9. "Minimum Quantity": High, Low
+      IF salesPricePar."Minimum Quantity" <> bestSalesPriceVar."Minimum Quantity" THEN BEGIN
+        IF salesPricePar."Minimum Quantity" > bestSalesPriceVar."Minimum Quantity" THEN BEGIN
+          bestSalesPriceVar := salesPricePar;
+        END;
+        EXIT;
+      END;
+
+      // 10. "Starting Date": New, Old, Blank
+      IF salesPricePar."Starting Date" <> bestSalesPriceVar."Starting Date" THEN BEGIN
+        IF salesPricePar."Starting Date" > bestSalesPriceVar."Starting Date" THEN BEGIN
+          bestSalesPriceVar := salesPricePar;
+        END;
+        EXIT;
+      END;
+      // Stop KFW19.wme + KFW020.wme + kfw025.wme + KFW026.DM
+    END;
+
+    LOCAL PROCEDURE ReplaceLineDiscIfMoreSpecific@5048786(salesLineDiscPar@5048750 : Record 7004;VAR bestSalesLineDiscVar@5048751 : Record 7004);
+    VAR
+      salesTypePriorityLoc@5048752 : Integer;
+      bestSalesTypePriorityLoc@5048753 : Integer;
+    BEGIN
+      // Replace bestSalesLineDiscVar with salesLineDiscPar if the latter is more specific.
+      // The priority is:
+      // 1. "Hierarchy Level (Price Calc.)": Lower hierarchy level means higher priority
+      // 2. "Sales Type": Campaign, Customer, Customer Disc. Group, All Customers
+      // 3. "Sales Order Type": Filled, Blank
+      // 4. "Type": Item, Item Disc. Group
+      // 5. "Variant Code": Filled, Blank
+      // 6. "Unit of Measure Code": Filled, Blank
+      // 7. "Currency Code": Filled, Blank
+      // 8. "Responsibility Center": Filled, Blank
+      // 9. "Minimum Quantity": High, Low
+      // 10. "Starting Date": New, Old, Blank
+
+      // Start KFW19.wme + KFW020.wme + KFW026.DM + kfw025.wme
+      // 1. "Hierarchy Level (Price Calc.)": Lower hierarchy level means higher priority
+      IF salesLineDiscPar."Hierarchy Level (Price Calc.)" <> bestSalesLineDiscVar."Hierarchy Level (Price Calc.)" THEN BEGIN
+        IF salesLineDiscPar."Hierarchy Level (Price Calc.)" < bestSalesLineDiscVar."Hierarchy Level (Price Calc.)" THEN BEGIN
+          bestSalesLineDiscVar := salesLineDiscPar;
+        END;
+        EXIT;
+      END;
+
+      // 2. "Sales Type": Campaign, Customer, Customer Disc. Group, All Customers
+      CASE salesLineDiscPar."Sales Type" OF
+        salesLineDiscPar."Sales Type"::Campaign:
+          BEGIN
+            salesTypePriorityLoc := 1;
+          END;
+        salesLineDiscPar."Sales Type"::Customer:
+          BEGIN
+            salesTypePriorityLoc := 2;
+          END;
+        salesLineDiscPar."Sales Type"::"Customer Disc. Group":
+          BEGIN
+            salesTypePriorityLoc := 3;
+          END;
+        salesLineDiscPar."Sales Type"::"All Customers":
+          BEGIN
+            salesTypePriorityLoc := 4;
+          END;
+        ELSE
+          salesLineDiscPar.FIELDERROR("Sales Type");
+      END;
+
+      CASE bestSalesLineDiscVar."Sales Type" OF
+        bestSalesLineDiscVar."Sales Type"::Campaign:
+          BEGIN
+            bestSalesTypePriorityLoc := 1;
+          END;
+        bestSalesLineDiscVar."Sales Type"::Customer:
+          BEGIN
+            bestSalesTypePriorityLoc := 2;
+          END;
+        bestSalesLineDiscVar."Sales Type"::"Customer Disc. Group":
+          BEGIN
+            bestSalesTypePriorityLoc := 3;
+          END;
+        bestSalesLineDiscVar."Sales Type"::"All Customers":
+          BEGIN
+            bestSalesTypePriorityLoc := 4;
+          END;
+        ELSE
+          bestSalesLineDiscVar.FIELDERROR("Sales Type");
+      END;
+
+      IF salesTypePriorityLoc <> bestSalesTypePriorityLoc THEN BEGIN
+        IF salesTypePriorityLoc < bestSalesTypePriorityLoc THEN BEGIN
+          bestSalesLineDiscVar := salesLineDiscPar;
+        END;
+        EXIT;
+      END;
+
+      // 3. "Sales Order Type": Filled, Blank
+      IF (salesLineDiscPar."Sales Order Type" <> '') <> (bestSalesLineDiscVar."Sales Order Type" <> '') THEN BEGIN
+        IF salesLineDiscPar."Sales Order Type" <> '' THEN BEGIN
+          bestSalesLineDiscVar := salesLineDiscPar;
+        END;
+        EXIT;
+      END;
+
+      // 4. "Type": Item, Item Disc. Group
+      IF salesLineDiscPar.Type <> bestSalesLineDiscVar.Type THEN BEGIN
+        IF salesLineDiscPar.Type < bestSalesLineDiscVar.Type THEN BEGIN
+          bestSalesLineDiscVar := salesLineDiscPar;
+        END;
+        EXIT;
+      END;
+
+      // 5. "Variant Code": Filled, Blank
+      IF (salesLineDiscPar."Variant Code" <> '') <> (bestSalesLineDiscVar."Variant Code" <> '') THEN BEGIN
+        IF salesLineDiscPar."Variant Code" <> '' THEN BEGIN
+          bestSalesLineDiscVar := salesLineDiscPar;
+        END;
+        EXIT;
+      END;
+
+      // 6. "Unit of Measure Code": Filled, Blank
+      IF (salesLineDiscPar."Unit of Measure Code" <> '') <> (bestSalesLineDiscVar."Unit of Measure Code" <> '') THEN BEGIN
+        IF salesLineDiscPar."Unit of Measure Code" <> '' THEN BEGIN
+          bestSalesLineDiscVar := salesLineDiscPar;
+        END;
+        EXIT;
+      END;
+
+      // 7. "Currency Code": Filled, Blank
+      IF (salesLineDiscPar."Currency Code" <> '') <> (bestSalesLineDiscVar."Currency Code" <> '') THEN BEGIN
+        IF salesLineDiscPar."Currency Code" <> '' THEN BEGIN
+          bestSalesLineDiscVar := salesLineDiscPar;
+        END;
+        EXIT;
+      END;
+
+      // 8. "Responsibility Center": Filled, Blank
+      IF (salesLineDiscPar."Responsibility Center" <> '') <> (bestSalesLineDiscVar."Responsibility Center" <> '') THEN BEGIN
+        IF salesLineDiscPar."Responsibility Center" <> '' THEN BEGIN
+          bestSalesLineDiscVar := salesLineDiscPar;
+        END;
+        EXIT;
+      END;
+
+      // 9. "Minimum Quantity": High, Low
+      IF salesLineDiscPar."Minimum Quantity" <> bestSalesLineDiscVar."Minimum Quantity" THEN BEGIN
+        IF salesLineDiscPar."Minimum Quantity" > bestSalesLineDiscVar."Minimum Quantity" THEN BEGIN
+          bestSalesLineDiscVar := salesLineDiscPar;
+        END;
+        EXIT;
+      END;
+
+      // 10. "Starting Date": New, Old, Blank
+      IF salesLineDiscPar."Starting Date" <> bestSalesLineDiscVar."Starting Date" THEN BEGIN
+        IF salesLineDiscPar."Starting Date" > bestSalesLineDiscVar."Starting Date" THEN BEGIN
+          bestSalesLineDiscVar := salesLineDiscPar;
+        END;
+        EXIT;
+      END;
+      // Stop KFW19.wme + KFW020.wme + KFW026.DM + kfw025.wme
+    END;
+
+    LOCAL PROCEDURE SetPriceHierarchyLevel@5048789(VAR toSalesPriceVar@5048750 : Record 7002);
+    BEGIN
+      // This function fills the field "Hierarchy Level (Price Calc.)" of (temporary) Sales Price record
+      // to differ and find the correct price depending on its hierarchy level
+      // -99999                              = for Campaign (= highest level)
+      // (customer hierarchy level * 2)      = for Customer
+      // (customer hierarchy level * 2) + 1  = for Customer Price Group
+      // 99999                               = for All Customers (= lowest level)
+
+      // Start kfw025.wme + KFW026.DM + ZPE003.wme
+      CASE toSalesPriceVar."Sales Type" OF
+        toSalesPriceVar."Sales Type"::Customer:
+          BEGIN
+            IF UseHierarchyLevel THEN BEGIN
+              toSalesPriceVar."Hierarchy Level (Price Calc.)" := HierarchyLevel * 2;
+            END ELSE BEGIN
+              toSalesPriceVar."Hierarchy Level (Price Calc.)" := 0;
+            END;
+          END;
+        toSalesPriceVar."Sales Type"::"Customer Price Group":
+          BEGIN
+            IF UseHierarchyLevel THEN BEGIN
+              toSalesPriceVar."Hierarchy Level (Price Calc.)" := (HierarchyLevel * 2) + 1;
+            END ELSE BEGIN
+              toSalesPriceVar."Hierarchy Level (Price Calc.)" := 0;
+            END;
+          END;
+        toSalesPriceVar."Sales Type"::"All Customers":
+          BEGIN
+            toSalesPriceVar."Hierarchy Level (Price Calc.)" := 99999;
+          END;
+        toSalesPriceVar."Sales Type"::Campaign:
+          BEGIN
+            toSalesPriceVar."Hierarchy Level (Price Calc.)" := -99999;
+          END;
+        ELSE
+          toSalesPriceVar.FIELDERROR("Sales Type");
+      END;
+      // Stop kfw025.wme + KFW026.DM + ZPE003.wme
+    END;
+
+    LOCAL PROCEDURE SetLineDiscHierarchyLevel@5048790(VAR toSalesLineDiscVar@5048750 : Record 7004);
+    BEGIN
+      // This function fills the field "Hierarchy Level (Price Calc.)" of (temporary) Sales Line Discount record
+      // to differ and find the correct discount depending on its hierarchy level
+      // -99999                              = for Campaign (= highest level)
+      // (customer hierarchy level * 2)      = for Customer
+      // (customer hierarchy level * 2) + 1  = for Customer Discount Group
+      // 99999                               = for All Customers (= lowest level)
+
+      // Start kfw025.wme + KFW026.DM + ZPE003.wme
+      CASE toSalesLineDiscVar."Sales Type" OF
+        toSalesLineDiscVar."Sales Type"::Customer:
+          BEGIN
+            IF UseHierarchyLevel THEN BEGIN
+              toSalesLineDiscVar."Hierarchy Level (Price Calc.)" := HierarchyLevel * 2;
+            END ELSE BEGIN
+              toSalesLineDiscVar."Hierarchy Level (Price Calc.)" := 0;
+            END;
+          END;
+        toSalesLineDiscVar."Sales Type"::"Customer Disc. Group":
+          BEGIN
+            IF UseHierarchyLevel THEN BEGIN
+              toSalesLineDiscVar."Hierarchy Level (Price Calc.)" := (HierarchyLevel * 2) + 1;
+            END ELSE BEGIN
+              toSalesLineDiscVar."Hierarchy Level (Price Calc.)" := 0;
+            END;
+          END;
+        toSalesLineDiscVar."Sales Type"::"All Customers":
+          BEGIN
+            toSalesLineDiscVar."Hierarchy Level (Price Calc.)" := 99999;
+          END;
+        toSalesLineDiscVar."Sales Type"::Campaign:
+          BEGIN
+            toSalesLineDiscVar."Hierarchy Level (Price Calc.)" := -99999;
+          END;
+        ELSE
+          toSalesLineDiscVar.FIELDERROR("Sales Type");
+      END;
+      // Stop kfw025.wme + KFW026.DM + ZPE003.wme
+    END;
+
+    LOCAL PROCEDURE PriceInfoPriceExists@5048764(priceInfoPar@5048751 : Record 5049016;ShowAllPar@5048750 : Boolean) : Boolean;
+    BEGIN
+      // Start KFW18.tm + KFW026.DM
+      WITH priceInfoPar DO BEGIN
+        SetCurrency("Currency Code","Currency Factor",Date);
+        SetVAT("Prices Including VAT","VAT %","VAT Calculation Type","VAT Bus. Posting Group");
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+        // START ZPE004.stw
+        SetDocLocationCode("Location Code");
+        // STOP ZPE004.stw
+
+        IF PricesInCurrency THEN BEGIN
+          TESTFIELD("Currency Factor");
+        END;
+
+        IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
+          FindSalesPrice(
+            TempSalesPrice,
+            "Customer No.",'',"Customer Price Group",'', // '' = "Contact No.", "Campaign Code"
+            "No.","Variant Code","Unit of Measure Code",
+            "Currency Code",Date,ShowAllPar,
+            "Responsibility Center",
+            TempSalesCondLinePrice,
+            "Sales Order Type",
+            "Item Price Group",
+            Item."Item Category Code");
+          EXIT(TempSalesPrice.FINDFIRST);
+        END;
+        EXIT(FALSE);
+      END; // WITH priceInfoPar DO
+      // Stop KFW18.tm + KFW026.DM
+    END;
+
+    PROCEDURE FindPriceInfoPrice@5048763(priceInfoPar@5048752 : Record 5049016;VAR salesPriceVar@5048751 : Record 7002;VAR salesCondLinePriceVar@5048750 : Record 5048871);
+    BEGIN
+      // This function is called in table 5157152 ("Price Information")
+
+      // Start KFW17.tm + KFW026.DM
+      WITH priceInfoPar DO BEGIN
+        SetLineDisc("Line Discount % (Calc.)","Allow Line Disc. (Price Calc.)","Allow Inv. Disc. (Price Calc.)");
+        TESTFIELD("Qty. per Unit of Measure");
+
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              TESTFIELD("No.");
+              Item.GET("No.");
+
+              PriceInfoPriceExists(priceInfoPar,FALSE); // FALSE = ShowAll
+
+              CalcBestUnitPrice(TempSalesPrice,"Do not Find Best Price");
+
+              salesPriceVar := TempSalesPrice;
+
+              salesCondLinePriceVar.RESET;
+              salesCondLinePriceVar.DELETEALL(FALSE);
+
+              IF salesPriceVar."Sales Condition No." <> '' THEN BEGIN
+                TempSalesCondLinePrice.SETRANGE("Condition No.",salesPriceVar."Sales Condition No.");
+                TempSalesCondLinePrice.SETRANGE("Reference No.",salesPriceVar."Reference No.");
+                IF TempSalesCondLinePrice.FINDSET(FALSE) THEN BEGIN
+                  REPEAT
+                    salesCondLinePriceVar := TempSalesCondLinePrice;
+                    salesCondLinePriceVar.INSERT(FALSE);
+                  UNTIL TempSalesCondLinePrice.NEXT = 0;
+                END;
+                TempSalesCondLinePrice.SETRANGE("Condition No.");
+                TempSalesCondLinePrice.SETRANGE("Reference No.");
+              END; // "Sales Condition No." <> ''
+            END;
+        END;
+      END; // WITH priceInfoPar DO
+      // Stop KFW17.tm + KFW026.DM
+    END;
+
+    PROCEDURE NoOfPriceInfoPrice@5048762(priceInfoPar@5048751 : Record 5049016;showAllPar@5048750 : Boolean) : Integer;
+    BEGIN
+      // This function is called in table 5157152 ("Price Information")
+
+      // start KFW026.DM
+      IF PriceInfoPriceExists(priceInfoPar,showAllPar) THEN
+        EXIT(TempSalesPrice.COUNT);
+
+      EXIT(0);
+      // stop KFW026.DM
+    END;
+
+    PROCEDURE GetPriceInfoPrice@5048761(priceInfoPar@5048753 : Record 5049016;showAllPar@5048752 : Boolean;VAR salesPriceVar@5048751 : Record 7002;VAR salesCondLinePriceVar@5048750 : Record 5048871) : Boolean;
+    VAR
+      tempSalesCondLineLoc@5048755 : TEMPORARY Record 5048871;
+      PageGetSalesPriceKFWLoc@5048754 : Page 5048874;
+    BEGIN
+      // This function is called in table 5157152 ("Price Information")
+
+      // Start KFW026.DM
+      PriceInfoPriceExists(priceInfoPar,showAllPar);
+
+      WITH priceInfoPar DO BEGIN
+        PageGetSalesPriceKFWLoc.LOOKUPMODE(TRUE);
+        PageGetSalesPriceKFWLoc.Set(TempSalesPrice,TempSalesCondLinePrice);
+        IF PageGetSalesPriceKFWLoc.RUNMODAL <> ACTION::LookupOK THEN
+          EXIT(FALSE);
+
+        PageGetSalesPriceKFWLoc.GetCondition(TempSalesPrice,tempSalesCondLineLoc);
+
+        IF TempSalesPrice."Sales Condition No." <> '' THEN BEGIN
+          TempSalesPrice."Unit Price" := TempSalesPrice."Unit Price (Calc.)";
+        END;
+
+        IF NOT (TempSalesPrice."Currency Code" IN ["Currency Code",'']) THEN
+          ERROR(
+            Text001,
+            FIELDCAPTION("Currency Code"),
+            TABLECAPTION,
+            TempSalesPrice.TABLECAPTION);
+
+        IF NOT (TempSalesPrice."Unit of Measure Code" IN ["Unit of Measure Code",'']) THEN
+          ERROR(
+            Text001,
+            FIELDCAPTION("Unit of Measure Code"),
+            TABLECAPTION,
+            TempSalesPrice.TABLECAPTION);
+
+        ConvertPriceToVAT(
+          TempSalesPrice."Price Includes VAT","VAT Prod. Posting Group",
+          TempSalesPrice."VAT Bus. Posting Gr. (Price)",TempSalesPrice."Unit Price");
+
+        ConvertPriceToUoM(TempSalesPrice."Unit of Measure Code",TempSalesPrice."Unit Price");
+
+        ConvertPriceLCYToFCY(TempSalesPrice."Currency Code",TempSalesPrice."Unit Price");
+
+        salesPriceVar := TempSalesPrice;
+
+        salesCondLinePriceVar.RESET;
+        salesCondLinePriceVar.DELETEALL(FALSE);
+
+        IF tempSalesCondLineLoc.FINDSET(FALSE) THEN BEGIN
+          REPEAT
+            salesCondLinePriceVar := tempSalesCondLineLoc;
+            salesCondLinePriceVar.INSERT(FALSE);
+          UNTIL TempSalesCondLinePrice.NEXT = 0;
+        END;
+
+        EXIT(TRUE);
+      END; // WITH priceInfoPar DO
+      // Stop KFW026.DM
+    END;
+
+    LOCAL PROCEDURE PriceInfoLineDiscExists@5048760(priceInfoPar@5048751 : Record 5049016;ShowAllPar@5048750 : Boolean) : Boolean;
+    BEGIN
+      // start KFW18.tm + KFW026.DM
+      WITH priceInfoPar DO BEGIN
+        SetCurrency("Currency Code","Currency Factor",Date);
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+
+        IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
+          FindSalesLineDisc(
+            TempSalesLineDisc,
+            "Customer No.",'', // '' = "Contact No."
+            "Customer Disc. Group",'', // '' = Campaign
+            "No.","Item Disc. Group","Variant Code","Unit of Measure Code",
+            "Currency Code",Date,ShowAllPar,
+            "Responsibility Center",
+            TempSalesCondLineLineDisc,
+            "Unit Price",
+            "Sales Order Type");
+          EXIT(TempSalesLineDisc.FINDFIRST);
+        END;
+        EXIT(FALSE);
+      END; // WITH priceInfoPar DO
+      // stop KFW18.tm + KFW026.DM
+    END;
+
+    PROCEDURE FindPriceInfoLineDisc@5048759(priceInfoPar@5048752 : Record 5049016;VAR salesLineDiscVar@5048751 : Record 7004;VAR salesCondLineLineDiscVar@5048750 : Record 5048871);
+    BEGIN
+      // This function is called in table 5157152 ("Price Information")
+
+      // start KFW17.tm + KFW026.DM
+      WITH priceInfoPar DO BEGIN
+        TESTFIELD("Qty. per Unit of Measure");
+
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              TESTFIELD("No.");
+              Item.GET("No.");
+
+              PriceInfoLineDiscExists(priceInfoPar,FALSE); // FALSE = ShowAll
+
+              CalcBestLineDisc(TempSalesLineDisc,"Do not Find Best Price");
+
+              salesLineDiscVar := TempSalesLineDisc;
+
+              salesCondLineLineDiscVar.RESET;
+              salesCondLineLineDiscVar.DELETEALL(FALSE);
+
+              IF salesLineDiscVar."Sales Condition No." <> '' THEN BEGIN
+                TempSalesCondLineLineDisc.SETRANGE("Condition No.",salesLineDiscVar."Sales Condition No.");
+                TempSalesCondLineLineDisc.SETRANGE("Reference No.",salesLineDiscVar."Reference No.");
+                IF TempSalesCondLineLineDisc.FINDSET(FALSE) THEN BEGIN
+                  REPEAT
+                    salesCondLineLineDiscVar := TempSalesCondLineLineDisc;
+                    salesCondLineLineDiscVar.INSERT(FALSE);
+                  UNTIL TempSalesCondLineLineDisc.NEXT = 0;
+                END;
+                TempSalesCondLineLineDisc.SETRANGE("Condition No.");
+                TempSalesCondLineLineDisc.SETRANGE("Reference No.");
+              END; // "Sales Condition No." <> ''
+            END;
+        END;
+      END; // WITH priceInfoPar DO
+      // stop KFW17.tm + KFW026.DM
+    END;
+
+    PROCEDURE NoOfPriceInfoLineDisc@5048758(priceInfoPar@5048751 : Record 5049016;showAllPar@5048750 : Boolean) : Integer;
+    BEGIN
+      // This function is called in table 5157152 ("Price Information")
+
+      // start KFW026.DM
+      IF PriceInfoLineDiscExists(priceInfoPar,showAllPar) THEN
+        EXIT(TempSalesLineDisc.COUNT);
+
+      EXIT(0);
+      // stop KFW026.DM
+    END;
+
+    PROCEDURE GetPriceInfoLineDisc@5048757(priceInfoPar@5048753 : Record 5049016;showAllPar@5048752 : Boolean;VAR salesLineDiscVar@5048751 : Record 7004;VAR salesCondLineLineDiscVar@5048750 : Record 5048871) : Boolean;
+    VAR
+      tempSalesCondLineLoc@5048755 : TEMPORARY Record 5048871;
+      PageGetSalesLineDiscKFWLoc@5048754 : Page 5048875;
+    BEGIN
+      // Start KFW026.DM
+      PriceInfoLineDiscExists(priceInfoPar,showAllPar);
+
+      WITH priceInfoPar DO BEGIN
+        PageGetSalesLineDiscKFWLoc.LOOKUPMODE(TRUE);
+        PageGetSalesLineDiscKFWLoc.Set(TempSalesLineDisc,TempSalesCondLineLineDisc);
+        IF PageGetSalesLineDiscKFWLoc.RUNMODAL <> ACTION::LookupOK THEN
+          EXIT(FALSE);
+
+        PageGetSalesLineDiscKFWLoc.GetCondition(TempSalesLineDisc,tempSalesCondLineLoc);
+
+        IF NOT (TempSalesLineDisc."Currency Code" IN ["Currency Code",'']) THEN
+          ERROR(
+            Text001,
+            FIELDCAPTION("Currency Code"),
+            TABLECAPTION,
+            TempSalesLineDisc.TABLECAPTION);
+
+        IF NOT (TempSalesLineDisc."Unit of Measure Code" IN ["Unit of Measure Code",'']) THEN
+          ERROR(
+            Text001,
+            FIELDCAPTION("Unit of Measure Code"),
+            TABLECAPTION,
+            TempSalesLineDisc.TABLECAPTION);
+
+        IF TempSalesLineDisc."Sales Condition No." <> '' THEN BEGIN
+          TempSalesLineDisc."Line Discount %" := TempSalesLineDisc."Line Discount % (Calc.)";
+        END;
+
+        salesLineDiscVar := TempSalesLineDisc;
+
+        salesCondLineLineDiscVar.RESET;
+        salesCondLineLineDiscVar.DELETEALL(FALSE);
+
+        IF tempSalesCondLineLoc.FINDSET(FALSE) THEN BEGIN
+          REPEAT
+            salesCondLineLineDiscVar := tempSalesCondLineLoc;
+            salesCondLineLineDiscVar.INSERT(FALSE);
+          UNTIL TempSalesCondLinePrice.NEXT = 0;
+        END;
+
+        EXIT(TRUE);
+      END; // WITH priceInfoPar DO
+      // Stop KFW026.DM
+    END;
+
+    PROCEDURE ShowSalesContractLinePrices@5048756(salesContractHeaderPar@5048751 : Record 5049017;salesContractLinePar@5048750 : Record 5049018);
+    VAR
+      PageGetSalesPriceKFWLoc@5048752 : Page 5048874;
+    BEGIN
+      // Start kfw026.dm
+      SalesContractLinePriceExists(salesContractHeaderPar,salesContractLinePar,TRUE);
+
+      PageGetSalesPriceKFWLoc.LOOKUPMODE(TRUE);
+      PageGetSalesPriceKFWLoc.Set(TempSalesPrice,TempSalesCondLinePrice);
+      IF PageGetSalesPriceKFWLoc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+      END;
+      // Stop kfw026.dm
+    END;
+
+    PROCEDURE SalesContractLinePriceExists@5048755(salesContractHeaderPar@5048752 : Record 5049017;salesContractLinePar@5048751 : Record 5049018;showAllPar@5048750 : Boolean) : Boolean;
+    VAR
+      currExchRateLoc@5048757 : Record 330;
+      custLoc@5048756 : Record 18;
+      CustItemCategoryLoc@5048755 : Record 5048863;
+      currencyFactorLoc@5048754 : Decimal;
+      CustPriceGrCodeLoc@5048753 : Code[10];
+    BEGIN
+      // Start kfw026.dm
+      salesContractHeaderPar.TESTFIELD("Customer No.");
+      custLoc.GET(salesContractHeaderPar."Customer No.");
+
+      IF salesContractHeaderPar."Currency Code" = '' THEN BEGIN
+        currencyFactorLoc := 0;
+      END ELSE BEGIN
+        salesContractHeaderPar.TESTFIELD("Document Date");
+        currencyFactorLoc :=
+          currExchRateLoc.ExchangeRate(
+            salesContractHeaderPar."Document Date",salesContractHeaderPar."Currency Code");
+      END;
+
+      DateCaption := salesContractHeaderPar.FIELDCAPTION("Document Date");
+
+      SetCurrency(
+        salesContractHeaderPar."Currency Code",currencyFactorLoc,salesContractHeaderPar."Document Date");
+      SetUoM(
+        ABS(salesContractLinePar.Quantity),salesContractLinePar."Qty. per Unit of Measure");
+      SetDocLocationCode('');
+
+      WITH salesContractLinePar DO BEGIN
+        IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
+          CustPriceGrCodeLoc := custLoc."Customer Price Group";
+          IF Item."Item Category Code" <> '' THEN BEGIN
+            IF CustItemCategoryLoc.GET(custLoc."No.",Item."Item Category Code") THEN BEGIN
+              CustPriceGrCodeLoc := CustItemCategoryLoc."Customer Price Group";
+            END;
+          END;
+
+          FindSalesPrice(
+            TempSalesPrice,
+            salesContractHeaderPar."Customer No.",salesContractHeaderPar."Contact No.",
+            CustPriceGrCodeLoc,'',"No.","Variant Code","Unit of Measure Code", // '' = "Campaign No."
+            salesContractHeaderPar."Currency Code",salesContractHeaderPar."Document Date",
+            showAllPar,'',TempSalesCondLinePrice,'', // '' = "Responsibility Center", "Sales Order Type"
+            Item."Sales Price Group",Item."Item Category Code");
+          EXIT(TempSalesPrice.FINDFIRST);
+        END;
+        EXIT(FALSE);
+      END;
+      // Stop kfw026.dm
+    END;
+
+    PROCEDURE NoOfSalesContractLinePrices@5048754(salesContractHeaderPar@5048752 : Record 5049017;salesContractLinePar@5048751 : Record 5049018;showAllPar@5048750 : Boolean) : Integer;
+    BEGIN
+      // Start kfw026.dm
+      IF SalesContractLinePriceExists(salesContractHeaderPar,salesContractLinePar,showAllPar) THEN BEGIN
+        EXIT(TempSalesPrice.COUNT);
+      END;
+
+      EXIT(0);
+      // Stop kfw026.dm
+    END;
+
+    PROCEDURE ShowSalesContractLineLineDisc@5048753(salesContractHeaderPar@5048751 : Record 5049017;salesContractLinePar@5048750 : Record 5049018);
+    VAR
+      PageGetSalesLineDiscKFWLoc@5048752 : Page 5048875;
+    BEGIN
+      // Start kfw026.dm
+      SalesContractLineLineDiscExists(salesContractHeaderPar,salesContractLinePar,TRUE);
+
+      PageGetSalesLineDiscKFWLoc.LOOKUPMODE(TRUE);
+      PageGetSalesLineDiscKFWLoc.Set(TempSalesLineDisc,TempSalesCondLineLineDisc);
+      IF PageGetSalesLineDiscKFWLoc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+      END;
+      // Stop kfw026.dm
+    END;
+
+    PROCEDURE SalesContractLineLineDiscExists@5048752(salesContractHeaderPar@5048752 : Record 5049017;salesContractLinePar@5048751 : Record 5049018;showAllPar@5048750 : Boolean) : Boolean;
+    VAR
+      currExchRateLoc@5048755 : Record 330;
+      custLoc@5048754 : Record 18;
+      currencyFactorLoc@5048753 : Decimal;
+    BEGIN
+      // Start kfw026.dm
+      salesContractHeaderPar.TESTFIELD("Customer No.");
+      custLoc.GET(salesContractHeaderPar."Customer No.");
+
+      IF salesContractHeaderPar."Currency Code" = '' THEN BEGIN
+        currencyFactorLoc := 0;
+      END ELSE BEGIN
+        salesContractHeaderPar.TESTFIELD("Document Date");
+        currencyFactorLoc :=
+          currExchRateLoc.ExchangeRate(
+            salesContractHeaderPar."Document Date",salesContractHeaderPar."Currency Code");
+      END;
+
+      DateCaption := salesContractHeaderPar.FIELDCAPTION("Document Date");
+
+      SetCurrency(
+        salesContractHeaderPar."Currency Code",currencyFactorLoc,salesContractHeaderPar."Document Date");
+      SetUoM(
+        ABS(salesContractLinePar.Quantity),salesContractLinePar."Qty. per Unit of Measure");
+
+      WITH salesContractLinePar DO BEGIN
+        IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
+          FindSalesLineDisc(
+            TempSalesLineDisc,
+            salesContractHeaderPar."Customer No.",salesContractHeaderPar."Contact No.",
+            custLoc."Customer Disc. Group",'', // '' = "Campaign No."
+            "No.",Item."Item Disc. Group","Variant Code","Unit of Measure Code",
+            salesContractHeaderPar."Currency Code",salesContractHeaderPar."Document Date",
+            showAllPar,'',TempSalesCondLineLineDisc,"Unit Price",''); // '' = "Responsibility Center", "Sales Order Type"
+          EXIT(TempSalesLineDisc.FINDFIRST);
+        END;
+        EXIT(FALSE);
+      END;
+      // Stop kfw026.dm
+    END;
+
+    PROCEDURE NoOfSalesContractLineLineDisc@5048751(salesContractHeaderPar@5048752 : Record 5049017;salesContractLinePar@5048751 : Record 5049018;showAllPar@5048750 : Boolean) : Integer;
+    BEGIN
+      // Start kfw026.dm
+      IF SalesContractLineLineDiscExists(salesContractHeaderPar,salesContractLinePar,showAllPar) THEN BEGIN
+        EXIT(TempSalesLineDisc.COUNT);
+      END;
+
+      EXIT(0);
+      // Stop kfw026.dm
+    END;
+
+    PROCEDURE ConvertContractPriceToSalesDoc@5048750(salesContractHeaderPar@5048753 : Record 5049017;salesContractLinePar@5048752 : Record 5049018;salesHeaderPar@5048751 : Record 36;salesLinePar@5048750 : Record 37) : Decimal;
+    VAR
+      priceLoc@5048754 : Decimal;
+    BEGIN
+      // Start kfw026.dm
+      priceLoc := salesContractLinePar."Unit Price";
+
+      SetCurrency(
+        salesHeaderPar."Currency Code",salesHeaderPar."Currency Factor",SalesHeaderExchDate(salesHeaderPar));
+      SetVAT(
+        salesHeaderPar."Prices Including VAT",salesLinePar."VAT %",
+        salesLinePar."VAT Calculation Type",salesLinePar."VAT Bus. Posting Group");
+
+      // Contract prices are always excluding VAT
+      ConvertPriceToVAT(
+        FALSE,'', // FALSE = "Price Includes VAT", '' = "VAT Prod. Posting Group"
+        '',priceLoc); // '' = "VAT Bus. Posting Gr. (Price)"
+
+      IF salesContractLinePar.Type = salesContractLinePar.Type::"Item Price Group" THEN BEGIN
+        // When contract line type is "Item Price Group", sales line must be in base unit of measure,
+        // because for different items, unit of measure conversion factors may be different
+        salesContractLinePar.TESTFIELD("Qty. per Unit of Measure",1);
+        salesLinePar.TESTFIELD("Qty. per Unit of Measure",1);
+      END ELSE BEGIN
+        IF salesContractLinePar."Unit of Measure Code" <> salesLinePar."Unit of Measure Code" THEN BEGIN
+          salesContractLinePar.TESTFIELD("Qty. per Unit of Measure");
+          salesLinePar.TESTFIELD("Qty. per Unit of Measure");
+          priceLoc := priceLoc * salesLinePar."Qty. per Unit of Measure" / salesContractLinePar."Qty. per Unit of Measure";
+        END;
+      END;
+
+      IF salesContractHeaderPar."Currency Code" <> salesHeaderPar."Currency Code" THEN BEGIN
+        salesContractHeaderPar.TESTFIELD("Currency Code",'');
+        salesHeaderPar.TESTFIELD("Currency Factor");
+      END;
+      ConvertPriceLCYToFCY(salesContractHeaderPar."Currency Code",priceLoc);
+
+      EXIT(priceLoc);
+      // Stop kfw026.dm
+    END;
+
+    PROCEDURE _PSAF_@5025849();
+    BEGIN
+    END;
+
+    PROCEDURE FindPSAJobBudgetLinePrice@5025850(VAR JobBudgetLineVar@1000 : Record 5026261;CalledByFieldNoPar@1002 : Integer);
+    VAR
+      Job@1001 : Record 167;
+      CustLoc@5025850 : Record 18;
+    BEGIN
+      // START PSA027.stw
+      WITH JobBudgetLineVar DO BEGIN
+        CALCFIELDS("Job Invoice Currency Code");
+        IF "Invoice Currency Date" = 0D THEN
+          "Invoice Currency Date" := "Starting Date";
+        SetCurrency("Job Invoice Currency Code","Invoice Currency Factor","Invoice Currency Date");
+        SetVAT(FALSE,0,0,'');
+
+        CALCFIELDS("Invoicing Quantity");
+        SetUoM(ABS("Invoicing Quantity"), "Invoicing Qty. per UOM");
+
+        "Fixed Job Price" := FALSE;
+
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              IF NOT Job.GET("Job No.") THEN
+                Job.INIT;
+              Item.GET("No.");
+              TESTFIELD("Invoicing Qty. per UOM");
+              FindSalesPrice(
+                TempSalesPrice,
+                Job."Bill-to Customer No.",Job."Bill-to Contact No.",
+                "Customer Price Group",'',"No.","Variant Code", "Invoicing Unit of Measure Code",
+                Job."Invoice Currency Code","Starting Date",FALSE,
+                '',                          // Responsibility Center
+                TempSalesCondLinePrice,'', //SalesOrderTypeCode
+                Item."Sales Price Group",Item."Item Category Code");
+
+              IF TempSalesPrice.FINDFIRST THEN;
+              CalcBestUnitPrice(TempSalesPrice,TRUE);   //always no BestPriceFind
+              IF FoundSalesPrice OR
+                 NOT ((CalledByFieldNoPar = FIELDNO("Invoicing Quantity")) OR
+                      (CalledByFieldNoPar = FIELDNO("Variant Code")))
+              THEN
+                "Unit Price (ICY)" := TempSalesPrice."Unit Price";
+              "Sales Price in FCY" := TempSalesPrice."Currency Code" <> '';
+            END;
+          Type::Resource:
+            BEGIN
+              IF NOT Job.GET("Job No.") THEN  BEGIN
+                Job.INIT;
+              END;
+              //start psa028.mr
+              IF NOT CustLoc.GET(Job."Sell-to Customer No.") THEN
+                CustLoc.INIT;
+              SetResPrice("No.","Work Type Code","Job Invoice Currency Code",Job."Sell-to Customer No.","Starting Date",CustLoc."Do not Find Best Price");
+              //stop psa028.mr
+              ResPrice.Type := ResPrice.Type::Resource;
+
+              CODEUNIT.RUN(CODEUNIT::"Resource-Find Price",ResPrice);
+              ConvertPriceLCYToFCY(ResPrice."Currency Code",ResPrice."Unit Price");
+              "Unit Price (ICY)" := ResPrice."Unit Price" * "Invoicing Qty. per UOM";
+              "Sales Price in FCY" := ResPrice."Currency Code" <> '';
+            END;
+          Type::"Group (Resource)":
+            BEGIN
+              IF "Job No." <> '' THEN BEGIN
+                IF NOT Job.GET("Job No.") THEN BEGIN
+                  Job.INIT;
+                END;
+              END ELSE BEGIN
+                Job.INIT;
+              END;
+              //start psa028.mr
+              IF NOT CustLoc.GET(Job."Sell-to Customer No.") THEN
+                CustLoc.INIT;
+              SetResPrice("No.","Work Type Code","Job Invoice Currency Code",Job."Sell-to Customer No.","Starting Date",CustLoc."Do not Find Best Price");
+              //stop psa028.mr
+              ResPrice.Type := ResPrice.Type::"Group(Resource)";
+              CODEUNIT.RUN(CODEUNIT::"Resource-Find Price",ResPrice);
+              ConvertPriceLCYToFCY(ResPrice."Currency Code",ResPrice."Unit Price");
+              "Unit Price (ICY)" := ResPrice."Unit Price" * "Invoicing Qty. per UOM";
+               "Sales Price in FCY" := ResPrice."Currency Code" <> '';
+            END;
+        END;
+      END;
+      JobBudgetLineFindJTPrice(JobBudgetLineVar);
+      // STOP PSA027.stw
+    END;
+
+    PROCEDURE FindJobDocumentLinePrice@5025851(JobDocumentHeaderPar@5025850 : Record 5025920;VAR JobDocumentLineVar@1113300000 : Record 5025921;CalledByFieldNoPar@1002 : Integer);
+    VAR
+      Job@1001 : Record 167;
+      CustLoc@5025851 : Record 18;
+    BEGIN
+      // START PSA027.stw
+      // New PArameter JobDocumentHeaderPar
+      WITH JobDocumentLineVar DO BEGIN
+        CALCFIELDS("Job Invoice Currency Code");
+        IF JobDocumentHeaderPar."Posting Date" = 0D THEN
+          JobDocumentHeaderPar."Posting Date" := WORKDATE;
+        SetCurrency("Job Invoice Currency Code","Invoice Currency Factor",JobDocumentHeaderPar."Posting Date");
+        SetVAT(FALSE,0,0,'');
+        SetUoM(ABS("Quantity (Base)"), "Qty. per Unit of Measure");
+
+        "Fixed Job Price" := FALSE;
+
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              TESTFIELD("Job No.");
+
+              Job.GET("Job No.");
+              Item.GET("No.");
+              TESTFIELD("Qty. per Unit of Measure");
+              FindSalesPrice(
+                TempSalesPrice,Job."Bill-to Customer No.",Job."Bill-to Contact No.",
+                Job."Customer Price Group",'',"No.","Variant Code","Unit of Measure Code",
+                Job."Invoice Currency Code",JobDocumentHeaderPar."Posting Date",FALSE
+                , '',                          // Responsibility Center
+                TempSalesCondLinePrice,'',  //SalesOrderTypeCode
+                Item."Sales Price Group",Item."Item Category Code");
+
+
+              CalcBestUnitPrice(TempSalesPrice,TRUE);  //allways no bestPrice
+              IF FoundSalesPrice OR
+                 NOT ((CalledByFieldNoPar = FIELDNO("Quantity (Base)")) OR
+                      (CalledByFieldNoPar = FIELDNO("Variant Code")))
+              THEN
+                "Unit Price" := TempSalesPrice."Unit Price";
+            END;
+          Type::Resource:
+            BEGIN
+              TESTFIELD("Job No.");
+
+              Job.GET("Job No.");
+              //start psa028.mr
+              IF NOT CustLoc.GET(Job."Sell-to Customer No.") THEN
+                CustLoc.INIT;
+              SetResPrice("No.","Work Type Code","Job Invoice Currency Code",Job."Sell-to Customer No.",JobDocumentHeaderPar."Posting Date",CustLoc."Do not Find Best Price");
+              //stop psa028.mr
+              ResPrice.Type := ResPrice.Type::Resource;
+              IF JobDocumentHeaderPar."Posting Date" <> 0D THEN
+                ResPrice."Starting Date" := JobDocumentHeaderPar."Posting Date"
+              ELSE
+                ResPrice."Starting Date" := TODAY;
+              CODEUNIT.RUN(CODEUNIT::"Resource-Find Price",ResPrice);
+              ConvertPriceLCYToFCY(ResPrice."Currency Code",ResPrice."Unit Price");
+              "Unit Price" := ResPrice."Unit Price" * "Qty. per Unit of Measure";
+            END;
+        END;
+      END;
+
+      // START PSA027.stw
+      JobDocumentLineFindJTPrice(JobDocumentHeaderPar,JobDocumentLineVar);
+      // STOP PSA027.stw
+    END;
+
+    PROCEDURE PSAFindJobBudgetLineDisc@5025854(VAR JobBudgetLineVar@1113300001 : Record 5026261);
+    BEGIN
+      // START PSA027.stw
+      WITH JobBudgetLineVar DO BEGIN
+        SetCurrency("Job Invoice Currency Code","Invoice Currency Factor","Starting Date");
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");    //changing if planing Unit is differ from Base Unit
+
+        TESTFIELD("Qty. per Unit of Measure");
+
+        IF Type = Type::Item THEN BEGIN
+          PSAJobBudgetLineLineDiscExis(JobBudgetLineVar,FALSE);
+          CalcBestLineDisc(TempSalesLineDisc,TRUE);  //allways no bestPrice
+
+          VALIDATE("Line Discount %",TempSalesLineDisc."Line Discount %");
+        END;
+      END;
+      // STOP PSA027.stw
+    END;
+
+    LOCAL PROCEDURE PSAJobBudgetLineLineDiscExis@5025872(VAR JobBudgetLineVar@1113300001 : Record 5026261;ShowAllPar@1113300002 : Boolean) : Boolean;
+    VAR
+      JobLoc@1113300003 : Record 167;
+    BEGIN
+      // START PSA027.stw
+      WITH JobBudgetLineVar DO BEGIN
+        IF (Type <> Type::Item) OR
+           NOT Item.GET("No.")
+        THEN BEGIN
+          EXIT(FALSE);
+        END;
+        JobLoc.GET("Job No.");
+        FindSalesLineDisc(
+          TempSalesLineDisc,JobLoc."Bill-to Customer No.",JobLoc."Bill-to Contact No.",
+          "Customer Disc. Group",'',"No.",Item."Item Disc. Group","Variant Code","Unit of Measure Code",
+          "Job Invoice Currency Code","Starting Date",ShowAllPar,
+          '',                        //RespCenter
+          TempSalesCondLineLineDisc,
+          "Unit Price (ICY)",'');  //Sales Order Type
+
+        EXIT(TempSalesLineDisc.FIND('-'));
+      END;
+      // STOP PSA027.stw
+    END;
+
+    LOCAL PROCEDURE JobBudgetLineFindJTPrice@5025863(VAR JobBudgetLineVar@1140000 : Record 5026261);
+    VAR
+      JobItemPrice@1001 : Record 1013;
+      JobResPrice@1002 : Record 1012;
+      JobGLAccPrice@1003 : Record 1014;
+    BEGIN
+      // START PSA027.stw
+      WITH JobBudgetLineVar DO BEGIN
+        CALCFIELDS("Job Invoice Currency Code");
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              JobItemPrice.SETRANGE("Job No.","Job No.");
+              JobItemPrice.SETRANGE("Item No.","No.");
+              JobItemPrice.SETRANGE("Variant Code","Variant Code");
+              JobItemPrice.SETRANGE("Unit of Measure Code","Invoicing Unit of Measure Code");
+              JobItemPrice.SETRANGE("Currency Code","Job Invoice Currency Code");
+              IF JobItemPrice.FIND('-') THEN
+                CopyJobItemPriceToBudgetLine(JobBudgetLineVar,JobItemPrice)
+            END;
+          Type::Resource:
+            BEGIN
+              Res.GET("No.");
+              JobResPrice.SETRANGE("Job No.","Job No.");
+              JobResPrice.SETRANGE("Currency Code","Job Invoice Currency Code");
+              // start psa24.mr
+              JobResPrice.SETFILTER("Ending Date",'%1|>=%2',0D,"Starting Date");
+              JobResPrice.SETRANGE("Starting Date",0D,"Starting Date");
+              // stop psa24.mr
+              CASE TRUE OF
+                JobBudgetLineFindJobResPrice(JobBudgetLineVar,JobResPrice,JobResPrice.Type::Resource):
+                  CopyJobResPriceToBudgetLine(JobBudgetLineVar,JobResPrice);
+                JobBudgetLineFindJobResPrice(JobBudgetLineVar,JobResPrice,JobResPrice.Type::"Group(Resource)"):
+                  CopyJobResPriceToBudgetLine(JobBudgetLineVar,JobResPrice);
+                JobBudgetLineFindJobResPrice(JobBudgetLineVar,JobResPrice,JobResPrice.Type::All):
+                  CopyJobResPriceToBudgetLine(JobBudgetLineVar,JobResPrice);
+              END;
+            END;
+          Type::"Account (G/L)":
+            BEGIN
+              JobGLAccPrice.SETRANGE("Job No.","Job No.");
+              JobGLAccPrice.SETRANGE("G/L Account No.","No.");
+              JobGLAccPrice.SETRANGE("Currency Code","Job Invoice Currency Code");
+              IF JobGLAccPrice.FIND('-') THEN
+                CopyJobGLAccPriceToBudgetLine(JobBudgetLineVar,JobGLAccPrice)
+            END;
+          Type::"Group (Resource)":
+            BEGIN
+              Res.INIT;
+              Res."Resource Group No." := "No.";
+              JobResPrice.SETRANGE("Job No.","Job No.");
+              JobResPrice.SETRANGE("Currency Code","Job Invoice Currency Code");
+              JobResPrice.SETFILTER("Ending Date",'%1|>=%2',0D,"Starting Date");
+              JobResPrice.SETRANGE("Starting Date",0D,"Starting Date");
+              CASE TRUE OF
+                JobBudgetLineFindJobResPrice(JobBudgetLineVar,JobResPrice,JobResPrice.Type::"Group(Resource)"):
+                  CopyJobResPriceToBudgetLine(JobBudgetLineVar,JobResPrice);
+                JobBudgetLineFindJobResPrice(JobBudgetLineVar,JobResPrice,JobResPrice.Type::All):
+                  CopyJobResPriceToBudgetLine(JobBudgetLineVar,JobResPrice);
+              END;
+            END;
+        END;
+      END;
+      // STOP PSA027.stw
+    END;
+
+    LOCAL PROCEDURE CopyJobItemPriceToBudgetLine@5025864(VAR JobBudgetLineVar@1140000 : Record 5026261;JobItemPricePar@1001 : Record 1013);
+    BEGIN
+      // START PSA027.stw
+      WITH JobBudgetLineVar DO BEGIN
+        IF JobItemPricePar."Apply Job Price" THEN BEGIN
+          // START KVS001.stw
+          JobItemPricePar.TESTFIELD("Unit Cost Factor",0);
+          // STOP KVS001.stw
+          IF JobItemPricePar."Unit Cost Factor" <> 0 THEN
+           VALIDATE("Factor 1", JobItemPricePar."Unit Cost Factor")
+          ELSE BEGIN
+            "Fixed Job Price" := TRUE;
+            "Unit Price (ICY)" := JobItemPricePar."Unit Price";
+            IF JobItemPricePar."Currency Code" <> '' THEN
+              "Sales Price in FCY" := TRUE;
+          END;
+        END;
+        IF JobItemPricePar."Apply Job Discount" THEN
+          "Line Discount %" := JobItemPricePar."Line Discount %";
+      END;
+      // STOP PSA027.stw
+    END;
+
+    LOCAL PROCEDURE CopyJobResPriceToBudgetLine@5025865(VAR JobBudgetLineVar@1140000 : Record 5026261;JobResPricePar@1001 : Record 1012);
+    BEGIN
+      // START PSA027.stw
+      WITH JobBudgetLineVar DO BEGIN
+        IF JobResPricePar."Apply Job Price" THEN BEGIN
+          // START KVS001.stw
+          JobResPricePar.TESTFIELD("Unit Cost Factor",0);
+          // STOP KVS001.stw
+          IF JobResPricePar."Unit Cost Factor" <> 0 THEN
+            VALIDATE("Factor 1", JobResPricePar."Unit Cost Factor")
+          ELSE BEGIN
+            "Fixed Job Price" := TRUE;
+            "Unit Price (ICY)" := JobResPricePar."Unit Price" * "Invoicing Qty. per UOM";
+            IF JobResPricePar."Currency Code" <> '' THEN
+              "Sales Price in FCY" := TRUE;
+          END;
+        END;
+        IF JobResPricePar."Apply Job Discount" THEN BEGIN
+          "Line Discount %" := JobResPricePar."Line Discount %";
+        END;
+      END;
+      // STOP PSA027.stw
+    END;
+
+    LOCAL PROCEDURE JobBudgetLineFindJobResPrice@5025853(VAR JobBudgetLineVar@1140000 : Record 5026261;VAR JobResPriceVar@1000 : Record 1012;PriceType@1001 : 'Resource,Group(Resource),All') : Boolean;
+    VAR
+      ResUOM@1003 : Record 205;
+    BEGIN
+      // START PSA027.stw
+      WITH JobResPriceVar DO BEGIN
+        CASE PriceType OF
+          PriceType::Resource:
+            BEGIN
+              SETRANGE(Type,Type::Resource);
+              SETRANGE("Work Type Code",JobBudgetLineVar."Work Type Code");
+              SETRANGE(Code,JobBudgetLineVar."No.");
+              EXIT(FINDLAST);
+            END;
+          PriceType::"Group(Resource)":
+            BEGIN
+              SETRANGE(Type,Type::"Group(Resource)");
+              SETRANGE("Work Type Code",JobBudgetLineVar."Work Type Code");
+              SETRANGE(Code,JobBudgetLineVar."Resource Group No.");
+              EXIT(FINDLAST);
+            END;
+          PriceType::All:
+            BEGIN
+              SETRANGE(Type,Type::All);
+              SETRANGE("Work Type Code",JobBudgetLineVar."Work Type Code");
+              SETRANGE(Code);
+              EXIT(FINDLAST);
+            END;
+        END;
+      END;
+      // STOP PSA027.stw
+    END;
+
+    LOCAL PROCEDURE CopyJobGLAccPriceToBudgetLine@5025866(VAR JobBudgetLineVar@1140000 : Record 5026261;JobGLAccPricePar@1000 : Record 1014);
+    BEGIN
+      // STARt PSA027.stw
+      WITH JobBudgetLineVar DO BEGIN
+        IF JobGLAccPricePar."Unit Cost" <> 0 THEN BEGIN  // to save manual UnitCost
+          "Unit Cost (LCY)" := JobGLAccPricePar."Unit Cost";
+          "Direct Unit Cost (LCY)" := JobGLAccPricePar."Unit Cost";
+          IF JobGLAccPricePar."Unit Cost" > 0 THEN
+            "Manual Direct Unit Cost" := TRUE;
+        END;
+        // START KVS001.stw
+        JobGLAccPricePar.TESTFIELD("Unit Cost Factor",0);
+        // STOP KVS001.stw
+        IF JobGLAccPricePar."Unit Cost Factor" <> 0 THEN BEGIN
+          CalcSalesUnitCost;   // to ensure the CalcBase is updated
+          VALIDATE("Factor 1", JobGLAccPricePar."Unit Cost Factor");
+        END ELSE BEGIN
+          "Unit Price (ICY)" := JobGLAccPricePar."Unit Price" * "Invoicing Qty. per UOM";
+          IF JobGLAccPricePar."Currency Code" <> '' THEN
+            "Sales Price in FCY" := TRUE;
+          "Fixed Job Price" := TRUE;
+        END;
+
+        "Line Discount %" := JobGLAccPricePar."Line Discount %";
+      END;
+      // STOP PSA027.stw
+    END;
+
+    LOCAL PROCEDURE JobDocumentLineFindJTPrice@5025860(JobDocumentHeaderPar@5025850 : Record 5025920;VAR JobDocumentLineVar@1140001 : Record 5025921);
+    VAR
+      JobItemPrice@1001 : Record 1013;
+      JobResPrice@1002 : Record 1012;
+      JobGLAccPrice@1003 : Record 1014;
+    BEGIN
+      // START PSA027.stw
+      // New Parameter JobDocumentHeaderPar
+      // STOP PSA027.stw
+      WITH JobDocumentLineVar DO BEGIN
+        CALCFIELDS("Job Invoice Currency Code");
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              JobItemPrice.SETRANGE("Job No.","Job No.");
+              JobItemPrice.SETRANGE("Item No.","No.");
+              JobItemPrice.SETRANGE("Variant Code","Variant Code");
+              JobItemPrice.SETRANGE("Unit of Measure Code","Unit of Measure Code");
+              JobItemPrice.SETRANGE("Currency Code","Job Invoice Currency Code");
+              IF JobItemPrice.FIND('-') THEN
+                CopyJobItemPriceToJobDocumentLine(JobDocumentLineVar,JobItemPrice)
+            END;
+          Type::Resource:
+            BEGIN
+              Res.GET("No.");
+              JobResPrice.SETRANGE("Job No.","Job No.");
+              JobResPrice.SETRANGE("Currency Code","Job Invoice Currency Code");
+              // start psa24.mr
+              JobResPrice.SETFILTER("Ending Date",'%1|>=%2',0D,JobDocumentHeaderPar."Posting Date");
+              JobResPrice.SETRANGE("Starting Date",0D,JobDocumentHeaderPar."Posting Date");
+              // stop psa24.mr
+              CASE TRUE OF
+                JobDocumentLineFindJobResPrice(JobDocumentLineVar,JobResPrice,JobResPrice.Type::Resource):
+                  CopyJobResPriceToIntJobOrdLine(JobDocumentLineVar,JobResPrice);
+                JobDocumentLineFindJobResPrice(JobDocumentLineVar,JobResPrice,JobResPrice.Type::"Group(Resource)"):
+                  CopyJobResPriceToIntJobOrdLine(JobDocumentLineVar,JobResPrice);
+                JobDocumentLineFindJobResPrice(JobDocumentLineVar,JobResPrice,JobResPrice.Type::All):
+                  CopyJobResPriceToIntJobOrdLine(JobDocumentLineVar,JobResPrice);
+              END;
+            END;
+          Type::"Account (G/L)":
+            BEGIN
+              JobGLAccPrice.SETRANGE("Job No.","Job No.");
+              JobGLAccPrice.SETRANGE("G/L Account No.","No.");
+              JobGLAccPrice.SETRANGE("Currency Code","Job Invoice Currency Code");
+              JobGLAccPrice.SETRANGE("Currency Code",'');
+              IF JobGLAccPrice.FIND('-') THEN
+                CopyJobGLAccPriceToJobDocumentLine(JobDocumentLineVar,JobGLAccPrice)
+            END;
+        END;
+      END;
+      // stop psa16.mr
+    END;
+
+    LOCAL PROCEDURE CopyJobItemPriceToJobDocumentLine@5025856(VAR JobDocumentLineVar@1140001 : Record 5025921;JobItemPrice@1001 : Record 1013);
+    BEGIN
+      // START PSA027.stw
+      WITH JobDocumentLineVar DO BEGIN
+        IF JobItemPrice."Apply Job Price" THEN BEGIN
+          "Unit Price" := JobItemPrice."Unit Price";
+          // START KVS001.stw
+          JobItemPrice.TESTFIELD("Unit Cost Factor",0);
+          // STOP KVS001.stw
+          "Cost Factor" := JobItemPrice."Unit Cost Factor";
+          IF "Unit Price" <> 0 THEN
+            "Fixed Job Price" := TRUE;
+        END;
+        IF JobItemPrice."Apply Job Discount" THEN
+          "Line Discount %" := JobItemPrice."Line Discount %";
+      END;
+      // STOP PSA027.stw
+    END;
+
+    LOCAL PROCEDURE CopyJobResPriceToIntJobOrdLine@5025857(VAR JobDocumentLineVar@1140001 : Record 5025921;JobResPrice@1001 : Record 1012);
+    BEGIN
+      // START PSA027.stw
+      WITH JobDocumentLineVar DO BEGIN
+        IF JobResPrice."Apply Job Price" THEN BEGIN
+          "Unit Price" := JobResPrice."Unit Price";
+          // START KVS001.stw
+          JobResPrice.TESTFIELD("Unit Cost Factor",0);
+          // STOP KVS001.stw
+          "Cost Factor" := JobResPrice."Unit Cost Factor";
+          IF "Unit Price" <> 0 THEN BEGIN
+            "Fixed Job Price" := TRUE;
+          END;
+        END;
+        IF JobResPrice."Apply Job Discount" THEN BEGIN
+          "Line Discount %" := JobResPrice."Line Discount %";
+        END;
+      END;
+      // STOP PSA027.stw
+    END;
+
+    LOCAL PROCEDURE JobDocumentLineFindJobResPrice@5025862(VAR JobDocumentLineVar@1140001 : Record 5025921;VAR JobResPriceVar@1000 : Record 1012;PriceTypePar@1001 : 'Resource,Group(Resource),All') : Boolean;
+    VAR
+      ResUOM@1003 : Record 205;
+    BEGIN
+      // START PSA027.stw
+      WITH JobResPriceVar DO BEGIN
+        CASE PriceTypePar OF
+          PriceTypePar::Resource:
+            BEGIN
+              SETRANGE(Type,Type::Resource);
+              SETRANGE("Work Type Code",JobDocumentLineVar."Work Type Code");
+              SETRANGE(Code,JobDocumentLineVar."No.");
+              EXIT(FIND('-'));
+            END;
+          PriceTypePar::"Group(Resource)":
+            BEGIN
+              SETRANGE(Type,Type::"Group(Resource)");
+              SETRANGE("Work Type Code",JobDocumentLineVar."Work Type Code");
+              SETRANGE(Code,Res."Resource Group No.");
+              EXIT(FIND('-'));
+            END;
+          PriceTypePar::All:
+            BEGIN
+              SETRANGE(Type,Type::All);
+              SETRANGE("Work Type Code",JobDocumentLineVar."Work Type Code");
+              SETRANGE(Code);
+              EXIT(FIND('-'));
+            END;
+        END;
+      END;
+      // STOP PSA027.stw
+    END;
+
+    LOCAL PROCEDURE CopyJobGLAccPriceToJobDocumentLine@5025855(VAR JobDocumentLineVar@1140001 : Record 5025921;JobGLAccPricePar@1000 : Record 1014);
+    BEGIN
+      // START PSA027.stw
+      WITH JobDocumentLineVar DO BEGIN
+        "Unit Cost (LCY)" := JobGLAccPricePar."Unit Cost";
+        "Unit Price" := JobGLAccPricePar."Unit Price" * "Qty. per Unit of Measure";
+        // START KVS001.stw
+        JobGLAccPricePar.TESTFIELD("Unit Cost Factor",0);
+        // STOP KVS001.stw
+        "Cost Factor" := JobGLAccPricePar."Unit Cost Factor";
+        "Line Discount %" := JobGLAccPricePar."Line Discount %";
+        IF "Unit Price" <> 0 THEN BEGIN
+          "Fixed Job Price" := TRUE;
+        END;
+      END;
+      // STOP PSA027.stw
+    END;
+
+    PROCEDURE FindJobDocumentLineDisc@5025858(JobDocumentHeaderPar@5025850 : Record 5025920;VAR JobDocumentLineVar@1140000 : Record 5025921);
+    BEGIN
+      // START PSA027.stw
+      // NEw PArameter JobDocumentHeaderPar
+      WITH JobDocumentLineVar DO BEGIN
+        CALCFIELDS("Job Invoice Currency Code");
+        SetCurrency("Job Invoice Currency Code","Invoice Currency Factor",JobDocumentHeaderPar."Posting Date");
+        SetUoM(ABS(Quantity),"Qty. per Unit of Measure");
+        TESTFIELD("Qty. per Unit of Measure");
+
+        IF Type = Type::Item THEN BEGIN
+          IntJobOrderLineLineDiscExis(JobDocumentLineVar,FALSE);
+          CalcBestLineDisc(TempSalesLineDisc,TRUE);  //Allways no BestPrice
+
+          VALIDATE("Line Discount %",TempSalesLineDisc."Line Discount %");
+        END;
+      END;
+      // STOP PSA027.stw
+    END;
+
+    LOCAL PROCEDURE IntJobOrderLineLineDiscExis@5025859(VAR JobDocumentLineVar@1140000 : Record 5025921;ShowAll@1113300002 : Boolean) : Boolean;
+    VAR
+      JobLoc@5025850 : Record 167;
+    BEGIN
+      // START PSA027.stw
+      WITH JobDocumentLineVar DO BEGIN
+        IF (Type <> Type::Item) OR
+           NOT Item.GET("No.")
+        THEN BEGIN
+          EXIT(FALSE);
+        END;
+        JobLoc.GET("Job No.");
+        FindSalesLineDisc(
+          TempSalesLineDisc,JobLoc."Bill-to Customer No.",JobLoc."Bill-to Contact No.",
+          JobLoc."Customer Disc. Group",'',"No.",Item."Item Disc. Group","Variant Code","Unit of Measure Code",
+          '',TODAY,ShowAll
+          , '', //RespCenter
+          TempSalesCondLineLineDisc,
+          "Unit Price",'');
+
+
+        EXIT(TempSalesLineDisc.FIND('-'));
+      END;
+      // STOP PSA027.stw
+    END;
+
+    LOCAL PROCEDURE FindResJobPSPPrice@5025852(VAR jobJnlLineVar@5025850 : Record 210) : Boolean;
+    VAR
+      pspLineLoc@5025851 : Record 5026264;
+      jobBudgetLineLoc@5025852 : Record 5026261;
+    BEGIN
+      IF jobJnlLineVar."Budget Line No." = 0 THEN BEGIN
+        pspLineLoc.SETCURRENTKEY(Active,"Job No.",Type,"No.","Phase Code","Task Code","Step Code",Status);
+        pspLineLoc.SETRANGE("Job No.",jobJnlLineVar."Job No.");
+        pspLineLoc.SETRANGE(Type,pspLineLoc.Type::"Work Package");
+        pspLineLoc.SETRANGE("No.",jobJnlLineVar."Work Package Code");
+        pspLineLoc.SETRANGE(Active,TRUE);
+        pspLineLoc.SETRANGE("Phase Code",jobJnlLineVar."Phase Code");
+        pspLineLoc.SETRANGE("Task Code",jobJnlLineVar."Task Code");
+        pspLineLoc.SETRANGE("Step Code",jobJnlLineVar."Step Code");
+        IF pspLineLoc.FINDFIRST AND
+           (pspLineLoc."Work Type Code" = jobJnlLineVar."Work Type Code") AND
+           (pspLineLoc."Invoicing Unit of Measure Code" = jobJnlLineVar."Invoicing Unit of Measure Code")
+        THEN BEGIN
+          // Start PSA029.dm
+          jobJnlLineVar."Line Discount %" := pspLineLoc."Line Discount %";
+          // Stop PSA029.dm
+          jobJnlLineVar."Unit Price" := pspLineLoc."Unit Price (ICY)";
+          EXIT(TRUE);
+        END ELSE
+          EXIT(FALSE);
+      END ELSE BEGIN
+        jobBudgetLineLoc.SETCURRENTKEY("Job No.",Active,"Work Package Code","Phase Code","Task Code","Step Code","Line No.");
+        jobBudgetLineLoc.SETRANGE("Job No.",jobJnlLineVar."Job No.");
+        jobBudgetLineLoc.SETRANGE(Active,TRUE);
+        jobBudgetLineLoc.SETRANGE("Work Package Code",jobJnlLineVar."Work Package Code");
+        jobBudgetLineLoc.SETRANGE("Phase Code",jobJnlLineVar."Phase Code");
+        jobBudgetLineLoc.SETRANGE("Task Code",jobJnlLineVar."Task Code");
+        jobBudgetLineLoc.SETRANGE("Step Code",jobJnlLineVar."Step Code");
+        jobBudgetLineLoc.SETRANGE("Line No.",jobJnlLineVar."Budget Line No.");
+        IF jobBudgetLineLoc.FINDFIRST AND
+           (jobBudgetLineLoc.Type IN [jobBudgetLineLoc.Type::Resource,jobBudgetLineLoc.Type::"Group (Resource)"]) AND
+           (jobBudgetLineLoc."Work Type Code" = jobJnlLineVar."Work Type Code") AND
+           (jobBudgetLineLoc."Invoicing Unit of Measure Code" = jobJnlLineVar."Invoicing Unit of Measure Code")
+        THEN BEGIN
+          // Start PSA029.dm
+          jobJnlLineVar."Line Discount %" := jobBudgetLineLoc."Line Discount %";
+          // Stop PSA029.dm
+          jobJnlLineVar."Unit Price" := jobBudgetLineLoc."Unit Price (ICY)";
+          EXIT(TRUE);
+        END ELSE BEGIN
+          EXIT(FALSE);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      DDE  Daniel Detzel
+      MS   Matthias Schubert
+      SHI  Stefan Hillmann
+      WME  Walter Melchior
+      DM   David Maravic
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      01  2007-06-21  MS   40-04        Transfer new fields from "Sales Price" into "Sales Line"
+          2008-06-04  MS                Transfer new fields from "Sales Price" into "Sales Line" also in function GetSalesLinePrice
+      02  2008-06-04  MS   43-05        Calculate SalesLine."Price Orign"
+      03  2009-01-26  MS   43-08        The founded "Sales Prices" and "Sales Line Discount" are dependent on "Responsibility Center"
+                                        Note:
+                                        - parameter list in functions FindSalesPrice, FindSalesLineDisc enlarged by a new
+                                          parameter respCenterCodePar !
+                                        - some calls of functions FindSalesPrice, FindSalesLineDisc enlarged
+                                        The CU will be founded "Sales Prices" and "Sales Line Discount" from the "customers-hierarchy" too
+                                        - functions FindSalesPrice, FindSalesLineLineDisc enlarged
+                                        - new functions CopySalesPriceToSalesPricePubl, CopySalesDiscToSalesDiscPublic
+      04  2009-01-28  MS   43-09        Support the "Sales Conditions", connected with any records of
+                                        tables "Sales Price", "Sales Line Discount":
+                                        - transfer the "Sales Condition Lines" to a temporary variable TempSalesCondLine
+                                        - calculate the "Unit Price" / "Line Discount % (in separately fields in this SalesPrice /
+                                          SalesLineDisc) on the base of the "Sales Condition Lines" and use it in functions
+                                          CalcBestUnitPrice / CalcBestLineDisc
+                                        - transfer the calculated TempSalesCondLine to the form GetSalesLinesKFW to show it there
+          2009-03-24  MS   43-09        Bugfixing of chances (KFW04) in function CalcBestLineDisc
+      05  2009-02-19  MS   40-04.??     Bugfixing in function GetSalesLinePrice:
+                                        - The "Unit Price (Price Unit)" of the selected line must to be converted by VAT, Currency, UoM
+      06  2009-02-19  MS   ??           NAV Standard-Bugfixing in function GetSalesLinePrice:
+                                        - The conversion of "Unit Price" by UoM has to do by TempSalesPrice."Unit of Measure Code"
+                                          (not by (Sales Line)."Unit of Measure Code")
+      07  2009-02-24  MS   43-05.01     Calculate fields "Sales Line"."Price Origin", "Sales Line"."Line Discount Origin"
+      08  2009-05-11  MS   43-09.KuQS01 Use global TempSalesPriceDiscCalcLine0 also for modfied SalesLines (not only for inserted lines)
+      09  2009-08-25  MS   43-09.KuQS03 Function GetSalesLinePrice, GetSalesLineLineDisc: at last transfer temp. CondLines into CondLines
+      10  2010-10-28  MS   40-15        Enlarged for Item Price Groups
+                                        - function FindSalesPrice
+                                        - new paramter added in
+                                          functions CopySalesPrice, CopySalesPriceToSalesPrice, CopySalesPriceToSalesPricePubl
+      11  2011-03-17  MS   40-15.01     Bugfixing (to avoid Error "Item '' not exist")
+      12  2011-06-16  SHI  40-16        Bugfixing
+                                          - "Charge Conditions" were not used in BestPrice oder BestLineDisc due to InitValue (0).
+                                            While "Charge Conditions" are greater than 0, they won't be used.
+                                          - Correction in handling of multiple price / discount lines with
+                                            Starting Date set and no Ending Date set. Now the system uses the timely latest valid line.
+                                          - Allow prices and Discounts with value 0.
+      13  2011-06-29  MS   43-09.14     calculation of "Unit Price", "Line Discount %" changed: the qty. of all lines of an sales document
+                                        with same ItemNo (and some other fields) will be added for the calculation:
+                                        - fct. FindSalesLinePrice, FindSalesLineDisc, SalesLinePriceExists, SalesLineLineDiscExists
+                                            CalcBestUnitPrice changed
+                                        - new fct.: SuspendUseQtyWithSameItemInDoc, GetSalesLinesSameItemInDoc,
+                                            UpdPricSalesLinesSameItemInDoc, UpdDiscSalesLinesSameItemInDoc, NewCalcPricesInxSalesLines
+                                            CalcPriceDiscountOriginIsValid
+      14  2011-09-09  MS   43-09.15     use "xx.deleteall" only in not empty tables (to avoid table locking)
+      15  2011-11-14  MS   43-09.14     changes for calculation of "Unit Price", "Line Discount %":
+                                        - the total quantity of all lines with same item in Document contains also the
+                                          lines with "price origin" / "Discount Orign"::Manually
+                                        - fct. NewCalcPricesInxSalesLines:
+                                          Changes of Quantity in manually-changed lines will also change other lines with same item
+      16  2012-05-23  MS   43-09.16     lines with same item in sales document do not consider lines with "Null Position" <> " ","No"
+      17  2012-11-06  TM   43-09.17     Consider Flag "Do not Find Best Price" from sales document
+      18  2013-01-10  TM   43-09.18     Parameter list in functions "FindSalesPrice" and "FindSalesLineDisc" enlarged by a new
+                                        parameter "salesOrderTypeCodePar"
+      19  2014-11-26  wme  624          If best price finding is deactivated, take more specific price/discount (even if it is older).
+                                        New functions:
+                                        - ReplacePriceIfMoreSpecific
+                                        - ReplaceLineDiscIfMoreSpecific
+      020 2015-07-23  wme  819          KFW19.wme corrected: "Minimum Quantity" with higher priority as "Starting Date".
+      021 2016-09-28  dde  1145         KFW18.tm corrected
+      022 2016-10-21  dde  1299         fill field "Unit Price Original", new function "SetDoNotUpdateUnitPriceInSameItemInDoc"
+      023 2016-12-08  wme  545          Undo kfw021.dde: Blank "Sales Order Type" is always valid.
+      024 2016-12-09  wme  545          Undo kfw022.dde (without leaving a documentation in the source code).
+      025 2016-12-14  wme  545          Redesign of unit price and line discount % calculation:
+                                        - Do not set quantity to total document quantity of item / item price group /
+                                          item discount group wherever function SetUoM is called.
+                                          Instead, set quantity to total quantity before function IsInMinQty is used
+                                          (i.e. before CalcBestUnitPrice / CalcBestLineDisc of sales line or service line),
+                                          and in SalesLinePriceExists / ServLinePriceExists, because total quantity is used
+                                          in calculating sales condition with calculation base = "Direct Unit Cost".
+                                        - Compare "Minimum Quantity" of sales price or sales line discount with
+                                          "Quantity (Original)" of sales line.
+                                        - On finding best price, consider line discount (as in standard NAV).
+                                        - On finding not best, but most specific price or line discount, consider fields
+                                          "Sales Order Type", "Unit of Measure Code", and "Responsibility Center".
+                                        - Do not update unit price or line discount % of other sales document lines here on
+                                          finding unit price or line discount % (but using new codeunit 5048878 "Sales Price
+                                          Calc. Lib").
+                                        - Do not copy "Unit Price (Price Unit)" from sales price record. Instead, recalculate it
+                                          from "Unit Price" and "Price Unit".
+                                        - Function CopySalesCondLinesLDiscCU7000 without parameter docQtyPar.
+                                        - Get "Item Price Group" and "Item Disc. Group" from sales line or service line.
+                                          Function FindSalesPrice with new parameter ItemPriceGrCodePar.
+                                        - Function FindSalesPrice with new parameter ItemCategoryCodePar, because for the
+                                          customer in the hierarchy, customer price group depends on item category.
+                                        - Function CopySalesPriceToSalesPrice with new parameter VariantCodePar, needed in
+                                          calculation of price conditions with calculation base = "Direct Unit Cost".
+                                        - Function CopySalesPriceToSalesPricePubl with new parameters DocVariantCodePar and
+                                          DocLocationCodePar.
+                                        - Consider "Campaign No." of sales header.
+                                        - Get "Customer Price Group" from job planning line (not from job).
+                                        Functions deleted (functionality in new codeunit 5048878, in other functions):
+                                        - GetSalesLinesSameItemInDoc
+                                        - GetSalesLinesSameItemPriceGrpInDoc
+                                        - GetSalesLinesSameItemDiscGrpInDoc
+                                        - NewCalcPricesInxSalesLines
+                                        - SuspendUseQtyWithSameItemInDoc
+                                        - UpdPricSalesLinesSameItemInDoc
+                                        - UpdDiscSalesLinesSameItemInDoc
+                                        - CalcPriceDiscountOriginIsValid
+                                        Unused function deleted:
+                                        - InsertTempSalesPriceDiscCalcL0
+                                        Global variables deleted:
+                                        - UseQtyWithSameItemInDocSuspend
+                                        - tempSalesLinePriceGrp
+                                        - TempSalesLineDiscGrp
+                                        Text constant C_TRD000 deleted.
+                                        Functions moved from TRD to KFW:
+                                        - IsInPricGrpMinQty: Renamed to IsInPriceGrpMinQty
+                                        - IsInDiscGrpMinQty
+                                        - SetLevelHierarchy4Price: Renamed to SetPriceHierarchyLevel
+                                        - SetLevelHierarchy4Discount: Renamed to SetLineDiscHierarchyLevel
+                                        New function:
+                                        - SetDocLocationCode
+      026 2017-11-30  dm   50200        Extraction of KFW from TRD
+                                        - Trade price adjustments adopted
+                           1707         OMA Tool suggestions applied
+      027 2017-11-02  wme  1702         Function CopySalesDiscToSalesDisc:
+                                        Include Sales Line Discount records with "Line Discount %" = 0,
+                                        as in NAV 10 Cumulative Update 10.
+                                        Function CalcBestLineDisc:
+                                        Calculation of "Discount Descended From Item" adapted.
+      028 2017-12-26  dm   226          Merge of KFW to NAV2018
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2018-01-10  stw  0529 Workaround for ZPE / BC Integration (new "BestSalesPriceFound"Variable)
+      002 2018-01-14  tme  0530 old Comment deleted, "Unit Price" <> 0 deleted in Standard -> now new ZPE Change
+      003 2019-07-08  wme  0632 Functions SetPriceHierarchyLevel and SetLineDiscHierarchyLevel:
+                                If UseHierarchyLevel is FALSE, set "Hierarchy Level (Price Calc.)" if
+                                "Sales Type" = "All Customers" or "Campaign".
+      004 2019-09-17  stw  0657 New Field "Location Code" in Price information for finding correct sales price
+      005 2020-03-17  tme  0771 not delete Temp ToSalsesPrices at Call with CalledRecursiveForItemPriceGr
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     55           Prevent Calculation by Unit Cost Factor
+    }
+    END.
+  }
+}
+

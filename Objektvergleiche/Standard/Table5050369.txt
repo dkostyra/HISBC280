@@ -1,0 +1,345 @@
+OBJECT Table 5050369 CRK Account Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.05.21;
+    Time=12:00:00;
+    Version List=CRK13.13.03.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Account No.;
+    OnInsert=BEGIN
+               UploadedBy := COPYSTR(USERID,1,MAXSTRLEN(UploadedBy));
+               UploadedAt := CURRENTDATETIME;
+               SetLinkedTo();
+             END;
+
+    OnModify=BEGIN
+               SetLinkedTo();
+             END;
+
+    CaptionML=[DEU=RK-Abrechnung Dokument;
+               ENU=TE-Account Document];
+    LookupPageID=Page5050338;
+    DrillDownPageID=Page5050338;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Lfd.Nr.;
+                                                              ENU=Entry No.] }
+    { 10  ;   ;Account No.         ;Code20        ;TableRelation="CRK Account".No.;
+                                                   CaptionML=[DEU=Abrechnung Nr.;
+                                                              ENU=Account No.] }
+    { 20  ;   ;Part Account No.    ;Integer       ;TableRelation="CRK Part Account"."Part Account No." WHERE (Account No.=FIELD(Account No.));
+                                                   CaptionML=[DEU=Teil-Abrechnung Nr.;
+                                                              ENU=Part Account No.] }
+    { 30  ;   ;Part Account Line No.;Integer      ;TableRelation="CRK Part Account Line"."Line No." WHERE (Account No.=FIELD(Account No.),
+                                                                                                           Part Account No.=FIELD(Part Account No.));
+                                                   CaptionML=[DEU=Belegzeilen Nr.;
+                                                              ENU=Part Account Line No.] }
+    { 40  ;   ;Document Line No.   ;Integer       ;CaptionML=[DEU=Dokument Zeilennr.;
+                                                              ENU=Document Line No.] }
+    { 100 ;   ;Document linked to  ;Option        ;CaptionML=[DEU=Dokument zugeordnet zu;
+                                                              ENU=Document related to];
+                                                   OptionCaptionML=[DEU=Abrechnung,Teilabrechnung,Belegzeile,Hotel und Mahlzeiten,Geb. Abrechnung,Geb. Teilabrechnung,Geb. Belegzeile;
+                                                                    ENU=Account,Part Account,Part Account Line,Hotel and Meals,Posted Account,Posted Part Account,Posted Part Account Line];
+                                                   OptionString=Account,Part Account,Part Account Line,Hotel and Meals,Posted Account,Posted Part Account,Posted Part Account Line }
+    { 110 ;   ;FromPostedAccount   ;Boolean       ;CaptionML=[DEU=aus gebuchter Abrechnung;
+                                                              ENU=from Posted Account];
+                                                   Description=Kennzeichen fÅr gebuchte Dokumente }
+    { 1000;   ;Document            ;BLOB          ;CaptionML=[DEU=Dokument;
+                                                              ENU=Document] }
+    { 1010;   ;Document Extension  ;Code10        ;CaptionML=[DEU=Dokument Endung;
+                                                              ENU=Document Extension] }
+    { 1020;   ;Document Filename   ;Text250       ;CaptionML=[DEU=Dokument Dateiname;
+                                                              ENU=Document Filename] }
+    { 1030;   ;Document UploadPath ;Text250       ;CaptionML=[DEU=Dokument hochgeladen aus Verzeichnis;
+                                                              ENU=Document uploaded from folder] }
+    { 1040;   ;Document Filesize   ;Decimal       ;CaptionML=[DEU=Dokument Dateigrî·e (KB);
+                                                              ENU=Document Filesize (KB)];
+                                                   Editable=No }
+    { 1100;   ;Comment             ;Text250       ;CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment] }
+    { 2000;   ;UploadedBy          ;Code50        ;CaptionML=[DEU=hochgeladen von;
+                                                              ENU=uploaded by];
+                                                   Editable=No }
+    { 2010;   ;UploadedAt          ;DateTime      ;CaptionML=[DEU=hochgeladen am;
+                                                              ENU=uploaded at];
+                                                   Editable=No }
+    { 3000;   ;DMS Entry No.       ;Integer       ;CaptionML=[DEU=DMS Posten Nr.;
+                                                              ENU=DMS Entry No.];
+                                                   Description=Integer-Referenz zu einem DMS }
+    { 3010;   ;DMS Reference       ;Text250       ;CaptionML=[DEU=DMS Referenz;
+                                                              ENU=DMS Reference];
+                                                   Description=Text-Referenz zu einem DMS }
+    { 5000;   ;Travel No.          ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Part Account"."Travel No." WHERE (Account No.=FIELD(Account No.),
+                                                                                                             Part Account No.=FIELD(Part Account No.)));
+                                                   CaptionML=[DEU=Reise-Nr.;
+                                                              ENU=Travel No.];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 5010;   ;Travel-Type         ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Part Account".Travel-Type WHERE (Account No.=FIELD(Account No.),
+                                                                                                            Part Account No.=FIELD(Part Account No.)));
+                                                   CaptionML=[DEU=Reiseart;
+                                                              ENU=Travel-Type];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 5020;   ;Departure-Place     ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Part Account".Departure-Place WHERE (Account No.=FIELD(Account No.),
+                                                                                                                Part Account No.=FIELD(Part Account No.)));
+                                                   CaptionML=[DEU=Startort;
+                                                              ENU=Departure-Place];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 5030;   ;Destination         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Part Account".Destination WHERE (Account No.=FIELD(Account No.),
+                                                                                                            Part Account No.=FIELD(Part Account No.)));
+                                                   CaptionML=[DEU=Zielort;
+                                                              ENU=Destination];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 5040;   ;Travel-Purpose      ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Part Account".Travel-Purpose WHERE (Account No.=FIELD(Account No.),
+                                                                                                               Part Account No.=FIELD(Part Account No.)));
+                                                   CaptionML=[DEU=Reisezweck;
+                                                              ENU=Travel-Purpose];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 5050;   ;Departure Date      ;Date          ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Part Account"."Departure Date" WHERE (Account No.=FIELD(Account No.),
+                                                                                                                 Part Account No.=FIELD(Part Account No.)));
+                                                   CaptionML=[DEU=Abfahrtsdatum;
+                                                              ENU=Departure Date];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 5060;   ;Arrival Date        ;Date          ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Part Account"."Arrival Date" WHERE (Account No.=FIELD(Account No.),
+                                                                                                               Part Account No.=FIELD(Part Account No.)));
+                                                   CaptionML=[DEU=RÅckkehrdatum;
+                                                              ENU=Arrival Date];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 5500;   ;Posted Travel No.   ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Posted Part Account"."Travel No." WHERE (Account No.=FIELD(Account No.),
+                                                                                                                    Part Account No.=FIELD(Part Account No.)));
+                                                   CaptionML=[DEU=Reise-Nr.;
+                                                              ENU=Travel No.];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 5510;   ;Posted Travel-Type  ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Posted Part Account".Travel-Type WHERE (Account No.=FIELD(Account No.),
+                                                                                                                   Part Account No.=FIELD(Part Account No.)));
+                                                   CaptionML=[DEU=Reiseart;
+                                                              ENU=Travel-Type];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 5520;   ;Posted Departure-Place;Text50      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Posted Part Account".Departure-Place WHERE (Account No.=FIELD(Account No.),
+                                                                                                                       Part Account No.=FIELD(Part Account No.)));
+                                                   CaptionML=[DEU=Startort;
+                                                              ENU=Departure-Place];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 5530;   ;Posted Destination  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Posted Part Account".Destination WHERE (Account No.=FIELD(Account No.),
+                                                                                                                   Part Account No.=FIELD(Part Account No.)));
+                                                   CaptionML=[DEU=Zielort;
+                                                              ENU=Destination];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 5540;   ;Posted Travel-Purpose;Text50       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Posted Part Account".Travel-Purpose WHERE (Account No.=FIELD(Account No.),
+                                                                                                                      Part Account No.=FIELD(Part Account No.)));
+                                                   CaptionML=[DEU=Reisezweck;
+                                                              ENU=Travel-Purpose];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 5550;   ;Posted Departure Date;Date         ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Posted Part Account"."Departure Date" WHERE (Account No.=FIELD(Account No.),
+                                                                                                                        Part Account No.=FIELD(Part Account No.)));
+                                                   CaptionML=[DEU=Abfahrtsdatum;
+                                                              ENU=Departure Date];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 5560;   ;Posted Arrival Date ;Date          ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Posted Part Account"."Arrival Date" WHERE (Account No.=FIELD(Account No.),
+                                                                                                                      Part Account No.=FIELD(Part Account No.)));
+                                                   CaptionML=[DEU=RÅckkehrdatum;
+                                                              ENU=Arrival Date];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 6000;   ;Voucher Type        ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Part Account Line"."Voucher Type" WHERE (Account No.=FIELD(Account No.),
+                                                                                                                    Part Account No.=FIELD(Part Account No.),
+                                                                                                                    Line No.=FIELD(Part Account Line No.)));
+                                                   CaptionML=[DEU=Belegart;
+                                                              ENU=Voucher Type];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 6010;   ;Description         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Part Account Line".Description WHERE (Account No.=FIELD(Account No.),
+                                                                                                                 Part Account No.=FIELD(Part Account No.),
+                                                                                                                 Line No.=FIELD(Part Account Line No.)));
+                                                   CaptionML=[DEU=Bezeichnung;
+                                                              ENU=Description];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 6020;   ;DocumentDate        ;Date          ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Part Account Line".Date WHERE (Account No.=FIELD(Account No.),
+                                                                                                          Part Account No.=FIELD(Part Account No.),
+                                                                                                          Line No.=FIELD(Part Account Line No.)));
+                                                   CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date];
+                                                   Description=FlowField fÅr Factbox }
+    { 6030;   ;Currency Code       ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Part Account Line"."Currency Code" WHERE (Account No.=FIELD(Account No.),
+                                                                                                                     Part Account No.=FIELD(Part Account No.),
+                                                                                                                     Line No.=FIELD(Part Account Line No.)));
+                                                   CaptionML=[DEU=WÑhrungscode;
+                                                              ENU=Currency Code];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 6040;   ;Amount              ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Part Account Line".Amount WHERE (Account No.=FIELD(Account No.),
+                                                                                                            Part Account No.=FIELD(Part Account No.),
+                                                                                                            Line No.=FIELD(Part Account Line No.)));
+                                                   CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   DecimalPlaces=2:5;
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 6050;   ;VoucherTypeDescription;Text50      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Voucher Type".Description WHERE (No.=FIELD(Voucher Type)));
+                                                   CaptionML=[DEU=Belegart Beschreibung;
+                                                              ENU=Voucher Type Description];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 6500;   ;Posted Voucher Type ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Posted Part Account Line"."Voucher Type" WHERE (Account No.=FIELD(Account No.),
+                                                                                                                           Part Account No.=FIELD(Part Account No.),
+                                                                                                                           Line No.=FIELD(Part Account Line No.)));
+                                                   CaptionML=[DEU=Belegart;
+                                                              ENU=Voucher Type];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 6510;   ;Posted Description  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Posted Part Account Line".Description WHERE (Account No.=FIELD(Account No.),
+                                                                                                                        Part Account No.=FIELD(Part Account No.),
+                                                                                                                        Line No.=FIELD(Part Account Line No.)));
+                                                   CaptionML=[DEU=Bezeichnung;
+                                                              ENU=Description];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 6520;   ;Posted DocumentDate ;Date          ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Posted Part Account Line".Date WHERE (Account No.=FIELD(Account No.),
+                                                                                                                 Part Account No.=FIELD(Part Account No.),
+                                                                                                                 Line No.=FIELD(Part Account Line No.)));
+                                                   CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date];
+                                                   Description=FlowField fÅr Factbox }
+    { 6530;   ;Posted Currency Code;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Posted Part Account Line"."Currency Code" WHERE (Account No.=FIELD(Account No.),
+                                                                                                                            Part Account No.=FIELD(Part Account No.),
+                                                                                                                            Line No.=FIELD(Part Account Line No.)));
+                                                   CaptionML=[DEU=WÑhrungscode;
+                                                              ENU=Currency Code];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 6540;   ;Posted Amount       ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Posted Part Account Line".Amount WHERE (Account No.=FIELD(Account No.),
+                                                                                                                   Part Account No.=FIELD(Part Account No.),
+                                                                                                                   Line No.=FIELD(Part Account Line No.)));
+                                                   CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   DecimalPlaces=2:5;
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+    { 6550;   ;PostedVoucherTypeDescription;Text50;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Voucher Type".Description WHERE (No.=FIELD(Posted Voucher Type)));
+                                                   CaptionML=[DEU=Belegart Beschreibung;
+                                                              ENU=Voucher Type Description];
+                                                   Description=FlowField fÅr Factbox;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Account No.,Part Account No.,Part Account Line No.,Document Line No. }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;Brick               ;Document linked to,Comment,Travel-Type,Document Filename,Document Filesize,UploadedAt }
+  }
+  CODE
+  {
+    VAR
+      DocumentScanHooks@1113400000 : Codeunit 5050269;
+
+    PROCEDURE UploadDocument@1113400000(pSourceRecord@1113400000 : Variant) rNewEntryNo : Integer;
+    BEGIN
+      rNewEntryNo := DocumentScanHooks.UploadDocument(pSourceRecord);
+    END;
+
+    PROCEDURE UploadDocumentFromCamera@1113400008(pSourceRecord@1113400000 : Variant;pPictureName@1113400002 : Text;pPictureFilePath@1113400001 : Text) rNewEntryNo : Integer;
+    BEGIN
+      rNewEntryNo := DocumentScanHooks.UploadDocumentFromCamera(pSourceRecord,pPictureName,pPictureFilePath);
+    END;
+
+    PROCEDURE DeleteDocument@1113400001(VAR pSelection@1113400000 : Record 5050369);
+    BEGIN
+      DocumentScanHooks.DeleteDcoument(pSelection);
+    END;
+
+    PROCEDURE ShowDocument@1113400002();
+    BEGIN
+      DocumentScanHooks.ShowDocument(Rec);
+    END;
+
+    PROCEDURE LinkDocumentTo@1113400003(VAR pSelection@1113400000 : Record 5050369);
+    BEGIN
+      DocumentScanHooks.LinkDocumentTo(pSelection);
+    END;
+
+    PROCEDURE UnLinkDocument@1113400004(VAR pSelection@1113400000 : Record 5050369);
+    BEGIN
+      DocumentScanHooks.UnLinkDocument(pSelection);
+    END;
+
+    PROCEDURE LinkIsValid@1113400007() : Boolean;
+    BEGIN
+      EXIT(DocumentScanHooks.CheckLinkIsValid(Rec));
+    END;
+
+    LOCAL PROCEDURE "-- local Functions"@1113400005();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetLinkedTo@1113400006();
+    BEGIN
+      "Document linked to" := "Document linked to"::Account;
+      IF "Part Account No." <> 0 THEN
+        "Document linked to" := "Document linked to"::"Part Account";
+      IF "Part Account Line No." <> 0 THEN
+        "Document linked to" := "Document linked to"::"Part Account Line";
+      IF "Document Line No." <> 0 THEN
+        "Document linked to" := "Document linked to"::"Hotel and Meals";
+
+      IF FromPostedAccount THEN BEGIN
+        IF "Document linked to"  = "Document linked to"::Account THEN
+          "Document linked to" := "Document linked to"::"Posted Account";
+        IF "Document linked to"  = "Document linked to"::"Part Account" THEN
+          "Document linked to" := "Document linked to"::"Posted Part Account";
+        IF "Document linked to"  = "Document linked to"::"Part Account Line" THEN
+          "Document linked to" := "Document linked to"::"Posted Part Account Line";
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

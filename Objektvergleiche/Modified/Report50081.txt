@@ -1,0 +1,1590 @@
+OBJECT Report 50081 HIS Purchase - Order
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=ZPE14.00.30,PSA11.00.20,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EK Bestellung;
+               ENU=Purchase Order];
+    OnInitReport=BEGIN
+                   IF NOT EVALUATE(ReportID,COPYSTR(CurrReport.OBJECTID(FALSE),7)) THEN
+                     CurrReport.QUIT;
+
+                   GLSetup.GET;
+                   CompanyInfo.GET;
+                   SalesSetup.GET;
+                   PurchSetup.GET;
+                 END;
+
+    OnPreReport=BEGIN
+                  IF NOT DocumentDispSingleInstance.GetRequestPage THEN BEGIN
+                    IF DocumentDispSingleInstance.GetPrintWithLogo THEN BEGIN
+                    // start zpe011.tmi
+                    IF DocumentDispSingleInstance.UseLastSettings() THEN BEGIN
+                      InitOptions(MasterDoc.GetLastSettingName());
+                    END;
+                    // stop zpe011.tmi
+                      PrintOnNotePaper := FALSE;
+                      // start zpe011.tmi
+                      //ShowInternalInfo := FALSE;
+                      // stop zpe011.tmi
+                    END;
+                    // start kfw005.tmi
+                    //SetProcessingMode(ProcessingMode::Print);
+                    //OutputMode := DocumentDispSingleInstance.GetOutputMode;
+                    //OutputFilePath := DocumentDispSingleInstance.GetOutputFileName;
+                    // stop kfw005.tmi
+                  END;
+
+                  IF DocumentDispSingleInstance.GetOutputMode > 0 THEN BEGIN
+                    OutputMode := DocumentDispSingleInstance.GetOutputMode;
+                    OutputFilePath := DocumentDispSingleInstance.GetOutputFileName;
+                  END;
+
+                  // start kfw001.tmi
+                  DocumentDispSingleInstance.SetClientReportID(ReportID);
+                  // stop kfw001.tmi
+                  MasterDoc.InitMaster(ReportID,NoOfCopies,PrintOnNotePaper,ShowInternalInfo);
+                END;
+
+    PreviewMode=PrintLayout;
+    WordMergeDataItem=DocHeader;
+  }
+  DATASET
+  {
+    { 5048750; ;DataItem;DocHeader           ;
+               DataItemTable=Table38;
+               DataItemTableView=SORTING(Document Type,No.)
+                                 WHERE(Document Type=CONST(Order));
+               ReqFilterHeadingML=[DEU=Einkaufsbestellung;
+                                   ENU=Purchase Order];
+               OnPreDataItem=BEGIN
+                               // start zpe008.tmi
+                               DocumentDispSingleInstance.SetLastOutputMode(OutputMode)
+                               // stop zpe008.tmi
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  PrintOutput := NOT (OutputMode = OutputMode::Preview);
+                                  // start kfw002.tmi
+                                  //IF PurchSetup."Sanction Check" AND PrintOutput
+                                  //THEN BEGIN
+                                  //  TESTFIELD(Status,Status::Released);
+                                  IF PrintOutput THEN BEGIN
+                                    IF NOT (Status IN [Status::Released,Status::"Pending Prepayment"]) THEN
+                                      FIELDERROR(Status);
+                                  // stop kfw002.tmi
+                                  END;
+
+                                  IF PurchLib.RunCalcPosNoInPurchLines(DocHeader, FALSE) THEN BEGIN
+                                    IF Status = Status::Open THEN BEGIN
+                                      PurchLib.RunCalcPosNoInPurchLines(DocHeader, TRUE);
+                                      COMMIT;
+                                    END;
+                                  END;
+
+                                  PurchLib.CheckTotalStructureInPurchLine(DocHeader,
+                                    TRUE);        // TRUE: Also check field Totaling in the lines
+                                  // Start ZPE001.tme
+                                  IF PurchSetup."Check Pos.-No. In Purch. Lines" <> PurchSetup."Check Pos.-No. In Purch. Lines"::" " THEN BEGIN
+                                  // Stop ZPE001.tme
+                                    PurchLib.CheckPosNoNotEmptyInPurchLine(DocHeader);
+                                  END;
+
+                                  CurrReport.LANGUAGE := Language.GetLanguageID("Language Code");
+
+                                  // IF PrintOutput AND GenLib.ECMIsLicensed THEN BEGIN
+                                  //  IF GUIALLOWED THEN BEGIN   // Printed By User?
+                                  //    "Unp. Document to archive ECM" := TRUE;
+                                  //    MODIFY;
+                                  //  END ELSE BEGIN  // Print From Job Queue for hanging Documents
+                                  //    DocumentID := Bridge.SetIndexFields(TABLENAME, GETPOSITION(FALSE), FALSE, FALSE);
+                                  //  END;
+                                  // END;
+
+                                  IF PrintOutput THEN BEGIN
+                                    MasterDoc.RunArchiveManagement(DocHeader, ArchiveDocument, LogInteraction, Usage);
+                                    MasterDoc.RunSegManagement(DocHeader, LogInteraction, Usage);
+                                  END;
+                                  MARK(TRUE);
+
+                                  // start zpe005.gte
+                                  isHandled := FALSE;
+                                  OnBeforeCreateDocumentHeader(DocHeaderBuffer,DocLineBuffer,isHandled,DocHeader);
+                                  IF NOT isHandled THEN BEGIN
+                                  // stop zpe005.gte
+                                    // Fill Header Buffer
+                                    CreateDocumentHeader;
+                                  // start zpe005.gte
+                                  END;
+                                  // stop zpe005.gte
+
+                                  // start zpe005.gte
+                                  isHandled := FALSE;
+                                  OnBeforeCreateDocumentHeading(DocHeaderBuffer,DocLineBuffer,isHandled,DocHeader,DocHdgBuffer);
+                                  IF NOT isHandled THEN BEGIN
+                                  // stop zpe005.gte
+                                    // Fill Heading Buffer
+                                    CreateDocumentHeading;
+                                  // start zpe005.gte
+                                  END;
+                                  // stop zpe005.gte
+                                END;
+
+               OnPostDataItem=BEGIN
+                                // Code in Funktion ausgelagert fÅr die bessere Mergbarkeit
+                                PrintMasterReport;
+                              END;
+
+               ReqFilterFields=No.,Buy-from Vendor No.,No. Printed }
+
+    { 5048751;1;DataItem;CopyLoop            ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number)
+                                 WHERE(Number=CONST(1));
+               OnAfterGetRecord=VAR
+                                  PrepmtLine@5048750 : TEMPORARY Record 39;
+                                  TempLine@5048751 : TEMPORARY Record 39;
+                                BEGIN
+                                  CLEAR(PurchLine);
+                                  CLEAR(PurchPost);
+                                  PurchLine.DELETEALL;
+                                  VATAmountLine.DELETEALL;
+                                  PurchPost.GetPurchLines(DocHeader,PurchLine,0);
+                                  PurchLine.CalcVATAmountLines(0,DocHeader,PurchLine,VATAmountLine);
+                                  PurchLine.UpdateVATOnLines(0,DocHeader,PurchLine,VATAmountLine);
+                                  VATAmount := VATAmountLine.GetTotalVATAmount;
+                                  VATBaseAmount := VATAmountLine.GetTotalVATBase;
+                                  VATDiscountAmount :=
+                                    VATAmountLine.GetTotalVATDiscount(DocHeader."Currency Code",DocHeader."Prices Including VAT");
+                                  TotalAmountInclVAT := VATAmountLine.GetTotalAmountInclVAT;
+
+                                  PrepmtInvBuf.DELETEALL;
+                                  PurchPostPrepmt.GetPurchLines(DocHeader,0,PrepmtLine);
+                                  IF NOT PrepmtLine.ISEMPTY THEN BEGIN
+                                    PurchPostPrepmt.GetPurchLinesToDeduct(DocHeader,TempLine);
+                                    IF NOT TempLine.ISEMPTY THEN
+                                      PurchPostPrepmt.CalcVATAmountLines(DocHeader,TempLine,PrepmtVATAmountLineDeduct,1);
+                                  END;
+                                  PurchPostPrepmt.CalcVATAmountLines(DocHeader,PrepmtLine,PrepmtVATAmountLine,0);
+                                  IF PrepmtVATAmountLine.FINDSET THEN
+                                    REPEAT
+                                      PrepmtVATAmountLineDeduct := PrepmtVATAmountLine;
+                                      IF PrepmtVATAmountLineDeduct.FIND THEN BEGIN
+                                        PrepmtVATAmountLine."VAT Base" := PrepmtVATAmountLine."VAT Base" - PrepmtVATAmountLineDeduct."VAT Base";
+                                        PrepmtVATAmountLine."VAT Amount" := PrepmtVATAmountLine."VAT Amount" - PrepmtVATAmountLineDeduct."VAT Amount";
+                                        PrepmtVATAmountLine."Amount Including VAT" := PrepmtVATAmountLine."Amount Including VAT" -
+                                          PrepmtVATAmountLineDeduct."Amount Including VAT";
+                                        PrepmtVATAmountLine."Line Amount" := PrepmtVATAmountLine."Line Amount" - PrepmtVATAmountLineDeduct."Line Amount";
+                                        PrepmtVATAmountLine."Inv. Disc. Base Amount" := PrepmtVATAmountLine."Inv. Disc. Base Amount" -
+                                          PrepmtVATAmountLineDeduct."Inv. Disc. Base Amount";
+                                        PrepmtVATAmountLine."Invoice Discount Amount" := PrepmtVATAmountLine."Invoice Discount Amount" -
+                                          PrepmtVATAmountLineDeduct."Invoice Discount Amount";
+                                        PrepmtVATAmountLine."Calculated VAT Amount" := PrepmtVATAmountLine."Calculated VAT Amount" -
+                                          PrepmtVATAmountLineDeduct."Calculated VAT Amount";
+                                        PrepmtVATAmountLine.MODIFY;
+                                      END;
+                                    UNTIL PrepmtVATAmountLine.NEXT = 0;
+                                  PurchPostPrepmt.UpdateVATOnLines(DocHeader,PrepmtLine,PrepmtVATAmountLine,0);
+                                  PurchPostPrepmt.BuildInvLineBuffer2(DocHeader,PrepmtLine,0,PrepmtInvBuf);
+                                  PrepmtVATAmount := PrepmtVATAmountLine.GetTotalVATAmount;
+                                  PrepmtVATBaseAmount := PrepmtVATAmountLine.GetTotalVATBase;
+                                  PrepmtTotalAmountInclVAT := PrepmtVATAmountLine.GetTotalAmountInclVAT;
+
+                                  NNC_TotalLCY := 0;
+                                  NNC_TotalExclVAT := 0;
+                                  NNC_VATAmt := 0;
+                                  NNC_TotalInclVAT := 0;
+                                  NNC_PmtDiscOnVAT := 0;
+                                  NNC_TotalLineAmt := 0;
+                                  NNC_TotalInvDiscAmt := 0;
+                                END;
+                                 }
+
+    { 5048753;2;DataItem;PageLoop            ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number)
+                                 WHERE(Number=CONST(1)) }
+
+    { 5048754;3;DataItem;DocHeaderText       ;
+               DataItemTable=Table5048855;
+               DataItemTableView=SORTING(Document Type,Document No.,Document Line No.,Position,Line No.)
+                                 ORDER(Ascending)
+                                 WHERE(Position=CONST(Previous Text),
+                                       Document Line No.=CONST(0),
+                                       Order Print=CONST(Yes));
+               OnPreDataItem=BEGIN
+                               TextBuffer := '';
+                               LineCounter := 0;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  LineCounter += 1;
+                                  MasterDoc.CheckAndAddDocTextBuffer(DocHeaderBuffer,DocLineBuffer."Line Type"::DocHeaderLine,
+                                    DocLineFormatRec.GetLineFormatDefault(CurrReport.OBJECTID(FALSE),DocLineFormatRec."Line Type"::DocHeaderLine),
+                                    TextBuffer,Text,GetBlobText,(LineCounter = COUNT),(Separator <> Separator::Space),("Formatted Text".HASVALUE));
+                                END;
+
+               DataItemLinkReference=DocHeader;
+               DataItemLink=Document Type=FIELD(Document Type),
+                            Document No.=FIELD(No.) }
+
+    { 5048755;3;DataItem;DocLine             ;
+               DataItemTable=Table39;
+               DataItemTableView=SORTING(Document Type,Document No.,Line No.);
+               OnPreDataItem=BEGIN
+                               CurrReport.BREAK;
+                             END;
+
+               DataItemLinkReference=DocHeader;
+               DataItemLink=Document Type=FIELD(Document Type),
+                            Document No.=FIELD(No.) }
+
+    { 5048756;3;DataItem;RoundLoop           ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number);
+               PrintOnlyIfDetail=Yes;
+               OnPreDataItem=BEGIN
+                               MoreLines := PurchLine.FINDLAST;
+                               WHILE MoreLines AND (PurchLine.Description = '') AND (PurchLine."Description 2" = '') AND
+                                     (PurchLine."No." = '') AND (PurchLine.Quantity = 0) AND
+                                     (PurchLine.Amount = 0)
+                               DO
+                                 MoreLines := PurchLine.NEXT(-1) <> 0;
+                               IF NOT MoreLines THEN
+                                 CurrReport.BREAK;
+                               PurchLine.SETRANGE("Line No.",0,PurchLine."Line No.");
+                               SETRANGE(Number,1,PurchLine.COUNT);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF Number = 1 THEN
+                                    PurchLine.FINDSET(FALSE,FALSE)
+                                  ELSE
+                                    PurchLine.NEXT;
+                                  DocLine := PurchLine;
+
+                                  IF NOT DocLine."Print Line" THEN BEGIN
+                                    // start kfw003.tmi
+                                    //CurrReport.BREAK;
+                                    CurrReport.SKIP;
+                                    // stop kfw003.tmi
+                                  END;
+
+                                  IF DocLine."Vendor Item No." <> '' THEN BEGIN
+                                    CrossRefNo := DocLine."Vendor Item No.";
+                                  END ELSE BEGIN
+                                    CrossRefNo := DocLine."Cross-Reference No.";
+                                  END;
+
+                                  NNC_TotalLineAmt += PurchLine."Line Amount";
+                                  NNC_TotalInvDiscAmt += PurchLine."Inv. Discount Amount";
+                                  NNC_TotalLCY := NNC_TotalLineAmt - NNC_TotalInvDiscAmt;
+                                  NNC_VATAmt := VATAmountLine.GetTotalVATAmount;
+                                  IF DocHeader."Prices Including VAT" THEN BEGIN
+                                    NNC_TotalExclVAT := NNC_TotalLCY - NNC_VATAmt;
+                                    NNC_TotalInclVAT := NNC_TotalLCY;
+                                  END ELSE BEGIN
+                                    NNC_TotalExclVAT := NNC_TotalLCY;
+                                    NNC_TotalInclVAT := NNC_TotalLCY + NNC_VATAmt;
+                                  END;
+                                  NNC_PmtDiscOnVAT := -VATDiscountAmount;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                WITH DocHeaderBuffer DO BEGIN
+                                  // Update VAT Values
+                                  "VAT Amount" := VATAmountLine.GetTotalVATAmount;
+                                  "Total excl. VAT" := NNC_TotalExclVAT;
+                                  "Total incl.VAT" := NNC_TotalInclVAT;
+                                  "Total LCY" := NNC_TotalLCY;
+                                  "Payment Disc. on VAT" := NNC_PmtDiscOnVAT;
+                                  "Total LineAmount" := NNC_TotalLineAmt;
+                                  "Inv. Disc. Amount" := NNC_TotalInvDiscAmt;
+                                  "VAT Amount Caption" := VATAmountLine.VATAmountText;
+                                  "Prepayment Total Amount" := PrepmtTotalAmountInclVAT;
+                                  "Prepayment VAT Amount" := PrepmtVATAmount;
+
+                                  IF (PrepmtTotalAmountInclVAT <> 0) AND (DocHeader."Prepmt. Payment Terms Code" <> '') THEN BEGIN
+                                    PrepmtPaymentTerms.GET(DocHeader."Prepmt. Payment Terms Code");
+                                    PrepmtPaymentTerms.TranslateDescription(PrepmtPaymentTerms,DocHeader."Language Code");
+                                    DocHeaderBuffer."Prepayment Payment Terms" := PrepmtPaymentTerms.Description;
+                                  END;
+
+                                  MasterDoc.UpdateDocHeader(DocHeaderBuffer);
+                                END;
+
+                                PurchLine.DELETEALL;
+
+                                // Check/Set Shipment Method
+                                IF DocHeader."Shipment Method Code" <> '' THEN BEGIN
+                                  ShipmentMethod.GET(DocHeader."Shipment Method Code");
+                                  ShipmentMethod.TranslateDescription(ShipmentMethod,DocHeader."Language Code");
+                                  MasterDoc.AddDocTotalText(DocHeaderBuffer,0,DocHeaderBuffer.GetShipmentMethodCaption + ' ' + ShipmentMethod.Description);
+                                END;
+
+                                // Check/Set Payment Terms
+                                IF DocHeader."Payment Terms Code" <> '' THEN BEGIN
+                                  PaymentTerms.GET(DocHeader."Payment Terms Code");
+                                  PaymentTerms.TranslateDescription(PaymentTerms,DocHeader."Language Code");
+                                  MasterDoc.AddDocTotalText(DocHeaderBuffer,0,DocHeaderBuffer.GetPaymentTermsCaption + ' ' + PaymentTerms.Description);
+                                END;
+                              END;
+                               }
+
+    { 5048757;4;DataItem;HeadLineText        ;
+               DataItemTable=Table5048855;
+               DataItemTableView=SORTING(Document Type,Document No.,Document Line No.,Position,Line No.);
+               OnPreDataItem=BEGIN
+                               IF NOT DocLine."Print Line" THEN BEGIN
+                                 CurrReport.BREAK;
+                               END;
+
+                               HeadLineText.SETRANGE("Document Type",DocLine."Document Type");
+                               HeadLineText.SETRANGE("Document No.",DocLine."Document No.");
+                               HeadLineText.SETRANGE("Document Line No.",DocLine."Line No.");
+                               HeadLineText.SETRANGE("Order Print",TRUE);
+                               HeadLineText.SETRANGE(Position,Position::"Previous Text");
+
+                               TextBuffer := '';
+                               LineCounter := 0;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  LineCounter += 1;
+                                  MasterDoc.CheckAndAddLineTextBuffer(DocHeaderBuffer,DocLineBuffer."Table Type"::MainTable,
+                                    DocLine."Line No.",DocLineBuffer."Line Type"::PosHeaderLine,
+                                    DocLineFormatRec.GetLineFormatDefaultIndent(CurrReport.OBJECTID(FALSE),DocLineFormatRec."Line Type"::PosHeaderLine,DocLine.Indentation-1),
+                                    TextBuffer,Text,GetBlobText,(LineCounter = COUNT),(Separator <> Separator::Space),("Formatted Text".HASVALUE));
+                                END;
+                                 }
+
+    { 5048758;4;DataItem;DocLines            ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number)
+                                 ORDER(Ascending)
+                                 WHERE(Number=CONST(1));
+               OnAfterGetRecord=BEGIN
+                                  // Init Line Buffer
+                                  WITH DocLineBuffer DO BEGIN
+                                    InitByPurchaseLine(DocHeaderBuffer."Doc Type",DocLineBuffer."Table Type"::MainTable,DocLine);
+
+                                    "Line Format String" :=
+                                      DocLineFormatRec.GetLineFormatForStyleIndent(CurrReport.OBJECTID(FALSE),"Line Type",DocLine."Font Style",DocLine.Indentation-1);
+                                    "Cross-Reference No." := CrossRefNo;
+
+                                  // start zpe004.jop
+                                    OnBeforeAddDocumentLine(DocHeaderBuffer,DocLineBuffer);
+                                  // stop zpe004.jop
+                                    MasterDoc.AddDocLine(DocHeaderBuffer,DocLineBuffer);
+                                  // start zpe004.jop
+                                    OnAfterAddDocumentLine(DocHeaderBuffer,DocLineBuffer);
+                                  // stop zpe004.jop
+
+                                    // start psa001.tmi
+                                    // Start kfw006.wme
+                                    // Retrieve/add item attribute info
+                                    //IF DocLine.Type = DocLine.Type::Item THEN BEGIN
+                                    // KFWMasterDocReportMgt.AddMasterDocItemAttribValueMapping(
+                                    //   MasterDoc,CurrReport.OBJECTID(FALSE),
+                                    //   DocHeaderBuffer,"Table Type"::MainTable,
+                                    //  DocLine."Line No.",DocLine."No.",DocLine.Indentation);
+                                    //END;
+                                    // Stop kfw006.wme
+                                    // stop psa001.tmi
+
+                                    // Retrieve/Add Assembly Info
+
+                                    // Retrieve/Add Shipment Info
+                                  END;
+                                END;
+                                 }
+
+    { 5048759;4;DataItem;FootLineText        ;
+               DataItemTable=Table5048855;
+               DataItemTableView=SORTING(Document Type,Document No.,Document Line No.,Position,Line No.);
+               OnPreDataItem=BEGIN
+                               IF NOT DocLine."Print Line" THEN BEGIN
+                                 CurrReport.BREAK;
+                               END;
+
+                               FootLineText.SETRANGE("Document Type",DocLine."Document Type");
+                               FootLineText.SETRANGE("Document No.",DocLine."Document No.");
+                               FootLineText.SETRANGE("Document Line No.",DocLine."Line No.");
+                               FootLineText.SETRANGE("Order Print",TRUE);
+                               FootLineText.SETRANGE(Position,Position::"After Text");
+
+                               TextBuffer := '';
+                               LineCounter := 0;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  LineCounter += 1;
+                                  MasterDoc.CheckAndAddLineTextBuffer(DocHeaderBuffer,DocLineBuffer."Table Type"::MainTable,
+                                    DocLine."Line No.",DocLineBuffer."Line Type"::PosFooterLine,
+                                    DocLineFormatRec.GetLineFormatDefaultIndent(CurrReport.OBJECTID(FALSE),DocLineFormatRec."Line Type"::PosFooterLine,DocLine.Indentation-1),
+                                    TextBuffer,Text,GetBlobText,(LineCounter = COUNT),(Separator <> Separator::Space),("Formatted Text".HASVALUE));
+                                END;
+                                 }
+
+    { 5048760;3;DataItem;DocFooterText       ;
+               DataItemTable=Table5048855;
+               DataItemTableView=SORTING(Document Type,Document No.,Document Line No.,Position,Line No.)
+                                 ORDER(Ascending)
+                                 WHERE(Position=CONST(After Text),
+                                       Document Line No.=CONST(0),
+                                       Order Print=CONST(Yes));
+               OnPreDataItem=BEGIN
+                               TextBuffer := '';
+                               LineCounter := 0;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  LineCounter += 1;
+                                  MasterDoc.CheckAndAddDocTextBuffer(DocHeaderBuffer,DocLineBuffer."Line Type"::DocFooterLine,
+                                    DocLineFormatRec.GetLineFormatDefault(CurrReport.OBJECTID(FALSE),DocLineFormatRec."Line Type"::DocFooterLine),
+                                    TextBuffer,Text,GetBlobText,(LineCounter = COUNT),(Separator <> Separator::Space),("Formatted Text".HASVALUE));
+                                END;
+
+               DataItemLinkReference=DocHeader;
+               DataItemLink=Document Type=FIELD(Document Type),
+                            Document No.=FIELD(No.) }
+
+    { 5048761;3;DataItem;VATSpec             ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number);
+               OnPreDataItem=BEGIN
+                               IF VATAmount = 0 THEN
+                                 CurrReport.BREAK;
+                               SETRANGE(Number,1,VATAmountLine.COUNT);
+
+                               IF VATAmountLine.COUNT <= 1 THEN BEGIN
+                                 CurrReport.BREAK;
+                               END;
+
+                               CurrReport.CREATETOTALS(
+                                 VATAmountLine."Line Amount",VATAmountLine."Inv. Disc. Base Amount",
+                                 VATAmountLine."Invoice Discount Amount",VATAmountLine."VAT Base",VATAmountLine."VAT Amount");
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  VATAmountLine.GetLine(Number);
+
+                                  MasterDoc.AddDocVATLine(DocHeaderBuffer, VATAmountLine."VAT Identifier", VATAmountLine."VAT %",
+                                    VATAmountLine."VAT Amount", VATAmountLine."VAT Base", VATAmountLine."Line Amount",
+                                    VATAmountLine."Inv. Disc. Base Amount", VATAmountLine."Invoice Discount Amount");
+                                END;
+                                 }
+
+    { 5048763;3;DataItem;VATSpecLCY          ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number);
+               OnPreDataItem=BEGIN
+                               IF (NOT GLSetup."Print VAT specification in LCY") OR
+                                  (DocHeader."Currency Code" = '') OR
+                                  (VATAmountLine.GetTotalVATAmount = 0)
+                               THEN
+                                 CurrReport.BREAK;
+
+                               SETRANGE(Number,1,VATAmountLine.COUNT);
+                               CurrReport.CREATETOTALS(VALVATBaseLCY,VALVATAmountLCY);
+
+                               CurrExchRate.FindCurrency(DocHeader."Posting Date",DocHeader."Currency Code",1);
+                               VALExchRate := STRSUBSTNO(C_KFW_ExchangeRate,CurrExchRate."Relational Exch. Rate Amount",CurrExchRate."Exchange Rate Amount");
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  VATAmountLine.GetLine(Number);
+
+                                  VALVATBaseLCY := ROUND(CurrExchRate.ExchangeAmtFCYToLCY(
+                                                     DocHeader."Posting Date",DocHeader."Currency Code",
+                                                     VATAmountLine."VAT Base",DocHeader."Currency Factor"));
+                                  VALVATAmountLCY := ROUND(CurrExchRate.ExchangeAmtFCYToLCY(
+                                                       DocHeader."Posting Date",DocHeader."Currency Code",
+                                                       VATAmountLine."VAT Amount",DocHeader."Currency Factor"));
+
+                                  MasterDoc.AddDocVATLineLCY(DocHeaderBuffer, VATAmountLine."VAT Identifier", VATAmountLine."VAT %",
+                                    VALExchRate, VALVATBaseLCY, VALVATAmountLCY);
+                                END;
+                                 }
+
+    { 5048764;3;DataItem;PrepmtLoop          ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number)
+                                 WHERE(Number=FILTER(1..));
+               OnPreDataItem=BEGIN
+                               CurrReport.CREATETOTALS(
+                                 PrepmtInvBuf.Amount,PrepmtInvBuf."Amount Incl. VAT",
+                                 PrepmtVATAmountLine."Line Amount",PrepmtVATAmountLine."VAT Base",
+                                 PrepmtVATAmountLine."VAT Amount",
+                                 PrepmtLineAmount);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF Number = 1 THEN BEGIN
+                                    IF NOT PrepmtInvBuf.FINDSET(FALSE,FALSE) THEN
+                                      CurrReport.BREAK;
+                                  END ELSE
+                                    IF PrepmtInvBuf.NEXT = 0 THEN
+                                      CurrReport.BREAK;
+
+                                  WITH DocLineBuffer DO BEGIN
+                                    InitLine(DocHeaderBuffer,DocLineBuffer."Table Type"::PrepaymentTable);
+                                    "Line Type" := "Line Type"::Default;
+                                    DocLineBuffer."No." := PrepmtInvBuf."G/L Account No.";
+                                    Description := PrepmtInvBuf.Description;
+                                    "Dimension Set ID" := PrepmtInvBuf."Dimension Set ID";
+                                    IF DocHeader."Prices Including VAT" THEN BEGIN
+                                      "Line Amount" := PrepmtInvBuf."Amount Incl. VAT";
+                                    END ELSE BEGIN
+                                      "Line Amount" := PrepmtInvBuf.Amount;
+                                    END;
+                                    MasterDoc.AddDocPrepaymentLine(DocLineBuffer);
+                                  END;
+                                END;
+                                 }
+
+    { 5048765;3;DataItem;PrepmtVATSpec       ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number);
+               OnPreDataItem=BEGIN
+                               SETRANGE(Number,1,PrepmtVATAmountLine.COUNT);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  PrepmtVATAmountLine.GetLine(Number);
+
+                                  MasterDoc.AddDocPrepaymentVATLine(DocHeaderBuffer, PrepmtVATAmountLine."VAT Identifier", PrepmtVATAmountLine."VAT %",
+                                    PrepmtVATAmountLine."VAT Amount", PrepmtVATAmountLine."VAT Base", PrepmtVATAmountLine."Line Amount",
+                                    PrepmtVATAmountLine."Inv. Disc. Base Amount", PrepmtVATAmountLine."Invoice Discount Amount");
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      SaveValues=Yes;
+      OnInit=BEGIN
+               LogInteractionEnable := TRUE;
+               Usage := Usage::"P.Order";
+
+               // start zpe006.tmi
+               isWebClient :=(CURRENTCLIENTTYPE = CLIENTTYPE::Web);
+               // stop zpe006.tmi
+             END;
+
+      OnOpenPage=VAR
+                   ParamsLoc@5048750 : Text;
+                   DocHeaderLoc@5048751 : Record 38;
+                 BEGIN
+                   // start kfw002.tmi
+                   IF DocumentDispSingleInstance.GetRequestPageOnly THEN BEGIN
+                     ProcessingMode := ProcessingMode::RequestPage;
+                   END;
+                   // stop kfw002.tmi
+                   CASE ProcessingMode OF
+                     ProcessingMode::Control :
+                       BEGIN
+                         OutputMode := DocumentDispSingleInstance.GetOutputMode;
+                         ReportRequestPage.SetProcessingMode(ProcessingMode::RequestPage);
+                         ReportRequestPage.SetOutputMode(OutputMode);
+                         DocHeaderLoc.COPYFILTERS(DocHeader);
+                         ReportRequestPage.SETTABLEVIEW(DocHeaderLoc);
+                         ParamsLoc := ReportRequestPage.RUNREQUESTPAGE;
+                         IF ParamsLoc <> '' THEN BEGIN
+                           // start kfw002.tmi
+                           MasterDoc.SaveDefaultReportSettings(ReportID,ParamsLoc);
+                           // stop kfw002.tmi
+                           ReportPrint.SetProcessingMode(ProcessingMode::Print);
+                           ReportPrint.PRINT(ParamsLoc);
+                         // start zpe008.tmi
+                         END ELSE BEGIN
+                           DocumentDispSingleInstance.SetLastOutputMode(0); // Preview/Default to prevent archiving
+                         // stop zpe008.tmi
+                         END;
+                         CurrReport.QUIT;
+                       END;
+
+                     ProcessingMode::RequestPage :
+                       BEGIN
+                         // start kfw004.tmi
+                         InitLogInteraction;
+                         // Start ZPE003.tme
+                         ArchiveDocument := PurchSetup."Archive Orders";
+                         // Stop ZPE003.tme
+                         IF ProcessingMode = ProcessingMode::RequestPage THEN BEGIN
+                           LogInteractionEnable := LogInteraction;
+                         END;
+                         // stop kfw004.tmi
+
+                         // start kfw002.tmi + kfw005.tmi
+                         InitOptions('');
+                         // stop kfw002.tmi + kfw005.tmi
+                         IF OutputMode = 0 THEN BEGIN
+                           OutputMode := DocumentDispSingleInstance.GetOutputMode;
+                         END;
+                         MasterDoc.ValidateOutputMode(OutputMode,ShowPrinterSelection,SelectedPrinterName);
+                         RequestOptionsPage.UPDATE;
+                       END;
+
+                     ProcessingMode::Print :
+                       BEGIN
+                         OutputFilePath := DocumentDispSingleInstance.GetOutputFileName;
+                         IF OutputFileName = '' THEN BEGIN
+                           OutputFilePath := MasterDoc.GetServerPathFileName(ReportID,'','');
+                         END;
+                       END;
+                   END;
+
+                   // Init RequestPage
+                   // start kfw004.tmi
+                   //InitLogInteraction;
+                   //ArchiveDocument := PurchSetup."Arch. Orders and Ret. Orders";
+                   //IF ProcessingMode = ProcessingMode::RequestPage THEN BEGIN
+                   //  LogInteractionEnable := LogInteraction;
+                   //END;
+                   // stop kfw004.tmi
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 5048750;0;Container ;
+                  ContainerType=ContentArea }
+
+      { 5048751;1;Group     ;
+                  Name=Options;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 5048752;2;Field     ;
+                  Name=NoOfCopies;
+                  CaptionML=[DEU=Anzahl Kopien;
+                             ENU=Number of Copies];
+                  ApplicationArea=#KVSBasic;
+                  SourceExpr=NoOfCopies }
+
+      { 5048753;2;Field     ;
+                  Name=ShowInternalInfo;
+                  CaptionML=[DEU=Interne Informationen anzeigen;
+                             ENU=Show Internal Information];
+                  ApplicationArea=#KVSBasic;
+                  SourceExpr=ShowInternalInfo }
+
+      { 5048754;2;Field     ;
+                  Name=ArchiveDocument;
+                  CaptionML=[DEU=Beleg archivieren;
+                             ENU=Archive Document];
+                  ApplicationArea=#KVSBasic;
+                  SourceExpr=ArchiveDocument;
+                  OnValidate=BEGIN
+                               IF NOT ArchiveDocument THEN
+                                 LogInteraction := FALSE;
+                             END;
+                              }
+
+      { 5048755;2;Field     ;
+                  Name=LogInteraction;
+                  CaptionML=[DEU=AktivitÑt protokollieren;
+                             ENU=Log Interaction];
+                  ApplicationArea=#KVSBasic;
+                  SourceExpr=LogInteraction;
+                  Enabled=LogInteractionEnable;
+                  OnValidate=BEGIN
+                               IF LogInteraction THEN
+                                 ArchiveDocument := ArchiveDocumentEnable;
+                             END;
+                              }
+
+      { 5048756;2;Field     ;
+                  Name=PrintOnNotePaper;
+                  CaptionML=[DEU=Mit Briefpapier drucken;
+                             ENU=Print with Notepaper];
+                  ApplicationArea=#KVSBasic;
+                  SourceExpr=PrintOnNotePaper }
+
+      { 5048760;2;Field     ;
+                  Name=PrintOrderCancelation;
+                  CaptionML=[DEU=Stornobestellung drucken;
+                             ENU=Print Order Cancelation];
+                  ApplicationArea=#KVSBasic;
+                  SourceExpr=PrintOrderCancelation }
+
+      { 5048771;2;Field     ;
+                  Name=OutputMode;
+                  CaptionML=[DEU=Ausgabe;
+                             ENU=Output];
+                  OptionCaptionML=[DEU=,Vorschau,Standarddrucker,Druckerauswahl,PDF,Word,Excel,XML,HTML;
+                                   ENU=,Preview,DefaultPrinter,PrinterSelection,PDF,Word,Excel,XML,HTML];
+                  ApplicationArea=#KVSBasic;
+                  SourceExpr=OutputMode;
+                  Visible=(NOT isWebClient);
+                  OnValidate=BEGIN
+                               MasterDoc.ValidateOutputMode(OutputMode,ShowPrinterSelection,SelectedPrinterName);
+                               RequestOptionsPage.UPDATE;
+                             END;
+                              }
+
+      { 5048772;2;Field     ;
+                  Name=PrinterSelection;
+                  CaptionML=[DEU=Drucker;
+                             ENU=Printer];
+                  ApplicationArea=#KVSBasic;
+                  SourceExpr=SelectedPrinterName;
+                  TableRelation=Printer.ID;
+                  Visible=(NOT isWebClient);
+                  Enabled=ShowPrinterSelection;
+                  LookupPageID=Printers }
+
+      { 5487185;2;Field     ;
+                  Name=OutputModeWebClient;
+                  CaptionML=[DEU=Ausgabe;
+                             ENU=Output];
+                  OptionCaptionML=[DEU=,Vorschau,Drucken,,PDF,Word,Excel,XML,HTML;
+                                   ENU=,Preview,Print,,PDF,Word,Excel,XML,HTML];
+                  ApplicationArea=#KVSBasic;
+                  SourceExpr=OutputMode;
+                  Visible=(isWebClient);
+                  OnValidate=BEGIN
+                               MasterDoc.ValidateOutputMode(OutputMode,ShowPrinterSelection,SelectedPrinterName);
+                               RequestOptionsPage.UPDATE;
+                             END;
+                              }
+
+      { 5048773;2;Field     ;
+                  Name=SaveOptions;
+                  CaptionML=[DEU=Einstellungen sichern;
+                             ENU=SaveOptions];
+                  ApplicationArea=#KVSBasic;
+                  SourceExpr=SaveOptions }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      C_KFW_DocCaption@5048750 : TextConst 'DEU=Einkaufsbestellung;ENU=Purchase Order';
+      C_KFW_DocNoCaption@5048751 : TextConst 'DEU=Bestellnr.;ENU=Order No.';
+      C_KFW_ExchangeRate@5048754 : TextConst 'DEU=Wechselkurs: %1/%2;ENU=Exchange rate: %1/%2';
+      C_KFW_DocCaption2@5048755 : TextConst 'DEU=Einkaufsbestellstorno;ENU=Purchase Order Cancelation';
+      DocHeaderBuffer@5048771 : TEMPORARY Record 5048785;
+      DocLineBuffer@5048772 : TEMPORARY Record 5048786;
+      DocHdgBuffer@5048773 : Record 5048787;
+      DocLineFormatRec@5048774 : Record 5048750;
+      GLSetup@5048781 : Record 98;
+      ShipmentMethod@5048782 : Record 10;
+      PaymentTerms@5048783 : Record 3;
+      CompanyInfo@5048784 : Record 79;
+      SalesSetup@5048785 : Record 311;
+      VATAmountLine@5048786 : TEMPORARY Record 290;
+      Language@5048787 : Record 8;
+      Country@5048788 : Record 9;
+      CurrExchRate@5048789 : Record 330;
+      PurchLine@5048791 : TEMPORARY Record 39;
+      PurchSetup@5048801 : Record 312;
+      RespCenter@5048802 : Record 5714;
+      PrepmtPaymentTerms@5048803 : Record 3;
+      PrepmtVATAmountLine@5048804 : TEMPORARY Record 290;
+      PrepmtVATAmountLineDeduct@5048805 : TEMPORARY Record 290;
+      PrepmtInvBuf@5048806 : TEMPORARY Record 461;
+      GenLib@5048812 : Codeunit 5048750;
+      FormatAddr@5048813 : Codeunit 365;
+      DocumentPrint@5048815 : Codeunit 229;
+      ReportUtils@5048817 : Codeunit 5048891;
+      SegManagement@5048818 : Codeunit 5051;
+      ArchiveManagement@5048819 : Codeunit 5063;
+      PurchLib@5048821 : Codeunit 5048883;
+      DocumentCountPrinted@5048822 : Codeunit 317;
+      PurchPost@5048823 : Codeunit 90;
+      PurchPostPrepmt@5048824 : Codeunit 444;
+      DocumentDispSingleInstance@5048825 : Codeunit 5048823;
+      KFWMasterDocReportMgt@5048826 : Codeunit 5048798;
+      MasterDoc@5048831 : Report 50080;
+      ReportPrint@5048832 : Report 50081;
+      ReportRequestPage@5048833 : Report 50081;
+      DocumentID@5048841 : Text;
+      TextBuffer@5048842 : Text;
+      OutputFileName@5048843 : Text;
+      OutputFilePath@5048844 : Text;
+      CountryName@5048845 : Text[50];
+      SelectedPrinterName@5048846 : Text;
+      RequestPageParameters@5048847 : Text;
+      VendorAddr@5048851 : ARRAY [10] OF Text[100];
+      ShipToAddr@5048852 : ARRAY [10] OF Text[100];
+      BuyFromAddr@5048853 : ARRAY [10] OF Text[100];
+      CrossRefNo@5048854 : Code[20];
+      VALExchRate@5048855 : Text[50];
+      CompanyAddr@5048856 : ARRAY [10] OF Text[100];
+      VATAmount@5048871 : Decimal;
+      VATBaseAmount@5048872 : Decimal;
+      VATDiscountAmount@5048873 : Decimal;
+      TotalAmountInclVAT@5048874 : Decimal;
+      VALVATBaseLCY@5048875 : Decimal;
+      VALVATAmountLCY@5048876 : Decimal;
+      NNC_TotalLCY@5048881 : Decimal;
+      NNC_TotalExclVAT@5048882 : Decimal;
+      NNC_VATAmt@5048883 : Decimal;
+      NNC_TotalInclVAT@5048884 : Decimal;
+      NNC_PmtDiscOnVAT@5048885 : Decimal;
+      NNC_TotalLineAmt@5048886 : Decimal;
+      NNC_TotalInvDiscAmt@5048887 : Decimal;
+      PrepmtVATAmount@5048891 : Decimal;
+      PrepmtVATBaseAmount@5048892 : Decimal;
+      PrepmtTotalAmountInclVAT@5048893 : Decimal;
+      PrepmtLineAmount@5048894 : Decimal;
+      ReportID@5048901 : Integer;
+      NoOfCopies@5048902 : Integer;
+      i@5048903 : Integer;
+      NoOfRecords@5048904 : Integer;
+      LineCounter@5048905 : Integer;
+      ProcessingMode@5048921 : 'Control,RequestPage,Print';
+      OutputMode@5048922 : 'Default,Preview,DefaultPrinter,PrinterSelection,PDF,Word,Excel,XML,HTML';
+      PrintUsage@5048923 : 'Order Confirmation,Work Order,,,,,,,,,,Pro Forma Invoice';
+      PrintMode@5048924 : 'PDF-Mail,Fax,Print';
+      PrintOption@5048925 : 'PDF-Mail,Fax,Print';
+      Usage@5048926 : 'S.Quote,S.Order,S.Invoice,S.Cr.Memo,S.Test,P.Quote,P.Order,P.Invoice,P.Cr.Memo,P.Receipt,P.Ret.Shpt.,P.Test,B.Stmt,B.Recon.Test,B.Check,Reminder,Fin.Charge,Rem.Test,F.C.Test,Prod. Order,S.Blanket,P.Blanket,M1,M2,M3,M4,Inv1,Inv2,Inv3,SM.Quote,SM.Order,SM.Invoice,SM.Credit Memo,SM.Contract Quote,SM.Contract,SM.Test,S.Return,P.Return,S.Shipment,S.Ret.Rcpt.,S.Work Order,Invt. Period Test,SM.Shipment,S.Test Prepmt.,P.Test Prepmt.,S.Arch. Quote,S.Arch. Order,P.Arch. Quote,P.Arch. Order,S. Arch. Return Order,P. Arch. Return Order,Asm. Order,P.Assembly Order,S.Order Pick Instruction,,,,,,,S.Prof.Inv.,,,,,,,,,,,,,,,,,,,,,,,,,C.Statement,V.Remittance';
+      PrintOutput@5048951 : Boolean;
+      PrintOnNotePaper@5048952 : Boolean;
+      ShowInternalInfo@5048953 : Boolean;
+      DisplayAssemblyInfo@5048954 : Boolean;
+      ArchiveDocument@5048955 : Boolean;
+      LogInteraction@5048956 : Boolean;
+      ArchiveDocumentEnable@5048957 : Boolean INDATASET;
+      LogInteractionEnable@5048958 : Boolean INDATASET;
+      MoreLines@5048959 : Boolean;
+      PrintAddress@5048960 : Boolean;
+      ShowPrinterSelection@5048961 : Boolean INDATASET;
+      SaveOptions@5048962 : Boolean INDATASET;
+      PrintOrderCancelation@5048963 : Boolean;
+      isHandled@5487185 : Boolean;
+      isWebClient@5487186 : Boolean INDATASET;
+
+    PROCEDURE InitializeRequest@5048750(NoOfCopiesFrom@5048750 : Integer;ShowInternalInfoFrom@5048751 : Boolean;ArchiveDocumentFrom@5048752 : Boolean;LogInteractionFrom@5048753 : Boolean;PrintFrom@5048754 : Boolean);
+    BEGIN
+      NoOfCopies := NoOfCopiesFrom;
+      ShowInternalInfo := ShowInternalInfoFrom;
+      ArchiveDocument := ArchiveDocumentFrom;
+      LogInteraction := LogInteractionFrom;
+      PrintOutput := PrintFrom;
+    END;
+
+    PROCEDURE SetProcessingMode@5048751(ModePar@5048750 : Option);
+    BEGIN
+      ProcessingMode := ModePar;
+    END;
+
+    PROCEDURE SetOutputMode@5048752(ModePar@5048750 : Option);
+    BEGIN
+      // Default,Preview,DefaultPrinter,PrinterSelection,PDF,Word,Excel,XML,HTML
+      OutputMode := ModePar;
+    END;
+
+    PROCEDURE SetOutFileName@5048753(OutFilePar@5048750 : Text);
+    BEGIN
+      OutputFileName := OutFilePar;
+    END;
+
+    PROCEDURE PrintReport@5048754(OutputModePar@5048750 : 'Default,Preview,DefaultPrinter,PrinterSelection,PDF,Word,Excel,XML,HTML';SalesHeaderPar@5048751 : RecordRef;FileNamePar@5048752 : Text);
+    BEGIN
+      ReportPrint.SetProcessingMode(ProcessingMode::Print);
+      ReportPrint.SetOutputMode(OutputModePar);
+      ReportPrint.SetOutFileName(FileNamePar);
+      ReportPrint.PRINT('','',SalesHeaderPar);
+    END;
+
+    PROCEDURE InitLogInteraction@5048755();
+    BEGIN
+      LogInteraction := SegManagement.FindInteractTmplCode(13) <> '';
+    END;
+
+    PROCEDURE GetOutputMode@5048756() OutputModeLoc : Text;
+    BEGIN
+      OutputModeLoc := FORMAT(OutputMode);
+      EXIT(OutputModeLoc);
+    END;
+
+    PROCEDURE InitOptions@5048757(OptionNamePar@5048750 : Text);
+    BEGIN
+      // start kfw002.tmi + kfw005.tmi
+      // Initialize Option settings
+      IF NOT EVALUATE(ReportID,COPYSTR(CurrReport.OBJECTID(FALSE),7)) THEN
+        CurrReport.QUIT;
+      IF NOT EVALUATE(NoOfCopies,MasterDoc.GetDefaultReportOption(ReportID,'NoOfCopies',OptionNamePar)) THEN
+        NoOfCopies := 0;
+      IF NOT EVALUATE(ShowInternalInfo,MasterDoc.GetDefaultReportOption(ReportID,'ShowInternalInfo',OptionNamePar)) THEN
+        ShowInternalInfo := FALSE;
+      IF NOT EVALUATE(PrintOnNotePaper,MasterDoc.GetDefaultReportOption(ReportID,'PrintOnNotePaper',OptionNamePar)) THEN
+        PrintOnNotePaper := FALSE;
+      IF NOT EVALUATE(DisplayAssemblyInfo,MasterDoc.GetDefaultReportOption(ReportID,'DisplayAssemblyInfo',OptionNamePar)) THEN
+        DisplayAssemblyInfo := FALSE;
+      IF NOT EVALUATE(PrintOrderCancelation,MasterDoc.GetDefaultReportOption(ReportID,'PrintOrderCancelation',OptionNamePar)) THEN
+        PrintOrderCancelation := FALSE;
+      IF NOT EVALUATE(OutputMode,MasterDoc.GetDefaultReportOption(ReportID,'OutputMode',OptionNamePar)) THEN
+        OutputMode := 0;
+      IF NOT EVALUATE(SelectedPrinterName,MasterDoc.GetDefaultReportOption(ReportID,'SelectedPrinterName',OptionNamePar)) THEN
+        SelectedPrinterName := '';
+      // stop kfw002.tmi
+      // start kfw004.tmi
+      IF NOT EVALUATE(ArchiveDocument,MasterDoc.GetDefaultReportOption(ReportID,'ArchiveDocument',OptionNamePar)) THEN
+        ArchiveDocument := FALSE;
+      // stop kfw004.tmi + kfw005.tmi
+    END;
+
+    LOCAL PROCEDURE CreateDocumentHeader@5048761();
+    BEGIN
+      WITH DocHeaderBuffer DO BEGIN
+        InitFields("Doc Scope"::Purchase,"Doc Type"::Order,DocHeader."No.",0,0);
+
+        "Language Code" := DocHeader."Language Code";
+        "Dimension Set ID" := DocHeader."Dimension Set ID";
+
+        SetCompanyInfo(DocHeader."Responsibility Center");
+
+        "Doc Caption" := DocCaption;
+        "Doc No. Caption" := C_KFW_DocNoCaption;
+        "Version Info" := '';
+        "Doc Date" := DocHeader."Document Date";
+        "Price incl. VAT" := DocHeader."Prices Including VAT";
+        // start kfw002.tmi
+        "Document ID" := DocumentID;
+        // stop kfw002.tmi
+
+        FormatAddr.PurchHeaderBuyFrom(VendorAddr,DocHeader);
+        SetDestAddress(VendorAddr);
+
+        IF RespCenter.GET(DocHeader."Responsibility Center") THEN BEGIN
+          FormatAddr.RespCenter(CompanyAddr,RespCenter);
+        END ELSE BEGIN
+          FormatAddr.Company(CompanyAddr,CompanyInfo);
+        END;
+
+        // Check/Set ShipToAddress
+        PrintAddress := FALSE;
+        FormatAddr.PurchHeaderShipTo(ShipToAddr,DocHeader);
+        FOR i := 1 TO ARRAYLEN(ShipToAddr) DO BEGIN
+          IF (ShipToAddr[i] <> CompanyAddr[i])
+          THEN BEGIN
+            PrintAddress := TRUE;
+          END;
+        END;
+        IF PrintAddress THEN BEGIN
+          SetShipToAddress(ShipToAddr);
+        END;
+
+        // Check/Set InvoiceToAddress
+        PrintAddress := FALSE;
+        FormatAddr.PurchHeaderBuyFrom(BuyFromAddr,DocHeader);
+        FOR i := 1 TO ARRAYLEN(BuyFromAddr) DO BEGIN
+          IF BuyFromAddr[i] <> VendorAddr[i]
+          THEN BEGIN
+            PrintAddress := TRUE;
+          END;
+        END;
+        IF PrintAddress THEN BEGIN
+          SetInvoiceToAddress(BuyFromAddr);
+          "Invoice Address Caption" := GetBuyFromAddressCaption;
+        END;
+
+        DocHeaderBuffer."Currency Code" := DocHeader."Currency Code";
+        IF DocHeader."Currency Code" = '' THEN BEGIN
+          GLSetup.TESTFIELD("LCY Code");
+          DocHeaderBuffer."Currency Code" := GLSetup."LCY Code";
+        END;
+        "Total Text" := STRSUBSTNO(GetTotalCurrency,DocHeaderBuffer."Currency Code");
+        "Total incl. VAT Caption" := STRSUBSTNO(GetTotalInclVAT,DocHeaderBuffer."Currency Code");
+        "Total excl. VAT Caption" := STRSUBSTNO(GetTotalExclVAT,DocHeaderBuffer."Currency Code");
+
+        // start kfw002.tmi
+        "Shipment Return Date Caption" := GetExpectedDateCaption;
+        // stop kfw002.tmi
+
+        MasterDoc.AddDocHeader(DocHeaderBuffer);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateDocumentHeading@5048762();
+    VAR
+      SalesPurchPerson_NameLoc@5048754 : Text[50];
+      SalesPurchPerson2_NameLoc@5048753 : Text[50];
+      SalesPurchPerson2_PhoneNoLoc@5048752 : Text[30];
+      SalesPurchPerson2_FaxNoLoc@5048751 : Text[30];
+      SalesPurchPerson2_EmailLoc@5048750 : Text[80];
+    BEGIN
+      WITH DocHeader DO BEGIN
+        MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+          C_KFW_DocNoCaption,DocHdgBuffer.FormatBoldWhiteSmoke,
+          "No.",DocHdgBuffer.FormatBoldWhiteSmoke,'','','','','','');
+
+        // start psa001.tmi
+        IF "Job No." <> '' THEN BEGIN
+          MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+            DocHeaderBuffer.GetJobNoCaption,DocHdgBuffer.FormatDefault,
+            "Job No.",DocHdgBuffer.FormatDefault,'','','','','','');
+        END;
+        // stop psa001.tmi
+
+        MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+          DocHeaderBuffer.GetVendorCaption,DocHdgBuffer.FormatDefault,
+          "Pay-to Vendor No.",DocHdgBuffer.FormatDefault,'','','','','','');
+
+        IF "Vendor Order No." <> '' THEN BEGIN
+          MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+            DocHeaderBuffer.GetYourOrderCaption,DocHdgBuffer.FormatDefault,
+            "Vendor Order No.",DocHdgBuffer.FormatDefault,'','','','','','');
+        END;
+
+        IF "Your Reference" <> '' THEN BEGIN
+          MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+            FIELDCAPTION("Your Reference"),DocHdgBuffer.FormatDefault,
+            "Your Reference",DocHdgBuffer.FormatDefault,'','','','','','');
+        END;
+
+        IF "VAT Registration No." <> '' THEN BEGIN
+          MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+            FIELDCAPTION("VAT Registration No."),DocHdgBuffer.FormatDefault,
+            "VAT Registration No.", DocHdgBuffer.FormatDefault, '','','','','','');
+        END;
+
+        // Retrieve Contact Person Info
+        MasterDoc.GetSalesPurchPersonInfo(0, "Purchaser Code", '',
+                                     // Start kfw007.dde
+                                     // "Assigned UserID", SalesPurchPerson_NameLoc, SalesPurchPerson2_NameLoc,
+                                     "Assigned User ID", SalesPurchPerson_NameLoc, SalesPurchPerson2_NameLoc,
+                                     // Stop kfw007.dde
+                                     SalesPurchPerson2_PhoneNoLoc, SalesPurchPerson2_FaxNoLoc, SalesPurchPerson2_EmailLoc);
+
+        CASE CompanyInfo."Doc.Heading Style" OF
+          CompanyInfo."Doc.Heading Style"::ContactInfoTopRight :
+            BEGIN
+              // start psa001.tmi
+              // Add Separator Line
+              MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+                '',DocHdgBuffer.FormatDefault,'',DocHdgBuffer.FormatDefault,'','','','','','');
+              // stop psa001.tmi
+
+              IF SalesPurchPerson_NameLoc <> '' THEN BEGIN
+                MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+                DocHeaderBuffer.GetPurchasePersonCaption,DocHdgBuffer.FormatDefault,
+                  SalesPurchPerson_NameLoc,DocHdgBuffer.FormatDefault,'','','','','','');
+              END;
+
+              IF SalesPurchPerson2_NameLoc <> '' THEN BEGIN
+                MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+                  DocHeaderBuffer.GetClerkCaption,DocHdgBuffer.FormatDefault,
+                  SalesPurchPerson2_NameLoc,DocHdgBuffer.FormatDefault, '','','','','','');
+              END;
+
+              IF SalesPurchPerson2_PhoneNoLoc <> '' THEN BEGIN
+                MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+                  DocHeaderBuffer.GetPhoneNoCaption,DocHdgBuffer.FormatDefault,
+                  SalesPurchPerson2_PhoneNoLoc,DocHdgBuffer.FormatDefault, '','','','','','');
+              END;
+
+              IF SalesPurchPerson2_FaxNoLoc <> '' THEN BEGIN
+                MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+                  DocHeaderBuffer.GetFaxNoCaption,DocHdgBuffer.FormatDefault,
+                  SalesPurchPerson2_FaxNoLoc,DocHdgBuffer.FormatDefault, '','','','','','');
+              END;
+
+              IF SalesPurchPerson2_EmailLoc <> '' THEN BEGIN
+                MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+                  DocHeaderBuffer.GetEmailCaption,DocHdgBuffer.FormatDefault,
+                  SalesPurchPerson2_EmailLoc,DocHdgBuffer.FormatDefault, '','','','','','');
+              END;
+
+              IF DocHeaderBuffer."Company Home Page" <> '' THEN BEGIN
+                MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+                  DocHeaderBuffer.GetHomePageCaption,DocHdgBuffer.FormatDefault,
+                  DocHeaderBuffer."Company Home Page",DocHdgBuffer.FormatDefault, '','','','','','');
+              END;
+            END;
+
+
+          CompanyInfo."Doc.Heading Style"::ContactInfoLine5 :
+            BEGIN
+              // Contact Info Line (5 Columns)
+              IF DocHeaderBuffer."Company Home Page" <> '' THEN BEGIN
+                MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+                  DocHeaderBuffer.GetHomePageCaption,DocHdgBuffer.FormatDefault,
+                  DocHeaderBuffer."Company Home Page",DocHdgBuffer.FormatDefault, '','','','','','');
+              END;
+
+              // 5 Columns Heading/Line
+              MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingLine5,
+                DocHeaderBuffer.GetPurchasePersonCaption,DocHdgBuffer.FormatBoldWhiteSmoke,
+                DocHeaderBuffer.GetClerkCaption,DocHdgBuffer.FormatBoldWhiteSmoke,
+                DocHeaderBuffer.GetPhoneNoCaption,DocHdgBuffer.FormatBoldWhiteSmoke,
+                DocHeaderBuffer.GetFaxNoCaption,DocHdgBuffer.FormatBoldWhiteSmoke,
+                DocHeaderBuffer.GetEmailCaption,DocHdgBuffer.FormatBoldWhiteSmoke);
+
+              MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingLine5,
+                SalesPurchPerson_NameLoc,'',
+                SalesPurchPerson2_NameLoc,'',
+                SalesPurchPerson2_PhoneNoLoc,'',
+                SalesPurchPerson2_FaxNoLoc,'',
+                SalesPurchPerson2_EmailLoc,'');
+            END;
+        END; // CASE HeadingStyle
+
+        // Insert Blanket Order No.
+        IF CheckBlanketOrderNo(DocHeader."No.") <> '' THEN BEGIN
+          // start psa001.tmi
+          MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+            '',DocHdgBuffer.FormatDefault,
+            '',DocHdgBuffer.FormatDefault, '','','','','',''); // Empty line for space
+          // stop psa001.tmi
+
+          MasterDoc.AddDocHeading(DocHeaderBuffer, DocHdgBuffer."Heading Type"::HeadingRight,
+            DocHeaderBuffer.GetDocHeaderBlanketOrderNoCaption,DocHdgBuffer.FormatDefault,
+            CheckBlanketOrderNo(DocHeader."No."), DocHdgBuffer.FormatDefault, '','','','','',''); // Shipment No.
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetPrintCount@5048771();
+    VAR
+      DocHeaderLoc@5048760 : Record 38;
+    BEGIN
+      IF MasterDoc.GetPrintStatus THEN BEGIN
+        // start kfw011.tmi
+        //DocumentCountPrinted.RUN(DocHeader);
+        DocHeaderLoc.COPYFILTERS(DocHeader);
+        IF DocHeaderLoc.FINDSET THEN BEGIN
+          REPEAT
+            DocumentCountPrinted.RUN(DocHeaderLoc);
+          UNTIL DocHeaderLoc.NEXT = 0;
+        END;
+        // stop kfw011.tmi
+      END;
+    END;
+
+    LOCAL PROCEDURE PrintMasterReport@5048772();
+    VAR
+      ToDo@5048751 : Record 5080;
+      outFileLoc@5048752 : Text[250];
+      clientTempPathLoc@5048753 : Text[250];
+      FileCreatedLoc@5048754 : Boolean;
+      ReportFormatLoc@5048755 : ReportFormat;
+    BEGIN
+      outFileLoc := OutputFileName;
+      // start kfw010.tmi
+      FileCreatedLoc := FALSE;
+      // stop kfw010.tmi
+      CASE OutputMode OF
+        OutputMode::Default,OutputMode::Preview :
+          BEGIN
+            // start zpe005.gte
+            isHandled := FALSE;
+            OnBeforePrintECM(DocHeaderBuffer,DocLineBuffer,isHandled,DocHeader,
+                             OutputMode,OutputFileName,OutputFilePath,SelectedPrinterName,ReportID);
+            IF  NOT isHandled THEN BEGIN
+            // stop zpe005.gte
+              MasterDoc.EXECUTE('');
+            // start zpe005.gte
+            END;
+            // stop zpe005.gte
+          END;
+        OutputMode::DefaultPrinter :
+          BEGIN
+            // start zpe005.gte
+            isHandled := FALSE;
+            OnBeforePrintECM(DocHeaderBuffer,DocLineBuffer,isHandled,DocHeader,
+                             OutputMode,OutputFileName,OutputFilePath,SelectedPrinterName,ReportID);
+            IF  NOT isHandled THEN BEGIN
+            // stop zpe005.gte
+              MasterDoc.PRINT('',MasterDoc.GetPrinterDevice(ReportID));
+            // start zpe005.gte
+            END;
+            // stop zpe005.gte
+          END;
+        OutputMode::PrinterSelection :
+          BEGIN
+            // start zpe005.gte
+            isHandled := FALSE;
+            OnBeforePrintECM(DocHeaderBuffer,DocLineBuffer,isHandled,DocHeader,
+                             OutputMode,OutputFileName,OutputFilePath,SelectedPrinterName,ReportID);
+            IF  NOT isHandled THEN BEGIN
+            // stop zpe005.gte
+              MasterDoc.PRINT('',SelectedPrinterName);
+            // start zpe005.gte
+            END;
+            // stop zpe005.gte
+          END;
+        OutputMode::PDF :
+          BEGIN
+            // start zpe005.gte
+            isHandled := FALSE;
+            OnBeforePrintECM(DocHeaderBuffer,DocLineBuffer,isHandled,DocHeader,
+                             OutputMode,OutputFileName,OutputFilePath,SelectedPrinterName,ReportID);
+            IF  NOT isHandled THEN BEGIN
+            // stop zpe005.gte
+              // start kfw010.tmi
+              //IF MasterDoc.SAVEASPDF(OutputFilePath) THEN BEGIN
+              //  IF DocumentDispSingleInstance.GetRequestPage THEN BEGIN
+              //    clientTempPathLoc := fileMgtLoc.ClientTempFileName('');
+              //    IF outFileLoc = '' THEN
+              //      outFileLoc := MasterDoc.GetOutFileName('pdf');
+              //    IF DOWNLOAD(OutputFilePath,'Download file',clientTempPathLoc,'PDF file(*.pdf)|*.pdf',outFileLoc) THEN
+              //      fileMgtLoc.DeleteServerFile(OutputFilePath);
+              //  END;
+              //END ELSE BEGIN
+              //  // start kfw004.tmi
+              //  //IF CONFIRM(C_KFW_CreateOutFileFailed,TRUE,OutputFilePath) THEN;
+              //  ERROR(DocHeaderBuffer.GetCreateOutFileFailedMsg,OutputFilePath,GETLASTERRORTEXT);
+              //  // stop kfw004.tmi
+              //END;
+              ReportFormatLoc := REPORTFORMAT::Pdf;
+              FileCreatedLoc := MasterDoc.SAVEASPDF(OutputFilePath);
+              // stop kfw010.tmi
+            // start zpe005.gte
+            END;
+            // stop zpe005.gte
+          END;
+        OutputMode::Word :
+          BEGIN
+            // start kfw010.tmi
+            //IF MasterDoc.SAVEASWORD(OutputFilePath) THEN BEGIN
+            //  IF DocumentDispSingleInstance.GetRequestPage THEN BEGIN
+            //    clientTempPathLoc := fileMgtLoc.ClientTempFileName('');
+            //    IF outFileLoc = '' THEN
+            //      outFileLoc := MasterDoc.GetOutFileName('doc');
+            //    IF DOWNLOAD(OutputFilePath,'Download file',clientTempPathLoc,'WORD file(*.doc)|*.doc',outFileLoc) THEN
+            //      fileMgtLoc.DeleteServerFile(OutputFilePath);
+            //  END;
+            //END ELSE BEGIN
+            //  // start kfw004.tmi
+            //  //IF CONFIRM(C_KFW_CreateOutFileFailed,TRUE,outFileLoc) THEN;
+            //  ERROR(DocHeaderBuffer.GetCreateOutFileFailedMsg,OutputFilePath,GETLASTERRORTEXT);
+            //  // stop kfw004.tmi
+            //END;
+            ReportFormatLoc := REPORTFORMAT::Word;
+            FileCreatedLoc := MasterDoc.SAVEASWORD(OutputFilePath);
+            // stop kfw010.tmi
+          END;
+        OutputMode::Excel :
+          BEGIN
+            // start kfw010.tmi
+            //IF MasterDoc.SAVEASEXCEL(OutputFilePath) THEN BEGIN
+            //  IF DocumentDispSingleInstance.GetRequestPage THEN BEGIN
+            //    clientTempPathLoc := fileMgtLoc.ClientTempFileName('');
+            //    IF outFileLoc = '' THEN
+            //      outFileLoc := MasterDoc.GetOutFileName('xls');
+            //    IF DOWNLOAD(OutputFilePath,'Download file',clientTempPathLoc,'Excel file(*.xls)|*.xls',outFileLoc) THEN
+            //      fileMgtLoc.DeleteServerFile(OutputFilePath);
+            //  END;
+            //END ELSE BEGIN
+            //  // start kfw004.tmi
+            //  //IF CONFIRM(C_KFW_CreateOutFileFailed,TRUE,outFileLoc) THEN;
+            //  ERROR(DocHeaderBuffer.GetCreateOutFileFailedMsg,OutputFilePath,GETLASTERRORTEXT);
+            //  // stop kfw004.tmi
+            //END;
+            ReportFormatLoc := REPORTFORMAT::Excel;
+            FileCreatedLoc := MasterDoc.SAVEASEXCEL(OutputFilePath);
+            // stop kfw010.tmi
+          END;
+        OutputMode::XML :
+          BEGIN
+            // start kfw010.tmi
+            //// start kfw004.tmi
+            ////IF MasterDoc.SAVEASXML(outFileLoc) THEN BEGIN
+            //IF MasterDoc.SAVEASXML(OutputFilePath) THEN BEGIN
+            //// stop kfw004.tmi
+            //  IF DocumentDispSingleInstance.GetRequestPage THEN BEGIN
+            //    clientTempPathLoc := fileMgtLoc.ClientTempFileName('');
+            //    IF outFileLoc = '' THEN
+            //      outFileLoc := MasterDoc.GetOutFileName('xml');
+            //    IF DOWNLOAD(OutputFilePath,'Download file',clientTempPathLoc,'XML file(*.xml)|*.xml',outFileLoc) THEN
+            //      fileMgtLoc.DeleteServerFile(OutputFilePath);
+            //  END;
+            //END ELSE BEGIN
+            //  // start kfw004.tmi
+            //  //IF CONFIRM(C_KFW_CreateOutFileFailed,TRUE,outFileLoc) THEN;
+            //  ERROR(DocHeaderBuffer.GetCreateOutFileFailedMsg,OutputFilePath,GETLASTERRORTEXT);
+            //  // stop kfw004.tmi
+            //END;
+            ReportFormatLoc := REPORTFORMAT::Xml;
+            FileCreatedLoc := MasterDoc.SAVEASXML(OutputFilePath);
+            // stop kfw010.tmi
+          END;
+        OutputMode::HTML :
+          BEGIN
+            // start kfw010.tmi
+            //IF MasterDoc.SAVEASHTML(OutputFilePath) THEN BEGIN
+            //  IF DocumentDispSingleInstance.GetRequestPage THEN BEGIN
+            //    clientTempPathLoc := fileMgtLoc.ClientTempFileName('html');
+            //    IF outFileLoc = '' THEN
+            //      outFileLoc := MasterDoc.GetOutFileName('htm');
+            //    IF DOWNLOAD(OutputFilePath,'Download file',clientTempPathLoc,'HTML file(*.htm)|*.htm',outFileLoc) THEN
+            //      fileMgtLoc.DeleteServerFile(OutputFilePath);
+            //  END;
+            //END ELSE BEGIN
+            //  // start kfw004.tmi
+            //  //IF CONFIRM(C_KFW_CreateOutFileFailed,TRUE,OutputFilePath) THEN;
+            //  ERROR(DocHeaderBuffer.GetCreateOutFileFailedMsg,OutputFilePath,GETLASTERRORTEXT);
+            //  // stop kfw004.tmi
+            //END;
+            ReportFormatLoc := REPORTFORMAT::Html;
+            FileCreatedLoc := MasterDoc.SAVEASHTML(OutputFilePath);
+            // stop kfw010.tmi
+          END;
+      END;
+
+      // start kfw010.tmi
+      CASE OutputMode OF
+        OutputMode::PDF,
+        OutputMode::Word,
+        OutputMode::Excel,
+        OutputMode::XML,
+        OutputMode::HTML :
+          BEGIN
+            IF FileCreatedLoc THEN BEGIN
+              IF DocumentDispSingleInstance.GetRequestPage THEN BEGIN
+                MasterDoc.ProcessOutputFile(OutputFilePath,ReportFormatLoc);
+              END;
+            END ELSE BEGIN
+              ERROR(DocHeaderBuffer.GetCreateOutFileFailedMsg,OutputFilePath,GETLASTERRORTEXT);
+            END;
+          END;
+      END;
+      // stop kfw010.tmi
+
+      SetPrintCount;
+
+      CurrReport.QUIT;
+    END;
+
+    LOCAL PROCEDURE GetUnitOfMeasureDescr@5048773(UOMCode@5048750 : Code[10]) : Text[50];
+    VAR
+      UnitOfMeasure@5048751 : Record 204;
+      UnitofMeasureTranslation@5487185 : Record 5402;
+    BEGIN
+      // START ZPE010.rhe
+      IF (DocHeaderBuffer."Language Code" <> '') THEN
+        IF UnitofMeasureTranslation.GET(UOMCode,DocHeaderBuffer."Language Code") THEN
+          EXIT(UnitofMeasureTranslation.Description);
+      // STOP ZPE010.rhe
+      IF NOT UnitOfMeasure.GET(UOMCode) THEN
+        EXIT(UOMCode);
+      EXIT(UnitOfMeasure.Description);
+    END;
+
+    LOCAL PROCEDURE DocCaption@5048774() : Text[250];
+    BEGIN
+      IF PrintOrderCancelation THEN
+        EXIT(C_KFW_DocCaption2);
+      EXIT(C_KFW_DocCaption);
+    END;
+
+    LOCAL PROCEDURE CheckBlanketOrderNo@5048775(DocHeaderNoPar@5048750 : Code[20]) : Text[50];
+    VAR
+      PurchaseLineLoc@5048751 : Record 39;
+      xRecBlanketOrderNoLoc@5048752 : Text;
+    BEGIN
+      // Check if Purch. Order Lines from the same Blanket Purch. Order
+      CLEAR(xRecBlanketOrderNoLoc);
+
+      PurchaseLineLoc.RESET;
+      PurchaseLineLoc.SETRANGE("Document No.", DocHeaderNoPar);
+      PurchaseLineLoc.SETFILTER("Blanket Order No.", '<>%1', '');
+      IF PurchaseLineLoc.FINDSET THEN BEGIN
+        REPEAT
+          IF (xRecBlanketOrderNoLoc <> '') AND (xRecBlanketOrderNoLoc <> PurchaseLineLoc."Blanket Order No.") THEN BEGIN
+            EXIT('');
+          END;
+          xRecBlanketOrderNoLoc := PurchaseLineLoc."Blanket Order No.";
+        UNTIL PurchaseLineLoc.NEXT = 0;
+      END;
+
+      EXIT(xRecBlanketOrderNoLoc);
+    END;
+
+    LOCAL PROCEDURE _Publisher_@5487185();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAddDocumentLine@5487186(VAR DocumentHeaderBuffer@5487186 : TEMPORARY Record 5048785;VAR DocumentLineBuffer@5487185 : TEMPORARY Record 5048786);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAddDocumentLine@5487187(VAR DocumentHeaderBuffer@5487186 : TEMPORARY Record 5048785;VAR DocumentLineBuffer@5487185 : TEMPORARY Record 5048786);
+    BEGIN
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnBeforeCreateDocumentHeader@5487190(VAR DocumentHeaderBuffer@5487186 : TEMPORARY Record 5048785;VAR DocumentLineBuffer@5487185 : TEMPORARY Record 5048786;VAR Handled@5487187 : Boolean;VAR DocumentHeader@5487188 : Record 38);
+    BEGIN
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnBeforeCreateDocumentHeading@5487194(VAR DocumentHeaderBuffer@5487186 : TEMPORARY Record 5048785;VAR DocumentLineBuffer@5487185 : TEMPORARY Record 5048786;VAR Handled@5487187 : Boolean;VAR DocumentHeader@5487188 : Record 38;VAR DocumentHeadingBuffer@5487189 : Record 5048787);
+    BEGIN
+    END;
+
+    [Integration(TRUE)]
+    LOCAL PROCEDURE OnBeforePrintECM@5487193(VAR DocumentHeaderBuffer@5487186 : TEMPORARY Record 5048785;VAR DocumentLineBuffer@5487185 : TEMPORARY Record 5048786;VAR Handled@5487187 : Boolean;VAR DocumentHeader@5487188 : Record 38;VAR OutputMode@5487189 : 'Default,Preview,DefaultPrinter,PrinterSelection,PDF,Word,Excel,XML,HTML';VAR OutputFileName@5487192 : Text;VAR OutputFilePath@5487191 : Text;VAR SelectedPrinterName@5487190 : Text;VAR ReportID@5487193 : Integer);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION Framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      CMA  Christian Marose
+      DDE  Daniel Detzel
+      TMI  Thomas Milz
+      WME  Walter Melchior
+      DM   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev      ToDo         Description
+      ---------------------------------------------------------------
+      000 2016-12-16  TMI/CMA  29           Created
+      001 2017-03-09  TMI      29           Enable CustomMasterLayouts
+      002 2017-04-11  TMI      29           Fixes based on QS/Feedback
+                                            - add expected date caption
+                                            - fix status validation
+                                            - fix DocumentID for ECM Bridge
+                                            - Enable save settings
+                                            New Function
+                                            - InitRequestPageOptions
+      003 2017-04-27  TMI      29           Fixes based on QS/Feedback
+                                            - Prevent break, if line is not printed
+      004 2017-06-02  TMI      29           Bugfixing
+                                            - Fix  init settings
+                                            - Correct Printer-Selection
+                                            - Improve error handling on printing
+      005 2017-07-20  TMI      29           Bugfixing
+                                            - Fix init options
+      006 2017-09-05  wme      1399         Print item attribute values instead of characteristic values.
+      007 2017-09-05  dde      120          use standard field 9000 "Assigned User ID" instead of deleted field 5048888 "Assigned UserID"
+      008 2017-09-21  DM       1707         OMA Tool suggestions applied
+      009 2017-10-05  TMI      118          Bugfixing/QS Feedback
+                                            - Change Report Caption
+      010 2018-03-14  TMI      314          Fix WebClient printing in Nav2018
+      011 2018-03-20  TMI      283          Fix PrintCounter
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2018-06-11  tme 382   Use new Option Check at Field PurchSetup."Check Pos.-No. In Purch. Lines"
+      002 2018-10-30  DM        Transfer ZPE to BC
+      003 2018-11-02  tme       Use new Standardfield PurchSetup."Archive Orders"
+      004 2018-11-30  KPA 0512  Removed local unused variable fileMgtLoc
+      004 2019-01-15  JOP 0515  New publisher added:
+                                  "OnBeforeAddDocumentLine"
+                                  "OnAfterAddDocumentLine"
+      005 2019-02-08  GTE 0515  New publisher added:
+                                  "OnBeforeCreateDocumentHeader"
+                                  "OnBeforeCreateDocumentHeading"
+                                  "OnBeforePrintECM"
+                                Add new global Variable: isHandled for handling Publisher
+                                if isHandled = true then Skip default Code
+      006 2019-02-13  TMI 0536  WebClient print handling changed
+      007 2019-04-23  TME 0583  VendorAddr, ShipToAddr, BuyFromAddr, CompanyAddr to Length 100
+      008 2019-08-07  TMI 0644  SetLastOutputMode for KUMAdoc
+      009 2019-10-08  RHE 0661  Return Value enlarged in Function GetUnitOfMeasureDescr to avoid overflow: Text[10] --> Text[50]
+      010 2019-10-08  RHE 0673  Function GetUnitOfMeasureDescr extended to support Unit of Measure Translations
+      011 2020-11-13  TMI 0946  Integrated possibilitiy to reuse last RequestPage settings for archiving
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : PSA 10.00
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      TMI  Thomas Milz
+      ---------------------------------------------------------------
+      No. Date        DEV      ToDo         Description
+      ---------------------------------------------------------------
+      001 2017-01-26  TMI      1387         Integration KFW MasterDoc
+      002 2018-05-07  mr                    change ECM from KFW to PSA
+      003 2018-09-13  dm       2067         ECM Removed
+    }
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>5cm</Height>
+        <Style />
+      </Body>
+      <Width>18cm</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

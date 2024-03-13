@@ -1,0 +1,599 @@
+OBJECT Page 5050283 CRK Request Official Travel
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.08.22;
+    Time=12:00:00;
+    Version List=CRK10.13.04.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=RK-Dienstreiseantrag;
+               ENU=TE-Request Official Travel];
+    SourceTable=Table5050255;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 //Returncode Warranty
+                 //1 no filter
+                 //2 Employee
+                 // 3 Calculate warranty employee
+                 // 4 calculate warranty group
+                 IF NOT Rec.RunFromApprovalPage THEN BEGIN
+                   FILTERGROUP(2);
+                   CASE TEEmployee.AuthorizationAccAndEntry(Employee2,"Account Group Filter") OF
+                       2: SETRANGE("Employee No.",Employee2);
+                       3: SETRANGE("Employee Authorization",TRUE);
+                       4: SETRANGE("Group Authorization",TRUE);
+                   END;
+                   SETFILTER("Account Group Filter","Account Group Filter");
+                   FILTERGROUP(0);
+                   CALCFIELDS("Group Authorization");
+                   CALCFIELDS("Employee Authorization");
+                 END ELSE BEGIN
+                   TravelNo := Rec."Account No.";
+                   PartTravelNo := Rec."Part Account No.";
+                   FILTERGROUP(2);
+                   SETRANGE("Account No.", TravelNo);
+                   SETRANGE("Part Account No.", PartTravelNo);
+                   FILTERGROUP(0);
+                 END;
+
+                 SetFieldVisibility;
+               END;
+
+    OnQueryClosePage=VAR
+                       lErrormessage@1113400001 : Text[250];
+                     BEGIN
+                       IF NOT (CloseAction IN [ACTION::Cancel,ACTION::LookupCancel]) THEN BEGIN
+                         lErrormessage := RunPlausibilityCheck(Rec);
+                         IF lErrormessage <> '' THEN
+                           IF NOT CONFIRM(lErrormessage + LeaveAnywayQst,FALSE) THEN
+                             ERROR(CancelledDueToErrorErr);
+
+                         IF Version = 0 THEN
+                           IF NOT CONFIRM(NoRequestSentQst,FALSE) THEN
+                             ERROR(ClosePageCancelledErr);
+                       END;
+                     END;
+
+    OnAfterGetCurrRecord=VAR
+                           lVoucherType@1113400000 : Record 5050251;
+                         BEGIN
+                           Hotelkosten := PartAccountHooks.GetHotelCosts(Rec);
+                           PaymentInAdvance := PartAccountHooks.GetPaymentInAdvance(Rec);
+                           PartAccountHooks.GetTravelMeansCosts(Rec,"PKW-Kosten",Flugkosten,Bahnkosten);
+                           JobEditable := JobEditableMaster AND (NOT JobIndependent);
+
+                           IF "Staff Car" <> '' THEN
+                             IF "Vehicle-Text" = '' THEN
+                               IF lVoucherType.GET("Staff Car") THEN
+                                 "Vehicle-Text" := lVoucherType.Description;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 27      ;1   ;Action    ;
+                      Name=Print;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CurrentAccount@1113400001 : Record 5050255;
+                               BEGIN
+                                 CurrentAccount.SETRANGE("Account No.","Account No.");
+                                 CurrentAccount.SETRANGE("Part Account No.","Part Account No.");
+                                 REPORT.RUNMODAL(5050261,TRUE,FALSE,CurrentAccount);
+                               END;
+                                }
+      { 1113400015;1 ;Action    ;
+                      Name=Request;
+                      CaptionML=[DEU=Dienstreise beantragen;
+                                 ENU=Apply for Business Trip];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Email;
+                      OnAction=BEGIN
+                                 RequestOfficialTravel();
+                               END;
+                                }
+      { 1113400013;1 ;Action    ;
+                      Name=TravelDetails;
+                      CaptionML=DEU=Reisemittel Eingabe;
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ApplyEntries;
+                      OnAction=BEGIN
+                                 EnterTravelDetails();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1113400008;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Work Order";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400010;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Expenses Group";
+                Visible=ExpensesGroupVisible;
+                Editable=ExpensesGroupEditable;
+                ShowMandatory=ExpensesGroupMandatory;
+                ImplicitType=Code20 }
+
+    { 1113400011;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Departure;
+                ImplicitType=Option }
+
+    { 1113400002;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Departure Date";
+                ImplicitType=Date }
+
+    { 1113400003;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Departure Time";
+                ImplicitType=Time }
+
+    { 1113400004;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Arrival Date";
+                ImplicitType=Date }
+
+    { 1113400005;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Arrival Time";
+                ImplicitType=Time }
+
+    { 1113400009;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Travel-Type";
+                Visible=TravelTypeVisible;
+                Editable=TravelTypeEditable;
+                ShowMandatory=TravelTypeMandatory;
+                ImplicitType=Code20 }
+
+    { 1113400001;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Travel-Purpose";
+                Visible=PurposeVisible;
+                Editable=PurposeEditable;
+                ShowMandatory=PurposeMandatory;
+                ImplicitType=Text50 }
+
+    { 1113400016;2;Field  ;
+                CaptionML=[DEU=Besuchte Firmen;
+                           ENU=Visited Companies];
+                ApplicationArea=#All;
+                SourceExpr="Official Journey Rationale 1";
+                Importance=Additional;
+                ImplicitType=Text80 }
+
+    { 1113400040;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Official Journey Rationale 2";
+                Visible=false;
+                ImplicitType=Text80 }
+
+    { 1113400041;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Official Journey Rationale 3";
+                Visible=false;
+                ImplicitType=Text80 }
+
+    { 1113400039;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Official Journey Rational Car";
+                Visible=false;
+                ImplicitType=Text80 }
+
+    { 1113400023;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Destination;
+                Visible=DestinationVisible;
+                Editable=DestinationEditable;
+                ShowMandatory=DestinationMandatory;
+                ImplicitType=Text50 }
+
+    { 1113400021;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Routing;
+                Importance=Additional;
+                ImplicitType=Text50 }
+
+    { 1113400007;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Country Code";
+                ImplicitType=Code10 }
+
+    { 1113400006;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=SC1Visible;
+                Editable=SC1Editable;
+                ShowMandatory=SC1Mandatory;
+                ImplicitType=Code20 }
+
+    { 1113400025;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=SC2Visible;
+                Editable=SC2Editable;
+                ShowMandatory=SC2Mandatory;
+                ImplicitType=Code20 }
+
+    { 1113400018;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=JobIndependent;
+                Visible=JobIndependentVisible;
+                OnValidate=BEGIN
+                             JobEditable := JobEditableMaster AND (NOT JobIndependent);
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1113400027;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Job No./Customer";
+                Visible=JobVisible;
+                Editable=JobEditable;
+                ShowMandatory=JobMandatory;
+                ImplicitType=Code20 }
+
+    { 1113400029;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Job Task Code";
+                Visible=JobTaskVisible;
+                Editable=JobTaskEditable;
+                ShowMandatory=JobTaskMandatory;
+                ImplicitType=Code20 }
+
+    { 1113400014;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Proposed Transfer";
+                ImplicitType=Decimal }
+
+    { 1113400037;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Proposed Hotel";
+                ImplicitType=Decimal }
+
+    { 1113400038;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Proposed Others";
+                ImplicitType=Decimal }
+
+    { 1113400030;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Proposed Payment";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1113400031;2;Field  ;
+                CaptionML=[DEU=Vorschuss;
+                           ENU=Payment in advance];
+                ApplicationArea=#All;
+                SourceExpr=PaymentInAdvance;
+                Visible=PaymentInAdvanceVisible;
+                Enabled=PaymentInAdvanceEditable;
+                OnValidate=BEGIN
+                             PartAccountHooks.ValidatePaymentInAdvance(Rec,PaymentInAdvance);
+                           END;
+
+                ShowMandatory=PaymentInAdvanceMandatory;
+                ImplicitType=Decimal }
+
+    { 1113400019;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Resource No.";
+                Visible=ResourceVisible;
+                Editable=ResourceEditable;
+                ShowMandatory=ResourceMandatory;
+                ImplicitType=Code20 }
+
+    { 1113400036;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Reference;
+                Importance=Additional;
+                ImplicitType=Code30 }
+
+    { 1113400000;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Main Travel Instrument";
+                Visible=MeansVisible;
+                Editable=MeansEditable;
+                OnAssistEdit=VAR
+                               lTEVouchType@1113400000 : Record 5050251;
+                             BEGIN
+                               IF "Tickbox Travel" = "Tickbox Travel"::Dienstwagen THEN BEGIN
+                                 lTEVouchType.SETRANGE(Category,lTEVouchType.Category::"Staff Car");
+                                 IF PAGE.RUNMODAL(PAGE::"CRK Staff Car Assignment",lTEVouchType) = ACTION::LookupOK THEN BEGIN
+                                   "Staff Car" := lTEVouchType."No.";
+                                   "Vehicle-Text" := lTEVouchType.Description;
+                                   VALIDATE("Staff Car");
+                                   CurrPage.UPDATE();
+                                 END;
+                               END ELSE
+                                 MESSAGE('Auswahl nur bei Dienstwagen m”glich');
+                             END;
+
+                ShowMandatory=MeansMandatory;
+                ImplicitType=Code20 }
+
+    { 1113400017;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Vehicle-Text";
+                Visible=false;
+                ImplicitType=Text30 }
+
+    { 1113400012;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Private Boarding";
+                ImplicitType=Boolean }
+
+    { 1113400035;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="State of Proof";
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 1113400034;2;Field  ;
+                Name=<State of Proof>;
+                ApplicationArea=#All;
+                SourceExpr=Version;
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 1113400033;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Last Date Modified";
+                ImplicitType=Date }
+
+    { 1113400032;2;Field  ;
+                Name=<Last Date Modified>;
+                ApplicationArea=#All;
+                SourceExpr="Modified By";
+                ImplicitType=Code50 }
+
+    { 1906618401;1;Group  ;
+                CaptionML=[DEU=Mitfahrer/ Fahrer/ Vertretung;
+                           ENU=Passenger];
+                GroupType=Group }
+
+    { 1113400020;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Passenger 1";
+                ImplicitType=Text30 }
+
+    { 1113400022;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Passenger 2";
+                ImplicitType=Text30 }
+
+    { 1113400024;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Passenger 3";
+                ImplicitType=Text30 }
+
+    { 1113400026;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Passenger 4";
+                ImplicitType=Text30 }
+
+    { 1113400028;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Passenger 5";
+                ImplicitType=Text30 }
+
+  }
+  CODE
+  {
+    VAR
+      TEEmployee@1113400000 : Record 5050250;
+      PageManagement@1113400033 : Codeunit 5050264;
+      PartAccountHooks@1113400009 : Codeunit 5050273;
+      ApprovalHooks@1113400008 : Codeunit 5050279;
+      Employee2@1113400001 : Code[20];
+      LeaveAnywayQst@1113400004 : TextConst 'DEU=.\Trotzdem verlassen?;ENU=.\Cancel anyway?';
+      CancelledDueToErrorErr@1113400005 : TextConst 'DEU=Wegen Fehler abgebrochen.;ENU=Canceled due to errors.';
+      PaymentInAdvance@1113400007 : Decimal;
+      Hotelkosten@1113400012 : Decimal;
+      "PKW-Kosten"@1113400014 : Decimal;
+      Bahnkosten@1113400015 : Decimal;
+      Flugkosten@1113400016 : Decimal;
+      RequestChangeQst@1113400026 : TextConst 'DEU=Wollen Sie einen Žnderungsantrag stellen und den Antrag an %1 schicken?;ENU=Do you want to request for a change and send it to %1?';
+      ReuestNewAnywayQst@1113400027 : TextConst 'DEU="Keine Žnderungen erkannt, trotzdem neuen Antrag stellen und den Antrag an %1 schicken? ";ENU=No changes, do you want to create a new request and send it to %1?';
+      ApproveAndSendQst@1113400031 : TextConst 'DEU=Wollen Sie die Dienstreise genehmigen lassen und den Antrag an %1 schicken?;ENU=Do you want to apply for a business-trip and send it to %1?';
+      Proof@1113400036 : Boolean;
+      TravelNo@1113400037 : Code[20];
+      PartTravelNo@1113400038 : Integer;
+      SC1Visible@1113400040 : Boolean;
+      SC1Editable@1113400041 : Boolean;
+      SC1Mandatory@1113400017 : Boolean;
+      SC2Visible@1113400043 : Boolean;
+      SC2Editable@1113400042 : Boolean;
+      SC2Mandatory@1113400018 : Boolean;
+      JobVisible@1113400045 : Boolean;
+      JobEditable@1113400044 : Boolean;
+      JobMandatory@1113400019 : Boolean;
+      JobEditableMaster@1113400006 : Boolean;
+      JobTaskVisible@1113400050 : Boolean;
+      JobTaskEditable@1113400049 : Boolean;
+      JobTaskMandatory@1113400020 : Boolean;
+      TravelTypeVisible@1113400047 : Boolean;
+      TravelTypeEditable@1113400046 : Boolean;
+      TravelTypeMandatory@1113400021 : Boolean;
+      ExpensesGroupVisible@1113400051 : Boolean;
+      ExpensesGroupEditable@1113400052 : Boolean;
+      ExpensesGroupMandatory@1113400022 : Boolean;
+      ResourceVisible@1113400054 : Boolean;
+      ResourceEditable@1113400053 : Boolean;
+      ResourceMandatory@1113400023 : Boolean;
+      DestinationVisible@1113400056 : Boolean;
+      DestinationEditable@1113400055 : Boolean;
+      DestinationMandatory@1113400024 : Boolean;
+      PurposeVisible@1113400058 : Boolean;
+      PurposeEditable@1113400057 : Boolean;
+      PurposeMandatory@1113400025 : Boolean;
+      MeansVisible@1113400060 : Boolean;
+      MeansEditable@1113400059 : Boolean;
+      MeansMandatory@1113400028 : Boolean;
+      PaymentInAdvanceVisible@1113400013 : Boolean;
+      PaymentInAdvanceEditable@1113400011 : Boolean;
+      NoApproverFoundMsg@1113400002 : TextConst 'DEU=Es wurde kein Genehmiger gefunden. Vorgang abgebrochen.;ENU=No Permitter found. Operation cancelled.';
+      ClosePageCancelledErr@1113400003 : TextConst 'DEU=Seite schlieáen abgebrochen;ENU=Close Page Cancelled';
+      NoRequestSentQst@1113400032 : TextConst 'DEU=Reise nicht beantragt. Trotzdem schlieáen?;ENU=Travel request not sent. Close page anyway?';
+      PaymentInAdvanceMandatory@1113400029 : Boolean;
+      JobIndependentVisible@1113400010 : Boolean;
+
+    PROCEDURE SetProof@1113400002(pTravelNo@1113400000 : Code[20];pPartTravelNo@1113400001 : Integer);
+    BEGIN
+      Proof := TRUE;
+      TravelNo := pTravelNo;
+      PartTravelNo := pPartTravelNo;
+    END;
+
+    LOCAL PROCEDURE "-- local Functions"@1113400007();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetFieldVisibility@1113400000();
+    VAR
+      lSetup@1113400000 : Record 5050253;
+    BEGIN
+      lSetup.GET;
+      JobIndependentVisible := lSetup.ApprovalByJobManager;
+
+      PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account",FIELDNO("Shortcut Dimension 1 Code"),SC1Visible,SC1Editable);
+      PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account",FIELDNO("Shortcut Dimension 2 Code"),SC2Visible,SC2Editable);
+      PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account",FIELDNO("Job No./Customer"),JobVisible,JobEditable);
+      PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account",FIELDNO("Travel-Type"),TravelTypeVisible,TravelTypeEditable);
+      PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account",FIELDNO("Job Task Code"),JobTaskVisible,JobTaskEditable);
+      PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account",FIELDNO("Expenses Group"),ExpensesGroupVisible,ExpensesGroupEditable);
+      PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account",FIELDNO("Resource No."),ResourceVisible,ResourceEditable);
+      PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account",FIELDNO(Destination),DestinationVisible,DestinationEditable);
+      PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account",FIELDNO("Travel-Purpose"),PurposeVisible,PurposeEditable);
+      PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account",FIELDNO("Main Travel Instrument"),MeansVisible,MeansEditable);
+      PageManagement.SetFieldVisibilities(DATABASE::"CRK Part Account",5050283,PaymentInAdvanceVisible,PaymentInAdvanceEditable);
+
+      JobEditableMaster := JobEditable;
+
+      PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account",FIELDNO("Shortcut Dimension 1 Code"),SC1Mandatory);
+      PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account",FIELDNO("Shortcut Dimension 2 Code"),SC2Mandatory);
+      PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account",FIELDNO("Job No./Customer"),JobMandatory);
+      PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account",FIELDNO("Travel-Type"),TravelTypeMandatory);
+      PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account",FIELDNO("Job Task Code"),JobTaskMandatory);
+      PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account",FIELDNO("Expenses Group"),ExpensesGroupMandatory);
+      PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account",FIELDNO("Resource No."),ResourceMandatory);
+      PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account",FIELDNO(Destination),DestinationMandatory);
+      PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account",FIELDNO("Travel-Purpose"),PurposeMandatory);
+      PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account",FIELDNO("Main Travel Instrument"),MeansMandatory);
+      PageManagement.SetFieldShowMandatory(DATABASE::"CRK Part Account",5050283,PaymentInAdvanceMandatory);
+    END;
+
+    LOCAL PROCEDURE EnterTravelDetails@1113400008();
+    VAR
+      lTESplitt@1113400001 : Record 5050275;
+      lTETravelDetails@1113400000 : Page 5050333;
+    BEGIN
+      TESTFIELD("Account No.");
+      TESTFIELD("Part Account No.");
+      lTESplitt.SETRANGE("Table No.",5050275);
+      lTESplitt.SETRANGE("Account No.","Account No.");
+      lTESplitt.SETRANGE("Part Account No.","Part Account No.");
+      lTESplitt.SETRANGE("Line No.",0);
+      lTESplitt.SETRANGE("Table-Type",lTESplitt."Table-Type"::Employee);
+      IF "Account State" < "Account State"::Posted THEN BEGIN
+        lTETravelDetails.SETTABLEVIEW(lTESplitt);
+        lTETravelDetails.RUNMODAL();
+        CLEAR(lTETravelDetails);
+      END;
+
+      Rec.GET("Account No.","Part Account No.");
+    END;
+
+    LOCAL PROCEDURE RunPlausibilityCheck@1113400006(pPartAccount@1113400000 : Record 5050255) rErrorText : Text[250];
+    VAR
+      lPlausibilityRange@1113400001 : 'All,1,2,3,4,5';
+    BEGIN
+      rErrorText := '';
+      Plausibility(pPartAccount,rErrorText,lPlausibilityRange::All) ;
+    END;
+
+    LOCAL PROCEDURE RequestOfficialTravel@1113400003();
+    VAR
+      lReasonText@1113400000 : Text[250];
+      lErrormessage@1113400006 : Text[250];
+      lGenehmiger@1113400004 : Text[250];
+    BEGIN
+      IF "Permission Complete" THEN
+        EXIT;
+
+      lErrormessage := RunPlausibilityCheck(Rec);
+      IF lErrormessage <> '' THEN BEGIN
+        MESSAGE(lErrormessage + '. \\' + CancelledDueToErrorErr);
+        EXIT;
+      END;
+
+      lGenehmiger := ApprovalHooks.GetApproverNameStep1ForEmployeeNo(Rec);
+      IF lGenehmiger = '' THEN BEGIN
+        MESSAGE(NoApproverFoundMsg);
+        EXIT;
+      END;
+
+      IF NOT "Request changed" THEN
+        IF CONFIRM(STRSUBSTNO(ReuestNewAnywayQst,lGenehmiger),FALSE) THEN
+          SendEmailRequest();
+
+      IF "Request changed" AND (Version > 0) THEN BEGIN
+        IF CONFIRM(STRSUBSTNO(RequestChangeQst,lGenehmiger),FALSE) THEN
+          SendEmailRequest();
+      END;
+
+      IF "Request changed" AND (Version = 0) THEN BEGIN
+        IF ApprovalHooks.CheckApprovalNecessary(Rec,lReasonText) THEN BEGIN
+          IF CONFIRM(STRSUBSTNO(ApproveAndSendQst,lGenehmiger),TRUE) THEN
+            SendEmailRequest();
+        END ELSE
+          IF NOT CONFIRM(lReasonText,FALSE) THEN
+            "Permission Complete" := TRUE
+          ELSE
+             SendEmailRequest();
+        MODIFY(FALSE);
+      END;
+
+      "Last Mail" := TODAY();
+      MODIFY();
+    END;
+
+    LOCAL PROCEDURE SendEmailRequest@1113400010();
+    BEGIN
+      ApprovalHooks.EmailRequest(Rec,5050261);
+      Rec.GET("Account No.","Part Account No.");
+      Version := Version + 1;
+      "Request changed" := FALSE;
+      MODIFY(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

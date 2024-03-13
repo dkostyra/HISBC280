@@ -1,0 +1,110 @@
+OBJECT Page 50019 Dimension Mapping Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=DEU=Dimensionsmapping Karte;
+    SourceTable=Table50019;
+    SourceTableView=SORTING(Dimension Code,Dimension Value Code)
+                    ORDER(Ascending);
+    PageType=Card;
+    OnNewRecord=BEGIN
+                  "Dimension Code" := GETFILTER("Dimension Code");
+                  "Dimension Value Code" := GETFILTER("Dimension Value Code");
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 60013   ;    ;ActionContainer;
+                      Name=Action;
+                      ActionContainerType=NewDocumentItems }
+      { 60014   ;1   ;Action    ;
+                      Name=List;
+                      CaptionML=DEU=šbersicht;
+                      RunObject=Page 50018 }
+    }
+  }
+  CONTROLS
+  {
+    { 60000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 60001;1  ;Group     ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 60002;2  ;Field     ;
+                CaptionML=DEU=Kennung;
+                SourceExpr=Number;
+                ImplicitType=Code20 }
+
+    { 60003;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 60004;2  ;Field     ;
+                SourceExpr="Dimension Code";
+                ImplicitType=Code20 }
+
+    { 60005;2  ;Field     ;
+                SourceExpr="Dimension Value Code";
+                ImplicitType=Code20 }
+
+    { 60006;2  ;Field     ;
+                SourceExpr="Dimension Value Name";
+                Editable=false;
+                ImplicitType=Text50 }
+
+    { 60007;1  ;Group     ;
+                Name=Zuordnung;
+                GroupType=Group }
+
+    { 60010;2  ;Field     ;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 60011;2  ;Field     ;
+                SourceExpr="Job Description";
+                Editable=false;
+                ImplicitType=Text100 }
+
+    { 60012;2  ;Field     ;
+                SourceExpr="Job Cost Center";
+                Editable=false;
+                ImplicitType=Code20 }
+
+    { 60008;2  ;Field     ;
+                SourceExpr="Responsible Type";
+                ImplicitType=Option }
+
+    { 60009;2  ;Field     ;
+                SourceExpr="Responsible Code";
+                ImplicitType=Code20 }
+
+    { 60015;2  ;Field     ;
+                SourceExpr="Responsible Name";
+                Editable=false;
+                ImplicitType=Text100 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2020-03-19  stw     1085         Import Customer Changes 001/002, Add Captions, Editable No
+    }
+    END.
+  }
+}
+

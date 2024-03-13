@@ -1,0 +1,159 @@
+OBJECT Codeunit 50206 Execute Absence Data Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_ParameterError@60002 : TextConst 'DEU=Der Parameter StartDatePar muss einen Wert enthalten.;ENU=The Paramter StartDatePar must have a value.';
+      C_NoRecordsFoundError@60003 : TextConst 'DEU=Keine DatensÑtze zum Einlesen gefunden.;ENU=No records found for export';
+      C_XMLError@60004 : TextConst 'DEU=Die Åbergebene XML Struktur konnte nicht Åbergeben werden.;ENU=The imported XML structure could not be transfered.';
+      HISMgt@60005 : Codeunit 50005;
+      D_ParameterError@60000 : TextConst 'DEU=Der Parameter DateRangePar muss einen Wert enthalten.';
+      Text001@60001 : TextConst 'DEU=Es konnte kein Periodenende berechnet werden.';
+
+    [External]
+    PROCEDURE ExportAbsenceData@50000(AccUnitPar@50001 : Code[10];EmployeeNoPar@50000 : Code[10];StartDatePar@50005 : Text;DateRangePar@60000 : Text;VAR ExportAbsenceDataVar@50002 : XMLport 50203) : Boolean;
+    VAR
+      SAPInterfaceSetupLoc@50003 : Record 50200;
+      SAPAbsenceExportBufferLoc@50004 : Record 50206;
+      UserSetupLoc@60008 : Record 91;
+      DateLoc@60004 : Date;
+      DayLoc@60007 : Integer;
+      MonthLoc@60006 : Integer;
+      YearLoc@60005 : Integer;
+      DateFrom@60009 : Date;
+      DateTo@60010 : Date;
+      iDateRange@60001 : Integer;
+      StartDayMonth@60002 : Text;
+      StartDayYear@60003 : Text;
+    BEGIN
+      SAPInterfaceSetupLoc.GET;
+      SAPInterfaceSetupLoc.TESTFIELD("Accounting Unit");
+      DateRangePar := DELCHR(DateRangePar,'<','0');
+      HISMgt.InsertSAPProtocol('ABSDATA',1,0,STRSUBSTNO('Incoming Request %1 %2',StartDatePar, DateRangePar),0);  //HIS030.dako++
+      COMMIT;
+      IF NOT SAPInterfaceSetupLoc."SAP Interface active" THEN BEGIN
+        SAPInterfaceSetupLoc.TESTFIELD("SAP Interface active",TRUE);
+        EXIT(FALSE);
+      END;
+
+      IF SAPInterfaceSetupLoc."Accounting Unit" <> AccUnitPar THEN BEGIN
+        SAPInterfaceSetupLoc.TESTFIELD("Accounting Unit",AccUnitPar);
+        EXIT(FALSE);
+      END;
+
+      UserSetupLoc.GET(USERID);
+      IF NOT UserSetupLoc."SAP Interface Administrator" THEN BEGIN
+        UserSetupLoc.TESTFIELD("SAP Interface Administrator",TRUE);
+        EXIT(FALSE);
+      END;
+
+      IF (StartDatePar = '') OR (StartDatePar = '00000000')THEN BEGIN
+        HISMgt.InsertSAPProtocol('ABSDATA',1,0,'StartDatePar not valid',0);  //HIS030.dako++
+        COMMIT;
+        ERROR(C_ParameterError);
+
+        EXIT(FALSE);
+      END;
+      //dako++
+      IF DateRangePar = '' THEN BEGIN
+        HISMgt.InsertSAPProtocol('ABSDATA',1,0,'DateRangePar missing',0);  //HIS030.dako++
+        COMMIT;
+        ERROR(D_ParameterError);
+        EXIT(FALSE);
+      END;
+      //dako--
+
+      // Convert StartDatePar from DataType text to date
+      // Format value for StartDatePar = YYYYMMDD
+      DayLoc := 1;  //HIS030.dako-m
+      MonthLoc := 0;
+      YearLoc := 0;
+      StartDayMonth := COPYSTR(StartDatePar,1,2);
+      StartDayYear := COPYSTR(StartDatePar,4,4);
+
+      StartDayMonth := DELCHR(StartDayMonth,'<','0');
+      EVALUATE(MonthLoc,StartDayMonth);
+      EVALUATE(YearLoc,StartDayYear);
+      DateLoc := DMY2DATE(DayLoc,MonthLoc,YearLoc);
+      DateFrom := CALCDATE(STRSUBSTNO('-%1M',DateRangePar),DateLoc);
+      DateTo := GetLastDayOfMonth(DateLoc);
+      HISMgt.InsertSAPProtocol('ABSDATA',1,0,STRSUBSTNO('Serving Request in Range %1..%2',DateFrom, DateTo),0);  //HIS030.dako++
+      COMMIT;
+      //dako--
+      //HIS030.Dako--
+      IF EmployeeNoPar <> '' THEN BEGIN
+        EmployeeNoPar := DELCHR(EmployeeNoPar,'<','0');
+        SAPAbsenceExportBufferLoc.SETRANGE("Employee No.",EmployeeNoPar);
+      END;
+      //HIS030.dako++
+      SAPAbsenceExportBufferLoc.SETFILTER("To Date",'%1..',DateFrom);
+      SAPAbsenceExportBufferLoc.SETFILTER("From Date",'..%1',DateTo);
+      //HIS030.dako--
+      IF SAPAbsenceExportBufferLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        ExportAbsenceDataVar.SETTABLEVIEW(SAPAbsenceExportBufferLoc);
+        IF ExportAbsenceDataVar.EXPORT THEN BEGIN
+          HISMgt.InsertSAPProtocol('ABSDATA',1,0,STRSUBSTNO('%1 Records exported',SAPAbsenceExportBufferLoc.COUNT),0);  //HIS030.dako++
+          COMMIT;
+          EXIT(TRUE);
+        END ELSE BEGIN
+          HISMgt.InsertSAPProtocol('ABSDATA',1,0,'Error when parsing Data to xml Port',0);  //HIS030.dako++
+          COMMIT;
+          ERROR(C_XMLError);
+          EXIT(FALSE);
+        END;
+      END ELSE BEGIN
+        HISMgt.InsertSAPProtocol('ABSDATA',1,0,STRSUBSTNO('No Data in Filter %1',SAPAbsenceExportBufferLoc.GETFILTERS),0);  //HIS030.dako++
+        COMMIT;
+        ERROR(C_NoRecordsFoundError);
+        EXIT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetLastDayOfMonth@60005(pDate@60000 : Date) : Date;
+    VAR
+      rDate@60001 : Record 2000000007;
+    BEGIN
+      //HIS030.dako++
+      rDate.SETRANGE("Period Type",rDate."Period Type"::Month);
+      rDate.SETRANGE("Period Start",pDate);
+      IF rDate.FINDFIRST THEN
+        EXIT(rDate."Period End")
+      ELSE
+        ERROR(Text001);
+      //HIS030.dako--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     133          Created
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS030  2019-11-20  DAKO                 Align Filtering Absence Data to SAP Delete - Logic
+                                                   New Parameter DateRangePar to define Export Range
+                                                   Write Error in Protocol Table
+    }
+    END.
+  }
+}
+

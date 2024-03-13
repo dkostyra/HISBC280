@@ -1,0 +1,168 @@
+OBJECT Table 5026298 Time Sheet Posting Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.10.17;
+    Time=12:00:00;
+    Version List=PSA10.00.40;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               TimeSheetLineLoc@5025850 : Record 951;
+             BEGIN
+               // Start PSA003.dm
+               IF "Error Message" <> '' THEN
+                 IF TimeSheetLineLoc.GET("Time Sheet No.","Time Sheet Line No.") THEN BEGIN
+                   TimeSheetLineLoc."Error Message" := "Error Message";
+                   TimeSheetLineLoc.MODIFY(FALSE); // No need to update details
+                 END;
+               // Stop PSA003.dm
+             END;
+
+    CaptionML=[DEU=Arbeitszeittabelle Buchung-Log;
+               ENU=Time Sheet Posting Log];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 10  ;   ;Time Sheet No.      ;Code20        ;TableRelation="Time Sheet Header";
+                                                   CaptionML=[DEU=Arbeitszeittabelle - Nr.;
+                                                              ENU=Time Sheet No.] }
+    { 11  ;   ;Time Sheet Line No. ;Integer       ;CaptionML=[DEU=Arbeitszeittabelle - Zeilennr.;
+                                                              ENU=Time Sheet Line No.] }
+    { 12  ;   ;Time Sheet Line Date;Date          ;CaptionML=[DEU=Arbeitszeittabelle - Datum;
+                                                              ENU=Time Sheet Line Date] }
+    { 20  ;   ;Start Date/Time     ;DateTime      ;CaptionML=[DEU=Startdatum/-uhrzeit;
+                                                              ENU=Start Date/Time] }
+    { 21  ;   ;End Date/Time       ;DateTime      ;CaptionML=[DEU=Enddatum/-uhrzeit;
+                                                              ENU=End Date/Time] }
+    { 22  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Erfolg,In Bearbeitung,Fehler;
+                                                                    ENU=Success,In Process,Error];
+                                                   OptionString=Success,In Process,Error }
+    { 30  ;   ;Error Message       ;Text250       ;CaptionML=[DEU=Fehlermeldung;
+                                                              ENU=Error Message] }
+    { 31  ;   ;Error Message 2     ;Text250       ;CaptionML=[DEU=Fehlermeldung 2;
+                                                              ENU=Error Message 2] }
+    { 32  ;   ;Error Message 3     ;Text250       ;CaptionML=[DEU=Fehlermeldung 3;
+                                                              ENU=Error Message 3] }
+    { 33  ;   ;Error Message 4     ;Text250       ;CaptionML=[DEU=Fehlermeldung 4;
+                                                              ENU=Error Message 4] }
+    { 35  ;   ;Processed by User ID;Text65        ;CaptionML=[DEU=Verarbeitet von Benutzer-ID;
+                                                              ENU=Processed by User ID] }
+    { 40  ;   ;Job-Time Ledger Entry No.;Integer  ;TableRelation="Job-Time Ledger Entry"."Entry No.";
+                                                   CaptionML=[DEU=Projekt Zeitposten Lfd. Nr.;
+                                                              ENU=Job-Time Ledger Entry No.];
+                                                   Editable=No }
+    { 41  ;   ;Job Ledger Entry No.;Integer       ;TableRelation="Job Ledger Entry"."Entry No.";
+                                                   CaptionML=[DEU=Projektposten Lfd. Nr.;
+                                                              ENU=Job Ledger Entry No.];
+                                                   Editable=No }
+    { 50  ;   ;Resource No.        ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Sheet Header"."Resource No." WHERE (No.=FIELD(Time Sheet No.)));
+                                                   TableRelation=Resource;
+                                                   CaptionML=[DEU=Ressourcennr.;
+                                                              ENU=Resource No.];
+                                                   Editable=No }
+    { 51  ;   ;Owner User ID       ;Code50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Sheet Header"."Owner User ID" WHERE (No.=FIELD(Time Sheet No.)));
+                                                   TableRelation="User Setup";
+                                                   CaptionML=[DEU=Benutzer-ID des Besitzers;
+                                                              ENU=Owner User ID];
+                                                   Editable=No }
+    { 52  ;   ;Approver User ID    ;Code50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Sheet Header"."Approver User ID" WHERE (No.=FIELD(Time Sheet No.)));
+                                                   TableRelation="User Setup";
+                                                   CaptionML=[DEU=Benutzer-ID des Genehmigers;
+                                                              ENU=Approver User ID];
+                                                   Editable=No }
+    { 53  ;   ;Job No.             ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Sheet Line"."Job No." WHERE (Time Sheet No.=FIELD(Time Sheet No.),
+                                                                                                         Line No.=FIELD(Time Sheet Line No.)));
+                                                   TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   Editable=No }
+    { 100 ;   ;To-Do No.           ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Sheet Line"."To-Do No." WHERE (Time Sheet No.=FIELD(Time Sheet No.),
+                                                                                                           Line No.=FIELD(Time Sheet Line No.)));
+                                                   CaptionML=[DEU=Aufgabennr.;
+                                                              ENU=To-Do No.];
+                                                   Editable=No }
+    { 101 ;   ;Time Quantity       ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Sheet Detail".Quantity WHERE (Time Sheet No.=FIELD(Time Sheet No.),
+                                                                                                          Time Sheet Line No.=FIELD(Time Sheet Line No.),
+                                                                                                          Date=FIELD(Time Sheet Line Date)));
+                                                   CaptionML=[DEU=Zeit-Menge;
+                                                              ENU=Time Quantity];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@1001 : TextConst 'DEU=Keine Fehlermeldung vorhanden.;ENU=There is no error message.';
+
+    PROCEDURE GetErrorMessage@1() : Text[1000];
+    BEGIN
+      EXIT("Error Message" + "Error Message 2" + "Error Message 3" + "Error Message 4");
+    END;
+
+    PROCEDURE SetErrorMessage@2(ErrorText@1000 : Text[1024]);
+    BEGIN
+      "Error Message 2" := '';
+      "Error Message 3" := '';
+      "Error Message 4" := '';
+      "Error Message" := COPYSTR(ErrorText,1,250);
+      IF STRLEN(ErrorText) > 250 THEN
+        "Error Message 2" := COPYSTR(ErrorText,251,250);
+      IF STRLEN(ErrorText) > 500 THEN
+        "Error Message 3" := COPYSTR(ErrorText,501,250);
+      IF STRLEN(ErrorText) > 750 THEN
+        "Error Message 4" := COPYSTR(ErrorText,751,250);
+    END;
+
+    PROCEDURE ShowErrorMessage@8();
+    VAR
+      e@1000 : Text[1000];
+    BEGIN
+      e := GetErrorMessage;
+      IF e = '' THEN
+        e := Text001;
+      MESSAGE(e);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : PSA 7.00
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 04.04.13    dde  128          created
+      002 2014-08-27  dde               New fields:
+                                         - 100 "To-Do No."
+                                         - 101 "Time Quantity"
+      003 2017-09-20  dm   1624         Code on OnInsert Trigger to fill the Error Message in Time Sheet Line Table
+
+    }
+    END.
+  }
+}
+

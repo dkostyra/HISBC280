@@ -1,0 +1,69 @@
+OBJECT Page 50204 Incoming HR Data Error List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Eingehende HR Daten Fehler Liste;
+               ENU=Incoming HR Data Error List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table50205;
+    DelayedInsert=No;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50007;2  ;Field     ;
+                CaptionML=[DEU=Fehlermeldung;
+                           ENU=Error Message];
+                SourceExpr=GetErrorMessage;
+                OnAssistEdit=BEGIN
+                               ShowErrorMessage;
+                             END;
+
+                ImplicitType=Text }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Inc. HR Data Header Entry No.";
+                Visible=False;
+                ImplicitType=Integer }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Inc. HR Data Accounting Unit";
+                ImplicitType=Code10 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Inc. HR Data Line No.";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     131          Created
+    }
+    END.
+  }
+}
+

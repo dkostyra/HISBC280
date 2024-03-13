@@ -1,0 +1,149 @@
+OBJECT Page 14123807 ES Field Level Security Fields
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Feldebenensicherheitsfelder;
+               ENU=Field Level Security Fields];
+    ApplicationArea=#All;
+    SourceTable=Table14123807;
+    PopulateAllFields=Yes;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 ESFLADSSetup.UpdateLookupData(FALSE,TRUE);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source Table ID";
+                ImplicitType=Integer }
+
+    { 1240520021;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source Table Caption";
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Field Level Security Code";
+                ImplicitType=Code20 }
+
+    { 1240520025;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Field Level Security Descr.";
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Type";
+                ImplicitType=Option }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object ID";
+                ImplicitType=Integer }
+
+    { 1240520023;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Caption";
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+    { 1240520034;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=ID;
+                ImplicitType=Integer }
+
+    { 1240520030;2;Field  ;
+                CaptionML=[DEU=Titel;
+                           ENU=Caption];
+                ApplicationArea=#ALL;
+                SourceExpr=ControlCaption;
+                ImplicitType=Text250 }
+
+    { 1240520019;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Permission;
+                ImplicitType=Option }
+
+    { 1240520036;2;Field  ;
+                CaptionML=[DEU=Anzahl Zugriffe auf das Objekt;
+                           ENU=No. of times on Object];
+                ApplicationArea=#ALL;
+                BlankZero=Yes;
+                SourceExpr=NoOfTimesOnObject(FALSE);
+                Visible=FALSE;
+                OnDrillDown=BEGIN
+                              NoOfTimesOnObject(TRUE);
+                            END;
+                             }
+
+    { 1240520038;2;Field  ;
+                CaptionML=[DEU=OnLookup existiert;
+                           ENU=OnLookup Exists];
+                ApplicationArea=#ALL;
+                SourceExpr=OnLookupExists(FALSE);
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             OnLookupExistsFALSEOnPush;
+                           END;
+                            }
+
+    { 1240520001;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="From Setup Company";
+                ImplicitType=Boolean }
+
+    { 1240520032;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Comment;
+                ImplicitType=Text250 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1906991407;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Object Type=FIELD(Object Type),
+                            Object ID=FIELD(Object ID);
+                PagePartID=Page14123834;
+                Visible=TRUE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      ESFLADSSetup@1240520008 : Record 14123801;
+
+    LOCAL PROCEDURE OnLookupExistsFALSEOnPush@19058089();
+    BEGIN
+      OnLookupExists(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,305 @@
+OBJECT Page 5056326 CASE List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.12.20;
+    Time=23:47:44;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=CASE šbersicht;
+               ENU=CASE List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5056293;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 Rec.SETRANGE(Rec.Hide,FALSE);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000010;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000009;1 ;ActionGroup;
+                      Name=<Action9>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1000000008;2 ;Action    ;
+                      Name=<Action1113500106>;
+                      CaptionML=[DEU=Mit Ausgeblendeten;
+                                 ENU=With Hided];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AddContacts;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.SETFILTER(Rec.Hide,'%1|%2',TRUE,FALSE);
+                               END;
+                                }
+      { 1000000007;2 ;Action    ;
+                      Name=<Action1113500108>;
+                      CaptionML=[DEU=Ohne Ausgeblendete;
+                                 ENU=Without Hided];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CancelledEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.SETRANGE(Rec.Hide,FALSE);
+                               END;
+                                }
+      { 1000000006;2 ;Action    ;
+                      Name=<Action1113500107>;
+                      CaptionML=[DEU=Ausgeblendete reaktivieren;
+                                 ENU=Hided reactivate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=DefaultFault;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GrCASE.RESET;
+                                 GrCASE.MODIFYALL(GrCASE.Hide,FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                ApplicationArea=#All;
+                SourceExpr="Description 2";
+                Editable=FALSE;
+                ImplicitType=Text10 }
+
+    { 1000000005;2;Field  ;
+                CaptionML=[DEU=Ausblenden;
+                           ENU=Hide];
+                ApplicationArea=#All;
+                SourceExpr=Hide;
+                ImplicitType=Boolean }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=ZV/dea;
+                           ENU=TP/ina];
+                ApplicationArea=#All;
+                SourceExpr="Time Processing Inactive";
+                ImplicitType=Boolean }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=PB/dea;
+                           ENU=PE/ina];
+                ApplicationArea=#All;
+                SourceExpr="Period Evaluation Inactive";
+                ImplicitType=Boolean }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=RR/dea;
+                           ENU=BC/ina];
+                ApplicationArea=#All;
+                SourceExpr="Back Calculation Inactive";
+                ImplicitType=Boolean }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=O-Form;
+                           ENU=O-Form];
+                ApplicationArea=#All;
+                SourceExpr="Org-Form 1";
+                ImplicitType=Option }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=O-Wert v.;
+                           ENU=O-Value f.];
+                ApplicationArea=#All;
+                SourceExpr="Org-Value from 1";
+                ImplicitType=Code20 }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=O-Wert b.;
+                           ENU=O-Value t.];
+                ApplicationArea=#All;
+                SourceExpr="Org-Value to 1";
+                ImplicitType=Code20 }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=O-Gruppe;
+                           ENU=O-Group];
+                ApplicationArea=#All;
+                SourceExpr="Org-Group No. 1";
+                ImplicitType=Code20 }
+
+    { 31  ;2   ;Field     ;
+                CaptionML=[DEU=O-NOT;
+                           ENU=O-NOT];
+                ApplicationArea=#All;
+                SourceExpr="Org-Form NOT 1";
+                ImplicitType=Boolean }
+
+    { 1000000000;2;Field  ;
+                CaptionML=[DEU=O-Form 2;
+                           ENU=Org-Form 2];
+                ApplicationArea=#All;
+                SourceExpr="Org-Form 2";
+                ImplicitType=Option }
+
+    { 1000000001;2;Field  ;
+                CaptionML=[DEU=O-Wert v. 2;
+                           ENU=Org-Value from 2];
+                ApplicationArea=#All;
+                SourceExpr="Org-Value from 2";
+                ImplicitType=Code20 }
+
+    { 1000000002;2;Field  ;
+                CaptionML=[DEU=O-Wert b. 2;
+                           ENU=Org-Value to 2];
+                ApplicationArea=#All;
+                SourceExpr="Org-Value to 2";
+                ImplicitType=Code20 }
+
+    { 1000000003;2;Field  ;
+                CaptionML=[DEU=O-Gruppe 2;
+                           ENU=Org-Group No. 2];
+                ApplicationArea=#All;
+                SourceExpr="Org-Group No. 2";
+                ImplicitType=Code20 }
+
+    { 1000000004;2;Field  ;
+                CaptionML=[DEU=O-NOT 2;
+                           ENU=Org-Form NOT 2];
+                ApplicationArea=#All;
+                SourceExpr="Org-Form NOT 2";
+                ImplicitType=Boolean }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Alle Tage;
+                           ENU=All Days];
+                ApplicationArea=#All;
+                SourceExpr="All Days";
+                ImplicitType=Boolean }
+
+    { 53  ;2   ;Field     ;
+                CaptionML=[DEU=PB;
+                           ENU=PE];
+                ApplicationArea=#All;
+                SourceExpr="Period Evaluation";
+                ImplicitType=Boolean }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Mon;
+                           ENU=Mon];
+                ApplicationArea=#All;
+                SourceExpr=Monday;
+                ImplicitType=Boolean }
+
+    { 33  ;2   ;Field     ;
+                CaptionML=[DEU=Die;
+                           ENU=Tue];
+                ApplicationArea=#All;
+                SourceExpr=Tuesday;
+                ImplicitType=Boolean }
+
+    { 35  ;2   ;Field     ;
+                CaptionML=[DEU=Mit;
+                           ENU=Wed];
+                ApplicationArea=#All;
+                SourceExpr=Wednesday;
+                ImplicitType=Boolean }
+
+    { 37  ;2   ;Field     ;
+                CaptionML=[DEU=Don;
+                           ENU=Thu];
+                ApplicationArea=#All;
+                SourceExpr=Thursday;
+                ImplicitType=Boolean }
+
+    { 39  ;2   ;Field     ;
+                CaptionML=[DEU=Fre;
+                           ENU=Fri];
+                ApplicationArea=#All;
+                SourceExpr=Friday;
+                ImplicitType=Boolean }
+
+    { 41  ;2   ;Field     ;
+                CaptionML=[DEU=Sam;
+                           ENU=Sat];
+                ApplicationArea=#All;
+                SourceExpr=Saturday;
+                ImplicitType=Boolean }
+
+    { 43  ;2   ;Field     ;
+                CaptionML=[DEU=Son;
+                           ENU=Sun];
+                ApplicationArea=#All;
+                SourceExpr=Sunday;
+                ImplicitType=Boolean }
+
+    { 45  ;2   ;Field     ;
+                CaptionML=[DEU=Feiertag;
+                           ENU=Public Holiday];
+                ApplicationArea=#All;
+                SourceExpr="TA Group No. Pub. Holiday";
+                ImplicitType=Code10 }
+
+    { 47  ;2   ;Field     ;
+                CaptionML=[DEU=NOT;
+                           ENU=NOT];
+                ApplicationArea=#All;
+                SourceExpr="TA Group No. Pub. Holiday NOT";
+                ImplicitType=Boolean }
+
+    { 51  ;2   ;Field     ;
+                CaptionML=[DEU=Sondertag;
+                           ENU=Special Day];
+                ApplicationArea=#All;
+                SourceExpr="TA Group No. Special Day NOT";
+                ImplicitType=Boolean }
+
+    { 49  ;2   ;Field     ;
+                CaptionML=[DEU=NOT;
+                           ENU=NOT];
+                ApplicationArea=#All;
+                SourceExpr="TA Group No. Special Day";
+                ImplicitType=Code10 }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500001 : Codeunit 5056250;
+      GrCASE@1000000000 : Record 5056293;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,124 @@
+OBJECT Page 5408934 DocumentViewer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Dokumentanzeige;
+               ENU=Documentviewer];
+    SourceTable=Table5408911;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 ECMBridge.SendCompany;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1000000000;;Container;
+                Name=DocumentViewer;
+                CaptionML=[DEU=ECMBridge Dokumentanzeige;
+                           ENU=ECMBridge document viewer];
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Field  ;
+                Name=DocAddIn;
+                CaptionML=[DEU=Dokumentanzeige-Addin;
+                           ENU=Documentviewer addin];
+                ControlAddIn=[EcmBridge4Nav.AddIn.ViewerClient;PublicKeyToken=feeafc8cfa1f94b1] }
+
+  }
+  CODE
+  {
+    VAR
+      TableNames@1000000001 : Text[250];
+      RecPosition@1000000002 : Text[1024];
+      ReturnValue@1000000000 : Text;
+      ECMBridge@1000000005 : Codeunit 5408907;
+      Text50001@1000000006 : TextConst 'DEU=Es ist kein Standard - Mapping fÅr Tabelle Nr. %1 mit Aktionstyp %2 vorhanden! Bitte definieren Sie ein Standard - Mapping.;ENU=No Default - Mapping for this table available! Please define a Default - Mapping.';
+      FieldMapNoQuery@1000000003 : Integer;
+      EcmBridgeAddinInitialized@1000000004 : Boolean;
+      SessionManager@1000000007 : Codeunit 5408912;
+
+    PROCEDURE InitECMBridge@1000000000(TableNamePar@1000000001 : Text[250];RecPositionPar@1000000000 : Text[1024];FieldMapNoPar@1000000003 : Integer);
+    BEGIN
+      TableNames := TableNamePar;
+      RecPosition := RecPositionPar;
+      FieldMapNoQuery := FieldMapNoPar;
+    END;
+
+    PROCEDURE Show@1000000002();
+    VAR
+      RecRefLoc@1000000000 : RecordRef;
+    BEGIN
+      RecRefLoc.OPEN(ECMBridge.GetTableID(TableNames));
+      RecRefLoc.SETPOSITION(RecPosition);
+      //001,HAG/kh,Start
+      IF RecRefLoc.GET(RecRefLoc.RECORDID) THEN BEGIN
+        IF FieldMapNoQuery = 0 THEN
+          ReturnValue := ECMBridge.PerformDefaultMapping(2,RecRefLoc.NAME,RecRefLoc.GETPOSITION(FALSE))
+        ELSE
+          ReturnValue := ECMBridge.PerformMapping(2,RecRefLoc.NAME,RecRefLoc.GETPOSITION(FALSE),FieldMapNoQuery);
+
+        IF EcmBridgeAddinInitialized THEN
+          CurrPage.DocAddIn.Show(ECMBridge.GetFileUrl(ReturnValue));
+      END;
+      //001,HAG/kh,End
+    END;
+
+    PROCEDURE CheckDefaultMapping@1000000001() : Boolean;
+    VAR
+      FldMapHeadLoc@1000000003 : Record 5408912;
+      TableIDLoc@1000000002 : Integer;
+      ArchivingSetupLoc@1000000001 : Record 5408911;
+      CategoryLoc@1000000000 : Text[1024];
+    BEGIN
+      TableIDLoc := ECMBridge.GetTableID(TableNames);
+      FldMapHeadLoc.SETRANGE("Default Mapping",TRUE);
+      FldMapHeadLoc.SETRANGE(Hide,FALSE);
+      FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+      FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Archive);
+      IF NOT FldMapHeadLoc.FINDFIRST THEN
+        ERROR(Text50001,TableIDLoc,FldMapHeadLoc."Action Type"::Archive)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    EVENT DocAddIn@-1000000001::AddInReady@1(sender@1000000001 : Variant;e@1000000000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+      EcmBridgeAddinInitialized := TRUE;
+      //002.HAG/kh start
+      CurrPage.DocAddIn.ClientSession  := SessionManager.CreateSession();
+      //002.HAG/kh end
+
+      IF RecPosition <> '' THEN
+        Show;
+    END;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge ()
+      ------------------------------------------------------------------------------
+      Page for FilePlan
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/kh    Klaus Haslach
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2014-01-13  HAG/kh              Create page for Documentviewer
+      001       2016-02-08  HAG/kh              Bug in Show()
+      002       2016-10-13  HAG/kh              Implement Client Session
+    }
+    END.
+  }
+}
+

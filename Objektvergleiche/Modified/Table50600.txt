@@ -1,0 +1,737 @@
+OBJECT Table 50600 Job Forecast Detail Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.11.22;
+    Time=10:36:57;
+    Version List=HIS14.04,KVS14.05;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               FillJobAccountSetup;
+             END;
+
+    OnModify=BEGIN
+               FillJobAccountSetup;
+             END;
+
+    OnDelete=VAR
+               PSPJobCommentLineTextLoc@50000 : Record 5026263;
+               FCHistDataLoc@50001 : Record 5026102;
+             BEGIN
+               PSPJobCommentLineTextLoc.RESET;
+               PSPJobCommentLineTextLoc.SETRANGE("Table Name",PSPJobCommentLineTextLoc."Table Name"::"Job Forecast");
+               PSPJobCommentLineTextLoc.SETRANGE("No.","Job Forecast No.");
+               PSPJobCommentLineTextLoc.SETRANGE("Table Line","Job Forecast Line No.");
+               PSPJobCommentLineTextLoc.SETRANGE("Budget Line No.","Detail Line No.");
+               PSPJobCommentLineTextLoc.DELETEALL;
+
+               FCHistDataLoc.RESET;
+               FCHistDataLoc.SETCURRENTKEY("Job Forecast No.","Job Forecast Line No.");
+               FCHistDataLoc.SETRANGE("Job Forecast No.","Job Forecast No.");
+               FCHistDataLoc.SETRANGE("Job Forecast Line No.","Job Forecast Line No.");
+               FCHistDataLoc.SETRANGE("Job Forecast Detail Line No.","Detail Line No.");
+               FCHistDataLoc.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Projekt Prognose Detailzeile;
+               ENU=Job Forecast Detail Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Job Forecast No.    ;Code20        ;TableRelation="Job Forecast Header";
+                                                   CaptionML=[DEU=Projektprognose Nr.;
+                                                              ENU=Job Forecast No.];
+                                                   Editable=No }
+    { 2   ;   ;Job Forecast Line No.;Integer      ;CaptionML=[DEU=Prognosezeilennr.;
+                                                              ENU=Job Forecast Line No.];
+                                                   Editable=No }
+    { 3   ;   ;Detail Line No.     ;Integer       ;CaptionML=[DEU=Detailzeilennr.;
+                                                              ENU=Detail Line No.] }
+    { 10  ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   Editable=No }
+    { 11  ;   ;Job Budget Name     ;Code10        ;TableRelation="PSA Job Budget Name";
+                                                   CaptionML=[DEU=Projektbudgetname;
+                                                              ENU=Job Budget Name];
+                                                   Editable=No }
+    { 12  ;   ;PSP Version No.     ;Code20        ;CaptionML=[DEU=PSP Versionsnr.;
+                                                              ENU=Version No.];
+                                                   Editable=No }
+    { 13  ;   ;PSP Line No.        ;Integer       ;CaptionML=[DEU=PSP Zeilennr.;
+                                                              ENU=Line No.];
+                                                   Editable=No }
+    { 14  ;   ;Budget Line No.     ;Integer       ;CaptionML=[DEU=Budgetzeilennr.;
+                                                              ENU=Budget Line No.];
+                                                   Editable=No }
+    { 20  ;   ;Work Package Code   ;Code20        ;TableRelation="Work Package";
+                                                   CaptionML=[DEU=Arbeitspaket Nr.;
+                                                              ENU=Work Package Code];
+                                                   Editable=No }
+    { 21  ;   ;Phase Code          ;Code10        ;CaptionML=[DEU=Hauptaktivit„tscode;
+                                                              ENU=Phase Code];
+                                                   Editable=No }
+    { 22  ;   ;Task Code           ;Code10        ;CaptionML=[DEU=Unteraktivit„t;
+                                                              ENU=Task Code];
+                                                   Editable=No }
+    { 23  ;   ;Step Code           ;Code10        ;CaptionML=[DEU=Teilaktivit„t;
+                                                              ENU=Step Code];
+                                                   Editable=No }
+    { 25  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 26  ;   ;Starting Date       ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Starting Date];
+                                                   Editable=No }
+    { 27  ;   ;Ending date         ;Date          ;CaptionML=[DEU=Enddatum;
+                                                              ENU=Ending Date];
+                                                   Editable=No }
+    { 30  ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto,Ressourcengruppe;
+                                                                    ENU=Resource,Item,Account (G/L),Group (Resource)];
+                                                   OptionString=Resource,Item,Account (G/L),Group (Resource);
+                                                   Editable=No }
+    { 31  ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(Resource)) Resource
+                                                                 ELSE IF (Type=CONST(Item)) Item
+                                                                 ELSE IF (Type=CONST("Account (G/L)")) "G/L Account" WHERE (Direct in Purchase=CONST(Yes))
+                                                                 ELSE IF (Type=CONST("Group (Resource)")) "Resource Group";
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 35  ;   ;To-Do No.           ;Code20        ;CaptionML=[DEU=Aufgabennr.;
+                                                              ENU=To-Do No.];
+                                                   Editable=No }
+    { 36  ;   ;Effort Type Code    ;Code20        ;TableRelation="Effort Type";
+                                                   CaptionML=[DEU=Leistungsartencode;
+                                                              ENU=Effort Type Code];
+                                                   Editable=No }
+    { 40  ;   ;H Expected          ;Decimal       ;OnLookup=BEGIN
+                                                              JobForecastFunc.LookupExpected(Rec);
+                                                            END;
+
+                                                   CaptionML=[DEU=Std Soll\BAC;
+                                                              ENU=H Expected\BAC];
+                                                   Editable=No }
+    { 41  ;   ;H Confirmation      ;Decimal       ;CaptionML=[DEU=Std. Ist+Obligo\IC;
+                                                              ENU=H Confirmation\IC];
+                                                   Editable=No }
+    { 42  ;   ;PC Expected         ;Decimal       ;OnLookup=BEGIN
+                                                              JobForecastFunc.LookupExpected(Rec);
+                                                            END;
+
+                                                   CaptionML=[DEU=PK Soll\BAC;
+                                                              ENU=PC Expected\BAC];
+                                                   Editable=No }
+    { 43  ;   ;PC Confirmation     ;Decimal       ;CaptionML=[DEU=PK Ist+Obligo\IC;
+                                                              ENU=PC Confirmation\IC];
+                                                   Editable=No }
+    { 44  ;   ;MC Expected         ;Decimal       ;OnLookup=BEGIN
+                                                              JobForecastFunc.LookupExpected(Rec);
+                                                            END;
+
+                                                   CaptionML=[DEU=MK Soll\BAC;
+                                                              ENU=MC Expected\BAC];
+                                                   Editable=No }
+    { 45  ;   ;MC Confirmation     ;Decimal       ;CaptionML=[DEU=MK Ist+Obligo\IC;
+                                                              ENU=MC Confirmation\IC];
+                                                   Editable=No }
+    { 46  ;   ;MC Actual           ;Decimal       ;OnLookup=BEGIN
+                                                              JobForecastFunc.LookupActual(Rec,FIELDNO("MC Actual"));
+                                                            END;
+
+                                                   CaptionML=[DEU=MK Ist\AC;
+                                                              ENU=MC Actual\AC];
+                                                   Editable=No }
+    { 47  ;   ;PC Actual           ;Decimal       ;OnLookup=BEGIN
+                                                              JobForecastFunc.LookupActual(Rec,FIELDNO("PC Actual"));
+                                                            END;
+
+                                                   CaptionML=[DEU=PK Ist\AC;
+                                                              ENU=PC Actual\AC];
+                                                   Editable=No }
+    { 48  ;   ;H Actual            ;Decimal       ;OnLookup=BEGIN
+                                                              JobForecastFunc.LookupActual(Rec,FIELDNO("H Actual"));
+                                                            END;
+
+                                                   CaptionML=[DEU=Std. Ist\AC;
+                                                              ENU=H Actual\AC];
+                                                   Editable=No }
+    { 49  ;   ;MC Forecast         ;Decimal       ;OnValidate=BEGIN
+                                                                TestStatus;
+                                                                CalculateActualValues;
+                                                                CalculateTotales;
+                                                                CalculateDifferenceFields;
+                                                                UpdateForecastLine(2);  // Sourcepar: 1: H Forecast, 2: MC Forecast, 3 Sales Profit Forecast
+                                                              END;
+
+                                                   CaptionML=[DEU=MK Prg\ETC;
+                                                              ENU=MC Forecast\ETC];
+                                                   Description=KVS003: MinValue changed from 0 }
+    { 50  ;   ;H Forecast          ;Decimal       ;OnValidate=BEGIN
+                                                                TestStatus;
+                                                                JobForecastFunc.OnValidateHForecast(Rec);
+                                                                CalculateMDForcastPercent(FIELDNO("H Forecast"));
+                                                                CalculateDifferenceFields;
+                                                                UpdateForecastLine(1); // Sourcepar: 1: H Forecast, 2: MC Forecast, 3 Sales Profit Forecast
+                                                              END;
+
+                                                   CaptionML=[DEU=Std. Prg\ETC;
+                                                              ENU=H Forecast\ETC];
+                                                   Description=KVS003: MinValue changed from 0 }
+    { 51  ;   ;PC Forecast         ;Decimal       ;OnValidate=BEGIN
+                                                                TestStatus;
+                                                                CalculateActualValues;
+                                                                CalculateTotales;
+                                                                CalculateDifferenceFields;
+                                                              END;
+
+                                                   CaptionML=[DEU=PK Prg\ETC;
+                                                              ENU=PC Forecast\ETC];
+                                                   MinValue=0;
+                                                   Editable=No }
+    { 56  ;   ;Total Cost Expected ;Decimal       ;CaptionML=[DEU=GK Soll\BAC;
+                                                              ENU=Total Cost Expected\BAC];
+                                                   Editable=No }
+    { 57  ;   ;Total Cost Actual   ;Decimal       ;CaptionML=[DEU=GK Ist\AC;
+                                                              ENU=Total Cost Actual\AC];
+                                                   Editable=No }
+    { 58  ;   ;Total Cost Confirmation;Decimal    ;CaptionML=[DEU=GK Ist+Obligo\IC;
+                                                              ENU=Total Cost Confirmation\IC];
+                                                   Editable=No }
+    { 59  ;   ;Total Cost Forecast ;Decimal       ;CaptionML=[DEU=GK Prg\ETC;
+                                                              ENU=Total Cost Forecast\ETC];
+                                                   Editable=No }
+    { 60  ;   ;To-Do Progress      ;Decimal       ;CaptionML=[DEU=Aufgabenfortschritt;
+                                                              ENU=To-Do Progress];
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   Editable=No }
+    { 65  ;   ;MC Earned Value (data date);Decimal;CaptionML=[DEU=MK Fertigstellungswert (zum Stichtag);
+                                                              ENU=MC Earned Value (data date)];
+                                                   Editable=No }
+    { 66  ;   ;PC Earned Value (data date);Decimal;CaptionML=[DEU=PK Fertigstellungswert (zum Stichtag);
+                                                              ENU=PC Earned Value (data date)];
+                                                   Editable=No }
+    { 67  ;   ;Total Earned Value (Data date);Decimal;
+                                                   CaptionML=[DEU=GK Fertigstellungswert (zum Stichtag);
+                                                              ENU=Total Earned Value (data date)];
+                                                   Editable=No }
+    { 80  ;   ;Sales Profit Expected;Decimal      ;CaptionML=[DEU=VK-Erl”s Soll\BAC;
+                                                              ENU=Sales Profit Expected\BAC];
+                                                   Editable=No }
+    { 81  ;   ;Sales Profit Confirmation;Decimal  ;CaptionML=[DEU=VK-Erl”s Ist+Obligo\IC;
+                                                              ENU=Sales Profit Confirmation\IC];
+                                                   Editable=No }
+    { 82  ;   ;Sales Profit Actual ;Decimal       ;OnLookup=BEGIN
+                                                              JobForecastFunc.LookupActual(Rec,FIELDNO("Sales Profit Actual"));
+                                                            END;
+
+                                                   CaptionML=[DEU=VK-Erl”s Ist\AR;
+                                                              ENU=Sales Profit Actual\AR];
+                                                   Editable=No }
+    { 83  ;   ;Sales Profit Forecast;Decimal      ;OnValidate=BEGIN
+                                                                TestStatus;
+                                                                CalculateActualValues;
+                                                                CalculateTotales;
+                                                                CalculateDifferenceFields;
+                                                                UpdateForecastLine(3); // Sourcepar: 1: H Forecast, 2: MC Forecast, 3 Sales Profit Forecast
+                                                              END;
+
+                                                   CaptionML=[DEU=VK-Erl”s Prg\ETC;
+                                                              ENU=Sales Profit Forecast\ETC] }
+    { 90  ;   ;H Commitment        ;Decimal       ;OnLookup=BEGIN
+                                                              JobForecastFunc.LookupCommitment(Rec,FIELDNO("H Commitment"));
+                                                            END;
+
+                                                   CaptionML=[DEU=Std. Obligo;
+                                                              ENU=H Commitment];
+                                                   Editable=No }
+    { 91  ;   ;PC Commitment       ;Decimal       ;OnLookup=BEGIN
+                                                              JobForecastFunc.LookupCommitment(Rec,FIELDNO("PC Commitment"));
+                                                            END;
+
+                                                   CaptionML=[DEU=PK Obligo;
+                                                              ENU=PC Commitment];
+                                                   Editable=No }
+    { 92  ;   ;MC Commitment       ;Decimal       ;OnLookup=BEGIN
+                                                              JobForecastFunc.LookupCommitment(Rec,FIELDNO("MC Commitment"));
+                                                            END;
+
+                                                   CaptionML=[DEU=MK Obligo;
+                                                              ENU=MC Commitment];
+                                                   Editable=No }
+    { 93  ;   ;PC Purch. Comm.     ;Decimal       ;OnLookup=BEGIN
+                                                              JobForecastFunc.LookupCommitment(Rec,FIELDNO("PC Purch. Comm."));
+                                                            END;
+
+                                                   CaptionML=[DEU=PK EK Obligo;
+                                                              ENU=PC Purch. Commitment];
+                                                   Editable=No }
+    { 94  ;   ;Total Cost Commitment;Decimal      ;CaptionML=[DEU=GK Obligo;
+                                                              ENU=Total Cost Commitment];
+                                                   Editable=No }
+    { 95  ;   ;H EAC Prev. Version ;Decimal       ;CaptionML=[DEU=Erw. Ges. Std. Vorversion\Std. EAC;
+                                                              ENU=Estimated Total Hours Preversion\H EAC];
+                                                   Editable=No }
+    { 96  ;   ;PC EAC Prev. Version;Decimal       ;CaptionML=[DEU=PK Erw. Ges. Kosten Vorversion\PK EAC;
+                                                              ENU=PC Estimated Total Costs Preversion\PC EAC];
+                                                   Editable=No }
+    { 97  ;   ;MC EAC Prev. Version;Decimal       ;CaptionML=[DEU=MK Erw. Ges. Kosten Vorversion\MK EAC;
+                                                              ENU=MC Estimated Total Costs Preversion\MC EAC];
+                                                   Editable=No }
+    { 98  ;   ;MC Stock Commitment ;Decimal       ;OnLookup=BEGIN
+                                                              JobForecastFunc.LookupCommitment(Rec,FIELDNO("MC Stock Commitment"));
+                                                            END;
+
+                                                   CaptionML=[DEU=MK Lager Obligo;
+                                                              ENU=MC Stock Commitment];
+                                                   Editable=No }
+    { 99  ;   ;Total Cost Prev. Version;Decimal   ;CaptionML=[DEU=Ges.kosten Vorversion\GK EAC;
+                                                              ENU=Estimated Total Costs Preversion\TC EAC];
+                                                   Editable=No }
+    { 100 ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("PSP Job Comment/Line Text" WHERE (Table Name=CONST(Job Forecast),
+                                                                                                        Table Line=FIELD(Job Forecast Line No.),
+                                                                                                        No.=FIELD(Job Forecast No.),
+                                                                                                        Budget Line No.=FIELD(Detail Line No.)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 102 ;   ;H Forecast %        ;Decimal       ;OnValidate=BEGIN
+                                                                TestStatus;
+                                                                CalculateMDForcastPercent(FIELDNO("H Forecast %"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Std. Prg %\ETC %;
+                                                              ENU=H Forecast %\ETC %];
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   Editable=No }
+    { 105 ;   ;Sales Profit EAC Prev. Version;Decimal;
+                                                   CaptionML=[DEU=Erwarteter VK-Erl”s EAC Vorversion;
+                                                              ENU=Estimated Sales Profit Preversion\H EAC];
+                                                   Editable=No }
+    { 110 ;   ;H EAC               ;Decimal       ;CaptionML=[DEU=Erw. Ges. Std.\Std. EAC;
+                                                              ENU=Estimated Total Hours\H EAC];
+                                                   Editable=No }
+    { 111 ;   ;PC EAC              ;Decimal       ;CaptionML=[DEU=PK Erw. Ges. Kosten\PK EAC;
+                                                              ENU=PC Estimated Total Costs\PC EAC];
+                                                   Editable=No }
+    { 112 ;   ;MC EAC              ;Decimal       ;CaptionML=[DEU=MK Erw. Ges. Kosten\MK EAC;
+                                                              ENU=MC Estimated Total Costs\MC EAC];
+                                                   Editable=No }
+    { 114 ;   ;Total EAC           ;Decimal       ;CaptionML=[DEU=Erwartete GK\GK EAC;
+                                                              ENU=Sum Estimated Total Costs\Sum Total EAC];
+                                                   Editable=No }
+    { 115 ;   ;Sales Profit EAC    ;Decimal       ;CaptionML=[DEU=Erwarteter VK-Erl”s EAC;
+                                                              ENU=Estimated Sales Profit\Sales Profit EAC];
+                                                   Editable=No }
+    { 120 ;   ;MC PrePayment       ;Decimal       ;OnLookup=BEGIN
+                                                              JobForecastFunc.LookupActual(Rec,FIELDNO("MC PrePayment"));
+                                                            END;
+
+                                                   CaptionML=[DEU=MK Anzahlungen;
+                                                              ENU=MC PrePayment];
+                                                   Editable=No }
+    { 222 ;   ;Difference PC       ;Decimal       ;CaptionML=[DEU=Differenz PK;
+                                                              ENU=Difference PC];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 223 ;   ;Difference MC       ;Decimal       ;CaptionML=[DEU=Differenz MK;
+                                                              ENU=Difference MC];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 225 ;   ;Difference Total    ;Decimal       ;CaptionML=[DEU=Differenz Total;
+                                                              ENU=Difference Total];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 310 ;   ;Orig. Purch Commitments Total;Decimal;
+                                                   OnLookup=BEGIN
+                                                              JobForecastFunc.LookupCommitment(Rec,FIELDNO("Orig. Purch Commitments Total"));
+                                                            END;
+
+                                                   CaptionML=[DEU=Bestellobligo Gesamt;
+                                                              ENU=Orig. Purch Commitments Total];
+                                                   Editable=No }
+    { 50001;  ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Shortcutdimensionscode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   Editable=No;
+                                                   CaptionClass='1,2,1' }
+    { 50002;  ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Shortcutdimensionscode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   Editable=No;
+                                                   CaptionClass='1,2,2' }
+    { 50003;  ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 50004;  ;Gen. Prod. Posting Group;Code20    ;CaptionML=[DEU=Produktbuchungsgruppe;
+                                                              ENU=Gen. Prod. Posting Group] }
+    { 50005;  ;Responsibility Center;Code20       ;CaptionML=[DEU=Zust„nidkeitseinheitencode;
+                                                              ENU=Responsibility Center] }
+    { 50010;  ;Usg.Total Cost wo. Oh. (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("FC Hist. Data"."Amount (LCY)" WHERE (Job Forecast No.=FIELD(Job Forecast No.),
+                                                                                                         Job Forecast Line No.=FIELD(Job Forecast Line No.),
+                                                                                                         Job Forecast Detail Line No.=FIELD(Detail Line No.),
+                                                                                                         Table No.=CONST(169)));
+                                                   CaptionML=[DEU=Verbrauch Gesamtkosten ohne GK (MW);
+                                                              ENU=UsageTotal Cost wo. Oh. (LCY)];
+                                                   Editable=No }
+    { 50500;  ;FC Overhead Level 1 (LCY);Decimal  ;CaptionML=[DEU=Forecast Gemeinkosten Stufe 1 (MW);
+                                                              ENU=Forecast Overhead Level 1 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50501;  ;FC Overhead Level 2 (LCY);Decimal  ;CaptionML=[DEU=ForecastGemeinkosten Stufe 2 (MW);
+                                                              ENU=Forecast Overhead Level 2 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50502;  ;FC Administration Oh. (LCY);Decimal;CaptionML=[DEU=ForecastVerwaltungsgemeinkostenzuschlag (MW);
+                                                              ENU=Forecast Administration Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50503;  ;FC Sales Overhead (LCY);Decimal    ;CaptionML=[DEU=ForecastVertriebsgemeinkostenzuschlag (MW);
+                                                              ENU=Forecast Sales Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50504;  ;FC Risk Overhead (LCY);Decimal     ;CaptionML=[DEU=ForecastRisikogemeinkostenzuschlag (LCY);
+                                                              ENU=Forecast Risk Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50505;  ;FC Interest Overhead (LCY);Decimal ;CaptionML=[DEU=ForecastZinsgemeinkostenzuschlag (MW);
+                                                              ENU=Forecast Interest Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50509;  ;FC Total Cost with Oh. (LCY);Decimal;
+                                                   CaptionML=[DEU=Forecast Gesamtkosten inkl. GK (MW);
+                                                              ENU=Forecast Total Cost including Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50510;  ;Usg. Overhead Level 1 (LCY);Decimal;FieldClass=FlowField;
+                                                   CalcFormula=Sum("FC Hist. Data"."Overhead Level 1 (LCY)" WHERE (Job Forecast No.=FIELD(Job Forecast No.),
+                                                                                                                   Job Forecast Line No.=FIELD(Job Forecast Line No.),
+                                                                                                                   Job Forecast Detail Line No.=FIELD(Detail Line No.),
+                                                                                                                   Table No.=CONST(169)));
+                                                   CaptionML=[DEU=Verbrauch Gemeinkosten Stufe 1 (MW);
+                                                              ENU=Usage Overhead Level 1 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50511;  ;Usg. Overhead Level 2 (LCY);Decimal;FieldClass=FlowField;
+                                                   CalcFormula=Sum("FC Hist. Data"."Overhead Level 2 (LCY)" WHERE (Job Forecast No.=FIELD(Job Forecast No.),
+                                                                                                                   Job Forecast Line No.=FIELD(Job Forecast Line No.),
+                                                                                                                   Job Forecast Detail Line No.=FIELD(Detail Line No.),
+                                                                                                                   Table No.=CONST(169)));
+                                                   CaptionML=[DEU=Verbrauch Gemeinkosten Stufe 2 (MW);
+                                                              ENU=Usage Overhead Level 2 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50512;  ;Usg. Administration Oh. (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("FC Hist. Data"."Administration Overhead (LCY)" WHERE (Job Forecast No.=FIELD(Job Forecast No.),
+                                                                                                                          Job Forecast Line No.=FIELD(Job Forecast Line No.),
+                                                                                                                          Job Forecast Detail Line No.=FIELD(Detail Line No.),
+                                                                                                                          Table No.=CONST(169)));
+                                                   CaptionML=[DEU=Verbrauch Verwaltungsgemeinkostenzuschlag (MW);
+                                                              ENU=Usage Administration Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50513;  ;Usg. Sales Overhead (LCY);Decimal  ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("FC Hist. Data"."Sales Overhead (LCY)" WHERE (Job Forecast No.=FIELD(Job Forecast No.),
+                                                                                                                 Job Forecast Line No.=FIELD(Job Forecast Line No.),
+                                                                                                                 Job Forecast Detail Line No.=FIELD(Detail Line No.),
+                                                                                                                 Table No.=CONST(169)));
+                                                   CaptionML=[DEU=Verbrauch Vertriebsgemeinkostenzuschlag (MW);
+                                                              ENU=Usage Sales Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50514;  ;Usg. Risk Overhead (LCY);Decimal   ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("FC Hist. Data"."Risk Overhead (LCY)" WHERE (Job Forecast No.=FIELD(Job Forecast No.),
+                                                                                                                Job Forecast Line No.=FIELD(Job Forecast Line No.),
+                                                                                                                Job Forecast Detail Line No.=FIELD(Detail Line No.),
+                                                                                                                Table No.=CONST(169)));
+                                                   CaptionML=[DEU=Verbrauch Risikogemeinkostenzuschlag (LCY);
+                                                              ENU=Usage Risk Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50515;  ;Usg. Interest Overhead (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("FC Hist. Data"."Interest Overhead (LCY)" WHERE (Job Forecast No.=FIELD(Job Forecast No.),
+                                                                                                                    Job Forecast Line No.=FIELD(Job Forecast Line No.),
+                                                                                                                    Job Forecast Detail Line No.=FIELD(Detail Line No.),
+                                                                                                                    Table No.=CONST(169)));
+                                                   CaptionML=[DEU=Verbrauch Zinsgemeinkostenzuschlag (MW);
+                                                              ENU=Usage Interest Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50519;  ;Usg. Total Cost with Oh. (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("FC Hist. Data"."Total Cost with Overhead (LCY)" WHERE (Job Forecast No.=FIELD(Job Forecast No.),
+                                                                                                                           Job Forecast Line No.=FIELD(Job Forecast Line No.),
+                                                                                                                           Job Forecast Detail Line No.=FIELD(Detail Line No.),
+                                                                                                                           Table No.=CONST(169)));
+                                                   CaptionML=[DEU=Verbrauch Gesamtkosten inkl. GK (MW);
+                                                              ENU=Usage Total Cost including Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50601;  ;Job Account No.     ;Code20        ;TableRelation="Job Account";
+                                                   CaptionML=[DEU=Projektkontonr.;
+                                                              ENU=Job Account No.];
+                                                   Editable=No }
+    { 50602;  ;Sales Job Account No.;Code20       ;TableRelation="Job Account";
+                                                   CaptionML=[DEU=Verkauf Projektkontonr.;
+                                                              ENU=Sales Job Account No.];
+                                                   Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job Forecast Detail Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Job Forecast No.,Job Forecast Line No.,Detail Line No.;
+                                                   Clustered=Yes }
+    {    ;Effort Type Code                        ;SumIndexFields=H EAC,Sales Profit EAC }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      JobForecastHeader@50001 : Record 5026100;
+      JobForecastFunc@50000 : Codeunit 50601;
+
+    LOCAL PROCEDURE TestStatus@50002();
+    BEGIN
+      JobForecastHeader.GET("Job Forecast No.");
+      JobForecastHeader.TESTFIELD("Forecast Status",JobForecastHeader."Forecast Status"::Open);
+    END;
+
+    LOCAL PROCEDURE CalculateActualValues@50001();
+    BEGIN
+      JobForecastFunc.CalculateFieldsIfForcastChange(Rec);
+    END;
+
+    LOCAL PROCEDURE CalculateTotales@50000();
+    BEGIN
+      // Totals
+      VALIDATE("Total Cost Expected","PC Expected" + "MC Expected");
+      VALIDATE("Total Cost Actual","PC Actual" + "MC Actual");
+      VALIDATE("Total Cost Confirmation","PC Confirmation" + "MC Confirmation");
+      VALIDATE("Total Cost Forecast","PC Forecast" + "MC Forecast");
+    END;
+
+    PROCEDURE CalculateMDForcastPercent@50003(FieldNoPar@50000 : Integer);
+    BEGIN
+      CASE FieldNoPar OF
+        FIELDNO("H Forecast %") :
+          BEGIN
+            "H Forecast" := "H Expected" * "H Forecast %" / 100;
+            MODIFY(TRUE);
+          END;
+
+        FIELDNO("H Forecast") :
+          BEGIN
+            IF "H Expected" = 0 THEN
+              "H Forecast %" := 0
+            ELSE
+              "H Forecast %" := "H Forecast" * 100 / "H Expected";
+
+            IF "H Forecast %" > 100 THEN
+              "H Forecast %" := 100;
+            MODIFY(TRUE);
+          END;
+      END;
+      CalculateActualValues;
+      CalculateTotales;
+    END;
+
+    PROCEDURE CalculateDifferenceFields@50004();
+    BEGIN
+      "Difference PC" := "PC Expected" - "PC EAC";
+      "Difference MC" := "MC Expected" - "MC EAC";
+      "Difference Total" := "Total Cost Expected" - "Total EAC";
+    END;
+
+    LOCAL PROCEDURE UpdateForecastLine@50005(SourcePar@50002 : 'All,H Forecast,MC Forecast,Sales Profit Forecast');
+    VAR
+      JobForecastLineLoc@50000 : Record 5026101;
+      JobForecastDetailLineLoc@50001 : Record 50600;
+    BEGIN
+      // Sourcepar: 1: H Forecast, 2: MC Forecast, 3 Sales Profit Forecast
+      TESTFIELD("Job Forecast No.");
+      TESTFIELD("Job Forecast Line No.");
+      JobForecastLineLoc.GET("Job Forecast No.","Job Forecast Line No.");
+      IF JobForecastDetailLineLoc.GET("Job Forecast No.","Job Forecast Line No.","Detail Line No.") THEN BEGIN
+        MODIFY(TRUE);
+      END ELSE BEGIN
+        INSERT(TRUE);
+      END;
+
+      JobForecastDetailLineLoc.RESET;
+      JobForecastDetailLineLoc.SETRANGE("Job Forecast No.","Job Forecast No.");
+      JobForecastDetailLineLoc.SETRANGE("Job Forecast Line No.","Job Forecast Line No.");
+      CASE SourcePar OF
+        SourcePar::All:
+          JobForecastDetailLineLoc.CALCSUMS("H Forecast","PC Forecast","MC Forecast","Sales Profit Forecast");
+        SourcePar::"H Forecast":
+          JobForecastDetailLineLoc.CALCSUMS("H Forecast","PC Forecast");
+        SourcePar::"MC Forecast":
+          JobForecastDetailLineLoc.CALCSUMS("MC Forecast");
+        SourcePar::"Sales Profit Forecast":
+          JobForecastDetailLineLoc.CALCSUMS("Sales Profit Forecast");
+      END;
+
+      IF SourcePar IN [SourcePar::All,SourcePar::"H Forecast"] THEN BEGIN
+        JobForecastLineLoc.VALIDATE("H Forecast",JobForecastDetailLineLoc."H Forecast");
+        JobForecastLineLoc.VALIDATE("PC Forecast",JobForecastDetailLineLoc."PC Forecast");
+      END;
+      IF SourcePar IN [SourcePar::All,SourcePar::"MC Forecast"] THEN BEGIN
+        JobForecastLineLoc.VALIDATE("MC Forecast",JobForecastDetailLineLoc."MC Forecast");
+      END;
+      IF SourcePar IN [SourcePar::All,SourcePar::"Sales Profit Forecast"] THEN BEGIN
+        JobForecastLineLoc.VALIDATE("Sales Profit Forecast",JobForecastDetailLineLoc."Sales Profit Forecast");
+      END;
+      JobForecastLineLoc.MODIFY(TRUE);
+    END;
+
+    PROCEDURE GetGenProdPostingGrp@50006() : Code[10];
+    VAR
+      GLAccountLoc@50000 : Record 15;
+      ResourceGroupLoc@50001 : Record 152;
+      ResourceLoc@50002 : Record 156;
+      ItemLoc@50003 : Record 27;
+    BEGIN
+      IF "No." = '' THEN BEGIN
+        EXIT('');
+      END;
+      TESTFIELD("No.");
+      CASE Type OF
+        Type::"Account (G/L)":
+          BEGIN
+            GLAccountLoc.GET("No.");
+            GLAccountLoc.TESTFIELD("Gen. Prod. Posting Group");
+            EXIT(GLAccountLoc."Gen. Prod. Posting Group");
+          END;
+        Type::"Group (Resource)":
+          BEGIN
+            ResourceGroupLoc.GET("No.");
+            ResourceGroupLoc.TESTFIELD("Gen. Product Posting Group");
+            EXIT(ResourceGroupLoc."Gen. Product Posting Group");
+          END;
+        Type::Resource:
+          BEGIN
+            ResourceLoc.GET("No.");
+            ResourceLoc.TESTFIELD("Gen. Prod. Posting Group");
+            EXIT(ResourceLoc."Gen. Prod. Posting Group");
+          END;
+        Type::Item:
+          BEGIN
+            ItemLoc.GET("No.");
+            ItemLoc.TESTFIELD("Gen. Prod. Posting Group");
+            EXIT(ItemLoc."Gen. Prod. Posting Group");
+          END;
+        ELSE BEGIN
+          FIELDERROR(Type);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE FillJobAccountSetup@50009();
+    VAR
+      JobLoc@50002 : Record 167;
+      JobAccountSetupLoc@50006 : Record 5025979;
+      SalesAccountLoc@50000 : Code[20];
+      UsageAccountLoc@50001 : Code[20];
+      ProductPostGrpLoc@50005 : Code[10];
+    BEGIN
+      SalesAccountLoc := '';
+      UsageAccountLoc := '';
+      JobLoc.GET("Job No.");
+      ProductPostGrpLoc := GetGenProdPostingGrp;
+      "Gen. Prod. Posting Group" := ProductPostGrpLoc;
+      "Responsibility Center" := JobLoc."Responsibility Center";
+      JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc,JobLoc."Job Type","Work Package Code",SalesAccountLoc,UsageAccountLoc);
+      "Sales Job Account No." := SalesAccountLoc;
+
+      JobAccountSetupLoc.FindJobAccount(ProductPostGrpLoc,JobLoc."Job Type","Work Package Code",SalesAccountLoc,UsageAccountLoc);
+      "Job Account No." := UsageAccountLoc;
+    END;
+
+    LOCAL PROCEDURE _KVSCust_@50010();
+    BEGIN
+    END;
+
+    PROCEDURE CalcUsgTotalCostwoOH@60000() : Decimal;
+    VAR
+      rFCHistData@60000 : Record 5026102;
+    BEGIN
+      // HIS039.dako++
+      rFCHistData.SETRANGE("Job Forecast No.","Job Forecast No.");
+      rFCHistData.SETRANGE("Job Forecast Line No.","Job Forecast Line No.");
+      rFCHistData.SETRANGE("Job Forecast Detail Line No.","Detail Line No.");
+      rFCHistData.SETRANGE("Table No.",DATABASE::"Job Ledger Entry");
+      rFCHistData.CALCSUMS("Amount (LCY)","Overhead Level 1 (LCY)");
+      EXIT(rFCHistData."Amount (LCY)" - rFCHistData."Overhead Level 1 (LCY)");
+      // HIS039.dako--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     50           Created: Forecast Budget Ebene
+                              54           Add Several Addition Fields
+                              195          New Field 90000 "Job No. Filter" Code20
+                              653          MinValue changed from 0 to default for fields 50 & 49
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS021  2019-11-08  DAKO    100046521/943: New Field "Usg.Total Cost w/o Oh. (LCY)"
+      002 HIS039  2019-12-16  DAKO    100046521    Calculation for Usg. Total Cost w/o Oh. (LCY) corrected
+      003 HIS130  2020-10-01  DAKO                 New Fields "Gen. Prod. Posting Group", "Responsibility Center" Filled in Funct. FillJobAccountSetup
+    }
+    END.
+  }
+}
+

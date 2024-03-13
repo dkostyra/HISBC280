@@ -1,0 +1,61 @@
+OBJECT Table 50206 SAP Absence Export Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=SAP Abwesenheiten Export Puffer;
+               ENU=SAP Absence Export Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Line No.            ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   Editable=No }
+    { 10  ;   ;Cause of Absence Code;Code10       ;CaptionML=[DEU=Fehltag Code;
+                                                              ENU=Cause of Absence Code];
+                                                   Editable=No }
+    { 15  ;   ;Employee No.        ;Code20        ;TableRelation=Employee;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Mitarbeiternr.;
+                                                              ENU=Employee No.];
+                                                   Editable=No }
+    { 20  ;   ;From Date           ;Date          ;CaptionML=[DEU=Von Datum;
+                                                              ENU=From Date];
+                                                   Editable=No }
+    { 21  ;   ;To Date             ;Date          ;CaptionML=[DEU=Bis Datum;
+                                                              ENU=To Date];
+                                                   Editable=No }
+    { 25  ;   ;Day Count           ;Decimal       ;CaptionML=[DEU=Anzahl Tage;
+                                                              ENU=Day Count];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Line No.                                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     0132         Created
+    }
+    END.
+  }
+}
+

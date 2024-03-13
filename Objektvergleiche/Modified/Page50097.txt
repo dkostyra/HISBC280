@@ -1,0 +1,73 @@
+OBJECT Page 50097 Job Time Posting RC HBP
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.11.21;
+    Time=12:00:00;
+    Version List=PSA8.00.30,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rollen Center;
+               ENU=Role Center];
+    PageType=RoleCenter;
+  }
+  CONTROLS
+  {
+    { 1900000008;0;Container;
+                ContainerType=RoleCenterArea }
+
+    { 1900724708;1;Group   }
+
+    { 5025864;2;Part      ;
+                PagePartID=Page50098;
+                PartType=Page }
+
+    { 5025860;2;Part      ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+    { 5025852;1;Group     ;
+                GroupType=Group }
+
+    { 5025850;2;Part      ;
+                Name=LastMonth;
+                SubPageView=SORTING(Number)
+                            WHERE(Number=CONST(-1));
+                PagePartID=Page5025974;
+                PartType=Page }
+
+    { 5025851;2;Part      ;
+                Name=CurrentMonth;
+                SubPageView=SORTING(Number)
+                            WHERE(Number=CONST(0));
+                PagePartID=Page5025974;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project 700
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      mr Michael Romano
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  02.11.12    mr                created
+      01  15.11.12    stw               Image on PostedItems Changed to FiledPosted
+      02  28.11.13    mr                Outlook deleted like in Standard RCs
+      003 2014-03-11  pko  395          modify for WebZDE
+      004 2014-08-05  pko  532          add calendar addin for web client
+      005 2014-11-25  mr                Calender addin set to visible=FALSE because of problems with Addin in NAV2015
+    }
+    END.
+  }
+}
+

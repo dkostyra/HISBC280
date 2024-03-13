@@ -1,0 +1,490 @@
+OBJECT Page 6085702 CDC Purch. Invoice Match
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.10.22;
+    Time=09:31:08;
+    Version List=DCW18.00.00.8.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 6085700=rimd;
+    CaptionML=[DEU=Bestellabgleich;
+               ENU=Invoice Matching];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table6085590;
+    DataCaptionExpr="No." + ' - ' + GetSourceName;
+    PageType=Card;
+    PromotedActionCategoriesML=[DEU=0,Verarbeiten,2,Vorlage,Kreditoren;
+                                ENU=0,Process,2,Template,Vendor];
+    OnOpenPage=VAR
+                 PurchRcptLine@6085575 : Record 121;
+                 PurchLine@6085574 : Record 39;
+                 CurrencyCode@6085573 : Code[10];
+                 BuyFromVendorNo@1002 : Code[20];
+                 PayToVendorNo@1001 : Code[20];
+                 Vendor@1000 : Record 23;
+                 _KVSLoc_@50000 : Boolean;
+                 CDCDocumentCategoryLoc@50001 : Record 6085575;
+               BEGIN
+                 FILTERGROUP := 2;
+                 SETRECFILTER;
+                 FILTERGROUP := 0;
+
+                 CurrPage.DocumentLines.PAGE.SetShowMatchedQty(TRUE);
+                 CurrPage.OrderLines.PAGE.SetShowOrder(TRUE);
+
+                 Channel := CREATEGUID;
+                 CLEAR(EventNotifierSource);
+
+                 IF WebClientMgt.IsWebClient THEN
+                   ShowWebInfoPart := TRUE
+                 ELSE
+                   EventNotifierSource := FORMAT(Channel);
+
+                 GLSetup.GET;
+                 DCSetup.GET;
+
+                 ShowDocLines := HasDocumentLines;
+                 OurDocNo := COPYSTR(PurchDocMgnt.GetOurDocumentNo(Rec),1,MAXSTRLEN(OurDocNo));
+
+                 UpdateInfoBar;
+
+                 IF (PurchDocMgnt.GetCurrencyCode(Rec) = GLSetup."LCY Code") AND (NOT DCSetup."Fill-out LCY") THEN
+                   CurrencyCode := ''
+                 ELSE
+                   CurrencyCode := PurchDocMgnt.GetCurrencyCode(Rec);
+
+                 BuyFromVendorNo := GetSourceID;
+                 Vendor.GET(BuyFromVendorNo);
+                 IF Vendor."Pay-to Vendor No." <> '' THEN
+                   PayToVendorNo := Vendor."Pay-to Vendor No."
+                 ELSE
+                   PayToVendorNo := BuyFromVendorNo;
+
+                 PurchRcptLine.SETCURRENTKEY("Pay-to Vendor No.");
+                 PurchRcptLine.FILTERGROUP(4);
+
+                 IF BuyFromVendorNo = PayToVendorNo THEN
+                   PurchRcptLine.SETRANGE("Pay-to Vendor No.",PayToVendorNo)
+                 ELSE BEGIN
+                   PurchRcptLine.SETFILTER("Pay-to Vendor No.",'%1|%2',BuyFromVendorNo,PayToVendorNo);
+                   PurchRcptLine.SETRANGE("Buy-from Vendor No.",BuyFromVendorNo);
+                 END;
+
+                 PurchRcptLine.SETFILTER("Qty. Rcd. Not Invoiced",'<>%1',0);
+                 PurchRcptLine.SETRANGE("Currency Code",CurrencyCode);
+                 PurchRcptLine.FILTERGROUP(0);
+
+                 CurrPage.ReceiptLines.PAGE.SETTABLEVIEW(PurchRcptLine);
+                 CurrPage.ReceiptLines.PAGE.SetDocument(Rec);
+                 CurrPage.ReceiptLines.PAGE.SetChannel(Channel);
+                 CurrPage.ReceiptLines.PAGE.UpdatePage;
+
+                 PurchLine.SETCURRENTKEY("Document Type","Pay-to Vendor No.","Currency Code");
+                 PurchLine.FILTERGROUP(4);
+                 PurchLine.SETRANGE("Document Type",PurchLine."Document Type"::Order);
+
+                 IF BuyFromVendorNo = PayToVendorNo THEN
+                   PurchLine.SETRANGE("Pay-to Vendor No.",PayToVendorNo)
+                 ELSE BEGIN
+                   PurchLine.SETFILTER("Pay-to Vendor No.",'%1|%2',BuyFromVendorNo,PayToVendorNo);
+                   PurchLine.SETRANGE("Buy-from Vendor No.",BuyFromVendorNo);
+                 END;
+
+                 PurchLine.SETRANGE("Currency Code",CurrencyCode);
+                 PurchLine.SETFILTER("Outstanding Quantity",'<>%1',0);
+                 PurchLine.FILTERGROUP(0);
+
+                 CurrPage.OrderLines.PAGE.SETTABLEVIEW(PurchLine);
+                 CurrPage.OrderLines.PAGE.SetDocument(Rec);
+                 CurrPage.OrderLines.PAGE.SetChannel(Channel);
+                 CurrPage.OrderLines.PAGE.UpdatePage;
+
+                 CurrPage.DocumentLines.PAGE.SetDocument(Rec);
+                 CurrPage.DocumentLines.PAGE.UpdatePage;
+
+                 // Start KVS001.psc
+                 PurchReceiptLinesVisible := NOT (CDCDocumentCategoryLoc.GET("Document Category Code") AND (CDCDocumentCategoryLoc."Document Type" = CDCDocumentCategoryLoc."Document Type"::"Order Confirmation"));
+                 // Stop KVS001.psc
+               END;
+
+    OnClosePage=BEGIN
+                  IF WebClientMgt.IsWebClient THEN
+                    ValidateDocument;
+                END;
+
+    OnAfterGetRecord=BEGIN
+                       UpdateInfoBar;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000018;  ;ActionContainer;
+                      Name=RelatedInformation;
+                      ActionContainerType=RelatedInformation }
+      { 1000000015;1 ;ActionGroup;
+                      Name=Template;
+                      CaptionML=[DEU=&Vorlage;
+                                 ENU=&Template] }
+      { 1000000014;2 ;Action    ;
+                      Name=Template Card;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=&Vorlagenkarte;
+                                 ENU=&Template Card];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten der auf das Dokument angewendeten Vorlage.;
+                                 ENU=View or edit the template applied to the document.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 TemplateCard@6085601 : Page 6085584;
+                                 Template@6085600 : Record 6085579;
+                               BEGIN
+                                 TemplateCard.SetDocumentNo("No.");
+
+                                 Template.SETRANGE("No.","Template No.");
+                                 TemplateCard.SETTABLEVIEW(Template);
+
+                                 TemplateCard.RUN;
+                               END;
+                                }
+      { 1160040004;1 ;ActionGroup;
+                      Name=Vendor;
+                      CaptionML=[DEU=Kreditor;
+                                 ENU=Vendor] }
+      { 1160040003;2 ;Action    ;
+                      Name=Vendor Card;
+                      CaptionML=[DEU=Kreditorenkarte;
+                                 ENU=Vendor Card];
+                      ToolTipML=[DEU=Den Kreditor anzeigen oder Ñndern, der dem Dokument zugewiesen wurde;
+                                 ENU=View or edit the vendor assigned to the document];
+                      Promoted=Yes;
+                      Image=Vendor;
+                      PromotedCategory=Category5;
+                      OnAction=VAR
+                                 Vendor@1160040000 : Record 23;
+                               BEGIN
+                                 Vendor.GET(GetSourceID);
+                                 PAGE.RUN(PAGE::"Vendor Card",Vendor);
+                               END;
+                                }
+      { 1160040002;2 ;Action    ;
+                      Name=Unposted Documents;
+                      CaptionML=[DEU=Ungebuchte Belege;
+                                 ENU=&Unposted Documents];
+                      ToolTipML=[DEU=Zeigen Sie eine Liste aller nicht gebuchten Dokumente des Kreditors an, der dem Dokument zugewiesenen wurde.;
+                                 ENU=View a list of all unposted documents for the vendor assigned to the document.];
+                      Promoted=Yes;
+                      Image=Invoice;
+                      PromotedCategory=Category5;
+                      OnAction=VAR
+                                 PurchHeader@1160040000 : Record 38;
+                               BEGIN
+                                 PurchHeader.SETRANGE("Pay-to Vendor No.",GetSourceID);
+                                 PAGE.RUN(PAGE::"CDC Purchase Documents",PurchHeader);
+                               END;
+                                }
+      { 1160040001;2 ;Action    ;
+                      Name=Ledger Entries;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigen Sie die Kreditorenposten fÅr den Kreditor an, der dem Dokument zugeordnet ist.;
+                                 ENU=View the vendor ledger entries for the vendor assigned to the document.];
+                      Promoted=Yes;
+                      Image=VendorLedger;
+                      PromotedCategory=Category5;
+                      OnAction=VAR
+                                 VendLedgEntry@1160040000 : Record 25;
+                               BEGIN
+                                 VendLedgEntry.SETCURRENTKEY("Vendor No.");
+                                 VendLedgEntry.SETRANGE("Vendor No.",GetSourceID);
+                                 PAGE.RUN(PAGE::"Vendor Ledger Entries",VendLedgEntry);
+                               END;
+                                }
+      { 1000000012;  ;ActionContainer;
+                      Name=ActionItems;
+                      ActionContainerType=ActionItems }
+      { 1000000011;1 ;ActionGroup;
+                      Name=Functions;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1160040005;2 ;Action    ;
+                      Name=Filter on Order No.;
+                      ShortCutKey=Shift+Ctrl+O;
+                      CaptionML=[DEU=Bestellnummer filtern;
+                                 ENU=Filter on Order No.];
+                      ToolTipML=[DEU=Filtern Sie alle Wareneingangs- und Bestellzeilen, um nur die Zeilen mit der im Dokument erkannten Bestellnummer anzuzeigen.;
+                                 ENU=Filter all receipt and order lines to show only the lines with the order number recognized in the document.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=FilterLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 FilterOnOrderNo := NOT FilterOnOrderNo;
+                                 IF FilterOnOrderNo THEN BEGIN
+                                   CurrPage.ReceiptLines.PAGE.SetOrderNo(OurDocNo);
+                                   CurrPage.OrderLines.PAGE.SetDocumentNo(OurDocNo);
+                                 END ELSE BEGIN
+                                   CurrPage.ReceiptLines.PAGE.SetOrderNo('');
+                                   CurrPage.OrderLines.PAGE.SetDocumentNo('');
+                                 END;
+
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 8       ;2   ;Action    ;
+                      Name=Filter on Unmatched Only;
+                      CaptionML=[DEU=Nur nach nicht abgeglichenen filtern;
+                                 ENU=Filter on Unmatched Only];
+                      ToolTipML=[DEU=Filtert alle Liefer- und Bestellzeilen, die nicht abgeglichenen wurden.;
+                                 ENU=Filter all receipt and order lines to show only the lines that are unmatched.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=FilterLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.ReceiptLines.PAGE.SetCalculatedFilter(NOT IsCalculatedFilterSet,'UNMATCHED');
+                                 CurrPage.OrderLines.PAGE.SetCalculatedFilter(NOT IsCalculatedFilterSet,'UNMATCHED');
+                                 IsCalculatedFilterSet := NOT IsCalculatedFilterSet;
+                               END;
+                                }
+      { 9       ;2   ;Action    ;
+                      Name=Filter on Match Differences;
+                      CaptionML=[DEU=Nach Unterschieden im Bestellabgleich filtern;
+                                 ENU=Filter on Match Differences];
+                      ToolTipML=[DEU=Filtert alle Wareneingangs- und Bestellzeilen, um nur die Zeilen anzuzeigen, die eine Differenz zwischen dem abgeglichenen Betrag (Rechnung) und dem Betrag auf der Bestellung aufweisen.;
+                                 ENU=Filter all receipt and order lines to show only the lines that have a difference between matched amount (invoice) and amount on the order.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=FilterLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.ReceiptLines.PAGE.SetCalculatedFilter(NOT IsCalculatedFilterSet,'AMOUNTDIFF');
+                                 CurrPage.OrderLines.PAGE.SetCalculatedFilter(NOT IsCalculatedFilterSet,'AMOUNTDIFF');
+                                 IsCalculatedFilterSet := NOT IsCalculatedFilterSet;
+                               END;
+                                }
+      { 1000000008;2 ;Action    ;
+                      Name=Perform Match;
+                      ShortCutKey=Ctrl+M;
+                      CaptionML=[DEU=Abgleich durchfÅhren;
+                                 ENU=Perform Match];
+                      ToolTipML=[DEU=FÅhren Sie den automatischen Abgleich entsprechend der Konfiguration der dem Dokument zugewiesenen Vorlage durch.;
+                                 ENU=Perform auto-matching according to the setup of the template assigned to the document.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Splitlines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 DelegateDocumentMgt@6085573 : Codeunit 6086019;
+                               BEGIN
+                                 TestStatus;
+                                 PurchDocMgnt.AutoMatch(Rec);
+                                 DelegateDocumentMgt.AutoDelegateDocument(Rec);
+                                 CurrPage.DocumentLines.PAGE.UpdatePage;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 1000000006;2 ;Action    ;
+                      Name=Remove All Matches;
+                      CaptionML=[DEU=Abgleich zurÅcksetzen;
+                                 ENU=Remove &All Matches];
+                      ToolTipML=[DEU=Abgleich zurÅcksetzen.;
+                                 ENU=Remove all matches to the document.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Cancel;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PurchDocMatch@6085574 : Record 6085700;
+                                 Comment@6085573 : Record 6085594;
+                               BEGIN
+                                 IF NOT CONFIRM(ResetMatchQst) THEN
+                                   EXIT;
+
+                                 DeleteComments(Comment.Area::Match);
+                                 PurchDocMatch.SETRANGE("Document No.","No.");
+                                 PurchDocMatch.DELETEALL(TRUE);
+
+                                 "Match Status" := "Match Status"::Unmatched;
+                                 MODIFY(TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;;Container;
+                Name=ContentArea;
+                ContainerType=ContentArea }
+
+    { 6   ;1   ;Group     ;
+                Name=WebInfobar;
+                CaptionML=[DEU=Abgleich öbersicht;
+                           ENU=Match Overview];
+                Visible=ShowWebInfoPart;
+                GroupType=Group }
+
+    { 1   ;2   ;Group     ;
+                Name=Control1;
+                GroupType=GridLayout;
+                Layout=Columns }
+
+    { 5   ;3   ;Field     ;
+                Name=OurDocNo;
+                SourceExpr=OurDocNo;
+                CaptionClass=PurchDocMgnt.GetOurDocNoDesc(Rec);
+                Editable=FALSE;
+                ImplicitType=Code250 }
+
+    { 2   ;3   ;Field     ;
+                Name=AmountToMatch;
+                SourceExpr=AmountToMatch;
+                CaptionClass=Text003;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 3   ;3   ;Field     ;
+                Name=MatchedAmount;
+                SourceExpr=MatchedAmount;
+                CaptionClass=Text004;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 4   ;3   ;Field     ;
+                Name=MatchDiffAmount;
+                SourceExpr=MatchDiffAmount;
+                CaptionClass=Text005;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 161024012;1;Field   ;
+                Name=InfoBarAddIn;
+                SourceExpr=InfoBarAddInSource;
+                ControlAddIn=[Akeyto.DocumentCapture.Dynamics.Nav.MatchInfoBar;PublicKeyToken=0c53e51c0afe7001];
+                ShowCaption=No;
+                ImplicitType=Text }
+
+    { 161024013;1;Field   ;
+                Name=EventNotifier;
+                SourceExpr=EventNotifierSource;
+                ControlAddIn=[Akeyto.DocumentCapture.Dynamics.Nav.EventNotifier;PublicKeyToken=0c53e51c0afe7001];
+                OnControlAddIn=BEGIN
+                                 UpdateInfoBar;
+                               END;
+
+                ImplicitType=Text }
+
+    { 1000000003;1;Part   ;
+                Name=ReceiptLines;
+                CaptionML=[DEU=Wareneingangszeilen;
+                           ENU=Purchase Receipt Lines];
+                PagePartID=Page6085703;
+                Visible=PurchReceiptLinesVisible;
+                Enabled=PurchReceiptLinesVisible;
+                UpdatePropagation=Both }
+
+    { 1160040000;1;Part   ;
+                Name=OrderLines;
+                CaptionML=[DEU=Bestellzeilen;
+                           ENU=Order Lines];
+                PagePartID=Page6085749;
+                PartType=Page;
+                UpdatePropagation=Both }
+
+    { 1000000007;1;Part   ;
+                Name=DocumentLines;
+                CaptionML=[DEU=Belegzeilen;
+                           ENU=Document Lines];
+                PagePartID=Page6085727;
+                Visible=ShowDocLines;
+                UpdatePropagation=Both }
+
+    { 1000000026;;Container;
+                Name=FactBoxArea;
+                ContainerType=FactBoxArea }
+
+    { 1000000025;1;Part   ;
+                Name=CaptureUI;
+                CaptionML=[DEU=Dokument;
+                           ENU=Document];
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page6085593 }
+
+  }
+  CODE
+  {
+    VAR
+      GLSetup@1160040000 : Record 98;
+      DCSetup@1160040001 : Record 6085573;
+      WebClientMgt@1003 : Codeunit 6085662;
+      PurchDocMgnt@1000000009 : Codeunit 6085709;
+      CaptureAddinLib@161024014 : Codeunit 6085660;
+      CaptureXmlDoc@161024013 : Codeunit 6192820;
+      InfoBarAddInSource@161024012 : Text;
+      EventNotifierSource@161024017 : Text;
+      Text003@161024015 : TextConst 'DEU=Rechnungsbetrag;ENU=Amount to Match';
+      Text004@161024016 : TextConst 'DEU=Abgeglichener Betrag;ENU=Matched Amount';
+      Channel@161024018 : GUID;
+      Text005@1160040002 : TextConst 'DEU=Differenz;ENU=Difference';
+      OurDocNo@1160040004 : Code[250];
+      FilterOnOrderNo@1160040003 : Boolean;
+      ShowWebInfoPart@1004 : Boolean;
+      AmountToMatch@1002 : Decimal;
+      MatchedAmount@1001 : Decimal;
+      MatchDiffAmount@1000 : Decimal;
+      ShowDocLines@6085574 : Boolean INDATASET;
+      ResetMatchQst@6085573 : TextConst 'DEU=Mîchten Sie die Zuordnungen fÅr alle Zeilen zurÅcksetzen?;ENU=Do you want to reset matches for all document lines?';
+      IsCalculatedFilterSet@1005 : Boolean;
+      _KVSV_@50000 : Boolean;
+      PurchReceiptLinesVisible@50001 : Boolean INDATASET;
+
+    PROCEDURE SetDocument@1000000004(VAR NewDocument@1000000001 : Record 6085590);
+    VAR
+      Value@1000000003 : Record 6085593;
+      Field@1000000005 : Record 6085580;
+      CaptureMgnt@1000000006 : Codeunit 6085576;
+      i@1000000000 : Integer;
+      NoOfLines@1000000004 : Integer;
+      Arr@1000000002 : ARRAY [100] OF Text[30];
+    BEGIN
+      GET(NewDocument."No.");
+    END;
+
+    PROCEDURE UpdateInfoBar@161024012();
+    VAR
+      AppMgnt@161024012 : Codeunit 45;
+    BEGIN
+      AmountToMatch := PurchDocMgnt.GetAmountToMatch(Rec);
+      MatchedAmount := PurchDocMgnt.GetDocMatchedAmount(Rec);
+      MatchDiffAmount := AmountToMatch - MatchedAmount;
+
+      CaptureAddinLib.BuildMatchInfoBarCommand(CaptureXmlDoc,
+        PurchDocMgnt.GetOurDocNoDesc(Rec),OurDocNo,
+        Text003,FORMAT(AmountToMatch,0,AppMgnt.AutoFormatTranslate(1,PurchDocMgnt.GetCurrencyCode(Rec))),
+        Text004,FORMAT(MatchedAmount,0,AppMgnt.AutoFormatTranslate(1,PurchDocMgnt.GetCurrencyCode(Rec))),
+        Text005,FORMAT(MatchDiffAmount,0,AppMgnt.AutoFormatTranslate(1,PurchDocMgnt.GetCurrencyCode(Rec))));
+
+      CaptureAddinLib.XmlToText(CaptureXmlDoc,InfoBarAddInSource);
+      CLEAR(CaptureXmlDoc);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2022-02-16  PSC   HOER46-5    Global added: PurchReceiptLinesVisible
+                                        Visibility "PurchReceiptLinesVisible" added to PagePart PurchReceiptLines
+                                        Code added
+    }
+    END.
+  }
+}
+

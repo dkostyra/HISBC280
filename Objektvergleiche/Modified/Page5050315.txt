@@ -1,0 +1,195 @@
+OBJECT Page 5050315 CRK Part Account Lines List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.08.22;
+    Time=12:00:00;
+    Version List=CRK10.13.04.03;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=RK-Teilabrechnungszeilen šbersicht;
+               ENU=TE-Part Acount Lines List];
+    SourceTable=Table5050256;
+    PageType=List;
+    OnOpenPage=VAR
+                 lPageManagement@1113400001 : Codeunit 5050264;
+                 lAccountNo@1113400000 : Code[20];
+               BEGIN
+                 //Filter aus Standard-Drilldown eines kalkulierten Feldes in Filtergruppe 2 "verschieben" damit ihn niemand aufl”sen kann...
+                 lAccountNo := GETFILTER("Account No.");
+                 SETRANGE("Account No.");
+                 FILTERGROUP(2);
+                 SETRANGE("Account No.",lAccountNo);
+                 FILTERGROUP(0);
+
+                 lPageManagement.SetRecordFilterForPartAccountLine(lAccountNo,Rec);
+               END;
+
+    OnAfterGetRecord=VAR
+                       lVoucherType@1113400000 : Record 5050251;
+                     BEGIN
+                       CALCFIELDS(HasEntertainmentEntry);
+                       EntertainmentEnabled := lVoucherType.VoucherTypeIsEntertainment(Rec."Voucher Type");
+                     END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction = ACTION::LookupOK THEN
+                         LookupOKOnPush;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1113400002;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1113400003;1 ;Action    ;
+                      Name=CustomerGifts;
+                      CaptionML=[DEU=Bewirtungsbeleg/ Kundengeschenke;
+                                 ENU=Entertainment / Gifts];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=EntertainmentEnabled;
+                      Image=DepositSlip;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PartAccountLineHooks.StartEntertainmentEntry(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Part Account No.";
+                ImplicitType=Integer }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Voucher No.";
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Voucher Type";
+                ImplicitType=Code20 }
+
+    { 10  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 1113400001;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="External Document-No.";
+                Visible=FALSE;
+                ImplicitType=Code35 }
+
+    { 12  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 14  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Quantity;
+                ImplicitType=Decimal }
+
+    { 16  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Total Charged Job Amount (LCY)";
+                ImplicitType=Decimal }
+
+    { 18  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Paid Amount (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 20  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Tax Free Amount (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 22  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Total Amount";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 24  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Amount (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 26  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Total Amount (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1113400004;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="VAT %";
+                ImplicitType=Decimal }
+
+    { 1113400000;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Connected Line";
+                Visible=false;
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      Linetemp@1113400002 : TEMPORARY Record 5050256;
+      emp@1113400003 : Record 5050256;
+      PartAccountLineHooks@1113400001 : Codeunit 5050275;
+      EntertainmentEnabled@1113400000 : Boolean;
+
+    PROCEDURE MarkedLines@1113400000(VAR Lineselection@1113400000 : TEMPORARY Record 5050256);
+    BEGIN
+      Lineselection.DELETEALL;
+      IF Linetemp.FINDSET() THEN
+        REPEAT
+          Lineselection := Linetemp;
+          Lineselection.INSERT;
+        UNTIL Linetemp.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE LookupOKOnPush@19031339();
+    BEGIN
+      Linetemp.DELETEALL;
+      CurrPage.SETSELECTIONFILTER(emp);
+
+      IF emp.FIND('-') THEN BEGIN
+        REPEAT
+          Linetemp := emp;
+          Linetemp.INSERT;
+        UNTIL emp.NEXT = 0;
+      END ELSE BEGIN
+        Linetemp := Rec;
+        Linetemp.INSERT;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

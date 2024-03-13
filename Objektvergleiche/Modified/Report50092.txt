@@ -1,0 +1,177 @@
+OBJECT Report 50092 TEMP BC Update Stuff
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+  }
+  DATASET
+  {
+    { 60000;   ;DataItem;Company             ;
+               DataItemTable=Table2000000006;
+               OnAfterGetRecord=VAR
+                                  DocTextTrans@60000 : Record 5048765;
+                                  DACHRepSel@60001 : Record 26100;
+                                  CSVPorts@60002 : Record 5157805;
+                                  FieldMapLine@60003 : Record 5408913;
+                                  CRKSetup@50000 : Record 5050253;
+                                  CurrServ@50001 : Record 1650;
+                                  TimeAcc@50002 : Record 5056290;
+                                  FielmappingLine@50003 : Record 5408913;
+                                BEGIN
+                                  DocTextTrans.CHANGECOMPANY(Company.Name);
+                                  IF DocTextTrans.FINDSET(TRUE) THEN REPEAT
+                                    DocTextTrans."Neutral Efficiency Date Text" := DocTextTrans."Efficiency Date Text";
+                                    DocTextTrans.MODIFY;
+                                  UNTIL DocTextTrans.NEXT = 0;
+
+                                  DACHRepSel.CHANGECOMPANY(Company.Name);
+                                  DACHRepSel.SETRANGE(Usage,DACHRepSel.Usage::"Sales VAT Acc. Proof");
+                                  DACHRepSel.SETRANGE(Sequence,'1');
+                                  IF DACHRepSel.FINDFIRST THEN BEGIN
+                                    DACHRepSel."Report ID" := 11;
+                                    DACHRepSel.MODIFY;
+                                  END;
+
+                                  CSVPorts.CHANGECOMPANY(Company.Name);
+                                  IF CSVPorts.FINDSET(TRUE) THEN REPEAT
+                                    IF CSVPorts.Separator = '' THEN BEGIN
+                                      CSVPorts.Separator := ';';
+                                      CSVPorts."OnValidate-Trigger" := TRUE;
+                                      CSVPorts.MODIFY;
+                                    END;
+                                  UNTIL CSVPorts.NEXT = 0;
+
+                                  FieldMapLine.CHANGECOMPANY(Company.Name);
+                                  FieldMapLine.SETFILTER("Table ID",'38|122');
+                                  FieldMapLine.SETRANGE("Schema Field No.",1);
+                                  FieldMapLine.SETRANGE("NAV Field No.",5048900);
+                                  IF FieldMapLine.FINDSET(TRUE) THEN REPEAT
+                                    FieldMapLine."NAV Field No." := 95002;
+                                    FieldMapLine.MODIFY;
+                                  UNTIL FieldMapLine.NEXT = 0;
+
+                                  FieldMapLine.RESET;
+                                  FieldMapLine.CHANGECOMPANY(Company.Name);
+                                  FieldMapLine.SETFILTER("Table ID",'5050265|5050254');
+                                  FieldMapLine.SETRANGE("Schema Field No.",1);
+                                  FieldMapLine.SETRANGE("NAV Field No.",502850);
+                                  IF FieldMapLine.FINDSET(TRUE) THEN REPEAT
+                                    FieldMapLine."NAV Field No." := 95000;
+                                    FieldMapLine.MODIFY;
+                                  UNTIL FieldMapLine.NEXT = 0;
+
+                                  CRKSetup.CHANGECOMPANY(Company.Name);
+                                  IF CRKSetup.FINDFIRST THEN BEGIN
+                                    CRKSetup."Mail Client" := CRKSetup."Mail Client"::SMTP;
+                                    CRKSetup.MODIFY;
+                                  END;
+
+                                  CurrServ.CHANGECOMPANY(Company.Name);
+                                  CurrServ.SETRANGE(Code,'YAHOO-WECHSELKURSE');
+                                  IF CurrServ.FINDFIRST THEN
+                                    CurrServ.DELETE;
+
+                                  IF STRPOS(Company.Name,'Kommunik') <> 0 THEN BEGIN
+                                    TimeAcc.CHANGECOMPANY(Company.Name);
+                                    IF TimeAcc.FINDSET(TRUE) THEN REPEAT
+                                      TimeAcc."Absent Day anonymous Active" := TRUE;
+                                      TimeAcc.MODIFY;
+                                    UNTIL TimeAcc.NEXT = 0;
+                                  END;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

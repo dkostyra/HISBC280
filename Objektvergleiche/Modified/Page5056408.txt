@@ -1,0 +1,220 @@
+OBJECT Page 5056408 TP.Values Car. Fwd./T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.01.20;
+    Time=19:55:44;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZV.VortrÑge;
+               ENU=TP Values Car. Fwd.];
+    DataCaptionExpr=GtTitle;
+    PageType=Card;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto Vortrag 1;
+                           ENU=TA Value Car. Fwd. 1];
+                ApplicationArea=#All;
+                SourceExpr=GcmTACar[1];
+                OnValidate=BEGIN
+                             IF GcmTACar[1] <> '' THEN BEGIN
+                               IF NOT GrTimeAcc.GET(GcmTACar[1]) THEN BEGIN
+                                 GcmTACar[1] := '';
+                                 MESSAGE(TgError001);
+                               END ELSE BEGIN
+                                 IF GrTimeAcc."Class (General)" <> GrTimeAcc."Class (General)"::"Value Car. Fwd." THEN BEGIN
+                                   GcmTACar[1] := '';
+                                   MESSAGE(TgError001);
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Value Car. Fwd.");
+                           CLEAR(GfTimeAcc);
+                           GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+                           GfTimeAcc.LOOKUPMODE(TRUE);
+                           IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfTimeAcc.GETRECORD(GrTimeAcc);
+                             GcmTACar[1] := GrTimeAcc."No.";
+                           END;
+                         END;
+                          }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Wert Vortrag 1;
+                           ENU=Value Car. Fwd. 1];
+                ApplicationArea=#All;
+                SourceExpr=GnmValCar[1] }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto Vortrag 2;
+                           ENU=TA Value Car. Fwd. 2];
+                ApplicationArea=#All;
+                SourceExpr=GcmTACar[2];
+                OnValidate=BEGIN
+                             IF GcmTACar[2] <> '' THEN BEGIN
+                               IF NOT GrTimeAcc.GET(GcmTACar[2]) THEN BEGIN
+                                 GcmTACar[2] := '';
+                                 MESSAGE(TgError001);
+                               END ELSE BEGIN
+                                 IF GrTimeAcc."Class (General)" <> GrTimeAcc."Class (General)"::"Value Car. Fwd." THEN BEGIN
+                                   GcmTACar[2] := '';
+                                   MESSAGE(TgError001);
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Value Car. Fwd.");
+                           CLEAR(GfTimeAcc);
+                           GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+                           GfTimeAcc.LOOKUPMODE(TRUE);
+                           IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfTimeAcc.GETRECORD(GrTimeAcc);
+                             GcmTACar[2] := GrTimeAcc."No.";
+                           END;
+                         END;
+                          }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Wert Vortrag 2;
+                           ENU=Value Car. Fwd. 2];
+                ApplicationArea=#All;
+                SourceExpr=GnmValCar[2] }
+
+    { 13  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto Vortrag 3;
+                           ENU=TA Value Car. Fwd. 3];
+                ApplicationArea=#All;
+                SourceExpr=GcmTACar[3];
+                OnValidate=BEGIN
+                             IF GcmTACar[3] <> '' THEN BEGIN
+                               IF NOT GrTimeAcc.GET(GcmTACar[3]) THEN BEGIN
+                                 GcmTACar[3] := '';
+                                 MESSAGE(TgError001);
+                               END ELSE BEGIN
+                                 IF GrTimeAcc."Class (General)" <> GrTimeAcc."Class (General)"::"Value Car. Fwd." THEN BEGIN
+                                   GcmTACar[3] := '';
+                                   MESSAGE(TgError001);
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Value Car. Fwd.");
+                           CLEAR(GfTimeAcc);
+                           GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+                           GfTimeAcc.LOOKUPMODE(TRUE);
+                           IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfTimeAcc.GETRECORD(GrTimeAcc);
+                             GcmTACar[3] := GrTimeAcc."No.";
+                           END;
+                         END;
+                          }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Wert Vortrag 3;
+                           ENU=Value Car. Fwd. 3];
+                ApplicationArea=#All;
+                SourceExpr=GnmValCar[3] }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto Vortrag 4;
+                           ENU=TA Value Car. Fwd. 4];
+                ApplicationArea=#All;
+                SourceExpr=GcmTACar[4];
+                OnValidate=BEGIN
+                             IF GcmTACar[4] <> '' THEN BEGIN
+                               IF NOT GrTimeAcc.GET(GcmTACar[4]) THEN BEGIN
+                                 GcmTACar[4] := '';
+                                 MESSAGE(TgError001);
+                               END ELSE BEGIN
+                                 IF GrTimeAcc."Class (General)" <> GrTimeAcc."Class (General)"::"Value Car. Fwd." THEN BEGIN
+                                   GcmTACar[4] := '';
+                                   MESSAGE(TgError001);
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Value Car. Fwd.");
+                           CLEAR(GfTimeAcc);
+                           GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+                           GfTimeAcc.LOOKUPMODE(TRUE);
+                           IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfTimeAcc.GETRECORD(GrTimeAcc);
+                             GcmTACar[4] := GrTimeAcc."No.";
+                           END;
+                         END;
+                          }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=Wert Vortrag 4;
+                           ENU=Value Car. Fwd. 4];
+                ApplicationArea=#All;
+                SourceExpr=GnmValCar[4] }
+
+  }
+  CODE
+  {
+    VAR
+      GfTimeAcc@1113500008 : Page 5056321;
+      GrTimeAcc@1113500004 : Record 5056290;
+      GtTitle@1113500000 : Text[80];
+      GcmTACar@1113500001 : ARRAY [4] OF Code[10];
+      GnmValCar@1113500002 : ARRAY [4] OF Decimal;
+      TgError001@1113500003 : TextConst 'DEU=Zeitkonto ungÅltig;ENU=Time Account not correct';
+
+    PROCEDURE Title@3(PtTitle@1113500000 : Text[80]);
+    VAR
+      LiI@1113500001 : Integer;
+      LiJ@1113500002 : Integer;
+    BEGIN
+      GtTitle := PtTitle;
+    END;
+
+    PROCEDURE Def@1(PcmTACar@1113500000 : ARRAY [4] OF Code[10];PnmValCar@1113500001 : ARRAY [4] OF Decimal);
+    VAR
+      LiI@1113500002 : Integer;
+    BEGIN
+      FOR LiI := 1 TO 4 DO BEGIN
+        GcmTACar[LiI] := PcmTACar[LiI];
+        GnmValCar[LiI] := PnmValCar[LiI];
+      END;
+    END;
+
+    PROCEDURE Back@2(VAR BcmTACar@1113500000 : ARRAY [4] OF Code[10];VAR BnmValCar@1113500001 : ARRAY [4] OF Decimal);
+    VAR
+      LiI@1113500002 : Integer;
+    BEGIN
+      FOR LiI := 1 TO 4 DO BEGIN
+        BcmTACar[LiI] := GcmTACar[LiI];
+        BnmValCar[LiI] := GnmValCar[LiI];
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

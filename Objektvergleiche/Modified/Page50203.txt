@@ -1,0 +1,118 @@
+OBJECT Page 50203 Incoming HR Cockpit Data Subf.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Eingehende HR Cockpit Daten Subform;
+               ENU=Incoming HR Cockpit Data Subform];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table50204;
+    DelayedInsert=No;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Line No.";
+                ImplicitType=Integer }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Employee No.";
+                ImplicitType=Code20 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr=Abbreviation;
+                ImplicitType=Code10 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr=County;
+                ImplicitType=Text30 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr=Sex;
+                ImplicitType=Option }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="First Name";
+                ImplicitType=Text50 }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Last Name";
+                ImplicitType=Text50 }
+
+    { 50012;2  ;Field     ;
+                SourceExpr=Address;
+                ImplicitType=Text50 }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Address 2";
+                ImplicitType=Text50 }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Post Code";
+                ImplicitType=Code20 }
+
+    { 50014;2  ;Field     ;
+                SourceExpr=City;
+                ImplicitType=Text30 }
+
+    { 50016;2  ;Field     ;
+                SourceExpr="Country/Region Code";
+                ImplicitType=Code10 }
+
+    { 50019;2  ;Field     ;
+                SourceExpr="Birth Date";
+                ImplicitType=Date }
+
+    { 50020;2  ;Field     ;
+                SourceExpr="Employment Date";
+                ImplicitType=Date }
+
+    { 50021;2  ;Field     ;
+                SourceExpr="Bank Name";
+                ImplicitType=Text50 }
+
+    { 50022;2  ;Field     ;
+                SourceExpr=IBAN;
+                ImplicitType=Code50 }
+
+    { 50023;2  ;Field     ;
+                SourceExpr="Inactive Date";
+                ImplicitType=Date }
+
+    { 50024;2  ;Field     ;
+                SourceExpr="Cost Center Code";
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     131          Created
+    }
+    END.
+  }
+}
+

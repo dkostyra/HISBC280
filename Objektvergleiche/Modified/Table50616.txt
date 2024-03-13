@@ -1,0 +1,55 @@
+OBJECT Table 50616 Time Check Stage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZeitprÅfungsstufe;
+               ENU=Time Check Stage];
+  }
+  FIELDS
+  {
+    { 1   ;   ;From Minimum Working Time (H.);Decimal;
+                                                   CaptionML=[DEU=Ab Mindestarbeitszeit (Std.);
+                                                              ENU=From Minimum Working Time (H.)];
+                                                   DecimalPlaces=0:2;
+                                                   MinValue=0;
+                                                   MaxValue=24;
+                                                   NotBlank=No;
+                                                   BlankZero=No }
+    { 10  ;   ;Minimum Break (H.)  ;Decimal       ;CaptionML=[DEU=Mindestpause (Std.);
+                                                              ENU=Minimum Break (H.)];
+                                                   DecimalPlaces=0:2;
+                                                   MinValue=0;
+                                                   MaxValue=24 }
+    { 11  ;   ;Allowed             ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Erlaubt;
+                                                              ENU=Allowed] }
+  }
+  KEYS
+  {
+    {    ;From Minimum Working Time (H.)          ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     73           Created
+    }
+    END.
+  }
+}
+

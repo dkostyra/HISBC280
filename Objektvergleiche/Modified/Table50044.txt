@@ -1,0 +1,45 @@
+OBJECT Table 50044 User Responsibility
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Benutzer Zust„ndigkeit;
+               ENU=User Responsibility];
+  }
+  FIELDS
+  {
+    { 1   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer ID;
+                                                              ENU=User ID] }
+    { 2   ;   ;Responsibility Center;Code10       ;TableRelation="Responsibility Center".Code;
+                                                   CaptionML=[DEU=Zust„ndigkeitseinheit;
+                                                              ENU=Responsibility Center] }
+    { 3   ;   ;Responsibility Center Name;Text50  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Responsibility Center".Name WHERE (Code=FIELD(Responsibility Center)));
+                                                   CaptionML=[DEU=Zust„ndigkeitseinheit Name;
+                                                              ENU=Responsibility Center Name];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;User ID,Responsibility Center           ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

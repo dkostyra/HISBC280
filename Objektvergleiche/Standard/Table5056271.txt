@@ -1,0 +1,413 @@
+OBJECT Table 5056271 CompGoalPotStructElement/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.17;
+    Time=15:13:55;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotStructElement = GrUserLineTM.PageCompGoalPotStructElement::read) OR
+                      (GrUserLineTM.PageCompGoalPotStructElement = GrUserLineTM.PageCompGoalPotStructElement::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               GrSetupTM.GET('1');
+               IF GrSetupTM.CompGoalPotNumStructureLevels = 1 THEN BEGIN
+                 GrCGPStructTree.RESET;
+                 GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo1,Rec.StructureNo);
+                 IF NOT GrCGPStructTree.FIND('-') THEN BEGIN
+                   GrCGPStructTree.StructureNo1 := Rec.StructureNo;
+                   GrCGPStructTree.Structure1Description := Rec.Description;
+                   GrCGPStructTree.Description := Rec.Description;
+                   GrCGPStructTree.Description2 := Rec.Description2;
+                   GrCGPStructTree.CompGoalPotType := Rec.CompGoalPotType;
+                   GrCGPStructTree.INSERT;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotStructElement = GrUserLineTM.PageCompGoalPotStructElement::read) OR
+                      (GrUserLineTM.PageCompGoalPotStructElement = GrUserLineTM.PageCompGoalPotStructElement::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               GrSetupTM.GET('1');
+               IF GrSetupTM.CompGoalPotNumStructureLevels = 1 THEN BEGIN
+                 GrCGPStructTree.RESET;
+                 GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo1,Rec.StructureNo);
+                 IF GrCGPStructTree.FIND('-') THEN BEGIN
+                   GrCGPStructTree.StructureNo1 := Rec.StructureNo;
+                   GrCGPStructTree.Structure1Description := Rec.Description;
+                   GrCGPStructTree.Description := Rec.Description;
+                   GrCGPStructTree.Description2 := Rec.Description2;
+                   GrCGPStructTree.CompGoalPotType := Rec.CompGoalPotType;
+                   GrCGPStructTree.MODIFY;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnDelete=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotStructElement = GrUserLineTM.PageCompGoalPotStructElement::read) OR
+                      (GrUserLineTM.PageCompGoalPotStructElement = GrUserLineTM.PageCompGoalPotStructElement::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               GrSetupTM.GET('1');
+               IF GrSetupTM.CompGoalPotNumStructureLevels = 1 THEN BEGIN
+                 GrCGPStructTree.RESET;
+                 GrCGPStructTree.SETRANGE(GrCGPStructTree.StructureNo1,Rec.StructureNo);
+                 IF GrCGPStructTree.FIND('-') THEN BEGIN
+                   GrCGPStructTree.DELETE;
+                 END;
+               END;
+
+               GrCGPGroupLine.RESET;
+               IF GrCGPGroupLine.FIND('-') THEN BEGIN
+                 REPEAT
+                   IF (GrCGPGroupLine.StructureNo1 = Rec.StructureNo) AND
+                      (GrCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPGroupLine.TABLECAPTION,
+                       GrCGPGroupLine.StructureNo1,GrCGPGroupLine.StructureNo2,GrCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrCGPGroupLine.StructureNo2 = Rec.StructureNo) AND
+                      (GrCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPGroupLine.TABLECAPTION,
+                       GrCGPGroupLine.StructureNo1,GrCGPGroupLine.StructureNo2,GrCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrCGPGroupLine.StructureNo3 = Rec.StructureNo) AND
+                      (GrCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPGroupLine.TABLECAPTION,
+                       GrCGPGroupLine.StructureNo1,GrCGPGroupLine.StructureNo2,GrCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrCGPGroupLine.StructureNo4 = Rec.StructureNo) AND
+                      (GrCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPGroupLine.TABLECAPTION,
+                       GrCGPGroupLine.StructureNo1,GrCGPGroupLine.StructureNo2,GrCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrCGPGroupLine.StructureNo5 = Rec.StructureNo) AND
+                      (GrCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPGroupLine.TABLECAPTION,
+                       GrCGPGroupLine.StructureNo1,GrCGPGroupLine.StructureNo2,GrCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrCGPGroupLine.StructureNo6 = Rec.StructureNo) AND
+                      (GrCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPGroupLine.TABLECAPTION,
+                       GrCGPGroupLine.StructureNo1,GrCGPGroupLine.StructureNo2,GrCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrCGPGroupLine.StructureNo7 = Rec.StructureNo) AND
+                      (GrCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPGroupLine.TABLECAPTION,
+                       GrCGPGroupLine.StructureNo1,GrCGPGroupLine.StructureNo2,GrCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrCGPGroupLine.StructureNo8 = Rec.StructureNo) AND
+                      (GrCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPGroupLine.TABLECAPTION,
+                       GrCGPGroupLine.StructureNo1,GrCGPGroupLine.StructureNo2,GrCGPGroupLine.StructureNo3);
+                   END;
+                 UNTIL GrCGPGroupLine.NEXT = 0;
+               END;
+
+               GrCGPStructTree.RESET;
+               IF GrCGPStructTree.FIND('-') THEN BEGIN
+                 REPEAT
+                   IF (GrCGPStructTree.StructureNo1 = Rec.StructureNo) AND
+                      (GrCGPStructTree.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPStructTree.TABLECAPTION,
+                       GrCGPStructTree.StructureNo1,GrCGPStructTree.StructureNo2,GrCGPStructTree.StructureNo3);
+                   END;
+                   IF (GrCGPStructTree.StructureNo2 = Rec.StructureNo) AND
+                      (GrCGPStructTree.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPStructTree.TABLECAPTION,
+                       GrCGPStructTree.StructureNo1,GrCGPStructTree.StructureNo2,GrCGPStructTree.StructureNo3);
+                   END;
+                   IF (GrCGPStructTree.StructureNo3 = Rec.StructureNo) AND
+                      (GrCGPStructTree.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPStructTree.TABLECAPTION,
+                       GrCGPStructTree.StructureNo1,GrCGPStructTree.StructureNo2,GrCGPStructTree.StructureNo3);
+                   END;
+                   IF (GrCGPStructTree.StructureNo4 = Rec.StructureNo) AND
+                      (GrCGPStructTree.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPStructTree.TABLECAPTION,
+                       GrCGPStructTree.StructureNo1,GrCGPStructTree.StructureNo2,GrCGPStructTree.StructureNo3);
+                   END;
+                   IF (GrCGPStructTree.StructureNo5 = Rec.StructureNo) AND
+                      (GrCGPStructTree.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPStructTree.TABLECAPTION,
+                       GrCGPStructTree.StructureNo1,GrCGPStructTree.StructureNo2,GrCGPStructTree.StructureNo3);
+                   END;
+                   IF (GrCGPStructTree.StructureNo6 = Rec.StructureNo) AND
+                      (GrCGPStructTree.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPStructTree.TABLECAPTION,
+                       GrCGPStructTree.StructureNo1,GrCGPStructTree.StructureNo2,GrCGPStructTree.StructureNo3);
+                   END;
+                   IF (GrCGPStructTree.StructureNo7 = Rec.StructureNo) AND
+                      (GrCGPStructTree.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPStructTree.TABLECAPTION,
+                       GrCGPStructTree.StructureNo1,GrCGPStructTree.StructureNo2,GrCGPStructTree.StructureNo3);
+                   END;
+                   IF (GrCGPStructTree.StructureNo8 = Rec.StructureNo) AND
+                      (GrCGPStructTree.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPStructTree.TABLECAPTION,
+                       GrCGPStructTree.StructureNo1,GrCGPStructTree.StructureNo2,GrCGPStructTree.StructureNo3);
+                   END;
+                 UNTIL GrCGPStructTree.NEXT = 0;
+               END;
+
+               GrCGPAssTemp.RESET;
+               IF GrCGPAssTemp.FIND('-') THEN BEGIN
+                 REPEAT
+                   IF (GrCGPAssTemp.StructureNo1 = Rec.StructureNo) AND
+                      (GrCGPAssTemp.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPAssTemp.TABLECAPTION,
+                       GrCGPAssTemp.StructureNo1,GrCGPAssTemp.StructureNo2,GrCGPAssTemp.StructureNo3);
+                   END;
+                   IF (GrCGPAssTemp.StructureNo2 = Rec.StructureNo) AND
+                      (GrCGPAssTemp.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPAssTemp.TABLECAPTION,
+                       GrCGPAssTemp.StructureNo1,GrCGPAssTemp.StructureNo2,GrCGPAssTemp.StructureNo3);
+                   END;
+                   IF (GrCGPAssTemp.StructureNo3 = Rec.StructureNo) AND
+                      (GrCGPAssTemp.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPAssTemp.TABLECAPTION,
+                       GrCGPAssTemp.StructureNo1,GrCGPAssTemp.StructureNo2,GrCGPAssTemp.StructureNo3);
+                   END;
+                   IF (GrCGPAssTemp.StructureNo4 = Rec.StructureNo) AND
+                      (GrCGPAssTemp.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPAssTemp.TABLECAPTION,
+                       GrCGPAssTemp.StructureNo1,GrCGPAssTemp.StructureNo2,GrCGPAssTemp.StructureNo3);
+                   END;
+                   IF (GrCGPAssTemp.StructureNo5 = Rec.StructureNo) AND
+                      (GrCGPAssTemp.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPAssTemp.TABLECAPTION,
+                       GrCGPAssTemp.StructureNo1,GrCGPAssTemp.StructureNo2,GrCGPAssTemp.StructureNo3);
+                   END;
+                   IF (GrCGPAssTemp.StructureNo6 = Rec.StructureNo) AND
+                      (GrCGPAssTemp.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPAssTemp.TABLECAPTION,
+                       GrCGPAssTemp.StructureNo1,GrCGPAssTemp.StructureNo2,GrCGPAssTemp.StructureNo3);
+                   END;
+                   IF (GrCGPAssTemp.StructureNo7 = Rec.StructureNo) AND
+                      (GrCGPAssTemp.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPAssTemp.TABLECAPTION,
+                       GrCGPAssTemp.StructureNo1,GrCGPAssTemp.StructureNo2,GrCGPAssTemp.StructureNo3);
+                   END;
+                   IF (GrCGPAssTemp.StructureNo8 = Rec.StructureNo) AND
+                      (GrCGPAssTemp.CompGoalPotType = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrCGPAssTemp.TABLECAPTION,
+                       GrCGPAssTemp.StructureNo1,GrCGPAssTemp.StructureNo2,GrCGPAssTemp.StructureNo3);
+                   END;
+                 UNTIL GrCGPAssTemp.NEXT = 0;
+               END;
+
+               GrJobCGPGroupLine.RESET;
+               IF GrJobCGPGroupLine.FIND('-') THEN BEGIN
+                 REPEAT
+                   IF (GrJobCGPGroupLine.StructureNo1 = Rec.StructureNo) AND
+                      (GrJobCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrJobCGPGroupLine.TABLECAPTION,
+                       GrJobCGPGroupLine.StructureNo1,GrJobCGPGroupLine.StructureNo2,GrJobCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrJobCGPGroupLine.StructureNo2 = Rec.StructureNo) AND
+                      (GrJobCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrJobCGPGroupLine.TABLECAPTION,
+                       GrJobCGPGroupLine.StructureNo1,GrJobCGPGroupLine.StructureNo2,GrJobCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrJobCGPGroupLine.StructureNo3 = Rec.StructureNo) AND
+                      (GrJobCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrJobCGPGroupLine.TABLECAPTION,
+                       GrJobCGPGroupLine.StructureNo1,GrJobCGPGroupLine.StructureNo2,GrJobCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrJobCGPGroupLine.StructureNo4 = Rec.StructureNo) AND
+                      (GrJobCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrJobCGPGroupLine.TABLECAPTION,
+                       GrJobCGPGroupLine.StructureNo1,GrJobCGPGroupLine.StructureNo2,GrJobCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrJobCGPGroupLine.StructureNo5 = Rec.StructureNo) AND
+                      (GrJobCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrJobCGPGroupLine.TABLECAPTION,
+                       GrJobCGPGroupLine.StructureNo1,GrJobCGPGroupLine.StructureNo2,GrJobCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrJobCGPGroupLine.StructureNo6 = Rec.StructureNo) AND
+                      (GrJobCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrJobCGPGroupLine.TABLECAPTION,
+                       GrJobCGPGroupLine.StructureNo1,GrJobCGPGroupLine.StructureNo2,GrJobCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrJobCGPGroupLine.StructureNo7 = Rec.StructureNo) AND
+                      (GrJobCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrJobCGPGroupLine.TABLECAPTION,
+                       GrJobCGPGroupLine.StructureNo1,GrJobCGPGroupLine.StructureNo2,GrJobCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrJobCGPGroupLine.StructureNo8 = Rec.StructureNo) AND
+                      (GrJobCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrJobCGPGroupLine.TABLECAPTION,
+                       GrJobCGPGroupLine.StructureNo1,GrJobCGPGroupLine.StructureNo2,GrJobCGPGroupLine.StructureNo3);
+                   END;
+                 UNTIL GrJobCGPGroupLine.NEXT = 0;
+               END;
+
+               GrEmplCGPGroupLine.RESET;
+               IF GrEmplCGPGroupLine.FIND('-') THEN BEGIN
+                 REPEAT
+                   IF (GrEmplCGPGroupLine.StructureNo1 = Rec.StructureNo) AND
+                      (GrEmplCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrEmplCGPGroupLine.TABLECAPTION,
+                       GrEmplCGPGroupLine.StructureNo1,GrEmplCGPGroupLine.StructureNo2,GrEmplCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrEmplCGPGroupLine.StructureNo2 = Rec.StructureNo) AND
+                      (GrEmplCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrEmplCGPGroupLine.TABLECAPTION,
+                       GrEmplCGPGroupLine.StructureNo1,GrEmplCGPGroupLine.StructureNo2,GrEmplCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrEmplCGPGroupLine.StructureNo3 = Rec.StructureNo) AND
+                      (GrEmplCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrEmplCGPGroupLine.TABLECAPTION,
+                       GrEmplCGPGroupLine.StructureNo1,GrEmplCGPGroupLine.StructureNo2,GrEmplCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrEmplCGPGroupLine.StructureNo4 = Rec.StructureNo) AND
+                      (GrEmplCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrEmplCGPGroupLine.TABLECAPTION,
+                       GrEmplCGPGroupLine.StructureNo1,GrEmplCGPGroupLine.StructureNo2,GrEmplCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrEmplCGPGroupLine.StructureNo5 = Rec.StructureNo) AND
+                      (GrEmplCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrEmplCGPGroupLine.TABLECAPTION,
+                       GrEmplCGPGroupLine.StructureNo1,GrEmplCGPGroupLine.StructureNo2,GrEmplCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrEmplCGPGroupLine.StructureNo6 = Rec.StructureNo) AND
+                      (GrEmplCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrEmplCGPGroupLine.TABLECAPTION,
+                       GrEmplCGPGroupLine.StructureNo1,GrEmplCGPGroupLine.StructureNo2,GrEmplCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrEmplCGPGroupLine.StructureNo7 = Rec.StructureNo) AND
+                      (GrEmplCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrEmplCGPGroupLine.TABLECAPTION,
+                       GrEmplCGPGroupLine.StructureNo1,GrEmplCGPGroupLine.StructureNo2,GrEmplCGPGroupLine.StructureNo3);
+                   END;
+                   IF (GrEmplCGPGroupLine.StructureNo8 = Rec.StructureNo) AND
+                      (GrEmplCGPGroupLine.Type = Rec.CompGoalPotType) THEN BEGIN
+                     ERROR(TgError001,GrEmplCGPGroupLine.TABLECAPTION,
+                       GrEmplCGPGroupLine.StructureNo1,GrEmplCGPGroupLine.StructureNo2,GrEmplCGPGroupLine.StructureNo3);
+                   END;
+                 UNTIL GrEmplCGPGroupLine.NEXT = 0;
+               END;
+             END;
+
+    OnRename=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotStructElement = GrUserLineTM.PageCompGoalPotStructElement::read) OR
+                      (GrUserLineTM.PageCompGoalPotStructElement = GrUserLineTM.PageCompGoalPotStructElement::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Kompetenz/Ziel/Potenzial Struktur-Element;
+               ENU=Competence/Goal/Potential Structure-Element];
+    Description=GrCGPStructElem;
+  }
+  FIELDS
+  {
+    { 1   ;   ;StructureNo         ;Code20        ;CaptionML=[DEU=Struktur Nr.;
+                                                              ENU=StructureNo];
+                                                   NotBlank=Yes }
+    { 2   ;   ;StructureType       ;Option        ;CaptionML=[DEU=Struktur Art;
+                                                              ENU=StructureType];
+                                                   OptionCaptionML=[DEU=" ,1. Struktur-Element,2. Struktur-Element,3. Struktur-Element,4. Struktur-Element,5. Struktur-Element,6. Struktur-Element,7. Struktur-Element,8. Struktur-Element";
+                                                                    ENU=" ,1. Structure-Element,2. Structure-Element,3. Structure-Element,4. Structure-Element,5. Structure-Element,6. Structure-Element,7. Structure-Element,8. Structure-Element"];
+                                                   OptionString=[ ,1. Structure-Element,2. Structure-Element,3. Structure-Element,4. Structure-Element,5. Structure-Element,6. Structure-Element,7. Structure-Element,8. Structure-Element] }
+    { 3   ;   ;CompGoalPotType     ;Option        ;CaptionML=[DEU=Kompetenz/Ziel/Potenzial Art;
+                                                              ENU=CompGoalPotType];
+                                                   OptionCaptionML=[DEU=" ,Kompetenz,Ziel,Potenzial";
+                                                                    ENU=" ,Competence,Goal,Potential"];
+                                                   OptionString=[ ,Competence,Goal,Potential] }
+    { 5000;   ;CompetenceType      ;Option        ;CaptionML=[DEU=Kompetenz Art;
+                                                              ENU=CompetenceType];
+                                                   OptionCaptionML=[DEU=" ,Fachkompetenz,Methodenkompetenz,Sozialkompetenz,Persînliche Kompetenz,FÅhrungskompetenz";
+                                                                    ENU=" ,Professional Competence,Method Competence,Social Competence,Personal Competence,Leadership Competence"];
+                                                   OptionString=[ ,Professional Competence,Method Competence,Social Competence,Personal Competence,Leadership Competence] }
+    { 5010;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5020;   ;Description2        ;Text30        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description2] }
+    { 5030;   ;RequirementProfileDescription;Text250;
+                                                   CaptionML=[DEU=Anforderungsprofil Beschreibung;
+                                                              ENU=RequirementProfileDescription] }
+    { 6200;   ;Points              ;Integer       ;CaptionML=[DEU=Punkte;
+                                                              ENU=Points] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte énderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;StructureType,StructureNo,CompGoalPotType;
+                                                   Clustered=Yes }
+    {    ;StructureNo,StructureType,CompGoalPotType }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      TgError001@1113500001 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit den ZugriffsschlÅsseln %2,%3,%4 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with the keys %2 and %3 and thus cannot be deleted.';
+      GrUserLineTM@1000000003 : Record 5056261;
+      GrCGPGroupLine@1000000000 : Record 5056274;
+      GrCGPStructTree@1113500000 : Record 5056402;
+      GrCGPAssTemp@1113500002 : Record 5056403;
+      GrJobCGPGroupLine@1000000001 : Record 5056423;
+      GrEmplCGPGroupLine@1000000002 : Record 5056432;
+      TgError999@1000000004 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+      GrSetupTM@1000000005 : Record 5056275;
+
+    BEGIN
+    END.
+  }
+}
+

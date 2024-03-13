@@ -1,0 +1,141 @@
+OBJECT Page 50007 aWF Puchase Comments FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    SourceTable=Table5128012;
+    PageType=ListPart;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 Loadrec(gPurchHeader);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 60000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 60001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 60002;2  ;Field     ;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 60003;2  ;Field     ;
+                SourceExpr="Workflow Code";
+                ImplicitType=Code20 }
+
+    { 60004;2  ;Field     ;
+                SourceExpr=Text;
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+    VAR
+      gPurchHeader@60000 : Record 38;
+      Text001@60001 : TextConst 'DEU=Es konnten keine Bemerkungen zu offenen Workflow-Aufgaben gefunden werden.;ENU=No Comments found for open Workflow To-Do''s.';
+      NoteText@60002 : Text[250];
+
+    PROCEDURE Loadrec@60000(pPurchHeader@60002 : Record 38);
+    VAR
+      AssignedtoRecordIDRelation@60001 : Record 5128056;
+      Workflow@60000 : Record 5128007;
+      FilterString@60003 : Text[80];
+      TableIDLoc@60004 : Integer;
+      EntryNoLoc@60005 : Integer;
+      RecRefLoc@60006 : RecordRef;
+      aWFTodo@60008 : Record 5128078;
+      lRecordLink@60007 : Record 2000000068;
+      iStream@60009 : InStream;
+      iiNextLineNo@60010 : Integer;
+    BEGIN
+      DELETEALL;
+      TableIDLoc := 0;
+      EntryNoLoc := 0;
+      RecRefLoc.GETTABLE(pPurchHeader);
+      IF AssignedtoRecordIDRelation.GET(RecRefLoc.NUMBER, RecRefLoc.RECORDID) THEN BEGIN
+        TableIDLoc := AssignedtoRecordIDRelation."Table ID";
+        EntryNoLoc := AssignedtoRecordIDRelation."Entry No.";
+      END;
+      RecRefLoc.CLOSE;
+      IF (EntryNoLoc <> 0) THEN BEGIN
+        AssignedtoRecordIDRelation.RESET;
+        AssignedtoRecordIDRelation.SETCURRENTKEY("Table ID", "Entry No.");
+        AssignedtoRecordIDRelation.SETRANGE("Table ID",TableIDLoc);// RecordIDRelationTableNo);
+        AssignedtoRecordIDRelation.SETRANGE("Entry No.", EntryNoLoc);
+        IF AssignedtoRecordIDRelation.FINDFIRST THEN BEGIN
+          Workflow.RESET;
+          Workflow.SETCURRENTKEY("Reference Type No.", "Assigned To Entry No.");
+          Workflow.SETRANGE("Reference Type No.", AssignedtoRecordIDRelation."Table ID");
+          Workflow.SETRANGE("Assigned To Entry No.", AssignedtoRecordIDRelation."Entry No.");
+          //Workflow.SETRANGE(Open,TRUE);
+          IF Workflow.FINDSET THEN REPEAT
+            //IF TodoGroup.GET(Workflow."Main To-do Group") THEN
+            //  MESSAGE('%1',Workflow."Main To-Do Group");
+            aWFTodo.SETRANGE("Workflow Code",Workflow.Code);
+            aWFTodo.SETRANGE(Open,TRUE);
+            IF aWFTodo.FINDSET THEN REPEAT
+              IF FilterString = '' THEN
+               FilterString := aWFTodo."No."
+              ELSE
+                IF STRLEN(FilterString + STRSUBSTNO('|%1',aWFTodo."No.")) <= 80 THEN  //001
+                  FilterString += STRSUBSTNO('|%1',aWFTodo."No.");
+              RecRefLoc.GETTABLE(aWFTodo);
+              lRecordLink.SETRANGE(lRecordLink."Record ID",RecRefLoc.RECORDID);
+              IF lRecordLink.FINDSET THEN REPEAT
+                lRecordLink.CALCFIELDS(Note);
+                lRecordLink.Note.CREATEINSTREAM(iStream);
+                WHILE NOT iStream.EOS DO BEGIN
+                  iStream.READ(NoteText,80);
+                  //MESSAGE('%1',NoteText);
+                  INIT;
+                  "Line No." := iiNextLineNo;
+                  Date := DT2DATE(lRecordLink.Created);
+                  Text := NoteText;
+                  "Workflow Code" := aWFTodo."No.";
+                  INSERT;
+                  iiNextLineNo += 10000;
+                END;
+              UNTIL lRecordLink.NEXT = 0;
+            UNTIL (aWFTodo.NEXT = 0) OR (STRLEN(FilterString) > 240);
+          UNTIL Workflow.NEXT = 0;
+        END;
+      END;
+      {
+      IF FilterString <> '' THEN BEGIN
+        SETRANGE("Reference Type No.",TableIDLoc);
+        SETFILTER(Code,FilterString);
+      END ELSE
+        ERROR(Text001);
+      }
+    END;
+
+    PROCEDURE SetPurchHeader@60001(pPurchHeader@60000 : Record 38);
+    BEGIN
+      gPurchHeader := pPurchHeader;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 HIS019  2019-11-05  DAKO    100046326    created
+      001 HIS035  2019-12-05  DAKO                 Prevent Field Overflow
+    }
+    END.
+  }
+}
+

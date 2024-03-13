@@ -1,0 +1,1192 @@
+OBJECT Page 29 Vendor Ledger Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.23;
+    Time=11:05:30;
+    Version List=NAVW114.23,OPP365.17.00,INS,MP,AZ3.60,HIS14.00,KVS14.24;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 25=m;
+    CaptionML=[DEU=Kreditorenposten;
+               ENU=Vendor Ledger Entries];
+    ApplicationArea=#Basic,#Suite;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table25;
+    SourceTableView=SORTING(Entry No.)
+                    ORDER(Descending);
+    DataCaptionFields=Vendor No.;
+    PageType=List;
+    UsageCategory=History;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Zeile,Posten;
+                                ENU=New,Process,Report,Line,Entry];
+    OnInit=BEGIN
+             AmountVisible := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 SetControlVisibility;
+                 IF (GETFILTERS <> '') AND NOT FIND THEN
+                   IF FINDFIRST THEN;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       StyleTxt := SetStyle;
+                     END;
+
+    OnModifyRecord=BEGIN
+                     CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",Rec);
+                     EXIT(FALSE);
+                   END;
+
+    OnAfterGetCurrRecord=VAR
+                           IncomingDocument@1000 : Record 130;
+                         BEGIN
+                           HasIncomingDocument := IncomingDocument.PostedDocExists("Document No.","Posting Date");
+                           CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
+                           HasDocumentAttachment := HasPostedDocAttachment;
+                           CurrPage.VendorNotesSub.PAGE.SetVendor("Vendor No.");
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 53      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry];
+                      Image=Entry }
+      { 72      ;2   ;Action    ;
+                      Name=AppliedEntries;
+                      CaptionML=[DEU=&Ausgeglichene Posten;
+                                 ENU=Applied E&ntries];
+                      ToolTipML=[DEU=Zeigt die Posten an, die auf diesen Datensatz angewendet wurden.;
+                                 ENU=View the ledger entries that have been applied to this record.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 62;
+                      RunPageOnRec=Yes;
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Category5;
+                      Scope=Repeater }
+      { 55      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen kînnen, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category5;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 29      ;2   ;Action    ;
+                      Name=SetDimensionFilter;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Dimensionsfilter festlegen;
+                                 ENU=Set Dimension Filter];
+                      ToolTipML=[DEU=Grenzen Sie die Posten anhand des angegebenen Dimensionsfilters ein. Hinweis: Wenn Sie eine gro·e Zahl von Dimensionskombinationen verwenden, funktioniert diese Funktion mîglicherweise nicht und kann zu einer Meldung fÅhren, dass der SQL Server nur bis zu 2100 Parameter unterstÅtzt.;
+                                 ENU=Limit the entries according to the dimension filters that you specify. NOTE: If you use a high number of dimension combinations, this function may not work and can result in a message that the SQL server only supports a maximum of 2100 parameters.];
+                      ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      Image=Filter;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
+                               END;
+                                }
+      { 54      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Det&aillierte Kreditorenposten;
+                                 ENU=Detailed &Ledger Entries];
+                      ToolTipML=[DEU=Zeigen Sie eine Zusammenfassung aller gebuchten Posten und Korrekturen eines bestimmten Kreditorenpostens an.;
+                                 ENU=View a summary of the all posted entries and adjustments related to a specific vendor ledger entry];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 574;
+                      RunPageView=SORTING(Vendor Ledger Entry No.,Posting Date);
+                      RunPageLink=Vendor Ledger Entry No.=FIELD(Entry No.),
+                                  Vendor No.=FIELD(Vendor No.);
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Category5;
+                      Scope=Repeater }
+      { 67420   ;2   ;Separator  }
+      { 67421   ;2   ;Action    ;
+                      CaptionML=[DEU=Anzahlungsposten;
+                                 ENU=Adv. Ledger Entries];
+                      ApplicationArea=#KVSAZBase;
+                      RunObject=Page 67436;
+                      RunPageView=SORTING(Vendor No.,Posting Date,Currency Code);
+                      RunPageLink=Vendor No.=FIELD(Vendor No.),
+                                  Advance=CONST(Yes);
+                      Image=LedgerEntries }
+      { 5157802 ;2   ;Separator  }
+      { 5157810 ;2   ;Action    ;
+                      Name=OPP Installment;
+                      AccessByPermission=TableData 5483207=R;
+                      CaptionML=[DEU=Ratenzahlung;
+                                 ENU=Installment];
+                      ToolTipML=[DEU=ôffnet den Ratenzahlungsplan, um den Beleg in Raten aufzuteilen.;
+                                 ENU=Opens the installment plan to divide the document into installments.];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483211;
+                      RunPageView=SORTING(Source Table,Document Type,Document No.,Entry Entry No.,Due Date)
+                                  WHERE(Source Table=CONST(25));
+                      RunPageLink=Document Type=FIELD(Document Type),
+                                  Document No.=FIELD(Document No.),
+                                  Entry Entry No.=FIELD(Entry No.);
+                      Image=Allocate }
+      { 5157809 ;2   ;Action    ;
+                      Name=OPP ToggleShowInstEntries;
+                      AccessByPermission=TableData 5483207=R;
+                      CaptionML=[DEU=Alle Ratenzahlungsposten ein-/ausblenden;
+                                 ENU=Show/Don't Show All Installment Entries];
+                      ToolTipML=[DEU=Blenden Sie hier die Ratenzahlungsbelege ein oder aus.;
+                                 ENU=Hide or show the installment documents.];
+                      ApplicationArea=#All;
+                      Image=AddWatch }
+      { 5157805 ;2   ;Action    ;
+                      Name=OPP ReverseInstallment;
+                      AccessByPermission=TableData 5483207=R;
+                      CaptionML=[DEU=Ratenzahlung stornieren;
+                                 ENU=Reverse Installment];
+                      ToolTipML=[DEU=Stornieren Sie den ausgewÑhlten Ratenzahlungsbeleg.;
+                                 ENU=Reverse the selected installment entry.];
+                      ApplicationArea=#All;
+                      Image=ShowMatrix }
+      { 5157803 ;2   ;Action    ;
+                      Name=OPP ShowBankDoc;
+                      AccessByPermission=TableData 5157802=R;
+                      CaptionML=[DEU=Bankbeleg zeigen;
+                                 ENU=Bank Statement];
+                      ToolTipML=[DEU=Zeigen Sie alle verfÅgbaren Informationen des importierten Bankbelegs an, der mit diesem Eintrag verknÅpft ist.;
+                                 ENU=View all available information of the imported bank document which is linked to this entry.];
+                      ApplicationArea=#All;
+                      Image=BankAccountStatement }
+      { 5157804 ;2   ;Action    ;
+                      Name=OPP SinglePmtBankAccount;
+                      AccessByPermission=TableData 5157892=R;
+                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
+                                 ENU=Single Pmt. Bank Account];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten einer Einzelzahlung Bankverbindung.Wenn eine Einzelzahlung Bankverbindung mit einem offenen Posten verknÅpft ist, wird der Zahlungsvorschlag nicht die mit dem Debitor oder Kreditor verbundene Bankverbindung berÅcksichtigen, sondern die explizit fÅr diesen Beleg erfasste Bankverbindung. Dies gilt fÅr Zahlungen und fÅr Lastschriften.;
+                                 ENU=View or edit a single payment bank account.If a single payment is linked to an open entry, the payment proposal will not use the bank accounts linked to the customer or vendor but use this dedicated bank account no. for credit transfers resp. direct debits.];
+                      ApplicationArea=#All;
+                      Image=BankAccount }
+      { 5157808 ;2   ;Action    ;
+                      Name=OPP ReminderFinChargeEntries;
+                      AccessByPermission=TableData 5157814=R;
+                      CaptionML=[DEU=Mahnungs-/Zinsrechnungsposten;
+                                 ENU=Reminder/Fin. Charge Entries];
+                      ToolTipML=[DEU=Zeigen Sie die Mahnungen und Zinsrechnungsposten an, die Sie fÅr den Kreditor eingegeben haben.;
+                                 ENU=View the reminders and finance charge entries that you have entered for the vendor.];
+                      ApplicationArea=#All;
+                      RunObject=Page 444;
+                      RunPageView=SORTING(OPP Vendor Ledger Entry No.,Type);
+                      RunPageLink=OPP Vendor Ledger Entry No.=FIELD(Entry No.);
+                      Image=Reminder }
+      { 5157812 ;2   ;Action    ;
+                      Name=OPP MPDiscEntry;
+                      AccessByPermission=TableData 5483212=R;
+                      CaptionML=[DEU=Mehrstufiges Skonto;
+                                 ENU=Multiple Pmt. Discount];
+                      ToolTipML=[DEU=Anzeigen oder éndern der zu diesem Posten gehîrenden mehrstufigen Skontobedingungen wie Skontodatum 1 - 5 oder Skonto % 1 - 5.;
+                                 ENU=View or edit the conditions for the multiple pmt. discounts linked to this entry like pmt. discount date 1 - 5 and pmt. discount % 1  - 5.];
+                      ApplicationArea=#All;
+                      Image=Discount;
+                      OnAction=VAR
+                                 OPPMPDiscTools@5157802 : Codeunit 5483209;
+                               BEGIN
+                                 // gbedv MP -------------------------------------------------- BEGIN
+                                 OPPMPDiscTools.GetMPDiscEntryFromVendEntry(Rec);
+                                 // gbedv MP -------------------------------------------------- END
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 34      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 36      ;2   ;Action    ;
+                      Name=ActionApplyEntries;
+                      ShortCutKey=Shift+F11;
+                      CaptionML=[DEU=Posten ausgleichen;
+                                 ENU=Apply Entries];
+                      ToolTipML=[DEU=WÑhlt einen oder mehrere Posten aus, auf die dieser Datensatz angewendet werden soll, damit die entsprechenden gebuchten Belege als bezahlt oder erstattet abgeschlossen werden.;
+                                 ENU=Select one or more ledger entries that you want to apply this record to so that the related posted documents are closed as paid or refunded.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ApplyEntries;
+                      PromotedCategory=Process;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 VendLedgEntry@1001 : Record 25;
+                                 VendEntryApplyPostEntries@1000 : Codeunit 227;
+                               BEGIN
+                                 VendLedgEntry.COPY(Rec);
+                                 VendEntryApplyPostEntries.ApplyVendEntryFormEntry(VendLedgEntry);
+                                 VendLedgEntry.GET(VendLedgEntry."Entry No.");
+                                 Rec := VendLedgEntry;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 67      ;2   ;Action    ;
+                      Name=UnapplyEntries;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Ausgleich aufheben;
+                                 ENU=Unapply Entries];
+                      ToolTipML=[DEU=Hebt die Auswahl eines oder mehrerer Posten auf, auf die dieser Datensatz nicht angewendet werden soll.;
+                                 ENU=Unselect one or more ledger entries that you want to unapply this record.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=UnApply;
+                      PromotedCategory=Process;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 VendEntryApplyPostedEntries@1000 : Codeunit 227;
+                               BEGIN
+                                 VendEntryApplyPostedEntries.UnApplyVendLedgEntry("Entry No.");
+                               END;
+                                }
+      { 69      ;2   ;Action    ;
+                      Name=ReverseTransaction;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Transaktion stornieren;
+                                 ENU=Reverse Transaction];
+                      ToolTipML=[DEU=Stornieren Sie einen fehlerhaften Kreditorenposten.;
+                                 ENU=Reverse an erroneous vendor ledger entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ReverseRegister;
+                      PromotedCategory=Process;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 ReversalEntry@1000 : Record 179;
+                               BEGIN
+                                 CLEAR(ReversalEntry);
+                                 IF Reversed THEN
+                                   ReversalEntry.AlreadyReversedEntry(TABLECAPTION,"Entry No.");
+                                 IF "Journal Batch Name" = '' THEN
+                                   ReversalEntry.TestFieldError;
+                                 TESTFIELD("Transaction No.");
+                                 ReversalEntry.ReverseTransaction("Transaction No.");
+                               END;
+                                }
+      { 17      ;2   ;ActionGroup;
+                      Name=IncomingDocument;
+                      CaptionML=[DEU=Eingehender Beleg;
+                                 ENU=Incoming Document];
+                      ActionContainerType=NewDocumentItems;
+                      Image=Documents }
+      { 19      ;3   ;Action    ;
+                      Name=IncomingDocCard;
+                      CaptionML=[DEU=Eingehenden Beleg anzeigen;
+                                 ENU=View Incoming Document];
+                      ToolTipML=[DEU=Zeigt eingehende BelegdatensÑtze und DateianhÑnge an, die fÅr den Posten oder Beleg vorhanden sind.;
+                                 ENU=View any incoming document records and file attachments that exist for the entry or document.];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=HasIncomingDocument;
+                      Image=ViewOrder;
+                      OnAction=VAR
+                                 IncomingDocument@1000 : Record 130;
+                               BEGIN
+                                 IncomingDocument.ShowCard("Document No.","Posting Date");
+                               END;
+                                }
+      { 11      ;3   ;Action    ;
+                      Name=SelectIncomingDoc;
+                      AccessByPermission=TableData 130=R;
+                      CaptionML=[DEU=Eingehenden Beleg auswÑhlen;
+                                 ENU=Select Incoming Document];
+                      ToolTipML=[DEU=Dient zum AuswÑhlen eines eingehenden Belegdatensatzes und eines Dateianhangs, die mit dem Posten oder Beleg verknÅpft werden sollen.;
+                                 ENU=Select an incoming document record and file attachment that you want to link to the entry or document.];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=NOT HasIncomingDocument;
+                      Image=SelectLineToApply;
+                      OnAction=VAR
+                                 IncomingDocument@1000 : Record 130;
+                               BEGIN
+                                 IncomingDocument.SelectIncomingDocumentForPostedDocument("Document No.","Posting Date",RECORDID);
+                               END;
+                                }
+      { 15      ;3   ;Action    ;
+                      Name=IncomingDocAttachFile;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Eingehenden Beleg aus Datei erstellen;
+                                 ENU=Create Incoming Document from File];
+                      ToolTipML=[DEU=Erstellt einen eingehenden Belegdatensatz durch Auswahl einer anzuhÑngenden Datei und verknÅpft den eingehenden Belegdatensatz anschlie·end mit dem Posten oder Beleg.;
+                                 ENU=Create an incoming document record by selecting a file to attach, and then link the incoming document record to the entry or document.];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=NOT HasIncomingDocument;
+                      Image=Attach;
+                      OnAction=VAR
+                                 IncomingDocumentAttachment@1000 : Record 133;
+                               BEGIN
+                                 IncomingDocumentAttachment.NewAttachmentFromPostedDocument("Document No.","Posting Date");
+                               END;
+                                }
+      { 37      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigieren;
+                                 ENU=&Navigate];
+                      ToolTipML=[DEU=Alle Posten und Belege suchen, die fÅr die Belegnummer und das Buchungsdatum im ausgewÑhlten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Category5;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+      { 13      ;1   ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Beleg anzeigen;
+                                 ENU=Show Document];
+                      ToolTipML=[DEU=Zeigt Details der gebuchten Zahlung, Rechnung oder Gutschrift an.;
+                                 ENU=Show details for the posted payment, invoice, or credit memo.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Document;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ShowDoc
+                               END;
+                                }
+      { 31      ;1   ;Action    ;
+                      Name=ShowDocumentAttachment;
+                      CaptionML=[DEU=Beleganhang anzeigen;
+                                 ENU=Show Document Attachment];
+                      ToolTipML=[DEU=Zeigt Dokumente oder Bilder an, die an die gebuchte Rechnung oder die Gutschrift angehÑngt sind.;
+                                 ENU=View documents or images that are attached to the posted invoice or credit memo.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=HasDocumentAttachment;
+                      PromotedIsBig=Yes;
+                      Image=Attach;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ShowPostedDocAttachment;
+                               END;
+                                }
+      { 27      ;1   ;Action    ;
+                      Name=Create Payment;
+                      CaptionML=[DEU=Zahlung erstellen;
+                                 ENU=Create Payment];
+                      ToolTipML=[DEU=Ein Zahlungs-Buch.-Blatt auf Grundlage der ausgewÑhlten Rechnungen erstellen.;
+                                 ENU=Create a payment journal based on the selected invoices.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SuggestVendorPayments;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 VendorLedgerEntry@1000 : Record 25;
+                                 GenJournalBatch@1001 : Record 232;
+                                 GenJnlManagement@1005 : Codeunit 230;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(VendorLedgerEntry);
+                                 IF CreatePayment.RUNMODAL = ACTION::OK THEN BEGIN
+                                   CreatePayment.MakeGenJnlLines(VendorLedgerEntry);
+                                   GetBatchRecord(GenJournalBatch);
+                                   GenJnlManagement.TemplateSelectionFromBatch(GenJournalBatch);
+                                   CLEAR(CreatePayment);
+                                 END ELSE
+                                   CLEAR(CreatePayment);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt das Buchungsdatum des Kreditorenpostens an.;
+                           ENU=Specifies the vendor entry's posting date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Posting Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegart an, zu der der Kreditorenposten gehîrt.;
+                           ENU=Specifies the document type that the vendor entry belongs to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document Type";
+                Editable=FALSE;
+                StyleExpr=StyleTxt;
+                ImplicitType=Option }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt die Belegnummer des Kreditorenpostens an.;
+                           ENU=Specifies the vendor entry's document number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document No.";
+                Editable=FALSE;
+                StyleExpr=StyleTxt;
+                ImplicitType=Code20 }
+
+    { 51  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Belegnummer an, die sich auf das vom Debitor bzw. Kreditor verwendete Nummerierungssystem bezieht.;
+                           ENU=Specifies a document number that refers to the customer's or vendor's numbering system.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="External Document No.";
+                Editable=FALSE;
+                ImplicitType=Code35 }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditorkontos an, mit der der Posten verknÅpft ist.;
+                           ENU=Specifies the number of the vendor account that the entry is linked to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 32  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor Name";
+                Visible=VendNameVisible;
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die in die Zahlungsdatei exportierte Meldung an, wenn Sie die Funktion "Zahlungen in Datei exportieren" im Fenster "Zahlungsausgangs Buch.-Blatt" verwenden.;
+                           ENU=Specifies the message exported to the payment file when you use the Export Payments to File function in the Payment Journal window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Message to Recipient";
+                Visible=FALSE;
+                ImplicitType=Text140 }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Kreditorenpostens an.;
+                           ENU=Specifies a description of the vendor entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description;
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 67422;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=Advance;
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 67423;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Advance Document Type";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 67424;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Adv. Source Type";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 67425;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Adv. Source No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code fÅr die globale Dimension an, die fÅr Analysezwecke mit dem Datensatz oder Posten verknÅpft ist. Zwei globale Dimensionen, in der Regel fÅr die wichtigsten AktivitÑten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfÅgbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Global Dimension 1 Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code fÅr die globale Dimension an, die fÅr Analysezwecke mit dem Datensatz oder Posten verknÅpft ist. Zwei globale Dimensionen, in der Regel fÅr die wichtigsten AktivitÑten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfÅgbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Global Dimension 2 Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 70  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Intercompanypartners an, zu dem die Transaktion gehîrt, wenn der Posten aus einer Intercompanytransaktion erstellt wurde.;
+                           ENU=Specifies the code of the intercompany partner that the transaction is related to if the entry was created from an intercompany transaction.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="IC Partner Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher EinkÑufer dem Kreditor zugewiesen ist.;
+                           ENU=Specifies which purchaser is assigned to the vendor.];
+                ApplicationArea=#Suite;
+                SourceExpr="Purchaser Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den WÑhrungscode fÅr den Betrag in der Zeile an.;
+                           ENU=Specifies the currency code for the amount on the line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 100 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie die Zahlung erfolgen soll, z.ˇB. per öberweisung, Bargeld oder Scheck.;
+                           ENU=Specifies how to make payment, such as with bank transfer, cash, or check.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Payment Method Code";
+                ImplicitType=Code10 }
+
+    { 110 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zahlung der Einkaufsrechnung an.;
+                           ENU=Specifies the payment of the purchase invoice.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Payment Reference";
+                ImplicitType=Code50 }
+
+    { 115 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Kreditor an, der die Einkaufsrechnung gesendet hat.;
+                           ENU=Specifies the vendor who sent the purchase invoice.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Creditor No.";
+                ImplicitType=Code20 }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des ursprÅnglichen Postens an.;
+                           ENU=Specifies the amount of the original entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Original Amount";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag (in MW) an, aus dem sich der Posten ursprÅnglich zusammensetzte.;
+                           ENU=Specifies the amount that the entry originally consisted of, in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Original Amt. (LCY)";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Postens an.;
+                           ENU=Specifies the amount of the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Amount;
+                Visible=AmountVisible;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Postens in MW an.;
+                           ENU=Specifies the amount of the entry in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amount (LCY)";
+                Visible=AmountVisible;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative BetrÑge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent debits.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Debit Amount";
+                Visible=DebitCreditVisible;
+                ImplicitType=Decimal }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt die Gesamtmenge der Posten an, die negative BetrÑge darstellen; wird in MandantenwÑhrung angezeigt.";
+                           ENU=Specifies the total of the ledger entries that represent debits, expressed in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Debit Amount (LCY)";
+                Visible=DebitCreditVisible;
+                ImplicitType=Decimal }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive BetrÑge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent credits.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Credit Amount";
+                Visible=DebitCreditVisible;
+                ImplicitType=Decimal }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt die Gesamtmenge der Posten an, die Guthaben darstellen; wird in MandantenwÑhrung angezeigt.";
+                           ENU=Specifies the total of the ledger entries that represent credits, expressed in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Credit Amount (LCY)";
+                Visible=DebitCreditVisible;
+                ImplicitType=Decimal }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Restbetrag an, der ausgeglichen werden muss, bevor der Posten selbst vollstÑndig ausgeglichen ist.;
+                           ENU=Specifies the amount that remains to be applied to before the entry is totally applied to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Remaining Amount";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 49  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Restbetrag an, der ausgeglichen werden muss, bevor der Posten selbst vollstÑndig ausgeglichen ist.;
+                           ENU=Specifies the amount that remains to be applied to before the entry is totally applied to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Remaining Amt. (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Kontos an, auf das ein Gegenposten gebucht wird, z. B. BANK fÅr ein Kassenkonto.;
+                           ENU=Specifies the type of account that a balancing entry is posted to, such as BANK for a cash account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bal. Account Type";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sach-, Debitor-, Kreditor- oder Bankkontos an, auf das der Gegenposten gebucht wird, z.ˇB. ein Kassenkonto fÅr BareinkÑufe.;
+                           ENU=Specifies the number of the general ledger, customer, vendor, or bank account that the balancing entry is posted to, such as a cash account for cash purchases.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bal. Account No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                CaptionML=[DEU=Gegenkonten;
+                           ENU=Balance Accounts];
+                SourceExpr=BalAcc(250,FALSE,FALSE,FALSE);
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das FÑlligkeitsdatum des Postens an.;
+                           ENU=Specifies the due date on the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Due Date";
+                StyleExpr=StyleTxt;
+                ImplicitType=Date }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Betrag in dem Posten gezahlt werden muss, damit ein Skonto gewÑhrt wird.;
+                           ENU=Specifies the date on which the amount in the entry must be paid for a payment discount to be granted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pmt. Discount Date";
+                ImplicitType=Date }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das letzte Datum an, an dem der Betrag im Posten gezahlt werden muss, damit die Skontotoleranz gewÑhrt wird.;
+                           ENU=Specifies the latest date the amount in the entry must be paid in order for payment discount tolerance to be granted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pmt. Disc. Tolerance Date";
+                ImplicitType=Date }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Skonto an, den Sie erhalten kînnen, sofern der Posten vor dem Skontodatum ausgeglichen wird.;
+                           ENU=Specifies the discount that you can obtain if the entry is applied to before the payment discount date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Original Pmt. Disc. Possible";
+                ImplicitType=Decimal }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den verbleibenden Restskonto an, der erhalten werden kann, wenn die Zahlung vor dem Skontodatum geleistet wird.;
+                           ENU=Specifies the remaining payment discount which can be received if the payment is made before the payment discount date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Remaining Pmt. Disc. Possible";
+                ImplicitType=Decimal }
+
+    { 64  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den maximal zulÑssigen Betrag an, um den der Posten von dem Betrag in der Rechnung oder Gutschrift abweichen darf.;
+                           ENU=Specifies the maximum tolerated amount the entry can differ from the amount on the invoice or credit memo.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Max. Payment Tolerance";
+                ImplicitType=Decimal }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der im Posten enthaltene Betrag vollstÑndig bezahlt wurde oder noch ein Restbetrag zum Ausgleich aussteht.;
+                           ENU=Specifies whether the amount on the entry has been fully paid or there is still a remaining amount that must be applied to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Open;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der zugehîrige Posten eine unbezahlte Rechnung darstellt, fÅr die entweder ein Zahlungsvorschlag, eine Mahnung oder eine Zinsrechnung vorhanden ist.;
+                           ENU=Specifies that the related entry represents an unpaid invoice for which either a payment suggestion, a reminder, or a finance charge memo exists.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="On Hold";
+                ImplicitType=Code3 }
+
+    { 5157807;2;Field     ;
+                AccessByPermission=TableData 5157892=R;
+                ToolTipML=[DEU=Gibt das Bankkonto an, das vom OPplus Zlg.-Export genutzt wird, um den Betrag zu Åbertragen.;
+                           ENU=Specifies the bank account that will be used from the OPplus Pmt.-Export module to transfer the amount.];
+                ApplicationArea=#All;
+                SourceExpr="Recipient Bank Account";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5157806;2;Field     ;
+                AccessByPermission=TableData 5157892=R;
+                ToolTipML=[DEU=In diesem Feld wird die Mandatsreferenz angezeigt, wenn sie beim Buchen mitgegeben wurde. Alternativ kann sie auch nachtrÑglich im Editiermodus im Posten nachgetragen werden.;
+                           ENU=The mandate reference is displayed in this field if it was specified while posting. Alternatively, it can also be subsequently entered in the entry in editing mode.];
+                ApplicationArea=#All;
+                SourceExpr="OPP Mandate ID";
+                Visible=FALSE;
+                ImplicitType=Code35 }
+
+    { 77  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im énderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User ID";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code50 }
+
+    { 79  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
+                ApplicationArea=#Suite;
+                SourceExpr="Source Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 81  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusÑtzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
+                ApplicationArea=#Suite;
+                SourceExpr="Reason Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Posten Teil einer Stornotransaktion war.;
+                           ENU=Specifies if the entry has been part of a reverse transaction.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Reversed;
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 74  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Korrekturpostens an, der den ursprÅnglichen Posten in der Stornotransaktion ersetzt hat.;
+                           ENU=Specifies the number of the correcting entry that replaced the original entry in the reverse transaction.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Reversed by Entry No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 76  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des ursprÅnglichen Postens an, der durch die Stornotransaktion rÅckgÑngig gemacht wurde.;
+                           ENU=Specifies the number of the original entry that was undone by the reverse transaction.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Reversed Entry No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Entry No.";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 290 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Posten durch den Export einer Zahlungs-Buch.-Blattzeile erstellt wurde.;
+                           ENU=Specifies that the entry was created as a result of exporting a payment journal line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Exported to Payment File";
+                Editable=TRUE;
+                OnValidate=VAR
+                             ConfirmManagement@1000 : Codeunit 27;
+                           BEGIN
+                             IF NOT ConfirmManagement.ConfirmProcess(ExportToPaymentFileConfirmTxt,TRUE) THEN
+                               ERROR('');
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt eine Referenz zu einer Kombination von Dimensionswerten an. Die Ist-Werte werden in der Tabelle "Dimensionssatzposten" gespeichert.;
+                           ENU=Specifies a reference to a combination of dimension values. The actual values are stored in the Dimension Set Entry table.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Dimension Set ID";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 33  ;2   ;Field     ;
+                Name=RecipientBankAcc;
+                ToolTipML=[DEU=Gibt das Bankkonto an, auf das der Betrag Åbertragen werden soll.;
+                           ENU=Specifies the bank account to transfer the amount to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Recipient Bank Account";
+                ImplicitType=Code20 }
+
+    { 5157811;2;Field     ;
+                AccessByPermission=TableData 5483207=R;
+                ToolTipML=[DEU=Dieses Feld wird intern genutzt.;
+                           ENU=This field is used internally.];
+                ApplicationArea=#All;
+                SourceExpr="OPP Installment Entry";
+                ImplicitType=Boolean }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="Document Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Vendor Posting Group";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="Purchase (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 50004;1  ;Part      ;
+                Name=VendorNotesSub;
+                PagePartID=Page50096;
+                Editable=FALSE;
+                PartType=Page;
+                ShowFilter=No;
+                UpdatePropagation=Both }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 3   ;1   ;Part      ;
+                Name=IncomingDocAttachFactBox;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page193;
+                PartType=Page;
+                ShowFilter=No }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Navigate@1000 : Page 344;
+      DimensionSetIDFilter@1003 : Page 481;
+      CreatePayment@1006 : Page 1190;
+      StyleTxt@1001 : Text;
+      HasIncomingDocument@1002 : Boolean;
+      HasDocumentAttachment@1007 : Boolean;
+      AmountVisible@1005 : Boolean;
+      DebitCreditVisible@1004 : Boolean;
+      VendNameVisible@1008 : Boolean;
+      ExportToPaymentFileConfirmTxt@1009 : TextConst 'DEU=Wenn Sie das Feld "Exportiert in Zahlungsdatei" bearbeiten, werden die ZahlungsvorschlÑge im Zahlungsausgangs Buch.-Blatt geÑndert. Bearbeiten Sie dieses Feld nur, wenn Sie einen Fehler korrigieren mÅssen.\Mîchten Sie fortfahren?;ENU=Editing the Exported to Payment File field will change the payment suggestions in the Payment Journal. Edit this field only if you must correct a mistake.\Do you want to continue?';
+      C_GL001@50002 : TextConst 'DEU=D:;ENU=C:';
+      C_GL002@50001 : TextConst 'DEU=K:;ENU=V:';
+      C_GL003@50000 : TextConst 'DEU=B:;ENU=B:';
+
+    LOCAL PROCEDURE SetControlVisibility@8();
+    VAR
+      GLSetup@1000 : Record 98;
+      PurchSetup@1001 : Record 312;
+    BEGIN
+      GLSetup.GET;
+      AmountVisible := NOT (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Debit/Credit Only");
+      DebitCreditVisible := NOT (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Amount Only");
+      PurchSetup.GET;
+      VendNameVisible := PurchSetup."Copy Vendor Name to Entries";
+    END;
+
+    LOCAL PROCEDURE GetBatchRecord@1(VAR GenJournalBatch@1002 : Record 232);
+    VAR
+      GenJournalTemplate@1001 : Record 80;
+      JournalTemplateName@1000 : Code[10];
+      JournalBatchName@1003 : Code[10];
+    BEGIN
+      JournalTemplateName := CreatePayment.GetTemplateName;
+      JournalBatchName := CreatePayment.GetBatchNumber;
+
+      GenJournalTemplate.GET(JournalTemplateName);
+      GenJournalBatch.GET(JournalTemplateName,JournalBatchName);
+    END;
+
+    PROCEDURE _GL_@71152();
+    BEGIN
+    END;
+
+    PROCEDURE BalAcc@71150(MaxLength@71153 : Integer;SubLedgerEntries@71154 : Boolean;OnlyRealBalAcc@71155 : Boolean;Print@71156 : Boolean) : Text[250];
+    VAR
+      TmpGLAcc@71157 : TEMPORARY Record 15;
+      TmpGLAcc2@71158 : TEMPORARY Record 15;
+      TmpCust@71159 : TEMPORARY Record 18;
+      TmpCust2@71160 : TEMPORARY Record 18;
+      TmpVend@71161 : TEMPORARY Record 23;
+      TmpVend2@71162 : TEMPORARY Record 23;
+      TempBankAcc@71163 : TEMPORARY Record 270;
+      TempBankAcc2@71164 : TEMPORARY Record 270;
+      GLEntry1@71165 : Record 17;
+      CustLedgEntry1@71166 : Record 21;
+      VendLedgEntry1@71167 : Record 25;
+      BankAccLedgEntry1@71168 : Record 271;
+      BalAccText@71169 : Text[250];
+      SumAmount@71170 : Decimal;
+    BEGIN
+      // Start gl01.sk
+      IF MaxLength < MAXSTRLEN("Vendor No.") THEN
+        MaxLength := MAXSTRLEN("Vendor No.");
+      IF MaxLength > MAXSTRLEN(BalAccText) THEN
+        MaxLength := MAXSTRLEN(BalAccText);
+
+      TmpGLAcc.RESET;
+      TmpGLAcc.DELETEALL;
+      TmpGLAcc2.RESET;
+      TmpGLAcc2.DELETEALL;
+      TmpCust.RESET;
+      TmpCust.DELETEALL;
+      TmpCust2.RESET;
+      TmpCust2.DELETEALL;
+      TmpVend.RESET;
+      TmpVend.DELETEALL;
+      TmpVend2.RESET;
+      TmpVend2.DELETEALL;
+      TempBankAcc.RESET;
+      TempBankAcc.DELETEALL;
+      TempBankAcc2.RESET;
+      TempBankAcc2.DELETEALL;
+
+      BalAccText := '';
+      SumAmount := 0;
+
+      GLEntry1.RESET;
+      GLEntry1.SETCURRENTKEY("Document No.","Posting Date");
+      GLEntry1.SETRANGE("Document No.","Document No.");
+      GLEntry1.SETRANGE("Posting Date","Posting Date");
+      IF GLEntry1.FIND('-') THEN
+        REPEAT
+          IF GLEntry1."Transaction No." = "Transaction No." THEN
+            SumAmount := SumAmount + GLEntry1.Amount;
+          IF (GLEntry1."G/L Account No." <> "Vendor No.") AND
+             (((GLEntry1.Amount * Amount) < 0) OR NOT(OnlyRealBalAcc)) THEN
+            BEGIN
+              IF SubLedgerEntries THEN
+                BEGIN
+                  IF CustLedgEntry1.GET(GLEntry1."Entry No.") THEN
+                    BEGIN
+                      IF NOT (CustLedgEntry1."Entry No." = "Entry No." ) THEN BEGIN
+                        IF GLEntry1."Transaction No." = "Transaction No." THEN
+                          BEGIN
+                            TmpCust2."No." := CustLedgEntry1."Customer No.";
+                            IF TmpCust2.INSERT THEN;
+                          END;
+                        TmpCust."No." := CustLedgEntry1."Customer No.";
+                        IF TmpCust.INSERT THEN;
+                      END;
+                    END
+                  ELSE
+                    IF VendLedgEntry1.GET(GLEntry1."Entry No.") THEN
+                      BEGIN
+                        IF NOT (VendLedgEntry1."Entry No." = "Entry No." ) THEN BEGIN
+                          IF GLEntry1."Transaction No." = "Transaction No." THEN
+                            BEGIN
+                              TmpVend2."No." := VendLedgEntry1."Vendor No.";
+                              IF TmpVend2.INSERT THEN;
+                            END;
+                          TmpVend."No." := VendLedgEntry1."Vendor No.";
+                          IF TmpVend.INSERT THEN;
+                        END;
+                      END
+                    ELSE
+                      IF BankAccLedgEntry1.GET(GLEntry1."Entry No.") THEN
+                        BEGIN
+                          IF GLEntry1."Transaction No." = "Transaction No." THEN
+                            BEGIN
+                              TempBankAcc2."No." := BankAccLedgEntry1."Bank Account No.";
+                              IF TempBankAcc2.INSERT THEN;
+                            END;
+                          TempBankAcc."No." := BankAccLedgEntry1."Bank Account No.";
+                          IF TempBankAcc.INSERT THEN;
+                        END
+                      ELSE
+                        BEGIN
+                          IF NOT (GLEntry1."Entry No." = "Entry No." ) THEN BEGIN
+                            TmpGLAcc."No." := GLEntry1."G/L Account No.";
+                            IF TmpGLAcc.INSERT THEN;
+                            IF GLEntry1."Transaction No." = "Transaction No." THEN
+                              BEGIN
+                                TmpGLAcc2."No." := GLEntry1."G/L Account No.";
+                                IF TmpGLAcc2.INSERT THEN;
+                              END;
+                          END;
+                        END;
+                END
+              ELSE
+                BEGIN
+                  CALCFIELDS(Amount);
+                  IF NOT (((GLEntry1.Amount * Amount) < 0) AND (OnlyRealBalAcc)) THEN BEGIN
+                    IF NOT (GLEntry1."Entry No." = "Entry No." ) THEN BEGIN
+                      TmpGLAcc."No." := GLEntry1."G/L Account No.";
+                      IF TmpGLAcc.INSERT THEN;
+                      IF GLEntry1."Transaction No." = "Transaction No." THEN BEGIN
+                        TmpGLAcc2."No." := GLEntry1."G/L Account No.";
+                        IF TmpGLAcc2.INSERT THEN;
+                      END;
+                    END;
+                  END ELSE BEGIN
+                    TmpGLAcc."No." := GLEntry1."G/L Account No.";
+                    IF TmpGLAcc.INSERT THEN;
+                    IF GLEntry1."Transaction No." = "Transaction No." THEN
+                      BEGIN
+                        TmpGLAcc2."No." := GLEntry1."G/L Account No.";
+                        IF TmpGLAcc2.INSERT THEN;
+                      END;
+                  END;
+                END;
+            END;
+        UNTIL GLEntry1.NEXT = 0;
+
+      IF (SumAmount = 0) AND (TmpGLAcc2.COUNT <> 0) THEN
+        BEGIN
+          IF SubLedgerEntries THEN
+            BEGIN
+              IF TmpCust2.FIND('-') THEN
+                REPEAT
+                  BalAccTextAdd(BalAccText,C_GL001 + ' ' + FORMAT(TmpCust2."No."),MaxLength,Print);
+                UNTIL TmpCust2.NEXT = 0;
+              IF TmpVend2.FIND('-') THEN
+                REPEAT
+                  BalAccTextAdd(BalAccText,C_GL002 + ' ' + FORMAT(TmpVend2."No."),MaxLength,Print);
+                UNTIL TmpVend2.NEXT = 0;
+              IF TempBankAcc2.FIND('-') THEN
+                REPEAT
+                  BalAccTextAdd(BalAccText,C_GL003 + ' ' + FORMAT(TempBankAcc2."No."),MaxLength,Print);
+                UNTIL TempBankAcc2.NEXT = 0;
+            END;
+          IF TmpGLAcc2.FIND('-') THEN
+            REPEAT
+              BalAccTextAdd(BalAccText,FORMAT(TmpGLAcc2."No."),MaxLength,Print);
+            UNTIL TmpGLAcc2.NEXT = 0;
+        END
+      ELSE
+        BEGIN
+          IF SubLedgerEntries THEN
+            BEGIN
+              IF TmpCust.FIND('-') THEN
+                REPEAT
+                  BalAccTextAdd(BalAccText,C_GL001 + ' ' + FORMAT(TmpCust."No."),MaxLength,Print);
+                UNTIL TmpCust.NEXT = 0;
+              IF TmpVend.FIND('-') THEN
+                REPEAT
+                  BalAccTextAdd(BalAccText,C_GL002 + ' ' + FORMAT(TmpVend."No."),MaxLength,Print);
+                UNTIL TmpVend.NEXT = 0;
+              IF TempBankAcc.FIND('-') THEN
+                REPEAT
+                  BalAccTextAdd(BalAccText,C_GL003 + ' ' + FORMAT(TempBankAcc."No."),MaxLength,Print);
+                UNTIL TempBankAcc.NEXT = 0;
+            END;
+          IF TmpGLAcc.FIND('-') THEN
+            REPEAT
+              BalAccTextAdd(BalAccText,FORMAT(TmpGLAcc."No."),MaxLength,Print);
+            UNTIL TmpGLAcc.NEXT = 0;
+        END;
+
+      EXIT(BalAccText);
+      // Stop gl01.sk
+    END;
+
+    PROCEDURE BalAccTextAdd@71151(VAR TextTotal@71171 : Text[250];TextNew@71172 : Text[250];TextMaxLength@71173 : Integer;Print@71174 : Boolean);
+    BEGIN
+      // Start gl01.sk
+      IF (TextTotal <> '') AND (TextMaxLength >= (STRLEN(TextTotal) + 2)) THEN
+        IF Print THEN BEGIN
+          IF STRPOS(TextTotal,'...')=0 THEN
+            TextTotal := TextTotal + '...';
+        END ELSE
+          TextTotal := TextTotal + ', ' ;
+      IF NOT Print THEN BEGIN
+        IF (STRLEN(TextTotal + FORMAT(TextNew))) > TextMaxLength THEN
+          TextTotal := TextTotal + COPYSTR('...',1,TextMaxLength - STRLEN(TextTotal))
+        ELSE
+          TextTotal := TextTotal + FORMAT(TextNew)
+      END ELSE BEGIN
+        IF TextTotal <> '' THEN BEGIN
+          IF STRPOS(TextTotal,'...') = 0 THEN
+            TextTotal := TextTotal + '...';
+        END ELSE
+          TextTotal :=FORMAT(TextNew);
+      END;
+      // Stop gl01.sk
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - New Menuitem
+
+      EXT  01.11.08   Extended Application (Extension)
+                      - Reminders for vendors
+
+      PMT  01.11.08   OPplus Payment
+                      - New Menuitem
+                      - New Field added
+      INS  24.11.16   OPplus Installments
+      MP   24.11.16   Multiple Payment Discount
+      -----------------------------------------------------
+
+      ----------------------------------------------
+      Kumavision AG : Modul Advance (Anzahlungen)
+      ----------------------------------------------
+      No. Date     Sign   Description
+      ----------------------------------------------
+      01  07.04.03 AZ.mf  new field inserted :
+                          Advance,"Advance Document Type","Adv. Source Type","Adv. Source No."
+                          under botton 'Entries' new MenuPoint 'Advance Entries'
+      02  05.05.11 az.mr  missing engl. Caption "Adv. Ledger Entries"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-08  stw     101          Field added: - Document Date
+
+      001 HIS420  2022-03-28  DAKO   HIS420        Field added: Purchase (LCY), Vendor Posting Group
+    }
+    END.
+  }
+}
+

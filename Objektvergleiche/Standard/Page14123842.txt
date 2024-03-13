@@ -1,0 +1,89 @@
+OBJECT Page 14123842 ES FLADS Controls Lookup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=ENU=Field Level and Data Security Actions;
+    ApplicationArea=#All;
+    SourceTable=Table14123814;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Type";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object ID";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Control ID";
+                ImplicitType=Integer }
+
+    { 1240520036;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Control Caption";
+                ImplicitType=Text30 }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Control Type";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Control Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 1240520030;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Run Object Type";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1240520032;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Run Object ID";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520034;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Run Object Caption";
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetSelectionFilter@1240520001(VAR ESFLADSControl@1240520001 : Record 14123814);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(ESFLADSControl);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

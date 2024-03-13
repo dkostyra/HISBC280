@@ -1,0 +1,60 @@
+OBJECT Codeunit 50061 Ext. Item Jnl.-Check Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ChangeItemNetWeightQst@50000 : TextConst 'DEU=Soll das bisherige Gewicht %2 von Artikel %1 auf %3 ge„ndert werden?;ENU=Change weight %2 on Item %1 to %3?';
+
+    [EventSubscriber(Codeunit,21,OnAfterCheckItemJnlLine)]
+    LOCAL PROCEDURE UpdateItemWithQstAfterCheckItemJnlLine@50001(VAR ItemJnlLine@50000 : Record 83;CalledFromInvtPutawayPick@50001 : Boolean;CalledFromAdjustment@50002 : Boolean);
+    VAR
+      ProductionOrderLoc@50003 : Record 5405;
+      ItemLoc@50004 : Record 27;
+    BEGIN
+      // Maybe some more checks with exits are necessary, because this question was moved to check (instead of posting, when a missing answer might block the system for hours)
+      IF ItemJnlLine."Entry Type" <> ItemJnlLine."Entry Type"::Output THEN BEGIN
+        EXIT;
+      END;
+
+      IF NOT ItemLoc.GET(ItemJnlLine."Item No.") THEN BEGIN
+        EXIT;
+      END;
+
+      IF ProductionOrderLoc.GET(ProductionOrderLoc.Status::Released,ItemJnlLine."Order No.") THEN BEGIN
+        IF ItemLoc."No." = ProductionOrderLoc."Source No." THEN BEGIN
+          ProductionOrderLoc.CALCFIELDS("Net Weight");
+          IF ItemLoc."Net Weight" <> ProductionOrderLoc."Net Weight" THEN BEGIN
+            IF CONFIRM(ChangeItemNetWeightQst,FALSE,ItemLoc."No.",ItemLoc."Net Weight",ProductionOrderLoc."Net Weight") THEN BEGIN
+              ItemLoc."Net Weight" := ProductionOrderLoc."Net Weight";
+              ItemLoc.MODIFY;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-17  stw     923          check/change weight on item when PostOutput
+    }
+    END.
+  }
+}
+

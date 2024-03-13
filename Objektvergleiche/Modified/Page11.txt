@@ -1,0 +1,144 @@
+OBJECT Page 11 Shipment Methods
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.23;
+    Time=14:47:59;
+    Version List=NAVW114.00,KFW10.00.20,KVS14.36;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lieferbedingungen;
+               ENU=Shipment Methods];
+    ApplicationArea=#Basic,#Suite;
+    SourceTable=Table10;
+    PageType=List;
+    UsageCategory=Administration;
+    OnInsertRecord=BEGIN
+                     // START KFW001.stw
+                     SetRecordIDInFactBoxes;
+                     // STOP KFW001.stw
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           // START KFW001.stw
+                           SetRecordIDInFactBoxes;
+                           // STOP KFW001.stw
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;Action    ;
+                      CaptionML=[DEU=öbe&rsetzung;
+                                 ENU=T&ranslation];
+                      ToolTipML=[DEU=Beschreiben Sie die Lieferbedingung in verschiedenen Sprachen. Die Åbersetzten Beschreibungen werden in Angeboten, AuftrÑgen, Rechnungen und Gutschriften angezeigt, je nach Lieferbedingungscode und Sprachcode auf dem Beleg.;
+                                 ENU=Describe the shipment method in different languages. The translated descriptions appear on quotes, orders, invoices, and credit memos, based on the shipment method code and the language code on the document.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 757;
+                      RunPageLink=Shipment Method=FIELD(Code);
+                      Promoted=Yes;
+                      Image=Translation;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code fÅr die Lieferbedingung an.;
+                           ENU=Specifies a code for the shipment method.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code;
+                OnValidate=BEGIN
+                             // START KFW001.stw
+                             SetRecordIDInFactBoxes;
+                             // STOP KFW001.stw
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Lieferbedingung an.;
+                           ENU=Specifies a description of the shipment method.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="Do not print Shipping Address";
+                ImplicitType=Boolean }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 5048756;1;Part      ;
+                Name=RecLinkDropBox;
+                ApplicationArea=#KVSBasic;
+                Description=KFW;
+                PagePartID=Page5049005;
+                PartType=Page }
+
+    { 5048755;1;Part      ;
+                Name=RecLinkList;
+                ApplicationArea=#KVSBasic;
+                Description=KFW;
+                PagePartID=Page5049004;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE _KFWF_@5048750();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetRecordIDInFactBoxes@5048751();
+    BEGIN
+      // START KFW001.stw
+      CurrPage.RecLinkDropBox.PAGE.SetRecordID(RECORDID);
+      CurrPage.RecLinkList.PAGE.SetRecordID(RECORDID);
+      // STOP KFW001.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION Framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      001 2016-12-08  stw  1337         RecordLink-TKFW-Redesign
+
+
+
+      HIS.DAKO  2023-09-06  New Field "Do not print Shipping Address"
+    }
+    END.
+  }
+}
+

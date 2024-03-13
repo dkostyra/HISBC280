@@ -1,0 +1,73 @@
+OBJECT Table 5488133 Approval Flow Line BANF
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.07.18;
+    Time=01:00:00;
+    Version List=ZPE11.00.20;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               // Start ZPE003.tme
+               LicLib.CheckLicenceForBANF(1);
+               // Stop ZPE003.tme
+             END;
+
+    CaptionML=[DEU=Genehmiger;
+               ENU=Approver];
+    LookupPageID=Page5488130;
+    DrillDownPageID=Page5488130;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Approval Flow Code  ;Code10        ;TableRelation="Approval Flow BANF";
+                                                   CaptionML=[DEU=Genehmigungsablaufcode;
+                                                              ENU=Approval Flow Code] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Approver ID         ;Code50        ;TableRelation="User Setup";
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Genehmiger-ID;
+                                                              ENU=Approver ID];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Level               ;Integer       ;CaptionML=[DEU=Stufe;
+                                                              ENU=Level] }
+    { 5   ;   ;Approval Amount Limit;Decimal      ;CaptionML=[DEU=Genehmigungsgrenzwert;
+                                                              ENU=Approval Amount Limit];
+                                                   BlankZero=Yes }
+    { 6   ;   ;Rights to change    ;Boolean       ;CaptionML=[DEU=Darf bearbeiten;
+                                                              ENU=Rights to change] }
+    { 7   ;   ;Rights to declined  ;Boolean       ;CaptionML=[DEU=Darf ablehnen;
+                                                              ENU=Rights to declined] }
+    { 8   ;   ;To notify at Fixed Asset;Boolean   ;CaptionML=[DEU=Benachrichtigen bei WG/Anlage;
+                                                              ENU=To notify at Fixed Asset] }
+  }
+  KEYS
+  {
+    {    ;Approval Flow Code,Line No.             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Approver ID,Field50000                   }
+  }
+  CODE
+  {
+    VAR
+      LicLib@5487185 : Codeunit 5487274;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2017-08-17  mmi 0065  Create
+      002 2018-04-20  tme       Change DataClassificationPrpoerty at "Approver ID"
+      003 2018-06-20  TME 0394  Use Modul Setup for Licence Check
+    }
+    END.
+  }
+}
+

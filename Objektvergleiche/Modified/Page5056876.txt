@@ -1,0 +1,210 @@
+OBJECT Page 5056876 Employee Workflow Lines/8
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.06.20;
+    Time=22:35:51;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Personal Workflow Zeilen;
+               ENU=Employee Workflow Lines];
+    SourceTable=Table5056462;
+    DelayedInsert=Yes;
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1000000019;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Workflow No.";
+                OnLookup=BEGIN
+                           CLEAR(GfWorkflow8List);
+                           GfWorkflow8List.LOOKUPMODE(TRUE);
+                           IF GfWorkflow8List.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfWorkflow8List.GETRECORD(GrWorkflow8);
+                             Rec."Workflow No." := GrWorkflow8."Workflow No.";
+                             Rec.Type := GrWorkflow8.Type;
+                             Rec."Dimension Code" := GrWorkflow8."Dimension Code";
+                             Rec."Dimension Value" := GrWorkflow8."Dimension Value";
+                             Rec."Line No." := NewLineNumber;
+                             Rec.CALCFIELDS(Rec.Name);
+                             Rec.CALCFIELDS(Rec."Workflow Description");
+                             Rec.CALCFIELDS(Rec."Workflow Description 2");
+                             Rec.CALCFIELDS(Rec."Dimension Value Description");
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000018;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Workflow Description";
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000015;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Type;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 1000000014;2;Field  ;
+                Name=Dimension Code;
+                CaptionML=[DEU=Dimension Code;
+                           ENU=Dimension Code];
+                ApplicationArea=#All;
+                SourceExpr="Dimension Code";
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1000000011;2;Field  ;
+                Name=Dimension Value;
+                CaptionML=[DEU=Dimension Wert;
+                           ENU=Dimension Value];
+                ApplicationArea=#All;
+                SourceExpr="Dimension Value";
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1000000009;2;Field  ;
+                Name=Dimension Value Description;
+                CaptionML=[DEU=Dimension Wert Beschreibung;
+                           ENU=Dimension Value Description];
+                ApplicationArea=#All;
+                SourceExpr="Dimension Value Description";
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000008;2;Field  ;
+                Name=From Date;
+                CaptionML=[DEU=Von Datum;
+                           ENU=From Date];
+                ApplicationArea=#All;
+                SourceExpr="From Date";
+                OnValidate=BEGIN
+                             IF (Rec."From Date" <> 0D) AND (Rec."To Date" <> 0D) AND
+                                (Rec."From Date" > Rec."To Date") THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000007;2;Field  ;
+                Name=To Date;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=To Date];
+                ApplicationArea=#All;
+                SourceExpr="To Date";
+                OnValidate=BEGIN
+                             IF (Rec."From Date" <> 0D) AND (Rec."To Date" <> 0D) AND
+                                (Rec."From Date" > Rec."To Date") THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1000000004;2;Field  ;
+                Name=Line No.;
+                CaptionML=[DEU=Zeilennr.;
+                           ENU=Line No.];
+                ApplicationArea=#All;
+                SourceExpr="Line No.";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      GfWorkflow8List@1000000009 : Page 5056870;
+      GfDimCodeList@1000000005 : Page 5056394;
+      GfDimValueList@1000000004 : Page 5056250;
+      GuStdServices@1000000003 : Codeunit 5056250;
+      GrDimCode@1000000007 : Record 5056270;
+      GrDimValue@1000000006 : Record 5056315;
+      GrWorkflow8@1000000010 : Record 5056464;
+      GrEmplWorkflowLine8@1000000011 : Record 5056462;
+      GoPermissionType@1000000001 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000000 : Boolean;
+      TgError998@1000000008 : TextConst 'DEU=UngÅltige Datumseingabe;ENU=Date invalid';
+      TgError999@1000000002 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE NewLineNumber@3() RiLineNumber : Integer;
+    BEGIN
+      RiLineNumber := 0;
+      GrEmplWorkflowLine8.RESET;
+      GrEmplWorkflowLine8.SETRANGE(GrEmplWorkflowLine8."Employee No.",Rec."Employee No.");
+      IF GrEmplWorkflowLine8.FINDLAST THEN BEGIN
+        RiLineNumber := GrEmplWorkflowLine8."Line No.";
+      END;
+      RiLineNumber := RiLineNumber + 10000;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

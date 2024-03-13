@@ -1,0 +1,369 @@
+OBJECT Report 5025990 Create Job Evaluation Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA13.00,KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5025985=rimd,
+                TableData 5025986=rimd,
+                TableData 5025987=rimd;
+    CaptionML=[DEU=Projektbewertungsvorlagen erstellen;
+               ENU=Create Job Evaluation Template];
+    ApplicationArea=#KVSPSAEval;
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  Window.OPEN(C_KVS001 + C_KVS002 + C_KVS003 + C_KVS004);
+                END;
+
+    OnPostReport=BEGIN
+                   Window.CLOSE;
+                 END;
+
+    UsageCategory=Tasks;
+  }
+  DATASET
+  {
+    { 5025850; ;DataItem;JobEvalBook         ;
+               DataItemTable=Table5026237;
+               DataItemTableView=SORTING(Job No.,Evaluation Book Code)
+                                 WHERE(Evaluation to=FILTER(ProgressNumber..EvaluationTemplate));
+               OnPreDataItem=BEGIN
+                               // KVS: Responsibility Center as new Req. Filter Field
+                               EndingDate := CALCDATE('<+1M-1D>',StartPeriod);
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  JobEvaluationLineLoc@5025850 : Record 5026236;
+                                BEGIN
+                                  IF NOT Job.GET("Job No.") THEN BEGIN
+                                    CurrReport.SKIP;
+                                  END;
+
+                                  IF (Job.Status <> Job.Status::Open)
+                                     // START KVS001.stw
+                                     // OR Job."Closing Invoice created"
+                                     // STOP KVS001.stw
+                                  THEN BEGIN
+                                    CurrReport.SKIP;
+                                  END;
+
+                                  // HIS.DAKO++
+                                  IF bExcludeDeactivatedJobs THEN
+                                    IF Job."Deactivated with Cl. Invoice" THEN
+                                      CurrReport.SKIP;
+                                  // HIS.DAKO--
+                                  CLEAR(JobEvalTemplPost);
+
+                                  Window.UPDATE(1,"Job No.");
+                                  Window.UPDATE(2,"Evaluation Book Code");
+
+                                  IF NOT DataTransfer THEN BEGIN
+                                    IF "Evaluation to" = "Evaluation to"::ProgressNumber THEN BEGIN
+                                      IF JobEvaluationLineLoc.GET(Job."No.",EndingDate) THEN BEGIN
+                                        JobEvaluationLineLoc.DELETE(FALSE);
+                                      END;
+                                      JobEvaluationLineLoc."Job No." := Job."No.";
+                                      JobEvaluationLineLoc.Description := STRSUBSTNO(C_KVS005,StartPeriod);
+                                      Job."Starting Date" := 0D;
+                                      JobCalculateProgress.CalcProgressLine(Job."No.",Job."Starting Date",EndingDate);
+                                      CLEAR(JobCalculateProgress);
+                                    END;
+                                  END;
+                                  IF NOT PostedJobEvalTemplHeader.GET("Job No.","Evaluation Book Code",StartPeriod) THEN BEGIN
+                                    BuildEvaluation;
+                                    IF Posting THEN BEGIN
+                                      JobEvalTemplPost.PostJobEvalTempl(JobEvalTemplHeader);
+                                    END;
+                                  END;
+                                END;
+
+               ReqFilterFields=Job No.,Evaluation Book Code,Responsibility Center }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   IF StartPeriod = 0D THEN
+                     StartPeriod := CALCDATE('<-CM-1M>',TODAY);
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 5025851;0;Container ;
+                  ContainerType=ContentArea }
+
+      { 5025850;1;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 5025853;2;Field     ;
+                  CaptionML=[DEU=FÅr Periode;
+                             ENU=For Period];
+                  ToolTipML=[DEU=Gibt an, fÅr welche Periode die Bewertungsvorlage erstellt werden soll.;
+                             ENU=Specifies the period for the job evaluation template.];
+                  ApplicationArea=#KVSPSAEval;
+                  NotBlank=Yes;
+                  SourceExpr=StartPeriod;
+                  TableRelation="Accounting Period";
+                  ShowMandatory=TRUE }
+
+      { 5025852;2;Field     ;
+                  CaptionML=[DEU=Buchen;
+                             ENU=Post];
+                  ToolTipML=[DEU=Gibt an, ob die Vorlagen gleich gebucht werden sollen.;
+                             ENU=Specifies if the templates should be posted immediately.];
+                  ApplicationArea=#KVSPSAEval;
+                  SourceExpr=Posting }
+
+      { 5025854;2;Field     ;
+                  CaptionML=[DEU=DatenÅbernahme;
+                             ENU=Data Transfer];
+                  ToolTipML=[DEU=Gibt an, ob eine DatenÅbernahme stattfindet. In diesem Fall werden keine Posten mehr gebucht.;
+                             ENU=Specifies a data migration. In this case, no more entries will be posted.];
+                  ApplicationArea=#KVSPSAEval;
+                  SourceExpr=DataTransfer }
+
+      { 60000;2  ;Field     ;
+                  CaptionML=[DEU=Deaktivierte Projekte nicht berÅcksichtigen;
+                             ENU=Exclude deactivated Jobs];
+                  SourceExpr=bExcludeDeactivatedJobs }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      EvaluationTemplate@5025865 : Record 5025985;
+      JobEvalTemplHeader@5025860 : Record 5025986;
+      Job@5025857 : Record 167;
+      JobEvalTemplHeader2@5025866 : Record 5025986;
+      PostedJobEvalTemplHeader@5025867 : Record 5025989;
+      JobEvalTemplMgt@5025869 : Codeunit 5025913;
+      JobEvalTemplPost@5025855 : Codeunit 5025914;
+      JobCalculateProgress@5025853 : Report 5026240;
+      StartPeriod@5025858 : Date;
+      Window@5025864 : Dialog;
+      C_KVS001@5025863 : TextConst 'DEU=Projektbewertungsvorlagen erstellen... \;ENU=Create Job Evaluation Templates... \';
+      C_KVS002@5025862 : TextConst 'DEU=Projektnr.        #1################## \;ENU=Job No.           #1################## \';
+      C_KVS003@5025861 : TextConst 'DEU=Bewertungsbuch    #2######## \;ENU=Evaluation Book   #2######## \';
+      C_KVS004@5025856 : TextConst 'DEU=Rubrik   #3#####  #4########################################;ENU=Row      #3#####  #4########################################';
+      Posting@5025854 : Boolean;
+      C_KVS005@5025851 : TextConst 'DEU="Bewertung  %1 ";ENU=Eval.  %1';
+      EndingDate@5025850 : Date;
+      DataTransfer@5025868 : Boolean;
+      bExcludeDeactivatedJobs@60000 : Boolean;
+
+    LOCAL PROCEDURE BuildEvaluation@5025850();
+    VAR
+      JobEvalTmplateLineLoc@5025850 : Record 5025987;
+    BEGIN
+      EvaluationTemplate.SETRANGE("Evaluation Book Code",JobEvalBook."Evaluation Book Code");
+      IF EvaluationTemplate.FINDFIRST THEN BEGIN
+        JobEvalTemplHeader.INIT;
+        JobEvalTemplHeader."Job No." := JobEvalBook."Job No.";
+        JobEvalTemplHeader."Evaluation Book Code" := JobEvalBook."Evaluation Book Code";
+        JobEvalTemplHeader."Posting Period" := StartPeriod;
+        IF DataTransfer THEN BEGIN
+          JobEvalTemplHeader."Mark as Posted" := TRUE;
+        END;
+        IF JobEvalTemplHeader2.GET(JobEvalBook."Job No.",
+             JobEvalBook."Evaluation Book Code",StartPeriod)
+        THEN BEGIN
+          JobEvalTemplHeader2.DELETE(TRUE);
+        END;
+
+        JobEvalTemplHeader.INSERT(FALSE); // Deleted to lines above, if existing...
+        REPEAT
+          JobEvalTmplateLineLoc.INIT;
+          JobEvalTmplateLineLoc."Job No." := JobEvalTemplHeader."Job No.";
+          JobEvalTmplateLineLoc."Evaluation Book Code" := JobEvalTemplHeader."Evaluation Book Code";
+          JobEvalTmplateLineLoc."Posting Period" := JobEvalTemplHeader."Posting Period";
+          JobEvalTmplateLineLoc."Line No." := EvaluationTemplate."Line No.";
+          JobEvalTmplateLineLoc."Row No." := EvaluationTemplate."Row No.";
+          JobEvalTmplateLineLoc.Description := EvaluationTemplate.Description;
+          JobEvalTmplateLineLoc."Source Table" := EvaluationTemplate."Source Table";
+          JobEvalTmplateLineLoc.Totaling := EvaluationTemplate.Totaling;
+          JobEvalTmplateLineLoc."Totaling Type" := EvaluationTemplate."Totaling Type";
+          JobEvalTmplateLineLoc.Bold := EvaluationTemplate.Bold;
+          JobEvalTmplateLineLoc.Italic := EvaluationTemplate.Italic;
+          JobEvalTmplateLineLoc.Underline := EvaluationTemplate.Underline;
+          JobEvalTmplateLineLoc."Show Opposite Sign" := EvaluationTemplate."Show Opposite Sign";
+          JobEvalTmplateLineLoc."G/L Integration" := EvaluationTemplate."G/L Integration";
+          JobEvalTmplateLineLoc."Argument 1" := EvaluationTemplate."Argument 1";
+          JobEvalTmplateLineLoc.Condition := EvaluationTemplate.Condition;
+          JobEvalTmplateLineLoc."Argument 2" := EvaluationTemplate."Argument 2";
+          JobEvalTmplateLineLoc."Argument 3" := EvaluationTemplate."Argument 3";
+          JobEvalTmplateLineLoc."Argument 4" := EvaluationTemplate."Argument 4";
+          JobEvalTmplateLineLoc."Calculation Date Filter" := EvaluationTemplate."Calculation Date Filter";
+          JobEvalTmplateLineLoc."Calculate from System" := EvaluationTemplate."Calculate from System";
+          JobEvalTmplateLineLoc.Costline := EvaluationTemplate.Costline;
+          JobEvalTmplateLineLoc."Prepay Amount Type" := EvaluationTemplate."Prepay Amount Type";
+          JobEvalTmplateLineLoc."Use Unit Costs" := EvaluationTemplate."Use Unit Costs";
+          // START KVS001.stw
+          JobEvalTmplateLineLoc."Addition Type" := EvaluationTemplate."Addition Type";
+          // STOP KVS001.stw
+          JobEvalTmplateLineLoc.INSERT(FALSE);
+        UNTIL EvaluationTemplate.NEXT = 0;
+      END;
+
+      JobEvalTmplateLineLoc.RESET;
+      JobEvalTmplateLineLoc.SETRANGE("Job No.",JobEvalBook."Job No.");
+      JobEvalTmplateLineLoc.SETRANGE("Evaluation Book Code",JobEvalBook."Evaluation Book Code");
+      JobEvalTmplateLineLoc.SETRANGE("Posting Period",StartPeriod);
+      IF JobEvalTmplateLineLoc.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          Window.UPDATE(3,JobEvalTmplateLineLoc."Row No.");
+          Window.UPDATE(4,JobEvalTmplateLineLoc.Description);
+          JobEvalTmplateLineLoc."Input Amount" := JobEvalTemplMgt.CalcCell(JobEvalTmplateLineLoc);
+          JobEvalTmplateLineLoc."Amount Posted Previous" := 0;
+          JobEvalTmplateLineLoc."Amount to Post" := 0;
+
+          IF JobEvalTmplateLineLoc."G/L Integration" <> '' THEN BEGIN
+            // START KVS001.stw
+            IF JobHasToBeEvaluatedNow(JobEvalTmplateLineLoc."G/L Integration") THEN BEGIN
+            // STOP KVS001.stw
+              JobEvalTmplateLineLoc."Amount Posted Previous" := JobEvalTemplMgt.GetPrevValues(JobEvalTmplateLineLoc);
+              JobEvalTmplateLineLoc."Amount to Post" := JobEvalTmplateLineLoc."Input Amount" - JobEvalTmplateLineLoc."Amount Posted Previous";
+            // START KVS001.stw
+            END;
+            // STOP KVS001.stw
+          END;
+          JobEvalTmplateLineLoc."Evaluation Amount" := JobEvalTmplateLineLoc."Input Amount";
+          JobEvalTmplateLineLoc.MODIFY(FALSE);
+        UNTIL JobEvalTmplateLineLoc.NEXT = 0;
+      CLEAR(JobEvalTemplMgt);
+      // START KVS001.stw
+      CalcValues(JobEvalTemplHeader);
+      JobEvalTemplHeader.MODIFY;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50001();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE JobHasToBeEvaluatedNow@50002(GLIntegrationCodePar@50001 : Code[20]) : Boolean;
+    VAR
+      GLIntegrationCodeLoc@50000 : Record 5025991;
+    BEGIN
+      // START KVS001.stw
+      IF NOT Job."Closing Invoice created" THEN BEGIN
+        EXIT(TRUE);
+      END;
+      GLIntegrationCodeLoc.GET(GLIntegrationCodePar);
+      EXIT(GLIntegrationCodeLoc."Evaluation after Cl. Invoice");
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE CalcValues@50007(VAR JobEvaluationTemplateHeaderVar@50000 : Record 5025986);
+    VAR
+      GLIntegrationCodeLoc@50001 : Record 5025991;
+      JobEvaluationTemplateLineLoc@50002 : Record 5025987;
+      i@50003 : Integer;
+    BEGIN
+      // START KVS001.stw
+      WITH JobEvaluationTemplateHeaderVar DO BEGIN
+        i := 0;
+        GLIntegrationCodeLoc.SETRANGE("Show in Evaluation Template",TRUE);
+        IF GLIntegrationCodeLoc.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            i := i + 1;
+            JobEvaluationTemplateLineLoc.SETRANGE("Job No.","Job No.");
+            JobEvaluationTemplateLineLoc.SETRANGE("Evaluation Book Code","Evaluation Book Code");
+            JobEvaluationTemplateLineLoc.SETRANGE("Posting Period","Posting Period");
+            JobEvaluationTemplateLineLoc.SETRANGE("G/L Integration",GLIntegrationCodeLoc.Code);
+            IF JobEvaluationTemplateLineLoc.FINDFIRST THEN BEGIN
+              IF i = 1 THEN BEGIN
+                "Value 1" := JobEvaluationTemplateLineLoc."Amount to Post";
+                "Value Type 1" := GLIntegrationCodeLoc.Code;
+              END;
+              IF i = 2 THEN BEGIN
+                "Value 2" := JobEvaluationTemplateLineLoc."Amount to Post";
+                "Value Type 2" := GLIntegrationCodeLoc.Code;
+              END;
+              IF i = 3 THEN BEGIN
+                "Value 3" := JobEvaluationTemplateLineLoc."Amount to Post";
+                "Value Type 3" := GLIntegrationCodeLoc.Code;
+              END;
+              IF i = 4 THEN BEGIN
+                "Value 4" := JobEvaluationTemplateLineLoc."Amount to Post";
+                "Value Type 4" := GLIntegrationCodeLoc.Code;
+              END;
+              IF i = 5 THEN BEGIN
+                "Value 5" := JobEvaluationTemplateLineLoc."Amount to Post";
+                "Value Type 5" := GLIntegrationCodeLoc.Code;
+              END;
+              IF i = 6 THEN BEGIN
+                "Value 6" := JobEvaluationTemplateLineLoc."Amount to Post";
+                "Value Type 6" := GLIntegrationCodeLoc.Code;
+              END;
+              IF i = 7 THEN BEGIN
+                "Value 7" := JobEvaluationTemplateLineLoc."Amount to Post";
+                "Value Type 7" := GLIntegrationCodeLoc.Code;
+              END;
+              IF i = 8 THEN BEGIN
+                "Value 8" := JobEvaluationTemplateLineLoc."Amount to Post";
+                "Value Type 8" := GLIntegrationCodeLoc.Code;
+              END;
+              IF i = 9 THEN BEGIN
+                "Value 9" := JobEvaluationTemplateLineLoc."Amount to Post";
+                "Value Type 9" := GLIntegrationCodeLoc.Code;
+              END;
+              IF i = 10 THEN BEGIN
+                "Value 10" := JobEvaluationTemplateLineLoc."Amount to Post";
+                "Value Type 10" := GLIntegrationCodeLoc.Code;
+              END;
+            END;
+          UNTIL GLIntegrationCodeLoc.NEXT = 0;
+      END;
+      // STOP KVS001.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Create Job Evaluation Template
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2008-07-25  stw  3128         created
+      001 2016-03-08  stw  1122         IDs
+      002 2018-08-21  stw  2016         Add Tooltips
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-17  stw     187          new function: CalcValues, fill new fields in TemplHeader
+                              922          after Cl. Invoice, calculate only lines with Evaluation after Cl. Invoice (G/L Integration)
+                              1210         JobEvalTemplline: Fill Addition Type
+                              100057732    New Request field Responsibility Center
+
+      2022-06-30 HIS.DAKO: Funct. JobHasToBeEvaluatedNow Param. GLIntegrationCodePar Length from 10 to 20
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

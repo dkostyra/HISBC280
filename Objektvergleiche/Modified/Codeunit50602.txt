@@ -1,0 +1,254 @@
+OBJECT Codeunit 50602 Job Forecast Entry Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 50601=rimd;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      NextEntryNo@50000 : Integer;
+
+    LOCAL PROCEDURE MakeOldEntriesObsolete@50000(VAR JobForecastHeaderVar@50000 : Record 5026100);
+    VAR
+      JobForecastEntryLoc@50001 : Record 50601;
+    BEGIN
+      WITH JobForecastEntryLoc DO BEGIN
+        RESET;
+        SETRANGE("Job No.",JobForecastHeaderVar."Job No.");
+        SETFILTER("Job Forecast No.",'<>%1',JobForecastHeaderVar."No.");
+        SETRANGE("Latest Version",TRUE);
+        IF NOT ISEMPTY THEN BEGIN
+          MODIFYALL("Latest Version",FALSE);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateEntriesForReopenedForecast@50001(VAR JobForecastHeaderVar@50000 : Record 5026100);
+    BEGIN
+      UpdateEntriesForecast(JobForecastHeaderVar,FALSE);
+    END;
+
+    LOCAL PROCEDURE UpdateEntriesForecast@50007(VAR JobForecastHeaderVar@50000 : Record 5026100;SetLatestVersionPar@50002 : Boolean);
+    VAR
+      JobForecastEntryLoc@50001 : Record 50601;
+    BEGIN
+      WITH JobForecastEntryLoc DO BEGIN
+        RESET;
+        SETRANGE("Job Forecast No.",JobForecastHeaderVar."No.");
+        MODIFYALL("Latest Version",SetLatestVersionPar);
+        IF SetLatestVersionPar THEN BEGIN
+          MODIFYALL("Release Date",JobForecastHeaderVar."Release Date");
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE DeleteOldEntriesOnANewRelease@50008(VAR JobForecastHeaderVar@50000 : Record 5026100);
+    VAR
+      JobForecastEntryLoc@50001 : Record 50601;
+    BEGIN
+      JobForecastEntryLoc.RESET;
+      JobForecastEntryLoc.SETRANGE("Job Forecast No.",JobForecastHeaderVar."No.");
+      IF NOT JobForecastEntryLoc.ISEMPTY THEN BEGIN
+        JobForecastEntryLoc.DELETEALL(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateUpdateForecastEntries@50002(VAR JobForecastHeaderVar@50000 : Record 5026100;WithReleasePar@50003 : Boolean);
+    VAR
+      JobForecastLineLoc@50001 : Record 5026101;
+      JobForecastDetailLineLoc@50002 : Record 50600;
+    BEGIN
+      IF WithReleasePar THEN BEGIN
+        DeleteOldEntriesOnANewRelease(JobForecastHeaderVar);
+      END ELSE BEGIN
+        // Last Forecast has already created entries, it should be sufficient to activate them
+        UpdateEntriesForecast(JobForecastHeaderVar,TRUE);
+        EXIT;
+      END;
+      NextEntryNo := GetNextEntyNo;
+
+      JobForecastLineLoc.RESET;
+      JobForecastLineLoc.SETRANGE("Job Forecast No.",JobForecastHeaderVar."No.");
+      JobForecastLineLoc.SETRANGE(Type,JobForecastLineLoc.Type::"Work Package");
+      JobForecastLineLoc.SETFILTER("Work Package Code",'<>%1','');
+      IF JobForecastLineLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          IF JobForecastLineLoc."PSP Calculation" THEN BEGIN
+            CreateJobAccEntryFromPSP(JobForecastHeaderVar,JobForecastLineLoc);
+          END ELSE BEGIN
+            JobForecastDetailLineLoc.RESET;
+            JobForecastDetailLineLoc.SETRANGE("Job Forecast No.",JobForecastHeaderVar."No.");
+            JobForecastDetailLineLoc.SETRANGE("Job Forecast Line No.",JobForecastLineLoc."Line No.");
+            IF JobForecastDetailLineLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+              REPEAT
+                CreateJobAccEntryFromBudgetEntry(JobForecastHeaderVar,JobForecastDetailLineLoc);
+              UNTIL JobForecastDetailLineLoc.NEXT = 0;
+            END;
+          END;
+        UNTIL JobForecastLineLoc.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateJobAccEntryFromPSP@50006(VAR JobForecastHeaderVar@50002 : Record 5026100;VAR JobForecastLineVar@50001 : Record 5026101);
+    VAR
+      JobForecastEntryLoc@50000 : Record 50601;
+    BEGIN
+      WITH JobForecastEntryLoc DO BEGIN
+        INIT;
+        "Entry No." := NextEntryNo;
+        NextEntryNo := NextEntryNo + 1;
+        "Job Forecast No." := JobForecastLineVar."Job Forecast No.";
+        "Job No." := JobForecastLineVar."Job No.";
+        Type := Type::"Work Package";
+        "No." := JobForecastLineVar."Work Package Code";
+        "Shortcut Dimension 1 Code" := JobForecastLineVar."Shortcut Dimension 1 Code";
+        "Shortcut Dimension 2 Code" := JobForecastLineVar."Shortcut Dimension 2 Code";
+        "Latest Version" := TRUE;
+        Date := JobForecastLineVar."Starting Date";
+        "User ID" := USERID;
+        "Release Date" := JobForecastHeaderVar."Release Date";
+        "Sales Profit EAC" := JobForecastLineVar."Sales Profit EAC";
+        "Total EAC" := JobForecastLineVar."Total EAC";
+        "Sales Profit EAC" := JobForecastLineVar."Sales Profit EAC";
+        "Job Account No." := JobForecastLineVar."Job Account No.";
+        "Sales Job Account No." := JobForecastLineVar."Sales Job Account No.";
+        "Overhead Level 1 (LCY)" := JobForecastLineVar."FC Overhead Level 1 (LCY)";
+        "Overhead Level 2 (LCY)" := JobForecastLineVar."FC Overhead Level 2 (LCY)";
+        "Administration Overhead (LCY)" := JobForecastLineVar."FC Administration Oh. (LCY)";
+        "Sales Overhead (LCY)" := JobForecastLineVar."FC Sales Overhead (LCY)";
+        "Risk Overhead (LCY)" := JobForecastLineVar."FC Risk Overhead (LCY)";
+        "Interest Overhead (LCY)" := JobForecastLineVar."FC Interest Overhead (LCY)";
+        "Total Cost with Overhead (LCY)" := JobForecastLineVar."FC Total Cost with Oh. (LCY)";
+        INSERT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateJobAccEntryFromBudgetEntry@50005(VAR JobForecastHeaderVar@50002 : Record 5026100;VAR JobForecastDetailLineVar@50001 : Record 50600);
+    VAR
+      JobForecastEntryLoc@50000 : Record 50601;
+    BEGIN
+      WITH JobForecastEntryLoc DO BEGIN
+        INIT;
+        "Entry No." := NextEntryNo;
+        NextEntryNo := NextEntryNo + 1;
+        "Job Forecast No." := JobForecastDetailLineVar."Job Forecast No.";
+        "Job No." := JobForecastDetailLineVar."Job No.";
+        Type := JobForecastDetailLineVar.Type;
+        "No." := JobForecastDetailLineVar."No.";
+        "Total EAC" := JobForecastDetailLineVar."H EAC";
+        "Shortcut Dimension 1 Code" := JobForecastDetailLineVar."Shortcut Dimension 1 Code";
+        "Shortcut Dimension 2 Code" := JobForecastDetailLineVar."Shortcut Dimension 2 Code";
+        "Dimension Set ID" := JobForecastDetailLineVar."Dimension Set ID";
+        "Latest Version" := TRUE;
+        Date := JobForecastDetailLineVar."Starting Date";
+        "User ID" := USERID;
+        "Release Date" := JobForecastHeaderVar."Release Date";
+        "Sales Profit EAC" := JobForecastDetailLineVar."Sales Profit EAC";
+        "Total EAC" := JobForecastDetailLineVar."Total EAC";
+        "Sales Profit EAC" := JobForecastDetailLineVar."Sales Profit EAC";
+        "Job Account No." := JobForecastDetailLineVar."Job Account No.";
+        "Sales Job Account No." := JobForecastDetailLineVar."Sales Job Account No.";
+        "Overhead Level 1 (LCY)" := JobForecastDetailLineVar."FC Overhead Level 1 (LCY)";
+        "Overhead Level 2 (LCY)" := JobForecastDetailLineVar."FC Overhead Level 2 (LCY)";
+        "Administration Overhead (LCY)" := JobForecastDetailLineVar."FC Administration Oh. (LCY)";
+        "Sales Overhead (LCY)" := JobForecastDetailLineVar."FC Sales Overhead (LCY)";
+        "Risk Overhead (LCY)" := JobForecastDetailLineVar."FC Risk Overhead (LCY)";
+        "Interest Overhead (LCY)" := JobForecastDetailLineVar."FC Interest Overhead (LCY)";
+        "Total Cost with Overhead (LCY)" := JobForecastDetailLineVar."FC Total Cost with Oh. (LCY)";
+        INSERT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetNextEntyNo@50004() : Integer;
+    VAR
+      JobForecastEntryLoc@50000 : Record 50601;
+    BEGIN
+      JobForecastEntryLoc.RESET;
+      JobForecastEntryLoc.LOCKTABLE;
+      IF NOT JobForecastEntryLoc.FINDLAST THEN BEGIN
+        EXIT(1);
+      END;
+      EXIT(JobForecastEntryLoc."Entry No." + 1);
+    END;
+
+    [EventSubscriber(Table,167,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE DeleteJobForecastEntriesAfterDeleteJob@50003(VAR Rec@50000 : Record 167;RunTrigger@50001 : Boolean);
+    VAR
+      JobForecastEntryLoc@50002 : Record 50601;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      JobForecastEntryLoc.RESET;
+      JobForecastEntryLoc.SETRANGE("Job No.",Rec."No.");
+      IF NOT JobForecastEntryLoc.ISEMPTY THEN BEGIN
+        JobForecastEntryLoc.DELETEALL(FALSE);
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5026100,OnAfterReleasedForecast)]
+    LOCAL PROCEDURE CreateForecastEntriesOnReleaseForeCast@50010(VAR JobForecastHeaderVar@50000 : Record 5026100);
+    BEGIN
+      JobForecastHeaderVar.TESTFIELD("Job No.");
+
+      MakeOldEntriesObsolete(JobForecastHeaderVar);
+
+      // Create New Entries
+      CreateUpdateForecastEntries(JobForecastHeaderVar,TRUE);
+    END;
+
+    [EventSubscriber(Codeunit,5026100,OnAfterReOpenedForecast)]
+    LOCAL PROCEDURE ReactivateLatestVersionOnReopen@50009(VAR JobForecastHeaderVar@50000 : Record 5026100);
+    BEGIN
+      ReactivateLatestVersion(JobForecastHeaderVar);
+    END;
+
+    [EventSubscriber(Table,5026100,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE ReactivateLatestVersionOnDelete@50014(VAR Rec@50000 : Record 5026100;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+      ReactivateLatestVersion(Rec);
+    END;
+
+    LOCAL PROCEDURE ReactivateLatestVersion@50015(VAR JobForecastHeaderVar@50000 : Record 5026100);
+    VAR
+      LastJobForecastHeader@50003 : Record 5026100;
+    BEGIN
+      UpdateEntriesForReopenedForecast(JobForecastHeaderVar);
+
+      LastJobForecastHeader.RESET;
+      LastJobForecastHeader.SETCURRENTKEY("Job No.","Forecast Status","Release Date");
+      LastJobForecastHeader.SETRANGE("Job No.",JobForecastHeaderVar."Job No.");
+      LastJobForecastHeader.SETRANGE("Forecast Status",LastJobForecastHeader."Forecast Status"::Released);
+      IF LastJobForecastHeader.FINDLAST THEN BEGIN
+        // Only Update
+        CreateUpdateForecastEntries(LastJobForecastHeader,FALSE);
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     54/50        On Release of Forecast, Job Forecast entries will be created.
+    }
+    END.
+  }
+}
+

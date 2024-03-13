@@ -1,0 +1,73 @@
+OBJECT Table 5025986 Job Evaluation Template Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.11.12;
+    Time=01:00:00;
+    Version List=PSA7.00;
+  }
+  PROPERTIES
+  {
+    OnDelete=BEGIN
+               JobEvalTemplLine.RESET;
+               JobEvalTemplLine.SETRANGE("Job No.","Job No.");
+               JobEvalTemplLine.SETRANGE("Evaluation Book Code","Evaluation Book Code");
+               JobEvalTemplLine.SETRANGE("Posting Period","Posting Period");
+               JobEvalTemplLine.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Projektbewertungsvorlagenkopf;
+               ENU=Job Evaluation Template Header];
+    LookupPageID=Page5025990;
+    DrillDownPageID=Page5025990;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Evaluation Book Code;Code10        ;TableRelation="Evaluation Book";
+                                                   CaptionML=[DEU=Bewertungsbuchcode;
+                                                              ENU=Evaluation Book Code];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Posting Period      ;Date          ;TableRelation="Accounting Period";
+                                                   CaptionML=[DEU=Buchungsperiode;
+                                                              ENU=Posting Period];
+                                                   NotBlank=Yes }
+    { 5   ;   ;Mark as Posted      ;Boolean       ;CaptionML=[DEU=Als gebucht kennzeichnen;
+                                                              ENU=Mark as Posted] }
+  }
+  KEYS
+  {
+    {    ;Job No.,Evaluation Book Code,Posting Period;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      JobEvalTemplLine@1000 : Record 5025987;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project 500
+      ---------------------------------------------------------------
+      Extended Job Evaluation
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      stw Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  25.07.08    stw  3128         created
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,128 @@
+OBJECT Table 99 Item Vendor
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.24,HIS14.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               InsertItemCrossReference;
+             END;
+
+    OnModify=BEGIN
+               UpdateItemCrossReference;
+             END;
+
+    OnDelete=BEGIN
+               DeleteItemCrossReference;
+             END;
+
+    OnRename=BEGIN
+               UpdateItemCrossReference;
+             END;
+
+    CaptionML=[DEU=Artikellieferant;
+               ENU=Item Vendor];
+    LookupPageID=Page114;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   OnValidate=BEGIN
+                                                                Vend.GET("Vendor No.");
+                                                                "Lead Time Calculation" := Vend."Lead Time Calculation";
+
+                                                                // START KVS001.stw
+                                                                CALCFIELDS("Vendor Name");
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.];
+                                                   NotBlank=Yes }
+    { 6   ;   ;Lead Time Calculation;DateFormula  ;OnValidate=BEGIN
+                                                                LeadTimeMgt.CheckLeadTimeIsNotNegative("Lead Time Calculation");
+                                                              END;
+
+                                                   CaptionML=[DEU=Beschaffungszeit;
+                                                              ENU=Lead Time Calculation] }
+    { 7   ;   ;Vendor Item No.     ;Text30        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
+    { 5700;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 50000;  ;Vendor Name         ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
+                                                   CaptionML=[DEU=Kreditorname;
+                                                              ENU=Vendor Name];
+                                                   Description=KVS NEw;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Vendor No.,Item No.,Variant Code        ;Clustered=Yes }
+    {    ;Item No.,Variant Code,Vendor No.         }
+    {    ;Vendor No.,Vendor Item No.               }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Vend@1000 : Record 23;
+      ItemCrossReference@1002 : Record 5717;
+      DistIntegration@1001 : Codeunit 5702;
+      LeadTimeMgt@1003 : Codeunit 5404;
+
+    LOCAL PROCEDURE InsertItemCrossReference@1();
+    BEGIN
+      IF ItemCrossReference.WRITEPERMISSION THEN
+        IF ("Vendor No." <> '') AND ("Item No." <> '') THEN
+          DistIntegration.InsertItemCrossReference(Rec);
+    END;
+
+    LOCAL PROCEDURE DeleteItemCrossReference@2();
+    BEGIN
+      IF ItemCrossReference.WRITEPERMISSION THEN
+        IF ("Vendor No." <> '') AND ("Item No." <> '') THEN
+          DistIntegration.DeleteItemCrossReference(Rec);
+    END;
+
+    LOCAL PROCEDURE UpdateItemCrossReference@6();
+    BEGIN
+      IF ItemCrossReference.WRITEPERMISSION THEN
+        IF ("Vendor No." <> '') AND ("Item No." <> '') THEN
+          IF ("Vendor No." <> xRec."Vendor No.") OR ("Item No." <> xRec."Item No.") OR
+             ("Variant Code" <> xRec."Variant Code") OR ("Vendor Item No." <> xRec."Vendor Item No.")
+          THEN
+            DistIntegration.UpdateItemCrossReference(Rec,xRec);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-06  stw     1594         New Field Vendor NAme
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      002 HIS216  2021-02-26  DAKO    200046442    Fieldlength of "Vendor Item No." = 30
+    }
+    END.
+  }
+}
+

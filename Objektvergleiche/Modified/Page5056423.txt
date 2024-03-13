@@ -1,0 +1,301 @@
+OBJECT Page 5056423 Planning Lines/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.03.21;
+    Time=14:31:08;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Planungs-Zeilen;
+               ENU=Planning Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5056260;
+    PageType=Document;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetup.GET('1');
+                 GrSetup2.GET('1');
+                 RESET;
+                 IF GcEmplNo <> '' THEN BEGIN
+                   FILTERGROUP(4);
+                   SETRANGE("No.",GcEmplNo);
+                   FILTERGROUP(0);
+                 END;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF GrSetup2."GE/Filter Planning Lines" = GrSetup2."GE/Filter Planning Lines"::"Begin of Current Year" THEN BEGIN
+                         SETRANGE("Date Filter",GrSetup."GE/Begin of Current Year",GuStdServices.TvGoYear(GrSetup."GE/End of Current Year",1,FALSE,FALSE));
+                       END ELSE BEGIN
+                         IF GrSetup2."GE/Filter Planning Lines" = GrSetup2."GE/Filter Planning Lines"::"Begin of Current Period" THEN BEGIN
+                           SETRANGE("Date Filter",GrSetup."GE/Begin of Current Period",GuStdServices.TvGoYear(GrSetup."GE/End of Current Year",1,FALSE,FALSE));
+                         END;
+                       END;
+                     END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1900000002;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                Editable=FALSE }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                ImplicitType=Text50 }
+
+    { 7   ;1   ;Part      ;
+                ApplicationArea=#All;
+                SubPageLink=Employee No.=FIELD(No.),
+                            Current Date=FIELD(Date Filter);
+                PagePartID=Page5056424 }
+
+    { 1900000001;1;Group  ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter] }
+
+    { 24  ;2   ;Field     ;
+                Name=GtFilterEmployee;
+                CaptionML=[DEU=Personalfilter;
+                           ENU=Employee Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterEmployee;
+                OnValidate=BEGIN
+                             EmployeeFilter;
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 GtFilterEmployee := GvEmployee."No.";
+                                 EmployeeFilter;
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             CLEAR(GfEmployeeList1);
+                             IF GfEmployeeList1.RUNMODAL = ACTION::OK THEN BEGIN
+                               GfEmployeeList1.Back(LcEmplNo);
+                               GtFilterEmployee := LcEmplNo;
+                               EmployeeFilter;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Text30 }
+
+    { 1113500008;2;Field  ;
+                Name=GtFilterDepartment;
+                CaptionML=[DEU=Kostenstellenfilter;
+                           ENU=Department Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDepartment;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                ImplicitType=Text30 }
+
+    { 1113500007;2;Field  ;
+                Name=GtFilterDivision;
+                CaptionML=[DEU=Abteilungsfilter;
+                           ENU=Division Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDivision;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division));
+                ImplicitType=Text30 }
+
+    { 1113500006;2;Field  ;
+                Name=GtFilterActivity;
+                CaptionML=[DEU=TÑtigkeitsfilter;
+                           ENU=Activity Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterActivity;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity));
+                ImplicitType=Text30 }
+
+    { 1113500005;2;Field  ;
+                Name=GtFilterComp;
+                CaptionML=[DEU=Firmenfilter;
+                           ENU=Company Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterComp;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company));
+                ImplicitType=Text30 }
+
+    { 1113500004;2;Field  ;
+                Name=GtFilterPayGroup;
+                CaptionML=[DEU=Abrechnungskreisfilter;
+                           ENU=Pay Group Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterPayGroup;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group));
+                ImplicitType=Text30 }
+
+    { 1113500003;2;Field  ;
+                Name=GtFilterGroup1;
+                CaptionML=[DEU=Gruppe 1 Filter;
+                           ENU=Group 1 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup1;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1));
+                ImplicitType=Text30 }
+
+    { 1113500002;2;Field  ;
+                Name=GtFilterGroup2;
+                CaptionML=[DEU=Gruppe 2 Filter;
+                           ENU=Group 2 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup2;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2));
+                ImplicitType=Text30 }
+
+    { 1113500001;2;Field  ;
+                Name=GtFilterGroup3;
+                CaptionML=[DEU=Gruppe 3 Filter;
+                           ENU=Group 3 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup3;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3));
+                ImplicitType=Text30 }
+
+    { 1113500000;2;Field  ;
+                Name=GtFilterTimeObj;
+                CaptionML=[DEU=Zeitobjektfilter;
+                           ENU=Time Object Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterTimeObj;
+                TableRelation="Time Object/T".No.;
+                ImplicitType=Text30 }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList1@1113500000 : Page 5056276;
+      GfEmployeeList2@1113500001 : Page 5056291;
+      GuStdServices@1113500002 : Codeunit 5056250;
+      GrInteger@1113500003 : Record 2000000026;
+      GrSetup@1113500004 : Record 5056250;
+      GrSetup2@1113500005 : Record 5056318;
+      GrEmployee1@1113500006 : Record 5056260;
+      GvEmployee@1113500007 : TEMPORARY Record 5056260;
+      GoPermissionType@1000000001 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000000 : Boolean;
+      GtFilterEmployee@1113500008 : Text[30];
+      GtFilterDepartment@1113500009 : Text[30];
+      GtFilterDivision@1113500010 : Text[30];
+      GtFilterActivity@1113500011 : Text[30];
+      GtFilterComp@1113500012 : Text[30];
+      GtFilterPayGroup@1113500013 : Text[30];
+      GtFilterGroup1@1113500014 : Text[30];
+      GtFilterGroup2@1113500015 : Text[30];
+      GtFilterGroup3@1113500016 : Text[30];
+      GtFilterTimeObj@1113500017 : Text[30];
+      GcEmplNo@1113500018 : Code[20];
+      TgError999@1000000002 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE Def@2(PcEmplNo@1113500000 : Code[20]);
+    BEGIN
+      GcEmplNo := PcEmplNo;
+    END;
+
+    PROCEDURE EmployeeFilter@1();
+    BEGIN
+      RESET;
+      IF GtFilterEmployee <> '' THEN
+        SETFILTER("No.",GtFilterEmployee);
+      IF GtFilterDepartment <> '' THEN
+        SETFILTER("Department No.",GtFilterDepartment);
+      IF GtFilterDivision <> '' THEN
+        SETFILTER("Division No.",GtFilterDivision);
+      IF GtFilterActivity <> '' THEN
+        SETFILTER("Activity No.",GtFilterActivity);
+      IF GtFilterComp <> '' THEN
+        SETFILTER("Company No.",GtFilterComp);
+      IF GtFilterPayGroup <> '' THEN
+        SETFILTER("Pay Group No.",GtFilterPayGroup);
+      IF GtFilterGroup1 <> '' THEN
+        SETFILTER("Group No. 1",GtFilterGroup1);
+      IF GtFilterGroup2 <> '' THEN
+        SETFILTER("Group No. 2",GtFilterGroup2);
+      IF GtFilterGroup3 <> '' THEN
+        SETFILTER("Group No. 3",GtFilterGroup3);
+      IF GtFilterTimeObj <> '' THEN
+        SETFILTER("Time Object No.",GtFilterTimeObj);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,99 @@
+OBJECT Codeunit 50126 Ext. Production BOM Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE UpdateUnitPriceAndWeightInBOMLine@50001(VAR ProductionBOMHeaderVar@50005 : Record 99000771);
+    VAR
+      ProdBOMHeaderLoc@50000 : Record 99000771;
+      ProdBOMLineLoc@50001 : Record 99000772;
+      ItemLoc@50002 : Record 27;
+      VersionMgt@50004 : Codeunit 99000756;
+      ActiveVersionCodeLoc@50003 : Code[20];
+    BEGIN
+      IF ProductionBOMHeaderVar.Status IN [ProductionBOMHeaderVar.Status::Certified,ProductionBOMHeaderVar.Status::Closed] THEN BEGIN
+        ProductionBOMHeaderVar.TESTFIELD(Status, ProductionBOMHeaderVar.Status::"Under Development");
+      END;
+      ProdBOMHeaderLoc := ProductionBOMHeaderVar;
+      ProdBOMHeaderLoc.SETRECFILTER;
+      ActiveVersionCodeLoc := VersionMgt.GetBOMVersion(ProductionBOMHeaderVar."No.",WORKDATE,TRUE);
+
+      ProdBOMLineLoc.SETRANGE("Production BOM No.", ProdBOMHeaderLoc."No.");
+      ProdBOMLineLoc.SETRANGE("Version Code", ActiveVersionCodeLoc);
+      IF ProdBOMLineLoc.FINDSET THEN BEGIN
+        REPEAT
+          IF ProdBOMLineLoc.Type = ProdBOMLineLoc.Type::Item THEN BEGIN
+            IF ItemLoc.GET(ProdBOMLineLoc."No.") THEN BEGIN
+              ProdBOMLineLoc.VALIDATE("Net Weight", ItemLoc."Net Weight");
+              ProdBOMLineLoc.VALIDATE("Unit Cost", ItemLoc."Unit Cost");
+              ProdBOMLineLoc.VALIDATE("Gross Weight",ItemLoc."Gross Weight");
+              ProdBOMLineLoc.MODIFY;
+            END;
+          END;
+        UNTIL ProdBOMLineLoc.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE UpdateDescriptionInBOMLine@50002(VAR ProductionBOMHeaderVar@50005 : Record 99000771);
+    VAR
+      ProdBOMHeaderLoc@50000 : Record 99000771;
+      ProdBOMLineLoc@50001 : Record 99000772;
+      ItemLoc@50002 : Record 27;
+      VersionMgt@50004 : Codeunit 99000756;
+      ActiveVersionCodeLoc@50003 : Code[20];
+    BEGIN
+      IF ProductionBOMHeaderVar.Status IN [ProductionBOMHeaderVar.Status::Certified,ProductionBOMHeaderVar.Status::Closed] THEN BEGIN
+        ProductionBOMHeaderVar.TESTFIELD(Status, ProductionBOMHeaderVar.Status::"Under Development");
+      END;
+      ProdBOMHeaderLoc := ProductionBOMHeaderVar;
+      ProdBOMHeaderLoc.SETRECFILTER;
+      ActiveVersionCodeLoc := VersionMgt.GetBOMVersion(ProductionBOMHeaderVar."No.",WORKDATE,TRUE);
+
+      ProdBOMLineLoc.SETRANGE("Production BOM No.", ProdBOMHeaderLoc."No.");
+      ProdBOMLineLoc.SETRANGE("Version Code", ActiveVersionCodeLoc);
+      IF ProdBOMLineLoc.FINDSET THEN BEGIN
+        REPEAT
+          IF ProdBOMLineLoc.Type = ProdBOMLineLoc.Type::Item THEN BEGIN
+            IF ItemLoc.GET(ProdBOMLineLoc."No.") THEN BEGIN
+              ProdBOMLineLoc.Description := ItemLoc.Description;
+              ProdBOMLineLoc.MODIFY;
+            END;
+          END;
+        UNTIL ProdBOMLineLoc.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          917          Insert new function UpdateUnitPriceAndWeightInBOMLine
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS083  2020-05-14  DAKO    KVS917       UpdateUnitPriceAndWeightInBOMLine Gross Weight
+                                                    CalcFormula for Total Weight per Total Gross Weight of BOM Lines
+      002 HIS330  2021-09-09  DAKO    200056301    New Function "UpdateDescriptionInBOMLine"
+    }
+    END.
+  }
+}
+

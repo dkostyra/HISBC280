@@ -1,0 +1,45 @@
+OBJECT Codeunit 50125 Ext. CRK Part Account
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5050255,OnAfterValidateEvent,"Job No./Customer")]
+    LOCAL PROCEDURE ValidateShortcutDimensionsAfterValidate@50001(VAR Rec@50000 : Record 5050255;VAR xRec@50001 : Record 5050255;CurrFieldNo@50002 : Integer);
+    BEGIN
+      Rec.VALIDATE("Shortcut Dimension 1 Code");
+      Rec.VALIDATE("Shortcut Dimension 2 Code");
+    END;
+
+    [EventSubscriber(Table,5050255,OnBeforeGetHeaderData)]
+    LOCAL PROCEDURE FilLEmployeeNoOnBeforeGetHeaderData@50002(VAR pPartAcc@50000 : Record 5050255;pAcc@50001 : Record 5050254);
+    BEGIN
+      IF pPartAcc."Employee No." = '' THEN BEGIN
+        pPartAcc."Employee No." := pAcc."Employee-No.";
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     (LUDU)       Bugfixing
+    }
+    END.
+  }
+}
+

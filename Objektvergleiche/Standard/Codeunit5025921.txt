@@ -1,0 +1,610 @@
+OBJECT Codeunit 5025921 Post Job Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.08.20;
+    Time=12:00:00;
+    Version List=PSA14.00.30;
+  }
+  PROPERTIES
+  {
+    TableNo=5025920;
+    Permissions=TableData 6507=rimd,
+                TableData 5025922=imd,
+                TableData 5025923=imd,
+                TableData 5025924=imd,
+                TableData 5026294=imd;
+    OnRun=BEGIN
+            JobDocumentHeader.COPY(Rec);
+            PerformAll := TRUE;
+            Code;
+            Rec := JobDocumentHeader;
+
+            WhseShip := TempWhseShptHeader.FINDFIRST;
+            IF WhseShip THEN BEGIN
+              TempWhseShptHeader.FINDFIRST;
+              WhseShptHeader.GET(TempWhseShptHeader."No.");
+              WhsePostShpt.CreatePostedShptHeader(PostedWhseShptHeader,WhseShptHeader,"Shipment No.","Posting Date");
+            END;
+
+            IF WhseShip THEN BEGIN
+              WhsePostShpt.PostUpdateWhseDocuments(WhseShptHeader);
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text000@5025875 : TextConst 'DEU=Zeilen prÅfen                     #2######\;ENU=Check Lines                    #2######\';
+      Text001@5025874 : TextConst 'DEU=Zeilen buchen                     #3######;ENU=Post Lines                     #3######';
+      Text002@5025873 : TextConst 'DEU=Buchen von Projektlieferschein %1;ENU=Posting of Job Shipment %1';
+      Text003@5025872 : TextConst 'DEU=Es gibt nichts zu buchen.;ENU=There is nothing to post.';
+      SourceCodeSetup@5025891 : Record 242;
+      JobDocumentHeader@5025890 : Record 5025920;
+      JobDocumentLine@5025889 : Record 5025921;
+      JobCheckCommLine@5025888 : Record 5025922;
+      JobCheckCommLine2@5025887 : Record 5025922;
+      PostedJobDocumentHeader@5025886 : Record 5025923;
+      PostedJobDocumentLine@5025885 : Record 5025924;
+      Job@5025866 : Record 167;
+      TempTrackingSpecification@5025864 : TEMPORARY Record 336;
+      TempHandlingSpecification@5025862 : TEMPORARY Record 336;
+      DimMgt@5025871 : Codeunit 408;
+      PSADimMgt@5025850 : Codeunit 5025947;
+      NoSeriesMgt@5025884 : Codeunit 396;
+      PostJobJournalLine@5025883 : Codeunit 1012;
+      PostTimeJournalLine@5025882 : Codeunit 5025853;
+      ReserveJobShipmentLine@5025865 : Codeunit 5025918;
+      JobTransferLine@5025852 : Codeunit 1004;
+      JobTimeTransferLine@5025892 : Codeunit 5025858;
+      Window@5025881 : Dialog;
+      CheckSourceCode@5025878 : Code[10];
+      CheckLineCounter@5025880 : Integer;
+      PostLineCounter@5025879 : Integer;
+      ItemLedgShptEntryNo@5025863 : Integer;
+      ModifyHeader@5025877 : Boolean;
+      PerformAll@5025876 : Boolean;
+      Text004@5025861 : TextConst 'DEU=Buchen von Int. Projektauftrag %1;ENU=Posting Internal Job Order %1';
+      Text1000@5025867 : TextConst 'DEU=Die Kombination der in %1 verwendeten Dimensionen ist gesperrt. %2;ENU=The combination of dimensions used in %1 is blocked. %2';
+      Text1001@5025868 : TextConst 'DEU=Die Kombination der in %1, Zeilennr. %2, verwendeten Dimensionen ist gesperrt. %3;ENU=The combination of dimensions used in %1, line no. %2 is blocked. %3';
+      Text1002@5025869 : TextConst 'DEU=Die Dimensionen, die in %1 verwendet werden, sind ungÅltig. %2;ENU=The dimensions used in %1 are invalid. %2';
+      Text1003@5025870 : TextConst 'DEU=Die Dimensionen, die in %1, Zeilennr. %2, verwendet werden, sind ungÅltig. %3;ENU=The dimensions used in %1, line no. %2 are invalid. %3';
+      TempWhseShptHeader@5025851 : TEMPORARY Record 7320;
+      WhseShptHeader@5025853 : Record 7320;
+      WhsePostShpt@5025854 : Codeunit 5763;
+      PostedWhseShptHeader@5025855 : Record 7322;
+      PostedWhseShptLine@5025856 : Record 7323;
+      WhseShip@5025857 : Boolean;
+      WhseShptLine@5025858 : Record 7321;
+      TempWhseSplitSpecification@5025859 : TEMPORARY Record 336;
+      JobShipRelease@5025860 : Codeunit 5025877;
+
+    LOCAL PROCEDURE Code@5025850();
+    BEGIN
+      SourceCodeSetup.GET;
+      IF JobDocumentHeader."Document Type" = JobDocumentHeader."Document Type"::"Internal Job Order" THEN BEGIN
+        CheckSourceCode := SourceCodeSetup."Internal Job Order";
+      END ELSE BEGIN
+        CheckSourceCode := SourceCodeSetup."Job Shipment";
+      END;
+
+      WITH JobDocumentHeader DO BEGIN
+        TESTFIELD("Posting Date");
+
+        Window.OPEN(
+          ' #1########################################\' +
+          Text000 +
+          Text001);
+
+        IF "Document Type" = "Document Type"::"Internal Job Order" THEN
+          Window.UPDATE(1,STRSUBSTNO(Text004,"No."))
+        ELSE
+          Window.UPDATE(1,STRSUBSTNO(Text002,"No."));
+
+        Job.GET("Job No.");
+
+        // START PSA037.stw
+        OnAfterTestJobDocumentHeader(JobDocumentHeader);
+        // STOP PSA037.stw
+
+        JobDocumentLine.RESET;
+        JobDocumentLine.SETRANGE("Document Type","Document Type");
+        JobDocumentLine.SETRANGE("Document No.","No.");
+        JobDocumentLine.SETFILTER(Quantity,'<>%1',0);
+        JobDocumentLine.SETFILTER("Quantity to perform",'<>%1',0);
+        IF NOT JobDocumentLine.FINDFIRST THEN
+          ERROR(Text003);
+
+        // START PSA030.stw
+        // START PSA039.stw
+        PSADimMgt.CheckGlobalDim("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",STRSUBSTNO('%1 %2',TABLECAPTION,GETPOSITION(TRUE)));
+        // STOP PSA039.stw
+
+        CheckDimComb(0,"Dimension Set ID");
+        CheckDimValuePosting(0,"Dimension Set ID");
+        // STOP PSA030.stw
+        // Check Lines
+        CheckLineCounter := 0;
+        JobDocumentLine.RESET;
+        JobDocumentLine.SETCURRENTKEY("Document Type","Document No.","Line No.");
+        JobDocumentLine.SETRANGE("Document Type","Document Type");
+        JobDocumentLine.SETRANGE("Document No.","No.");
+        JobDocumentLine.SETFILTER("Quantity to perform",'<>%1',0);
+        IF JobDocumentLine.FINDSET THEN
+          REPEAT
+            CheckLineCounter := CheckLineCounter + 1;
+            Window.UPDATE(2,CheckLineCounter);
+            CheckJobdocumentLine(JobDocumentLine);
+            // START PSA037.stw
+            OnAfterTestJobDocumenLine(JobDocumentLine,JobDocumentHeader);
+            // STOP PSA037.stw
+          UNTIL JobDocumentLine.NEXT = 0;
+
+        // Check and set Numbers:
+        IF "No. Series" <> '' THEN
+          TESTFIELD("Shipping No. Series");
+        "Shipment No." := NoSeriesMgt.GetNextNo("Shipping No. Series","Posting Date",TRUE);
+        ModifyHeader := TRUE;
+        IF ModifyHeader THEN
+          MODIFY;
+
+        COMMIT;
+
+        CLEAR(PostJobJournalLine);
+
+        // insert posted ReceiptHeader:
+        PostedJobDocumentHeader.INIT;
+
+        PostedJobDocumentHeader.TRANSFERFIELDS(JobDocumentHeader);
+        // start psa26.mr + PSA034.stw
+        CALCFIELDS(Name,"Name 2",Address,"Address 2",City,Contact,"Name 3",County,"Country/Region Code");
+        // STOP PSA034.stw
+        PostedJobDocumentHeader.Name := Name;
+        PostedJobDocumentHeader."Name 2" := "Name 2";
+        PostedJobDocumentHeader.Address := Address;
+        PostedJobDocumentHeader."Address 2" := "Address 2";
+        PostedJobDocumentHeader.City := City;
+        PostedJobDocumentHeader.Contact := Contact;
+        PostedJobDocumentHeader."Name 3" := "Name 3";
+        PostedJobDocumentHeader.County := County;
+        PostedJobDocumentHeader."Country/Region Code" := "Country/Region Code";
+      //stop psa26.mr
+        IF "Shipment No." <> '' THEN BEGIN
+          PostedJobDocumentHeader."No." := "Shipment No.";
+        END;
+        PostedJobDocumentHeader."No. Series" := "Shipping No. Series";
+        PostedJobDocumentHeader.OrderNumber := "No.";
+        PostedJobDocumentHeader."Comment DocType" := PostedJobDocumentHeader."Comment DocType" + 1;
+        PostedJobDocumentHeader.INSERT;
+
+        // START PSA035.stw
+        CopyJobDocText(
+          "Document Type","No.",0,
+          PostedJobDocumentHeader."No.",0);
+        // STOP PSA035.stw
+
+        // Insert posted Check Lines and post Ship. on Lines with Items
+        PostLineCounter := 0;
+        JobDocumentLine.RESET;
+        JobDocumentLine.SETRANGE("Document Type","Document Type");
+        JobDocumentLine.SETRANGE("Document No.","No.");
+        IF JobDocumentLine.FINDSET THEN
+          REPEAT
+            PostLineCounter := PostLineCounter + 1;
+            Window.UPDATE(3,PostLineCounter);
+            //start psa23.rd
+            //IF JobDocumentLine.Type = 3 THEN BEGIN  //Commentlines
+            IF JobDocumentLine.Type IN [3..9] THEN BEGIN
+            //stop psa23.rd
+              PostedJobDocumentLine.INIT;
+              PostedJobDocumentLine.TRANSFERFIELDS(JobDocumentLine);
+              PostedJobDocumentLine."Document No." := "Shipment No.";
+              PostedJobDocumentLine.OrderNumber := JobDocumentLine."Document No.";
+              PostedJobDocumentLine."Order Line No." := JobDocumentLine."Line No.";
+              PostedJobDocumentLine.INSERT;
+            END ELSE BEGIN
+              IF JobDocumentLine."Quantity to perform" <> 0 THEN
+                PostJobDocumentLine(JobDocumentLine);
+
+              IF JobDocumentLine."Quantity to perform" + JobDocumentLine."Quantity performed" < JobDocumentLine.Quantity THEN
+                PerformAll := FALSE;
+              JobDocumentLine."Quantity performed" := JobDocumentLine."Quantity performed" + JobDocumentLine."Quantity to perform";
+              JobDocumentLine."Quantity performed (Base)" := JobDocumentLine."Quantity performed (Base)" +
+                  JobDocumentLine."Quantity to perform (Base)";
+              JobDocumentLine."Remaining Quantity" := JobDocumentLine.Quantity-JobDocumentLine."Quantity performed";
+              JobDocumentLine."Remaining Qty. (Base)" := JobDocumentLine."Quantity (Base)"-JobDocumentLine."Quantity performed (Base)";
+              JobDocumentLine."Outstanding Amount (LCY)" := JobDocumentLine."Remaining Quantity" * JobDocumentLine."Unit Price (LCY)";
+              JobDocumentLine."Quantity to perform" := JobDocumentLine."Remaining Quantity";
+              JobDocumentLine."Quantity to perform (Base)" := JobDocumentLine."Remaining Qty. (Base)";
+              JobDocumentLine."Completely Shipped" := (JobDocumentLine.Quantity <> 0) AND (JobDocumentLine."Remaining Quantity" = 0);
+              JobDocumentLine.VALIDATE(Chargeable);
+              // Start psa040.dm
+              PostedJobDocumentLine."Remaining Quantity" := JobDocumentLine."Remaining Quantity";
+              PostedJobDocumentLine."Remaining Qty. (Base)" := JobDocumentLine."Remaining Qty. (Base)";
+              PostedJobDocumentLine.MODIFY;
+              // Stop psa040.dm
+              IF JobDocumentLine.Type <> JobDocumentLine.Type::Resource THEN
+                JobDocumentLine.MODIFY;
+            END;
+          UNTIL JobDocumentLine.NEXT = 0;
+
+        JobShipRelease.Release(JobDocumentHeader);
+
+        // Delete JobControlHeader-Lines
+        JobDocumentLine.RESET;
+        JobDocumentLine.SETRANGE("Document Type","Document Type");
+        JobDocumentLine.SETRANGE("Document No.","No.");
+        IF PerformAll THEN BEGIN
+          JobDocumentLine.DELETEALL;
+        END;
+
+        JobCheckCommLine.RESET;
+        IF "Document Type" = "Document Type"::"Internal Job Order" THEN
+          JobCheckCommLine.SETRANGE("Document Type",JobCheckCommLine."Document Type"::InternalJobOrder)
+        ELSE
+          JobCheckCommLine.SETRANGE("Document Type",JobCheckCommLine."Document Type"::JobShipment);
+        JobCheckCommLine.SETRANGE("No.","No.");
+        IF JobCheckCommLine.FINDSET THEN BEGIN
+          REPEAT
+            JobCheckCommLine2.TRANSFERFIELDS(JobCheckCommLine);
+            JobCheckCommLine2."Document Type" := JobCheckCommLine."Document Type" + 1;
+            JobCheckCommLine2."No." := "Shipment No.";
+            JobCheckCommLine2.INSERT;
+            IF PerformAll THEN BEGIN
+              JobCheckCommLine.DELETE;
+            END;
+          UNTIL JobCheckCommLine.NEXT = 0;
+        END;
+        IF PerformAll THEN BEGIN
+          DELETE(TRUE);
+        END;
+      END;
+
+      COMMIT;
+      CLEAR(PostJobJournalLine);
+      Window.CLOSE;
+    END;
+
+    LOCAL PROCEDURE CheckJobdocumentLine@5025851(JobDocumentLine2@5025853 : Record 5025921);
+    VAR
+      ItemLoc@5025852 : Record 27;
+      GLAcc@5025851 : Record 15;
+      Resource@5025850 : Record 156;
+    BEGIN
+      WITH JobDocumentLine2 DO BEGIN
+        // General Checks:
+        IF "No." = '' THEN BEGIN
+          TESTFIELD(Quantity,0);
+          TESTFIELD("Quantity to perform",0);
+          EXIT;
+        END;
+        TESTFIELD("Job No.");
+        CASE Type OF
+          Type::"Account (G/L)":
+            BEGIN
+              GLAcc.GET("No.");
+              GLAcc.TESTFIELD(Blocked,FALSE);
+            END;
+          Type::Item:
+            BEGIN
+              ItemLoc.GET("No.");
+              ItemLoc.TESTFIELD(Blocked,FALSE);
+            END;
+          Type::Resource:
+            BEGIN
+              Resource.GET("No.");
+              Resource.TESTFIELD(Blocked,FALSE);
+            END;
+        END;
+        // START PSA030.stw
+        // START PSA039.stw
+        PSADimMgt.CheckGlobalDim("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",STRSUBSTNO('%1 %2',TABLECAPTION,GETPOSITION(TRUE)));
+        // STOP PSA039.stw
+        CheckDimComb("Line No.","Dimension Set ID");
+        CheckDimValuePosting("Line No.","Dimension Set ID");
+        // STOP PSA030.stw
+      END;
+    END;
+
+    LOCAL PROCEDURE PostJobDocumentLine@5025853(JobDocumentLine2@5025852 : Record 5025921);
+    VAR
+      ItemLedgShptEntryNoLoc@5025851 : Integer;
+      InternalJobNoLoc@5025850 : Code[20];
+    BEGIN
+      WITH JobDocumentLine2 DO BEGIN
+
+        // PostJobEntry (Shipping):
+        IF NOT "No Usage Posting" THEN
+          IF Type = Type::Resource THEN
+            PostTimeJournlLine(JobDocumentLine2)
+          ELSE BEGIN
+         //start psa19.mr
+            IF "Budget Line No." <> 0 THEN
+              CheckBudgetLineReservations(JobDocumentLine2);
+            PostJobJournlLine(JobDocumentLine2);
+          END;
+      //stop psa19.mr
+        // Insert Post. ShipLine:
+        PostedJobDocumentLine.INIT;
+        PostedJobDocumentLine.TRANSFERFIELDS(JobDocumentLine2);
+        PostedJobDocumentLine."Document No." := JobDocumentHeader."Shipment No.";
+        PostedJobDocumentLine.Quantity := "Quantity to perform";
+        PostedJobDocumentLine."Quantity (Base)" := "Quantity to perform (Base)";
+        PostedJobDocumentLine."Total Price (LCY)" := "Unit Price (LCY)" * "Quantity to perform";
+        PostedJobDocumentLine."Total Cost (LCY)" := "Quantity to perform" * "Unit Cost (LCY)";
+        PostedJobDocumentLine.OrderNumber := "Document No.";
+        PostedJobDocumentLine."Order Line No." := "Line No.";
+        PostedJobDocumentLine."Source Code" := CheckSourceCode;
+        ItemLedgShptEntryNoLoc := InsertShptEntryRelation(PostedJobDocumentLine); // ItemLedgShptEntryNoLoc
+        PostedJobDocumentLine.INSERT;
+
+        // START PSA035.stw
+        CopyJobDocText(
+          "Document Type","Document No.","Line No.",
+          PostedJobDocumentLine."Document No.",PostedJobDocumentLine."Line No.");
+        // STOP PSA035.stw
+
+        WhseShptLine.SETCURRENTKEY(
+          "No.","Source Type","Source Subtype","Source No.","Source Line No.");
+        WhseShptLine.SETRANGE("No.",WhseShptHeader."No.");
+        WhseShptLine.SETRANGE("Source Type",DATABASE::"Job Document Line");
+        WhseShptLine.SETRANGE("Source Subtype","Document Type");
+        WhseShptLine.SETRANGE("Source No.","Document No.");
+        WhseShptLine.SETRANGE("Source Line No.","Line No.");
+        IF WhseShptLine.FINDFIRST THEN BEGIN
+          WhseShptLine.TESTFIELD("Qty. to Ship",PostedJobDocumentLine.Quantity);
+          InternalJobNoLoc := PostedJobDocumentLine."Document No." ;
+          WhsePostShpt.CreatePostedShptLineforJob(
+            WhseShptLine,PostedWhseShptHeader,PostedWhseShptLine,TempWhseSplitSpecification,WhseShptHeader,InternalJobNoLoc);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE PostTimeJournlLine@5025855(JobDocumentLine2@5025851 : Record 5025921);
+    VAR
+      TimeJournalLine@5025850 : Record 5025850;
+    BEGIN
+      TimeJournalLine.INIT;
+      // START PSA030.stw
+      JobTimeTransferLine.FromJobDocumentLineToJobTimeJournalLine(JobDocumentLine2,JobDocumentHeader,PostedJobDocumentHeader,TimeJournalLine);
+      TimeJournalLine."Source Code" := CheckSourceCode;
+      TimeJournalLine."Person Responsible" := Job."Person Responsible";
+      PostTimeJournalLine.RunWithCheck(TimeJournalLine);
+      // STOP PSA030.stw
+    END;
+
+    LOCAL PROCEDURE PostJobJournlLine@5025854(JobDocumentLine2@5025851 : Record 5025921);
+    VAR
+      JobJournalLine@5025850 : Record 210;
+    BEGIN
+      JobJournalLine.INIT;
+      // START PSA033.stw
+      JobTransferLine.FromDocumentLineToJobJnlLine(JobJournalLine,JobDocumentHeader,PostedJobDocumentHeader,JobDocumentLine2);
+      JobJournalLine."Source Code" := CheckSourceCode;
+      JobJournalLine."Person Responsible" := Job."Person Responsible";
+      IF JobJournalLine.Type = JobJournalLine.Type::Item THEN
+        TransferReservToJobJnlLine(JobDocumentLine2,JobJournalLine,JobDocumentLine2."Quantity to perform (Base)",TempTrackingSpecification);
+
+      // STOP PSA033.stw
+      PostJobJournalLine.RunWithCheck(JobJournalLine);
+      // STOP PSA030.stw
+    END;
+
+    LOCAL PROCEDURE CheckDimComb@5025860(LineNoPar@5025850 : Integer;DimensionSetIDPar@5025851 : Integer);
+    BEGIN
+      // START PSA030.stw
+      IF NOT DimMgt.CheckDimIDComb(DimensionSetIDPar) THEN BEGIN
+        IF LineNoPar = 0 THEN BEGIN
+          ERROR(Text1000,JobDocumentHeader."No.",DimMgt.GetDimCombErr);
+        END ELSE BEGIN
+          ERROR(Text1001,JobDocumentHeader."No.",LineNoPar,DimMgt.GetDimCombErr);
+        END;
+      END;
+      // STOP PSA030.stw
+    END;
+
+    LOCAL PROCEDURE CheckDimValuePosting@5025861(LineNoPar@5025850 : Integer;DimensionSetIDPar@5025854 : Integer);
+    VAR
+      JobDocumentLineLoc@5025851 : Record 5025921;
+      TableIDArrLoc@5025852 : ARRAY [10] OF Integer;
+      NumberArrLoc@5025853 : ARRAY [10] OF Code[20];
+    BEGIN
+      // START PSA030.stw
+      IF LineNoPar <> 0 THEN BEGIN
+        JobDocumentLineLoc.GET(JobDocumentHeader."Document Type",JobDocumentHeader."No.",LineNoPar);
+        TableIDArrLoc[1] := DimMgt.TypeToTableID2(JobDocumentLineLoc.Type);
+        NumberArrLoc[1] := JobDocumentLineLoc."No.";
+        TableIDArrLoc[2] := DATABASE::Job;
+        NumberArrLoc[2] := JobDocumentLineLoc."Job No.";
+        TableIDArrLoc[3] := DATABASE::"Work Package";
+        NumberArrLoc[3] := JobDocumentLineLoc."Work Package Code";
+        IF NOT DimMgt.CheckDimValuePosting(TableIDArrLoc,NumberArrLoc,DimensionSetIDPar) THEN BEGIN
+          ERROR(Text1003,JobDocumentHeader."No.",LineNoPar,DimMgt.GetDimValuePostingErr);
+        END;
+      END ELSE BEGIN
+        TableIDArrLoc[1] := DATABASE::Customer;
+        NumberArrLoc[1] := JobDocumentHeader."Sell-to Customer No.";
+        TableIDArrLoc[2] := DATABASE::Job;
+        NumberArrLoc[2] := JobDocumentHeader."Job No.";
+        IF NOT DimMgt.CheckDimValuePosting(TableIDArrLoc,NumberArrLoc,DimensionSetIDPar) THEN BEGIN
+          ERROR(Text1002,JobDocumentHeader."No.",DimMgt.GetDimValuePostingErr);
+        END;
+      END;
+      // STOP PSA030.stw
+    END;
+
+    PROCEDURE TransferReservToJobJnlLine@5025856(VAR JobShipmentLine@5025850 : Record 5025921;VAR JobJnlLine@5025851 : Record 210;QtyToBeShippedBase@5025852 : Decimal;VAR TempTrackingSpecification2@5025853 : TEMPORARY Record 336);
+    BEGIN
+      // Handle Item Tracking and reservations
+      IF QtyToBeShippedBase = 0 THEN
+        EXIT;
+
+      CLEAR(ReserveJobShipmentLine);
+      ReserveJobShipmentLine.TransferJobShpLineToJobJnlLine(JobShipmentLine,JobJnlLine,QtyToBeShippedBase);
+    END;
+
+    LOCAL PROCEDURE InsertShptEntryRelation@5025857(VAR PostJobShptLine@5025851 : Record 5025924) : Integer;
+    VAR
+      ItemEntryRelation@5025850 : Record 6507;
+    BEGIN
+      TempHandlingSpecification.RESET;
+      IF TempHandlingSpecification.FINDSET THEN BEGIN
+        REPEAT
+          ItemEntryRelation.INIT;
+          ItemEntryRelation."Item Entry No." := TempHandlingSpecification."Entry No.";
+          ItemEntryRelation."Serial No." := TempHandlingSpecification."Serial No.";
+          ItemEntryRelation."Lot No." := TempHandlingSpecification."Lot No.";
+          ItemEntryRelation.TransferFieldsJobShptLine(PostJobShptLine);
+          ItemEntryRelation.INSERT;
+        UNTIL TempHandlingSpecification.NEXT = 0;
+        TempHandlingSpecification.DELETEALL;
+        EXIT(0);
+      END ELSE
+        EXIT(ItemLedgShptEntryNo);
+    END;
+
+    PROCEDURE SetWhseShptHeader@5025858(VAR WhseShptHeader2@5025850 : Record 7320);
+    BEGIN
+      WhseShptHeader := WhseShptHeader2;
+      TempWhseShptHeader := WhseShptHeader;
+      TempWhseShptHeader.INSERT;
+    END;
+
+    PROCEDURE CheckBudgetLineReservations@5025859(JobShimpmentLinePar@5025853 : Record 5025921);
+    VAR
+      ReservationEntryLoc@5025852 : Record 337;
+      JobBudgetLineLoc@5025851 : Record 5026261;
+      BudgetLineRes@5025850 : Codeunit 5026324;
+    BEGIN
+      ReservationEntryLoc.SETCURRENTKEY("Source Type","Source Subtype","Source ID","Source Ref. No.");
+      ReservationEntryLoc.SETRANGE("Source Type",5025921);
+      ReservationEntryLoc.SETRANGE("Source Subtype",JobShimpmentLinePar."Document Type");
+      ReservationEntryLoc.SETRANGE("Source ID",JobShimpmentLinePar."Document No.");
+      ReservationEntryLoc.SETRANGE("Source Ref. No.",JobShimpmentLinePar."Line No.");
+      IF NOT ReservationEntryLoc.FINDFIRST THEN
+        EXIT;
+
+      JobBudgetLineLoc.SETCURRENTKEY("Job No.",Active,"Work Package Code","Phase Code","Task Code","Step Code","Line No.");
+      JobBudgetLineLoc.SETRANGE("Job No.",JobShimpmentLinePar."Job No.");
+      JobBudgetLineLoc.SETRANGE(Active,TRUE);
+      JobBudgetLineLoc.SETRANGE("Work Package Code",JobShimpmentLinePar."Work Package Code");
+      JobBudgetLineLoc.SETRANGE("Phase Code",JobShimpmentLinePar."Phase Code");
+      JobBudgetLineLoc.SETRANGE("Task Code",JobShimpmentLinePar."Task Code");
+      JobBudgetLineLoc.SETRANGE("Step Code",JobShimpmentLinePar."Step Code");
+      JobBudgetLineLoc.SETRANGE("Line No.",JobShimpmentLinePar."Budget Line No.");
+      IF JobBudgetLineLoc.FINDFIRST THEN
+        BudgetLineRes.DeleteLine(JobBudgetLineLoc);
+    END;
+
+    LOCAL PROCEDURE CopyJobDocText@5025852(DocTypepar@5025850 : Option;DocNoPar@5025851 : Code[20];LineNoPar@5025852 : Integer;PostedDocNoPar@5025855 : Code[20];PostedLineNoPar@5025856 : Integer);
+    VAR
+      JobDocumentText@5025854 : Record 5026293;
+      PostedJobDocumentetxt@5025853 : Record 5026294;
+    BEGIN
+      // START PSA035.stw
+      JobDocumentText.RESET;
+      JobDocumentText.SETRANGE("Document Type",DocTypepar);
+      JobDocumentText.SETRANGE("No.",DocNoPar);
+      JobDocumentText.SETRANGE("Document Line No.",LineNoPar);
+      JobDocumentText.SETAUTOCALCFIELDS("Formatted Text");
+      IF NOT JobDocumentText.FINDSET(TRUE,FALSE) THEN BEGIN
+        EXIT;
+      END;
+
+      REPEAT
+        PostedJobDocumentetxt.INIT;
+        PostedJobDocumentetxt.TRANSFERFIELDS(JobDocumentText);
+        PostedJobDocumentetxt."No." := PostedDocNoPar;
+        PostedJobDocumentetxt."Document Line No." := PostedLineNoPar;
+        PostedJobDocumentetxt.INSERT;
+      UNTIL JobDocumentText.NEXT = 0;
+      // STOP PSA035.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTestJobDocumentHeader@5025862(VAR JobDocumentHeaderVar@5025850 : Record 5025920);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTestJobDocumenLine@5025863(VAR JobDocumentLineVar@5025851 : Record 5025921;VAR JobDocumentHeaderVar@5025850 : Record 5025920);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      kpk
+      mr   Michael Romano
+      ms
+      rd
+      stw  Stephan Weidmann
+      tm
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  05.07.02    tm                created
+      01  10.12.02    tm                Also post a line with "Quantity to perform" < 0
+      02  28.03.03    mr                Job No. into JobJournalLine : Position changed to the Top
+                                        Postingmessage changed
+      03  01.04.03    mr                Transfer new Fields
+      04  18.06.03    mr                No "Gen. Bus. Posting Group" in JobPosting like Standard Usage
+      05  25.11.03    mr                Job."Person Responsible" into JobTimeLedgerEntry
+      06  25.11.03    mr                BugFix: No PartPosting was possible with SQL-Server
+      07  22.08.05    mr   ST7-0080     New Function TransferReservToJobJnlLine
+                                        InsertShptEntryRelation
+      08  23.08.05    mr   ST7-0081     BugFix: Missing MODIFY
+                                        Transfer Comment into PostedDocument
+      09  24.11.05    mr                BugFix: 08: MODIFY not for Resource
+                                        Transfer DocDim into PostedDoc, wrong Range for Lines
+      10  27.02.06    ms   ST7-0024     Function PostTimeJournlLine: transfer new fields from Internal JobOrderLine
+      11  01.03.06    mr   ST7-0024     Validate Chargeable to calculate new field "Deduction Qty."
+                                        Transfer WorkTypeCode into Jobtime
+      12  26.06-06    ms   1031         Transfer "Budgetline No." to JobJnlLine, TimeJnlLine
+      13  26.10.06    mr                BugFix: Permissions for Table 6507
+      14  24.04.07    mr                Update to 5.0
+      15  29.08.07    mr                Permissions to 5106
+      16  02.10.07    mr   3052         Transfer Item.Unit Cost
+      17  26.11.07    kpk  3083         new function "SetWhseShptHeader"
+                                        CreatePostedShptHeader
+                                        CreatePostedShptLines
+      18  30.11.07    kpk  3083         upadted "Completely Picked" field of "Internal JobOrderHeader"
+      19  13.10.08    rd   3144         removed unused variables.
+      20  17.10.08    rd   3144         Local variables renamed DocDim -> DocDimLoc in SetDocDim
+                                        Item -> ItemLoc in CheckJobDocumentLine
+                                        ItemLedgShptEntryNo -> ItemLedgShptEntryNoLoc in PostJobDocumentLine
+      19  20.11.08    mr   3164         new function CheckBudgetLineReservations
+      20  20.04.09    mr                new key in CheckBudgetLineReservations
+      21  23.04.09    mr                New Type, Commentlines
+      22  22.07.09    stw  3218         Delete old Fields
+      23  14.10.09    rd   3234         New Types in Job Documents
+      24  29.09.09    rd   3244         Code changed in Code() for Removing Document Texts when JOb Document Deleted.
+      26  07.10.09    MS                The used "Document No." in all entries is the PostedJobDocumentHeader."No." (to connect it with Navigate)
+      25  26.11.09    mr   3249         JobInvCurrency Fields
+      26  30.11.09    mr                BugFix: Transfer FlowFields (Adress)
+      27  27.07.10    mr   3317         "Document Line No."
+      28  13.01.12    mr   3398         new field JobJournalLine."Job Return Shipment"
+      29  19.04.12    ms   2            transfer / calculate new fields ("Invoicing Qty (base)" etc.) to JobJnlLine, JobTimeJnlLine
+      030 10.07.12    stw  49           Dimensionsmanagement of NAV2013 with DimensionSet (Delete CopyAndCheckDocDimToTempDocDim)
+      031 2013-07-16  stw  Bugfix:      ' in Text Constant
+      032 2014-02-27  stw  397          Delete Job To-Do
+      033 2014-03-26  stw  357          Fill Responsibility Center (Moved Filling of Job Jnl. to Job Transfer Codeunit
+      034 2015-08-19  stw  868          Delete Name4 Fields and Decrease Addr Array from 11 to 10
+      035 2017-02-09  stw  1411         Implement New Editor (Transfer Formatted Text)
+      036 2017-09-07  dm   1694         OMA Tool suggestions applied
+      037 2017-09-29  stw  1717         JobTime-Transfer Codeunit, Publisher
+      038 2018-08-20  stw  2016         Corrected ID in related Object
+      039 2019-06-14  stw  2249         Moved Function to PSA DimMgt.
+      040 2020-05-05  dm   2675         Transfer Rem Qty to posted document
+    }
+    END.
+  }
+}
+

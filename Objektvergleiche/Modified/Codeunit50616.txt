@@ -1,0 +1,125 @@
+OBJECT Codeunit 50616 Time Sheet Travel Expenses Mgt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_KVS_NoTEEmplFoundErr@50000 : TextConst 'DEU=Es wurde kein Reisekostenmitarbeiter mit %1 %2 gefunden.;ENU=No TE Employee with %1 %2 found.';
+      C_KVS_MultipleTEEmplFoundErr@50001 : TextConst 'DEU=Es gibt mehrere Reisekostenmitarbeiter, die im Feld %1 den Wert %2 haben. Dies darf nicht sein.;ENU="There are multiple TE Employees with %1 = %2. This is not valid."';
+      TEAccount@50002 : Record 5050254;
+
+    LOCAL PROCEDURE CreateAndOpenTEAccount@50002(VAR TimeSheetHeaderVar@50000 : Record 950);
+    VAR
+      TEEmployeeNoLoc@50001 : Code[20];
+    BEGIN
+      // Call from Time Sheet Pages
+
+      TimeSheetHeaderVar.TESTFIELD("Starting Date");
+      TimeSheetHeaderVar.TESTFIELD("Ending Date");
+      TimeSheetHeaderVar.TESTFIELD("Resource No.");
+      CLEAR(TEAccount);
+
+      TEEmployeeNoLoc := GetTeEmployeeNoFromResNo(TimeSheetHeaderVar."Resource No.");
+
+      IF NOT FindOpenTEAccount(TEEmployeeNoLoc,TimeSheetHeaderVar."Starting Date",TimeSheetHeaderVar."Ending Date") THEN BEGIN
+        CreateTEAccount(TEEmployeeNoLoc,TimeSheetHeaderVar."Starting Date",TimeSheetHeaderVar."Ending Date");
+        COMMIT;
+      END;
+
+      OpenTEAccount;
+    END;
+
+    LOCAL PROCEDURE GetTeEmployeeNoFromResNo@50004(ResNoPar@50000 : Code[20]) TEEmplNo : Code[20];
+    VAR
+      TEEmployeeLoc@50001 : Record 5050250;
+    BEGIN
+      TEEmployeeLoc.RESET;
+      TEEmployeeLoc.SETRANGE("Ressource No.",ResNoPar);
+      CASE TEEmployeeLoc.COUNT OF
+        0:
+          BEGIN
+            ERROR(C_KVS_NoTEEmplFoundErr,TEEmployeeLoc.FIELDCAPTION("Ressource No."),ResNoPar);
+          END;
+        1:
+          BEGIN
+            TEEmployeeLoc.FINDFIRST;
+            EXIT(TEEmployeeLoc."No.");
+          END;
+        ELSE BEGIN
+          ERROR(C_KVS_MultipleTEEmplFoundErr,TEEmployeeLoc.FIELDCAPTION("Ressource No."),ResNoPar);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE FindOpenTEAccount@50007(TEEmployeeNoPar@50000 : Code[20];StartingDatePar@50001 : Date;EndingDatePar@50002 : Date) : Boolean;
+    BEGIN
+      TEAccount.RESET;
+      TEAccount.SETRANGE("Employee-No.",TEEmployeeNoPar);
+      TEAccount.SETFILTER("Period Start Date",'<=%1',EndingDatePar);
+      TEAccount.SETFILTER("Period Final Date",'>=%1',StartingDatePar);
+      EXIT(TEAccount.FINDFIRST);
+    END;
+
+    LOCAL PROCEDURE CreateTEAccount@50008(TEEmployeeNoPar@50002 : Code[20];StartingDatePar@50001 : Date;EndingDatePar@50000 : Date);
+    BEGIN
+      TEAccount.RESET;
+      TEAccount.INIT;
+      TEAccount.VALIDATE("Employee-No.",TEEmployeeNoPar);
+      TEAccount.VALIDATE("Period Start Date",StartingDatePar);
+      TEAccount.VALIDATE("Period Final Date",EndingDatePar);
+      TEAccount.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE OpenTEAccount@50009();
+    BEGIN
+      TEAccount.TESTFIELD("No.");
+      PAGE.RUN(PAGE::"CRK Entry Account Card",TEAccount);
+    END;
+
+    [EventSubscriber(Page,5025893,OnAfterActionEvent,KVS_CreateTEAccount)]
+    LOCAL PROCEDURE CreateTEACcountOnTimeSheetList@50001(VAR Rec@50000 : Record 950);
+    BEGIN
+      CreateAndOpenTEAccount(Rec);
+    END;
+
+    [EventSubscriber(Page,5025892,OnAfterActionEvent,KVS_CreateTEAccount)]
+    LOCAL PROCEDURE CreateTEACcountOnTimeSheet@50000(VAR Rec@50000 : Record 951);
+    VAR
+      TimeSheetHeaderLoc@50001 : Record 950;
+    BEGIN
+      Rec.TESTFIELD("Time Sheet No.");
+      TimeSheetHeaderLoc.GET(Rec."Time Sheet No.");
+      CreateAndOpenTEAccount(TimeSheetHeaderLoc);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     157          created
+
+      Logic:
+      Start Process by Subscribers to Page:
+        CreateTEACcountOnTimeSheetList
+        CreateTEACcountOnTimeSheet
+
+      "CreateAndopenTEAccount" handles the whole Process: Looking for an Account or creates one, then opens.
+    }
+    END.
+  }
+}
+

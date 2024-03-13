@@ -1,0 +1,294 @@
+OBJECT Page 5056753 CockpitToDosCard/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.19;
+    Time=17:38:18;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Cockpit To-Do's Karte;
+               ENU=Cockpit To-Dos Card];
+    SourceTable=Table5056415;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000003;  ;ActionContainer;
+                      Name=<Action1113500000>;
+                      CaptionML=DEU=<Action1113500000>;
+                      ActionContainerType=ActionItems }
+      { 1000000002;1 ;ActionGroup;
+                      Name=<Action1113500001>;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=F&unctions];
+                      ActionContainerType=NewDocumentItems }
+      { 1000000001;2 ;Action    ;
+                      Name=<Action20>;
+                      ShortCutKey=Ctrl+D;
+                      CaptionML=[DEU=Diagnose;
+                                 ENU=&Diagnostics];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GiRecordCounter := 0;
+                                 GcUserID := UPPERCASE(USERID);
+                                 IF GcUserID = '' THEN
+                                   GcUserID := '4711';
+
+                                 GrVarRec.RESET;
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   GrVarRec.DELETEALL;
+                                 END;
+
+                                 GrCockRemEmpl.RESET;
+                                 GrCockRemEmpl.SETRANGE(GrCockRemEmpl.CockpitToDoNo,Rec."No.");
+                                 CockRemEmplCreate('CockpitToDoNo');
+
+                                 GrCockRemProp.RESET;
+                                 GrCockRemProp.SETRANGE(GrCockRemProp.CockpitToDoNo,Rec."No.");
+                                 CockRemPropCreate('CockpitToDoNo');
+
+                                 GrCockRemEmplProp.RESET;
+                                 GrCockRemEmplProp.SETRANGE(GrCockRemEmplProp.CockpitToDoNo,Rec."No.");
+                                 CockRemEmplPropCreate('CockpitToDoNo');
+
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   CLEAR(GfCheckAnal);
+                                   GfCheckAnal.Def(5056320);
+                                   GfCheckAnal.RUN;
+                                 END ELSE BEGIN
+                                   MESSAGE(TgText001);
+                                 END;
+                               END;
+                                }
+      { 1000000000;2 ;Action    ;
+                      Name=<Action21>;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=Kopieren nach;
+                                 ENU=&Copy to];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF Rec."No." <> '' THEN BEGIN
+                                   CLEAR(GfCopyTo);
+                                   IF GfCopyTo.RUNMODAL = ACTION::OK THEN BEGIN
+                                     IF GfCopyTo.CopyBack <> '' THEN BEGIN
+                                       IF GrCockToDo1.GET(GfCopyTo.CopyBack) THEN BEGIN
+                                         ERROR(TgText002);
+                                       END ELSE BEGIN
+                                         GrCockToDo1.COPY(Rec);
+                                         GrCockToDo1."No." := GfCopyTo.CopyBack;
+                                         GrCockToDo1.INSERT;
+                                         Rec.RESET;
+                                         Rec.SETRANGE(Rec."No.",GfCopyTo.CopyBack);
+                                         IF Rec.FIND('-') THEN;
+                                       END;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000009;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1113500002;2;Field  ;
+                Name=No.;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 1113500003;2;Field  ;
+                Name=Description;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                OnValidate=BEGIN
+                             IF Rec.Description2 = '' THEN BEGIN
+                               IF (STRLEN(Rec.Description) > 0) AND  (STRLEN(Rec.Description) <= 30) THEN BEGIN
+                                 Rec.Description2 := PADSTR(Rec.Description,STRLEN(Rec.Description));
+                               END ELSE BEGIN
+                                 Rec.Description2 := PADSTR(Rec.Description,30);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Text250 }
+
+    { 1113500004;2;Field  ;
+                Name=Description2;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description2];
+                ApplicationArea=#All;
+                SourceExpr=Description2;
+                ImplicitType=Text30 }
+
+    { 1113500078;1;Group  ;
+                Name=Parameter;
+                CaptionML=[DEU=Parameter;
+                           ENU=Parameter];
+                GroupType=Group }
+
+    { 1113500073;2;Field  ;
+                Name=RecordDateModify;
+                CaptionML=[DEU=Datensatz Datum letzte énderung;
+                           ENU=Record Date Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordDateModify;
+                ImplicitType=Date }
+
+    { 1113500072;2;Field  ;
+                Name=RecordTimeModify;
+                CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                           ENU=Record Time Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordTimeModify;
+                ImplicitType=Time }
+
+    { 1113500071;2;Field  ;
+                Name=RecordUserNoModify;
+                CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                           ENU=Record UserNo Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordUserNoModify;
+                ImplicitType=Code50 }
+
+    { 1000000004;1;Part   ;
+                Name=<CockpitToDosSub/TM>;
+                ApplicationArea=#All;
+                SubPageLink=CockpitToDoNo=FIELD(No.);
+                PagePartID=Page5056824;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      GfCheckAnal@1000000002 : Page 5056251;
+      GfCopyTo@1000000001 : Page 5056503;
+      GuStdServices@1000000012 : Codeunit 5056250;
+      GuApplServices@1113500000 : Codeunit 5056255;
+      GrVarRec@1000000009 : Record 5056327;
+      GrSetupTM@1113500003 : Record 5056275;
+      GrUserLineTM@1113500001 : Record 5056261;
+      TgText001@1000000004 : TextConst 'DEU=Keine DatensÑtze innerhalb der Funktion <Diagnose> gefunden;ENU=No records found in function <Diagnostics>';
+      TgText002@1000000003 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+      GrCockToDo1@1000000000 : Record 5056415;
+      GrCockRemEmpl@1000000006 : Record 5056413;
+      GrCockRemProp@1000000007 : Record 5056414;
+      GrCockRemEmplProp@1000000008 : Record 5056416;
+      GoPermissionType@1000000014 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000013 : Boolean;
+      GcUserID@1000000011 : Code[50];
+      GiRecordCounter@1000000010 : Integer;
+      TgError999@1000000005 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE CockRemEmplCreate@1000000002(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrCockRemEmpl.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec."No.";
+          GrVarRec."Code 6" := GrCockRemEmpl.CockpitToDoNo;
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrCockRemEmpl.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrCockRemEmpl.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE CockRemPropCreate@1000000001(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrCockRemProp.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec."No.";
+          GrVarRec."Code 6" := GrCockRemProp.CockpitToDoNo;
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrCockRemProp.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrCockRemProp.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    PROCEDURE CockRemEmplPropCreate@1000000000(PtField@1113500000 : Text[80]);
+    BEGIN
+      IF GrCockRemEmplProp.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecordCounter := GiRecordCounter + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecordCounter);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecordCounter);
+          GrVarRec."Code 5" := Rec."No.";
+          GrVarRec."Code 6" := GrCockRemEmplProp.CockpitToDoNo;
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Longtext 2" := GrCockRemEmplProp.TABLECAPTION;
+          GrVarRec."Longtext 3" := PtField;
+          GrVarRec.MODIFY;
+        UNTIL (GrCockRemEmplProp.NEXT = 0) OR (GiRecordCounter = 10000);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

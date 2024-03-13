@@ -1,0 +1,115 @@
+OBJECT Page 14123547 ES Live Role Windows FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Live Benutzer Zugriffssteuerungen;
+               ENU=Live User Access Controls];
+    ApplicationArea=#All;
+    SourceTable=Table2000000053;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520016;1 ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Offen;
+                                 ENU=Open];
+                      ApplicationArea=#ALL;
+                      Image=View;
+                      OnAction=BEGIN
+                                 OpenForm;
+                               END;
+                                }
+      { 1240520021;1 ;Action    ;
+                      CaptionML=[DEU=&Zugriffsrechtsatz Verwendung;
+                                 ENU=&Permission Set Where-Used];
+                      ApplicationArea=#ALL;
+                      Image=Where-Used;
+                      OnAction=BEGIN
+                                 RoleWhereUsed;
+                               END;
+                                }
+      { 1240520022;1 ;Action    ;
+                      CaptionML=[DEU=&Mandant Verwendung;
+                                 ENU=&Company Where-Used];
+                      ApplicationArea=#ALL;
+                      Image=Where-Used;
+                      OnAction=BEGIN
+                                 CompanyWhereUsed;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="User Security ID";
+                ImplicitType=GUID }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role ID";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1240520019;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role Name";
+                Visible=FALSE;
+                ImplicitType=Text30 }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Company Name";
+                ImplicitType=Text30 }
+
+  }
+  CODE
+  {
+
+    PROCEDURE OpenForm@1240520008();
+    VAR
+      WindowsAccessControl@1240520008 : Record 2000000053;
+    BEGIN
+      WindowsAccessControl := Rec;
+      WindowsAccessControl.COPYFILTERS(Rec);
+      PAGE.RUN(PAGE::"ES Live Windows Access Ctrls.",WindowsAccessControl);
+    END;
+
+    PROCEDURE RoleWhereUsed@1240520013();
+    VAR
+      ESRoleWhereUsed@1240520008 : Page 14123565;
+    BEGIN
+      CLEAR(ESRoleWhereUsed);
+      ESRoleWhereUsed.InitRole("Role ID");
+      ESRoleWhereUsed.RUN;
+    END;
+
+    PROCEDURE CompanyWhereUsed@1240520009();
+    VAR
+      ESCompanyWhereUsed@1240520008 : Page 14123566;
+    BEGIN
+      CLEAR(ESCompanyWhereUsed);
+      ESCompanyWhereUsed.InitCompany("Company Name");
+      ESCompanyWhereUsed.RUN;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

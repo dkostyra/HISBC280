@@ -1,0 +1,765 @@
+OBJECT Page 5056405 TP.Planning/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.10.21;
+    Time=12:55:05;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZV.Planung;
+               ENU=TP Planning];
+    DataCaptionExpr=GtTitle;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     GbAbsDayInsertTM := GrUserLine."EP/Abs.Day Insert Time Manager";
+                     GbAbsDayDeleteTM := GrUserLine."EP/Abs.Day Delete Time Manager";
+                   END;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag 1 / 1. TageshÑlfte;
+                           ENU=Missing Day 1 / 1st Half of Day];
+                ApplicationArea=#All;
+                SourceExpr=GcAbsDay1;
+                OnValidate=VAR
+                             LbFound@1000000000 : Boolean;
+                           BEGIN
+                             IF GbAbsDayInsertTM THEN BEGIN
+                               IF NOT GbAbsDayDeleteTM THEN BEGIN
+                                 IF (GcAbsDayOld1 <> '') AND (GcAbsDay1 <> GcAbsDayOld1) THEN BEGIN
+                                   GcAbsDay1 := GcAbsDayOld1;
+                                   ERROR(TgError002);
+                                 END;
+                                 IF GcAbsDay1 <> '' THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDay1) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: insert allowed" THEN BEGIN
+                                       GcAbsDay1 := GcAbsDayOld1;
+                                       ERROR(TgError001);
+                                     END;
+                                   END;
+                                 END;
+                               END ELSE BEGIN
+                                 IF (GcAbsDayOld1 <> '') AND (GcAbsDay1 <> GcAbsDayOld1) THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDayOld1) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: delete allowed" THEN BEGIN
+                                       GcAbsDay1 := GcAbsDayOld1;
+                                       ERROR(TgError002);
+                                     END;
+                                   END;
+                                 END;
+                                 IF GcAbsDay1 <> '' THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDay1) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: insert allowed" THEN BEGIN
+                                       GcAbsDay1 := GcAbsDayOld1;
+                                       ERROR(TgError001);
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             END ELSE BEGIN
+                               IF GbAbsDayDeleteTM THEN BEGIN
+                                 IF (GcAbsDayOld1 <> '') AND (GcAbsDay1 <> GcAbsDayOld1) THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDayOld1) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: delete allowed" THEN BEGIN
+                                       GcAbsDay1 := GcAbsDayOld1;
+                                       ERROR(TgError002);
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             END;
+                             IF GcAbsDay1 <> '' THEN BEGIN
+                               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                 GrTimeAcc.RESET;
+                                 GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Absent Day");
+
+                                 GrUserLine.RESET;
+                                 GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                                 IF GrUserLine.FIND('-') THEN BEGIN
+                                   IF GrUserLine."Filter Time Accounts" <> '' THEN BEGIN
+                                     GrTimeAcc.SETFILTER(GrTimeAcc."No.",GrUserLine."Filter Time Accounts");
+                                   END;
+                                 END;
+                                 LbFound := FALSE;
+                                 IF GrTimeAcc.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF GrTimeAcc."No." = GcAbsDay1 THEN BEGIN
+                                       LbFound := TRUE;
+                                     END;
+                                   UNTIL (GrTimeAcc.NEXT = 0) OR (LbFound);
+                                 END;
+                                 IF NOT LbFound THEN BEGIN
+                                   GcAbsDay1 := '';
+                                   ERROR(TgError001);
+                                 END;
+                               END;
+                             END;
+
+                             IF GcAbsDay1 <> GcAbsDayOld1 THEN BEGIN
+                               GcAbsDay2 := GcAbsDay1;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Absent Day");
+                           IF GbAbsDayInsertTM THEN BEGIN
+                             GrTimeAcc.SETRANGE(GrTimeAcc."Time Manager: insert allowed",TRUE);
+                           END;
+                           IF UPPERCASE(USERID) <> '' THEN BEGIN
+                             GrUserLine.RESET;
+                             GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                             IF GrUserLine.FIND('-') THEN BEGIN
+                               IF GrUserLine."Filter Time Accounts" <> '' THEN BEGIN
+                                 GrTimeAcc.SETFILTER(GrTimeAcc."No.",GrUserLine."Filter Time Accounts");
+                               END;
+                             END;
+                           END;
+                           IF PAGE.RUNMODAL(5056321,GrTimeAcc) = ACTION::LookupOK THEN BEGIN
+                             GcAbsDay1 := GrTimeAcc."No.";
+                           END;
+
+                           GcAbsDay2 := GcAbsDay1;
+                         END;
+                          }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag 1 / 2. TageshÑlfte;
+                           ENU=Missing Day 1 / 2nd Half of Day];
+                ApplicationArea=#All;
+                SourceExpr=GcAbsDay2;
+                OnValidate=VAR
+                             LbFound@1000000000 : Boolean;
+                           BEGIN
+                             IF GbAbsDayInsertTM THEN BEGIN
+                               IF NOT GbAbsDayDeleteTM THEN BEGIN
+                                 IF (GcAbsDayOld2 <> '') AND (GcAbsDay2 <> GcAbsDayOld2) THEN BEGIN
+                                   GcAbsDay2 := GcAbsDayOld2;
+                                   ERROR(TgError002);
+                                 END;
+                                 IF GcAbsDay2 <> '' THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDay2) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: insert allowed" THEN BEGIN
+                                       GcAbsDay2 := GcAbsDayOld2;
+                                       ERROR(TgError001);
+                                     END;
+                                   END;
+                                 END;
+                               END ELSE BEGIN
+                                 IF (GcAbsDayOld2 <> '') AND (GcAbsDay2 <> GcAbsDayOld2) THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDayOld2) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: delete allowed" THEN BEGIN
+                                       GcAbsDay2 := GcAbsDayOld2;
+                                       ERROR(TgError002);
+                                     END;
+                                   END;
+                                 END;
+                                 IF GcAbsDay2 <> '' THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDay2) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: insert allowed" THEN BEGIN
+                                       GcAbsDay2 := GcAbsDayOld2;
+                                       ERROR(TgError001);
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             END ELSE BEGIN
+                               IF GbAbsDayDeleteTM THEN BEGIN
+                                 IF (GcAbsDayOld2 <> '') AND (GcAbsDay2 <> GcAbsDayOld2) THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDayOld2) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: delete allowed" THEN BEGIN
+                                       GcAbsDay2 := GcAbsDayOld2;
+                                       ERROR(TgError002);
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             END;
+                             IF GcAbsDay2 <> '' THEN BEGIN
+                               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                 GrTimeAcc.RESET;
+                                 GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Absent Day");
+
+                                 GrUserLine.RESET;
+                                 GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                                 IF GrUserLine.FIND('-') THEN BEGIN
+                                   IF GrUserLine."Filter Time Accounts" <> '' THEN BEGIN
+                                     GrTimeAcc.SETFILTER(GrTimeAcc."No.",GrUserLine."Filter Time Accounts");
+                                   END;
+                                 END;
+                                 LbFound := FALSE;
+                                 IF GrTimeAcc.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF GrTimeAcc."No." = GcAbsDay2 THEN BEGIN
+                                       LbFound := TRUE;
+                                     END;
+                                   UNTIL (GrTimeAcc.NEXT = 0) OR (LbFound);
+                                 END;
+                                 IF NOT LbFound THEN BEGIN
+                                   GcAbsDay2 := '';
+                                   ERROR(TgError001);
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Absent Day");
+                           IF GbAbsDayInsertTM THEN BEGIN
+                             GrTimeAcc.SETRANGE(GrTimeAcc."Time Manager: insert allowed",TRUE);
+                           END;
+                           IF UPPERCASE(USERID) <> '' THEN BEGIN
+                             GrUserLine.RESET;
+                             GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                             IF GrUserLine.FIND('-') THEN BEGIN
+                               IF GrUserLine."Filter Time Accounts" <> '' THEN BEGIN
+                                 GrTimeAcc.SETFILTER(GrTimeAcc."No.",GrUserLine."Filter Time Accounts");
+                               END;
+                             END;
+                           END;
+                           IF PAGE.RUNMODAL(5056321,GrTimeAcc) = ACTION::LookupOK THEN BEGIN
+                             GcAbsDay2 := GrTimeAcc."No.";
+                           END;
+                         END;
+                          }
+
+    { 35  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag 2 / 1. TageshÑlfte;
+                           ENU=Missing Day 2 / 1st Half of Day];
+                ApplicationArea=#All;
+                SourceExpr=GcAbsDay3;
+                OnValidate=VAR
+                             LbFound@1000000000 : Boolean;
+                           BEGIN
+                             IF GbAbsDayInsertTM THEN BEGIN
+                               IF NOT GbAbsDayDeleteTM THEN BEGIN
+                                 IF (GcAbsDayOld3 <> '') AND (GcAbsDay3 <> GcAbsDayOld3) THEN BEGIN
+                                   GcAbsDay3 := GcAbsDayOld3;
+                                   ERROR(TgError002);
+                                 END;
+                                 IF GcAbsDay3 <> '' THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDay3) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: insert allowed" THEN BEGIN
+                                       GcAbsDay3 := GcAbsDayOld3;
+                                       ERROR(TgError001);
+                                     END;
+                                   END;
+                                 END;
+                               END ELSE BEGIN
+                                 IF (GcAbsDayOld3 <> '') AND (GcAbsDay3 <> GcAbsDayOld3) THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDayOld3) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: delete allowed" THEN BEGIN
+                                       GcAbsDay3 := GcAbsDayOld3;
+                                       ERROR(TgError002);
+                                     END;
+                                   END;
+                                 END;
+                                 IF GcAbsDay3 <> '' THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDay3) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: insert allowed" THEN BEGIN
+                                       GcAbsDay3 := GcAbsDayOld3;
+                                       ERROR(TgError001);
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             END ELSE BEGIN
+                               IF GbAbsDayDeleteTM THEN BEGIN
+                                 IF (GcAbsDayOld3 <> '') AND (GcAbsDay3 <> GcAbsDayOld3) THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDayOld3) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: delete allowed" THEN BEGIN
+                                       GcAbsDay3 := GcAbsDayOld3;
+                                       ERROR(TgError002);
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             END;
+                             IF GcAbsDay3 <> '' THEN BEGIN
+                               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                 GrTimeAcc.RESET;
+                                 GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Absent Day");
+
+                                 GrUserLine.RESET;
+                                 GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                                 IF GrUserLine.FIND('-') THEN BEGIN
+                                   IF GrUserLine."Filter Time Accounts" <> '' THEN BEGIN
+                                     GrTimeAcc.SETFILTER(GrTimeAcc."No.",GrUserLine."Filter Time Accounts");
+                                   END;
+                                 END;
+                                 LbFound := FALSE;
+                                 IF GrTimeAcc.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF GrTimeAcc."No." = GcAbsDay3 THEN BEGIN
+                                       LbFound := TRUE;
+                                     END;
+                                   UNTIL (GrTimeAcc.NEXT = 0) OR (LbFound);
+                                 END;
+                                 IF NOT LbFound THEN BEGIN
+                                   GcAbsDay3 := '';
+                                   ERROR(TgError001);
+                                 END;
+                               END;
+                             END;
+
+                             GcAbsDay4 := GcAbsDay3;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Absent Day");
+                           IF GbAbsDayInsertTM THEN BEGIN
+                             GrTimeAcc.SETRANGE(GrTimeAcc."Time Manager: insert allowed",TRUE);
+                           END;
+                           IF UPPERCASE(USERID) <> '' THEN BEGIN
+                             GrUserLine.RESET;
+                             GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                             IF GrUserLine.FIND('-') THEN BEGIN
+                               IF GrUserLine."Filter Time Accounts" <> '' THEN BEGIN
+                                 GrTimeAcc.SETFILTER(GrTimeAcc."No.",GrUserLine."Filter Time Accounts");
+                               END;
+                             END;
+                           END;
+                           IF PAGE.RUNMODAL(5056321,GrTimeAcc) = ACTION::LookupOK THEN BEGIN
+                             GcAbsDay3 := GrTimeAcc."No.";
+                           END;
+
+                           GcAbsDay4 := GcAbsDay3;
+                         END;
+                          }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag 2 / 2. TageshÑlfte;
+                           ENU=Missing Day 2 / 2nd Half of Day];
+                ApplicationArea=#All;
+                SourceExpr=GcAbsDay4;
+                OnValidate=VAR
+                             LbFound@1000000000 : Boolean;
+                           BEGIN
+                             IF GbAbsDayInsertTM THEN BEGIN
+                               IF NOT GbAbsDayDeleteTM THEN BEGIN
+                                 IF (GcAbsDayOld4 <> '') AND (GcAbsDay4 <> GcAbsDayOld4) THEN BEGIN
+                                   GcAbsDay4 := GcAbsDayOld4;
+                                   ERROR(TgError002);
+                                 END;
+                                 IF GcAbsDay4 <> '' THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDay4) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: insert allowed" THEN BEGIN
+                                       GcAbsDay4 := GcAbsDayOld4;
+                                       ERROR(TgError001);
+                                     END;
+                                   END;
+                                 END;
+                               END ELSE BEGIN
+                                 IF (GcAbsDayOld4 <> '') AND (GcAbsDay4 <> GcAbsDayOld4) THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDayOld4) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: delete allowed" THEN BEGIN
+                                       GcAbsDay4 := GcAbsDayOld4;
+                                       ERROR(TgError002);
+                                     END;
+                                   END;
+                                 END;
+                                 IF GcAbsDay4 <> '' THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDay4) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: insert allowed" THEN BEGIN
+                                       GcAbsDay4 := GcAbsDayOld4;
+                                       ERROR(TgError001);
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             END ELSE BEGIN
+                               IF GbAbsDayDeleteTM THEN BEGIN
+                                 IF (GcAbsDayOld4 <> '') AND (GcAbsDay4 <> GcAbsDayOld4) THEN BEGIN
+                                   IF GrTimeAcc.GET(GcAbsDayOld4) THEN BEGIN
+                                     IF NOT GrTimeAcc."Time Manager: delete allowed" THEN BEGIN
+                                       GcAbsDay4 := GcAbsDayOld4;
+                                       ERROR(TgError002);
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             END;
+                             IF GcAbsDay4 <> '' THEN BEGIN
+                               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                 GrTimeAcc.RESET;
+                                 GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Absent Day");
+
+                                 GrUserLine.RESET;
+                                 GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                                 IF GrUserLine.FIND('-') THEN BEGIN
+                                   IF GrUserLine."Filter Time Accounts" <> '' THEN BEGIN
+                                     GrTimeAcc.SETFILTER(GrTimeAcc."No.",GrUserLine."Filter Time Accounts");
+                                   END;
+                                 END;
+                                 LbFound := FALSE;
+                                 IF GrTimeAcc.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF GrTimeAcc."No." = GcAbsDay4 THEN BEGIN
+                                       LbFound := TRUE;
+                                     END;
+                                   UNTIL (GrTimeAcc.NEXT = 0) OR (LbFound);
+                                 END;
+                                 IF NOT LbFound THEN BEGIN
+                                   GcAbsDay4 := '';
+                                   ERROR(TgError001);
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Absent Day");
+                           IF GbAbsDayInsertTM THEN BEGIN
+                             GrTimeAcc.SETRANGE(GrTimeAcc."Time Manager: insert allowed",TRUE);
+                           END;
+                           IF UPPERCASE(USERID) <> '' THEN BEGIN
+                             GrUserLine.RESET;
+                             GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                             IF GrUserLine.FIND('-') THEN BEGIN
+                               IF GrUserLine."Filter Time Accounts" <> '' THEN BEGIN
+                                 GrTimeAcc.SETFILTER(GrTimeAcc."No.",GrUserLine."Filter Time Accounts");
+                               END;
+                             END;
+                           END;
+                           IF PAGE.RUNMODAL(5056321,GrTimeAcc) = ACTION::LookupOK THEN BEGIN
+                             GcAbsDay4 := GrTimeAcc."No.";
+                           END;
+                         END;
+                          }
+
+    { 23  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag Sondertag;
+                           ENU=Missing Day - Special Day];
+                ApplicationArea=#All;
+                SourceExpr=GcSpecDay;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Special Day)) }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Feiertag;
+                           ENU=Public Holiday];
+                ApplicationArea=#All;
+                SourceExpr=GcCalHoli;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Public Holiday)) }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=Feiertag individual;
+                           ENU=Individual Holiday];
+                ApplicationArea=#All;
+                SourceExpr=GcCalHoliIndiv;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Public Holiday)) }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Sondertag 1;
+                           ENU=Special Day 1];
+                ApplicationArea=#All;
+                SourceExpr=GcCalSpec1;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Special Day)) }
+
+    { 37  ;2   ;Field     ;
+                CaptionML=[DEU=CASE-Gruppe deaktivieren;
+                           ENU=CASE-Group inactivate];
+                ApplicationArea=#All;
+                SourceExpr=GcOrgGroup;
+                TableRelation="Organization Group/T".No.;
+                OnValidate=BEGIN
+                             GcOrgGroupOnAfterValidate;
+                           END;
+                            }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=CASE deaktivieren;
+                           ENU=Disable CASE];
+                ApplicationArea=#All;
+                SourceExpr=GcmCASEDea[1];
+                TableRelation=CASE/T.No. }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=CASE deaktivieren;
+                           ENU=Disable CASE];
+                ApplicationArea=#All;
+                SourceExpr=GcmCASEDea[2];
+                TableRelation=CASE/T.No. }
+
+    { 50  ;2   ;Field     ;
+                CaptionML=[DEU=CASE deaktivieren;
+                           ENU=Disable CASE];
+                ApplicationArea=#All;
+                SourceExpr=GcmCASEDea[3];
+                TableRelation=CASE/T.No. }
+
+    { 52  ;2   ;Field     ;
+                CaptionML=[DEU=CASE deaktivieren;
+                           ENU=Disable CASE];
+                ApplicationArea=#All;
+                SourceExpr=GcmCASEDea[4];
+                TableRelation=CASE/T.No. }
+
+    { 29  ;2   ;Field     ;
+                CaptionML=[DEU=CASE Plan-Prozeduren aktivieren;
+                           ENU=Enable CASE plan procedures];
+                ApplicationArea=#All;
+                SourceExpr=GbCASEPlanProcActiv }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjekt geplant;
+                           ENU=Day Object planned];
+                ApplicationArea=#All;
+                SourceExpr=GcDObjPlanned;
+                TableRelation="Day Object/T".No. }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Alternative;
+                           ENU=Alternative];
+                ApplicationArea=#All;
+                SourceExpr=GcAlternative;
+                TableRelation=Alternative/T.No. }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjekt verarbeitet;
+                           ENU=Day Object processed];
+                ApplicationArea=#All;
+                SourceExpr=GcDObjProcessed;
+                TableRelation="Day Object/T".No. }
+
+    { 33  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitraster Sollobjekt;
+                           ENU=Time Grid Target Object];
+                ApplicationArea=#All;
+                SourceExpr=GcGridTar;
+                TableRelation="Time Grid/T".No. WHERE (Object Class=CONST(Target Time Object 5000-5999)) }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitraster Sonderobjekt;
+                           ENU=Time Grid Special Object];
+                ApplicationArea=#All;
+                SourceExpr=GcGridSpec;
+                TableRelation="Time Grid/T".No. WHERE (Object Class=CONST(Special Object 6000-6999)) }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitraster Zuschlagsobjekt;
+                           ENU=Time Grid Supplement Object];
+                ApplicationArea=#All;
+                SourceExpr=GcGridSupple;
+                TableRelation="Time Grid/T".No. WHERE (Object Class=CONST(Supplement Object 4000-4999)) }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Flexzeit aktivieren;
+                           ENU=Activate flex Time];
+                ApplicationArea=#All;
+                SourceExpr=GbFlexTime }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Automatik deaktivieren;
+                           ENU=Disable autom. function];
+                ApplicationArea=#All;
+                SourceExpr=GbAutoDea }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=1. Kommen-Soll Position;
+                           ENU=1. Coming Target Position];
+                ApplicationArea=#All;
+                SourceExpr=GimRelCome[1] }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=2. Kommen-Soll Position;
+                           ENU=2. Coming Target Position];
+                ApplicationArea=#All;
+                SourceExpr=GimRelCome[2] }
+
+    { 53  ;2   ;Field     ;
+                CaptionML=[DEU=1. Gehen-Soll Position;
+                           ENU=1. Leaving Target Position];
+                ApplicationArea=#All;
+                SourceExpr=GimRelLeave[1] }
+
+    { 55  ;2   ;Field     ;
+                CaptionML=[DEU=2. Gehen-Soll Position;
+                           ENU=2. Leaving Target Position];
+                ApplicationArea=#All;
+                SourceExpr=GimRelLeave[2] }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1000000006 : Codeunit 5056250;
+      GrUserLine@1113500000 : Record 5056251;
+      GrTimeAcc@1113500001 : Record 5056290;
+      GrOrgGrLine@1113500002 : Record 5056279;
+      GoPermissionType@1000000008 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000007 : Boolean;
+      GtTitle@1113500003 : Text[80];
+      GcDObjPlanned@1113500004 : Code[10];
+      GcAlternative@1113500005 : Code[10];
+      GcDObjProcessed@1113500006 : Code[10];
+      GcAbsDay1@1113500007 : Code[10];
+      GcAbsDay2@1113500008 : Code[10];
+      GcAbsDay3@1113500009 : Code[10];
+      GcAbsDay4@1113500010 : Code[10];
+      GcAbsDayOld1@1000000004 : Code[10];
+      GcAbsDayOld2@1000000003 : Code[10];
+      GcAbsDayOld3@1000000002 : Code[10];
+      GcAbsDayOld4@1000000001 : Code[10];
+      GcSpecDay@1113500011 : Code[10];
+      GcGridTar@1113500012 : Code[10];
+      GcGridSpec@1113500013 : Code[10];
+      GcGridSupple@1113500014 : Code[10];
+      GcCalHoli@1113500015 : Code[10];
+      GcCalHoliIndiv@1113500016 : Code[10];
+      GcCalSpec1@1113500017 : Code[10];
+      GbFlexTime@1113500018 : Boolean;
+      GbAutoDea@1113500019 : Boolean;
+      GcmCASEDea@1113500020 : ARRAY [4] OF Code[10];
+      GimRelCome@1113500021 : ARRAY [2] OF Integer;
+      GimRelLeave@1113500022 : ARRAY [2] OF Integer;
+      TgError001@1113500023 : TextConst 'DEU=Dieses Zeitkonto ist fÅr diesen Benutzer gesperrt!;ENU=The time account is blocked for this user!';
+      GbAbsDayInsertTM@1113500024 : Boolean;
+      GbAbsDayDeleteTM@1000000000 : Boolean;
+      GbCASEPlanProcActiv@1113500025 : Boolean;
+      GcOrgGroup@1113500026 : Code[10];
+      TgError002@1000000005 : TextConst 'DEU=Das Lîschen dieses Zeitkontos ist fÅr diesen Benutzer gesperrt!;ENU=Deleting this time account is blocked for this user!';
+
+    PROCEDURE Title@3(PtTitle@1113500000 : Text[80]);
+    VAR
+      LiI@1113500001 : Integer;
+      LiJ@1113500002 : Integer;
+    BEGIN
+      GtTitle := PtTitle;
+    END;
+
+    PROCEDURE Def@1(PcDObjPlanned@1113500000 : Code[10];PcAlternative@1113500001 : Code[10];PcDObjProcessed@1113500002 : Code[10];PcAbsDay1@1000000003 : Code[10];PcAbsDay2@1000000002 : Code[10];PcAbsDay3@1000000001 : Code[10];PcAbsDay4@1000000000 : Code[10];PcSpecDay@1113500007 : Code[10];PcGridTar@1113500008 : Code[10];PcGridSpec@1113500009 : Code[10];PcGridSupple@1113500010 : Code[10];PcCalHoli@1113500011 : Code[10];PcCalHoliIndiv@1113500012 : Code[10];PcCalSpec1@1113500013 : Code[10];PbFlexTime@1113500014 : Boolean;PbAutoDea@1113500015 : Boolean;PcmCASEDea@1113500016 : ARRAY [4] OF Code[10];PimRelCome@1113500017 : ARRAY [2] OF Integer;PimRelLeave@1113500018 : ARRAY [2] OF Integer);
+    VAR
+      LiI@1113500019 : Integer;
+    BEGIN
+      GcDObjPlanned := PcDObjPlanned;
+      GcAlternative := PcAlternative;
+      GcDObjProcessed := PcDObjProcessed;
+      GcAbsDay1 := PcAbsDay1;
+      GcAbsDay2 := PcAbsDay2;
+      GcAbsDay3 := PcAbsDay3;
+      GcAbsDay4 := PcAbsDay4;
+      GcAbsDayOld1 := PcAbsDay1;
+      GcAbsDayOld2 := PcAbsDay2;
+      GcAbsDayOld3 := PcAbsDay3;
+      GcAbsDayOld4 := PcAbsDay4;
+      GcSpecDay := PcSpecDay;
+      GcGridTar := PcGridTar;
+      GcGridSpec := PcGridSpec;
+      GcGridSupple := PcGridSupple;
+      GcCalHoli := PcCalHoli;
+      GcCalHoliIndiv := PcCalHoliIndiv;
+      GcCalSpec1 := PcCalSpec1;
+      GbFlexTime := PbFlexTime;
+      GbAutoDea := PbAutoDea;
+      FOR LiI := 1 TO 4 DO BEGIN
+        GcmCASEDea[LiI] := PcmCASEDea[LiI];
+      END;
+      FOR LiI := 1 TO 2 DO BEGIN
+        GimRelCome[LiI] := PimRelCome[LiI];
+        GimRelLeave[LiI] := PimRelLeave[LiI];
+      END;
+    END;
+
+    PROCEDURE Back@2(VAR BcDObjPlanned@1113500000 : Code[10];VAR BcAlternative@1113500001 : Code[10];VAR BcDObjProcessed@1113500002 : Code[10];VAR BcAbsDay1@1113500003 : Code[10];VAR BcAbsDay2@1113500004 : Code[10];VAR BcAbsDay3@1113500005 : Code[10];VAR BcAbsDay4@1113500006 : Code[10];VAR BcSpecDay@1113500007 : Code[10];VAR BcGridTarg@1113500008 : Code[10];VAR BcGridSpec@1113500009 : Code[10];VAR BcGridSupple@1113500010 : Code[10];VAR BcCalHoli@1113500011 : Code[10];VAR BcCalHoliIndiv@1113500012 : Code[10];VAR BcCalSpec1@1113500013 : Code[10];VAR BbFlexTime@1113500014 : Boolean;VAR BbAutoDea@1113500015 : Boolean;VAR BcmCASEDea@1113500016 : ARRAY [4] OF Code[10];VAR BimRelCome@1113500017 : ARRAY [2] OF Integer;VAR BimRelLeave@1113500018 : ARRAY [2] OF Integer);
+    VAR
+      LiI@1113500019 : Integer;
+    BEGIN
+      BcDObjPlanned := GcDObjPlanned;
+      BcAlternative := GcAlternative;
+      BcDObjProcessed := GcDObjProcessed;
+      BcAbsDay1 := GcAbsDay1;
+      BcAbsDay2 := GcAbsDay2;
+      BcAbsDay3 := GcAbsDay3;
+      BcAbsDay4 := GcAbsDay4;
+      BcSpecDay := GcSpecDay;
+      BcGridTarg := GcGridTar;
+      BcGridSpec := GcGridSpec;
+      BcGridSupple := GcGridSupple;
+      BcCalHoli := GcCalHoli;
+      BcCalHoliIndiv := GcCalHoliIndiv;
+      BcCalSpec1 := GcCalSpec1;
+      BbFlexTime := GbFlexTime;
+      BbAutoDea := GbAutoDea;
+      FOR LiI := 1 TO 4 DO BEGIN
+        BcmCASEDea[LiI] := GcmCASEDea[LiI];
+      END;
+      FOR LiI := 1 TO 2 DO BEGIN
+        BimRelCome[LiI] := GimRelCome[LiI];
+        BimRelLeave[LiI] := GimRelLeave[LiI];
+      END;
+    END;
+
+    PROCEDURE Back1@4(VAR BbCASEPlanProcActiv@1113500000 : Boolean);
+    VAR
+      LiI@1113500001 : Integer;
+    BEGIN
+      BbCASEPlanProcActiv := GbCASEPlanProcActiv;
+    END;
+
+    LOCAL PROCEDURE GcOrgGroupOnAfterValidate@1113500027();
+    VAR
+      LiI@1113500001 : Integer;
+    BEGIN
+      IF GcOrgGroup <> '' THEN BEGIN
+        LiI := 0;
+        GrOrgGrLine.RESET;
+        GrOrgGrLine.SETRANGE(GrOrgGrLine."Organization Group No.",GcOrgGroup);
+        IF GrOrgGrLine.FIND('-') THEN BEGIN
+          REPEAT
+            LiI := LiI + 1;
+            CASE LiI OF
+              1:
+                BEGIN
+                  GcmCASEDea[1] := GrOrgGrLine."Organization Value";
+                END;
+              2:
+                BEGIN
+                  GcmCASEDea[2] := GrOrgGrLine."Organization Value";
+                END;
+              3:
+                BEGIN
+                  GcmCASEDea[3] := GrOrgGrLine."Organization Value";
+                END;
+              4:
+                BEGIN
+                  GcmCASEDea[4] := GrOrgGrLine."Organization Value";
+                END;
+            END;
+          UNTIL GrOrgGrLine.NEXT = 0;
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,376 @@
+OBJECT Report 5025961 Change Type,No. in Budget Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.18;
+    Time=12:00:00;
+    Version List=PSA11.00.20;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=In Budgetzeile Art+Nr. wechseln;
+               ENU=Change Type,No. in Budget Line];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  IF NewNo = '' THEN BEGIN
+                    ERROR(C_PSA_EnterNewNoErr);
+                  END;
+
+                  CheckBudgetLine(PSAJobBudgLine);
+
+                  UpdateBudgetLine(PSAJobBudgLine,NewType,NewNo);
+                END;
+
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   CheckBudgetLine(PSAJobBudgLine);
+
+                   CASE PSAJobBudgLine.Type OF
+                     PSAJobBudgLine.Type::Resource:
+                       BEGIN
+                         NewType := NewType::Resource;
+                       END;
+                     PSAJobBudgLine.Type::Item:
+                       BEGIN
+                         NewType := NewType::Item;
+                       END;
+                     PSAJobBudgLine.Type::"Account (G/L)":
+                       BEGIN
+                         NewType := NewType::"Account (G/L)";
+                       END;
+                     PSAJobBudgLine.Type::"Group (Resource)":
+                       BEGIN
+                         NewType := NewType::Resource;
+                       END;
+                   END;
+                   NewNo := '';
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 5025853;0;Container ;
+                  ContainerType=ContentArea }
+
+      { 5025851;1;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 5025850;2;Field     ;
+                  CaptionML=[DEU=Alte Art;
+                             ENU=Old Type];
+                  ToolTipML=[DEU=Gibt die bisherige Art an.;
+                             ENU=Specifies the existing type.];
+                  OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto,Ressourcengruppe;
+                                   ENU=Resource,Item,Account (G/L),Group (Resource)];
+                  ApplicationArea=#KVSPSAIC;
+                  SourceExpr=PSAJobBudgLine.Type;
+                  Editable=FALSE }
+
+      { 5025852;2;Field     ;
+                  CaptionML=[DEU=Alte Nr.;
+                             ENU=Old No.];
+                  ToolTipML=[DEU=Gibt die bisherige Nummer an.;
+                             ENU=Specifies the existing number.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=PSAJobBudgLine."No.";
+                  Editable=FALSE }
+
+      { 5025854;2;Field     ;
+                  CaptionML=[DEU=Neue Art;
+                             ENU=New Type];
+                  ToolTipML=[DEU=Gibt die Art an.;
+                             ENU=Specifies the type.];
+                  OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto,Ressourcengruppe;
+                                   ENU=Resource,Item,Account (G/L),Group (Resource)];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=NewType }
+
+      { 5025856;2;Field     ;
+                  CaptionML=[DEU=Neue Nr.;
+                             ENU=New No.];
+                  ToolTipML=[DEU=Gibt die neue Nummer an, abh„ngig von der Art (Artikel, Sachkonto, Ressource, Ressourcengruppe).;
+                             ENU=Specifies the new number, depending on the type (item, g/l account, resource, resource group).];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=NewNo;
+                  OnLookup=VAR
+                             ResLoc@5025850 : Record 156;
+                             ItemLoc@5025853 : Record 27;
+                             GLAccLoc@5025854 : Record 15;
+                             ResGrLoc@5025855 : Record 152;
+                           BEGIN
+                             CASE NewType OF
+                               NewType::Resource:
+                                 BEGIN
+                                   IF PSAJobBudgLine.Type = PSAJobBudgLine.Type::Resource THEN BEGIN
+                                     IF ResLoc.GET(PSAJobBudgLine."No.") THEN ;
+                                   END;
+                                   ResLoc.RESET;
+                                   IF PAGE.RUNMODAL(0,ResLoc) = ACTION::LookupOK THEN BEGIN
+                                     NewNo := ResLoc."No.";
+                                   END;
+                                 END;
+
+                               NewType::Item:
+                                 BEGIN
+                                   IF PSAJobBudgLine.Type = PSAJobBudgLine.Type::Item THEN BEGIN
+                                     IF ItemLoc.GET(PSAJobBudgLine."No.") THEN ;
+                                   END;
+                                   ItemLoc.RESET;
+                                   IF PAGE.RUNMODAL(0,ItemLoc) = ACTION::LookupOK THEN BEGIN
+                                     NewNo := ItemLoc."No.";
+                                   END;
+                                 END;
+
+                               NewType::"Account (G/L)":
+                                 BEGIN
+                                   IF PSAJobBudgLine.Type = PSAJobBudgLine.Type::"Account (G/L)" THEN BEGIN
+                                     IF GLAccLoc.GET(PSAJobBudgLine."No.") THEN ;
+                                   END;
+                                   GLAccLoc.RESET;
+                                   GLAccLoc.SETRANGE("Direct in Purchase",TRUE);
+                                   IF PAGE.RUNMODAL(0,GLAccLoc) = ACTION::LookupOK THEN BEGIN
+                                     GLAccLoc.TESTFIELD("Direct in Purchase");
+                                     NewNo := GLAccLoc."No.";
+                                   END;
+                                 END;
+
+                               NewType::"Group (Resource)":
+                                 BEGIN
+                                   IF PSAJobBudgLine.Type = PSAJobBudgLine.Type::"Group (Resource)" THEN BEGIN
+                                     IF ResGrLoc.GET(PSAJobBudgLine."No.") THEN ;
+                                   END;
+                                   ResGrLoc.RESET;
+                                   IF PAGE.RUNMODAL(0,ResGrLoc) = ACTION::LookupOK THEN BEGIN
+                                     NewNo := ResGrLoc."No.";
+                                   END;
+                                 END;
+
+                             END;
+                           END;
+
+                  ShowMandatory=TRUE }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      PSAJobBudgLine@5025850 : Record 5026261;
+      NewType@5025851 : 'Resource,Item,Account (G/L),Group (Resource)';
+      NewNo@5025852 : Code[20];
+      C_PSA_EnterNewNoErr@5025853 : TextConst 'DEU=Sie mssen eine Neue Nr. angeben.;ENU=You must choose a New No.';
+      TotalQty@5025854 : Decimal;
+      C_PSA_NoMoreChangeAllowedErr@5025863 : TextConst '@@@=Keep Leading Space;DEU=" Eine Žnderung von Typ oder Nr. ist nicht mehr m”glich.";ENU=" Changing of type or no. is not possible any more."';
+      C_PSA_ChangeAllowedQst@5025864 : TextConst '@@@=Keep Leading Space;DEU=" Wollen sie dennoch eine Žnderung von Typ oder Nr durchfhren?";ENU=" Do you want to change the type or no. anyway?"';
+      C_PSA_SaleslineExistTxt@5025855 : TextConst 'DEU=Es sind bereits Verkaufszeilen zur Budgetzeile vorhanden.;ENU=Sales Line existing for the budget line.';
+      C_PSA_ReservationExistTxt@5025856 : TextConst 'DEU=Es sind bereits reservierte Mengen zur Budgetzeile vorhanden.;ENU=Reserved Qty. existing for the budget line.';
+      C_PSA_InventoryExistTxt@5025857 : TextConst 'DEU=Es sind bereits Lagerbest„nde zur Budgetzeile vorhanden.;ENU=Job Inventory existing for the budget line.';
+      C_PSA_JobTimeEntryExistTxt@5025858 : TextConst 'DEU=Es sind bereits Zeitposten zur Budgetzeile vorhanden.;ENU=Job Time Entries existing for the budget line.';
+      C_PSA_PurchOrderExistTxt@5025859 : TextConst 'DEU=Es sind bereits Einkaufsbestellungen zur Budgetzeile vorhanden.;ENU=Purchase Order existing for the budget line.';
+      C_PSA_PurchQuoteExistTxt@5025860 : TextConst 'DEU=Es sind bereits Einkaufsanfragen zur Budgetzeile vorhanden.;ENU=Purchase Quote existing for the budget line.';
+      C_PSA_JobDocExistTxt@5025861 : TextConst 'DEU=Es sind bereits ungeb. Projektlieferscheine zur Budgetzeile vorhanden.;ENU=Unposted Job Shipment existing for the budget line.';
+      C_PSA_ReqLinesExistTxt@5025862 : TextConst 'DEU=Es sind bereits Bestellvorschlagszeilen zur Budgetzeile vorhanden.;ENU=Requisition Line existing for the budget line.';
+      C_PSA_JobEntryExistTxt@5025865 : TextConst 'DEU=Es sind bereits Projektposten zur Budgetzeile vorhanden.;ENU=Job Ledger Entries existing for the budget line.';
+      C_PSA_BudgetEntryExistTxt@5025866 : TextConst 'DEU=Es sind bereits Posten zur Budgetzeile vorhanden.;ENU=Job Entries existing for the budget line.';
+      C_PSA_CancelledErr@5025867 : TextConst 'DEU=Verarbeitung wurde abgebrochen.;ENU=Function canceld';
+
+    PROCEDURE SetJobBudgetLine@5025850(PSAJobBudgLinePar@5025850 : Record 5026261);
+    BEGIN
+      PSAJobBudgLine := PSAJobBudgLinePar;
+    END;
+
+    PROCEDURE SetNewTypeNo@5025852(NewTypePar@5025851 : 'Resource,Item,Account (G/L),Group (Resource)';NewNoPar@5025850 : Code[20]);
+    BEGIN
+      NewType := NewTypePar;
+      NewNo := NewNoPar;
+    END;
+
+    PROCEDURE CheckBudgetLine@5025851(PSAJobBudgLinePar@5025850 : Record 5026261);
+    BEGIN
+      PSAJobBudgLinePar.TESTFIELD("Line No.");
+
+      PSAJobBudgLinePar.CALCFIELDS("Act. Sales Qty. (Base)","Reserved Quantity","Usage Qty. (Base)",
+        "Job Time Qty. (Base)","Qty. in Purchase Order (Base)","Qty. in Purchase Quote (Base)",
+        "Qty. in unp. Job Shipment (B)","Qty. in Requ.-Lines (Base)","Job Inventory (Base)","Usage Qty. (Base)");
+
+      IF PSAJobBudgLinePar."Act. Sales Qty. (Base)" > 0 THEN BEGIN
+        ERROR(C_PSA_SaleslineExistTxt + C_PSA_NoMoreChangeAllowedErr);
+      END;
+
+      IF PSAJobBudgLinePar."Reserved Quantity" > 0 THEN BEGIN
+        ERROR(C_PSA_ReservationExistTxt + C_PSA_NoMoreChangeAllowedErr);
+      END;
+
+      IF PSAJobBudgLinePar."Job Inventory (Base)" > 0 THEN BEGIN
+        ERROR(C_PSA_InventoryExistTxt + C_PSA_NoMoreChangeAllowedErr);
+      END;
+
+      IF PSAJobBudgLinePar."Qty. in Purchase Order (Base)" > 0 THEN BEGIN
+        ERROR(C_PSA_PurchOrderExistTxt + C_PSA_NoMoreChangeAllowedErr);
+      END;
+
+      IF PSAJobBudgLinePar."Qty. in Purchase Quote (Base)" > 0 THEN BEGIN
+        ERROR(C_PSA_PurchQuoteExistTxt + C_PSA_NoMoreChangeAllowedErr);
+      END;
+
+      IF PSAJobBudgLinePar."Qty. in unp. Job Shipment (B)" > 0 THEN BEGIN
+        ERROR(C_PSA_JobDocExistTxt + C_PSA_NoMoreChangeAllowedErr);
+      END;
+
+      IF PSAJobBudgLinePar."Qty. in Requ.-Lines (Base)" > 0 THEN BEGIN
+        ERROR(C_PSA_ReqLinesExistTxt + C_PSA_NoMoreChangeAllowedErr);
+      END;
+
+      IF (PSAJobBudgLinePar.Type = PSAJobBudgLinePar.Type::Item) OR
+         (PSAJobBudgLinePar.Type = PSAJobBudgLinePar.Type::"Account (G/L)")
+      THEN BEGIN
+        IF PSAJobBudgLinePar."Job Time Qty. (Base)" > 0 THEN BEGIN
+          ERROR(C_PSA_JobTimeEntryExistTxt + C_PSA_NoMoreChangeAllowedErr);
+        END;
+
+        IF PSAJobBudgLinePar."Usage Qty. (Base)" > 0 THEN BEGIN
+          ERROR(C_PSA_JobEntryExistTxt + C_PSA_NoMoreChangeAllowedErr);
+        END;
+      END ELSE BEGIN
+        IF (PSAJobBudgLinePar."Job Time Qty. (Base)" > 0) OR (PSAJobBudgLinePar."Usage Qty. (Base)" > 0) THEN BEGIN
+          IF NOT CONFIRM(C_PSA_BudgetEntryExistTxt + C_PSA_ChangeAllowedQst) THEN BEGIN
+            ERROR(C_PSA_CancelledErr);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateBudgetLine@5025855(VAR PSAJobBudgLineVar@5025852 : Record 5026261;NewTypePar@5025851 : 'Resource,Item,Account (G/L),Group (Resource)';NewNoPar@5025850 : Code[20]);
+    VAR
+      PSAJobBudgEntryLoc@5025853 : Record 5026262;
+      TempPSAJobBudgEntryLoc@5025854 : TEMPORARY Record 5026262;
+      ResLoc@5025859 : Record 156;
+      ResGrLoc@5025858 : Record 152;
+      SaveDescriptionLoc@5025861 : Text[50];
+    BEGIN
+      TotalQty := 0;
+      PSAJobBudgEntryLoc.RESET;
+      PSAJobBudgEntryLoc.SETCURRENTKEY("Job No.","Job Budget Name","Version No.","PSP Line No.","Line No.");
+      PSAJobBudgEntryLoc.SETRANGE("Job No.",PSAJobBudgLineVar."Job No.");
+      PSAJobBudgEntryLoc.SETRANGE("Job Budget Name",PSAJobBudgLineVar."Job Budget Name");
+      PSAJobBudgEntryLoc.SETRANGE("Version No.",PSAJobBudgLineVar."Version No.");
+      PSAJobBudgEntryLoc.SETRANGE("PSP Line No.",PSAJobBudgLineVar."PSP Line No.");
+      PSAJobBudgEntryLoc.SETRANGE("Line No.",PSAJobBudgLineVar."Line No.");
+      IF PSAJobBudgEntryLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          TempPSAJobBudgEntryLoc := PSAJobBudgEntryLoc;
+          TempPSAJobBudgEntryLoc.INSERT;
+        UNTIL PSAJobBudgEntryLoc.NEXT = 0;
+        PSAJobBudgEntryLoc.DELETEALL(TRUE);
+      END;
+
+      //save description
+      SaveDescriptionLoc := '';
+      IF (PSAJobBudgLineVar.Type = PSAJobBudgLineVar.Type::Resource) AND ResLoc.GET(PSAJobBudgLineVar."No.") THEN BEGIN
+        IF PSAJobBudgLineVar.Description <> ResLoc.Name THEN BEGIN
+          SaveDescriptionLoc := PSAJobBudgLineVar.Description;
+        END;
+      END ELSE BEGIN
+        IF (PSAJobBudgLineVar.Type = PSAJobBudgLineVar.Type::"Group (Resource)") AND
+           (ResGrLoc.GET(PSAJobBudgLineVar."No."))
+        THEN BEGIN
+          IF PSAJobBudgLineVar.Description <> ResGrLoc.Name THEN BEGIN
+            SaveDescriptionLoc := PSAJobBudgLineVar.Description;
+          END;
+        END;
+      END;
+
+      IF PSAJobBudgLineVar.Type <> NewTypePar THEN BEGIN
+        PSAJobBudgLineVar.VALIDATE(Type,NewTypePar);
+      END;
+
+      PSAJobBudgLineVar.VALIDATE("No.",NewNoPar); // incl. update prices, dimensions etc.
+      IF SaveDescriptionLoc <> '' THEN BEGIN
+        PSAJobBudgLineVar.Description := SaveDescriptionLoc;
+      END;
+
+      PSAJobBudgLineVar.MODIFY(TRUE);
+
+      IF TempPSAJobBudgEntryLoc.FINDSET THEN BEGIN
+        REPEAT
+          PSAJobBudgEntryLoc := TempPSAJobBudgEntryLoc;
+
+          // Start psa02.ms
+          IF PSAJobBudgEntryLoc."Sales Budget" THEN BEGIN
+            IF PSAJobBudgEntryLoc."Qty. per Unit of Measure" <> PSAJobBudgLineVar."Invoicing Qty. per UOM" THEN BEGIN
+              PSAJobBudgEntryLoc.Quantity := PSAJobBudgEntryLoc."Quantity (Base)" / PSAJobBudgLineVar."Invoicing Qty. per UOM";
+            END;
+          END ELSE BEGIN
+            IF PSAJobBudgEntryLoc."Qty. per Unit of Measure" <> PSAJobBudgLineVar."Qty. per Unit of Measure" THEN BEGIN
+              PSAJobBudgEntryLoc.Quantity := PSAJobBudgEntryLoc."Quantity (Base)" / PSAJobBudgLineVar."Qty. per Unit of Measure";
+            END;
+          END;
+          // Stop psa02.ms
+
+          PSAJobBudgEntryLoc.VALIDATE(Quantity);       // to get prices and other updated fields from psaJobBudgLineVar
+          IF NOT PSAJobBudgEntryLoc."Sales Budget" THEN BEGIN
+            TotalQty := TotalQty + PSAJobBudgEntryLoc.Quantity;
+          END;
+          PSAJobBudgEntryLoc."Global Dimension 1 Code" := PSAJobBudgLineVar."Shortcut Dimension 1 Code";
+          PSAJobBudgEntryLoc."Global Dimension 2 Code" := PSAJobBudgLineVar."Shortcut Dimension 2 Code";
+          // START PSA003.stw
+          PSAJobBudgEntryLoc."Dimension Set ID" := PSAJobBudgLineVar."Dimension Set ID";
+          // STOP PSA003.stw
+          PSAJobBudgEntryLoc.INSERT(FALSE);
+          // FALSE: to avoid autom. insert a Sales Budget-Entry (because in tempPSAJobBudgEntryLoc)
+        UNTIL TempPSAJobBudgEntryLoc.NEXT = 0;
+      END;
+
+      PSAJobBudgLineVar."Qty. to Complete" := TotalQty;
+      PSAJobBudgLineVar."Estimated Qty. to Complete" := TotalQty;
+      PSAJobBudgLineVar.MODIFY(FALSE);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Modul : KUMAvision:project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      MS   Matthias Schubert
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      00  2011-12-05  MS   3355         created.
+      01  2012-02-29  mr   21           changing Error Messages for "Mega Board Fixing"
+      02  2012-04-25  ms   2            update Quantity in BudgetlineEntries, if UOM or Invoicing UOM in Budgline changed
+      003 2012-07-17  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      004 2013-04-24  mr                Error only for Account and Item if Postings are Available
+      005 2014-09-15  msc  47           new global textconstant:
+                                          C_PSA013
+                                        new function:
+                                          UpdateListOpenTasks
+                                        Code changed in UpdateBudgetLine
+      006 2016-02-24  stw  QA           Delete Unused Variables
+      007 2017-09-07  dm   1694         OMA Tool suggestions applied
+      008 2018-04-03  stw  1910         Delete OpenTasks (Procedure UpdateListOpenTasks);
+      009 2018-08-17  stw  2016         Add Tooltips, correct IDs
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

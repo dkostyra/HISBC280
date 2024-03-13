@@ -1,0 +1,57 @@
+OBJECT Table 5408932 ECMBridge Hitlist
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.05.19;
+    Time=12:00:00;
+    Version List=ECM2.1.07;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Integer       ;AutoIncrement=Yes }
+    { 3   ;   ;Value1              ;Text250        }
+    { 4   ;   ;Value2              ;Text250        }
+    { 5   ;   ;Value3              ;Text250        }
+    { 6   ;   ;Value4              ;Text250        }
+    { 7   ;   ;Value5              ;Text250        }
+    { 8   ;   ;Value6              ;Text250        }
+    { 9   ;   ;Value7              ;Text250        }
+    { 10  ;   ;Value8              ;Text250        }
+    { 11  ;   ;Value9              ;Text250        }
+    { 12  ;   ;Value10             ;Text250        }
+    { 100 ;   ;Uid                 ;Text250        }
+    { 101 ;   ;FileCount           ;Text10        ;CaptionML=[DEU=Anzahl Dateien;
+                                                              ENU=No. files] }
+    { 102 ;   ;Indent              ;Integer        }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : ECMBridge
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      kha Klaus Haslach
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-01-15  kha               created
+    }
+    END.
+  }
+}
+

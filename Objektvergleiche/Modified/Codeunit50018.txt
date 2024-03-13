@@ -1,0 +1,176 @@
+OBJECT Codeunit 50018 Guarantee Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      MoreGuarantessMsg@50000 : TextConst 'DEU=Es gibt mehr als eine passende BÅrgschaft. Bitte wÑhlen Sie die passende BÅrgschaft manuell aus.;ENU=There are more than one matching Guarantees. Please select the right Guarantee or specify more details.';
+      NoGuarantee@50001 : TextConst 'DEU=Es gibt keine passende BÅrgschaft;ENU=There is no matching Guarantee.';
+      DeviationGuarantee@50002 : TextConst 'DEU=Der eingelesene Wert "%1" fÅr Feld "%2" weicht von dem Wert aus der BÅrgschaft "%3" ab. Es wird der Wert aus der BÅrgschaft verwendet.;ENU=Imported Value "%1" for field "%2" differs from the value "%3" in the guarantee statement. The value from the guarantee statement is used.';
+
+    PROCEDURE GetGuaranteeNo@50000(VAR Document@50000 : Record 6085590) : Code[20];
+    VAR
+      CaptureMgt@50001 : Codeunit 6085576;
+      Field@50002 : Record 6085580;
+    BEGIN
+      EXIT(COPYSTR(CaptureMgt.GetText(Document,Field.Type::Header,'BöRGSCHAFT',0),1,20));
+    END;
+
+    PROCEDURE AutoMatch@161024048(VAR Document@1000000000 : Record 6085590);
+    VAR
+      Template@1160040003 : Record 6085579;
+      Field@161024014 : Record 6085580;
+      Comment@1000000001 : Record 6085594;
+      GuaranteeOrderNo@50000 : Code[20];
+      SourceNo@50001 : Code[20];
+      GuaranteeType@50002 : Code[20];
+      IsVendor@50003 : Boolean;
+      GuaranteeStatement@50004 : Record 50034;
+      Field2@50005 : Record 6085580;
+      CaptureMgt@50006 : Codeunit 6085576;
+      TemplateField@50007 : Record 6085580;
+    BEGIN
+      Template.GET(Document."Template No.");
+
+      IsVendor := Template."Source Record Table ID" = DATABASE::Vendor;
+      IF IsVendor THEN BEGIN
+        GuaranteeOrderNo := GetGuaranteeOrderNo(Document);
+        GuaranteeStatement.SETRANGE(Type,GuaranteeStatement.Type::Vendor);
+        IF GuaranteeOrderNo <> '' THEN BEGIN
+          GuaranteeStatement.SETRANGE("Order No.",GuaranteeOrderNo);
+        END;
+      END ELSE BEGIN
+        GuaranteeStatement.SETRANGE(Type,GuaranteeStatement.Type::Customer);
+      END;
+      SourceNo := Document.GetSourceID;
+      GuaranteeStatement.SETRANGE("Cust. Vend. No.",SourceNo);
+      GuaranteeType := GetGuaranteeType(Document);
+      IF GuaranteeType <> '' THEN BEGIN
+        GuaranteeStatement.SETRANGE("Guarantee Type",GuaranteeType);
+      END;
+      Document.DeleteComments(Comment.Area::Match);
+
+      IF GuaranteeStatement.COUNT > 1 THEN BEGIN
+        Comment.Add(Document,Field2,0,Comment.Area::Match,Comment."Comment Type"::Warning,MoreGuarantessMsg);
+        EXIT;
+      END;
+
+      IF NOT GuaranteeStatement.FINDFIRST THEN BEGIN
+        Comment.Add(Document,Field2,0,Comment.Area::Match,Comment."Comment Type"::Warning,NoGuarantee);
+        EXIT;
+      END;
+
+      TemplateField.RESET;
+      TemplateField.SETRANGE("Template No.",Document."Template No.");
+      TemplateField.SETRANGE(Type,TemplateField.Type::Header);
+      TemplateField.SETRANGE(Code,'BöRGSCHAFT');
+      IF TemplateField.FINDFIRST THEN BEGIN
+        CaptureMgt.UpdateFieldValue(Document."No.",0,0,TemplateField,GuaranteeStatement."No.",TRUE,FALSE);
+      END;
+
+      UpdateFieldsFromGuarantee(Document);
+    END;
+
+    PROCEDURE GetGuaranteeType@50001(VAR Document@50000 : Record 6085590) : Code[20];
+    VAR
+      CaptureMgt@50001 : Codeunit 6085576;
+      Field@50002 : Record 6085580;
+    BEGIN
+      EXIT(COPYSTR(CaptureMgt.GetText(Document,Field.Type::Header,'AVALART',0),1,20));
+    END;
+
+    PROCEDURE GetGuaranteeOrderNo@50002(VAR Document@50000 : Record 6085590) : Code[20];
+    VAR
+      CaptureMgt@50001 : Codeunit 6085576;
+      Field@50002 : Record 6085580;
+    BEGIN
+      EXIT(COPYSTR(CaptureMgt.GetText(Document,Field.Type::Header,'BESTELLNUMMER',0),1,20));
+    END;
+
+    PROCEDURE UpdateFieldsFromGuarantee@50003(VAR Document@50001 : Record 6085590);
+    VAR
+      GuaranteeStatement@50000 : Record 50034;
+      Comment@50002 : Record 6085594;
+      Field@50003 : Record 6085580;
+      CaptureMgt@50004 : Codeunit 6085576;
+      ImportedValue@50005 : Text;
+    BEGIN
+      Document.DeleteComments(Comment.Area::Match);
+      IF NOT GuaranteeStatement.GET(GetGuaranteeNo(Document)) THEN BEGIN
+        Comment.Add(Document,Field,0,Comment.Area::Match,Comment."Comment Type"::Warning,NoGuarantee);
+        EXIT;
+      END;
+
+      Field.SETRANGE("Template No.",Document."Template No.");
+      Field.SETRANGE(Type,Field.Type::Header);
+
+      ImportedValue := GetGuaranteeType(Document);
+      IF (ImportedValue <> GuaranteeStatement."Guarantee Type") AND (GuaranteeStatement."Guarantee Type" <> '') THEN BEGIN
+        Field.SETRANGE(Code,'AVALART');
+        IF Field.FINDFIRST THEN BEGIN
+          CaptureMgt.UpdateFieldValue(Document."No.",0,0,Field,GuaranteeStatement."Guarantee Type",TRUE,FALSE);
+        END;
+        Comment.Add(Document,Field,0,Comment.Area::Match,Comment."Comment Type"::Information,STRSUBSTNO(DeviationGuarantee,ImportedValue,Field.Code,GuaranteeStatement."Guarantee Type"));
+      END;
+
+      ImportedValue := GetGuaranteeJobNo(Document);
+      IF (ImportedValue <> GuaranteeStatement."Job No.") AND (GuaranteeStatement."Job No." <> '') THEN BEGIN
+        Field.SETRANGE(Code,'PROJEKTNUMMER');
+        IF Field.FINDFIRST THEN BEGIN
+          CaptureMgt.UpdateFieldValue(Document."No.",0,0,Field,GuaranteeStatement."Job No.",TRUE,FALSE);
+        END;
+        Comment.Add(Document,Field,0,Comment.Area::Match,Comment."Comment Type"::Information,STRSUBSTNO(DeviationGuarantee,ImportedValue,Field.Code,GuaranteeStatement."Job No."));
+      END;
+
+      // Source ID fix
+      // ImportedValue := Document.GetSourceID;
+      // IF (ImportedValue <> GuaranteeStatement."Cust. Vend. No.") THEN BEGIN
+      //  Document.SetSourceID(GuaranteeStatement."Cust. Vend. No.");
+      //  Comment.Add(Document,Field,0,Comment.Area::Match,Comment."Comment Type"::Information,STRSUBSTNO(DeviationGuarantee,ImportedValue,GuaranteeStatement."Cust. Vend. No."));
+      // END;
+
+      IF Document."Source Record Table ID" <> DATABASE::Vendor THEN
+        EXIT;
+
+      ImportedValue := GetGuaranteeOrderNo(Document);
+      IF (ImportedValue <> GuaranteeStatement."Order No.") AND (GuaranteeStatement."Order No." <> '') THEN BEGIN
+        Field.SETRANGE(Code,'BESTELLNUMMER');
+        IF Field.FINDFIRST THEN BEGIN
+          CaptureMgt.UpdateFieldValue(Document."No.",0,0,Field,GuaranteeStatement."Order No.",TRUE,FALSE);
+        END;
+        Comment.Add(Document,Field,0,Comment.Area::Match,Comment."Comment Type"::Information,STRSUBSTNO(DeviationGuarantee,ImportedValue,Field.Code,GuaranteeStatement."Order No."));
+      END;
+    END;
+
+    PROCEDURE GetGuaranteeJobNo@50004(VAR Document@50000 : Record 6085590) : Code[20];
+    VAR
+      CaptureMgt@50001 : Codeunit 6085576;
+      Field@50002 : Record 6085580;
+    BEGIN
+      EXIT(COPYSTR(CaptureMgt.GetText(Document,Field.Type::Header,'PROJEKTNUMMER',0),1,20));
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2022-02-01  TEN   1622        Guarantee Statements: Object created
+    }
+    END.
+  }
+}
+

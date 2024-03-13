@@ -1,0 +1,258 @@
+OBJECT Page 14123803 ES Field Level Security Codes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Feldebenensicherheitscodes;
+               ENU=Field Level Security Codes];
+    ApplicationArea=#All;
+    SourceTable=Table14123803;
+    PageType=List;
+    UsageCategory=Lists;
+    CardPageID=ES Field Level Security Code;
+    OnOpenPage=BEGIN
+                 ESFLADSSetup.GET;
+                 ESFLADSSetup.UpdateLookupData(FALSE,TRUE);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520018;1 ;ActionGroup;
+                      CaptionML=[DEU=&Sicherheit;
+                                 ENU=&Security] }
+      { 1240520019;2 ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Objekte;
+                                 ENU=Objects];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123806;
+                      RunPageLink=Source Table ID=FIELD(Source Table ID),
+                                  Field Level Security Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520026;2 ;Action    ;
+                      CaptionML=[DEU=Benutzersicherheitseinrichtungen;
+                                 ENU=User Security Setups];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123805;
+                      RunPageLink=Source Table ID=FIELD(Source Table ID),
+                                  Field Level Security Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520007;2 ;Action    ;
+                      CaptionML=[DEU=Einrichtung kopieren;
+                                 ENU=Copy Setup];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123825;
+                      RunPageLink=Table ID=CONST(14123803),
+                                  Source Table ID=FIELD(Source Table ID),
+                                  Code=FIELD(Code);
+                      Promoted=No;
+                      Image=Copy;
+                      PromotedCategory=Process }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520003;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1240520036;2 ;Action    ;
+                      ShortCutKey=F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Daten zwischen Mandanten kopieren;
+                                 ENU=Copy Data Between Companies];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123831;
+                      Promoted=Yes;
+                      Image=CopyLedgerToBudget;
+                      PromotedCategory=Process }
+      { 1240520004;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Von Mandant kopieren;
+                                 ENU=Copy from Company];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Copy;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 TestEditAllowed(TRUE);
+
+                                 CLEAR(ESFLADSCompanyMgt);
+                                 ESFLADSCompanyMgt.CopyFieldLevelSecCodeFromComp(FALSE,FALSE,TRUE);
+                               END;
+                                }
+      { 1240520005;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Von Mandant kopieren (Existierenden Åberschreiben);
+                                 ENU=Copy from Company (Overwrite existing)];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Copy;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 TestEditAllowed(TRUE);
+
+                                 CLEAR(ESFLADSCompanyMgt);
+                                 ESFLADSCompanyMgt.CopyFieldLevelSecCodeFromComp(TRUE,FALSE,TRUE);
+                               END;
+                                }
+      { 1240520006;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Alles von Mandant kopieren;
+                                 ENU=Copy All from Company];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Visible=FALSE;
+                      Image=Copy;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 TestEditAllowed(TRUE);
+
+                                 CLEAR(ESFLADSCompanyMgt);
+                                 ESFLADSCompanyMgt.CopyFieldLevelSecCodeFromComp(FALSE,TRUE,TRUE);
+                               END;
+                                }
+      { 1240520037;2 ;ActionGroup;
+                      CaptionML=[DEU=Importieren/Exportieren;
+                                 ENU=Import/Export];
+                      Image=ImportExport }
+      { 1240520029;3 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Exportieren;
+                                 ENU=Export];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ExportFieldLevelSecurityCode(TRUE,TRUE,FALSE,'',TRUE);
+                               END;
+                                }
+      { 1240520034;3 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Export ausgewÑhlt;
+                                 ENU=Export Selected];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ESFieldLevelSecurityCode@1240520001 : Record 14123803;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ESFieldLevelSecurityCode);
+                                 ExportMultiFieldLevelSecCodes(ESFieldLevelSecurityCode,TRUE,'');
+                               END;
+                                }
+      { 1240520030;3 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Importieren;
+                                 ENU=Import];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ImportFieldLevelSecurityCode(TRUE,'',FALSE);
+                               END;
+                                }
+      { 1240520033;3 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Importieren (Existierende öberschreiben);
+                                 ENU=Import (Overwrite Existing)];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ImportFieldLevelSecurityCode(TRUE,'',TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source Table ID";
+                ImplicitType=Integer }
+
+    { 1240520027;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source Table Caption";
+                ImplicitType=Text250 }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Code;
+                ImplicitType=Code20 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Description;
+                ImplicitType=Text250 }
+
+    { 1240520024;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Default;
+                ImplicitType=Boolean }
+
+    { 1240520020;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Objects;
+                ImplicitType=Integer }
+
+    { 1240520022;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="User Security Setups";
+                ImplicitType=Integer }
+
+    { 1240520031;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Copy Setup Exists";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1240520001;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="From Setup Company";
+                ImplicitType=Boolean }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900014407;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Source Table ID=FIELD(Source Table ID),
+                            Field Level Security Code=FIELD(Code);
+                PagePartID=Page14123819;
+                Visible=TRUE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      ESFLADSSetup@1240520008 : Record 14123801;
+      ESFLADSCompanyMgt@1240520001 : Codeunit 14123804;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,139 @@
+OBJECT Page 14123706 ES Summary Result Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    ApplicationArea=#All;
+    SourceTable=Table14123545;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1902532904;1 ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Summenzugriffsrechte;
+                                 ENU=Summary Permissions];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //This functionality was copied from page #14123705. Unsupported part was commented. Please check it.
+                                 {CurrPage.Lines.PAGE.}
+                                 ShowSummaryPermissions;
+                               END;
+                                }
+      { 1900747304;1 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Objekt Verwendung;
+                                 ENU=Object Where-Used];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Where-Used;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //This functionality was copied from page #14123705. Unsupported part was commented. Please check it.
+                                 {CurrPage.Lines.PAGE.}
+                                 ShowObjectWhereUsed;
+                               END;
+                                }
+      { 1903300904;1 ;Action    ;
+                      ShortCutKey=Ctrl+F11;
+                      CaptionML=[DEU=Zugewiesen von;
+                                 ENU=Assigned From];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Trace;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //This functionality was copied from page #14123705. Unsupported part was commented. Please check it.
+                                 {CurrPage.Lines.PAGE.}
+                                 ShowAssignedFrom;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520001;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520004;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Type";
+                ImplicitType=Option }
+
+    { 1240520006;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object ID";
+                ImplicitType=Integer }
+
+    { 1240520012;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Caption";
+                ImplicitType=Text249 }
+
+    { 1240520014;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Access Type";
+                ImplicitType=Option }
+
+    { 1240520016;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Ability Summ. Calculation Code";
+                ImplicitType=Code20 }
+
+    { 1240520010;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Access Complete";
+                ImplicitType=Boolean }
+
+    { 1240520008;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Access Filter";
+                ImplicitType=Text250 }
+
+    { 1240520002;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Line Description";
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+
+    PROCEDURE ShowSummaryPermissions@1240520002();
+    VAR
+      ESSummaryCalcLine@1240520002 : Record 14123543;
+      ESSummaryPerm@1240520001 : Record 14123537;
+    BEGIN
+      OpenSummaryPermissions;
+    END;
+
+    PROCEDURE ShowObjectWhereUsed@1240520003();
+    BEGIN
+      OpenObjectWhereUsed;
+    END;
+
+    PROCEDURE ShowAssignedFrom@1240520001();
+    BEGIN
+      OpenAssignedFrom;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,152 @@
+OBJECT Page 9091 Item Planning FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikeldetails - Planung;
+               ENU=Item Details - Planning];
+    SourceTable=Table27;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 21  ;1   ;Field     ;
+                CaptionML=[DEU=Artikelnr.;
+                           ENU=Item No.];
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
+                           ENU=Specifies the number of the item.];
+                ApplicationArea=#Planning;
+                SourceExpr="No.";
+                OnDrillDown=BEGIN
+                              ShowDetails;
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 19  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt das Wiederbeschaffungsverfahren an, das zum Berechnen der Losgrî·e pro Planungsperiode (Zeitrahmen) verwendet wird.;
+                           ENU=Specifies the reordering policy that is used to calculate the lot size per planning period (time bucket).];
+                ApplicationArea=#Planning;
+                SourceExpr="Reordering Policy";
+                ImplicitType=Option }
+
+    { 7   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Bestand an, der den Lagerbestand festlegt, bei dessen Unterschreitung der Artikel beschafft werden muss.;
+                           ENU=Specifies a stock quantity that sets the inventory below the level that you must replenish the item.];
+                ApplicationArea=#Planning;
+                SourceExpr="Reorder Point";
+                ImplicitType=Decimal }
+
+    { 9   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt eine fÅr alle BestellvorschlÑge zu verwendende Standardlosgrî·e an.;
+                           ENU=Specifies a standard lot size quantity to be used for all order proposals.];
+                ApplicationArea=#Planning;
+                SourceExpr="Reorder Quantity";
+                ImplicitType=Decimal }
+
+    { 11  ;1   ;Field     ;
+                ToolTipML=[DEU="Gibt eine Menge an, die Sie als maximale Lagerebeneˇverwenden mîchten. ";
+                           ENU=Specifies a quantity that you want to use as a maximum inventory level.];
+                ApplicationArea=#Planning;
+                SourceExpr="Maximum Inventory";
+                ImplicitType=Decimal }
+
+    { 29  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Menge an, um die der voraussichtliche Lagerbestand den Meldebestand Åberschreiten darf, bevor das System vorschlÑgt, die BeschaffungsauftrÑge zu vermindern.;
+                           ENU=Specifies a quantity you allow projected inventory to exceed the reorder point, before the system suggests to decrease supply orders.];
+                ApplicationArea=#Planning;
+                SourceExpr="Overflow Level";
+                ImplicitType=Decimal }
+
+    { 1   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Zeitraum an, der den mit den Wiederbeschaffungsverfahren "Feste Bestellmenge" oder "AuffÅllen auf Maximalbestand" verwendeten wiederkehrenden Planungszeitraum festlegt.;
+                           ENU=Specifies a time period that defines the recurring planning horizon used with Fixed Reorder Qty. or Maximum Qty. reordering policies.];
+                ApplicationArea=#Planning;
+                SourceExpr="Time Bucket";
+                ImplicitType=DateFormula }
+
+    { 25  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Periode an, in der mehrere Bedarfsposten in einen Beschaffungsauftrag kumuliert werden, wenn Sie das Los-fÅr-Los-Wiederbeschaffungsverfahren verwenden.;
+                           ENU=Specifies a period in which multiple demands are accumulated into one supply order when you use the Lot-for-Lot reordering policy.];
+                ApplicationArea=#Planning;
+                SourceExpr="Lot Accumulation Period";
+                ImplicitType=DateFormula }
+
+    { 31  ;1   ;Field     ;
+                ToolTipML=[DEU=Definiert eine Periode, innerhalb der jeder Vorschlag, ein Lieferdatum zu Ñndern, immer aus einer Aktion "Neu berechnen" und nie aus einer Aktion "Abbrechen + Neu" besteht.;
+                           ENU=Specifies a period within which any suggestion to change a supply date always consists of a Reschedule action and never a Cancel + New action.];
+                ApplicationArea=#Planning;
+                SourceExpr="Rescheduling Period";
+                ImplicitType=DateFormula }
+
+    { 3   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Datumsformel an, die einen Sicherheitszuschlag zur Beschaffungszeit angibt, der als Pufferzeit fÅr Verzîgerungen bei der Produktion und andere Verzîgerungen verwendet werden kann.;
+                           ENU=Specifies a date formula to indicate a safety lead time that can be used as a buffer period for production and other delays.];
+                ApplicationArea=#Planning;
+                SourceExpr="Safety Lead Time";
+                ImplicitType=DateFormula }
+
+    { 5   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Menge an, die immer im Lager verfÅgbar sein sollte, um gegen Schwankungen von Bedarf und Angebot wÑhrend der Beschaffungszeit geschÅtzt zu sein.;
+                           ENU=Specifies a quantity of stock to have in inventory to protect against supply-and-demand fluctuations during replenishment lead time.];
+                ApplicationArea=#Planning;
+                SourceExpr="Safety Stock Quantity";
+                ImplicitType=Decimal }
+
+    { 13  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt eine erlaubte Mindestmenge fÅr einen Artikelauftragsvorschlag an.;
+                           ENU=Specifies a minimum allowable quantity for an item order proposal.];
+                ApplicationArea=#Planning;
+                SourceExpr="Minimum Order Quantity";
+                ImplicitType=Decimal }
+
+    { 15  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt eine maximal erlaubte Menge fÅr einen Artikelauftragsvorschlag an.;
+                           ENU=Specifies a maximum allowable quantity for an item order proposal.];
+                ApplicationArea=#Planning;
+                SourceExpr="Maximum Order Quantity";
+                ImplicitType=Decimal }
+
+    { 17  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Parameter an, der vom Planungssystem verwendet wird, um die Menge geplanter BeschaffungsauftrÑge zu Ñndern.;
+                           ENU=Specifies a parameter used by the planning system to modify the quantity of planned supply orders.];
+                ApplicationArea=#Planning;
+                SourceExpr="Order Multiple";
+                ImplicitType=Decimal }
+
+    { 23  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Zeitspanne an, innerhalb derer vom Planungssystem nicht vorgeschlagen werden soll, bestehende BeschaffungsauftrÑge in der Planung vorzuverlegen.;
+                           ENU=Specifies a period of time during which you do not want the planning system to propose to reschedule existing supply orders.];
+                ApplicationArea=#Planning;
+                SourceExpr="Dampener Period";
+                ImplicitType=DateFormula }
+
+    { 27  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Toleranzmenge an, um unwichtige énderungsvorschlÑge fÅr eine vorhandene Lieferung zu sperren, wenn die énderungsmenge die Toleranzmenge nicht Åbersteigt.;
+                           ENU=Specifies a dampener quantity to block insignificant change suggestions for an existing supply, if the change quantity is lower than the dampener quantity.];
+                ApplicationArea=#Planning;
+                SourceExpr="Dampener Quantity";
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE ShowDetails@1102601000();
+    BEGIN
+      PAGE.RUN(PAGE::"Item Card",Rec);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

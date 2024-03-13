@@ -1,0 +1,198 @@
+OBJECT Codeunit 50015 Purch. Doc. Posting Group Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text004@50001 : TextConst 'DEU=Mîchten Sie %1 Ñndern?;ENU=Do you want to change %1?';
+      Text016@50000 : TextConst 'DEU=Wenn Sie %1 in der verknÅpften %2 %3 Ñndern, werden vorhandene Einkaufszeilen gelîscht und neue Einkaufszeilen basierend auf den neuen Informationen des Kopfes werden erstellt.\\;ENU=If you change %1 in related %2 %3, the existing purchase lines will be deleted and new purchase lines based on the new information in the header will be created.\\';
+      NoChangesInRelatedDoc@50002 : TextConst 'DEU=%1 wurde in %2 %3 nicht geÑndert.;ENU=%1 won''t changed in %2 %3.';
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Gen. Bus. Posting Group")]
+    LOCAL PROCEDURE SyncGenBusPostGroupBetweenPurchInvAndOrderAfterValidateInT38@50000(VAR Rec@50000 : Record 38;VAR xRec@50001 : Record 38;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY OR NOT(Rec."Document Type" IN[Rec."Document Type"::Order,Rec."Document Type"::Invoice]) THEN
+        EXIT;
+
+      IF Rec."Gen. Bus. Posting Group" <> xRec."Gen. Bus. Posting Group" THEN BEGIN
+        CopyGenBusPostGroup(Rec);
+      END;
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"VAT Bus. Posting Group")]
+    LOCAL PROCEDURE SyncVATBusPostGroupBetweenPurchInvAndOrderAfterValidateInT38@50002(VAR Rec@50000 : Record 38;VAR xRec@50001 : Record 38;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY OR NOT(Rec."Document Type" IN[Rec."Document Type"::Order,Rec."Document Type"::Invoice]) THEN
+        EXIT;
+
+      IF Rec."VAT Bus. Posting Group" <> xRec."VAT Bus. Posting Group" THEN BEGIN
+        CopyVATBusPostGroup(Rec);
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyGenBusPostGroup@50004(SourcePurchHeaderPar@50001 : Record 38);
+    VAR
+      DestPurchHeaderLoc@50005 : Record 38;
+      GenBusPostingGrp@50003 : Record 250;
+      PurchLineRelLoc@50002 : Record 6085702;
+      RelPurchDocLoc@50000 : Codeunit 415;
+      OldStatusLoc@50004 : Integer;
+    BEGIN
+      IF FindRelatedDoc(SourcePurchHeaderPar,DestPurchHeaderLoc,PurchLineRelLoc) THEN BEGIN
+        // HIS.DAKO++
+        CheckDestinatinDocIfUnposted(DestPurchHeaderLoc);
+        // HIS.DAKO--
+        // check and save current document status
+        OldStatusLoc := DestPurchHeaderLoc.Status;
+        IF DestPurchHeaderLoc.Status <> DestPurchHeaderLoc.Status::Open THEN BEGIN
+          RelPurchDocLoc.Reopen(DestPurchHeaderLoc);
+          DestPurchHeaderLoc.GET(DestPurchHeaderLoc."Document Type",DestPurchHeaderLoc."No.");
+        END;
+
+        // Run validation code
+        DestPurchHeaderLoc."Gen. Bus. Posting Group" := SourcePurchHeaderPar."Gen. Bus. Posting Group";
+        IF GenBusPostingGrp.ValidateVatBusPostingGroup(GenBusPostingGrp,DestPurchHeaderLoc."Gen. Bus. Posting Group") THEN BEGIN
+          DestPurchHeaderLoc."VAT Bus. Posting Group" := GenBusPostingGrp."Def. VAT Bus. Posting Group";
+        END;
+        IF CONFIRM(Text016 + Text004,FALSE,
+                    DestPurchHeaderLoc.FIELDCAPTION("Gen. Bus. Posting Group"),
+                    DestPurchHeaderLoc."Document Type",
+                    DestPurchHeaderLoc."No.")
+        THEN BEGIN
+          DestPurchHeaderLoc.SetHideValidationDialog(TRUE);
+          DestPurchHeaderLoc.RecreatePurchLines(DestPurchHeaderLoc.FIELDCAPTION("Gen. Bus. Posting Group"));
+        END ELSE BEGIN
+          MESSAGE(NoChangesInRelatedDoc,
+                  DestPurchHeaderLoc.FIELDCAPTION("Gen. Bus. Posting Group"),
+                  DestPurchHeaderLoc."Document Type",
+                  DestPurchHeaderLoc."No.");
+        END;
+        DestPurchHeaderLoc.MODIFY(FALSE);
+
+        // restore old document status
+        IF OldStatusLoc <> DestPurchHeaderLoc.Status THEN BEGIN
+          RelPurchDocLoc.RUN(DestPurchHeaderLoc);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyVATBusPostGroup@50015(SourcePurchHeaderPar@50001 : Record 38);
+    VAR
+      DestPurchHeaderLoc@50005 : Record 38;
+      PurchLineRelLoc@50002 : Record 6085702;
+      RelPurchDocLoc@50000 : Codeunit 415;
+      OldStatusLoc@50004 : Integer;
+    BEGIN
+      IF FindRelatedDoc(SourcePurchHeaderPar,DestPurchHeaderLoc,PurchLineRelLoc) THEN BEGIN
+        // HIS.DAKO++
+        CheckDestinatinDocIfUnposted(DestPurchHeaderLoc);
+        // HIS.DAKO--
+        // check and save current document status
+        OldStatusLoc := DestPurchHeaderLoc.Status;
+        IF DestPurchHeaderLoc.Status <> DestPurchHeaderLoc.Status::Open THEN BEGIN
+          RelPurchDocLoc.Reopen(DestPurchHeaderLoc);
+          DestPurchHeaderLoc.GET(DestPurchHeaderLoc."Document Type",DestPurchHeaderLoc."No.");
+        END;
+
+        // Run validation code
+        DestPurchHeaderLoc."VAT Bus. Posting Group" := SourcePurchHeaderPar."VAT Bus. Posting Group";
+        IF CONFIRM(Text016 + Text004,FALSE,
+                    DestPurchHeaderLoc.FIELDCAPTION("VAT Bus. Posting Group"),
+                    DestPurchHeaderLoc."Document Type",
+                    DestPurchHeaderLoc."No.")
+        THEN BEGIN
+          DestPurchHeaderLoc.SetHideValidationDialog(TRUE);
+          DestPurchHeaderLoc.RecreatePurchLines(DestPurchHeaderLoc.FIELDCAPTION("VAT Bus. Posting Group"));
+        END ELSE BEGIN
+          MESSAGE(NoChangesInRelatedDoc,
+                  DestPurchHeaderLoc.FIELDCAPTION("VAT Bus. Posting Group"),
+                  DestPurchHeaderLoc."Document Type",
+                  DestPurchHeaderLoc."No.") ;
+        END;
+        DestPurchHeaderLoc.MODIFY(FALSE);
+
+        // restore old document status
+        IF OldStatusLoc <> DestPurchHeaderLoc.Status THEN BEGIN
+          RelPurchDocLoc.RUN(DestPurchHeaderLoc);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE FindRelatedDoc@50016(SourceDocPar@50000 : Record 38;VAR DestDocVar@50001 : Record 38;VAR PurchLineRelVar@50002 : Record 6085702) : Boolean;
+    BEGIN
+      IF SourceDocPar."Document Type" = SourceDocPar."Document Type"::Invoice THEN BEGIN
+        PurchLineRelVar.SETRANGE("Document Type",SourceDocPar."Document Type");
+        PurchLineRelVar.SETRANGE("Document No.",SourceDocPar."No.");
+        PurchLineRelVar.SETRANGE("Related Document Type",PurchLineRelVar."Related Document Type"::Order);
+      END ELSE BEGIN
+        PurchLineRelVar.SETRANGE("Related Document Type",PurchLineRelVar."Related Document Type"::Order);
+        PurchLineRelVar.SETRANGE("Related Document No.",SourceDocPar."No.");
+        PurchLineRelVar.SETRANGE("Document Type",PurchLineRelVar."Document Type"::Invoice);
+      END;
+
+      IF PurchLineRelVar.FINDFIRST THEN BEGIN
+        IF SourceDocPar."Document Type" = SourceDocPar."Document Type"::Invoice THEN BEGIN
+          DestDocVar.GET(PurchLineRelVar."Related Document Type",PurchLineRelVar."Related Document No.");
+        END ELSE BEGIN
+          DestDocVar.GET(PurchLineRelVar."Document Type",PurchLineRelVar."Document No.");
+        END;
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE);
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforePostPurchaseDoc)]
+    LOCAL PROCEDURE CheckMatchingPostingGroupsBeforePostPurchaseDoc@50001(VAR PurchaseHeader@50000 : Record 38);
+    VAR
+      PurchaseLineLoc@50001 : Record 39;
+    BEGIN
+      PurchaseLineLoc.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      PurchaseLineLoc.SETRANGE("Document No.",PurchaseHeader."No.");
+      PurchaseLineLoc.SETRANGE(Type,PurchaseLineLoc.Type::"G/L Account",PurchaseLineLoc.Type::"Fixed Asset");
+      IF PurchaseLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          PurchaseLineLoc.TESTFIELD("Gen. Bus. Posting Group",PurchaseHeader."Gen. Bus. Posting Group");
+          PurchaseLineLoc.TESTFIELD("VAT Bus. Posting Group",PurchaseHeader."VAT Bus. Posting Group");
+          IF PurchaseHeader."Job No." <> '' THEN BEGIN
+            PurchaseLineLoc.TESTFIELD("Job No.",PurchaseHeader."Job No.");
+          END;
+        UNTIL PurchaseLineLoc.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckDestinatinDocIfUnposted@50006(pPurchHeader@50000 : Record 38);
+    VAR
+      PurchLine@50001 : Record 39;
+    BEGIN
+      PurchLine.SETRANGE("Document Type",pPurchHeader."Document Type");
+      PurchLine.SETRANGE("Document No.",pPurchHeader."No.");
+      PurchLine.SETFILTER(Type,'<>%1',0);
+      IF PurchLine.FINDSET(FALSE) THEN REPEAT
+        PurchLine.TESTFIELD("Qty. Received (Base)",0);
+      UNTIL PurchLine.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     1523         Created
+    }
+    END.
+  }
+}
+

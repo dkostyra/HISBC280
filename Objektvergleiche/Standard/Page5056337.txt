@@ -1,0 +1,57 @@
+OBJECT Page 5056337 Alternative Lines Sub/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.03.09;
+    Time=23:03:01;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Alternativenzeilen Sub;
+               ENU=Alternative Lines Sub];
+    SourceTable=Table5056303;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjektnr.;
+                           ENU=Day Object No.];
+                SourceExpr="Day Object No.";
+                OnValidate=BEGIN
+                             CALCFIELDS("Day Object Description");
+                             CALCFIELDS("Day Object Description 2");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjektbeschr.;
+                           ENU=Day Object Description];
+                SourceExpr="Day Object Description";
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjektbeschr.2;
+                           ENU=Day Object Description 2];
+                SourceExpr="Day Object Description 2";
+                ImplicitType=Text10 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

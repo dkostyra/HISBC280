@@ -1,0 +1,45 @@
+OBJECT Table 6085610 CDC Document Search Result
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW13.70.00.5.50,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Suchergebnis Dokument (CDC);
+               ENU=Document Search Result (CDC)];
+    Description=KVS Table Caption Unique;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 2   ;   ;Document No.        ;Code20        ;TableRelation="CDC Document";
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+  }
+  KEYS
+  {
+    {    ;Line No.                                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,23 @@
+OBJECT Codeunit 5050372 CRK placeh. NAPA Interface
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.01.22;
+    Time=12:00:00;
+    Version List=CRK7.13.03.07,Dummy;
+  }
+  PROPERTIES
+  {
+    TableNo=5050264;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

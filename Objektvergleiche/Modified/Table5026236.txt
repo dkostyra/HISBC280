@@ -1,0 +1,173 @@
+OBJECT Table 5026236 Job Evaluation Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA14.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5026239=rimd;
+    OnModify=BEGIN
+               TESTFIELD("Value is posted",FALSE);
+             END;
+
+    OnDelete=BEGIN
+               TESTFIELD("Value is posted",FALSE);
+             END;
+
+    OnRename=BEGIN
+               ERROR(
+                 Text000 +
+                 Text001,Rec.TABLECAPTION);
+             END;
+
+    CaptionML=[DEU=Projektfortschrittszeile;
+               ENU=Job Evaluation Line];
+    LookupPageID=Page5026239;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Progress %          ;Decimal       ;OnValidate=BEGIN
+                                                                TESTFIELD("Value is posted",FALSE);
+
+                                                                IF "Progress %" > 100 THEN
+                                                                  ERROR(Text002,FIELDCAPTION("Progress %"));
+
+                                                                Progress := "Progress %";
+                                                                JobProgressLine.SETRANGE("Job No.","Job No.");
+                                                                IF Date <> 0D THEN
+                                                                  JobProgressLine.SETFILTER(Date,'<>%1',Date);
+                                                                Progress := "Progress %";
+
+                                                                IF JobProgressLine.FINDSET THEN
+                                                                  REPEAT
+                                                                    Progress := Progress + JobProgressLine."Progress %";
+                                                                  UNTIL JobProgressLine.NEXT = 0;
+
+                                                                IF Progress > 100 THEN
+                                                                  ERROR(Text003);
+
+                                                                CalculateAmount;
+                                                              END;
+
+                                                   CaptionML=[DEU=Fortschritt %;
+                                                              ENU=Progress %];
+                                                   DecimalPlaces=0:2 }
+    { 5   ;   ;Total Cost          ;Decimal       ;OnValidate=BEGIN
+                                                                TESTFIELD("Value is posted",FALSE);
+                                                                CalculateAmount;
+                                                              END;
+
+                                                   CaptionML=[DEU=Bewertungsbetrag;
+                                                              ENU=Total Cost] }
+    { 6   ;   ;Work In Process     ;Decimal       ;OnValidate=BEGIN
+                                                                TESTFIELD("Value is posted",FALSE);
+                                                                CalculateAmount;
+                                                              END;
+
+                                                   CaptionML=[DEU=Aktivierungsbetrag;
+                                                              ENU=Total Price] }
+    { 7   ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
+                                                   CaptionML=[DEU=Produktbuchungsgruppe;
+                                                              ENU=Gen. Prod. Posting Group] }
+    { 8   ;   ;Total Price of Earning;Decimal     ;OnValidate=BEGIN
+                                                                TESTFIELD("Value is posted",FALSE);
+                                                                CalculateAmount;
+                                                              END;
+
+                                                   CaptionML=[DEU=Plangewinnbetrag;
+                                                              ENU=Total Price of Earning] }
+    { 9   ;   ;Share of Earning    ;Decimal       ;OnValidate=BEGIN
+                                                                TESTFIELD("Value is posted",FALSE);
+                                                                CalculateAmount;
+                                                              END;
+
+                                                   CaptionML=[DEU=Gewinnanteil;
+                                                              ENU=Share of Earning] }
+    { 10  ;   ;Value is posted     ;Boolean       ;CaptionML=[DEU=Bewertet;
+                                                              ENU=Value is posted];
+                                                   Editable=No }
+    { 11  ;   ;Plan Progress %     ;Decimal       ;CaptionML=[DEU=Plan HKD %;
+                                                              ENU=Plan Progress %] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job Evaluation Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Job No.,Date                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000@1109600003 : TextConst 'DEU="Sie k”nnen %1 nicht umbenennen. ";ENU="You can not rename %1. "';
+      Text001@1109600004 : TextConst 'DEU=L”schen Sie diese Zeile und errichten Sie eine neue Zeile.;ENU=Delete this line and enter a new line.';
+      Text002@1109600005 : TextConst 'DEU=%1 darf nicht gr”áer als 100 sein.;ENU=%1 must not be greater than 100.';
+      Text003@1109600006 : TextConst 'DEU=Der Gesamtfortschritt darf nicht gr”áer als 100 sein.;ENU=The Total Progress must not be greater than 100.';
+      JobProgressLine@1109600001 : Record 5026236;
+      Progress@1109600002 : Decimal;
+
+    PROCEDURE CalculateAmount@1();
+    BEGIN
+      // START PSA03.stw
+      //"Share of Earning" := ROUND("Total Price of Earning" * "Progress %"/100);
+      //"Work In Process" := ROUND("Total Cost" + "Share of Earning");
+      "Work In Process" := ROUND("Total Cost"/(1-("Plan Progress %"/100)));
+      "Share of Earning" := ROUND("Work In Process" - "Total Cost");
+      // STOP PSA03.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Job Evaluation Line
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      sk   Susanne Klingele
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00                                created
+      01  2003-07-14  mr                Global Variable "JobProgressEntry" Deleted
+      02  2004-01-12  sk                field 10 "Value is posted" set to: Editable = No
+                                        set DecimalPlaces of Amounts to default and of % to 0:2
+      03  2008-07-25  stw  3128         new field:
+                                        - 11 Plan Progress % (Decimal)
+      04  2008-10-15  rd   3144         Notblank property set to Yes for Primary key fields
+      005 2017-09-06  dm   1694         OMA Tool suggestions applied
+      006 2018-04-10  dm   1932         Enlarged field "Gen. Prod. Posting Group" to Code20 - Adapt to NAV2018
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-15  stw     195          New Field 90000 "Job No. Filter" Code20
+    }
+    END.
+  }
+}
+

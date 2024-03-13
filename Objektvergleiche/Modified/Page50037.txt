@@ -1,0 +1,815 @@
+OBJECT Page 50037 Advance Planning List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.01.23;
+    Time=13:13:46;
+    Version List=KVS14.15,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Anzahlungsplan;
+               ENU=Advance Planning];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table67420;
+    SourceTableView=SORTING(Entry No.)
+                    ORDER(Ascending)
+                    WHERE(Milestone Passed=CONST(Yes),
+                          Advance Invoice No.=CONST(''));
+    DataCaptionFields=Source Type,Source No.;
+    PageType=List;
+    OnOpenPage=VAR
+                 _ECMLoc_@50000 : Boolean;
+                 ECMManagementLoc@50001 : Codeunit 50052;
+               BEGIN
+                 // START ECM001.stw
+                 FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Advance Planning Entry",2);
+                 // STOP ECM001.stw
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF NOT CalcWarningText(WarningText) THEN
+                         WarningText := '';
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           // HIS126.DAKO++
+                           TotalSalesAmount := CalcSalesAmountPSP;
+                           // HIS126.DAKO--
+                           UpdateBalance;
+                           // HIS126.DAKO++
+                           RemainingAmount := TotalSalesAmount - TotalBalance;
+                           // HIS126.DAKO--
+
+                           // START ECM001.stw
+                           IF FilePlanActive THEN BEGIN
+                             CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,TRUE,CurrPage.OBJECTID);
+                             CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+                           END;
+                           // STOP ECM001.stw
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 44      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1140011 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 // START PSA008.stw
+                                 ShowDimensions;
+                                 // STOP PSA008.stw
+                               END;
+                                }
+      { 5025852 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Funktion;
+                                 ENU=&Function] }
+      { 5025854 ;2   ;Action    ;
+                      CaptionML=[DEU=Anz.Rechn. erstellen (f. markierte);
+                                 ENU=Create Adv. Inv. (f. marked)];
+                      Promoted=Yes;
+                      Image=MakeOrder;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 advPlanLineLoc@5025850 : Record 67420;
+                                 advInvHeadLoc@5025855 : Record 36;
+                                 advPurchInvHeadLoc@5025858 : Record 38;
+                                 advMgtLoc@5025851 : Codeunit 67420;
+                                 AdvInvoiceForm@5025856 : Page 67422;
+                                 AdvPurchInvoiceForm@5025859 : Page 67432;
+                                 advInvNoLoc@5025852 : Code[20];
+                                 C_AZ001Loc@5025853 : TextConst 'DEU=Anzahlungsrechnung %1 erstellt.;ENU=Adv. Invoice %1 created.';
+                                 C_AZ002Loc@5025854 : TextConst 'DEU=Keine Anz.Rechnung erstellt.;ENU=No Adv. Invoice created.';
+                                 advInvCounterLoc@5025857 : Integer;
+                               BEGIN
+                                 // start az07.mz
+                                 CurrPage.SETSELECTIONFILTER(advPlanLineLoc);
+                                 CLEAR(advMgtLoc);
+                                 advInvNoLoc := '';
+                                 advInvCounterLoc := 0;
+
+                                 IF advPlanLineLoc.FINDSET THEN REPEAT
+                                   // HIS126.DAKO++
+                                   IF advPlanLineLoc."Planing Type" <> advPlanLineLoc."Planing Type"::"Sales Invoice" THEN BEGIN
+                                   // HIS126.DAKO--
+                                     IF advPlanLineLoc."Source Type" IN [advPlanLineLoc."Source Type"::Sales,advPlanLineLoc."Source Type"::Job] THEN BEGIN
+                                       advMgtLoc.CreateSalesInvoicesForAdvPlan(advPlanLineLoc,advInvNoLoc,advInvCounterLoc);
+                                     END ELSE BEGIN
+                                       advMgtLoc.CreatePurchInvoicesForAdvPlan(advPlanLineLoc,advInvNoLoc,advInvCounterLoc);
+                                     END;
+                                   // HIS126.DAKO++
+                                   END;
+                                   // HIS126.DAKO--
+                                 UNTIL advPlanLineLoc.NEXT = 0;
+
+                                 IF  advInvNoLoc <> '' THEN BEGIN
+                                   IF advInvCounterLoc = 1 THEN BEGIN
+                                     IF advPlanLineLoc."Source Type" IN [advPlanLineLoc."Source Type"::Sales,advPlanLineLoc."Source Type"::Job] THEN BEGIN
+                                     // Verkauf / Projekt
+                                       COMMIT;
+                                       advInvHeadLoc.SETRANGE("No.", advInvNoLoc);
+                                       AdvInvoiceForm.SETTABLEVIEW(advInvHeadLoc);
+                                       AdvInvoiceForm.RUNMODAL;
+                                     END ELSE BEGIN
+                                     // Einkauf
+                                       COMMIT;
+                                       advPurchInvHeadLoc.SETRANGE("No.", advInvNoLoc);
+                                       AdvPurchInvoiceForm.SETTABLEVIEW(advPurchInvHeadLoc);
+                                       AdvPurchInvoiceForm.RUNMODAL;
+                                     END;
+                                   END ELSE BEGIN
+                                     MESSAGE(C_AZ001Loc,advInvNoLoc);
+                                   END;
+                                 END ELSE BEGIN
+                                   MESSAGE(C_AZ002Loc);
+                                 END;
+                                 // stop az07.mz
+                               END;
+                                }
+      { 50007   ;2   ;Action    ;
+                      CaptionML=[DEU=VK-Rechnung erstellen;
+                                 ENU=Create Sales Invoice];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Invoice;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 advPlanLineLoc@50007 : Record 67420;
+                                 advInvHeadLoc@50006 : Record 36;
+                                 advPurchInvHeadLoc@50005 : Record 38;
+                                 advMgtLoc@50004 : Codeunit 67420;
+                                 InvoiceForm@50003 : Page 43;
+                                 advInvNoLoc@50001 : Code[20];
+                                 advInvCounterLoc@50000 : Integer;
+                                 txtInvoiceCreated@50008 : TextConst 'DEU=Anzahlungsrechnung %1 erstellt.;ENU=Invoice %1 created.';
+                                 txtNoInvoiceCreated@50002 : TextConst 'DEU=Keine Anz.Rechnung erstellt.;ENU=No Invoice created.';
+                               BEGIN
+                                 // HIS126.DAKO++
+                                 CurrPage.SETSELECTIONFILTER(advPlanLineLoc);
+                                 CLEAR(advMgtLoc);
+                                 advInvNoLoc := '';
+                                 advInvCounterLoc := 0;
+
+                                 IF advPlanLineLoc.FINDSET THEN REPEAT
+                                   IF advPlanLineLoc."Planing Type" <> advPlanLineLoc."Planing Type"::Advance THEN BEGIN
+                                     advMgtLoc.CreateSalesInvoice(advPlanLineLoc,advInvNoLoc,advInvCounterLoc);
+                                   END;
+                                 UNTIL advPlanLineLoc.NEXT = 0;
+
+                                 IF  advInvNoLoc <> '' THEN BEGIN
+                                   IF advInvCounterLoc = 1 THEN BEGIN
+                                     COMMIT;
+                                     advInvHeadLoc.SETRANGE("No.", advInvNoLoc);
+                                     InvoiceForm.SETTABLEVIEW(advInvHeadLoc);
+                                     InvoiceForm.RUNMODAL;
+                                   END ELSE BEGIN
+                                     MESSAGE(txtInvoiceCreated,advInvNoLoc);
+                                   END;
+                                 END ELSE BEGIN
+                                   MESSAGE(txtNoInvoiceCreated);
+                                 END;
+                                 // HIS126.DAKO--
+                               END;
+                                }
+      { 5025856 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Belege;
+                                 ENU=&Documents] }
+      { 5025855 ;2   ;Action    ;
+                      CaptionML=[DEU=Verk.Anz.Rechn. Ansicht;
+                                 ENU=Sales Adv.Inv. View];
+                      RunObject=Page 67462;
+                      RunPageView=SORTING(Document Type,Bill-to Customer No.)
+                                  WHERE(Document Type=CONST(Invoice),
+                                        Advance=CONST(Yes),
+                                        Advance Document Type=CONST(AdvInvoice));
+                      RunPageLink=Adv. Source No.=FIELD(Source No.);
+                      Image=View }
+      { 5025857 ;2   ;Action    ;
+                      CaptionML=[DEU=Eink.Anz.Rechn. Ansicht;
+                                 ENU=Purch. Adv. Invoice View];
+                      RunObject=Page 67465;
+                      RunPageView=SORTING(Document Type,Pay-to Vendor No.)
+                                  WHERE(Document Type=CONST(Invoice),
+                                        Advance Document Type=CONST(AdvInvoice));
+                      RunPageLink=Adv. Source No.=FIELD(Source No.);
+                      Image=View }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="Entry No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Source Type";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Source No.";
+                Visible=FALSE;
+                Editable=false;
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Source Line No.";
+                Visible=FALSE;
+                Editable=false;
+                ImplicitType=Integer }
+
+    { 1140009;2;Field     ;
+                SourceExpr="Source Subtype";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1140000;2;Field     ;
+                SourceExpr="Source Work Package Code";
+                OnLookup=BEGIN
+                           // start psa02.ms
+                           //GetSourceActivity;
+                           // stop psa02.ms
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1140002;2;Field     ;
+                SourceExpr="Source Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1140004;2;Field     ;
+                SourceExpr="Source Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1140006;2;Field     ;
+                SourceExpr="Source Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="Source Account No.";
+                Editable=false;
+                ImplicitType=Code20 }
+
+    { 50008;2  ;Field     ;
+                CaptionML=[DEU=Herkunftsname;
+                           ENU=Source Account Name];
+                SourceExpr=GetSourceAccountName }
+
+    { 30  ;2   ;Field     ;
+                SourceExpr="Planing Type";
+                Editable=false;
+                ImplicitType=Option }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Customer Reference No.";
+                Editable=false;
+                ImplicitType=Code30 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Liefer- / Leistungsdatum;
+                           ENU=Date of Invoice];
+                SourceExpr="Date of Invoice";
+                ImplicitType=Date }
+
+    { 34  ;2   ;Field     ;
+                SourceExpr="Percent of Amount";
+                Editable=false;
+                ImplicitType=Decimal }
+
+    { 14  ;2   ;Field     ;
+                DecimalPlaces=2:5;
+                SourceExpr="Adv. Amount";
+                Editable=false;
+                ImplicitType=Decimal }
+
+    { 1140014;2;Field     ;
+                SourceExpr="Prices Including VAT";
+                ImplicitType=Boolean }
+
+    { 32  ;2   ;Field     ;
+                SourceExpr="Currency Code";
+                ImplicitType=Code10 }
+
+    { 16  ;2   ;Field     ;
+                SourceExpr="Payment Terms Code";
+                ImplicitType=Code10 }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="G/L Account No.";
+                ImplicitType=Code20 }
+
+    { 18  ;2   ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Description 2";
+                ImplicitType=Text50 }
+
+    { 36  ;2   ;Field     ;
+                SourceExpr="Cumulative Advance";
+                Editable=false;
+                ImplicitType=Boolean }
+
+    { 5025850;2;Field     ;
+                SourceExpr="Milestone Passed";
+                Editable=false;
+                ImplicitType=Boolean }
+
+    { 20  ;2   ;Field     ;
+                SourceExpr="Refer to Sales";
+                Editable=false;
+                ImplicitType=Boolean }
+
+    { 52  ;2   ;Field     ;
+                SourceExpr="Refer to Purchase";
+                ImplicitType=Boolean }
+
+    { 22  ;2   ;Field     ;
+                SourceExpr="Advance Invoice No.";
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Posting Date";
+                Editable=false;
+                ImplicitType=Date }
+
+    { 50005;2  ;Field     ;
+                CaptionML=[DEU=Erwarteter Zahlungseingang;
+                           ENU=Expected Receipt of Payment];
+                SourceExpr=CalcExpRcptDate;
+                Editable=FALSE }
+
+    { 24  ;2   ;Field     ;
+                SourceExpr="Job No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50009;2  ;Field     ;
+                CaptionML=[DEU=Projektbeschreibung;
+                           ENU=Job Description];
+                SourceExpr=GetJobDescription }
+
+    { 1109600000;2;Field  ;
+                SourceExpr="Work Package Code";
+                OnLookup=BEGIN
+                           //GetActivity;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1109600002;2;Field  ;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1109600004;2;Field  ;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1109600006;2;Field  ;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1140012;2;Field     ;
+                CaptionML=[DEU=Warnung;
+                           ENU=Warning];
+                SourceExpr=WarningText;
+                Editable=FALSE;
+                Style=Attention;
+                StyleExpr=TRUE;
+                ImplicitType=Text250 }
+
+    { 26  ;2   ;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 28  ;2   ;Field     ;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 41  ;1   ;Group      }
+
+    { 5025853;2;Field     ;
+                Name=PlanningType;
+                CaptionML=[DEU=Planart;
+                           ENU=Planning Type];
+                OptionCaptionML=[DEU=,Anzahlung,Schlussrechnung;
+                                 ENU=,Advance,Closing Invoice];
+                SourceExpr=ActPlanType;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 5025851;2;Field     ;
+                Name=Filter Zeilennr.;
+                CaptionML=[DEU=Filter Zeilennr.;
+                           ENU=Filter Lineno.];
+                BlankZero=Yes;
+                SourceExpr=FilterLineNo;
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 49  ;2   ;Field     ;
+                Name=Balance;
+                CaptionML=[DEU=Saldo;
+                           ENU=Balance];
+                SourceExpr=Balance+"Adv. Amount"-xRec."Adv. Amount";
+                Editable=FALSE }
+
+    { 51  ;2   ;Field     ;
+                Name=TotalBalance;
+                CaptionML=[DEU=TotalSaldo;
+                           ENU=TotalBalance];
+                SourceExpr=TotalBalance+"Adv. Amount"-xRec."Adv. Amount";
+                Editable=FALSE }
+
+    { 50000;2  ;Field     ;
+                Name=TotalSalesAmount;
+                CaptionML=[DEU=Projekt Erl”s;
+                           ENU=Job Proceeds];
+                SourceExpr=TotalSalesAmount;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 50001;2  ;Field     ;
+                Name=RemainingAmount;
+                CaptionML=[DEU=Restbetrag;
+                           ENU=Remaining Amount];
+                SourceExpr=RemainingAmount;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 50010;0  ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 50011;1  ;Part      ;
+                Name=FilePlan;
+                CaptionML=[DEU=Aktenplan;
+                           ENU=File Plan];
+                Description=ECM;
+                PagePartID=Page5408929;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      SalesHead2@1021 : Record 36;
+      SalesLine2@1020 : Record 37;
+      SalesLine3@1019 : Record 37;
+      PurchHead2@1018 : Record 38;
+      PurchLine2@1017 : Record 39;
+      PurchLine3@1016 : Record 39;
+      Job2@1015 : Record 167;
+      AdvPlanEntry2@1014 : Record 67420;
+      Customer@1007 : Record 18;
+      AdvanceManagement@1024 : Codeunit 67420;
+      SourceType2@1013 : 'Sales,Job,Purchase';
+      ActPlanType@1001 : ',Anzahlung,Rechnung';
+      FilterLineNo@5025851 : Integer;
+      Buffer@1012 : Decimal;
+      BufferOld@1011 : Decimal;
+      Balance@1005 : Decimal;
+      TotalBalance@1002 : Decimal;
+      ActLineNo@1006 : Integer;
+      InsertNew@1010 : Boolean;
+      NotComplete@1009 : Boolean;
+      LineReference@1008 : Boolean;
+      ShowBalance@1004 : Boolean;
+      ShowTotalBalance@1003 : Boolean;
+      Text001@1022 : TextConst 'DEU=Achtung! Anzahlungsbetr„ge gr”áer als Auftragsbetrag;ENU=Warning! Amount of Advance is higher than OrderAmount.';
+      Text002@1023 : TextConst 'DEU=Achtung! Anzahlungsbetr„ge gr”áer als Auftragszeilenbetrag;ENU=Warning! Amount of Advance is higher than OrderLineAmount.';
+      WarningText@1140000 : Text[250];
+      BalanceVisible@19073040 : Boolean INDATASET;
+      TotalBalanceVisible@19063333 : Boolean INDATASET;
+      PlanningTypeVisible@19058452 : Boolean INDATASET;
+      LineNoVisible@19044093 : Boolean INDATASET;
+      "Source No.Editable"@19065946 : Boolean INDATASET;
+      "Source Line No.Editable"@19041467 : Boolean INDATASET;
+      "Source Account No.Editable"@19045397 : Boolean INDATASET;
+      "Job No.Editable"@19002086 : Boolean INDATASET;
+      FilterLineNoVisible@5025850 : Boolean;
+      TotalSalesAmount@50000 : Decimal;
+      RemainingAmount@50001 : Decimal;
+      _ECM_@50002 : Boolean;
+      FilePlanActive@50003 : Boolean INDATASET;
+
+    PROCEDURE SalesPlan@1(SalesHeader@1000 : Record 36);
+    BEGIN
+      SalesHead2 := SalesHeader;
+      SourceType2 := SourceType2::Sales;
+      NotComplete := TRUE;
+    END;
+
+    PROCEDURE PurchasePlan@2(PurchaseHeader@1000 : Record 38);
+    BEGIN
+      PurchHead2 := PurchaseHeader;
+      SourceType2 := SourceType2::Purchase;
+      NotComplete := TRUE;
+    END;
+
+    PROCEDURE JobPlan@3(Job@1000 : Record 167);
+    BEGIN
+      Job2 := Job;
+      SourceType2 := SourceType2::Job;
+      NotComplete := TRUE;
+    END;
+
+    LOCAL PROCEDURE BlockFields@4();
+    BEGIN
+      "Source No.Editable" := FALSE;
+      "Source Line No.Editable" := FALSE;
+      "Source Account No.Editable" := FALSE;
+      IF SourceType2 = SourceType2::Job THEN BEGIN
+        LineNoVisible := FALSE;
+        "Job No.Editable" := FALSE;
+      END ELSE
+        "Job No.Editable" := TRUE;
+    END;
+
+    LOCAL PROCEDURE InitRec@8();
+    BEGIN
+      InsertNew := TRUE;
+
+      IF AdvPlanEntry2.FIND('+') THEN
+        "Entry No." := AdvPlanEntry2."Entry No." + 1
+      ELSE
+        "Entry No." := 1;
+
+      IF NotComplete THEN BEGIN
+        "Source Type" := SourceType2;
+        IF LineReference THEN
+          "Source Line No." := ActLineNo;
+
+        IF SourceType2 = SourceType2::Sales THEN BEGIN
+          "Source No." := SalesHead2."No.";
+          VALIDATE("Source Account No.",SalesHead2."Bill-to Customer No.");
+          "Payment Terms Code" := SalesHead2."Payment Terms Code";
+          "Currency Code" := SalesHead2."Currency Code";
+          "Planing Type" := "Planing Type"::Advance;
+          IF LineReference THEN BEGIN
+             SalesLine3.GET(SalesLine3."Document Type"::Order,"Source No.","Source Line No.");
+             "Job No." := SalesLine3."Job No.";
+          END ELSE BEGIN
+             "Job No." := SalesHead2."Job No.";
+          END;
+        END ELSE IF SourceType2 = SourceType2::Purchase THEN BEGIN
+          "Source No." := PurchHead2."No.";
+          VALIDATE("Source Account No.",PurchHead2."Pay-to Vendor No.");
+          "Payment Terms Code" := PurchHead2."Payment Terms Code";
+          "Currency Code" := PurchHead2."Currency Code";
+          "Planing Type" := "Planing Type"::Advance;
+          IF LineReference THEN BEGIN
+             PurchLine3.GET(PurchLine3."Document Type"::Order,"Source No.","Source Line No.");
+             "Job No." := PurchLine3."Job No.";
+          END ELSE BEGIN
+             "Job No." := PurchHead2."Job No.";
+          END;
+        END ELSE BEGIN
+          // Projekt
+          "Source No." := Job2."No.";
+          VALIDATE("Source Account No.",Job2."Bill-to Customer No.");
+          "Payment Terms Code" := '';
+          "Planing Type" := "Planing Type"::Advance;
+          // start psa05.mr
+          "Currency Code" := Job2."Invoice Currency Code";
+          // stop psa05.mr
+          "Job No." := Job2."No.";
+          IF Customer.GET(Job2."Bill-to Customer No.") THEN
+            "Payment Terms Code" := Customer."Payment Terms Code";
+
+          // start psa02.ms
+          "Source Subtype" := Job2."Adv./Paym. Planing Level";
+          // stop psa02.ms
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ChooseActLineNo@9();
+    BEGIN
+      ActLineNo := "Source Line No.";
+      IF ActLineNo > 0 THEN BEGIN
+        SETRANGE("Source Line No.",ActLineNo);
+        LineReference := TRUE;
+      END ELSE BEGIN
+        SETRANGE("Source Line No.");
+        LineReference := FALSE;
+      END;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE PlanSumTotal@10();
+    BEGIN
+      IF SourceType2 = SourceType2::Sales THEN BEGIN
+        IF NOT NotComplete THEN
+          SalesHead2.GET(SalesHead2."Document Type"::Order,"Source No.");
+        AdvanceManagement.CalcSalesAmount(SalesHead2,SalesHead2.Amount,SalesHead2."Amount Including VAT");
+      END ELSE IF SourceType2 = SourceType2::Purchase THEN BEGIN
+        IF NOT NotComplete THEN
+          PurchHead2.GET(PurchHead2."Document Type"::Order,"Source No.");
+      END ELSE BEGIN
+        IF NOT NotComplete THEN Job2.GET("Source No.");
+        Job2.CALCFIELDS(Job2."Budgeted Price (LCY)");
+      END;
+    END;
+
+    LOCAL PROCEDURE PlanSumLine@11();
+    BEGIN
+      IF SourceType2 = SourceType2::Sales THEN BEGIN
+        SalesLine2.GET(SalesLine2."Document Type"::Order,"Source No.",ActLineNo);
+        IF (SalesLine2.Amount < "Adv. Amount") AND ("Planing Type" = "Planing Type"::Advance) THEN
+           MESSAGE(Text002);
+      END ELSE IF SourceType2 = SourceType2::Purchase THEN BEGIN
+        PurchLine2.GET(PurchLine2."Document Type"::Order,"Source No.",ActLineNo);
+        IF (PurchLine2.Amount < "Adv. Amount") AND ("Planing Type" = "Planing Type"::Advance) THEN
+           MESSAGE(Text002);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateBalance@12();
+    BEGIN
+      CalcBalance(Rec,xRec,Balance,TotalBalance,ShowBalance,ShowTotalBalance);
+      // HIS126.DAKO++
+      RemainingAmount := TotalSalesAmount - TotalBalance;
+      // HIS126.DAKO--
+      BalanceVisible := ShowBalance;
+      TotalBalanceVisible := ShowTotalBalance;
+      PlanningTypeVisible := (ShowTotalBalance) AND (ShowBalance);
+    END;
+
+    PROCEDURE CalcBalance@13(VAR AdvPlanEntry@1000 : Record 67420;LastAdvPlanEntry@1001 : Record 67420;VAR Balance@1002 : Decimal;VAR TotalBalance@1003 : Decimal;VAR ShowBalance@1004 : Boolean;VAR ShowTotalBalance@1005 : Boolean);
+    VAR
+      TempAdvPlanEntry@1006 : Record 67420;
+    BEGIN
+      TempAdvPlanEntry.SETCURRENTKEY("Source Type","Source No.","Source Line No.","Planing Type");
+      TempAdvPlanEntry.COPYFILTERS(AdvPlanEntry);
+      ShowTotalBalance := TempAdvPlanEntry.CALCSUMS("Adv. Amount");
+      IF ShowTotalBalance THEN BEGIN
+        TotalBalance := TempAdvPlanEntry."Adv. Amount";
+      END;
+
+      // start az010.mz
+      ActPlanType := AdvPlanEntry."Planing Type";
+      TempAdvPlanEntry.SETRANGE("Planing Type",AdvPlanEntry."Planing Type");
+      IF AdvPlanEntry."Source Line No." <> 0 THEN BEGIN
+        FilterLineNoVisible := TRUE;
+        FilterLineNo := AdvPlanEntry."Source Line No.";
+      END ELSE
+        FilterLineNoVisible := FALSE;
+      // stop az010.mz
+      TempAdvPlanEntry.SETRANGE("Source Line No.",AdvPlanEntry."Source Line No.");
+      ShowBalance := TempAdvPlanEntry.CALCSUMS("Adv. Amount");
+      IF ShowBalance THEN
+          Balance := TempAdvPlanEntry."Adv. Amount";
+    END;
+
+    LOCAL PROCEDURE SourceLineNoC42OnAfterValidate@19068358();
+    BEGIN
+      ChooseActLineNo;
+    END;
+
+    LOCAL PROCEDURE _PSAF_@5025850();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetActivity@5025852();
+    BEGIN
+      // START PSA012.stw
+      GetActivitySingleLine;
+      CurrPage.UPDATE;
+      // stop psa011.mr
+    END;
+
+    LOCAL PROCEDURE GetSourceActivity@5025851();
+    BEGIN
+      // start psa02.ms
+      GetSourceActivitySingleLine;
+      CurrPage.UPDATE;
+      // stop psa02.ms
+    END;
+
+    LOCAL PROCEDURE CalcSalesAmountPSP@50000() : Decimal;
+    VAR
+      lPSPLine@50000 : Record 5026264;
+      lPSPHeader@50003 : Record 5026266;
+      lJobNoFilter@50001 : Code[20];
+      lJob@50002 : Record 167;
+    BEGIN
+      // HIS126.DAKO++
+      IF "Source Type" <> "Source Type"::Job THEN
+        EXIT(0);
+      lJobNoFilter := "Source No.";//GETFILTER("Source No.");
+      IF NOT lJob.GET(lJobNoFilter) THEN
+        EXIT(0);
+      lJob.CALCFIELDS("Job Proceeds");
+      EXIT(lJob."Job Proceeds");
+      {
+      IF NOT lPSPHeader.GET(lJob."No.",lJob."Active Job Budget Name",lJob."Active Version No.") THEN BEGIN
+        lPSPHeader.SETRANGE("Job No.",lJobNoFilter);
+        IF NOT lPSPHeader.FINDLAST THEN
+          EXIT(0);
+      END;
+      lPSPLine.SETRANGE("Job No.",lPSPHeader."Job No.");
+      lPSPLine.SETRANGE("Job Budget Name",lPSPHeader."Job Budget Name");
+      lPSPLine.SETRANGE("Version No.",lPSPHeader."Version No.");
+      lPSPLine.SETFILTER("Sale - Total Price (LCY)",'<>%1',0);
+      lPSPLine.CALCSUMS("Sale - Total Price (LCY)");
+      EXIT(lPSPLine."Sale - Total Price (LCY)");
+      // HIS126.DAKO--
+      }
+    END;
+
+    LOCAL PROCEDURE _HIS_@50001();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CalcExpRcptDate@50002() : Date;
+    VAR
+      rPaymentTerms@50000 : Record 3;
+    BEGIN
+      // HIS126.DAKO++
+      IF "Payment Terms Code" = '' THEN
+        EXIT(0D)
+      ELSE
+        IF rPaymentTerms.GET("Payment Terms Code") THEN BEGIN
+          IF "Posting Date" <> 0D THEN
+            EXIT(CALCDATE(rPaymentTerms."Due Date Calculation","Posting Date"));
+          IF "Date of Invoice" <> 0D THEN
+            EXIT(CALCDATE(rPaymentTerms."Due Date Calculation","Date of Invoice"));
+          EXIT(0D);
+        END;
+      // HIS126.DAKO--
+    END;
+
+    LOCAL PROCEDURE GetSourceAccountName@50003() : Text[80];
+    VAR
+      Customer@50000 : Record 18;
+      Vendor@50001 : Record 23;
+    BEGIN
+      // HIS183.DAKO++
+      IF "Source Type" IN ["Source Type"::Sales,"Source Type"::Job] THEN
+        IF Customer.GET("Source Account No.") THEN
+          EXIT(Customer.Name);
+      IF "Source Type" = "Source Type"::Purchase THEN
+        IF Vendor.GET("Source Account No.") THEN
+          EXIT(Vendor.Name);
+
+      EXIT('');
+      // HIS183.DAKO--
+    END;
+
+    LOCAL PROCEDURE GetJobDescription@50007() : Text[100];
+    VAR
+      Job@50000 : Record 167;
+    BEGIN
+      //HIS183.DAKO++
+      IF Job.GET("Job No.") THEN
+        EXIT(Job.Description);
+      EXIT('');
+      // HIS183.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     1594         Implemented ECM Back Again
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 HIS     22-05-18    DAKO    Merge        New DEU Caption for "Date of Invoice"
+    }
+    END.
+  }
+}
+

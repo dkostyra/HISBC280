@@ -1,0 +1,231 @@
+OBJECT Codeunit 50610 Job Reporting Subscribers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5026261,OnAfterValidateEvent,"No.")]
+    LOCAL PROCEDURE FillEffortTypeInBudgetLineAfterValidateNo@50001(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    VAR
+      GLAccountLoc@50003 : Record 15;
+      ResourceGroupLoc@50004 : Record 152;
+      ItemLoc@50005 : Record 27;
+      ResourceLoc@50006 : Record 156;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF "No." = '' THEN BEGIN
+          EXIT;
+        END;
+
+        CASE Type OF
+          Type::"Account (G/L)":
+            BEGIN
+              GLAccountLoc.GET("No.");
+              "Effort Type Code" := GLAccountLoc."Effort Type Code";
+            END;
+          Type::"Group (Resource)":
+            BEGIN
+              ResourceGroupLoc.GET("No.");
+              "Effort Type Code" := ResourceGroupLoc."Effort Type Code";
+            END;
+          Type::Item:
+            BEGIN
+              ItemLoc.GET("No.");
+              "Effort Type Code" := ItemLoc."Effort Type Code";
+            END;
+          Type::Resource:
+            BEGIN
+              ResourceLoc.GET("No.");
+              "Effort Type Code" := ResourceLoc."Effort Type Code";
+            END;
+          ELSE
+            FIELDERROR(Type);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5025886,OnAfterValidateEvent,"No.")]
+    LOCAL PROCEDURE FillEffortTypeInBudgetLineTemplateAfterValidateNo@50009(VAR Rec@50000 : Record 5025886;VAR xRec@50001 : Record 5025886;CurrFieldNo@50002 : Integer);
+    VAR
+      GLAccountLoc@50003 : Record 15;
+      ResourceGroupLoc@50004 : Record 152;
+      ItemLoc@50005 : Record 27;
+      ResourceLoc@50006 : Record 156;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF "No." = '' THEN BEGIN
+          EXIT;
+        END;
+
+        CASE Type OF
+          Type::"Account (G/L)":
+            BEGIN
+              GLAccountLoc.GET("No.");
+              "Effort Type Code" := GLAccountLoc."Effort Type Code";
+            END;
+          Type::"Group (Resource)":
+            BEGIN
+              ResourceGroupLoc.GET("No.");
+              "Effort Type Code" := ResourceGroupLoc."Effort Type Code";
+            END;
+          Type::Item:
+            BEGIN
+              ItemLoc.GET("No.");
+              "Effort Type Code" := ItemLoc."Effort Type Code";
+            END;
+          Type::Resource:
+            BEGIN
+              ResourceLoc.GET("No.");
+              "Effort Type Code" := ResourceLoc."Effort Type Code";
+            END;
+          ELSE
+            FIELDERROR(Type);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnAfterValidateEvent,"No.")]
+    LOCAL PROCEDURE FillEffortRangeInPSPLineAfterValidateNo@50000(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    VAR
+      WorkPackageLoc@50003 : Record 5026269;
+    BEGIN
+      WITH Rec DO BEGIN
+        IF ("No." = '') OR
+           (Type <> Type::"Work Package")
+        THEN BEGIN
+          EXIT;
+        END;
+        WorkPackageLoc.GET("No.");
+        "Effort Range Code" := WorkPackageLoc."Effort Range Code";
+      END;
+    END;
+
+    [EventSubscriber(Page,88,OnAfterActionEvent,JobReporting)]
+    LOCAL PROCEDURE PrintJobReportingFromPageJobCard@50002(VAR Rec@50000 : Record 167);
+    BEGIN
+      PrintJobReporting(Rec);
+    END;
+
+    [EventSubscriber(Page,89,OnAfterActionEvent,JobReporting)]
+    LOCAL PROCEDURE PrintJobReportingFromPageJobList@50005(VAR Rec@50000 : Record 167);
+    BEGIN
+      PrintJobReporting(Rec);
+    END;
+
+    [EventSubscriber(Page,5026056,OnAfterActionEvent,JobReporting)]
+    LOCAL PROCEDURE PrintJobReportingFromPagePSPLinesWithBudget@50004(VAR Rec@50000 : Record 5026264);
+    VAR
+      JobLoc@50001 : Record 167;
+    BEGIN
+      Rec.TESTFIELD("Job No.");
+      JobLoc.GET(Rec."Job No.");
+      PrintJobReporting(JobLoc);
+    END;
+
+    [EventSubscriber(Page,5026270,OnAfterActionEvent,JobReporting)]
+    LOCAL PROCEDURE PrintJobReportingFromPagePSAJobPSPHeader@50006(VAR Rec@50000 : Record 5026266);
+    VAR
+      JobLoc@50001 : Record 167;
+    BEGIN
+      Rec.TESTFIELD("Job No.");
+      JobLoc.GET(Rec."Job No.");
+      PrintJobReporting(JobLoc);
+    END;
+
+    [EventSubscriber(Page,5026100,OnAfterActionEvent,JobReporting)]
+    LOCAL PROCEDURE PrintJobReportingFromPageJobForecastCard@50008(VAR Rec@50000 : Record 5026100);
+    VAR
+      JobLoc@50001 : Record 167;
+    BEGIN
+      Rec.TESTFIELD("Job No.");
+      JobLoc.GET(Rec."Job No.");
+      PrintJobReporting(JobLoc);
+    END;
+
+    [EventSubscriber(Page,5026102,OnAfterActionEvent,JobReporting)]
+    LOCAL PROCEDURE PrintJobReportingFromPageJobForecastList@50007(VAR Rec@50000 : Record 5026100);
+    VAR
+      JobLoc@50001 : Record 167;
+    BEGIN
+      Rec.TESTFIELD("Job No.");
+      JobLoc.GET(Rec."Job No.");
+      PrintJobReporting(JobLoc);
+    END;
+
+    LOCAL PROCEDURE PrintJobReporting@50003(VAR JobVar@50000 : Record 167);
+    VAR
+      JobLoc@50001 : Record 167;
+    BEGIN
+      JobLoc := JobVar;
+      JobLoc.SETRECFILTER;
+      REPORT.RUN(REPORT::"Job Reporting",TRUE,TRUE,JobLoc);
+    END;
+
+    [EventSubscriber(Page,88,OnAfterActionEvent,DirectoryContrMgt)]
+    LOCAL PROCEDURE PrintDirectoryConstrMgtFromPageJobCard@50010(VAR Rec@50000 : Record 167);
+    BEGIN
+      PrintDirectoryConstrMgt(Rec);
+    END;
+
+    [EventSubscriber(Page,89,OnAfterActionEvent,DirectoryContrMgt)]
+    LOCAL PROCEDURE PrintDirectoryConstrMgtFromPageJobList@50011(VAR Rec@50000 : Record 167);
+    BEGIN
+      PrintDirectoryConstrMgt(Rec);
+    END;
+
+    LOCAL PROCEDURE PrintDirectoryConstrMgt@50012(VAR JobVar@50000 : Record 167);
+    VAR
+      JobLoc@50001 : Record 167;
+    BEGIN
+      JobLoc.SETRANGE("No.",JobVar."No.");
+      REPORT.RUN(REPORT::"Directory Folder Constr. Mgt.",TRUE,TRUE,JobLoc);
+    END;
+
+    [EventSubscriber(Page,88,OnAfterActionEvent,ProjectLabelConstr)]
+    LOCAL PROCEDURE PrintProjectLblConstrFolderFromPageJobCard@50013(VAR Rec@50000 : Record 167);
+    BEGIN
+      PrintProjectLblConstrFolder(Rec);
+    END;
+
+    [EventSubscriber(Page,89,OnAfterActionEvent,ProjectLabelConstr)]
+    LOCAL PROCEDURE PrintProjectLblConstrFolderFromPageJobList@50014(VAR Rec@50000 : Record 167);
+    BEGIN
+      PrintProjectLblConstrFolder(Rec);
+    END;
+
+    LOCAL PROCEDURE PrintProjectLblConstrFolder@50015(VAR JobVar@50000 : Record 167);
+    VAR
+      JobLoc@50001 : Record 167;
+    BEGIN
+      JobLoc.SETRANGE("No.",JobVar."No.");
+      REPORT.RUN(REPORT::"Project Label Constr. Folder",TRUE,TRUE,JobLoc);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     51           Created
+                              100          New Functions to print Job Report from Forecast
+                              185          Fill Effort Type in Budget Line Template
+                              172          Print Report 50006 from Job Pages
+                              173          Print Report 50007 from Job Pages
+    }
+    END.
+  }
+}
+

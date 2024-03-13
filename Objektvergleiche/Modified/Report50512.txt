@@ -1,0 +1,91 @@
+OBJECT Report 50512 Compl. Jobs/Create Clsg Inv.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projekte abschlieáen/Schlussrechnung erstellen;
+               ENU=Complete Jobs/Create Closing Invoice];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  Window.OPEN(ProgessBarDlg);
+                  Window.UPDATE(1,ProgessBarUpdateTxt);
+                END;
+
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               DataItemTableView=SORTING(No.)
+                                 WHERE(Blocked (User)=CONST(All));
+               OnPreDataItem=BEGIN
+                               SETFILTER("Postings Allowed Until",'<>%1',0D);
+                               IF COUNT > 0 THEN BEGIN
+                                 Factor := ROUND(9999/COUNT,1);
+                               END;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  Counter := Counter + 1;
+                                  Window.UPDATE(2, "No.");
+                                  Window.UPDATE(3, (Counter * Factor) DIV 1);
+
+                                  IF "Postings Allowed Until" < TODAY THEN BEGIN
+                                    IF NOT Job.OpenEvalEntriesExisting THEN BEGIN
+                                      "Closing Invoice created" := TRUE;
+                                      MODIFY(FALSE);
+                                    END;
+                                  END;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                Window.CLOSE;
+                              END;
+
+               ReqFilterFields=No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Window@50000 : Dialog;
+      Counter@50001 : Integer;
+      Factor@50002 : Integer;
+      ProgessBarDlg@50003 : TextConst 'DEU=#1#################################\\Projekt  #2###### @3@@@@@@@@;ENU=#1#################################\\Job  #2###### @3@@@@@@@@';
+      ProgessBarUpdateTxt@50004 : TextConst 'DEU=Projekte werden geprft. Bitte warten!;ENU=Jobs will be checked. Please wait!';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-18  stw     540          Created
+                              T100043894   Modified (KT 791)
+                              0922         do not set Status = completed
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

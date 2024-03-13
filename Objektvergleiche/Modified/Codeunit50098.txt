@@ -1,0 +1,71 @@
+OBJECT Codeunit 50098 Ext. CDC Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.11.23;
+    Time=09:41:25;
+    Version List=KVS14.38;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ContiniaLicenseMgt@50000 : Codeunit 6192771;
+      WarningTxtMsg@50001 : TextConst 'DEU=ACHTUNG:;ENU=WARNING:';
+      DiffInfoMsg@50002 : TextConst 'DEU=%1 %2 (%3) entspricht nicht der gefundenen %2 im XML-Dokument (%4).;ENU=The %1 %2 (%3) is not the same as the %2 found in the XML Document (%4).';
+
+    [EventSubscriber(Codeunit,6085705,OnBeforeGetDocumentDate)]
+    LOCAL PROCEDURE CheckCDCIBANPurchase@50000(VAR Document@50000 : Record 6085590;VAR DueDate@50001 : Date;VAR Handled@50002 : Boolean);
+    VAR
+      Vendor@50006 : Record 23;
+      XmlTemplate@50005 : Record 6085579;
+      XmlField@50004 : Record 6085580;
+      DocCategory@50003 : Record 6085575;
+      XmlIBAN@50007 : Text[30];
+      VendBank@50008 : Record 288;
+      Match@50009 : Boolean;
+      CaptureEngine@50010 : Codeunit 6085575;
+      DocumentComment@50011 : Record 6085594;
+    BEGIN
+      Vendor.GET(Document.GetSourceID);
+      DocCategory.GET(Document."Document Category Code");
+      IF (Document."File Type" = Document."File Type"::XML) AND (DocCategory."Source Table No." = DATABASE::Vendor) AND
+        ContiniaLicenseMgt.HasLicenseAccessToDCXml
+      THEN BEGIN
+        IF XmlTemplate.GET(Document."XML Ident. Template No.") THEN BEGIN
+          IF XmlField.GET(XmlTemplate."No.",XmlField.Type::Header,'IBAN') THEN BEGIN
+            XmlIBAN := CaptureEngine.CaptureField(Document,0,XmlField,FALSE);
+            VendBank.SETRANGE("Vendor No.",Vendor."No.");
+            IF VendBank.FINDSET THEN BEGIN
+              Match := FALSE;
+              REPEAT
+                IF (VendBank.IBAN <> '') AND (XmlIBAN <> '') AND
+                   (RemoveChars(XmlIBAN) = RemoveChars(VendBank.IBAN))
+                  THEN
+                    Match := TRUE;
+              UNTIL VendBank.NEXT = 0;
+              IF NOT Match THEN
+                DocumentComment.Add(Document,XmlField,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Warning,
+                STRSUBSTNO('%1 %2',WarningTxtMsg,STRSUBSTNO(DiffInfoMsg,VendBank.TABLECAPTION,VendBank.FIELDCAPTION(IBAN),
+                VendBank.IBAN,XmlIBAN)));
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE RemoveChars@6085577(Str@6085573 : Text[20]) : Text[20];
+    BEGIN
+      EXIT(DELCHR(Str,'=',DELCHR(Str,'=','1234567890')));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

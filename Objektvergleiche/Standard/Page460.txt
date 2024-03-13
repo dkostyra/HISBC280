@@ -1,0 +1,801 @@
+OBJECT Page 460 Purchases & Payables Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.06.21;
+    Time=12:00:00;
+    Version List=NAVW114.16,NAVDACH14.16,ZPE14.00.30,AZ5.01.01,GL6.00.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kreditoren & Einkauf Einr.;
+               ENU=Purchases & Payables Setup];
+    ApplicationArea=#Basic,#Suite;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table312;
+    DataCaptionExpr='';
+    PageType=Card;
+    UsageCategory=Administration;
+    OnInit=BEGIN
+             // Start az
+             PostCorrClosCMNosEnable := TRUE;
+             CorrClosCMNosEnable := TRUE;
+             CorrClosCMExtensionEnable := TRUE;
+             // Stop az
+             // start TKFW07.MS
+             AutomPosNumbByStepEnable := TRUE;
+             // stop TKFW07.MS
+           END;
+
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       // start TKFW07.MS
+                       EnableControlByStep();
+                       // stop TKFW07.MS
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 33      ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 31      ;1   ;Action    ;
+                      CaptionML=[DEU=Kreditorenbuchungsgruppen;
+                                 ENU=Vendor Posting Groups];
+                      ToolTipML=[DEU=Richten Sie Buchungsgruppen ein, die Sie beim Einrichten von Kreditorenkarten ausw„hlen k”nnen, um Gesch„ftstransaktionen fr den Kreditor mit dem entsprechenden Konto in der Finanzbuchhaltung zu verknpfen.;
+                                 ENU=Set up the posting groups to select from when you set up vendor cards to link business transactions made for the vendor with the appropriate account in the general ledger.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 111;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Vendor;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+      { 29      ;1   ;Action    ;
+                      CaptionML=[DEU=Einrichtung fr eingehende Belege;
+                                 ENU=Incoming Documents Setup];
+                      ToolTipML=[DEU=Richten Sie die Buch.-Blattvorlage ein, die zum Erstellen von Fibu Buch.-Blattzeilen aus elektronischen externen Belegen, z. B. Rechnungen von Ihren Kreditoren in E-Mails, verwendet werden soll.;
+                                 ENU=Set up the journal template that will be used to create general journal lines from electronic external documents, such as invoices from your vendors on email.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 191;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Documents;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Einkaufsrabatte an, die separat gebucht werden sollen. Keine Rabatte: Rabatte werden nicht separat gebucht, sondern stattdessen wird der Rabatt vor der Buchung abgezogen. Rechnungsrabatte: Der Rechnungsrabatt und der Rechnungsbetrag werden gleichzeitig, basierend auf dem Feld "Eink.-Rechnungsrabattkonto" im Fenster "Buchungsmatrix Einrichtung". Zeilenrabatte: Der Zeilenrabatt und der Rechnungsbetrag werden gleichzeitig gebucht, basierend auf dem Feld "Eink.-Zeilenrabattkonto" im Fenster -"Buchungsmatrix Einrichtung". Alle Rabatte: Die Rechnung und Zeilenrabatte sowie der Rechnungsbetrag werden gleichzeitig gebucht, basierend auf dem Feld "Eink.-Rechnungsrabattkonto" und den Fenstern "Eink.-Zeilenrabattkonto" im Fenster "Buchungsmatrix Einrichtung".;
+                           ENU=Specifies the type of purchase discounts to post separately. No Discounts: Discounts are not posted separately but instead will subtract the discount before posting. Invoice Discounts: The invoice discount and invoice amount are posted simultaneously, based on the Purch. Inv. Disc. Account field in the General Posting Setup window. Line Discounts: The line discount and the invoice amount will be posted simultaneously, based on Purch. Line Disc. Account field in the General Posting Setup window. All Discounts: The invoice and line discounts and the invoice amount will be posted simultaneously, based on the Purch. Inv. Disc. Account field and Purch. Line. Disc. Account fields in the General Posting Setup window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Discount Posting";
+                ImplicitType=Option }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass ein gebuchter Wareneingang und eine gebuchte Rechnung automatisch erstellt werden, wenn Sie eine Rechnung buchen.;
+                           ENU=Specifies that a posted receipt and a posted invoice are automatically created when you post an invoice.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Receipt on Invoice";
+                Importance=Additional;
+                ImplicitType=Boolean }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass eine gebuchte Lieferung und eine gebuchte Einkaufsgutschrift automatisch erstellt werden, wenn Sie eine Gutschrift buchen.;
+                           ENU=Specifies that a posted return shipment and a posted purchase credit memo are automatically created when you post a credit memo.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Return Shipment on Credit Memo";
+                Importance=Additional;
+                ImplicitType=Boolean }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt an, ob Betr„ge fr Einkaufsrechnungen gerundet werden. Die Rundung wird wie im Fenster 'Finanzbuchhaltung Einrichtung' im Feld 'Rechnungsrundungspr„z. (MW)' angegeben vorgenommen. ";
+                           ENU="Specifies if amounts are rounded for purchase invoices. Rounding is applied as specified in the Inv. Rounding Precision (LCY) field in the General Ledger Setup window. "];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Invoice Rounding";
+                ImplicitType=Boolean }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob vom System vorgeschlagen wird, einen neuen Artikel zu erstellen, wenn kein Artikel mit der Nummer im Feld "Nummer" von Einkaufszeilen bereinstimmt.;
+                           ENU=Specifies if the system will suggest to create a new item when no item matches the number that you enter in the No. Field on purchase lines.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Create Item from Item No.";
+                ImplicitType=Boolean }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Beschreibung auf Kreditorenkarten bei der Buchung in Kreditorenposteneintr„ge kopiert werden soll.;
+                           ENU=Specifies if you want the name on vendor cards to be copied to vendor ledger entries during posting.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Copy Vendor Name to Entries";
+                ImplicitType=Boolean }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob es Pflicht sein soll, eine externe Belegnummer in dem Feld 'Externe Belegnummer' im Einkaufskopf oder dem Feld 'Externe Belegnummer' in einer Fibu Buch.-Blattzeile einzugeben.;
+                           ENU=Specifies if it is mandatory to enter an external document number in the External Document No. field on a purchase header or the External Document No. field on a general journal line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Ext. Doc. No. Mandatory";
+                ImplicitType=Boolean }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der manuelle Ausgleich von MwSt.-Betr„gen in Einkaufsbelegen erlaubt ist.;
+                           ENU=Specifies whether to allow the manual adjustment of VAT amounts in purchase documents.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Allow VAT Difference";
+                ImplicitType=Boolean }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Rechnungsrabattbetrag automatisch bei Einkaufsbelegen berechnet wird. Wenn dieses Kontrollk„stchen aktiviert ist, wird der Rechnungsrabattbetrag automatisch berechnet, wenn Sie eine der folgenden Aktionen auf den Verkaufsbelegen durchfhren: Statistiken anzeigen, einen Testbericht anzeigen, drucken, buchen.;
+                           ENU=Specifies if the invoice discount amount is automatically calculated with purchase documents. If this check box is selected, then the invoice discount amount is calculated automatically when you do either of the following on a sales document: View statistics, View a test report, Print, Post.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Calc. Inv. Discount";
+                ImplicitType=Boolean }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Rechnungsrabatt dem MwSt.-Kennzeichen entsprechend berechnet wird, das in der MwSt.-Buchungseinrichtung definiert ist. Falls Sie dieses Kontrollk„stchen nicht aktivieren, wird der Rechnungsrabatt auf Grundlage der Rechnungssumme berechnet.;
+                           ENU=Specifies whether the invoice discount is calculated according to the VAT identifier that is defined in the VAT posting setup. If you choose not to select this check box, the invoice discount will be calculated based on the invoice total.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Calc. Inv. Disc. per VAT ID";
+                ImplicitType=Boolean }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob es zul„ssig ist, Kreditorenzahlungen in verschiedenen W„hrungen auszugleichen. Kein: Alle Posten, die an einem Ausgleich beteiligt sind, mssen in derselben W„hrung sein. EWU: Sie k”nnen nur Posten in Euro und in den alten nationalen EWU-W„hrungen miteinander ausgleichen. Alle: Sie k”nnen Posten in verschiedenen W„hrungen miteinander ausgleichen. Die Posten k”nnen in beliebigen W„hrungen sein.;
+                           ENU=Specifies whether it is allowed to apply vendor payments in different currencies. None: All entries involved in one application must be in the same currency. EMU: You can apply entries in euro and one of the old national currencies (for EMU countries/regions) to one another. All: You can apply entries in different currencies to one another. The entries can be in any currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="Appln. between Currencies";
+                ImplicitType=Option }
+
+    { 5048755;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Code of Special Notes";
+                ImplicitType=Code10 }
+
+    { 5048757;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Check Pos.-No. In Purch. Lines";
+                ImplicitType=Option }
+
+    { 5048756;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Autom. Pos. Numbering Type";
+                OnValidate=BEGIN
+                             // start TKFW07.MS
+                             EnableControlByStep();
+                             // stop TKFW07.MS
+                           END;
+
+                ImplicitType=Option }
+
+    { 5048758;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Autom. Pos. Numbering By Step";
+                Enabled=AutomPosNumbByStepEnable;
+                ImplicitType=Integer }
+
+    { 5048767;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Def. P.Ord.Conf. Rem. Date F.";
+                ImplicitType=Option }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob Bemerkungen aus Rahmenbestellungen in Bestellungen kopiert werden sollen.;
+                           ENU=Specifies whether to copy comments from blanket purchase orders to purchase orders.];
+                ApplicationArea=#Suite;
+                SourceExpr="Copy Comments Blanket to Order";
+                Importance=Additional;
+                ImplicitType=Boolean }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob Bemerkungen aus Bestellungen in Einkaufsrechnungen kopiert werden sollen.;
+                           ENU=Specifies whether to copy comments from purchase orders to purchase invoices.];
+                ApplicationArea=#Comments;
+                SourceExpr="Copy Comments Order to Invoice";
+                Importance=Additional;
+                ImplicitType=Boolean }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob Bemerkungen aus Bestellungen in Eing„nge kopiert werden sollen.;
+                           ENU=Specifies whether to copy comments from purchase orders to receipts.];
+                ApplicationArea=#Comments;
+                SourceExpr="Copy Comments Order to Receipt";
+                Importance=Additional;
+                ImplicitType=Boolean }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob Bemerkungen aus Einkaufsreklamationen in Einkaufsgutschriften kopiert werden sollen.;
+                           ENU=Specifies whether to copy comments from purchase return orders to purchase credit memos.];
+                ApplicationArea=#Comments;
+                SourceExpr="Copy Cmts Ret.Ord. to Cr. Memo";
+                Importance=Additional;
+                ImplicitType=Boolean }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass Bemerkungen aus der Einkaufsreklamation in die gebuchte Rcklieferung kopiert werden.;
+                           ENU=Specifies that comments are copied from the purchase return order to the posted return shipment.];
+                ApplicationArea=#Comments;
+                SourceExpr="Copy Cmts Ret.Ord. to Ret.Shpt";
+                Importance=Additional;
+                ImplicitType=Boolean }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass eine Rcksendung erst gebucht werden kann, wenn in der Bestellzeile das Feld 'Ausgleich mit Artikelposten' ein Posten angegeben wird.;
+                           ENU=Specifies that a return transaction cannot be posted unless the Appl.-to Item Entry field on the purchase order line specifies an entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Exact Cost Reversing Mandatory";
+                ImplicitType=Boolean }
+
+    { 55  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass Sie eine Bestellung mit nicht  bezahltem Vorauszahlungsbetrag nicht empfangen oder in Rechnung stellen  k”nnen.;
+                           ENU=Specifies that you cannot receive or invoice an order that has an unpaid prepayment amount.];
+                ApplicationArea=#Prepayments;
+                SourceExpr="Check Prepmt. when Posting";
+                Importance=Additional;
+                ImplicitType=Boolean }
+
+    { 1140000;2;Field     ;
+                ToolTipML=[DEU=Gibt das Datumsfeld der Bestellzeile an, die der Erstellung von Lieferanmahnungen entspricht.;
+                           ENU=Specifies the date field of the purchase order line corresponding to the creation of delivery reminders.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Default Del. Rem. Date Field";
+                ImplicitType=Option }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie oft der Einzelvorgang ausgefhrt werden muss, durch den automatisch der Status von Bestellungen aktualisiert wird, deren Vorauszahlung aussteht.;
+                           ENU=Specifies how often the job must run that automatically updates the status of orders that are pending prepayment.];
+                ApplicationArea=#Prepayments;
+                SourceExpr="Prepmt. Auto Update Frequency";
+                ImplicitType=Option }
+
+    { 59  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie das Feld "Buchungsdatum" auf Einkaufsbelegen verwendet wird.;
+                           ENU=Specifies how to use the Posting Date field on purchase documents.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Default Posting Date";
+                ImplicitType=Option }
+
+    { 61  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Standardwert fest, der in Bestellzeilen in das Feld 'Menge akt. Lieferung' und in Einkaufsreklamationszeilen in das Feld 'Rcklieferungsmenge zu liefern' eingefgt wird.;
+                           ENU=Specifies the default value that is inserted in the Qty. to Receive field in purchase order lines and in the Return Qty. to Ship field on purchase return order lines.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Default Qty. to Receive";
+                Importance=Additional;
+                ImplicitType=Option }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob und wann gebuchte Einkaufsbelege gel”scht werden k”nnen. Falls Sie ein Datum eingeben, k”nnen gebuchte Einkaufsbelege mit einem Buchungsdatum an oder nach diesem Datum nicht gel”scht werden.;
+                           ENU=Specifies if and when posted purchase documents can be deleted. If you enter a date, posted purchase documents with a posting date on or after this date cannot be deleted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Allow Document Deletion Before";
+                Importance=Additional;
+                ImplicitType=Date }
+
+    { 5048759;2;Field     ;
+                ApplicationArea=#KVSHierar;
+                SourceExpr="Hierarchy Type Code Pricing";
+                ImplicitType=Code20 }
+
+    { 5048785;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Check Mandatory Fields Vendor";
+                ImplicitType=Boolean }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Adress„nderungen auf den Einkaufsbelegen in die Kreditorenkarte kopiert werden. Standardm„áig werden die Žnderungen in die Kreditorenkarte kopiert.;
+                           ENU=Specifies if changes to addresses made on purchase documents are copied to the vendor card. By default, changes are copied to the vendor card.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Ignore Updated Addresses";
+                ImplicitType=Boolean }
+
+    { 1904569201;1;Group  ;
+                CaptionML=[DEU=Nummernserie;
+                           ENU=Number Series];
+                GroupType=Group }
+
+    { 83  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Kreditoren verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to vendors.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor Nos.";
+                ImplicitType=Code20 }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Einkaufsanfragen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to purchase quotes.];
+                ApplicationArea=#Suite;
+                SourceExpr="Quote Nos.";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Rahmenbestellungen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to blanket purchase orders.];
+                ApplicationArea=#Suite;
+                SourceExpr="Blanket Order Nos.";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Bestellungen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to purchase orders.];
+                ApplicationArea=#Suite;
+                SourceExpr="Order Nos.";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu neuen Einkaufsreklamationen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to new purchase return orders.];
+                ApplicationArea=#PurchReturnOrder;
+                SourceExpr="Return Order Nos.";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 71150;2  ;Field     ;
+                ApplicationArea=#All;
+                Description=GL;
+                SourceExpr="Invoice Receipt Nos.";
+                ImplicitType=Code20 }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Einkaufsrechnungen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to purchase invoices.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Invoice Nos.";
+                ImplicitType=Code20 }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu gebuchten Einkaufsrechnungen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to posted purchase invoices.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Posted Invoice Nos.";
+                ImplicitType=Code20 }
+
+    { 87  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Einkaufsgutschriften verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to purchase credit memos.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Credit Memo Nos.";
+                ImplicitType=Code20 }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu gebuchten Einkaufsgutschriften verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to posted purchase credit memos.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Posted Credit Memo Nos.";
+                ImplicitType=Code20 }
+
+    { 5048761;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Purchase Condition Nos.";
+                ImplicitType=Code20 }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu gebuchten Wareneing„ngen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to posted receipts.];
+                ApplicationArea=#Suite;
+                SourceExpr="Posted Receipt Nos.";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu gebuchten Rcklieferungen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to posted return shipments.];
+                ApplicationArea=#PurchReturnOrder;
+                SourceExpr="Posted Return Shpt. Nos.";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu gebuchten Vorauszahlungsrechnungen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to posted purchase prepayment invoices.];
+                ApplicationArea=#Prepayments;
+                SourceExpr="Posted Prepmt. Inv. Nos.";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Vorauszahlungsgutschriften fr Eink„ufe verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to purchase prepayment credit memos.];
+                ApplicationArea=#Prepayments;
+                SourceExpr="Posted Prepmt. Cr. Memo Nos.";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 1140002;2;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Lieferanmahnungen verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to delivery reminders.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Delivery Reminder Nos.";
+                ImplicitType=Code20 }
+
+    { 1140004;2;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Lieferanmahnungen bei deren Erstellung verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to delivery reminders when they are issued.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Issued Delivery Reminder Nos.";
+                ImplicitType=Code20 }
+
+    { 5048763;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="P.Ord. Conf. Rem. Nos.";
+                ImplicitType=Code20 }
+
+    { 5048765;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Issued P.Ord. Conf. Rem. Nos.";
+                ImplicitType=Code20 }
+
+    { 5048781;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Document Process ID";
+                ImplicitType=Code20 }
+
+    { 7   ;1   ;Group     ;
+                CaptionML=[DEU=Hintergrundbuchung;
+                           ENU=Background Posting];
+                GroupType=Group }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Sie Aufgabenwarteschlangen zum Buchen von Einkaufsbelegen im Hintergrund verwenden.;
+                           ENU=Specifies if you use job queues to post purchase documents in the background.];
+                ApplicationArea=#Suite;
+                SourceExpr="Post with Job Queue";
+                ImplicitType=Boolean }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Sie Aufgabenwarteschlangen zum Buchen und Drucken von Einkaufsbelegen im Hintergrund verwenden.;
+                           ENU=Specifies if you use job queues to post and print purchase documents in the background.];
+                ApplicationArea=#Suite;
+                SourceExpr="Post & Print with Job Queue";
+                ImplicitType=Boolean }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code fr die Kategorie der Aufgabenwarteschlange an, die Sie der Hintergrundbuchung zuordnen m”chten.;
+                           ENU=Specifies the code for the category of the job queue that you want to associate with background posting.];
+                ApplicationArea=#Suite;
+                SourceExpr="Job Queue Category Code";
+                ImplicitType=Code10 }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob eine Benachrichtigung gesendet werden soll, wenn Buchen und Drucken abgeschlossen sind.;
+                           ENU=Specifies if a notification is sent when posting and printing is successfully completed.];
+                ApplicationArea=#Suite;
+                SourceExpr="Notify On Success";
+                ImplicitType=Boolean }
+
+    { 1904205101;1;Group  ;
+                CaptionML=[DEU=Archivierung;
+                           ENU=Archiving] }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Einkaufsangebote archiviert werden sollen, wenn sie gel”scht werden.;
+                           ENU=Specifies if you want to archive purchase quotes when they are deleted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Archive Quotes";
+                ImplicitType=Option }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass Bestellungen archiviert werden sollen, wenn sie gel”scht werden.;
+                           ENU=Specifies that you want to archive purchase orders when they are deleted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Archive Orders";
+                ImplicitType=Boolean }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass Rahmenbestellungen archiviert werden sollen, wenn sie gel”scht werden.;
+                           ENU=Specifies that you want to archive purchase blanket orders when they are deleted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Archive Blanket Orders";
+                ImplicitType=Boolean }
+
+    { 37  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Einkaufsreklamationen archiviert werden sollen, wenn sie gel”scht werden.;
+                           ENU=Specifies if you want to archive purchase return orders when they are deleted.];
+                ApplicationArea=#PurchReturnOrder;
+                SourceExpr="Archive Return Orders";
+                ImplicitType=Boolean }
+
+    { 5487187;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Date Formula Purchase History";
+                ImplicitType=DateFormula }
+
+    { 21  ;1   ;Group     ;
+                CaptionML=[DEU=Standardkonten;
+                           ENU=Default Accounts];
+                GroupType=Group }
+
+    { 25  ;2   ;Field     ;
+                CaptionML=[DEU=Standardsollkonto fr Nicht-Artikel-Positionen;
+                           ENU=Default Debit Account for Non-Item Lines];
+                ToolTipML=[DEU=Gibt das Sachkonto an, das automatisch in Einkaufszeilen vom Typ 'Soll' eingefgt wird, die aus elektronischen Belegen erstellt werden, wenn die eingehende Belegzeile keinen identifizierbaren Artikel enth„lt. Jede eingehende Belegzeile ohne GTIN oder Artikelnummer des Kreditors wird in eine Einkaufszeile vom Typ 'Finanzbuchhaltungskonto' umgewandelt, und das Feld 'Nr.' in der Einkaufszeile enth„lt das Konto, das Sie im Feld 'Sachkonto fr Nicht-Artikel-Positionen' ausw„hlen.;
+                           ENU=Specifies the G/L account that is automatically inserted on purchase lines of type debit that are created from electronic documents when the incoming document line does not contain an identifiable item. Any incoming document line that does not have a GTIN or the vendor's item number will be converted to a purchase line of type G/L Account, and the No. field on the purchase line will contain the account that you select in the G/L Account for Non-Item Lines field.];
+                ApplicationArea=#Suite;
+                SourceExpr="Debit Acc. for Non-Item Lines";
+                ImplicitType=Code20 }
+
+    { 27  ;2   ;Field     ;
+                CaptionML=[DEU=Standardhabenkonto fr Nicht-Artikel-Positionen;
+                           ENU=Default Credit Account for Non-Item Lines];
+                ToolTipML=[DEU=Gibt das Sachkonto an, das automatisch in Einkaufszeilen vom Typ "Gutschrift" eingefgt wird, die aus elektronischen Belegen erstellt werden, wenn die eingehende Belegzeile keinen identifizierbaren Artikel enth„lt. Jede eingehende Belegzeile ohne GTIN oder Artikelnummer des Kreditors wird in eine Einkaufszeile vom Typ "Finanzbuchhaltungskonto" umgewandelt, und das Feld "Nr." in der Einkaufszeile enth„lt das Konto, das Sie im Feld "Sachkonto fr Nicht-Artikel-Positionen" ausw„hlen.;
+                           ENU=Specifies the G/L account that is automatically inserted on purchase lines of type credit that are created from electronic documents when the incoming document line does not contain an identifiable item. Any incoming document line that does not have a GTIN or the vendor's item number will be converted to a purchase line of type G/L Account, and the No. field on the purchase line will contain the account that you select in the G/L Account for Non-Item Lines field.];
+                ApplicationArea=#Suite;
+                SourceExpr="Credit Acc. for Non-Item Lines";
+                ImplicitType=Code20 }
+
+    { 5487185;1;Group     ;
+                CaptionML=[DEU=KUMAVISION;
+                           ENU=KUMAVISION] }
+
+    { 5048752;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Close Purch. Prices and Disc.";
+                ImplicitType=Boolean }
+
+    { 5048751;2;Field     ;
+                ToolTipML=[DEU=Legt fest, ob bei der Eingabe im Eink.-Beleg die Preise und Zeilenrabatte von anderen Zeilen desselben Artikels oder derselben Preisgruppe sofort aktualisiert werden.;
+                           ENU=Specifies if direct unit costs and line discounts are immediately updated in other document lines of the same item or price group, when entering data of a purchase document line.];
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Immediate Dir.Unit Cost Update";
+                ImplicitType=Boolean }
+
+    { 67420;1  ;Group     ;
+                CaptionML=[DEU=Anzahlung;
+                           ENU=Advance] }
+
+    { 67421;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Advance Invoice Nos.";
+                ImplicitType=Code20 }
+
+    { 67422;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Post. Advance Invoice Nos.";
+                ImplicitType=Code20 }
+
+    { 67423;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Advance Credit Memo Nos.";
+                ImplicitType=Code20 }
+
+    { 67424;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Post. Advance Credit Memo Nos.";
+                ImplicitType=Code20 }
+
+    { 67425;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Advance Closing Cred.Memo Nos.";
+                ImplicitType=Code20 }
+
+    { 67426;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Post. Advance Closing CM.Nos.";
+                ImplicitType=Code20 }
+
+    { 67429;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Adv. Invoice in Closing CM";
+                ImplicitType=Option }
+
+    { 67430;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Auto. Posting Closing Invoice";
+                ImplicitType=Option }
+
+    { 67431;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Several orders in invoice";
+                ImplicitType=Option }
+
+    { 67432;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Post Exchange Rate Diff. ClCM";
+                ImplicitType=Boolean }
+
+    { 67433;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Auto. Posting Rem.Amount CM";
+                ImplicitType=Option }
+
+    { 67438;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Message Adv.Amt > Order Amt";
+                ImplicitType=Boolean }
+
+    { 67439;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Amt Cl.Cred.Memo max. Inv.Amt";
+                ImplicitType=Boolean }
+
+    { 67434;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Def. Numbering Corr.Clos.CM";
+                OnValidate=BEGIN
+                             DefNumberingCorrClosCMOnAfterV;
+                           END;
+
+                ImplicitType=Option }
+
+    { 67435;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Corr.Clos.CM Extenstion";
+                Enabled=CorrClosCMExtensionEnable;
+                ImplicitType=Code3 }
+
+    { 67436;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Corr.Clos.CM Nos.";
+                Enabled=CorrClosCMNosEnable;
+                ImplicitType=Code20 }
+
+    { 67437;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Post. Corr.Clos.CM Nos.";
+                Enabled=PostCorrClosCMNosEnable;
+                ImplicitType=Code20 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      _KFWV_@5048756 : Integer;
+      AutomPosNumbByStepEnable@5048755 : Boolean INDATASET;
+      _AZ_@67438 : Boolean;
+      CorrClosCMExtensionEnable@67439 : Boolean INDATASET;
+      CorrClosCMNosEnable@67440 : Boolean INDATASET;
+      PostCorrClosCMNosEnable@67441 : Boolean INDATASET;
+
+    PROCEDURE _KFWF_@5048755();
+    BEGIN
+    END;
+
+    PROCEDURE EnableControlByStep@5048756();
+    BEGIN
+      // start TKFWW10.MS
+      AutomPosNumbByStepEnable :=
+        "Autom. Pos. Numbering Type" = "Autom. Pos. Numbering Type"::Numbering;
+      // stop TKFW10.MS
+    END;
+
+    LOCAL PROCEDURE _AZF_@67441();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE DefNumberingCorrClosCMOnAfterV@67442();
+    BEGIN
+      // start az05.mz
+      CorrClosCMExtensionEnable := "Def. Numbering Corr.Clos.CM" = "Def. Numbering Corr.Clos.CM"::Extension;
+      CorrClosCMNosEnable := "Def. Numbering Corr.Clos.CM" <> "Def. Numbering Corr.Clos.CM"::Extension;
+      PostCorrClosCMNosEnable := "Def. Numbering Corr.Clos.CM" <> "Def. Numbering Corr.Clos.CM"::Extension;;
+      // stop az05.mz
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      DDE  Daniel Detzel
+      MS   Matthias Schubert
+      stw  Stephan Weidmann
+      WME  Walter Melchior
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      01  2008-04-15  MS   42-03        Page Archiving: Field "Date Formula Purchase History" added
+      02  2008-06-03  MS   01-10        Added field (page General)
+                                        - "Code of Special Notes"
+      03  2008-12-17  MS   01-06.01     Added field (page General)
+                                        - "Check Pos.-No. In Purch. Lines"
+      04  2009-01-27  MS   42-06        Added field (page General)
+                                        - "Hierarchy Type Code Pricing"
+      05  2009-02-25  MS   42-07        Added fields (page Numbering)
+                                        - "Purchase Condition Nos."
+      06  2010-08-20  MS   42-08        Added Fields (page Generall)
+                                        - "Def. P.Ord.Conf. Rem. Date F."
+                                        Added fields (page Numbering)
+                                        - "P.Order Conf. Rem. Nos."
+                                        - "Issued P.Order Conf. Rem. Nos."
+      07  2011-07-14  MS   01-06.08     Added fields (page General)
+                                        - "Autom. Pos. Numbering Type"
+                                        - "Autom. Pos. Numbering By Step"
+                                        OnInit, OnAfterGetRecord enlarged
+      08  2015-03-20  MFS  733          new Fields
+                                          5048885 Transaction Type
+                                          5048886 Transport Method
+                                          5048887 Exit Point
+                                          5048888 Area
+                                          5048889 Transaction Specification
+      009 2015-08-07  mr   823          new field
+                                          5048781 Document Process ID
+      010 2015-12-16  wme  943          New field in group "KUMAVISION":
+                                        - "Sanction Check"
+      011 2016-08-01  dde  1233         Mandatory field check transferred from TRD to KFW
+      012 2016-11-15  CBL  1115         new field ZUGFeRD Logistics Charge Acc.
+      013 2016-11-17  wme  1358         Field deleted in group "KUMAVISION":
+                                        - "Order Print for Released Order"
+      014 2017-01-04  wme  545          New field in group "KUMAVISION":
+                                        - "Immediate Dir.Unit Cost Update"
+      015 2018-08-28  stw               Correct ApplcationArea for Zugferd-Action
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2018-11-06  stw       Correct IDs, Move "Date Formula Purchase History" to better Group (Default Account???)
+      002 2019-04-23  tme 0583  Delete Fields "Use Receipt on ZUGFeRD Import", "ZUGFeRD Logistics Charge Acc."
+      003 2019-10-28  tme 0680  Assign Field "Default Del. Rem. Date Field"
+      004 2021-06-11  dm  1147  Upgrade to BC14CU25
+
+      ----------------------------------------------
+      Kumavision AG : Modul Advance (Anzahlungen)
+      ----------------------------------------------
+      No. Date     Sign   Description
+      ----------------------------------------------
+      01  14.04.03 AZ.dg Insert new fields on new register Advance:
+                          - "Advance Invoice Nos."
+                          - "Post. Advance Invoice Nos."
+                          - "Advance Credit Memo Nos."
+                          - "Post. Advance Credit Memo Nos."
+                          - "Advance Closing Cred.Memo Nos."
+                          - "Post. Advance Closing CM.Nos."
+                          - "Adv. Invoice in Closing CM"
+                          - "Job Posting on Advance"
+      02  18.09.04 AZ.mz Insert new fields:
+                          - "Auto. Posting Closing Invoice"
+                          - "Several orders in invoice"
+                          - "Auto. Posting Rem.Amount CM"
+      //03  16.07.07  az.mz Delete Field 67427 "Job Posting on Advance"
+      04  06.08.07  az.mz new field "Post Exchange Rate Diff. ClCM" insert
+      05  20.10.08  az.mz insert new fields for Correction of Closing Cred.Memo:
+                          "Def. Numbering Corr.Inv.Cl.CM","Corr.Inv. Clos.CM Extenstion","Corr.Inv. Clos.CM Nos.",
+                          "Post. Corr.Inv. Clos.CM Nos."
+      06 2016-04-11 mz 1144 insert fields "Message Adv.Amt > Order Amt","Amt Cl.Cred.Memo max. Inv.Amt"
+
+      ---------------------------------------------
+      KUMAVISION: G/L PRO-Module (GL)
+      ---------------------------------------------
+      Nr. Update Date     SS     Description
+      ---------------------------------------------
+      01         16.10.08 sk     show field: Invoice Receipt Nos.
+      02         30.05.11 jdi    IDs of fiels / controls reworked
+      03         30.05.11 jdi    Factbox, Notes and RecordLinks added
+    }
+    END.
+  }
+}
+

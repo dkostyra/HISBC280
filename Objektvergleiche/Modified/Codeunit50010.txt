@@ -1,0 +1,710 @@
+OBJECT Codeunit 50010 KDC Def.&Multiline - Line Cap.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=6085590;
+    Permissions=TableData 6085580=rm;
+    OnRun=BEGIN
+            ExecuteRegularLineRecognition(Rec);
+            ExecuteMultiLineRecognition(Rec);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      WordsBuffer@1000000001 : TEMPORARY Record 6085592;
+      CurrDCDoc@50001 : Record 6085590;
+      CurrDCPage@50000 : Record 6085591;
+      CaptionBuffer@50002 : TEMPORARY Record 6085581;
+      CaptureManagement@1000000002 : Codeunit 6085576;
+      LineHeight@50003 : Integer;
+
+    LOCAL PROCEDURE ExecuteRegularLineRecognition@1000000008(VAR DocumentVar@1000000000 : Record 6085590);
+    VAR
+      TempSavedMultiLineFieldsLoc@1000000003 : TEMPORARY Record 6085580;
+    BEGIN
+      HideMultiLineFieldsFromRecognition(DocumentVar."Template No.",TempSavedMultiLineFieldsLoc);
+      CODEUNIT.RUN(CODEUNIT::"CDC Purch./Sales - Line Capt.",DocumentVar);
+      RestoreMultiLineFields(DocumentVar."Template No.",TempSavedMultiLineFieldsLoc);
+    END;
+
+    LOCAL PROCEDURE ExecuteMultiLineRecognition@1000000000(VAR DocumentVar@1000000000 : Record 6085590);
+    VAR
+      TemplateFieldLoc@1000000001 : Record 6085580;
+      TempDocLineLoc@1000000002 : TEMPORARY Record 6085596;
+      MissingAcrossPositionFieldValueBufferLoc@1000000005 : TEMPORARY Record 6085593;
+      MultilineRecognitionLibLoc@50005 : Codeunit 50012;
+      RenumberingLinesIsNecessaryLoc@50000 : Boolean;
+      WindowLoc@50001 : Dialog;
+      C_ProgressBarLblLoc@50002 : TextConst 'DEU=Mehrzeilige Felder werden eingelesen:\Zeile ##1## von ##2##;ENU=Multiline Fields are read:\Line ##1## of ##2##';
+      CounterLoc@50003 : Integer;
+      NoOfLinesLoc@50004 : Integer;
+      CurrentLineMissingRequiredAcrossPositionFieldLoc@1000000003 : Boolean;
+      FieldFoundLoc@1000000004 : Boolean;
+    BEGIN
+      // Check if multiline recognition is necessary
+      IF DocumentVar."File Type" <> DocumentVar."File Type"::OCR THEN
+        EXIT;
+      IF NOT MultilineRecognitionLibLoc.MultilineRecognitionIsActive THEN
+        EXIT;
+
+      // Store/prepare parameters in global variables for easy access in subfunctions
+      CurrDCDoc := DocumentVar;
+      CurrDCPage.SETRANGE("Document No.",CurrDCDoc."No.");
+
+      // Search for Multiline values per DC Line
+      WITH TemplateFieldLoc DO BEGIN
+        // Filter for relevant fields
+        SETRANGE("Template No.",CurrDCDoc."Template No.");
+        SETRANGE(Type, Type::Line);
+        SETRANGE("Multiline Field",TRUE);
+        SETRANGE("Search for Value",TRUE);
+
+        IF NOT FINDSET(FALSE, FALSE) THEN
+          EXIT;
+
+        // Create / Buffer Document Lines and Setup Data
+        CurrDCDoc.BuildTempLinesTable(TempDocLineLoc);
+        BufferCaptions(CurrDCDoc."Template No.");
+
+        IF NOT TempDocLineLoc.FINDSET(FALSE, FALSE) THEN
+          EXIT;
+
+        CalcLineHeight;
+
+        IF GUIALLOWED THEN BEGIN
+          NoOfLinesLoc := TempDocLineLoc.COUNT;
+          WindowLoc.OPEN(C_ProgressBarLblLoc);
+          WindowLoc.UPDATE(2,NoOfLinesLoc);
+        END;
+
+        REPEAT
+          IF GUIALLOWED THEN BEGIN
+            CounterLoc += 1;
+            WindowLoc.UPDATE(1,CounterLoc);
+          END;
+          // Initialize Variables
+          GetDCPage(TempDocLineLoc."Page No.");
+          CurrentLineMissingRequiredAcrossPositionFieldLoc := FALSE;
+
+          REPEAT // Search per Document Line
+            TESTFIELD("Multiline Reference Field");
+            IF "Multiline Variable Height" > "Multiline Variable Height"::" " THEN BEGIN
+              // Process variable Height field
+              FieldFoundLoc := ProcessVariableHeightField(TemplateFieldLoc, TempDocLineLoc);
+              IF (NOT FieldFoundLoc) AND ("Multiline across Positions") THEN BEGIN
+                CurrentLineMissingRequiredAcrossPositionFieldLoc := Required;
+                StoreMissingAcrossPositionFieldValue(TempDocLineLoc."Line No.",Code,TemplateFieldLoc."Multiline Variable Height" = TemplateFieldLoc."Multiline Variable Height"::"Above Main Line",MissingAcrossPositionFieldValueBufferLoc);
+              END;
+            END ELSE BEGIN
+              // Process fixed Height field
+              ProcessFixedHeightField(TemplateFieldLoc, TempDocLineLoc);
+            END;
+          UNTIL NEXT = 0;
+          NEXT(-2000000000); //Step back to the first template field to iterate again with the next document line
+
+          // Check if all required fields exist, otherwise remove line. Lines with a missing AcrossPosition-Field are taken care of later so skip them at this point.
+          IF NOT CurrentLineMissingRequiredAcrossPositionFieldLoc THEN BEGIN
+            RemoveLineIfInvalid(TempDocLineLoc."Line No.",RenumberingLinesIsNecessaryLoc);
+          END;
+        UNTIL TempDocLineLoc.NEXT = 0;
+
+        // Assign currently missing AcrossPosition-Fields by using the values of the other lines.
+        // Also check if afterwards the modified lines contain all required fields
+        AssignAllAcrossPositionFieldValueByOtherPositions(TempDocLineLoc,MissingAcrossPositionFieldValueBufferLoc,RenumberingLinesIsNecessaryLoc);
+
+        IF RenumberingLinesIsNecessaryLoc THEN BEGIN
+          RenumberLines;
+        END;
+
+        IF GUIALLOWED THEN BEGIN
+          WindowLoc.CLOSE;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ProcessVariableHeightField@1000000003(TemplateFieldPar@1000000000 : Record 6085580;VAR TempDocLineVar@1000000002 : TEMPORARY Record 6085596) : Boolean;
+    VAR
+      ReferenceDocValueLoc@1000000007 : Record 6085593;
+      TempDocLineLoc@50001 : TEMPORARY Record 6085596;
+      SearchHorizontalPosFromLoc@1000000008 : Integer;
+      SearchHorizontalPosToLoc@1000000009 : Integer;
+      LineVerticalPosLoc@1000000006 : Integer;
+      LineHeightLoc@1000000005 : Integer;
+      DirectionForwardLoc@50000 : Boolean;
+      EndSearchLoc@50002 : Boolean;
+    BEGIN
+      //Get Position of reference value of this line
+      IF NOT ReferenceDocValueLoc.GET(CurrDCDoc."No.", TRUE, TemplateFieldPar."Multiline Reference Field", TempDocLineVar."Line No.") THEN
+        EXIT(FALSE);
+
+      //Calculate horizontal borders of search area
+      SearchHorizontalPosFromLoc := ReferenceDocValueLoc.Left + TemplateFieldPar."Multiline Offset Left";
+      SearchHorizontalPosToLoc := ReferenceDocValueLoc.Left + TemplateFieldPar."Multiline Offset Right";
+
+      //Calculate vertical position of line
+      DirectionForwardLoc := TemplateFieldPar."Multiline Variable Height" = TemplateFieldPar."Multiline Variable Height"::"Below Main Line";
+
+      GetDCPage(TempDocLineVar."Page No.");
+      GetDocLineVerticalPosition(CurrDCDoc."Template No.", CurrDCDoc."No.", TempDocLineVar."Line No.", CurrDCPage."Page No.",LineVerticalPosLoc, LineHeightLoc,DirectionForwardLoc);
+
+      IF (LineHeight <> 0) AND (LineHeight < LineHeightLoc) THEN BEGIN
+        LineHeightLoc := LineHeight;
+      END;
+
+      IF (LineVerticalPosLoc = 0) OR (LineHeightLoc = 0) THEN
+        EXIT(FALSE);
+
+      //Search on original page
+      IF SearchVariableHeightFieldFromPos(TemplateFieldPar,TempDocLineVar,SearchHorizontalPosFromLoc,SearchHorizontalPosToLoc,LineVerticalPosLoc,LineHeightLoc,DirectionForwardLoc,EndSearchLoc) THEN
+        EXIT(TRUE);
+      IF EndSearchLoc THEN
+        EXIT(FALSE);
+
+      //Continue search on next page
+      REPEAT
+        IF DirectionForwardLoc THEN BEGIN
+          IF CurrDCPage.NEXT = 0 THEN
+            EXIT(FALSE);
+          LineVerticalPosLoc := 0; //Start from top of the page
+        END ELSE BEGIN
+          IF CurrDCPage.NEXT(-1) = 0 THEN
+            EXIT(FALSE);
+          LineVerticalPosLoc := CurrDCPage.Height; //Start from bottom of the page
+        END;
+        TempDocLineLoc.COPY(TempDocLineVar,TRUE);
+        TempDocLineLoc."Page No." := CurrDCPage."Page No.";
+        TempDocLineLoc.MODIFY(FALSE);
+        IF SearchVariableHeightFieldFromPos(TemplateFieldPar,TempDocLineLoc,SearchHorizontalPosFromLoc,SearchHorizontalPosToLoc,LineVerticalPosLoc,LineHeightLoc,DirectionForwardLoc,EndSearchLoc) THEN BEGIN
+          EXIT(TRUE);
+        END;
+      UNTIL EndSearchLoc;
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE GetDocLineVerticalPosition@1000000002(TemplateNoPar@1000000007 : Code[20];DCDocNoPar@1000000000 : Code[20];LineNoPar@1000000001 : Integer;PageNoPar@1000000006 : Integer;VAR LineVerticalPosVar@1000000002 : Integer;VAR LineHeightVar@1000000003 : Integer;ReturnBottomHeightLoc@50000 : Boolean);
+    VAR
+      TemplateFieldLoc@1000000005 : Record 6085580;
+      DocValueLoc@1000000004 : Record 6085593;
+    BEGIN
+      LineVerticalPosVar := 0;
+      LineHeightVar := 0;
+
+      TemplateFieldLoc.SETRANGE("Template No.", TemplateNoPar);
+      TemplateFieldLoc.SETRANGE(Type, TemplateFieldLoc.Type::Line);
+      TemplateFieldLoc.SETRANGE("Multiline Field",FALSE);
+      TemplateFieldLoc.SETRANGE("Search for Value",TRUE);
+      TemplateFieldLoc.SETRANGE(Required,TRUE);
+
+      IF NOT TemplateFieldLoc.FINDSET(FALSE, FALSE) THEN BEGIN
+        TemplateFieldLoc.SETRANGE(Required);
+        IF NOT TemplateFieldLoc.FINDSET(FALSE, FALSE) THEN
+          EXIT;
+      END;
+      REPEAT
+        IF DocValueLoc.GET(DCDocNoPar, TRUE, TemplateFieldLoc.Code, LineNoPar) THEN BEGIN
+          IF DocValueLoc."Page No." = PageNoPar THEN BEGIN
+            IF ReturnBottomHeightLoc THEN BEGIN
+              LineVerticalPosVar := DocValueLoc.Bottom;
+            END ELSE BEGIN
+              LineVerticalPosVar := DocValueLoc.Top;
+            END;
+            LineHeightVar := DocValueLoc.Bottom - DocValueLoc.Top;
+          END;
+          EXIT;
+        END;
+      UNTIL TemplateFieldLoc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE SearchVariableHeightFieldFromPos@50001(TemplateFieldPar@50001 : Record 6085580;VAR TempDocLineVar@50000 : TEMPORARY Record 6085596;SearchHorizontalPosFromPar@50006 : Integer;SearchHorizontalPosToPar@50005 : Integer;LineVerticalPosPar@50004 : Integer;LineHeightPar@50003 : Integer;DirectionForwardPar@50011 : Boolean;VAR EndSearchVar@50012 : Boolean) : Boolean;
+    VAR
+      DCPageLoc@1000000000 : Record 6085591;
+      CurrSearchHeightLoc@50007 : Integer;
+      SearchVerticalPosFromLoc@50010 : Integer;
+      SearchVerticalPosToLoc@50009 : Integer;
+      NewBottomLoc@1000000001 : Integer;
+    BEGIN
+      //Calculate vertical borders of search area
+      DCPageLoc := CurrDCPage;
+
+      IF DirectionForwardPar THEN BEGIN
+        SearchVerticalPosFromLoc := LineVerticalPosPar;
+        SearchVerticalPosToLoc := GetDocLineNeighborVerticalPosition(TempDocLineVar,TRUE,EndSearchVar);
+      END ELSE BEGIN
+        SearchVerticalPosFromLoc := GetDocLineNeighborVerticalPosition(TempDocLineVar,FALSE,EndSearchVar);
+        SearchVerticalPosToLoc := LineVerticalPosPar;
+      END;
+
+      CurrDCPage := DCPageLoc;
+      BufferWordsForPage(CurrDCPage);
+
+      //Search Line per Line
+      IF DirectionForwardPar THEN BEGIN //search downwards
+        CurrSearchHeightLoc := SearchVerticalPosFromLoc;
+        NewBottomLoc := CurrSearchHeightLoc;
+        WHILE(CurrSearchHeightLoc <= SearchVerticalPosToLoc) DO BEGIN
+          IF CaptureValue(TemplateFieldPar,TempDocLineVar."Line No.",CurrSearchHeightLoc,SearchHorizontalPosFromPar,CurrSearchHeightLoc + LineHeightPar,SearchHorizontalPosToPar) THEN
+            EXIT(TRUE); //Found a value
+
+          GetNextBottom(CurrDCPage,NewBottomLoc,LineHeightPar,SearchHorizontalPosFromPar,SearchHorizontalPosToPar);
+          CurrSearchHeightLoc := NewBottomLoc - LineHeightPar;
+        END;
+      END ELSE BEGIN //search upwards
+        CurrSearchHeightLoc := SearchVerticalPosToLoc - LineHeightPar;
+        WHILE(CurrSearchHeightLoc >= SearchVerticalPosFromLoc) DO BEGIN
+          IF CaptureValue(TemplateFieldPar,TempDocLineVar."Line No.",CurrSearchHeightLoc,SearchHorizontalPosFromPar,CurrSearchHeightLoc + LineHeightPar,SearchHorizontalPosToPar) THEN
+            EXIT(TRUE); //Found a value
+
+          GetNextTop(CurrDCPage,CurrSearchHeightLoc,LineHeightPar,SearchHorizontalPosFromPar,SearchHorizontalPosToPar);
+        END;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE GetDocLineNeighborVerticalPosition@1000000009(VAR TempDocLineVar@1000000000 : TEMPORARY Record 6085596;SearchForwardPar@1000000003 : Boolean;VAR EndSearchVar@50000 : Boolean) : Integer;
+    VAR
+      LineVerticalPosLoc@1000000005 : Integer;
+      LineHeightLoc@1000000004 : Integer;
+      CurrTempDocLineLoc@50001 : TEMPORARY Record 6085596;
+    BEGIN
+      CurrTempDocLineLoc := TempDocLineVar;
+
+      IF SearchForwardPar THEN BEGIN
+        IF TempDocLineVar.NEXT(1) = 0 THEN BEGIN // last line in the whole document -> search till the end of the page
+          GetDCPage(TempDocLineVar."Page No.");
+          EndSearchVar := CurrDCDoc."No. of Pages" = CurrDCPage."Page No.";
+          EXIT(CurrDCPage.Height);
+        END ELSE BEGIN //there's another line
+          TempDocLineVar := CurrTempDocLineLoc;
+          GetDocLineVerticalPosition(TempDocLineVar."Template No.", TempDocLineVar."Document No.", TempDocLineVar."Line No." + 1, TempDocLineVar."Page No.", LineVerticalPosLoc, LineHeightLoc,TRUE);
+          IF LineVerticalPosLoc = 0 THEN BEGIN //last line on the page
+            GetDCPage(TempDocLineVar."Page No.");
+            EndSearchVar := FALSE; //Should continue search on next page
+            EXIT(CurrDCPage.Height);
+          END ELSE BEGIN // next line is the border
+            EndSearchVar := TRUE;
+            EXIT(LineVerticalPosLoc);
+          END;
+        END;
+      END ELSE BEGIN //Backwards
+        IF TempDocLineVar.NEXT(-1) = 0 THEN BEGIN // first line in the whole document -> search from the start of the page
+          EndSearchVar := TempDocLineVar."Page No." = 1;
+          EXIT(0);
+        END ELSE BEGIN //there's another line
+          TempDocLineVar := CurrTempDocLineLoc;
+          GetDocLineVerticalPosition(TempDocLineVar."Template No.", TempDocLineVar."Document No.", TempDocLineVar."Line No." - 1, TempDocLineVar."Page No.", LineVerticalPosLoc, LineHeightLoc,FALSE);
+          IF LineVerticalPosLoc = 0 THEN BEGIN //first line on the page
+            EndSearchVar := FALSE; //Should continue search on previous page
+            EXIT(0);
+          END ELSE BEGIN // previous line is the border
+            EndSearchVar := TRUE;
+            EXIT(LineVerticalPosLoc + LineHeightLoc);
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ProcessFixedHeightField@1000000004(TemplateFieldPar@1000000000 : Record 6085580;VAR TempDocLineVar@1000000002 : TEMPORARY Record 6085596) : Boolean;
+    VAR
+      ReferenceFieldLoc@1000000003 : Record 6085580;
+      DocValueLoc@1000000005 : Record 6085593;
+    BEGIN
+      ReferenceFieldLoc.GET(CurrDCDoc."Template No.",ReferenceFieldLoc.Type::Line,TemplateFieldPar."Multiline Reference Field");
+      GetDCPage(TempDocLineVar."Page No.");
+      CaptureManagement.GetFieldValue(CurrDCDoc,ReferenceFieldLoc,TempDocLineVar."Line No.",DocValueLoc);
+
+      IF (TemplateFieldPar."Multiline Variable Height" <> TemplateFieldPar."Multiline Variable Height"::" ") AND
+        TemplateFieldPar."Multiline has separate Caption"
+      THEN BEGIN
+        DocValueLoc.Top += TemplateFieldPar."Multiline Caption Offset Top";
+        DocValueLoc.Bottom += TemplateFieldPar."Multiline Caption Offset Botm.";
+        DocValueLoc.Left += TemplateFieldPar."Multiline Caption Offset Left";
+        DocValueLoc.Right += TemplateFieldPar."Multiline Caption Offset Right";
+      END;
+
+      EXIT(CaptureValue(TemplateFieldPar,TempDocLineVar."Line No.",
+        DocValueLoc.Top + TemplateFieldPar."Multiline Offset Top",
+        DocValueLoc.Left + TemplateFieldPar."Multiline Offset Left",
+        DocValueLoc.Top + TemplateFieldPar."Multiline Offset Bottom",
+        DocValueLoc.Left + TemplateFieldPar."Multiline Offset Right"));
+    END;
+
+    LOCAL PROCEDURE CaptureValue@1210050000(MultiLineFieldPar@1210050001 : Record 6085580;LineNoPar@50001 : Integer;TopPar@1210050005 : Integer;LeftPar@1210050006 : Integer;BottomPar@1210050008 : Integer;RightPar@1210050007 : Integer) : Boolean;
+    VAR
+      ValueLoc@1000000003 : Record 6085593;
+      FoundCaptionStringLoc@50000 : Text;
+    BEGIN
+      //If we use separate captions, then find caption first and take caption-offset from there
+      IF MultiLineFieldPar."Multiline has separate Caption" THEN BEGIN
+        FoundCaptionStringLoc := CaptureManagement.CaptureFromPos2(CurrDCPage,MultiLineFieldPar,FALSE,TRUE,TRUE,FALSE,
+          TopPar,LeftPar,BottomPar,RightPar);
+        IF NOT IsValidCaption(MultiLineFieldPar.Code,FoundCaptionStringLoc) THEN
+          EXIT(FALSE);
+
+        TopPar := BottomPar + MultiLineFieldPar."Multiline Caption Offset Top"; // Offset is calced by the bottom-right corner of the caption
+        BottomPar := BottomPar + MultiLineFieldPar."Multiline Caption Offset Botm.";
+        LeftPar := RightPar + MultiLineFieldPar."Multiline Caption Offset Left";
+        RightPar := RightPar + MultiLineFieldPar."Multiline Caption Offset Right";
+      END;
+
+      //Try to capture value and check if it is valid
+      IF CaptureManagement.CaptureFromPos(CurrDCPage,MultiLineFieldPar,LineNoPar,TRUE,TopPar,LeftPar,BottomPar,RightPar,ValueLoc) <> '' THEN BEGIN
+        IF ValueLoc.FIND('=') THEN BEGIN
+          //Valid Value found
+          IF ValueLoc."Is Valid" THEN
+            EXIT(TRUE);
+
+          //No valid Value found, so clean up and cancel
+          ValueLoc.DELETE(TRUE);
+          EXIT(FALSE);
+        END;
+
+        EXIT(FALSE); // No value found at all
+      END;
+
+      //No valid Value found, so clean up and cancel
+      IF ValueLoc.FIND('=') THEN BEGIN
+        ValueLoc.DELETE(TRUE);
+      END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE RemoveLineIfInvalid@50000(LineNoPar@50002 : Integer;VAR RenumberingLinesIsNecessaryVar@1000000000 : Boolean) : Boolean;
+    VAR
+      ValueLoc@50003 : Record 6085593;
+      PurchSalesLineCaptureLoc@50000 : Codeunit 6085716;
+    BEGIN
+      IF NOT IsLineFieldsValid(CurrDCDoc,LineNoPar) THEN BEGIN
+        ValueLoc.SETRANGE("Document No.",CurrDCDoc."No.");
+        ValueLoc.SETRANGE("Line No.",LineNoPar);
+        ValueLoc.DELETEALL(TRUE);
+        RenumberingLinesIsNecessaryVar := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE RenumberLines@1000000001();
+    VAR
+      ValueLoc@1000000000 : Record 6085593;
+      Value2Loc@1000000004 : Record 6085593;
+      PrevValueLoc@1000000003 : Record 6085593;
+      iLoc@1000000001 : Integer;
+    BEGIN
+      ValueLoc.SETCURRENTKEY("Document No.","Is Value",Type,"Line No.");
+
+      ValueLoc.SETRANGE("Document No.",CurrDCDoc."No.");
+      ValueLoc.SETRANGE("Is Value",TRUE);
+      ValueLoc.SETRANGE(Type,ValueLoc.Type::Line);
+
+      IF ValueLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          IF ValueLoc."Line No." <> PrevValueLoc."Line No." THEN
+            iLoc := iLoc + 1;
+
+          IF (ValueLoc."Line No." <> iLoc) THEN BEGIN
+            Value2Loc := ValueLoc;
+            Value2Loc."Line No." := iLoc;
+            Value2Loc.INSERT(FALSE);
+            ValueLoc.DELETE(FALSE);
+          END;
+          PrevValueLoc := ValueLoc;
+        UNTIL ValueLoc.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetDCPage@50022(PageNoPar@50000 : Integer);
+    BEGIN
+      IF CurrDCPage."Page No." <> PageNoPar THEN BEGIN
+        CurrDCPage.GET(CurrDCDoc."No.",PageNoPar);
+      END;
+    END;
+
+    LOCAL PROCEDURE BufferCaptions@50006(TemplateCodePar@50000 : Code[20]);
+    VAR
+      CaptionLoc@50001 : Record 6085581;
+    BEGIN
+      CaptionLoc.SETRANGE("Template No.",TemplateCodePar);
+      CaptionLoc.SETRANGE(Type,CaptionLoc.Type::Line);
+      IF CaptionLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          CaptionBuffer := CaptionLoc;
+          CaptionBuffer.INSERT(FALSE);
+        UNTIL CaptionLoc.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE IsValidCaption@50008(TemplateFieldCodePar@50000 : Code[20];TextPar@50001 : Text) : Boolean;
+    BEGIN
+      IF TextPar = '' THEN
+        EXIT(FALSE);
+
+      TextPar := COPYSTR(TextPar,1,MAXSTRLEN(CaptionBuffer.Caption));
+
+      // Check if Textpar is a valid caption or a part of one
+      CaptionBuffer.SETRANGE(Code,TemplateFieldCodePar);
+      CaptionBuffer.SETFILTER(Caption,'%1','@*' + TextPar + '*');
+      IF NOT CaptionBuffer.ISEMPTY THEN
+        EXIT(TRUE);
+
+      // Check if TextPar contains the caption
+      CaptionBuffer.SETRANGE(Caption);
+      IF NOT CaptionBuffer.FINDSET(FALSE,FALSE) THEN
+        EXIT(FALSE);
+
+      TextPar := UPPERCASE(TextPar);
+      REPEAT
+        IF STRPOS(TextPar,UPPERCASE(CaptionBuffer.Caption)) > 0 THEN
+          EXIT(TRUE);
+      UNTIL CaptionBuffer.NEXT = 0;
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CalcLineHeight@50004();
+    VAR
+      DocValueLoc@50000 : Record 6085593;
+      DocWordLoc@50001 : Record 6085592;
+    BEGIN
+      LineHeight := 0;
+      DocValueLoc.SETRANGE("Document No.",CurrDCDoc."No.");
+      DocValueLoc.SETRANGE("Is Value",TRUE);
+      DocValueLoc.SETFILTER("Line No.",'<>%1',0);
+      IF NOT DocValueLoc.FIND('-') THEN
+        EXIT;
+
+      DocWordLoc.SETCURRENTKEY("Document No.","Page No.",Top,Left);
+      DocWordLoc.SETRANGE("Document No.",CurrDCDoc."No.");
+
+      REPEAT
+        DocWordLoc.SETRANGE("Page No.",DocValueLoc."Page No.");
+        DocWordLoc.SETFILTER(Top,'>%1',DocValueLoc.Top);
+        DocWordLoc.SETFILTER(Left,'>%1',DocValueLoc.Left);
+
+        IF DocWordLoc.FINDFIRST THEN BEGIN
+          LineHeight := DocWordLoc.Bottom - DocWordLoc.Top;
+          IF LineHeight < 0 THEN BEGIN
+            LineHeight := 0;
+          END;
+          EXIT;
+        END;
+      UNTIL DocValueLoc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE HideMultiLineFieldsFromRecognition@1000000006(TemplateNoPar@1000000000 : Code[20];VAR TempSavedMultiLineFieldsVar@1000000001 : TEMPORARY Record 6085580);
+    VAR
+      TemplateFieldLoc@1000000003 : Record 6085580;
+    BEGIN
+      // We don't want DC to consider multiline fields within the regular line capturing.
+      // This would lead to two problems:
+      // - DC would try to capture values for multi line fields with the "normal" form of line recognition. This could severly interfere with the non-multiline fields and therefore leading to lines not being captured correctly
+      // - Required multiline fields would already be checked for values after the normal line recognition. This would of course always fail
+      // In order to avoid these problems without having to make code changes to the DC-Standard we "hide" the multiline fields here by changing the relevant table fields and restoring their values after the
+      // normal line recognition was exectued.
+      // Yes, that's not the most beautiful way to achive this, but it's the way with the least code customizations within DC objects ;-)
+      TemplateFieldLoc.SETRANGE("Template No.",TemplateNoPar);
+      TemplateFieldLoc.SETRANGE(Type,TemplateFieldLoc.Type::Line);
+      TemplateFieldLoc.SETRANGE("Multiline Field",TRUE);
+      IF NOT TemplateFieldLoc.FINDSET(FALSE,FALSE) THEN
+        EXIT;
+
+      REPEAT
+        TempSavedMultiLineFieldsVar := TemplateFieldLoc;
+        TempSavedMultiLineFieldsVar.INSERT(FALSE);
+      UNTIL TemplateFieldLoc.NEXT = 0;
+
+      TemplateFieldLoc.MODIFYALL("Search for Value",FALSE,FALSE);
+      TemplateFieldLoc.MODIFYALL(Required,FALSE,FALSE);
+    END;
+
+    LOCAL PROCEDURE RestoreMultiLineFields@1000000007(TemplateNoPar@1000000001 : Code[20];VAR TempSavedMultiLineFieldsVar@1000000000 : TEMPORARY Record 6085580);
+    VAR
+      TemplateFieldLoc@1000000003 : Record 6085580;
+    BEGIN
+      IF NOT TempSavedMultiLineFieldsVar.FINDSET(FALSE,FALSE) THEN
+        EXIT;
+
+      REPEAT
+        TemplateFieldLoc := TempSavedMultiLineFieldsVar;
+        TemplateFieldLoc.FIND('=');
+
+        IF (TemplateFieldLoc."Search for Value" <> TempSavedMultiLineFieldsVar."Search for Value") OR
+          (TemplateFieldLoc.Required <> TempSavedMultiLineFieldsVar.Required)
+        THEN BEGIN
+          TemplateFieldLoc."Search for Value" := TempSavedMultiLineFieldsVar."Search for Value";
+          TemplateFieldLoc.Required := TempSavedMultiLineFieldsVar.Required;
+          TemplateFieldLoc.MODIFY(FALSE);
+        END;
+      UNTIL TempSavedMultiLineFieldsVar.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE AssignAllAcrossPositionFieldValueByOtherPositions@1000000040(VAR TempDocLineVar@1000000001 : TEMPORARY Record 6085596;VAR MissingAcrossPositionFieldValueBufferVar@1000000000 : TEMPORARY Record 6085593;VAR RenumberingLinesIsNecessaryVar@1000000002 : Boolean);
+    BEGIN
+      IF NOT MissingAcrossPositionFieldValueBufferVar.FINDSET(FALSE,FALSE) THEN
+        EXIT;
+
+      TempDocLineVar.CLEARMARKS;
+      REPEAT
+        AssignSingleAcrossPositionFieldValueByOtherPositions(MissingAcrossPositionFieldValueBufferVar."Line No.",MissingAcrossPositionFieldValueBufferVar.Code,MissingAcrossPositionFieldValueBufferVar."Is Valid");
+
+        // Mark Temp Doc Line to look afterwards if all required fields are filled
+        TempDocLineVar.GET(CurrDCDoc."No.",MissingAcrossPositionFieldValueBufferVar."Line No.");
+        TempDocLineVar.MARK(TRUE);
+      UNTIL MissingAcrossPositionFieldValueBufferVar.NEXT = 0;
+
+      // Now check if all modified temp doc lines now have their required fields
+      TempDocLineVar.MARKEDONLY(TRUE);
+      TempDocLineVar.FINDSET(FALSE,FALSE);
+      REPEAT
+        RemoveLineIfInvalid(TempDocLineVar."Line No.",RenumberingLinesIsNecessaryVar);
+      UNTIL TempDocLineVar.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE AssignSingleAcrossPositionFieldValueByOtherPositions@1000000025(LineNoPar@1000000001 : Integer;TemplateFieldCodePar@1000000002 : Code[20];SearchUpwardsPar@1000000000 : Boolean);
+    VAR
+      DocumentValueLoc@1000000003 : Record 6085593;
+    BEGIN
+      IF (LineNoPar = 1) AND SearchUpwardsPar THEN
+        EXIT;
+
+      // Search within other positions for a fitting value
+      DocumentValueLoc.SETCURRENTKEY("Document No.","Is Value",Code,"Line No.");
+      DocumentValueLoc.SETRANGE("Document No.",CurrDCDoc."No.");
+      DocumentValueLoc.SETRANGE("Is Value",TRUE);
+      DocumentValueLoc.SETRANGE(Code,TemplateFieldCodePar);
+      DocumentValueLoc.SETRANGE("Is Valid",TRUE);
+
+      IF SearchUpwardsPar THEN BEGIN
+        DocumentValueLoc.SETRANGE("Line No.",1,LineNoPar - 1);
+        IF NOT DocumentValueLoc.FINDLAST THEN
+          EXIT;
+      END ELSE BEGIN
+        DocumentValueLoc.SETFILTER("Line No.",'>%1',LineNoPar);
+        IF NOT DocumentValueLoc.FINDFIRST THEN
+          EXIT;
+      END;
+
+      // Found fitting value, so assign a copy of it to the current line
+      DocumentValueLoc."Line No." := LineNoPar;
+      DocumentValueLoc."Updated By User" := FALSE;
+      DocumentValueLoc.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE StoreMissingAcrossPositionFieldValue@1000000029(LineNoPar@1000000001 : Integer;TemplateFieldCodePar@1000000002 : Code[20];SearchUpwardsPar@1000000003 : Boolean;VAR MissingAcrossPositionFieldValueBufferVar@1000000000 : TEMPORARY Record 6085593);
+    BEGIN
+      MissingAcrossPositionFieldValueBufferVar.INIT;
+      MissingAcrossPositionFieldValueBufferVar."Line No." := LineNoPar;
+      MissingAcrossPositionFieldValueBufferVar.Type := MissingAcrossPositionFieldValueBufferVar.Type::Line;
+      MissingAcrossPositionFieldValueBufferVar.Code := TemplateFieldCodePar;
+      // "Abuse" the field "Is Valid" to store whether to later search this field value before/after the current line
+      MissingAcrossPositionFieldValueBufferVar."Is Valid" := SearchUpwardsPar;
+      MissingAcrossPositionFieldValueBufferVar.INSERT(FALSE);
+    END;
+
+    LOCAL PROCEDURE BufferWordsForPage@1000000005(VAR Page@1000000002 : Record 6085591);
+    VAR
+      WordsLoc@1000000000 : Record 6085592;
+    BEGIN
+      WordsBuffer.RESET;
+      WordsBuffer.SETRANGE("Document No.",Page."Document No.");
+      WordsBuffer.SETRANGE("Page No.",Page."Page No.");
+      IF NOT WordsBuffer.ISEMPTY THEN
+        EXIT;
+
+      WordsLoc.SETRANGE("Document No.",Page."Document No.");
+      WordsLoc.SETRANGE("Page No.",Page."Page No.");
+      IF NOT WordsLoc.FINDSET(FALSE,FALSE) THEN
+        EXIT;
+
+      REPEAT
+        WordsBuffer := WordsLoc;
+        WordsBuffer.INSERT(FALSE);
+      UNTIL WordsLoc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetNextBottom@1000000010(VAR Page@1000000004 : Record 6085591;VAR Bottom@1000000003 : Integer;VAR Height@1000000002 : Integer;VAR MinLeft@1000000001 : Integer;VAR MaxRight@1000000000 : Integer) : Boolean;
+    BEGIN
+      // This function is based on the codeunit::"CDC Capture Engine", Function "GetNextBottom".
+      // We use our own function since we also need a "GetNextTop"-Function which doesn't exist in DC-Standard.
+      // As we need to buffer the words for GetNextTop in our own codeunit here it would be bad for performance if we would use the Codeunit "CDC Capture Engine"
+      // for it's function GetNextBottom as this would lead to buffering the words in both codeunits.
+      WordsBuffer.RESET;
+      WordsBuffer.SETCURRENTKEY("Document No.","Page No.",Bottom);
+      WordsBuffer.SETRANGE("Document No.",Page."Document No.");
+      WordsBuffer.SETRANGE("Page No.",Page."Page No.");
+      WordsBuffer.SETFILTER(Bottom,'>%1',Bottom);
+      WordsBuffer.SETFILTER(Left,'>=%1',MinLeft);
+      WordsBuffer.SETFILTER(Right,'<=%1',MaxRight);
+      IF WordsBuffer.FINDFIRST THEN BEGIN
+        Bottom := WordsBuffer.Bottom;
+        Height := ROUND(WordsBuffer.Bottom - WordsBuffer.Top,1);
+        EXIT(TRUE);
+      END ELSE BEGIN
+        Bottom := 99999;
+        EXIT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetNextTop@1000000011(VAR Page@1000000004 : Record 6085591;VAR Top@1000000003 : Integer;VAR Height@1000000002 : Integer;VAR MinLeft@1000000001 : Integer;VAR MaxRight@1000000000 : Integer) : Boolean;
+    BEGIN
+      WordsBuffer.RESET;
+      WordsBuffer.SETCURRENTKEY("Document No.","Page No.",Top,Left);
+      WordsBuffer.SETRANGE("Document No.",Page."Document No.");
+      WordsBuffer.SETRANGE("Page No.",Page."Page No.");
+      WordsBuffer.SETFILTER(Top,'<%1',Top);
+      WordsBuffer.SETFILTER(Left,'>=%1',MinLeft);
+      WordsBuffer.SETFILTER(Right,'<=%1',MaxRight);
+      IF WordsBuffer.FINDLAST THEN BEGIN
+        Top := WordsBuffer.Top;
+        Height := ROUND(WordsBuffer.Bottom - WordsBuffer.Top,1);
+        EXIT(TRUE);
+      END ELSE BEGIN
+        Top := -1;
+        EXIT(FALSE);
+      END;
+    END;
+
+    PROCEDURE IsLineFieldsValid@50002(Document@1000000001 : Record 6085590;LineNo@1000000002 : Integer) : Boolean;
+    VAR
+      Field@1000000000 : Record 6085580;
+      Value@161024012 : Record 6085593;
+      CDCCaptureManagement@50000 : Codeunit 6085576;
+    BEGIN
+      Field.SETRANGE("Template No.",Document."Template No.");
+      Field.SETRANGE(Type,Field.Type::Line);
+      IF Field.FIND('-') THEN
+        REPEAT
+          IF NOT CDCCaptureManagement.IsValidValue(Field,Document."No.",LineNo) THEN BEGIN
+            IF (Field."Data Type" = Field."Data Type"::Number) AND (NOT Field.Required) THEN BEGIN
+              IF Value.GET(Document."No.",TRUE,Field.Code,LineNo) THEN
+                IF CDCCaptureManagement.ParseNumber(Field,Value."Value (Text)",Value."Value (Decimal)") THEN
+                  EXIT(FALSE);
+            END ELSE
+              EXIT(FALSE);
+          END;
+        UNTIL Field.NEXT = 0;
+
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw                  MultiLine Recognition:
+                                           Object created
+    }
+    END.
+  }
+}
+

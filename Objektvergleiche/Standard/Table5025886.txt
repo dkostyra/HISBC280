@@ -1,0 +1,478 @@
+OBJECT Table 5025886 PSA Job Budget Line Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.07.19;
+    Time=12:00:00;
+    Version List=PSA14.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Template No.,PSP Template Line No.,No.;
+    OnInsert=VAR
+               SkillPSPLoc@5025850 : Record 5025900;
+               SkillBudLineLoc@5025851 : Record 5025900;
+             BEGIN
+               //start psa03.mr
+               SkillPSPLoc.SETRANGE("Job No.","Template No.");
+               SkillPSPLoc.SETRANGE("Job Budget Name",'');
+               SkillPSPLoc.SETRANGE("Version No.",'');
+               SkillPSPLoc.SETRANGE("PSP Line No.","PSP Template Line No.");
+               SkillPSPLoc.SETRANGE("Budget Line No.",0);
+               IF SkillPSPLoc.FINDSET(FALSE,FALSE) THEN
+                 REPEAT
+                   SkillBudLineLoc.INIT;
+                   SkillBudLineLoc := SkillPSPLoc;
+                   SkillBudLineLoc."Budget Line No." := "Line No.";
+                   IF SkillBudLineLoc.INSERT THEN;
+                 UNTIL SkillPSPLoc.NEXT = 0;
+               //stop psa03.mr
+
+               // Start psa007.dde
+               CheckWorkPackage;
+               // Stop psa007.dde
+             END;
+
+    OnDelete=VAR
+               SkillLoc@5025850 : Record 5025900;
+             BEGIN
+               //start psa03.mr
+               SkillLoc.SETRANGE("Job No.","Template No.");
+               SkillLoc.SETRANGE("Job Budget Name",'');
+               SkillLoc.SETRANGE("Version No.",'');
+               SkillLoc.SETRANGE("PSP Line No.","PSP Template Line No.");
+               SkillLoc.SETRANGE("Budget Line No.","Line No.");
+               IF NOT SkillLoc.ISEMPTY THEN
+                 SkillLoc.DELETEALL;
+               //stop psa03.mr
+             END;
+
+    CaptionML=[DEU=PSA Projektbudgetzeilen Vorlage;
+               ENU=PSA Job Budget Line Template];
+    LookupPageID=Page5025902;
+    DrillDownPageID=Page5025902;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Template No.        ;Code20        ;TableRelation="Job Template".Code;
+                                                   CaptionML=[DEU=Vorlagennr.;
+                                                              ENU=Template No.];
+                                                   Editable=No }
+    { 3   ;   ;PSP Template Line No.;Integer      ;CaptionML=[DEU=PSP Vorlagenzeilen Nr.;
+                                                              ENU=PSP Template Line No.];
+                                                   Editable=No }
+    { 4   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilen Nr.;
+                                                              ENU=Line No.] }
+    { 5   ;   ;Type                ;Option        ;OnValidate=BEGIN
+                                                                // Start psa007.dde
+                                                                CheckWorkPackage;
+                                                                // Stop psa007.dde
+                                                              END;
+
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto,Ressourcengruppe;
+                                                                    ENU=Resource,Item,Account (G/L),Group (Resource)];
+                                                   OptionString=Resource,Item,Account (G/L),Group (Resource) }
+    { 6   ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(Resource)) Resource
+                                                                 ELSE IF (Type=CONST(Item)) Item
+                                                                 ELSE IF (Type=CONST("Account (G/L)")) "G/L Account" WHERE (Direct in Purchase=CONST(Yes))
+                                                                 ELSE IF (Type=CONST("Group (Resource)")) "Resource Group";
+                                                   OnValidate=VAR
+                                                                psabudTempplateloc@5025850 : Record 5025886;
+                                                              BEGIN
+                                                                //start psa05.mr
+                                                                IF "No." = '' THEN BEGIN
+                                                                  psabudTempplateloc := Rec;
+                                                                  INIT;
+                                                                  Type := psabudTempplateloc.Type;
+                                                                  // START PSA010.stw
+                                                                  OnValidateNoOnCopyFromOldBudgetLineTemplate(Rec,psabudTempplateloc);
+                                                                  // STOP PSA010.stw
+                                                                  EXIT;
+                                                                END;
+                                                                //stop psa05.mr
+
+                                                                IF Type IN [Type::Resource,Type::"Group (Resource)"] THEN BEGIN
+                                                                  PSPLineTemplate.GET("Template No.","PSP Template Line No.");
+                                                                  VALIDATE("Work Type Code",PSPLineTemplate."Work Type Code");
+                                                                END;
+
+                                                                CASE Type OF
+                                                                  Type::Resource :
+                                                                    BEGIN
+                                                                      CheckResourceAndResourceGroup("Template No.","PSP Template Line No.","Line No.",Type,"No.");
+                                                                      Resource.GET("No.");
+                                                                      Resource.TESTFIELD(Blocked,FALSE);
+                                                                      Resource.TESTFIELD("Billing Resource",FALSE);
+                                                                      Description := Resource.Name;
+                                                                    END;
+                                                                  Type::Item :
+                                                                    BEGIN
+                                                                      Item.GET("No.");
+                                                                      Item.TESTFIELD(Blocked,FALSE);
+                                                                      Item.TESTFIELD("Blocked Job Budget",FALSE);
+                                                                      Description := Item.Description;
+                                                                      //start psa04.ms
+                                                                      // "Unit of Measure Code" := Item."Purch. Unit of Measure";
+                                                                      VALIDATE("Unit of Measure Code",Item."Purch. Unit of Measure");
+                                                                      VALIDATE("Invoicing Unit of Measure Code",Item."Sales Unit of Measure");
+                                                                      //stop psa04.ms
+                                                                    END;
+                                                                  Type::"Account (G/L)" :
+                                                                    BEGIN
+                                                                      GLAcc.GET("No.");
+                                                                      GLAcc.CheckGLAcc;
+                                                                      GLAcc.TESTFIELD("Direct Posting",TRUE);
+                                                                      Description := GLAcc.Name;
+                                                                    END;
+                                                                  Type::"Group (Resource)" :
+                                                                    BEGIN
+                                                                      CheckResourceAndResourceGroup("Template No.","PSP Template Line No.","Line No.",Type,"No.");
+                                                                      ResGr.GET("No.");
+                                                                      Description := ResGr.Name;
+                                                                    END;
+                                                                END;
+
+                                                                // Start psa007.dde
+                                                                CheckWorkPackage;
+                                                                // Stop psa007.dde
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 10  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 11  ;   ;Quantity            ;Decimal       ;OnValidate=BEGIN
+                                                                //start psa04.ms
+                                                                IF Quantity <> 0 THEN
+                                                                  TESTFIELD("No.");
+
+                                                                PSPLineTemplate.GET("Template No.","PSP Template Line No.");
+                                                                IF PSPLineTemplate."Invoicing Type" = PSPLineTemplate."Invoicing Type"::"without Calc." THEN
+                                                                  "Invoicing Quantity" := 0
+                                                                ELSE
+                                                                  "Invoicing Quantity" := CalcInvoicingQuantity(Quantity);
+                                                                VALIDATE("Invoicing Quantity");
+                                                                //stop psa04.ms
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 70  ;   ;Work Type Code      ;Code10        ;TableRelation="Work Type";
+                                                   OnValidate=BEGIN
+                                                                //start psa04.ms
+                                                                // IF (Type IN [Type::Resource,Type::"Group (Resource)"]) AND
+                                                                //  WorkType.GET("Work Type Code") AND (WorkType."Unit of Measure Code" <> '') THEN
+                                                                //  "Unit of Measure Code" := WorkType."Unit of Measure Code";
+                                                                IF (Type IN [Type::Resource,Type::"Group (Resource)"]) AND
+                                                                  WorkType.GET("Work Type Code")
+                                                                THEN BEGIN
+                                                                  VALIDATE("Unit of Measure Code",WorkType."Unit of Measure Code");
+                                                                  VALIDATE("Invoicing Unit of Measure Code",WorkType."Invoicing Unit of Measure Code");
+                                                                END;
+                                                                //stop psa04.ms
+                                                              END;
+
+                                                   CaptionML=[DEU=Arbeitstypencode;
+                                                              ENU=Work Type Code] }
+    { 71  ;   ;Unit of Measure Code;Code10        ;TableRelation=IF (Type=CONST(Item)) "Item Unit of Measure".Code WHERE (Item No.=FIELD(No.))
+                                                                 ELSE IF (Type=CONST(Resource)) "Resource Unit of Measure".Code WHERE (Resource No.=FIELD(No.))
+                                                                 ELSE "Unit of Measure";
+                                                   OnValidate=BEGIN
+                                                                //start psa04.ms
+                                                                // IF (Type IN [Type::Resource,Type::"Group (Resource)"]) AND
+                                                                //   WorkType.GET("Work Type Code") AND (WorkType."Unit of Measure Code" <> "Unit of Measure Code") THEN
+                                                                //   ERROR(C_PSA003);
+
+                                                                IF "Invoicing Unit of Measure Code" <> '' THEN
+                                                                  TESTFIELD("No.");
+
+                                                                IF (Type IN [Type::Resource,Type::"Group (Resource)"]) THEN BEGIN
+                                                                  IF "Work Type Code" <> '' THEN BEGIN
+                                                                    WorkType.GET("Work Type Code");
+                                                                    WorkType.TESTFIELD("Unit of Measure Code");
+                                                                    TESTFIELD("Unit of Measure Code",WorkType."Unit of Measure Code");
+                                                                  END ELSE BEGIN
+                                                                    IF Type = Type::Resource THEN BEGIN
+                                                                      Resource.GET("No.");
+                                                                      TESTFIELD("Unit of Measure Code",Resource."Base Unit of Measure");
+                                                                    END;
+                                                                    IF Type = Type::"Group (Resource)" THEN BEGIN
+                                                                      ResSetup.GET;
+                                                                      ResSetup.TESTFIELD("Resources Base Unit of Measure");
+                                                                      TESTFIELD("Unit of Measure Code",ResSetup."Resources Base Unit of Measure");
+                                                                    END;
+                                                                  END;
+                                                                END;
+                                                                //stop psa04.ms
+                                                              END;
+
+                                                   CaptionML=[DEU=Einheitencode;
+                                                              ENU=Unit of Measure Code] }
+    { 112 ;   ;Invoicing Quantity  ;Decimal       ;OnValidate=BEGIN
+                                                                //start psa04.ms
+                                                                IF "Invoicing Quantity" <> 0 THEN BEGIN
+                                                                  TESTFIELD("No.");
+                                                                  PSPLineTemplate.GET("Template No.","PSP Template Line No.");
+                                                                  IF PSPLineTemplate."Invoicing Type" = PSPLineTemplate."Invoicing Type"::"without Calc." THEN
+                                                                    ERROR(Text048);
+                                                                END;
+
+                                                                //stop psa04.ms
+                                                              END;
+
+                                                   CaptionML=[DEU=Abrechnungsmenge;
+                                                              ENU=Invoicing Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 115 ;   ;Invoicing Unit of Measure Code;Code10;
+                                                   TableRelation=IF (Type=CONST(Item)) "Item Unit of Measure".Code WHERE (Item No.=FIELD(No.))
+                                                                 ELSE IF (Type=CONST(Resource)) "Resource Unit of Measure".Code WHERE (Resource No.=FIELD(No.))
+                                                                 ELSE IF (Type=CONST("Group (Resource)")) "Resource Group Unit of Measure".Code WHERE (Resource Group No.=FIELD(No.))
+                                                                 ELSE "Unit of Measure";
+                                                   OnValidate=BEGIN
+                                                                //start psa04.ms
+                                                                IF "Invoicing Unit of Measure Code" <> '' THEN
+                                                                  TESTFIELD("No.");
+
+                                                                IF (Type IN [Type::Resource,Type::"Group (Resource)"]) THEN BEGIN
+                                                                  IF "Work Type Code" <> '' THEN BEGIN
+                                                                    WorkType.GET("Work Type Code");
+                                                                    WorkType.TESTFIELD("Invoicing Unit of Measure Code");
+                                                                    TESTFIELD("Invoicing Unit of Measure Code",WorkType."Invoicing Unit of Measure Code");
+                                                                  END ELSE BEGIN
+                                                                    IF Type = Type::Resource THEN BEGIN
+                                                                      Resource.GET("No.");
+                                                                      TESTFIELD("Unit of Measure Code",Resource."Base Unit of Measure");
+                                                                    END;
+                                                                    IF Type = Type::"Group (Resource)" THEN BEGIN
+                                                                      ResSetup.GET;
+                                                                      ResSetup.TESTFIELD("Resources Base Unit of Measure");
+                                                                      TESTFIELD("Invoicing Unit of Measure Code",ResSetup."Resources Base Unit of Measure");
+                                                                    END;
+                                                                  END;
+                                                                END;
+                                                                //stop psa04.ms
+                                                              END;
+
+                                                   CaptionML=[DEU=Abrechn. Einheitencode;
+                                                              ENU=Invoicing Unit of Measure Code] }
+  }
+  KEYS
+  {
+    {    ;Template No.,PSP Template Line No.,Line No.;
+                                                   Clustered=Yes }
+    {    ;Type,No.                                 }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text048@5025855 : TextConst 'DEU=In Budgetzeilen deren zugehîrige PSP-Zeile keine Abrechnung vorsieht\darf keine Abrechnungsmenge eingetragen werden.;ENU=No Invoice Quantity allowed in budget lines\without invoicing.';
+      C_PSA000@1119300000 : TextConst 'DEU=Ressourcengruppen kînnen nur einmal pro PSP-Zeile geplant werden, wenn "Ressourcen mehrfach verwenden" in der Projekteinrichtung deaktiviert ist.;ENU=Resouce Groups can only be planned once per PSP-Line, if value of field "Multiple use Resource in Budget" in "Job Setup" is deactivated.';
+      C_PSA001@1119300001 : TextConst 'DEU=Resoucen kînnen nur einmal pro PSP-Zeile geplant werden, wenn "Ressourcen mehrfach verwenden" in der Projekteinrichtung deaktiviert ist.;ENU=Resouces can only be planned once per PSP-Line, if value of field "Multiple use Resource in Budget" in "Job Setup" is deactivated.';
+      ResSetup@5025853 : Record 314;
+      Resource@1119300002 : Record 156;
+      Item@1119300003 : Record 27;
+      GLAcc@1119300004 : Record 15;
+      ResGr@1119300005 : Record 152;
+      C_PSA002@1119300006 : TextConst 'DEU=%1 %2 %3;ENU=%1 %2 %3';
+      PSPLineTemplate@5025850 : Record 5025878;
+      WorkType@5025851 : Record 200;
+      C_PSA045@5025852 : TextConst 'DEU=Die Budgetart %1 darf fÅr das Arbeitspaket %2 nicht verwendet werden.;ENU=You could not use the budget type %1 for the working package %2.';
+
+    LOCAL PROCEDURE CheckResourceAndResourceGroup@5025851(TemplateCodePar@1119300001 : Code[20];PSPTemplateActualLineNoPar@1119300002 : Integer;ActualBudgetLineNoPar@1119300006 : Integer;TypePar@1119300004 : 'Resource,Item,Account (G/L),Group (Resource)';CodePar@1119300003 : Code[20]);
+    VAR
+      pSAJobBudgetLineTemplateLoc@1119300000 : Record 5025886;
+      jobSetupLoc@1119300005 : Record 315;
+    BEGIN
+      //start psa02.mr
+      jobSetupLoc.GET;
+      IF jobSetupLoc."Multiple use Res. in Budget" THEN
+        EXIT;
+
+      CLEAR(pSAJobBudgetLineTemplateLoc);
+      WITH pSAJobBudgetLineTemplateLoc DO BEGIN
+        SETRANGE("Template No.",TemplateCodePar);
+        SETRANGE("PSP Template Line No.",PSPTemplateActualLineNoPar);
+        SETFILTER("Line No.",'<>%1',ActualBudgetLineNoPar);
+        SETRANGE(Type,TypePar);
+        SETRANGE("No.",CodePar);
+        IF FINDFIRST THEN BEGIN
+          IF TypePar = TypePar::"Group (Resource)" THEN BEGIN
+            ERROR(C_PSA000);
+          END;
+          IF TypePar = TypePar::Resource THEN BEGIN
+            ERROR(C_PSA001);
+          END;
+        END;
+      END;
+      //stop psa02.mr
+    END;
+
+    PROCEDURE Caption@5025852() : Text[150];
+    VAR
+      PSPLineTemplateLoc@1119300000 : Record 5025878;
+    BEGIN
+      //Caption Function for Form PSP Budgetline Template
+      CLEAR(PSPLineTemplateLoc);
+      PSPLineTemplateLoc.GET("Template No.","PSP Template Line No.");
+      EXIT(STRSUBSTNO(C_PSA002,PSPLineTemplateLoc."Template No.",PSPLineTemplateLoc.Description,PSPLineTemplateLoc."Line No."));
+    END;
+
+    LOCAL PROCEDURE CalcQtyperUOM@5025867(invoicingPar@5025850 : Boolean) : Decimal;
+    VAR
+      resUOMLoc@5025854 : Record 205;
+      itemUOMLoc@5025853 : Record 5404;
+      resGrUOMLoc@5025852 : Record 5025982;
+      uomCodeLoc@5025851 : Code[10];
+    BEGIN
+      // this function will calculate the qty. per UOM on base of Item or Resource, used in WorkPackage as Invoicing No.
+      // parameter InvoicingPar: TRUE:  calculation for Rec."Invoicing Unit of Measure Code"
+      //                     FALSE: calculation for Rec."Unit of Measure Code"
+
+      // start psa04.ms
+      IF invoicingPar THEN BEGIN
+        uomCodeLoc := "Invoicing Unit of Measure Code";
+      END ELSE BEGIN
+        uomCodeLoc := "Unit of Measure Code";
+      END;
+      IF uomCodeLoc = '' THEN
+        EXIT(1);
+
+      CASE Type OF
+        Type::Resource:
+          BEGIN
+            resUOMLoc.GET("No.",uomCodeLoc);
+            resUOMLoc.TESTFIELD("Qty. per Unit of Measure");
+            EXIT(resUOMLoc."Qty. per Unit of Measure");
+          END;
+        Type::Item:
+          BEGIN
+            itemUOMLoc.GET("No.",uomCodeLoc);
+            itemUOMLoc.TESTFIELD("Qty. per Unit of Measure");
+            EXIT(itemUOMLoc."Qty. per Unit of Measure");
+          END;
+        Type::"Group (Resource)":
+          BEGIN
+            resGrUOMLoc.GET("No.",uomCodeLoc);
+            resGrUOMLoc.TESTFIELD("Qty. per Unit of Measure");
+            EXIT(resGrUOMLoc."Qty. per Unit of Measure");
+          END;
+        ELSE BEGIN
+            EXIT(1);
+          END;
+      END;
+      // stop psa04.ms
+    END;
+
+    PROCEDURE CalcInvoicingQuantity@5025866(qtyPar@5025850 : Decimal) : Decimal;
+    BEGIN
+      // this function will calculate the Invoicing Qty on base of Item or Resource, used in WorkPackage as Invoicing No.
+      // if the Invoicing Type in Workpackage is G/L Account the cal. works directly on base of the UOM-Codes used in Rec
+
+      // start psa32.ms
+      IF ("Unit of Measure Code" = '') OR
+         ("Invoicing Unit of Measure Code" = '') OR
+         ("Unit of Measure Code" = "Invoicing Unit of Measure Code")
+      THEN
+        EXIT(qtyPar);
+
+      IF "No." = '' THEN
+        EXIT(qtyPar);
+
+      EXIT(
+        ROUND(
+          qtyPar *
+          CalcQtyperUOM(FALSE) / CalcQtyperUOM(TRUE),0.00001)); // TRUE: calc. "Invoicing UOM Code"; FALSE: calc. "UOM Code"
+      // stop psa32.ms
+    END;
+
+    LOCAL PROCEDURE CheckWorkPackage@5025850();
+    VAR
+      workPackageLoc@1140000 : Record 5026269;
+      PSAJobPSPLineTemplateLoc@5025850 : Record 5025878;
+    BEGIN
+      // Start psa007.dde
+      // START PSA011.stw
+      IF NOT PSAJobPSPLineTemplateLoc.GET("Template No.","PSP Template Line No.") THEN BEGIN
+      // STOP PSA011.stw
+        EXIT;
+      END;
+
+      IF PSAJobPSPLineTemplateLoc.Type <> PSAJobPSPLineTemplateLoc.Type::"Work Package" THEN BEGIN
+        EXIT;
+      END;
+
+      IF NOT workPackageLoc.GET(PSAJobPSPLineTemplateLoc."No.") THEN BEGIN
+        EXIT;
+      END;
+      CASE Type OF
+        Type::Resource,Type::"Group (Resource)":
+          BEGIN
+            IF NOT workPackageLoc."Budget Type Resource" THEN BEGIN
+              ERROR(C_PSA045,Type,PSAJobPSPLineTemplateLoc."No.");
+            END;
+          END;
+        Type::Item:
+          BEGIN
+            IF NOT workPackageLoc."Budget Type Item" THEN BEGIN
+              ERROR(C_PSA045,Type,PSAJobPSPLineTemplateLoc."No.");
+            END;
+          END;
+        Type::"Account (G/L)":
+          BEGIN
+            IF NOT workPackageLoc."Budget Type G/L Account" THEN BEGIN
+              ERROR(C_PSA045,Type,PSAJobPSPLineTemplateLoc."No.");
+            END;
+          END;
+      END;
+      // Stop psa007.dde
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateNoOnCopyFromOldBudgetLineTemplate@1000000000(VAR PSAJobBudgetLineTemplateVar@1000 : Record 5025886;VAR OldPSAJobBudgetLineTemplateVar@1001 : Record 5025886);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      awi  Anita Wiederkehr
+      dde  Daniel Detzel
+      mr   Michael Romano
+      ms
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2009-02-10  AWI  3180         Create new Table for Budget Template
+      01  2010-07-14  MR   3286         New fields "Unit of Measure Code", "Work Type Code"
+      02  2011-07-22  mr                CheckResourceAndResourceGroup changed
+      03  2012-01-05  mr   3394         Skills
+      04  2012-02-15  ms   2            new fields:
+                                        112: "Invoicing Quantity"
+                                        115: "Invoicing Unit of Measure Code"
+      05  2013-11-19  mr                Init Record if No. is validated to BLANK
+      06  2013-12-17  stw               Bugfix German Caption
+      007 2015-08-28  dde  72           New function "CheckWorkPackage"
+      008 2015-11-04  stw  QA           ID of CheckWorkPackage to PSA Range
+      009 2017-09-05  dm   1694         OMA Tool suggestions applied
+      010 2018-04-26  stw  1851         New Publisher
+      011 2018-09-10  stw  BF           Fix CheckWorkPackage (wrong line no.)
+      012 2019-06-14  dm   2238         Increased field length for fields:
+                                        - Description: Text50 -> Text100
+    }
+    END.
+  }
+}
+

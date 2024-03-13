@@ -1,0 +1,191 @@
+OBJECT Codeunit 50028 Order Conf. - Conv. Cal.Week
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.03.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=6085593;
+    OnRun=VAR
+            Field@50000 : Record 6085580;
+          BEGIN
+            IF NOT Rec."Is Value" THEN
+              EXIT;
+            IF Rec."Value (Text)" = '' THEN
+              EXIT;
+            IF NOT Field.GET(Rec."Template No.",Rec.Type,Rec.Code) THEN
+              EXIT;
+            IF (Field."Data Type" <> Field."Data Type"::Date) OR (Field."Calendar Week Conversion" = Field."Calendar Week Conversion"::" ") THEN
+              EXIT;
+
+            ConvertCalenderWeek(Rec,Field);
+
+            Rec."Is Valid" := Rec."Value (Date)" <> 0D;
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE ConvertCalenderWeek@1105100010(VAR DocumentValueVar@1105100000 : Record 6085593;FieldPar@50008 : Record 6085580);
+    VAR
+      TempNumberBuffer@50000 : TEMPORARY Record 283;
+      SearchTextLoc@50002 : Text;
+      CounterLoc@50003 : Integer;
+      CurrNoStringLoc@50004 : Text;
+      CurrNoIntegerLoc@50005 : Integer;
+      YearTwoDigitsLoc@50006 : Integer;
+      YearFourDigitsLoc@50010 : Integer;
+      AssumedCalendarWeekLoc@50001 : Integer;
+      AssumedYearLoc@50007 : Integer;
+      CalculatedDateLoc@50009 : Date;
+    BEGIN
+      // First: Clean up search text
+      SearchTextLoc := DocumentValueVar."Value (Text)";
+      SearchTextLoc := DELCHR(SearchTextLoc); // Remove white spaces
+      SearchTextLoc += 'A'; // Add sentinel to make the following part easier
+
+      // Second: Try get all numbers contained within the text.
+      FOR CounterLoc := 1 TO STRLEN(SearchTextLoc) DO BEGIN
+        IF SearchTextLoc[CounterLoc] IN ['0','1'..'9'] THEN BEGIN
+          CurrNoStringLoc += FORMAT(SearchTextLoc[CounterLoc]);
+        END ELSE BEGIN
+          IF CurrNoStringLoc <> '' THEN BEGIN
+            IF EVALUATE(CurrNoIntegerLoc,CurrNoStringLoc) THEN BEGIN
+              TempNumberBuffer."Old Line Number" += 1;
+              TempNumberBuffer."New Line Number" := CurrNoIntegerLoc;
+              IF TempNumberBuffer.INSERT(FALSE) THEN;
+            END;
+          END;
+          CurrNoStringLoc := '';
+        END;
+      END;
+
+      // Third: Assign numbers found to week
+      TempNumberBuffer.SETASCENDING("Old Line Number",FieldPar."Calendar Week Specification" = FieldPar."Calendar Week Specification"::"First CW then Year");
+
+      IF NOT TempNumberBuffer.FINDSET(FALSE,FALSE) THEN
+        EXIT;
+
+      REPEAT
+        // if values are between 1 and 53 they are valid calendar weeks
+        IF TempNumberBuffer."New Line Number" IN [1..53] THEN BEGIN
+          AssumedCalendarWeekLoc := TempNumberBuffer."New Line Number";
+          TempNumberBuffer.DELETE(FALSE);
+        END;
+      UNTIL (TempNumberBuffer.NEXT = 0) OR (AssumedCalendarWeekLoc <> 0);
+
+      IF AssumedCalendarWeekLoc = 0 THEN
+        EXIT;
+
+      // Third: Assign numbers found to year
+      YearFourDigitsLoc := DATE2DMY(WORKDATE,3);
+      YearTwoDigitsLoc := YearFourDigitsLoc MOD 100;
+
+      TempNumberBuffer.SETASCENDING("Old Line Number",FieldPar."Calendar Week Specification" = FieldPar."Calendar Week Specification"::"First Year then CW");
+      IF TempNumberBuffer.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          // if values are between last and next year, they are valid years
+          CASE TempNumberBuffer."New Line Number" OF
+            YearFourDigitsLoc - 1 .. YearFourDigitsLoc + 1:
+              BEGIN
+                AssumedYearLoc := TempNumberBuffer."New Line Number";
+              END;
+            YearTwoDigitsLoc - 1 .. YearTwoDigitsLoc + 1:
+              BEGIN
+                AssumedYearLoc := TempNumberBuffer."New Line Number" + ((YearFourDigitsLoc DIV 100) * 100);
+              END;
+          END;
+        UNTIL (TempNumberBuffer.NEXT = 0) OR (AssumedYearLoc <> 0);
+      END;
+
+      // Fourth: Fill year if not already assigned
+      IF AssumedYearLoc = 0 THEN BEGIN
+        CalculatedDateLoc := CalcDateByWeekAndYear(FieldPar,AssumedCalendarWeekLoc,YearFourDigitsLoc,TRUE);
+        IF CalculatedDateLoc < WORKDATE THEN BEGIN // If the calendar week within the current year has already passed, we assume the year to be the next one
+          AssumedYearLoc := YearFourDigitsLoc + 1;
+        END ELSE BEGIN
+          AssumedYearLoc := YearFourDigitsLoc;
+        END;
+      END;
+
+      // Fifth: Calc Date
+      DocumentValueVar."Value (Date)" := CalcDateByWeekAndYear(FieldPar,AssumedCalendarWeekLoc,AssumedYearLoc,FALSE);
+    END;
+
+    LOCAL PROCEDURE CalcDateByWeekAndYear@50002(FieldPar@50003 : Record 6085580;WeekPar@50000 : Integer;YearPar@50001 : Integer;EnforceGetLastDayOfWeekPar@50002 : Boolean) : Date;
+    VAR
+      DateLoc@50004 : Record 2000000007;
+    BEGIN
+      IF (WeekPar = 0) OR (YearPar = 0) THEN
+        EXIT(0D);
+
+      // Get Week
+      DateLoc.SETRANGE("Period Type",DateLoc."Period Type"::Week);
+      DateLoc.SETRANGE("Period No.",WeekPar);
+      DateLoc.SETFILTER("Period Start",'<=%1',DMY2DATE(31,12,YearPar));
+      DateLoc.FINDLAST;
+
+      IF EnforceGetLastDayOfWeekPar THEN
+        EXIT(NORMALDATE(DateLoc."Period End"));
+
+      CASE FieldPar."Calendar Week Conversion" OF
+        FieldPar."Calendar Week Conversion"::"First Weekday":
+          EXIT(DateLoc."Period Start");
+        FieldPar."Calendar Week Conversion"::"Last Weekday":
+          EXIT(NORMALDATE(DateLoc."Period End"));
+        FieldPar."Calendar Week Conversion"::"First Workday":
+          EXIT(GetFirstWorkingDay(DateLoc."Period Start",TRUE));
+        FieldPar."Calendar Week Conversion"::"Last Workday":
+          EXIT(GetFirstWorkingDay(NORMALDATE(DateLoc."Period End"),FALSE));
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFirstWorkingDay@50010(StartDatePar@50000 : Date;DirectionForwardPar@50001 : Boolean) : Date;
+    VAR
+      CompanyInfoLoc@50006 : Record 79;
+      CalChangeLoc@50004 : Record 7602;
+      CalendarManagementLoc@50003 : Codeunit 7600;
+      CalendarCustomizedLoc@50002 : Boolean;
+      CalendarCodeLoc@50005 : Code[20];
+      DescriptionLoc@50007 : Text[50];
+    BEGIN
+      IF StartDatePar = 0D THEN
+        EXIT(0D);
+
+      CompanyInfoLoc.GET;
+      CalendarCustomizedLoc := CalendarManagementLoc.CustomizedChangesExist(CalChangeLoc."Source Type"::Company,'','',CompanyInfoLoc."Base Calendar Code");
+
+      WHILE(TRUE) DO BEGIN
+        IF CalendarCustomizedLoc THEN BEGIN
+          IF NOT CalendarManagementLoc.CheckCustomizedDateStatus(CalChangeLoc."Source Type"::Company,'','',CompanyInfoLoc."Base Calendar Code",StartDatePar,DescriptionLoc) THEN
+            EXIT(StartDatePar);
+        END ELSE BEGIN
+          IF NOT CalendarManagementLoc.CheckDateStatus(CompanyInfoLoc."Base Calendar Code",StartDatePar,DescriptionLoc) THEN
+            EXIT(StartDatePar);
+        END;
+
+        IF DirectionForwardPar THEN BEGIN
+          StartDatePar := CALCDATE('<+1D>',StartDatePar);
+        END ELSE BEGIN
+          StartDatePar := CALCDATE('<-1D>',StartDatePar);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2022-02-25  PSC   HOER46-5    Object created
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,564 @@
+OBJECT Page 5056726 EmployeePropertyGenerator/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.19;
+    Time=17:28:58;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Personal Eigenschaften Generator;
+               ENU=Employee Property Generator];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5056260;
+    PageType=Card;
+    UsageCategory=Administration;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000000;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      ActionContainerType=ActionItems }
+      { 2       ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 3       ;2   ;Action    ;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=Start;
+                                 ENU=Start];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF GcPassword <> 'MAMBA' THEN BEGIN
+                                   MESSAGE(TgText003);
+                                   EXIT;
+                                 END;
+                                 IF GcPropertyNo = '' THEN BEGIN
+                                   MESSAGE(TgText004);
+                                   EXIT;
+                                 END;
+                                 IF GiPropertyLineNo = 0 THEN BEGIN
+                                   MESSAGE(TgText005);
+                                   EXIT;
+                                 END;
+                                 IF GoFunction = 0 THEN BEGIN
+                                   MESSAGE(TgText006);
+                                   EXIT;
+                                 END;
+                                 IF NOT GrProperty.GET(GcPropertyNo,GiPropertyLineNo) THEN BEGIN
+                                   MESSAGE(TgText007);
+                                   EXIT;
+                                 END;
+                                 IF NOT CONFIRM(TgText001,FALSE) THEN BEGIN
+                                   EXIT;
+                                 END;
+                                 EmployeePropertyGenerate;
+                                 MESSAGE(TgText002);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000004;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1000000010;2;Field  ;
+                Name=Password;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Passwort;
+                           ENU=Password];
+                ApplicationArea=#All;
+                SourceExpr=GcPassword;
+                ImplicitType=Code20 }
+
+    { 1000000009;2;Field  ;
+                Name=GcDimensionCode;
+                CaptionML=[DEU=Dimension Code;
+                           ENU=Dimension Code];
+                ApplicationArea=#All;
+                SourceExpr=GcDimensionCode;
+                TableRelation=DimensionCode/TM.No.;
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           GrDimCode.RESET;
+                           CLEAR(GfDimCodeList);
+                           GfDimCodeList.SETTABLEVIEW(GrDimCode);
+                           GfDimCodeList.LOOKUPMODE(TRUE);
+                           IF GfDimCodeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimCodeList.GETRECORD(GrDimCode);
+                             GcDimensionCode := GrDimCode."No.";
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000008;2;Field  ;
+                Name=GcDimensionValue;
+                CaptionML=[DEU=Dimension Wert;
+                           ENU=Dimension Value];
+                ApplicationArea=#All;
+                SourceExpr=GcDimensionValue;
+                OnLookup=BEGIN
+                           GrDimValue.RESET;
+                           IF GcDimensionCode <> '' THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionCode,GcDimensionCode);
+                           END;
+                           IF NOT GrSetupTM.LookupInclDimensionBlocked THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionBlocked,FALSE);
+                           END;
+                           CLEAR(GfDimValueList);
+                           GfDimValueList.SETTABLEVIEW(GrDimValue);
+                           GfDimValueList.LOOKUPMODE(TRUE);
+                           IF GfDimValueList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimValueList.GETRECORD(GrDimValue);
+                             GcDimensionCode := GrDimValue.DimensionCode;
+                             GcDimensionValue := GrDimValue.DimensionValue;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000007;2;Field  ;
+                Name=GtFilterEmployee;
+                CaptionML=[DEU=Personalfilter;
+                           ENU=Employee Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterEmployee;
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 GtFilterEmployee := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               IF LcEmplNo <> '' THEN BEGIN
+                                 GtFilterEmployee := LcEmplNo;
+                               END;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Text30 }
+
+    { 1000000006;2;Field  ;
+                Name=GbProcStatus;
+                CaptionML=[DEU=Verarbeitungsstatus;
+                           ENU=Processing Status];
+                ApplicationArea=#All;
+                SourceExpr=GoProcStatus;
+                ImplicitType=Option }
+
+    { 1000000005;2;Field  ;
+                Name=GbInclAllModDea;
+                CaptionML=[DEU=inkl. inaktive Mitarbeiter;
+                           ENU=Incl. Inactive Employees];
+                ApplicationArea=#All;
+                SourceExpr=GbInclAllModDea;
+                ImplicitType=Boolean }
+
+    { 1000000004;2;Field  ;
+                Name=GcPropertyNo;
+                CaptionML=[DEU=Eigenschaft Nr.;
+                           ENU=Property No.];
+                ApplicationArea=#All;
+                SourceExpr=GcPropertyNo;
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,0,0,'GcPropertyNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             GcPropertyNo := GrProperty."No.";
+                             GiPropertyLineNo := GrProperty."Line No.";
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000003;2;Field  ;
+                Name=GiPropertyLineNo;
+                CaptionML=[DEU=Eigenschaft Zeile Nr.;
+                           ENU=Property Line No.];
+                ApplicationArea=#All;
+                SourceExpr=GiPropertyLineNo;
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,0,0,'GcPropertyNo',GcPropertyNo,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             GcPropertyNo := GrProperty."No.";
+                             GiPropertyLineNo := GrProperty."Line No.";
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1000000001;2;Field  ;
+                Name=GdFrDate;
+                CaptionML=[DEU=Von Datum;
+                           ENU=From Date];
+                ApplicationArea=#All;
+                SourceExpr=GdFrDate;
+                ImplicitType=Date }
+
+    { 1000000002;2;Field  ;
+                Name=GdToDate;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=To Date];
+                ApplicationArea=#All;
+                SourceExpr=GdToDate;
+                ImplicitType=Date }
+
+    { 1000000000;2;Field  ;
+                Name=GoFunction;
+                CaptionML=[DEU=Funktion;
+                           ENU=Function];
+                OptionCaptionML=[DEU=" ,EinfÅgen,Lîschen";
+                                 ENU=" ,Insert,Delete"];
+                ApplicationArea=#All;
+                SourceExpr=GoFunction;
+                ImplicitType=Option }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList2@1113500006 : Page 5056291;
+      GfDimCodeList@1113500002 : Page 5056394;
+      GfDimValueList@1113500001 : Page 5056250;
+      GfPropertyList@1113500019 : Page 5056361;
+      TgField001@1113500007 : TextConst 'DEU=Personalnummer ##############1#\;ENU=Employee No. ##############1#\';
+      TgField002@1113500008 : TextConst 'DEU=Name           ##############2#\;ENU=Name           ##############2#\';
+      TgField003@1113500009 : TextConst 'DEU=Datum          ##############3#\;ENU=Date          ##############3#\';
+      GuStdServices@1113500000 : Codeunit 5056250;
+      GuApplServices@1113500025 : Codeunit 5056255;
+      GrInteger@1113500017 : Record 2000000026;
+      GrEmployee@1113500010 : Record 5056260;
+      GrEmployee1@1113500012 : Record 5056260;
+      GvEmployee@1113500011 : TEMPORARY Record 5056260;
+      GrSetupTM@1113500013 : Record 5056275;
+      GrDimCode@1113500004 : Record 5056270;
+      GrDimValue@1113500003 : Record 5056315;
+      GrProperty@1113500018 : Record 5056400;
+      GrEmplControl@1113500035 : Record 5056317;
+      GrEmplControlAdditive@1113500014 : Record 5056276;
+      GoPermissionType@1000000004 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000003 : Boolean;
+      GwWindowGenerate@1113500022 : Dialog;
+      GcPassword@1113500023 : Code[20];
+      GcDimensionCode@1113500027 : Code[20];
+      GcDimensionValue@1113500026 : Code[20];
+      GtFilterEmployee@1113500016 : Text[30];
+      GbInclAllModDea@1113500029 : Boolean;
+      GcPropertyNo@1113500015 : Code[20];
+      TgText001@1113500050 : TextConst 'DEU=Wollen Sie das Programm starten?;ENU=Do you want to start the program?';
+      GiPropertyLineNo@1113500020 : Integer;
+      GoFunction@1113500005 : ' ,EinfÅgen,Lîschen';
+      TgText002@1113500021 : TextConst 'DEU=Beendet;ENU=Completed';
+      TgText003@1113500024 : TextConst 'DEU=Falsches Passwort - So nicht!;ENU=Wrong Password - No you do not!';
+      TgText004@1113500030 : TextConst 'DEU=Eigenschaft fehlt - Pass blo· auf!;ENU=Property No. missing';
+      TgText005@1113500033 : TextConst 'DEU=Zeilennummer fehlt - jetzt reicht''s aber langsam!;ENU=Line No. missing';
+      TgText006@1113500032 : TextConst 'DEU=Keine Funktion? - Du Loser!;ENU=Function missing';
+      TgText007@1113500034 : TextConst 'DEU=Der Datensatz ist in der Property-Tabelle gar nicht drin - soll das ein Witz sein, Private Paula?;ENU=No record existing in Property-Table';
+      TgError001@1113500028 : TextConst 'DEU=Keine DatensÑtze vorhanden;ENU=No Records existing';
+      GdFrDate@1000000002 : Date;
+      GdToDate@1000000001 : Date;
+      GoProcStatus@1000000000 : ' ,Mitarbeiter,Kunde,externer Mitarbeiter,Leiharbeiter,Bewerber,Bewerber archiviert,Favoriten,Systeminfo,Kontaktperson,Dienstleister,Praktikant,Auszubildender,Student,Individual';
+      TgError999@1000000005 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE EmployeePropertyGenerate@5();
+    VAR
+      LbLoop@1113500014 : Boolean;
+      LiLineNumber@1113500000 : Integer;
+    BEGIN
+      GwWindowGenerate.OPEN(TgField001 + TgField002);
+
+      Rec.RESET;
+      IF GtFilterEmployee <> '' THEN BEGIN
+        Rec.SETFILTER(Rec."No.",GtFilterEmployee);
+      END;
+      IF NOT GbInclAllModDea THEN BEGIN
+        Rec.SETRANGE(Rec."All Modules Inactive",FALSE);
+      END;
+      IF NOT Rec.FIND('-') THEN BEGIN
+        ERROR(TgError001);
+      END ELSE BEGIN
+        REPEAT
+          GwWindowGenerate.UPDATE(1,Rec."No.");
+          GwWindowGenerate.UPDATE(2,Rec.Name);
+          LbLoop := FALSE;
+          IF GcDimensionCode <> '' THEN BEGIN
+            IF NOT GuApplServices.FindCurrentDimension(Rec."No.",GcDimensionCode,GcDimensionValue) THEN BEGIN
+              LbLoop := TRUE;
+            END;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            IF GoFunction = GoFunction::EinfÅgen THEN BEGIN
+              IF (GrProperty.PropertyType = GrProperty.PropertyType::Qualification) OR
+                 (GrProperty.PropertyType = GrProperty.PropertyType::"Special Skill/Project") OR
+                 (GrProperty.PropertyType = GrProperty.PropertyType::"Working Program") OR
+                 (GrProperty.PropertyType = GrProperty.PropertyType::Interview) THEN BEGIN
+                GrEmplControlAdditive.RESET;
+                GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."No.");
+                GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GcPropertyNo);
+                GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GiPropertyLineNo);
+                IF NOT GrEmplControlAdditive.FIND('-') THEN BEGIN
+                  LiLineNumber := 1;
+                  GrEmplControlAdditive.RESET;
+                  GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."No.");
+                  IF GrEmplControlAdditive.FINDLAST THEN BEGIN
+                    LiLineNumber := GrEmplControlAdditive."Line No." + 1;
+                  END;
+                  GrEmplControlAdditive.RESET;
+                  GrEmplControlAdditive.INIT;
+                  GrEmplControlAdditive."Employee No." := Rec."No.";
+                  GrEmplControlAdditive."Line No." := LiLineNumber;
+                  GrEmplControlAdditive.INSERT;
+                  GrEmplControlAdditive.ProcessingType := GrEmplControlAdditive.ProcessingType::"Employee Property";
+                  GrEmplControlAdditive.PropertyType := GrProperty.PropertyType;
+                  GrEmplControlAdditive.PropertyNo := GcPropertyNo;
+                  GrEmplControlAdditive.PropertyLineNo := GiPropertyLineNo;
+                  GrEmplControlAdditive.MODIFY(TRUE);
+                END;
+              END;
+              GrEmplControl.RESET;
+              GrEmplControl.SETRANGE(GrEmplControl."Employee No.",Rec."No.");
+              GrEmplControl.SETRANGE(GrEmplControl.PropertyNo,GcPropertyNo);
+              GrEmplControl.SETRANGE(GrEmplControl.PropertyLineNo,GiPropertyLineNo);
+              IF NOT GrEmplControl.FIND('-') THEN BEGIN
+                LiLineNumber := 1;
+                GrEmplControl.RESET;
+                GrEmplControl.SETRANGE(GrEmplControl."Employee No.",Rec."No.");
+                IF GrEmplControl.FINDLAST THEN BEGIN
+                  LiLineNumber := GrEmplControl."Line No." + 1;
+                END;
+                GrEmplControl.RESET;
+                GrEmplControl.INIT;
+                GrEmplControl."Employee No." := Rec."No.";
+                GrEmplControl."Line No." := LiLineNumber;
+                GrEmplControl.INSERT;
+                GrEmplControl.ProcessingType := GrEmplControl.ProcessingType::"Employee Property";
+                GrEmplControl.PropertyType := GrProperty.PropertyType;
+                GrEmplControl.PropertyNo := GcPropertyNo;
+                GrEmplControl.PropertyLineNo := GiPropertyLineNo;
+                GrEmplControl.MODIFY(TRUE);
+              END;
+            END;
+            IF GoFunction = GoFunction::Lîschen THEN BEGIN
+              IF (GrProperty.PropertyType = GrProperty.PropertyType::Qualification) OR
+                 (GrProperty.PropertyType = GrProperty.PropertyType::"Special Skill/Project") OR
+                 (GrProperty.PropertyType = GrProperty.PropertyType::"Working Program") OR
+                 (GrProperty.PropertyType = GrProperty.PropertyType::Interview) THEN BEGIN
+                GrEmplControlAdditive.RESET;
+                GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",Rec."No.");
+                GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GcPropertyNo);
+                GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GiPropertyLineNo);
+                IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                  GrEmplControlAdditive.DELETEALL;
+                END;
+              END;
+              GrEmplControl.RESET;
+              GrEmplControl.SETRANGE(GrEmplControl."Employee No.",Rec."No.");
+              GrEmplControl.SETRANGE(GrEmplControl.PropertyNo,GcPropertyNo);
+              GrEmplControl.SETRANGE(GrEmplControl.PropertyLineNo,GiPropertyLineNo);
+              IF GrEmplControl.FIND('-') THEN BEGIN
+                GrEmplControl.DELETEALL;
+              END;
+            END;
+          END;
+        UNTIL Rec.NEXT = 0;
+      END;
+
+      GwWindowGenerate.CLOSE();
+    END;
+
+    PROCEDURE ValidateEmplControlAdditive@1113500010();
+    VAR
+      LoRelatedInformation@1113500002 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      LiLineNumber@1113500000 : Integer;
+    BEGIN
+      //ValidateEmplControlAdditive
+      LoRelatedInformation := GrEmplControlAdditive.PropertyType;
+
+      GrProperty.RESET;
+      GrProperty.SETRANGE(GrProperty."No.",GrEmplControlAdditive.PropertyNo);
+      GrProperty.SETRANGE(GrProperty."Line No.",GrEmplControlAdditive.PropertyLineNo);
+      IF GrProperty.FIND('-') THEN BEGIN
+        CASE LoRelatedInformation OF
+          LoRelatedInformation::Qualification:
+            BEGIN
+              GrEmplControlAdditive.QualiType := GrProperty.QualiType;
+              GrEmplControlAdditive.QualiInstituteNo := GrProperty.QualiInstituteNo;
+              GrEmplControlAdditive.QualiInstituteLineNo := GrProperty.QualiInstituteLineNo;
+              GrEmplControlAdditive.QualiStatus := GrProperty.QualiStatus;
+              GrEmplControlAdditive.QualiPriority := GrProperty.QualiPriority;
+              GrEmplControlAdditive.QualiCostsAttendant := GrProperty.QualiCostsAttendant;
+              GrEmplControlAdditive.QualiRequiredCompGroupNo := GrProperty.QualiRequiredCompGroupNo;
+              GrEmplControlAdditive.QualiAttainCompGroupNo := GrProperty.QualiAttainCompGroupNo;
+              GrEmplControlAdditive.QualiLocationNo := GrProperty.QualiLocationNo;
+              GrEmplControlAdditive.QualiLocationLineNo := GrProperty.QualiLocationLineNo;
+            END;
+          LoRelatedInformation::"Working Program":
+            BEGIN
+              GrEmplControlAdditive.WorkingProgSupervisorNo := GrProperty.WorkingProgSupervisorNo;
+              GrEmplControlAdditive.WorkingProgStandInNo := GrProperty.WorkingProgStandInNo;
+              GrEmplControlAdditive.WorkingProgPropGroupNo := GrProperty.WorkingProgPropGroupNo;
+              GrEmplControlAdditive.WorkingProgReqCompGroupNo := GrProperty.WorkingProgReqCompGroupNo;
+              GrEmplControlAdditive.WorkingProgAttCompGroupNo := GrProperty.WorkingProgAttCompGroupNo;
+            END;
+        END;
+        GrEmplControlAdditive.DimensionCode := GrProperty.PropertyDimensionCode;
+        GrEmplControlAdditive.DimensionValue := GrProperty.PropertyDimensionValue;
+        GrEmplControlAdditive.DimensionFromDate := GrProperty.PropertyDimensionFromDate;
+        GrEmplControlAdditive.DimensionToDate := GrProperty.PropertyDimensionToDate;
+        GrEmplControlAdditive.MODIFY(TRUE);
+      END;
+    END;
+
+    PROCEDURE ValidateEmplControl@1000000000();
+    VAR
+      LoRelatedInformation@1113500002 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      LiLineNumber@1113500000 : Integer;
+    BEGIN
+      //ValidateEmplControl
+      LoRelatedInformation := GrEmplControl.PropertyType;;
+
+      GrProperty.RESET;
+      GrProperty.SETRANGE(GrProperty."No.",GrEmplControl.PropertyNo);
+      GrProperty.SETRANGE(GrProperty."Line No.",GrEmplControl.PropertyLineNo);
+      IF GrProperty.FIND('-') THEN BEGIN
+        CASE LoRelatedInformation OF
+          LoRelatedInformation::Job:
+            BEGIN
+              GrEmplControl.OutputOfficialDocuments := GrProperty.OutputOfficialDocuments;
+            END;
+          LoRelatedInformation::Position:
+            BEGIN
+              GrEmplControl.PositionLeading := GrProperty.PositionLeading;
+              GrEmplControl.OutputOfficialDocuments := GrProperty.OutputOfficialDocuments;
+            END;
+          LoRelatedInformation::"Function":
+            BEGIN
+              GrEmplControl.OutputOfficialDocuments := GrProperty.OutputOfficialDocuments;
+            END;
+          LoRelatedInformation::Title:
+            BEGIN
+              GrEmplControl.OutputOfficialDocuments := GrProperty.OutputOfficialDocuments;
+            END;
+          LoRelatedInformation::"General Info":
+            BEGIN
+              GrEmplControl.OutputOfficialDocuments := GrProperty.OutputOfficialDocuments;
+            END;
+          LoRelatedInformation::Contract:
+            BEGIN
+              GrEmplControl.ContractWorkTimeFactorPercent := GrProperty.ContractWorkTimeFactorPercent;
+              GrEmplControl.ContractType := GrProperty.ContractType;
+            END;
+        END;
+        GrEmplControl.DimensionCode := GrProperty.PropertyDimensionCode;
+        GrEmplControl.DimensionValue := GrProperty.PropertyDimensionValue;
+        GrEmplControl.DimensionFromDate := GrProperty.PropertyDimensionFromDate;
+        GrEmplControl.DimensionToDate := GrProperty.PropertyDimensionToDate;
+        GrEmplControl.MODIFY(TRUE);
+      END;
+    END;
+
+    PROCEDURE Def@1000000012(PcNo@1000000000 : Code[10];PiLineNo@1000000001 : Integer;PdFrDate@1000000003 : Date;PdToDate@1000000004 : Date);
+    BEGIN
+      GcPropertyNo := PcNo;
+      GiPropertyLineNo := PiLineNo;
+      GdFrDate := PdFrDate;
+      GdToDate := PdToDate;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

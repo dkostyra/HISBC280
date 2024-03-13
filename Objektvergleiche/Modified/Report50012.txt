@@ -1,0 +1,67 @@
+OBJECT Report 50012 Delete Job Eval. Templates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektbewertungsvorlagen l”schen;
+               ENU=Delete Job Eval. Templates];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Job Evaluation Template Header;
+               DataItemTable=Table5025986;
+               DataItemTableView=SORTING(Job No.,Evaluation Book Code,Posting Period);
+               OnPreDataItem=BEGIN
+                               IF CONFIRM(DeleteTemplatesQst,FALSE) THEN BEGIN
+                                 IF NOT ISEMPTY THEN BEGIN
+                                   DELETEALL(TRUE);
+                                 END;
+                               END;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  CurrReport.BREAK;
+                                END;
+
+               ReqFilterFields=Job No.,Evaluation Book Code,Posting Period }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      DeleteTemplatesQst@50000 : TextConst 'DEU=M”chten Sie die Projektvorlagen l”schen?;ENU=Do you want to delete the Job Evaluation Templates?';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-19  stw     214          Created
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

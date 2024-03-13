@@ -1,0 +1,203 @@
+OBJECT Page 5056769 EmployeeGroupApplLineList/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.01.20;
+    Time=11:38:29;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Personal Gruppe Bewerbung Zeile šbersicht;
+               ENU=Employee Group Application Line List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5056277;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+
+                 IF (GtRecipientEmplFilter <> '') OR (GcEmplNo <> '') THEN BEGIN
+                   IF (GtRecipientEmplFilter <> '') AND (GcEmplNo = '') THEN BEGIN
+                     Rec.RESET;
+                     Rec.SETFILTER(Rec.EmployeeNo,GtRecipientEmplFilter);
+                     IF Rec.FIND('-') THEN BEGIN
+                       REPEAT
+                         Rec.Selected := TRUE;
+                         Rec.MODIFY;
+                       UNTIL Rec.NEXT = 0;
+                     END;
+                     Rec.RESET;
+                     Rec.SETRANGE(EmployeeGroupNo,GcEmplGroupNo);
+                     IF Rec.FIND('-') THEN;
+                   END;
+
+                   IF (GtRecipientEmplFilter = '') AND (GcEmplNo <> '') THEN BEGIN
+                     Rec.RESET;
+                     Rec.SETRANGE(Rec.EmployeeNo,GcEmplNo);
+                     IF Rec.FIND('-') THEN BEGIN
+                       Rec.Selected := TRUE;
+                       Rec.MODIFY;
+                     END;
+                     Rec.RESET;
+                     Rec.SETRANGE(EmployeeGroupNo,GcEmplGroupNo);
+                     IF Rec.FIND('-') THEN;
+                   END;
+                 END ELSE BEGIN
+                   Selection(TRUE);
+                 END;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000005;  ;ActionContainer;
+                      Name=<Action1000000005>;
+                      CaptionML=DEU=<Action1000000005>;
+                      ActionContainerType=ActionItems }
+      { 1000000004;1 ;Action    ;
+                      Name=<Action1000000008>;
+                      CaptionML=[DEU=Alle ausw„hlen;
+                                 ENU=Select all];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Selection(TRUE);
+                               END;
+                                }
+      { 1000000001;1 ;Action    ;
+                      Name=<Action1000000006>;
+                      CaptionML=[DEU=Auswahl aufheben;
+                                 ENU=Cancel selection];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ClearFilter;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Selection(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1113500000;;Container;
+                ContainerType=ContentArea }
+
+    { 1113500076;1;Group  ;
+                GroupType=Repeater }
+
+    { 1000000002;2;Field  ;
+                Name=EmployeeNo;
+                CaptionML=[DEU=Personal Nr.;
+                           ENU=Employee No];
+                ApplicationArea=#All;
+                SourceExpr=EmployeeNo;
+                ImplicitType=Code20 }
+
+    { 1000000003;2;Field  ;
+                Name=EmployeeName;
+                CaptionML=[DEU=Personal Name;
+                           ENU=Employee Name];
+                ApplicationArea=#All;
+                SourceExpr=EmployeeName;
+                ImplicitType=Text50 }
+
+    { 1000000000;2;Field  ;
+                Name=Selected;
+                CaptionML=[DEU=Ausgew„hlt;
+                           ENU=Selected];
+                ApplicationArea=#All;
+                SourceExpr=Selected;
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1000000000 : Codeunit 5056250;
+      GuApplServices@1113500001 : Codeunit 5056255;
+      GrSetupTM@1113500003 : Record 5056275;
+      TgError001@1113500005 : TextConst 'DEU=Kein Datensatz im Zugriff;ENU=Invalid Record';
+      GoPermissionType@1000000002 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000001 : Boolean;
+      TgError002@1000000004 : TextConst 'DEU=Es wurden zu viele Mitarbeiter ausgew„hlt. Der Filter kann nicht gr”áer sein als 250 Zeichen.;ENU=Too many employees were selected. The filter cannot be larger than 250 characters.';
+      TgError999@1000000003 : TextConst 'DEU=Bearbeitung des Datensatzes fr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+      GtRecipientEmplFilter@1000000005 : Text[250];
+      GcEmplGroupNo@1000000006 : Code[20];
+      GcEmplNo@1000000007 : Code[20];
+
+    PROCEDURE Selection@100000000(PbFlag@100000000 : Boolean);
+    BEGIN
+      IF Rec.FIND('-') THEN BEGIN
+        REPEAT
+          Rec.Selected := PbFlag;
+          Rec.MODIFY;
+        UNTIL Rec.NEXT = 0;
+      END;
+      IF Rec.FIND('-') THEN;
+    END;
+
+    PROCEDURE SelectionBack@100000002(VAR PtFilter@100000001 : Text[250];VAR PiCount@100000002 : Integer);
+    VAR
+      LtEmplFilter@100000000 : Text[1024];
+    BEGIN
+      PtFilter := '';
+      PiCount := 0;
+
+      IF Rec.FIND('-') THEN BEGIN
+        REPEAT
+          IF Rec.Selected THEN BEGIN
+            IF STRLEN(PtFilter) > 0 THEN BEGIN
+              PtFilter := PtFilter + '|';
+            END;
+
+            IF STRLEN(PtFilter + EmployeeNo) > 250 THEN BEGIN
+              MESSAGE(TgError002);
+              EXIT;
+            END;
+
+            PiCount := PiCount + 1;
+            PtFilter := PtFilter + EmployeeNo;
+          END;
+        UNTIL Rec.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE Def@1000000000(PtRecipientEmplFilter@1000000000 : Text[250];PcEmplGroupNo@1000000001 : Code[20];PcEmplNo@1000000002 : Code[20]);
+    BEGIN
+      GtRecipientEmplFilter := PtRecipientEmplFilter;
+      GcEmplGroupNo := PcEmplGroupNo;
+      GcEmplNo := PcEmplNo;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

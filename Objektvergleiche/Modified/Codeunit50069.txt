@@ -1,0 +1,58 @@
+OBJECT Codeunit 50069 Ext. JobEvaluationJnlPost Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5026215,OnAfterJobEvaluationJnlLinePost)]
+    LOCAL PROCEDURE UpdateJobDeactiviatedAfterJobEvaluationJnlLinePost@50001(JobEvaluationJnlLinePar@50000 : Record 5026232;JobEvaluationEntryPar@50001 : Record 5026230);
+    VAR
+      GLIntegrationCodeLoc@50002 : Record 5025991;
+      JobLoc@50003 : Record 167;
+    BEGIN
+      IF JobEvaluationEntryPar."Evaluation Type" <> JobEvaluationEntryPar."Evaluation Type"::Deactivation THEN BEGIN
+        EXIT;
+      END;
+
+      IF NOT GLIntegrationCodeLoc.GET(JobEvaluationEntryPar."G/L Integration") THEN BEGIN
+        EXIT;
+      END;
+
+      IF GLIntegrationCodeLoc."Evaluation after Cl. Invoice" THEN BEGIN
+        EXIT;
+      END;
+
+      JobEvaluationEntryPar.TESTFIELD("Job No.");
+      JobLoc.GET(JobEvaluationEntryPar."Job No.");
+      IF JobLoc."Deactivated with Cl. Invoice" THEN BEGIN
+        EXIT;
+      END;
+
+      JobLoc."Deactivated with Cl. Invoice" := TRUE;
+      JobLoc.MODIFY(FALSE);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     1055         set "Deactivated with Cl. Invoice" on Job
+    }
+    END.
+  }
+}
+

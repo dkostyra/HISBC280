@@ -1,0 +1,217 @@
+OBJECT Page 5056808 CASE-List Select/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.08.15;
+    Time=12:43:26;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=CASE;
+               ENU=CASE];
+    SourceTable=Table5056293;
+    PageType=List;
+    CardPageID=CASE-Card/T;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserAccessCheck('F5056325');
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Description;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                SourceExpr="Description 2";
+                Editable=FALSE;
+                ImplicitType=Text10 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=ZV/dea;
+                           ENU=TP/ina];
+                SourceExpr="Time Processing Inactive";
+                ImplicitType=Boolean }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=PB/dea;
+                           ENU=PE/ina];
+                SourceExpr="Period Evaluation Inactive";
+                ImplicitType=Boolean }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=RR/dea;
+                           ENU=BC/ina];
+                SourceExpr="Back Calculation Inactive";
+                ImplicitType=Boolean }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=O-Form;
+                           ENU=O-Form];
+                SourceExpr="Org-Form 1";
+                ImplicitType=Option }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=O-Wert v.;
+                           ENU=O-Value f.];
+                SourceExpr="Org-Value from 1";
+                ImplicitType=Code20 }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=O-Wert b.;
+                           ENU=O-Value t.];
+                SourceExpr="Org-Value to 1";
+                ImplicitType=Code20 }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=O-Gruppe;
+                           ENU=O-Group];
+                SourceExpr="Org-Group No. 1";
+                ImplicitType=Code20 }
+
+    { 31  ;2   ;Field     ;
+                CaptionML=[DEU=O-NOT;
+                           ENU=O-NOT];
+                SourceExpr="Org-Form NOT 1";
+                ImplicitType=Boolean }
+
+    { 1000000000;2;Field  ;
+                CaptionML=[DEU=O-Form 2;
+                           ENU=Org-Form 2];
+                SourceExpr="Org-Form 2";
+                ImplicitType=Option }
+
+    { 1000000001;2;Field  ;
+                CaptionML=[DEU=O-Wert v. 2;
+                           ENU=Org-Value from 2];
+                SourceExpr="Org-Value from 2";
+                ImplicitType=Code20 }
+
+    { 1000000002;2;Field  ;
+                CaptionML=[DEU=O-Wert b. 2;
+                           ENU=Org-Value to 2];
+                SourceExpr="Org-Value to 2";
+                ImplicitType=Code20 }
+
+    { 1000000003;2;Field  ;
+                CaptionML=[DEU=O-Gruppe 2;
+                           ENU=Org-Group No. 2];
+                SourceExpr="Org-Group No. 2";
+                ImplicitType=Code20 }
+
+    { 1000000004;2;Field  ;
+                CaptionML=[DEU=O-NOT 2;
+                           ENU=Org-Form NOT 2];
+                SourceExpr="Org-Form NOT 2";
+                ImplicitType=Boolean }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Alle Tage;
+                           ENU=All Days];
+                SourceExpr="All Days";
+                ImplicitType=Boolean }
+
+    { 53  ;2   ;Field     ;
+                CaptionML=[DEU=PB;
+                           ENU=PE];
+                SourceExpr="Period Evaluation";
+                ImplicitType=Boolean }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Mon;
+                           ENU=Mon];
+                SourceExpr=Monday;
+                ImplicitType=Boolean }
+
+    { 33  ;2   ;Field     ;
+                CaptionML=[DEU=Die;
+                           ENU=Tue];
+                SourceExpr=Tuesday;
+                ImplicitType=Boolean }
+
+    { 35  ;2   ;Field     ;
+                CaptionML=[DEU=Mit;
+                           ENU=Wed];
+                SourceExpr=Wednesday;
+                ImplicitType=Boolean }
+
+    { 37  ;2   ;Field     ;
+                CaptionML=[DEU=Don;
+                           ENU=Thu];
+                SourceExpr=Thursday;
+                ImplicitType=Boolean }
+
+    { 39  ;2   ;Field     ;
+                CaptionML=[DEU=Fre;
+                           ENU=Fri];
+                SourceExpr=Friday;
+                ImplicitType=Boolean }
+
+    { 41  ;2   ;Field     ;
+                CaptionML=[DEU=Sam;
+                           ENU=Sat];
+                SourceExpr=Saturday;
+                ImplicitType=Boolean }
+
+    { 43  ;2   ;Field     ;
+                CaptionML=[DEU=Son;
+                           ENU=Sun];
+                SourceExpr=Sunday;
+                ImplicitType=Boolean }
+
+    { 45  ;2   ;Field     ;
+                CaptionML=[DEU=Feiertag;
+                           ENU=Public Holiday];
+                SourceExpr="TA Group No. Pub. Holiday";
+                ImplicitType=Code10 }
+
+    { 47  ;2   ;Field     ;
+                CaptionML=[DEU=NOT;
+                           ENU=NOT];
+                SourceExpr="TA Group No. Pub. Holiday NOT";
+                ImplicitType=Boolean }
+
+    { 51  ;2   ;Field     ;
+                CaptionML=[DEU=Sondertag;
+                           ENU=Special Day];
+                SourceExpr="TA Group No. Special Day NOT";
+                ImplicitType=Boolean }
+
+    { 49  ;2   ;Field     ;
+                CaptionML=[DEU=NOT;
+                           ENU=NOT];
+                SourceExpr="TA Group No. Special Day";
+                ImplicitType=Code10 }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500001 : Codeunit 5056250;
+
+    BEGIN
+    END.
+  }
+}
+

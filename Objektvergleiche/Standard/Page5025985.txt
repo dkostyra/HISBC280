@@ -1,0 +1,239 @@
+OBJECT Page 5025985 Evaluation Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.02.19;
+    Time=12:00:00;
+    Version List=PSA13.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bewertungsvorlage;
+               ENU=Evaluation Template];
+    ApplicationArea=#KVSPSAEval;
+    SaveValues=Yes;
+    MultipleNewLines=Yes;
+    SourceTable=Table5025985;
+    DataCaptionFields=Evaluation Book Code;
+    PageType=Worksheet;
+    UsageCategory=Administration;
+    AutoSplitKey=Yes;
+    OnOpenPage=BEGIN
+                 JobTemplMgt.OpenSchedule(CurrEvalBook,Rec);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5025857;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025865;1;Field     ;
+                Lookup=Yes;
+                CaptionML=[DEU=Bewertungsbuchcode;
+                           ENU=Evaluation Book Code];
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=CurrEvalBook;
+                OnValidate=BEGIN
+                             JobTemplMgt.CheckName(CurrEvalBook);
+                             CurrEvalBookOnAfterValidate;
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(JobTemplMgt.LookupName(CurrEvalBook,Text));
+                         END;
+
+                ImplicitType=Code10 }
+
+    { 5025858;1;Group     ;
+                GroupType=Repeater }
+
+    { 5025859;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Row No.";
+                ImplicitType=Code10 }
+
+    { 5025860;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=Description;
+                ImplicitType=Text80 }
+
+    { 5025855;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=Costline;
+                ImplicitType=Boolean }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Calculate from System";
+                ImplicitType=Boolean }
+
+    { 5025863;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Source Table";
+                ImplicitType=Option }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Use Unit Costs";
+                ImplicitType=Boolean }
+
+    { 5025856;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Prepay Amount Type";
+                ImplicitType=Option }
+
+    { 5025861;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Totaling Type";
+                ImplicitType=Option }
+
+    { 5025862;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=Totaling;
+                OnLookup=VAR
+                           GLAccList@5025851 : Page 18;
+                           JobAccList@5025852 : Page 5025867;
+                           GLIntegrationList@5025850 : Page 5025992;
+                         BEGIN
+                           IF "Totaling Type" = "Totaling Type"::Account THEN BEGIN
+                             CASE "Source Table" OF
+                               "Source Table"::"G/L Entry":
+                                 BEGIN
+                                   GLAccList.LOOKUPMODE(TRUE);
+                                   IF NOT (GLAccList.RUNMODAL = ACTION::LookupOK) THEN
+                                     EXIT(FALSE)
+                                   ELSE
+                                     Text := GLAccList.GetSelectionFilter;
+                                   EXIT(TRUE);
+                                 END;
+                               "Source Table"::"Job Entry","Source Table"::"Job Account Entry":
+                                 BEGIN
+                                   JobAccList.LOOKUPMODE(TRUE);
+                                   IF NOT (JobAccList.RUNMODAL = ACTION::LookupOK) THEN
+                                     EXIT(FALSE)
+                                   ELSE
+                                     Text := JobAccList.GetSelectionFilter;
+                                   EXIT(TRUE);
+                                 END;
+                               "Source Table"::"Evaluation Entry":
+                                 BEGIN
+                                   GLIntegrationList.LOOKUPMODE(TRUE);
+                                   IF NOT (GLIntegrationList.RUNMODAL = ACTION::LookupOK) THEN
+                                     EXIT(FALSE)
+                                   ELSE
+                                     Text := GLIntegrationList.GetSelectionFilter;
+                                   EXIT(TRUE);
+                                 END;
+
+                             END;
+                           END;
+                           EXIT(FALSE);
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 5025864;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Argument 1";
+                ImplicitType=Text250 }
+
+    { 5025867;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=Condition;
+                ImplicitType=Option }
+
+    { 5025869;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Argument 2";
+                ImplicitType=Text250 }
+
+    { 5025872;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Argument 3";
+                ImplicitType=Text250 }
+
+    { 5025873;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Argument 4";
+                ImplicitType=Text250 }
+
+    { 5025874;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Calculation Date Filter";
+                ImplicitType=Option }
+
+    { 5025850;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=Show;
+                ImplicitType=Boolean }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="G/L Integration";
+                ImplicitType=Code20 }
+
+    { 5025851;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Print Description";
+                ImplicitType=Text30 }
+
+    { 5025866;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=Bold;
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025868;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=Italic;
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025870;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr=Underline;
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025871;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Show Opposite Sign";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      JobTemplMgt@5025850 : Codeunit 5025913;
+      CurrEvalBook@5025851 : Code[10];
+
+    LOCAL PROCEDURE CurrEvalBookOnAfterValidate@5025850();
+    BEGIN
+      CurrPage.SAVERECORD;
+      JobTemplMgt.SetName(CurrEvalBook,Rec);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Extended Job Evaluation
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2008-07-25  stw  3128         created
+      001 2016-06-14  stw  1122         Ids
+    }
+    END.
+  }
+}
+

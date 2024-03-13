@@ -1,0 +1,309 @@
+OBJECT Table 5025876 Job Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.06.18;
+    Time=12:00:00;
+    Version List=PSA11.00;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               JobTemplateTextLoc@5025850 : Record 5026295;
+               PSPLineTemplateLoc@5025851 : Record 5025878;
+               EvaluationBookTemplateLoc@5025852 : Record 5025877;
+             BEGIN
+               // START PSA025.stw
+               EvaluationBookTemplateLoc.RESET;
+               EvaluationBookTemplateLoc.SETRANGE("Template Code",Code);
+               EvaluationBookTemplateLoc.DELETEALL(TRUE);
+
+               PSPLineTemplateLoc.RESET;
+               PSPLineTemplateLoc.SETRANGE("Template No.",Code);
+               PSPLineTemplateLoc.DELETEALL(TRUE);
+
+               DimMgt.DeleteDefaultDim(DATABASE::"Job Template",Code);
+
+               JobTemplateTextLoc.RESET;
+               JobTemplateTextLoc.SETRANGE("Template No.",Code);
+               JobTemplateTextLoc.DELETEALL;
+               // STOP PSA025.stw
+             END;
+
+    CaptionML=[DEU=Projektvorlage;
+               ENU=Job Template];
+    LookupPageID=Page5026080;
+    DrillDownPageID=Page5026080;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Description 2       ;Text30        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 10  ;   ;Test Job-Team On Time-Posting;Boolean;
+                                                   CaptionML=[DEU=Proj.-Team bei Zeitbuchung;
+                                                              ENU=Test Job-Team On Time-Posting];
+                                                   Description=PSA022.stw }
+    { 11  ;   ;Prevent Time Budget Overrun;Boolean;CaptionML=[DEU=ZeitbudgetÅberschreitung verhindern;
+                                                              ENU=Prevent Time Budget Overrun] }
+    { 12  ;   ;Default Use EVA     ;Boolean       ;CaptionML=[DEU=Vorgabe EVA Berechnen;
+                                                              ENU=Default Use EVA];
+                                                   Description=PSA029.stw }
+    { 19  ;   ;Status              ;Option        ;OnValidate=VAR
+                                                                PSPLineTemplateLoc@5025850 : Record 5025878;
+                                                              BEGIN
+                                                                // START PSA025.stw
+                                                                GetJobSetup;
+                                                                // STOP PSA025.stw
+                                                                IF NOT JobSetup."Job Posting in Quote" THEN BEGIN
+                                                                  IF Status <> Status::Order THEN BEGIN
+                                                                    PSPLineTemplateLoc.SETRANGE("Template No.",Code);
+                                                                    PSPLineTemplateLoc.MODIFYALL("Work Status",0);
+                                                                  END;
+                                                                END ELSE BEGIN
+                                                                  IF Status = Status::Planning THEN BEGIN
+                                                                    PSPLineTemplateLoc.SETRANGE("Template No.",Code);
+                                                                    PSPLineTemplateLoc.MODIFYALL("Work Status",0);
+                                                                  END;
+                                                                END;
+                                                                //stop psa17.mr
+                                                              END;
+
+                                                   CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Planung,Angebot,Auftrag;
+                                                                    ENU=Planning,Quote,Order];
+                                                   OptionString=Planning,Quote,Order }
+    { 25  ;   ;Job Type            ;Code10        ;TableRelation="Job Type";
+                                                   OnValidate=VAR
+                                                                JobTypeLoc@5025850 : Record 5025977;
+                                                              BEGIN
+                                                                IF ("Job Type" <> '') AND
+                                                                   (JobTypeLoc.GET("Job Type"))
+                                                                THEN BEGIN
+                                                                  "Posting Level for Time Posting" := JobTypeLoc."Posting Level for Time Posting";
+                                                                  "Posting Level for Purchase" := JobTypeLoc."Posting Level for Purchase";
+                                                                  // start psa23.mr
+                                                                  //"Posting Level for Sales" := JobType."Posting Level for Sales";
+                                                                  // stop psa23.mr
+                                                                  "Posting Level for Gen Journal" := JobTypeLoc."Posting Level for Gen Journal";
+                                                                  "Posting Level for Job Journal" := JobTypeLoc."Posting Level for Job Journal";
+                                                                  "Posting Level for Job Doc." := JobTypeLoc."Posting Level for Job Doc.";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Projekttyp;
+                                                              ENU=Job Order Type] }
+    { 30  ;   ;Planning Direction  ;Option        ;CaptionML=[DEU=Planungsrichtung;
+                                                              ENU=Planning Direction];
+                                                   OptionCaptionML=[DEU=VorwÑrts,RÅckwÑrts;
+                                                                    ENU=Forward,Backward];
+                                                   OptionString=Forward,Backward;
+                                                   Description=PSA25.stw }
+    { 41  ;   ;Language Code       ;Code10        ;TableRelation=Language;
+                                                   CaptionML=[DEU=Sprachcode;
+                                                              ENU=Language Code] }
+    { 50  ;   ;Dimension Integration;Code20       ;TableRelation=Dimension.Code;
+                                                   OnValidate=BEGIN
+                                                                // START PSA025.stw
+                                                                IF "Dimension Integration" <> '' THEN BEGIN
+                                                                  GetJobSetup;
+                                                                  IF JobSetup."Dimension Integration" = "Dimension Integration" THEN BEGIN
+                                                                    ERROR(C_PSA001);
+                                                                  END;
+                                                                END;
+                                                                // STOP PSA025.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=Dimensions Integration;
+                                                              ENU=Dimension Integration] }
+    { 51  ;   ;Dimension Integration Prefix;Code5 ;CaptionML=[DEU=Dimensions Integration PrÑfix;
+                                                              ENU=Dimension Integration Prefix] }
+    { 52  ;   ;Posting Level for Time Posting;Option;
+                                                   InitValue=PSA-PSP;
+                                                   CaptionML=[DEU=Buch.-ebene fÅr Zeit-Buchungen;
+                                                              ENU=Posting Level for Time Posting];
+                                                   OptionCaptionML=[DEU=,Projektstrukturplan,Budget;
+                                                                    ENU=,Job Structure Plan,Budget];
+                                                   OptionString=[ ,PSA-PSP,Budget] }
+    { 53  ;   ;Posting Level for Purchase;Option  ;InitValue=PSA-PSP;
+                                                   CaptionML=[DEU=Buch.-ebene fÅr Einkauf;
+                                                              ENU=Posting Level for Purchase];
+                                                   OptionCaptionML=[DEU=,Projektstrukturplan,Budget;
+                                                                    ENU=,Job Structure Plan,Budget];
+                                                   OptionString=[ ,PSA-PSP,Budget] }
+    { 54  ;   ;Posting Level for Sales;Option     ;InitValue=PSA-PSP;
+                                                   CaptionML=[DEU=Buch.-ebene fÅr Verkauf;
+                                                              ENU=Posting Level for Sales];
+                                                   OptionCaptionML=[DEU=,Projektstrukturplan,Budget;
+                                                                    ENU=,Job Structure Plan,Budget];
+                                                   OptionString=[ ,PSA-PSP,Budget] }
+    { 55  ;   ;Posting Level for Gen Journal;Option;
+                                                   InitValue=PSA-PSP;
+                                                   CaptionML=[DEU=Buch.-ebene fÅr Fibu BuchBlatt;
+                                                              ENU=Posting Level for Gen. Journal];
+                                                   OptionCaptionML=[DEU=,Projektstrukturplan,Budget;
+                                                                    ENU=,Job Structure Plan,Budget];
+                                                   OptionString=[ ,PSA-PSP,Budget] }
+    { 56  ;   ;Posting Level for Job Journal;Option;
+                                                   InitValue=PSA-PSP;
+                                                   CaptionML=[DEU=Buch.-ebene fÅr Projekt BuchBlatt;
+                                                              ENU=Posting Level for Job Journal];
+                                                   OptionCaptionML=[DEU=,Projektstrukturplan,Budget;
+                                                                    ENU=,Job Structure Plan,Budget];
+                                                   OptionString=[ ,PSA-PSP,Budget] }
+    { 57  ;   ;Posting Level for Job Doc.;Option  ;InitValue=PSA-PSP;
+                                                   CaptionML=[DEU=Buch.-ebene fÅr Projektbelege;
+                                                              ENU=Posting Level for Job Documents];
+                                                   OptionCaptionML=[DEU=,Projektstrukturplan,Budget;
+                                                                    ENU=,Job Structure Plan,Budget];
+                                                   OptionString=[ ,PSA-PSP,Budget] }
+    { 60  ;   ;Calc. with Deduction-Resource;Boolean;
+                                                   CaptionML=[DEU=Kalk. mit Abrechn-Ressource;
+                                                              ENU=Calc. with Deduction-Resource] }
+    { 65  ;   ;No Transfer To TempVision;Boolean  ;CaptionML=[DEU=Keine öbertragung an TempVision;
+                                                              ENU=No Transfer To TempVision];
+                                                   Description=PSA026.stw }
+    { 66  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series] }
+    { 71  ;   ;Sales Job Account Entry From;Option;CaptionML=[DEU=Erlîs-Projektkontoposten aus;
+                                                              ENU=Sales Job Account Entry From];
+                                                   OptionCaptionML=[DEU=Projektbudget,Anzahlungsplan,Zahlungsplan;
+                                                                    ENU=Job Budget,Advance Plan,Payment Plan];
+                                                   OptionString=Job Budget,Advance Plan,Payment Plan }
+    { 72  ;   ;Base Date Sales Job Acc. Entry;Option;
+                                                   CaptionML=[DEU=Basisdatum Erlîs-Projektkontoposten;
+                                                              ENU=Base Date Sales Job Acc. Entry];
+                                                   OptionCaptionML=[DEU=Planungsdatum,Datumsformel;
+                                                                    ENU=Planning Date,Date Formula];
+                                                   OptionString=Planning Date,Date Formula }
+    { 73  ;   ;Date Formula Sales Job Acc. E.;DateFormula;
+                                                   CaptionML=[DEU=Datumsformel Erlîs-Projektkontoposten;
+                                                              ENU=Date Formula Sales Job Acc. E.] }
+    { 80  ;No ;Show in Res. Capacity Plan;Option  ;CaptionML=[DEU=Zeige in Ress.-KapazitÑtsplan;
+                                                              ENU=Show in Res. Capacity Plan];
+                                                   OptionCaptionML=[DEU=Budget,Projektaufgaben;
+                                                                    ENU=Budget,Job To-Do's];
+                                                   OptionString=Budget,Job To-Do's;
+                                                   Description=PSA021.stw }
+    { 90  ;   ;Active Start-PSP    ;Boolean       ;CaptionML=[DEU=Aktiver Start-PSP;
+                                                              ENU=Active Start-PSP];
+                                                   Description=for auto. JobToDo into Budget }
+    { 91  ;   ;Use Res. Prices of PSP;Boolean     ;CaptionML=[DEU=Res.Preis des PSP in Preisfindung;
+                                                              ENU=Use Res. Prices of PSP] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Code,Description,Status,Job Type,Dimension Integration }
+  }
+  CODE
+  {
+    VAR
+      JobSetup@5025850 : Record 315;
+      C_PSA001@5025853 : TextConst 'DEU=Diese Dimension wurde bereits in der Projekteinrichtung als Ingetrationswert angegeben!;ENU=This Dimension has been defined for integration in the job setup!';
+      DimMgt@5025852 : Codeunit 408;
+      HasGotJobSetup@5025851 : Boolean;
+
+    PROCEDURE ShowJobTemplateTexts@5025850(MTypePar@5025851 : 'HeaderText,ExtText';TemplateLineNoPar@5025850 : Integer);
+    VAR
+      JobTemplateTextLoc@5025852 : Record 5026295;
+    BEGIN
+      // START PSA025.stw
+      JobTemplateTextLoc.RESET;
+      JobTemplateTextLoc.FILTERGROUP(2);
+      JobTemplateTextLoc.SETRANGE("Template No.",Code);
+      JobTemplateTextLoc.SETRANGE("Template Line No.",TemplateLineNoPar); // 0 in Header
+      JobTemplateTextLoc.SETRANGE(Position,MTypePar);
+      JobTemplateTextLoc.FILTERGROUP(0);
+      PAGE.RUNMODAL(0,JobTemplateTextLoc);
+      // STOP PSA025.stw
+    END;
+
+    PROCEDURE RenumberJobTemplateLines@5025851();
+    VAR
+      JobTemplateLoc@5025850 : Record 5025876;
+    BEGIN
+      JobTemplateLoc := Rec;
+      JobTemplateLoc.SETRECFILTER;
+      REPORT.RUNMODAL(REPORT::"Renumber Job Template",FALSE,FALSE,JobTemplateLoc);
+    END;
+
+    LOCAL PROCEDURE GetJobSetup@5025856();
+    BEGIN
+      // START PSA025.stw
+      IF HasGotJobSetup THEN BEGIN
+        EXIT;
+      END;
+      JobSetup.GET;
+      HasGotJobSetup := TRUE;
+      // STOP PSA025.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project PSA
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      ms
+      stw  Stephan Weidmann
+      dm   David Maravic
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2004-11-30  nu   ST7-0001     created
+      01  2005-01-17  mr                New Field Template
+      02  2005-01-19  mr                OnDelete: Delete other Tables
+      03  2005-03-11  mr                DimIntegration: Test if used in JobSetup
+      04  2006-02-14  ms   ST7-0149     New field "Calc. with Deduction-Resource"
+      05  2006-10-26  mr   1093         52 Use Activity for posting --> new Captions
+                                        New Fields
+                                          53 Posting Level for Purchase
+                                          54 Posting Level for Sales
+                                          55 Posting Level for Gen Journal
+                                          56 Posting Level for Job Journal
+      06  2007-06-04  mr   3009         "Job Posting Grp." deleted
+      07  2007-09-12  ms   3044         New fields:
+                                        71 "Sales Job Account Entry From"
+                                        72 "Base Date Sales Job Acc. Entry"
+                                        73 "Date Formula Sales Job Acc. E."
+      08  2007-09-20  ms   3047         New Field
+                                        80 "Show in Res. Capacity Plan"
+      09  2008-01-11  ms   3067         Ondelete: Delete JobTodoTemplate too
+      10  2008-06-04  mr   3120         new field "Active Start-PSP"
+      11  2009-03-11  mr                field "Sales Job Account Entry From" German Caption
+      12  2009-06-16  mr   3210         New field "Posting Level for Job Doc."
+      13  2009-09-30  rd   3245         Extended Texts Added, new function added ShowJobTemplateTexts
+      14  2010-09-28  mr                DropDownList defined
+      15  2011-11-29  stw  19           New Function "RenumberJobTemplateLines"
+      16  2012-05-11  mr   39           new Field "Language Code"
+      17  2012-10-30  mr   98           Test on new field JobSetup."Job Posting in Quote"
+      18  2004-07-04  stw               Bugfix: PrÑfix in Fieldname renamed to Prefix
+      19  2013-07-18  mr                Delete Caption "To-Do" out of the Posting Levels
+      20  2014-02-14  stw  397          Delete Job Todo Delete Option "Job To-Do" in Posting Levels; Rename Use Activity for Posting
+      21  2014-05-15  stw  464          Delete "Show in Res. Capacity Plan"
+      22  2014-06-05  stw  469          New Field "Job Team Filter Time Posting", Boolean
+      23  2015-03-27  mr   715          Deactivate Field "Posting Level for Sales"
+      24  2015-04-15  mr   712          new field "Use Res. Prices of PSP"
+      025 2015-04-30  stw  619          New Field 30 "Planning Direction", Code Cleanup
+      026 2015-07-03  stw  811          New Field 65 "No Transfer To TempVision"
+      027 2015-07-15  mr   796          New Field "Prevent Time Budget Overrun"
+      028 2016-11-02  mr   1344         Option Captions changed in all Posting Level fields (no more blank posting level)
+      029 2018-04-10  dm   1932         Enlarged field "No. Series" to Code20 - Adapt to NAV2018
+    }
+    END.
+  }
+}
+

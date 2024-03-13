@@ -1,0 +1,482 @@
+OBJECT Table 71157 Invoice Receipt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.09.21;
+    Time=17:49:22;
+    Modified=Yes;
+    Version List=GL7.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               PurchSetup.GET;
+               IF "No." = '' THEN BEGIN
+                 PurchSetup.TESTFIELD("Invoice Receipt Nos.");
+                 NoSeriesMgt.InitSeries(PurchSetup."Invoice Receipt Nos.",xRec."No. Series","Receipt Date","No.","No. Series");
+               END;
+               "User ID" := USERID;
+               "Entry Date" := TODAY;
+             END;
+
+    OnModify=BEGIN
+               IF Status > Status::Forwarded THEN
+                 ERROR(C_GL001,FIELDCAPTION(Status),Status);
+             END;
+
+    OnDelete=BEGIN
+               ERROR(C_GL004);
+             END;
+
+    CaptionML=[DEU=Rechnungseingang;
+               ENU=Invoice Receipt];
+    LookupPageID=Page71163;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  PurchSetup.GET;
+                                                                  NoSeriesMgt.TestManual(PurchSetup."Invoice Receipt Nos.");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2   ;   ;Receipt Date        ;Date          ;OnValidate=BEGIN
+                                                                // Start gl03.sk
+                                                                VALIDATE("Payment Terms Code");
+                                                                // Stop gl03.sk
+                                                              END;
+
+                                                   CaptionML=[DEU=Eingangsdatum;
+                                                              ENU=Receipt Date] }
+    { 3   ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   OnValidate=BEGIN
+                                                                IF Vend.GET("Vendor No.") THEN BEGIN
+                                                                  IF Vend."Primary Contact No." <> '' THEN
+                                                                    "Contact No." := Vend."Primary Contact No."
+                                                                  ELSE BEGIN
+                                                                    ContBusRel.RESET;
+                                                                    ContBusRel.SETCURRENTKEY("Link to Table","No.");
+                                                                    ContBusRel.SETRANGE("Link to Table",ContBusRel."Link to Table"::Vendor);
+                                                                    ContBusRel.SETRANGE("No.","Vendor No.");
+                                                                    IF ContBusRel.FIND('-') THEN
+                                                                      "Contact No." := ContBusRel."Contact No.";
+                                                                  END;
+                                                                  Description := Vend.Name;
+                                                                  Name := Vend.Name;
+                                                                  "Currency Code" := Vend."Currency Code";
+                                                                  "Gen. Bus. Posting Group" := Vend."Gen. Bus. Posting Group";
+                                                                  "VAT Bus. Posting Group" := Vend."VAT Bus. Posting Group";
+                                                                // Start gl03.sk
+                                                                  VALIDATE("Payment Terms Code",Vend."Payment Terms Code");
+                                                                // Stop gl03.sk
+                                                                END;
+
+                                                                // Start GL02.sst
+                                                                CheckExternalDocNo;
+                                                                // Stop GL02.sst
+
+                                                                CreateDim(DATABASE::Vendor,"Vendor No.",
+                                                                  DATABASE::Job,'',
+                                                                  DATABASE::"Salesperson/Purchaser",InvReceipt."Forwarded to",
+                                                                  DATABASE::Campaign,'',
+                                                                  DATABASE::"Responsibility Center",'');
+                                                              END;
+
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.] }
+    { 4   ;   ;Contact No.         ;Code20        ;TableRelation=Contact;
+                                                   OnValidate=BEGIN
+                                                                IF ("Vendor No." <> '') AND ("Contact No." <> '') THEN BEGIN
+                                                                  Cont.GET("Contact No.");
+                                                                  ContBusRel.RESET;
+                                                                  ContBusRel.SETCURRENTKEY("Link to Table","No.");
+                                                                  ContBusRel.SETRANGE("Link to Table",ContBusRel."Link to Table"::Vendor);
+                                                                  ContBusRel.SETRANGE("No.","Vendor No.");
+                                                                  IF ContBusRel.FIND('-') THEN
+                                                                    IF ContBusRel."Contact No." <> Cont."Company No." THEN
+                                                                      ERROR(C_GL002,Cont."No.",Cont.Name,"Vendor No.");
+                                                                END;
+
+                                                                Cont.GET("Contact No.");
+                                                                ContBusRel.RESET;
+                                                                ContBusRel.SETCURRENTKEY("Link to Table","Contact No.");
+                                                                ContBusRel.SETRANGE("Link to Table",ContBusRel."Link to Table"::Vendor);
+                                                                ContBusRel.SETRANGE("Contact No.",Cont."Company No.");
+                                                                IF ContBusRel.FIND('-') THEN BEGIN
+                                                                  IF ("Vendor No." <> '') AND
+                                                                     ("Vendor No." <> ContBusRel."No.")
+                                                                  THEN
+                                                                    ERROR(C_GL003,Cont."No.",Cont.Name,"Vendor No.")
+                                                                  ELSE IF "Vendor No." = '' THEN
+                                                                    VALIDATE("Vendor No.",ContBusRel."No.");
+                                                                END;
+                                                                Name := Cont.Name;
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              IF ("Vendor No." <> '') AND (Cont.GET("Contact No.")) THEN
+                                                                Cont.SETRANGE("Company No.",Cont."Company No.")
+                                                              ELSE
+                                                                IF "Vendor No." <> '' THEN BEGIN
+                                                                  ContBusRel.RESET;
+                                                                  ContBusRel.SETCURRENTKEY("Link to Table","No.");
+                                                                  ContBusRel.SETRANGE("Link to Table",ContBusRel."Link to Table"::Vendor);
+                                                                  ContBusRel.SETRANGE("No.","Vendor No.");
+                                                                  IF ContBusRel.FIND('-') THEN
+                                                                    Cont.SETRANGE("Company No.",ContBusRel."Contact No.");
+                                                                END ELSE
+                                                                  Cont.SETFILTER("Company No.",'<>''''');
+
+                                                              IF "Contact No." <> '' THEN
+                                                                IF Cont.GET("Contact No.") THEN ;
+                                                              IF PAGE.RUNMODAL(0,Cont) = ACTION::LookupOK THEN BEGIN
+                                                                xRec := Rec;
+                                                                VALIDATE("Contact No.",Cont."No.");
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Kontaktnr.;
+                                                              ENU=Contact No.] }
+    { 5   ;   ;Invoice Date        ;Date          ;OnValidate=BEGIN
+                                                                // Start gl03.sk
+                                                                VALIDATE("Payment Terms Code");
+                                                                // Stop gl03.sk
+                                                              END;
+
+                                                   CaptionML=[DEU=Rechnungsdatum;
+                                                              ENU=Invoice Date] }
+    { 6   ;   ;Ext. Document No.   ;Code35        ;OnValidate=BEGIN
+                                                                // Start GL02.sst
+                                                                CheckExternalDocNo;
+                                                                // Stop GL02.sst
+                                                              END;
+
+                                                   CaptionML=[DEU=Ext. Belegnr.;
+                                                              ENU=Ext. Document No.];
+                                                   NotBlank=Yes }
+    { 7   ;   ;Description         ;Text100       ;CaptionML=[DEU=Buchungstext;
+                                                              ENU=Description] }
+    { 8   ;   ;Invoice Amount Gross;Decimal       ;CaptionML=[DEU=Bruttobetrag;
+                                                              ENU=Invoice Amount Gross];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 9   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Erfasst,Weitergeleitet,Beleg erstellt,Beleg gebucht,Storniert;
+                                                                    ENU=Registered,Forwarded,Document created,Document posted,Cancelled];
+                                                   OptionString=Registered,Forwarded,Document created,Document posted,Cancelled;
+                                                   Editable=No }
+    { 10  ;   ;Document No.        ;Code20        ;TableRelation=IF (Creation Type=CONST(Invoice)) "Purchase Header".No. WHERE (Document Type=CONST(Invoice))
+                                                                 ELSE IF (Creation Type=CONST(Credit Memo)) "Purchase Header".No. WHERE (Document Type=CONST(Credit Memo));
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   Editable=No }
+    { 11  ;   ;Posted Document No. ;Code20        ;TableRelation=IF (Creation Type=CONST(Invoice)) "Purch. Inv. Header".No.
+                                                                 ELSE IF (Creation Type=CONST(Credit Memo)) "Purch. Cr. Memo Hdr.".No.;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Geb. Belegnr.;
+                                                              ENU=Posted Document No.];
+                                                   Editable=No }
+    { 12  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date];
+                                                   Editable=No }
+    { 13  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 14  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer ID;
+                                                              ENU=User ID];
+                                                   Editable=No }
+    { 15  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=WÑhrungscode;
+                                                              ENU=Currency Code] }
+    { 16  ;   ;Journal Template Name;Code10       ;TableRelation="Gen. Journal Template";
+                                                   CaptionML=[DEU=Buch.-Blattvorlagenname;
+                                                              ENU=Journal Template Name];
+                                                   Editable=No }
+    { 17  ;   ;Journal Batch Name  ;Code10        ;TableRelation="Gen. Journal Batch".Name WHERE (Journal Template Name=FIELD(Journal Template Name));
+                                                   CaptionML=[DEU=Buch.-Blattname;
+                                                              ENU=Journal Batch Name];
+                                                   Editable=No }
+    { 18  ;   ;Creation Type       ;Option        ;InitValue=Journal;
+                                                   CaptionML=[DEU=Erstellungsart;
+                                                              ENU=Creation Type];
+                                                   OptionCaptionML=[DEU=" ,Rechnung,Buch.-Blatt,Gutschrift";
+                                                                    ENU=" ,Invoice,Journal,Credit Memo"];
+                                                   OptionString=[ ,Invoice,Journal,Credit Memo];
+                                                   Editable=No }
+    { 19  ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Editable=No }
+    { 20  ;   ;Responsible Purchaser;Code20       ;CaptionML=[DEU=Verantw. EinkÑufer;
+                                                              ENU=Responsible Purchaser] }
+    { 21  ;   ;Document Type       ;Option        ;OnValidate=BEGIN
+                                                                TESTFIELD("Invoice Amount Gross",0);
+                                                                TESTFIELD("Invoice Amount Net",0);
+                                                              END;
+
+                                                   CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Rechnung,Gutschrift;
+                                                                    ENU=Invoice,Credit Memo];
+                                                   OptionString=Invoice,Credit Memo }
+    { 22  ;   ;Invoice Amount Net  ;Decimal       ;CaptionML=[DEU=Nettobetrag;
+                                                              ENU=Invoice Amount Net];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 23  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
+                                                   OnValidate=BEGIN
+                                                                IF (xRec."Vendor No." = "Vendor No.") AND
+                                                                   (xRec."VAT Bus. Posting Group" <> "VAT Bus. Posting Group") THEN
+                                                                MODIFY;
+                                                              END;
+
+                                                   CaptionML=[DEU=MwSt.-GeschÑftsbuchungsgruppe;
+                                                              ENU="VAT Bus. Posting Group "];
+                                                   Editable=Yes }
+    { 24  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Purch. Comment Line" WHERE (Document Type=CONST(Invoice Receipt),
+                                                                                                  No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 25  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Global Dimension 1 Code];
+                                                   CaptionClass='1,1,1' }
+    { 26  ;   ;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 2;
+                                                              ENU=Global Dimension 2 Code];
+                                                   CaptionClass='1,1,2' }
+    { 27  ;   ;Entry Date          ;Date          ;CaptionML=[DEU=Erfassungsdatum;
+                                                              ENU=Entry Date] }
+    { 28  ;   ;Forward Date        ;Date          ;OnValidate=BEGIN
+                                                                IF (Status = Status::Forwarded) AND ("Forward Date" <> xRec."Forward Date") THEN
+                                                                  ERROR(C_GL009);
+
+                                                                IF (Status = Status::Registered) AND ("Forward Date" <> 0D) THEN
+                                                                  Status := Status::Forwarded;
+                                                              END;
+
+                                                   CaptionML=[DEU=Weiterleitungsdatum;
+                                                              ENU=Forward Date];
+                                                   Editable=Yes }
+    { 29  ;   ;Forwarded to        ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   OnValidate=BEGIN
+                                                                IF (Status = Status::Forwarded) AND ("Forwarded to" <> xRec."Forwarded to") THEN
+                                                                  ERROR(C_GL009);
+                                                              END;
+
+                                                   CaptionML=[DEU=weitergeleitet an;
+                                                              ENU=forwarded to] }
+    { 30  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
+                                                   OnValidate=BEGIN
+                                                                IF (xRec."Vendor No." = "Vendor No.") AND
+                                                                   (xRec."Gen. Bus. Posting Group" <> "Gen. Bus. Posting Group")
+                                                                THEN
+                                                                  IF GenBusPostingGrp.ValidateVatBusPostingGroup(GenBusPostingGrp,"Gen. Bus. Posting Group") THEN BEGIN
+                                                                    "VAT Bus. Posting Group" := GenBusPostingGrp."Def. VAT Bus. Posting Group";
+                                                                  END;
+                                                              END;
+
+                                                   CaptionML=[DEU=GeschÑftsbuchungsgruppe;
+                                                              ENU=Business Post. Group] }
+    { 31  ;   ;Order No.           ;Code20        ;CaptionML=[DEU=Bestellnummer;
+                                                              ENU=Order No.] }
+    { 32  ;   ;Payment Terms Code  ;Code10        ;TableRelation="Payment Terms";
+                                                   OnValidate=BEGIN
+                                                                // Start gl03.skNo. - OnValidate()
+                                                                DocDate := "Invoice Date";
+                                                                "Invoice Date" := PaymentTerms.GetNewDocDate("Payment Terms Code","Invoice Date",0D,"Receipt Date");
+
+                                                                "Due Date" := 0D;
+                                                                "Pmt. Discount Date" := 0D;
+                                                                CASE "Document Type" OF
+                                                                  "Document Type"::Invoice:
+                                                                    IF ("Payment Terms Code" <> '') AND ("Invoice Date" <> 0D) THEN BEGIN
+                                                                      PaymentTerms.GET("Payment Terms Code");
+                                                                      "Due Date" := CALCDATE(PaymentTerms."Due Date Calculation","Invoice Date");
+                                                                      "Pmt. Discount Date" := CALCDATE(PaymentTerms."Discount Date Calculation","Invoice Date");
+                                                                    END;
+                                                                  "Document Type"::"Credit Memo":
+                                                                    IF ("Payment Terms Code" <> '') AND ("Invoice Date" <> 0D) THEN BEGIN
+                                                                      PaymentTerms.GET("Payment Terms Code");
+                                                                      IF PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" THEN BEGIN
+                                                                        "Due Date" := CALCDATE(PaymentTerms."Due Date Calculation","Invoice Date");
+                                                                        "Pmt. Discount Date" :=
+                                                                          CALCDATE(PaymentTerms."Discount Date Calculation","Invoice Date");
+                                                                      END ELSE
+                                                                        "Due Date" := "Invoice Date";
+                                                                    END;
+                                                                  ELSE
+                                                                    "Due Date" := "Invoice Date";
+                                                                END;
+
+                                                                "Invoice Date" := DocDate;
+                                                                // Stop gl03.sk
+                                                              END;
+
+                                                   CaptionML=[DEU=Zlg.-Bedingungscode;
+                                                              ENU=Payment Terms Code] }
+    { 33  ;   ;Due Date            ;Date          ;CaptionML=[DEU=FÑlligkeitsdatum;
+                                                              ENU=Due Date] }
+    { 34  ;   ;Pmt. Discount Date  ;Date          ;CaptionML=[DEU=Skontodatum;
+                                                              ENU=Pmt. Discount Date] }
+    { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnLookup=BEGIN
+                                                              ShowDimensions;
+                                                            END;
+
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Ext. Document No.,Vendor No.             }
+    {    ;Receipt Date,Vendor No.,Ext. Document No. }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Vend@1000000003 : Record 23;
+      Cont@1000000004 : Record 5050;
+      ContBusRel@1000000005 : Record 5054;
+      PurchSetup@1000000000 : Record 312;
+      UserSetup@1119300001 : Record 91;
+      GLAcc@1119300005 : Record 15;
+      DimVal@1119300007 : Record 349;
+      SalesPerson@1119300008 : Record 13;
+      VATPostSetup@1119300010 : Record 325;
+      GenBusPostingGrp@1140003 : Record 250;
+      InvReceipt@1119300011 : Record 71157;
+      C_GL001@1000000002 : TextConst 'DEU=Sie kînnen im %1 %2 keine énderungen mehr vornehmen.;ENU=You can not make any modifications if the %1 is %2.';
+      C_GL002@1000000006 : TextConst 'DEU=Kontakt %1 %2 ist mit einem anderen Unternehmen als Kreditor %3 verknÅpft.;ENU=Contact %1 %2 is related to a different company than vendor %3.';
+      C_GL003@1000000008 : TextConst 'DEU=Kontakt %1 %2 ist nicht mit Kreditor %3 verknÅpft.;ENU=Contact %1 %2 is not related to vendor %3.';
+      C_GL004@1119300000 : TextConst 'DEU=Zeilen kînnen nicht gelîscht werden. Bitte stornieren Sie den Beleg.;ENU=You can not delete a %1. Blease cancel the document.';
+      C_GL005@1119300002 : TextConst 'DEU=Sie dÅrfen das Feld %1 nicht Ñndern.;ENU=You are not allowed to change the field %1.';
+      C_GL006@1119300003 : TextConst 'DEU=Bei Belegart %1 muss Betrag positiv sein.;ENU=Amount must be positive if document type is %1.';
+      C_GL007@1119300004 : TextConst 'DEU=Bei Belegart %1 muss Betrag negativ sein.;ENU=Amount must be negative if document type is %1.';
+      C_GL008@1119300012 : TextConst 'DEU=%1 %2 existiert bereits.;ENU=%1 %2 exists already.';
+      PaymentTerms@1105100001 : Record 3;
+      NoSeriesMgt@1140001 : Codeunit 396;
+      C_GL009@1140004 : TextConst 'DEU=Dieses Feld kann im Status "Weitergeleitet" nicht mehr geÑndert werden.;ENU=This field cannot be changed if the status is "Forwarded".';
+      DimMgt@1105100002 : Codeunit 408;
+      DocDate@1105100000 : Date;
+
+    PROCEDURE AssistEdit@2(OldInvReceipt@1000 : Record 71157) : Boolean;
+    BEGIN
+      PurchSetup.GET;
+      PurchSetup.TESTFIELD("Invoice Receipt Nos.");
+      IF NoSeriesMgt.SelectSeries(PurchSetup."Invoice Receipt Nos.",OldInvReceipt."No. Series","No. Series") THEN BEGIN
+        PurchSetup.GET;
+        PurchSetup.TESTFIELD("Invoice Receipt Nos.");
+        NoSeriesMgt.SetSeries("No.");
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE Navigate@1000000000();
+    VAR
+      NavigatePage@1000000000 : Page 344;
+    BEGIN
+      NavigatePage.SetDoc("Posting Date","Posted Document No.");
+      NavigatePage.RUN;
+    END;
+
+    PROCEDURE CreateDim@16(Type1@1000 : Integer;No1@1001 : Code[20];Type2@1002 : Integer;No2@1003 : Code[20];Type3@1004 : Integer;No3@1005 : Code[20];Type4@1006 : Integer;No4@1007 : Code[20];Type5@1140001 : Integer;No5@1140000 : Code[20]);
+    VAR
+      SourceCodeSetup@1010 : Record 242;
+      TableID@1011 : ARRAY [10] OF Integer;
+      No@1012 : ARRAY [10] OF Code[20];
+      DimMgt@1140002 : Codeunit 408;
+    BEGIN
+      SourceCodeSetup.GET;
+      TableID[1] := Type1;
+      No[1] := No1;
+      TableID[2] := Type2;
+      No[2] := No2;
+      TableID[3] := Type3;
+      No[3] := No3;
+      TableID[4] := Type4;
+      No[4] := No4;
+      TableID[5] := Type5;
+      No[5] := No5;
+
+      "Global Dimension 1 Code" := '';
+      "Global Dimension 2 Code" := '';
+      "Dimension Set ID" :=
+        DimMgt.GetDefaultDimID(TableID,No,SourceCodeSetup.Purchases,"Global Dimension 1 Code","Global Dimension 2 Code",0,0);
+    END;
+
+    LOCAL PROCEDURE CheckExternalDocNo@1119450000();
+    VAR
+      invrcpt@1119450000 : Record 71157;
+    BEGIN
+      // Lokale Funktion, prÅft, ob ext. Belegnr. bereits vorhandne ist.
+      // Start GL02.sst
+      IF ("Ext. Document No." <> '') THEN BEGIN
+        InvReceipt.RESET;
+        InvReceipt.SETCURRENTKEY("Ext. Document No.","Vendor No.");
+        InvReceipt.SETRANGE("Ext. Document No.","Ext. Document No.");
+        InvReceipt.SETRANGE("Vendor No.","Vendor No.");
+        InvReceipt.SETRANGE("No.",'<>%1',"No.");
+        IF NOT InvReceipt.ISEMPTY THEN
+          ERROR(C_GL008,FIELDCAPTION("Ext. Document No."),"Ext. Document No.");
+      END;
+      // Stop GL02.sst
+    END;
+
+    PROCEDURE ShowDimensions@32();
+    VAR
+      OldDimSetID@1000 : Integer;
+    BEGIN
+      OldDimSetID := "Dimension Set ID";
+      "Dimension Set ID" :=
+        DimMgt.EditDimensionSet2(
+          "Dimension Set ID",STRSUBSTNO('%1 %2',"Document Type"::Invoice,"No."),
+          "Global Dimension 1 Code","Global Dimension 2 Code");
+      IF OldDimSetID <> "Dimension Set ID" THEN BEGIN
+        MODIFY;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------
+      KUMAVISION: G/L PRO-Module (GL)
+      ---------------------------------------------
+      Nr. Update Date     SS     Description
+      ---------------------------------------------
+      00         16.10.08 sk     created
+      01         16.11.09 sst    new local function CheckExternalDocNo
+      02         02.02.12 sst    description Length changed from 80 to 50 (as in Purchase Line)
+      03         16.02.12 sk     new fields + Due Date Calculation:
+                                 - 32 Payment Terms Code (Code10)
+                                 - 33 Due Date (Date)
+                                 - 34 Pmt. Discount Date (Date)
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-09-09  stw     1593         Fixes for BC14 (No. Series, Posting Group Length, USer ID)
+    }
+    END.
+  }
+}
+

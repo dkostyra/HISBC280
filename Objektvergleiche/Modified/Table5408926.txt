@@ -1,0 +1,56 @@
+OBJECT Table 5408926 DocType Translation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dokumenttyp šbersetzung;
+               ENU=Document Type Translation];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table ID            ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+                                                   CaptionML=[DEU=Tabellen Id;
+                                                              ENU=Table id];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Document Type       ;Integer       ;CaptionML=[DEU=Dokumentenart;
+                                                              ENU=Document type] }
+    { 3   ;   ;Schema Extension    ;Text100       ;CaptionML=[DEU=Schema Erg„nzung;
+                                                              ENU=Schema Extension] }
+  }
+  KEYS
+  {
+    {    ;Table ID,Document Type                  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Fields@1000000000 : Record 2000000041;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge
+      ------------------------------------------------------------------------------
+      Table for ECMBridge
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/kh    Klaus Haslach
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2015-01-28  HAG/kh              Create table ...
+    }
+    END.
+  }
+}
+

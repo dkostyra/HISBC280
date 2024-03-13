@@ -1,0 +1,947 @@
+OBJECT Table 5056261 UserLine/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.02.21;
+    Time=10:36:42;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnDelete=VAR
+               LbFlag@1000000000 : Boolean;
+             BEGIN
+               GrUserCock.RESET;
+               GrUserCock.SETRANGE(GrUserCock."User No.",Rec."User No.");
+               IF GrUserCock.FIND('-') THEN BEGIN
+                 GrUserCock.DELETEALL;
+               END;
+             END;
+
+    OnRename=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Benutzerzeile/TM;
+               ENU=User Line/TM];
+    Description=GrUserLineTM;
+  }
+  FIELDS
+  {
+    { 1   ;   ;User No.            ;Code50        ;TableRelation="User Line Vol.1/T"."User No.";
+                                                   CaptionML=[DEU=Benutzernr.;
+                                                              ENU=User No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes }
+    { 5010;   ;DimensionCode1      ;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code 1;
+                                                              ENU=DimensionCode1] }
+    { 5011;   ;DimensionValueFrom1 ;Code20        ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(DimensionCode1));
+                                                   CaptionML=[DEU=Dimension Wert von 1;
+                                                              ENU=DimensionValueFrom1] }
+    { 5013;   ;DimensionValueFromDescr1;Text250   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(DimensionCode1),
+                                                                                                                    DimensionValue=FIELD(DimensionValueFrom1)));
+                                                   CaptionML=[DEU=Dimension Wert von Beschreibung 1;
+                                                              ENU=DimensionValueFromDescr1];
+                                                   Editable=No }
+    { 5020;   ;DimensionValueTo1   ;Code20        ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(DimensionCode1));
+                                                   CaptionML=[DEU=Dimension Wert bis 1;
+                                                              ENU=DimensionValueTo1] }
+    { 5022;   ;DimensionValueToDescr1;Text250     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(DimensionCode1),
+                                                                                                                    DimensionValue=FIELD(DimensionValueTo1)));
+                                                   CaptionML=[DEU=Dimension Wert bis Beschreibung 1;
+                                                              ENU=DimensionValueToDescr1];
+                                                   Editable=No }
+    { 5030;   ;DimensionGroupNo1   ;Code20        ;TableRelation=DimensionGroup/TM.No.;
+                                                   CaptionML=[DEU=Dimensionsgruppe Nr. 1;
+                                                              ENU=DimensionGroupNo1] }
+    { 5032;   ;DimensionGroupDescr1;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionGroup/TM.Description WHERE (No.=FIELD(DimensionGroupNo1)));
+                                                   CaptionML=[DEU=Dimensionsgruppe Beschreibung 1;
+                                                              ENU=DimensionGroupDescr1];
+                                                   Editable=No }
+    { 5040;   ;DimensionCodeNOT1   ;Boolean       ;CaptionML=[DEU=Dimension Code NOT 1;
+                                                              ENU=DimensionCodeNOT1] }
+    { 5110;   ;DimensionCode2      ;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code 2;
+                                                              ENU=DimensionCode2] }
+    { 5111;   ;DimensionValueFrom2 ;Code20        ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(DimensionCode2));
+                                                   CaptionML=[DEU=Dimension Wert von 2;
+                                                              ENU=DimensionValueFrom2] }
+    { 5113;   ;DimensionValueFromDescr2;Text250   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(DimensionCode2),
+                                                                                                                    DimensionValue=FIELD(DimensionValueFrom2)));
+                                                   CaptionML=[DEU=Dimension Wert von Beschreibung 2;
+                                                              ENU=DimensionValueFromDescr2];
+                                                   Editable=No }
+    { 5120;   ;DimensionValueTo2   ;Code20        ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(DimensionCode2));
+                                                   CaptionML=[DEU=Dimension Wert bis 2;
+                                                              ENU=DimensionValueTo2] }
+    { 5122;   ;DimensionValueToDescr2;Text250     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(DimensionCode2),
+                                                                                                                    DimensionValue=FIELD(DimensionValueTo2)));
+                                                   CaptionML=[DEU=Dimension Wert bis Beschreibung 2;
+                                                              ENU=DimensionValueToDescr2];
+                                                   Editable=No }
+    { 5130;   ;DimensionGroupNo2   ;Code20        ;TableRelation=DimensionGroup/TM.No.;
+                                                   CaptionML=[DEU=Dimensionsgruppe Nr. 2;
+                                                              ENU=DimensionGroupNo2] }
+    { 5132;   ;DimensionGroupDescr2;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionGroup/TM.Description WHERE (No.=FIELD(DimensionGroupNo2)));
+                                                   CaptionML=[DEU=Dimensionsgruppe Beschreibung 2;
+                                                              ENU=DimensionGroupDescr2];
+                                                   Editable=No }
+    { 5140;   ;DimensionCodeNOT2   ;Boolean       ;CaptionML=[DEU=Dimension Code NOT 2;
+                                                              ENU=DimensionCodeNOT2] }
+    { 5150;   ;DimensionCodeCockpit;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code Cockpit;
+                                                              ENU=DimensionCodeCockpit] }
+    { 5151;   ;DimensionValueFromCockpit;Code20   ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(DimensionCodeCockpit));
+                                                   CaptionML=[DEU=Dimension Wert von Cockpit;
+                                                              ENU=DimensionValueFromCockpit] }
+    { 5153;   ;DimensionValueFromDescrCockpit;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(DimensionCodeCockpit),
+                                                                                                                    DimensionValue=FIELD(DimensionValueFromCockpit)));
+                                                   CaptionML=[DEU=Dimension Wert von Beschreibung Cockpit;
+                                                              ENU=DimensionValueFromDescrCockpit];
+                                                   Editable=No }
+    { 5160;   ;DimensionValueToCockpit;Code20     ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(DimensionCodeCockpit));
+                                                   CaptionML=[DEU=Dimension Wert bis Cockpit;
+                                                              ENU=DimensionValueToCockpit] }
+    { 5162;   ;DimensionValueToDescrCockpit;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(DimensionCodeCockpit),
+                                                                                                                    DimensionValue=FIELD(DimensionValueToCockpit)));
+                                                   CaptionML=[DEU=Dimension Wert bis Beschreibung Cockpit;
+                                                              ENU=DimensionValueToDescrCockpit];
+                                                   Editable=No }
+    { 5170;   ;DimensionGroupNoCockpit;Code20     ;TableRelation=DimensionGroup/TM.No.;
+                                                   CaptionML=[DEU=Dimensionsgruppe Nr. Cockpit;
+                                                              ENU=DimensionGroupNoCockpit] }
+    { 5172;   ;DimensionGroupDescrCockpit;Text250 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionGroup/TM.Description WHERE (No.=FIELD(DimensionGroupNoCockpit)));
+                                                   CaptionML=[DEU=Dimensionsgruppe Beschreibung Cockpit;
+                                                              ENU=DimensionGroupDescrCockpit];
+                                                   Editable=No }
+    { 5180;   ;DimensionCodeNOTCockpit;Boolean    ;CaptionML=[DEU=Dimension Code NOT Cockpit;
+                                                              ENU=DimensionCodeNOTCockpit] }
+    { 5200;   ;AccessOnlyOwnDataUser;Boolean      ;CaptionML=[DEU=Zugriff nur eigene Daten als Benutzer;
+                                                              ENU=AccessOnlyOwnDataUser] }
+    { 5210;   ;AccessOnlyOwnDataPassword;Boolean  ;CaptionML=[DEU=Zugriff nur eigene Daten ber Passwort;
+                                                              ENU=AccessOnlyOwnDataPassword] }
+    { 5220;   ;CockpitGeneralDeleted;Boolean      ;CaptionML=[DEU=Cockpit Generell gel”scht;
+                                                              ENU=CockpitGeneralDeleted] }
+    { 5350;   ;DimensionCodeAppl   ;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code Bewerbungen;
+                                                              ENU=DimensionCodeAppl] }
+    { 5351;   ;DimensionValueFromAppl;Code20      ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(DimensionCodeAppl));
+                                                   CaptionML=[DEU=Dimension Wert von Bewerbungen;
+                                                              ENU=DimensionValueFromAppl] }
+    { 5353;   ;DimensionValueFromDescrAppl;Text250;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(DimensionCodeAppl),
+                                                                                                                    DimensionValue=FIELD(DimensionValueFromAppl)));
+                                                   CaptionML=[DEU=Dimension Wert von Beschreibung Bewerbungen;
+                                                              ENU=DimensionValueFromDescrAppl];
+                                                   Editable=No }
+    { 5360;   ;DimensionValueToAppl;Code20        ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(DimensionCodeAppl));
+                                                   CaptionML=[DEU=Dimension Wert bis Bewerbungen;
+                                                              ENU=DimensionValueToAppl] }
+    { 5362;   ;DimensionValueToDescrAppl;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(DimensionCodeAppl),
+                                                                                                                    DimensionValue=FIELD(DimensionValueToAppl)));
+                                                   CaptionML=[DEU=Dimension Wert bis Beschreibung Bewerbungen;
+                                                              ENU=DimensionValueToDescrAppl];
+                                                   Editable=No }
+    { 5370;   ;DimensionGroupNoAppl;Code20        ;TableRelation=DimensionGroup/TM.No.;
+                                                   CaptionML=[DEU=Dimensionsgruppe Nr. Bewerbungen;
+                                                              ENU=DimensionGroupNoAppl] }
+    { 5372;   ;DimensionGroupDescrAppl;Text250    ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionGroup/TM.Description WHERE (No.=FIELD(DimensionGroupNoAppl)));
+                                                   CaptionML=[DEU=Dimensionsgruppe Beschreibung Bewerbungen;
+                                                              ENU=DimensionGroupDescrAppl];
+                                                   Editable=No }
+    { 5380;   ;DimensionCodeNOTAppl;Boolean       ;CaptionML=[DEU=Dimension Code NOT Bewerbungen;
+                                                              ENU=DimensionCodeNOTAppl] }
+    { 5400;   ;ApplicationFullAccess;Boolean      ;CaptionML=[DEU=Vollzugriff Bewerbungen;
+                                                              ENU=ApplicationFullAccess] }
+    { 6000;   ;PageSetup           ;Option        ;CaptionML=[DEU=Page Einrichtung;
+                                                              ENU=PageSetup];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6010;   ;PageUser            ;Option        ;CaptionML=[DEU=Page Benutzer;
+                                                              ENU=PageUser];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6020;   ;PageTableInitialization;Option     ;CaptionML=[DEU=Page Tabellen Initialisierung;
+                                                              ENU=PageTableInitialization];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6030;   ;PageEmployee        ;Option        ;CaptionML=[DEU=Page Personal;
+                                                              ENU=PageEmployee];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6040;   ;PageDimensionCodes  ;Option        ;CaptionML=[DEU=Page Dimensionscodes;
+                                                              ENU=PageDimensionCodes];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6050;   ;PageDimensionValues ;Option        ;CaptionML=[DEU=Page Dimensionswerte;
+                                                              ENU=PageDimensionValues];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6055;   ;PageDimensionGroups ;Option        ;CaptionML=[DEU=Page Dimensionsgruppen;
+                                                              ENU=PageDimensionGroups];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6060;   ;PageProperties      ;Option        ;CaptionML=[DEU=Page Eigenschaften;
+                                                              ENU=PageProperties];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6070;   ;PageCompGoalPotStructElement;Option;CaptionML=[DEU=Page Kompetenz/Ziel/Potenzial Struktur-Element;
+                                                              ENU=PageCompGoalPotStructElement];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6075;   ;PageCompGoalPotStructTree;Option   ;CaptionML=[DEU=Page Kompetenz/Ziel/Potenzial Struktur-Baum;
+                                                              ENU=PageCompGoalPotStructTree];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6080;   ;PageCompGoalPotAssTemp;Option      ;CaptionML=[DEU=Page Kompetenz/Ziel/Potenzial Bewertungsvorlagen;
+                                                              ENU=PageCompGoalPotAssTemp];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6090;   ;PageCompGoalPotPropGroups;Option   ;CaptionML=[DEU=Page Kompetenz/Ziel/Potenzial/Eigenschaft Gruppe;
+                                                              ENU=PageCompGoalPotPropGroups];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6100;   ;PageJobDescriptions ;Option        ;CaptionML=[DEU=Page Stellenbeschreibungen;
+                                                              ENU=PageJobDescriptions];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6110;   ;PageJobAdvertisements;Option       ;CaptionML=[DEU=Page Stellenausschreibungen;
+                                                              ENU=PageJobAdvertisements];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6120;   ;PageEmployeeControl ;Option        ;CaptionML=[DEU=Page Personal Steuerung;
+                                                              ENU=PageEmployeeControl];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6122;   ;PageEmployeeToDo    ;Option        ;CaptionML=[DEU=Page Personal To-Do;
+                                                              ENU=PageEmployeeToDo];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6125;   ;PageWorkflow        ;Option        ;CaptionML=[DEU=Page Workflow;
+                                                              ENU=PageWorkflow];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6130;   ;PageEmployeeApplications;Option    ;CaptionML=[DEU=Page Personal Bewerbungen;
+                                                              ENU=PageEmployeeApplications];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6135;   ;PageStatusApplications;Option      ;CaptionML=[DEU=Page Status Bewerbungen;
+                                                              ENU=PageStatusApplications];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6140;   ;PageEmployeeComplaints;Option      ;CaptionML=[DEU=Page Personal Beschwerden;
+                                                              ENU=PageEmployeeComplaints];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6150;   ;PageEmployeePropertyList;Option    ;CaptionML=[DEU=Page Personal Eigenschaften šbersicht;
+                                                              ENU=PageEmployeePropertyList];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6160;   ;PageEmployeeAssessments;Option     ;CaptionML=[DEU=Page Personal Bewertungen;
+                                                              ENU=PageEmployeeAssessments];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6165;   ;PageEmployeeGroups  ;Option        ;CaptionML=[DEU=Page Personal Gruppen;
+                                                              ENU=PageEmployeeGroups];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6170;   ;PageCockpitMessage  ;Option        ;CaptionML=[DEU=Page Cockpit Nachrichten;
+                                                              ENU=PageCockpitMessage];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6180;   ;PageCockpitMessageAdmin;Option     ;CaptionML=[DEU=Page Cockpit Nachrichten Administration;
+                                                              ENU=PageCockpitMessageAdmin];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6190;   ;PageCockpitReminderProperty;Option ;CaptionML=[DEU=Page Cockpit Erinnerungen Eigenschaften;
+                                                              ENU=PageCockpitReminderProperty];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6200;   ;PageDimensionChart  ;Option        ;CaptionML=[DEU=Page Dimensions-Diagramm;
+                                                              ENU=PageDimensionChart];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6210;   ;PageEmployeeChart   ;Option        ;CaptionML=[DEU=Page Personal-Diagramm;
+                                                              ENU=PageEmployeeChart];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6220;   ;PageJobChart        ;Option        ;CaptionML=[DEU=Page Stellen-Diagramm;
+                                                              ENU=PageJobChart];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6230;   ;PagePropertyGenerator;Option       ;CaptionML=[DEU=Page Eigenschafts-Generator;
+                                                              ENU=PagePropertyGenerator];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6240;   ;PageSoftTerminal    ;Option        ;CaptionML=[DEU=Page Soft-Terminal;
+                                                              ENU=PageSoftTerminal];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6250;   ;PageCockpitControl  ;Option        ;CaptionML=[DEU=Page Cockpit Steuerung;
+                                                              ENU=PageCockpitControl];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6260;   ;PageCockpitKeyData  ;Option        ;CaptionML=[DEU=Page Cockpit Kennzahlen;
+                                                              ENU=PageCockpitKeyData];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6270;   ;PageCockpitReminderEmployee;Option ;CaptionML=[DEU=Page Cockpit Erinnerungen Personal;
+                                                              ENU=PageCockpitReminderEmployee];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6280;   ;PageCockpitApplication;Option      ;CaptionML=[DEU=Page Cockpit Bewerbungen;
+                                                              ENU=PageCockpitApplication];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6290;   ;PageCockpitReminderEmplProp;Option ;CaptionML=[DEU=Page Cockpit Erinnerungen Personal Eigenschaften;
+                                                              ENU=PageCockpitReminderEmplProp];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6300;   ;PageTemplateTextProcessing;Option  ;CaptionML=[DEU=Page Vorlage Textverarbeitung;
+                                                              ENU=PageTemplateTextProcessing];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6310;   ;PagePeriodEnd       ;Option        ;CaptionML=[DEU=Page Periodenende;
+                                                              ENU=PagPeriodEnd];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6320;   ;PageLicenceCheck    ;Option        ;CaptionML=[DEU=Page Fhrerschein-Check;
+                                                              ENU=PageLicenceCheck];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6330;   ;PageQualificationMatrix;Option     ;CaptionML=[DEU=Page Qualifikations-Matrix;
+                                                              ENU=PageQualificationMatrix];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6500;   ;PropJob             ;Option        ;CaptionML=[DEU=Eig. Stelle;
+                                                              ENU=PropJob];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6510;   ;PropJobMatrix       ;Option        ;CaptionML=[DEU=Eig. Stellenmatrix;
+                                                              ENU=PropJobMatrix];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6520;   ;PropPosition        ;Option        ;CaptionML=[DEU=Eig. Position;
+                                                              ENU=PropPosition];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6530;   ;PropFunction        ;Option        ;CaptionML=[DEU=Eig. Funktion;
+                                                              ENU=PropFunction];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6540;   ;PropTask            ;Option        ;CaptionML=[DEU=Eig. Aufgabe;
+                                                              ENU=PropTask];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6550;   ;PropActivity        ;Option        ;CaptionML=[DEU=Eig. T„tigkeit;
+                                                              ENU=PropActivity];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6560;   ;PropContract        ;Option        ;CaptionML=[DEU=Eig. Vertrag;
+                                                              ENU=PropContract];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6570;   ;PropStatusHistory   ;Option        ;CaptionML=[DEU=Eig. Status Historie;
+                                                              ENU=PropStatusHistory];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6580;   ;PropEquipmentPayment;Option        ;CaptionML=[DEU=Eig. Ausstattung/Sachbezug;
+                                                              ENU=PropEquipmentPayment];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6590;   ;PropFavourites      ;Option        ;CaptionML=[DEU=Eig. Favoriten;
+                                                              ENU=PropFavourites];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6600;   ;PropGeneralInfoType ;Option        ;CaptionML=[DEU=Eig. Allgemeine Info Art;
+                                                              ENU=PropGeneralInfoType];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6610;   ;PropGeneralInfo     ;Option        ;CaptionML=[DEU=Eig. Allgemeine Info;
+                                                              ENU=PropGeneralInfo];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6620;   ;PropTemplate        ;Option        ;CaptionML=[DEU=Eig. Vorlage;
+                                                              ENU=PropTemplate];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6630;   ;PropAttachment      ;Option        ;CaptionML=[DEU=Eig. Anhang;
+                                                              ENU=PropAttachment];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6640;   ;PropInterview       ;Option        ;CaptionML=[DEU=Eig. Gespr„ch;
+                                                              ENU=PropInterview];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6650;   ;PropQualification   ;Option        ;CaptionML=[DEU=Eig. Qualifikation;
+                                                              ENU=PropQualification];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6660;   ;PropEducation       ;Option        ;CaptionML=[DEU=Eig. Ausbildung;
+                                                              ENU=PropEducation];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6670;   ;PropWorkingProgram  ;Option        ;CaptionML=[DEU=Eig. Arbeitsplan;
+                                                              ENU=PropWorkingProgram];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6680;   ;PropProfession      ;Option        ;CaptionML=[DEU=Eig. Beruf;
+                                                              ENU=PropProfession];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6690;   ;PropProfessionalExperience;Option  ;CaptionML=[DEU=Eig. Berufserfahrung;
+                                                              ENU=PropProfessionalExperience];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6700;   ;PropTitle           ;Option        ;CaptionML=[DEU=Eig. Titel;
+                                                              ENU=PropTitle];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6710;   ;PropSpecialSkillProject;Option     ;CaptionML=[DEU=Eig. Besondere Kenntnis/Projekt;
+                                                              ENU=PropSpecialSkillProject];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6720;   ;PropCertificate     ;Option        ;CaptionML=[DEU=Eig. Zertifikat;
+                                                              ENU=PropCertificate];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6730;   ;PropAward           ;Option        ;CaptionML=[DEU=Eig. Auszeichnung;
+                                                              ENU=PropAward];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6740;   ;PropInstitute       ;Option        ;CaptionML=[DEU=Eig. Institut;
+                                                              ENU=PropInstitute];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6750;   ;PropMembership      ;Option        ;CaptionML=[DEU=Eig. Mitgliedschaft;
+                                                              ENU=PropMembership];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6760;   ;PropIndividualPerspective;Option   ;CaptionML=[DEU=Eig. Individuelle Perspektive;
+                                                              ENU=PropIndividualPerspective];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6770;   ;PropDenomination    ;Option        ;CaptionML=[DEU=Eig. Konfession;
+                                                              ENU=PropDenomination];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6780;   ;PropLanguage        ;Option        ;CaptionML=[DEU=Eig. Sprache;
+                                                              ENU=PropLanguage];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6790;   ;PropBudgetCompensation;Option      ;CaptionML=[DEU=Eig. Budget/Vergtung;
+                                                              ENU=PropBudgetCompensation];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6800;   ;PropLocation        ;Option        ;CaptionML=[DEU=Eig. Ort;
+                                                              ENU=PropLocation];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6810;   ;PropReason          ;Option        ;CaptionML=[DEU=Eig. Grund;
+                                                              ENU=PropReason];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6820;   ;PropAssessmentLevel ;Option        ;CaptionML=[DEU=Eig. Bewertungsgrad;
+                                                              ENU=PropAssessmentLevel];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 6900;   ;DimensionCodeProp   ;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code Eigenschaft;
+                                                              ENU=DimensionCodeProperty] }
+    { 6910;   ;DimensionValueFromProp;Code20      ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(DimensionCodeProp));
+                                                   CaptionML=[DEU=Dimension Wert von Eigenschaft;
+                                                              ENU=DimensionValueFromProperty] }
+    { 6915;   ;DimensionValueFromDescrProp;Text250;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(DimensionCodeProp),
+                                                                                                                    DimensionValue=FIELD(DimensionValueFromProp)));
+                                                   CaptionML=[DEU=Dimension Wert von Beschreibung Eigenschaft;
+                                                              ENU=DimensionValueFromDescrProp];
+                                                   Editable=No }
+    { 6920;   ;DimensionValueToProp;Code20        ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(DimensionCodeProp));
+                                                   CaptionML=[DEU=Dimension Wert bis Eigenschaft;
+                                                              ENU=DimensionValueToProperty] }
+    { 6925;   ;DimensionValueToDescrProp;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(DimensionCodeProp),
+                                                                                                                    DimensionValue=FIELD(DimensionValueToProp)));
+                                                   CaptionML=[DEU=Dimension Wert bis Beschreibung Eigenschaft;
+                                                              ENU=DimensionValueToDescrProp];
+                                                   Editable=No }
+    { 6930;   ;DimensionGroupNoProp;Code20        ;TableRelation=DimensionGroup/TM.No.;
+                                                   CaptionML=[DEU=Dimensionsgruppe Nr. Eigenschaft;
+                                                              ENU=DimensionGroupNoProperty] }
+    { 6935;   ;DimensionGroupDescrProp;Text250    ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionGroup/TM.Description WHERE (No.=FIELD(DimensionGroupNoProp)));
+                                                   CaptionML=[DEU=Dimensionsgruppe Beschreibung Eigenschaft;
+                                                              ENU=DimensionGroupDescrProp];
+                                                   Editable=No }
+    { 6940;   ;DimensionCodeNOTProp;Boolean       ;CaptionML=[DEU=Dimension Code NOT Eigenschaft;
+                                                              ENU=DimensionCodeNOTProp] }
+    { 7000;   ;EmplAll             ;Option        ;CaptionML=[DEU=Pers. Alle;
+                                                              ENU=EmplAll];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7010;   ;EmplFavourites      ;Option        ;CaptionML=[DEU=Pers. Favoriten;
+                                                              ENU=EmplFavourites];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7020;   ;EmplDimension       ;Option        ;CaptionML=[DEU=Pers. Dimension;
+                                                              ENU=EmplDimension];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7030;   ;EmplJob             ;Option        ;CaptionML=[DEU=Pers. Stelle;
+                                                              ENU=EmplJob];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7040;   ;EmplRelationMatrix  ;Option        ;CaptionML=[DEU=Pers. Personal Beziehungsmatrix;
+                                                              ENU=EmplRelationMatrix];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7050;   ;EmplPosition        ;Option        ;CaptionML=[DEU=Pers. Position;
+                                                              ENU=EmplPosition];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7060;   ;EmplFunction        ;Option        ;CaptionML=[DEU=Pers. Funktion;
+                                                              ENU=EmplFunction];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7070;   ;EmplTask            ;Option        ;CaptionML=[DEU=Pers. Aufgabe;
+                                                              ENU=EmplTask];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7080;   ;EmplActivity        ;Option        ;CaptionML=[DEU=Pers. T„tigkeit;
+                                                              ENU=EmplActivity];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7090;   ;EmplContract        ;Option        ;CaptionML=[DEU=Pers. Vertrag;
+                                                              ENU=EmplContract];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7100;   ;EmplStatusHistory   ;Option        ;CaptionML=[DEU=Pers. Status Historie;
+                                                              ENU=EmplStatusHistory];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7110;   ;EmplEquipmentPayment;Option        ;CaptionML=[DEU=Pers. Ausstattung/Sachbezug;
+                                                              ENU=EmplEquipmentPayment];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7120;   ;EmplLanguage        ;Option        ;CaptionML=[DEU=Pers. Sprache;
+                                                              ENU=EmplLanguage];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7130;   ;EmplReason          ;Option        ;CaptionML=[DEU=Pers. Grund;
+                                                              ENU=EmplReason];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7140;   ;EmplGeneralInfo     ;Option        ;CaptionML=[DEU=Pers. Allgemeine Info;
+                                                              ENU=EmplGeneralInfo];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7150;   ;EmplBudgetCompensation;Option      ;CaptionML=[DEU=Pers. Budget/Vergtung;
+                                                              ENU=EmplBudgetCompensation];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7160;   ;EmplAttachment      ;Option        ;CaptionML=[DEU=Pers. Anhang;
+                                                              ENU=EmplAttachment];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7165;   ;EmplAttachmentApplication;Option   ;CaptionML=[DEU=Pers. Anhang Bewerbung;
+                                                              ENU=EmplAttachmentApplication];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7170;   ;EmplInterview       ;Option        ;CaptionML=[DEU=Pers. Gespr„ch;
+                                                              ENU=EmplInterview];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7180;   ;EmplQualification   ;Option        ;CaptionML=[DEU=Pers. Qualifikation;
+                                                              ENU=EmplQualification];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7190;   ;EmplEducation       ;Option        ;CaptionML=[DEU=Pers. Ausbildung;
+                                                              ENU=EmplEducation];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7200;   ;EmplWorkingProgram  ;Option        ;CaptionML=[DEU=Pers. Arbeitsplan;
+                                                              ENU=EmplWorkingProgram];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7210;   ;EmplProfession      ;Option        ;CaptionML=[DEU=Pers. Beruf;
+                                                              ENU=EmplProfession];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7220;   ;EmplProfessionalExperience;Option  ;CaptionML=[DEU=Pers. Berufserfahrung;
+                                                              ENU=EmplProfessionalExperience];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7230;   ;EmplTitle           ;Option        ;CaptionML=[DEU=Pers. Titel;
+                                                              ENU=EmplTitle];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7240;   ;EmplSpecialSkillProject;Option     ;CaptionML=[DEU=Pers. Besondere Kenntnis/Projekt;
+                                                              ENU=EmplSpecialSkillProject];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7250;   ;EmplCertificate     ;Option        ;CaptionML=[DEU=Pers. Zertifikat;
+                                                              ENU=EmplCertificate];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7260;   ;EmplAward           ;Option        ;CaptionML=[DEU=Pers. Auszeichnung;
+                                                              ENU=EmplAward];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7280;   ;EmplMembership      ;Option        ;CaptionML=[DEU=Pers. Mitgliedschaft;
+                                                              ENU=EmplMembership];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7290;   ;EmplIndividualPerspective;Option   ;CaptionML=[DEU=Pers. Individuelle Perspektive;
+                                                              ENU=EmplIndividualPerspective];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7310;   ;EmplCompetenceGroup ;Option        ;CaptionML=[DEU=Pers. Kompetenz-Gruppe;
+                                                              ENU=EmplCompetenceGroup];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7320;   ;EmplGoalGroup       ;Option        ;CaptionML=[DEU=Pers. Ziel-Gruppe;
+                                                              ENU=EmplGoalGroup];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7330;   ;EmplPotentialGroup  ;Option        ;CaptionML=[DEU=Pers. Potenzial-Gruppe;
+                                                              ENU=EmplPotentialGroup];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7335;   ;EmplPropertyGroup   ;Option        ;CaptionML=[DEU=Pers. Eigenschaft-Gruppe;
+                                                              ENU=EmplPropertyGroup];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7340;   ;EmplSetup           ;Option        ;CaptionML=[DEU=Pers. Einrichtung;
+                                                              ENU=EmplSetup];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7350;   ;EmplAssessmentSum   ;Option        ;CaptionML=[DEU=Pers. Bewertung Summen;
+                                                              ENU=EmplAssessmentSum];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 7360;   ;EmplHistory         ;Option        ;CaptionML=[DEU=Pers. Historie;
+                                                              ENU=EmplHistory];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 8000;   ;RepVacationList     ;Option        ;CaptionML=[DEU=Rep. Urlaubsliste;
+                                                              ENU=RepVacationList];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 8010;   ;RepRemainingVacationList;Option    ;CaptionML=[DEU=Rep. Resturlaubsliste;
+                                                              ENU=RepRemainingVacationList];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 8020;   ;RepAbsencesCalendar ;Option        ;CaptionML=[DEU=Rep. Fehlzeiten Jahreskalender;
+                                                              ENU=RepAbsencesCalendar];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 8030;   ;RepAbsencesMonthlyOverview;Option  ;CaptionML=[DEU=Rep. Fehlzeiten Monatsbersicht;
+                                                              ENU=RepAbsencesMonthlyOverview];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 8040;   ;RepAbsencesAnnualOverview;Option   ;CaptionML=[DEU=Rep. Fehlzeiten Jahresbersicht;
+                                                              ENU=RepAbsencesAnnualOverview];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 8050;   ;RepTimeAccountPeriodic;Option      ;CaptionML=[DEU=Rep. Zeitkonten periodisch;
+                                                              ENU=RepTimeAccountPeriodic];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 8060;   ;RepBirthdayList     ;Option        ;CaptionML=[DEU=Rep. Geburtstagsliste;
+                                                              ENU=RepBirthdayList];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 8070;   ;RepEmployeeScoreCard;Option        ;CaptionML=[DEU=Rep. Mitarbeiter Score-Card;
+                                                              ENU=RepEmployeeScoreCard];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 8080;   ;RepQualificationList;Option        ;CaptionML=[DEU=Rep. Qualifikations-Liste;
+                                                              ENU=Rep Qualification-List];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 9000;   ;CompGoalPotAll      ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.CompGoalPotAll THEN BEGIN
+                                                                  Rec.CompGoalPotCurrentPeriod := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Alle;
+                                                              ENU=CompGoalPotAll] }
+    { 9010;   ;CompGoalPotCurrentPeriod;Boolean   ;OnValidate=BEGIN
+                                                                IF Rec.CompGoalPotCurrentPeriod THEN BEGIN
+                                                                  Rec.CompGoalPotAll := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Aktuelle Periode;
+                                                              ENU=CompGoalPotCurrentPeriod] }
+    { 9020;   ;CompGoalPotEvaluationTarget;Boolean;CaptionML=[DEU=Kompetenz/Ziel/Potenzial Sollvorgabe;
+                                                              ENU=CompGoalPotEvaluationTarget] }
+    { 9030;   ;CompGoalPotTargetScaleMax;Boolean  ;OnValidate=BEGIN
+                                                                IF Rec.CompGoalPotTargetScaleMax THEN BEGIN
+                                                                  Rec.CompGoalPotTargetScaleNum := 0;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Skala Maximal;
+                                                              ENU=CompGoalPotTargetScaleMax] }
+    { 9040;   ;CompGoalPotTargetScaleNum;Integer  ;OnValidate=BEGIN
+                                                                IF Rec.CompGoalPotTargetScaleNum > 0 THEN BEGIN
+                                                                  Rec.CompGoalPotTargetScaleMax := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Skala Nummer;
+                                                              ENU=CompGoalPotTargetScaleNum] }
+    { 9050;   ;CompGoalPotPerformAssessment;Boolean;
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Leistungsbewertung;
+                                                              ENU=CompGoalPotPerformAssessment] }
+    { 9060;   ;CompGoalPotAssessScaleMax;Boolean  ;OnValidate=BEGIN
+                                                                IF Rec.CompGoalPotAssessScaleMax THEN BEGIN
+                                                                  Rec.CompGoalPotAssessScaleNum := 0;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Skala Maximal;
+                                                              ENU=CompGoalPotAssessScaleMax] }
+    { 9070;   ;CompGoalPotAssessScaleNum;Integer  ;OnValidate=BEGIN
+                                                                IF Rec.CompGoalPotAssessScaleNum > 0 THEN BEGIN
+                                                                  Rec.CompGoalPotAssessScaleMax := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Skala Nummer;
+                                                              ENU=CompGoalPotAssessScaleNum] }
+    { 9100;   ;PropertyAll         ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.PropertyAll THEN BEGIN
+                                                                  Rec.PropertyCurrentPeriod := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Eigenschaft Alle;
+                                                              ENU=PropertyAll] }
+    { 9110;   ;PropertyCurrentPeriod;Boolean      ;OnValidate=BEGIN
+                                                                IF Rec.PropertyCurrentPeriod THEN BEGIN
+                                                                  Rec.PropertyAll := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Eigenschaft Aktuelle Periode;
+                                                              ENU=PropertyCurrentPeriod] }
+    { 9120;   ;PropertyEvaluationTarget;Boolean   ;CaptionML=[DEU=Eigenschaft Sollvorgabe;
+                                                              ENU=PropertyEvaluationTarget] }
+    { 9130;   ;PropertyTargetScaleMax;Boolean     ;OnValidate=BEGIN
+                                                                IF Rec.PropertyTargetScaleMax THEN BEGIN
+                                                                  Rec.PropertyTargetScaleNum := 0;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Eigenschaft Skala Maximal;
+                                                              ENU=PropertyTargetScaleMax] }
+    { 9140;   ;PropertyTargetScaleNum;Integer     ;OnValidate=BEGIN
+                                                                IF Rec.PropertyTargetScaleNum > 0 THEN BEGIN
+                                                                  Rec.PropertyTargetScaleMax := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Eigenschaft Skala Nummer;
+                                                              ENU=PropertyTargetScaleNum] }
+    { 9150;   ;PropertyPerformAssessment;Boolean  ;CaptionML=[DEU=Eigenschaft Leistungsbewertung;
+                                                              ENU=PropertyPerformAssessment] }
+    { 9160;   ;PropertyAssessScaleMax;Boolean     ;OnValidate=BEGIN
+                                                                IF Rec.PropertyAssessScaleMax THEN BEGIN
+                                                                  Rec.PropertyAssessScaleNum := 0;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Eigenschaft Skala Maximal;
+                                                              ENU=PropertyAssessScaleMax] }
+    { 9170;   ;PropertyAssessScaleNum;Integer     ;OnValidate=BEGIN
+                                                                IF Rec.PropertyAssessScaleNum > 0 THEN BEGIN
+                                                                  Rec.PropertyAssessScaleMax := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Eigenschaft Skala Nummer;
+                                                              ENU=PropertyAssessScaleNum] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte Žnderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte Žnderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte Žnderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;User No.,Line No.                       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrUserLineTM@1113500001 : Record 5056261;
+      GrUserCock@1000000000 : Record 5056430;
+      TgError001@1000000001 : TextConst 'DEU="Dieser Benutzer ist als Vorlage noch bei anderen Benutzern zugeordnet und daher nicht l”schbar - bei diesen muss die Zuordnung zun„chst entfernt werden ";ENU=This user is still assigned as template at other users and cannot be deleted - this assignment has to be deleted first';
+
+    BEGIN
+    END.
+  }
+}
+

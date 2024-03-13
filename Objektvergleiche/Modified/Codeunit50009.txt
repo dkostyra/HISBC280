@@ -1,0 +1,176 @@
+OBJECT Codeunit 50009 ZDE Release Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.11.23;
+    Time=01:00:00;
+    Modified=Yes;
+    Version List=KVS14.00,KVS004;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            ERROR(PostingNotApprovedErr);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TempVisionSetupVol3T@50000 : Record 5056443;
+      PostingNotApprovedErr@50001 : TextConst 'DEU=Zeitbuchung an einem Sonn.-, oder Feiertag ohne Genehmigung nicht mîglich, bitte einen Antrag per Soft-Terminal stellen!;ENU=Time posting on a Sunday or holiday without approval is not allowed. Please make a request via soft terminal!';
+      NoTimeAccountFoundErr@50002 : TextConst 'DEU=Es wurde kein Genehmigungskonto gefunden. Dies ist zwingend notwendig fÅr die aktivierte Feiertagsgenehmigung.;ENU=No approval account was found.  This is required for the activated vacation approval.';
+      AccountClassInvalidErr@50003 : TextConst 'DEU=%1 muss in %2, fÅr eine aktivierte Feiertagsgenehmigung, einen Wert enthalten.';
+
+    [EventSubscriber(Codeunit,5026223,OnBeforeCode)]
+    LOCAL PROCEDURE ReleaseZDECardOnBeforePost@50000(VAR ZDEHeaderVar@50000 : Record 5026244;VAR NoMessagesVar@50001 : Boolean);
+    VAR
+      ReleaseZDECardLoc@50002 : Codeunit 5026225;
+      TimeCheckSetupLoc@50003 : Record 50615;
+    BEGIN
+      IF ZDEHeaderVar.ISTEMPORARY THEN
+        EXIT;
+
+      TimeCheckSetupLoc.GET;
+      IF NOT TimeCheckSetupLoc."Auto Release on Posting" THEN
+        EXIT;
+
+      IF ZDEHeaderVar.Status = ZDEHeaderVar.Status::open THEN
+        ReleaseZDECardLoc.RUN(ZDEHeaderVar);
+    END;
+
+    [EventSubscriber(Codeunit,5026225,OnBeforeReleaseZDEHeader)]
+    LOCAL PROCEDURE CheckZDEApprovalOnBeforeReleaseZDECard@50001(VAR ZDEHeaderVar@50000 : Record 5026244);
+    BEGIN
+      IF ZDEHeaderVar.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT IsApprovalNecessaryFromSetup THEN
+        EXIT;
+
+      IF CheckBaseCalenderChange(ZDEHeaderVar.Date) THEN BEGIN
+        CheckTimeEntry(ZDEHeaderVar.Date,ZDEHeaderVar."No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE IsApprovalNecessaryFromSetup@50002() : Boolean;
+    BEGIN
+      TempVisionSetupVol3T.GET('1');
+      IF (TempVisionSetupVol3T."HôR/PubHolApproval") AND
+         (TempVisionSetupVol3T."HôR/TAClassIndividual" = TempVisionSetupVol3T."HôR/TAClassIndividual"::" ")
+      THEN
+        ERROR(AccountClassInvalidErr,TempVisionSetupVol3T.FIELDCAPTION("HôR/PubHolApproval"),TempVisionSetupVol3T.TABLECAPTION);
+      EXIT(TempVisionSetupVol3T."HôR/PubHolApproval");
+    END;
+
+    PROCEDURE CheckBaseCalenderChange@50003(PostingDatePar@50002 : Date) : Boolean;
+    VAR
+      DateLoc@50000 : Record 2000000007;
+      ResourcesSetupLoc@50001 : Record 314;
+      CalendarMgtLoc@50003 : Codeunit 7600;
+      TempText@50004 : Text;
+    BEGIN
+      ResourcesSetupLoc.GET;
+
+      DateLoc.GET(DateLoc."Period Type"::Date,PostingDatePar);
+      IF (CalendarMgtLoc.CheckCustomizedDateStatus(0,'','',ResourcesSetupLoc."Base Calendar Code",PostingDatePar,TempText)) AND
+         (DateLoc."Period No." <> 6) // Saturday
+      THEN
+        EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CheckTimeEntry@50004(PostingDatePar@50001 : Date;ResourceNoPar@50002 : Code[20]);
+    VAR
+      EmployeeFieldLineLoc@50000 : Record 5056262;
+      UserSetupLoc@50003 : Record 91;
+      EmployeeLoc@50004 : Record 5056260;
+      TimeAccountLoc@50005 : Record 5056290;
+      FoundLoc@50006 : Boolean;
+    BEGIN
+      FoundLoc := FALSE;
+
+      // Find User and tempvision employee
+      UserSetupLoc.SETRANGE("Resource No.",ResourceNoPar);
+      UserSetupLoc.FINDFIRST;
+      EmployeeLoc.SETRANGE("Employee User ID",UserSetupLoc."User ID");
+      EmployeeLoc.FINDFIRST;
+
+      // filter time acocunts according to new setup field
+      TimeAccountLoc.SETRANGE("Class (Individual)",TempVisionSetupVol3T."HôR/TAClassIndividual");
+      IF TimeAccountLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        EmployeeFieldLineLoc.SETRANGE("W/Employee No.",EmployeeLoc."No.");
+        EmployeeFieldLineLoc.SETRANGE("W/From Date",PostingDatePar);
+        EmployeeFieldLineLoc.SETRANGE("W/Status Appl. Management",EmployeeFieldLineLoc."W/Status Appl. Management"::Approved);
+        REPEAT
+          // find time entry for time account
+          EmployeeFieldLineLoc.SETRANGE("W/Time Acc. No. - Miss. Day 1",TimeAccountLoc."No.");
+          IF NOT EmployeeFieldLineLoc.ISEMPTY THEN BEGIN
+            EXIT; // found = approved
+          END;
+        UNTIL (TimeAccountLoc.NEXT = 0);
+      END ELSE BEGIN
+        ERROR(NoTimeAccountFoundErr);
+      END;
+
+      ERROR(PostingNotApprovedErr); // not found = not approved
+    END;
+
+    [EventSubscriber(Table,5026243,OnAfterModifyEvent)]
+    PROCEDURE Sub_T5026243_OnAfterModify@50018(VAR Rec@50000 : Record 5026243;VAR xRec@50001 : Record 5026243;RunTrigger@50002 : Boolean);
+    BEGIN
+      CalcZDEHEaderBreakTime(Rec);
+    END;
+
+    [EventSubscriber(Table,5026243,OnAfterDeleteEvent)]
+    PROCEDURE Sub_T5026243_OnAfterDelete@50005(VAR Rec@50000 : Record 5026243;RunTrigger@50001 : Boolean);
+    BEGIN
+      CalcZDEHEaderBreakTime(Rec);
+    END;
+
+    LOCAL PROCEDURE CalcZDEHEaderBreakTime@50019(ZDELinePar@50000 : Record 5026243);
+    VAR
+      ZDEHeaderLoc@50001 : Record 5026244;
+      ZDELineLoc@50002 : Record 5026243;
+    BEGIN
+      ZDEHeaderLoc.SETRANGE("No.",ZDELinePar."ZDE No.");
+      ZDEHeaderLoc.SETRANGE(Date,ZDELinePar.Date);
+      IF ZDEHeaderLoc.FINDFIRST() THEN BEGIN  //suche alle Zeilen zu der ZDE Karte
+        ZDELineLoc.SETRANGE("ZDE No.",ZDELinePar."ZDE No.");
+        ZDELineLoc.SETRANGE(Date,ZDELinePar.Date);
+        //sortiere nach startzeit audsteigend
+        ZDELineLoc.SETCURRENTKEY("Start Time");
+        ZDELineLoc.SETASCENDING("Start Time",TRUE);
+        //finde ersten Datensatz
+        IF (ZDELineLoc.FINDFIRST()) AND (ZDELineLoc."Start Time" <> 0T) THEN BEGIN
+        //Schreibe Startzeit in Kopf mit einem Vallidate in Startzeit
+          ZDEHeaderLoc.VALIDATE("From Time",ZDELineLoc."Start Time");
+        END;
+        //finde letzten Datensatz
+        IF ZDELineLoc.FINDLAST() THEN BEGIN
+        //Schreibe Endzeit in Kopf mit einem VaN
+          IF ZDELineLoc."End Time" <> 0T THEN BEGIN
+            ZDEHeaderLoc.VALIDATE("To Time", ZDELineLoc."End Time");
+          END ELSE BEGIN
+            ZDEHeaderLoc.VALIDATE("To Time",ZDELinePar."End Time");
+          END;
+        END;
+        ZDEHeaderLoc.CALCFIELDS("Qty. Allocated");
+        ZDEHeaderLoc.VALIDATE("Break Time",((ZDEHeaderLoc."To Time" - ZDEHeaderLoc."From Time") / 3600000)-(ZDEHeaderLoc."Qty. Allocated"));
+        ZDEHeaderLoc.MODIFY(TRUE);
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     1573         Created
+    }
+    END.
+  }
+}
+

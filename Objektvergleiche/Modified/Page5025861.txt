@@ -1,0 +1,288 @@
+OBJECT Page 5025861 Job Column Layout
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA11.00.20,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projekt Spaltenlayout;
+               ENU=Job Column Layout];
+    SaveValues=Yes;
+    SourceTable=Table5025864;
+    DataCaptionFields=Column Layout Name;
+    PageType=Worksheet;
+    AutoSplitKey=Yes;
+    OnOpenPage=VAR
+                 __PSA__@5025851 : Integer;
+                 FASetupLoc@5025850 : Record 5603;
+               BEGIN
+                 AccSchedManagement.OpenColumns(CurrentColumnName,Rec);
+
+                 // Start PSA001.psc
+                 FASetupLoc.GET;
+                 FAJobIntegrationActive := FASetupLoc."FA Job Integration Active";
+                 // Stop PSA001.psc
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF NOT DimCaptionsInitialized THEN
+                         DimCaptionsInitialized := TRUE;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 18  ;1   ;Field     ;
+                Lookup=Yes;
+                AssistEdit=No;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen des Datensatzes an.;
+                           ENU=Specifies the name of the record.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr=CurrentColumnName;
+                TableRelation="Job Column Layout Name".Name;
+                OnValidate=BEGIN
+                             AccSchedManagement.CheckColumnName(CurrentColumnName);
+                             CurrentColumnNameOnAfterValida;
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(AccSchedManagement.LookupColumnName(CurrentColumnName,Text));
+                         END;
+
+                ImplicitType=Code10 }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilennummer fÅr die Kontenschemaspalte an.;
+                           ENU=Specifies the line number for the account schedule column.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Line No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer fÅr die Kontenschemaspalte an.;
+                           ENU=Specifies a number for the account schedule column.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Column No.";
+                ImplicitType=Code10 }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt einen Kopf fÅr die Spalte fest.;
+                           ENU=Specifies a header for the column.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Column Header";
+                ImplicitType=Text30 }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Spaltentyp fÅr die Kontenschemaspalte an.;
+                           ENU=Specifies the column type for the account schedule column.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Column Type";
+                ImplicitType=Option }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Posten an, die in die BetrÑge in der Kontenschemaspalte einbezogen werden.;
+                           ENU=Specifies the type of ledger entries that will be included in the amounts in the account schedule column.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Ledger Entry Type";
+                ImplicitType=Option }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Posten an, die in die BetrÑge in der Kontenschemaspalte einbezogen werden.;
+                           ENU=Specifies the type of entries that will be included in the amounts in the account schedule column.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Amount Type";
+                ImplicitType=Option }
+
+    { 5025850;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob bei Verwendung der Postenart "Projektposten" alle EinstandsbetrÑge von Anlagen berÅcksichtigt werden sollen, inkl. Anschaffungskosten und VerkÑufen. Andernfalls flie·en nur die Ab-/ und Zuschreibungen der Anlagen mit ein.;
+                           ENU=Specifies for the Ledger Entry Type "Job Ledger" if all costs of FAs should be applied including akquisition and sales amounts. Otherwise only depreciation and appreciation will be included.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Include FA Total Cost";
+                Visible=FAJobIntegrationActive;
+                Enabled=FAJobIntegrationActive;
+                Editable="Ledger Entry Type" = 0;
+                ImplicitType=Boolean }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt eine Formel fest. Das Ergebnis der Formelberechnung wird beim Drucken des Kontenschemas in der Spalte ausgegeben.;
+                           ENU=Specifies a formula. The result of the formula will appear in the column when the account schedule is printed.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr=Formula;
+                ImplicitType=Code80 }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob SollbetrÑge in Berichten als negative BetrÑge mit Minuszeichen und HabenbetrÑge als positive BetrÑge angezeigt werden.;
+                           ENU=Specifies whether to show debits in reports as negative amounts (that is, with a minus sign) and credits as positive amounts.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Show Opposite Sign";
+                ImplicitType=Boolean }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Datumsformel an, die angibt, welche Datumsangaben zur Berechnung der BetrÑge in dieser Spalte verwendet werden sollen.;
+                           ENU=Specifies a date formula that specifies which dates should be used to calculate the amount in this column.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Comparison Date Formula";
+                ImplicitType=DateFormula }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Periodenformel an, die angibt, welche Buchhaltungsperioden zur Berechnung der BetrÑge in dieser Spalte verwendet werden sollen.;
+                           ENU=Specifies a period formula that specifies the accounting periods that you want to use to calculate the amount in this column.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Comparison Period Formula";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die BetrÑge in der Spalte in Berichten angezeigt werden sollen.;
+                           ENU=Specifies when you want the amounts in the column to be shown in reports.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr=Show;
+                ImplicitType=Option }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass eingerÅckte Zeilen angezeigt werden.;
+                           ENU=Specifies that indented lines are shown.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Show Indented Lines";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Include in Project Control";
+                ImplicitType=Boolean }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Rundungsfaktor fÅr BetrÑge in dieser Spalte an.;
+                           ENU=Specifies a rounding factor for amounts in the column.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Rounding Factor";
+                ImplicitType=Option }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, welche DimensionswertbetrÑge in dieser Spalte summiert werden. Wenn es sich um eine Spalte vom Typ "Formel" handelt, mÅssen Sie in diesem Feld nichts eingeben. Lassen Sie dieses Feld auch dann leer, wenn die BetrÑge in der Zeile nicht nach Dimension gefiltert werden sollen.;
+                           ENU=Specifies which dimension value amounts will be totaled in this column. If the column type of the column is Formula, you must not enter anything in this field. Also, if you do not wish the amounts on the line to be filtered by dimension, you should leave this field blank.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Dimension 1 Totaling";
+                Visible=FALSE;
+                OnLookup=BEGIN
+                           EXIT(LookUpDimFilter(1,Text));
+                         END;
+
+                ImplicitType=Text80 }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, welche DimensionswertbetrÑge in dieser Spalte summiert werden. Wenn es sich um eine Spalte vom Typ "Formel" handelt, mÅssen Sie in diesem Feld nichts eingeben. Lassen Sie dieses Feld auch dann leer, wenn die BetrÑge in der Zeile nicht nach Dimension gefiltert werden sollen.;
+                           ENU=Specifies which dimension value amounts will be totaled in this column. If the column type of the column is Formula, you must not enter anything in this field. Also, if you do not wish the amounts on the line to be filtered by dimension, you should leave this field blank.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Dimension 2 Totaling";
+                Visible=FALSE;
+                OnLookup=BEGIN
+                           EXIT(LookUpDimFilter(2,Text));
+                         END;
+
+                ImplicitType=Text80 }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, welche DimensionswertbetrÑge in dieser Spalte summiert werden. Wenn es sich um den Typ "Formel" handelt, mÅssen Sie in diesem Feld nichts eingeben. Lassen Sie dieses Feld auch dann leer, wenn die BetrÑge in der Zeile nicht nach Dimension gefiltert werden sollen.;
+                           ENU=Specifies which dimension value amounts will be totaled in this column. If the column type is Formula, you must not enter anything in this field. Also, if you do not wish the amounts on the line to be filtered by dimension, you should leave this field blank.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Dimension 3 Totaling";
+                Visible=FALSE;
+                OnLookup=BEGIN
+                           EXIT(LookUpDimFilter(3,Text));
+                         END;
+
+                ImplicitType=Text80 }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, welche DimensionswertbetrÑge in dieser Spalte summiert werden. Wenn es sich um den Typ "Formel" handelt, mÅssen Sie in diesem Feld nichts eingeben. Lassen Sie dieses Feld auch dann leer, wenn die BetrÑge in der Zeile nicht nach Dimension gefiltert werden sollen.;
+                           ENU=Specifies which dimension value amounts will be totaled in this column. If the column type is Formula, you must not enter anything in this field. Also, if you do not wish the amounts on the line to be filtered by dimension, you should leave this field blank.];
+                ApplicationArea=#KVSPSAJobAcc;
+                SourceExpr="Dimension 4 Totaling";
+                Visible=FALSE;
+                OnLookup=BEGIN
+                           EXIT(LookUpDimFilter(4,Text));
+                         END;
+
+                ImplicitType=Text80 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#KVSPSAJobAcc;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#KVSPSAJobAcc;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      AccSchedManagement@1000 : Codeunit 5025869;
+      CurrentColumnName@1001 : Code[10];
+      DimCaptionsInitialized@1005 : Boolean;
+      FAJobIntegrationActive@5025850 : Boolean;
+
+    LOCAL PROCEDURE CurrentColumnNameOnAfterValida@19064415();
+    BEGIN
+      CurrPage.SAVERECORD;
+      AccSchedManagement.SetColumnName(CurrentColumnName,Rec);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    [External]
+    PROCEDURE SetColumnLayoutName@1(NewColumnName@1000 : Code[10]);
+    BEGIN
+      CurrentColumnName := NewColumnName;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Job Column Layout
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2018-03-23  stw  1920         Reapply Changes from STandard
+      001 2018-09-11  psc  1952         Global added: FAJobIntegrationActive
+                                        Code added
+                                        Field added: "Include FA Total Cost"
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS033  2020-01-02  DAKO                 New Field "Include in Project Control"
+    }
+    END.
+  }
+}
+

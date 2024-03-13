@@ -1,0 +1,83 @@
+OBJECT Table 6085702 CDC Purchase Line Relationship
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW13.70.00.5.50,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Einkaufszeilenbeziehung;
+               ENU=Purchase Line Relationship];
+    Description=KVSHIS: Add LookupPageID;
+    LookupPageID=Page50006;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Anfrage,Bestellung,Rechnung,Gutschrift,Rahmenbestellung,Reklamation;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order;
+                                                   Description=Invoice,Cr.Memo }
+    { 2   ;   ;Document No.        ;Code20        ;TableRelation="Purchase Header".No. WHERE (Document Type=FIELD(Document Type));
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 3   ;   ;Document Line No.   ;Integer       ;TableRelation="Purchase Line"."Line No." WHERE (Document Type=FIELD(Document Type),
+                                                                                                   Document No.=FIELD(Document No.));
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Related Document Type;Option       ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Anfrage,Bestellung,Rechnung,Gutschrift,Rahmenbestellung,Reklamation;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order;
+                                                   Description=Order,Ret.Order }
+    { 5   ;   ;Related Document No.;Code20        ;TableRelation="Purchase Header".No. WHERE (Document Type=FIELD(Related Document Type));
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 6   ;   ;Related Line No.    ;Integer       ;TableRelation="Purchase Line"."Line No." WHERE (Document Type=FIELD(Related Document Type),
+                                                                                                   Document No.=FIELD(Related Document No.));
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Related Line No.] }
+    { 7   ;   ;Suppress Matched Error;Boolean     ;CaptionML=[DEU=Abgleichfehler unterdrÅcken;
+                                                              ENU=Suppress Matched Error];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Document Type,Document No.,Document Line No.;
+                                                   Clustered=Yes }
+    {    ;Related Document Type,Related Document No.,Related Line No. }
+    {    ;Document Type,Document No.,Related Document Type,Related Document No.,Related Line No. }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Document Type,Document No.,Related Document Type,Related Document No. }
+  }
+  CODE
+  {
+
+    PROCEDURE GetQuantity@1160040000() : Decimal;
+    VAR
+      PurchLine@1160040000 : Record 39;
+    BEGIN
+      PurchLine.GET("Document Type","Document No.","Document Line No.");
+      EXIT(PurchLine."Outstanding Quantity");
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS012  2019-10-04  DAKO                 Lookup Page defined.
+      002 HIS012  2019-10-07  DAKO                 Field Group defined.
+    }
+    END.
+  }
+}
+

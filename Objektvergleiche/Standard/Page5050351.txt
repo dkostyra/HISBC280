@@ -1,0 +1,57 @@
+OBJECT Page 5050351 CRK Entertainment
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.10.18;
+    Time=12:00:00;
+    Version List=CRK13.13.00.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Reisekosten Bewirtung;
+               ENU=TravelExpense Entertainment];
+    SourceTable=Table5050283;
+    PageType=Document;
+  }
+  CONTROLS
+  {
+    { 1113400000;;Container;
+                ContainerType=ContentArea }
+
+    { 1113400001;1;Group  ;
+                GroupType=Group }
+
+    { 1113400002;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Date of Entertainment";
+                ImplicitType=Date }
+
+    { 1113400003;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Reason of Entertainment";
+                ImplicitType=Text100 }
+
+    { 1113400005;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Place Of Entertainment";
+                ImplicitType=Text100 }
+
+    { 1113400004;1;Part   ;
+                ApplicationArea=#All;
+                SubPageView=SORTING(Table ID,Account No.,Part Account No.,Part Account Line No.,Line No.);
+                SubPageLink=Table ID=FIELD(Table ID),
+                            Account No.=FIELD(Account No.),
+                            Part Account No.=FIELD(Part Account No.),
+                            Part Account Line No.=FIELD(Part Account Line No.);
+                PagePartID=Page5050352;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

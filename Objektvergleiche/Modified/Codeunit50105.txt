@@ -1,0 +1,127 @@
+OBJECT Codeunit 50105 Ext. Resource/Resource Group
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      UpdateEffTypesInResQst@50000 : TextConst 'DEU=Wollen Sie in allen dieser Gruppe zugeordneten Ressourcen das Feld %1 auf %2 aktualisieren?;ENU=Do you want to change in all ressources in this group field %1 to %2?';
+      CannotBeChangedErr@50001 : TextConst 'DEU=%1'' kann nicht geÑndert werden, da fÅr diese Ressource (%2) nicht verarbeitete Arbeitszeitnachweiszeilen vorhanden sind.;ENU=%1 cannot be changed since unprocessed time sheet lines exist for this resource (%2).';
+      EffortTypesDifferingMsg@50002 : TextConst 'DEU=Achtung, in %1 %2 ist %3 %4 hinterlegt, diese unterscheidet sich von %3 %5 aus %6 %7.;ENU=In %1 %2 %3 %4 is entered, this differs from %3 %5 from %6 %7.';
+
+    [EventSubscriber(Table,152,OnAfterValidateEvent,"Effort Type Code")]
+    LOCAL PROCEDURE UpdateEffTypesInResourceAfterValidateEffortTypeCodeInResGroup@50001(VAR Rec@50000 : Record 152;VAR xRec@50001 : Record 152;CurrFieldNo@50002 : Integer);
+    BEGIN
+      UpdateEffortTypeInRessources(Rec,xRec);
+    END;
+
+    LOCAL PROCEDURE UpdateEffortTypeInRessources@50002(ResourceGroup@50000 : Record 152;xRecResourceGroup@50001 : Record 152);
+    VAR
+      ResourceLoc@50002 : Record 156;
+    BEGIN
+      IF xRecResourceGroup."Effort Type Code" = ResourceGroup."Effort Type Code" THEN BEGIN
+        EXIT;
+      END;
+
+      ResourceLoc.RESET;
+      ResourceLoc.SETRANGE("Resource Group No.",ResourceGroup."No.");
+      ResourceLoc.SETRANGE("Effort Type Code",xRecResourceGroup."Effort Type Code");
+      IF NOT ResourceLoc.ISEMPTY THEN BEGIN
+        IF CONFIRM(UpdateEffTypesInResQst,FALSE,ResourceGroup.FIELDCAPTION("Effort Type Code"),ResourceGroup."Effort Type Code") THEN BEGIN
+          ResourceLoc.MODIFYALL("Effort Type Code",ResourceGroup."Effort Type Code",FALSE);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,156,OnAfterValidateEvent,"Resource Group No.")]
+    LOCAL PROCEDURE CheckEffortTypeCombinationAfterValidateResourceGroupNoInResource@50000(VAR Rec@50000 : Record 156;VAR xRec@50001 : Record 156;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CheckEffortTypeCombination(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,156,OnAfterValidateEvent,"Effort Type Code")]
+    LOCAL PROCEDURE CheckEffortTypeCombinationAfterValidateEffortTypeCodeNoInResource@50004(VAR Rec@50000 : Record 156;VAR xRec@50001 : Record 156;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CheckEffortTypeCombination(Rec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,156,OnBeforeValidateEvent,"Use Time Sheet")]
+    LOCAL PROCEDURE CheckUseTimeSheetBeforeValidateInResource@50003(VAR Rec@50000 : Record 156;VAR xRec@50001 : Record 156;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Use Time Sheet" <> xRec."Use Time Sheet" THEN BEGIN
+        IF Rec.ExistUnprocessedTimeSheets THEN BEGIN
+          ERROR(CannotBeChangedErr,Rec.FIELDCAPTION("Use Time Sheet"),Rec."No.");
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,156,OnBeforeValidateEvent,"Time Sheet Owner User ID")]
+    LOCAL PROCEDURE ImproveErrorMessageBeforeValidateTimeSheetOwnerUser@50005(VAR Rec@50000 : Record 156;VAR xRec@50001 : Record 156;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Time Sheet Owner User ID" <> xRec."Time Sheet Owner User ID" THEN BEGIN
+        IF Rec.ExistUnprocessedTimeSheets THEN BEGIN
+          ERROR(CannotBeChangedErr,Rec.FIELDCAPTION("Time Sheet Owner User ID"),Rec."No.");
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,156,OnBeforeValidateEvent,"Time Sheet Approver User ID")]
+    LOCAL PROCEDURE ImproveErrorMessageBeforeValidateTimeSheetApproverUserID@50007(VAR Rec@50000 : Record 156;VAR xRec@50001 : Record 156;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Time Sheet Approver User ID" <> xRec."Time Sheet Approver User ID" THEN BEGIN
+        IF Rec.ExistUnprocessedTimeSheets THEN BEGIN
+          ERROR(CannotBeChangedErr,Rec.FIELDCAPTION("Time Sheet Approver User ID"),Rec."No.");
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckEffortTypeCombination@50006(VAR ResourceVar@50000 : Record 156;CurrFieldNoPar@50002 : Integer);
+    VAR
+      ResourceGroupLoc@50001 : Record 152;
+    BEGIN
+      IF ResourceVar."Resource Group No." = '' THEN BEGIN
+        EXIT;
+      END;
+      ResourceGroupLoc.GET(ResourceVar."Resource Group No.");
+      IF ResourceGroupLoc."Effort Type Code" = '' THEN BEGIN
+        EXIT;
+      END;
+      IF ResourceVar."Effort Type Code" = '' THEN BEGIN
+        ResourceVar."Effort Type Code" := ResourceGroupLoc."Effort Type Code";
+      END ELSE BEGIN
+        IF ResourceVar."Effort Type Code" <> ResourceGroupLoc."Effort Type Code" THEN BEGIN
+          IF CurrFieldNoPar IN [ResourceVar.FIELDNO("Resource Group No."),ResourceVar.FIELDNO("Effort Type Code")] THEN BEGIN
+            MESSAGE(EffortTypesDifferingMsg,
+              ResourceGroupLoc.TABLECAPTION,ResourceGroupLoc."No.",
+              ResourceGroupLoc.FIELDCAPTION("Effort Type Code"),ResourceGroupLoc."Effort Type Code",
+              ResourceVar."Effort Type Code",ResourceVar.TABLECAPTION,ResourceVar."No.");
+          END;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     59           Update Effort Types on Change in Ressources
+                              59           Check Comb. of Effort Type in Res. Group and Effort Type in Res.
+                                           Better Errors for HR Cockpit Automatisation
+    }
+    END.
+  }
+}
+

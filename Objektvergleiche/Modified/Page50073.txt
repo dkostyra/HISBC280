@@ -1,0 +1,105 @@
+OBJECT Page 50073 Select Doc. Capt. Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Document Capture-Zeile ausw„hlen;
+               ENU=Select Doc. Capt. Line];
+    ShowFilter=No;
+  }
+  CONTROLS
+  {
+    { 50000;   ;Container ;
+                Name=Content;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                GroupType=FixedLayout }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=SelectLineLbl;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              ;
+                            END;
+                             }
+
+    { 50004;1  ;Group     ;
+                CaptionML=[DEU=Bestellzeile;
+                           ENU=Order Line];
+                GroupType=Group }
+
+    { 50005;2  ;Field     ;
+                SourceExpr=PurchaseLine.Type;
+                CaptionClass=PurchaseLine.FIELDCAPTION(Type) }
+
+    { 50006;2  ;Field     ;
+                SourceExpr=PurchaseLine."No.";
+                CaptionClass=PurchaseLine.FIELDCAPTION("No.") }
+
+    { 50008;2  ;Field     ;
+                SourceExpr=PurchaseLine.Description;
+                CaptionClass=PurchaseLine.FIELDCAPTION(Description) }
+
+    { 50009;2  ;Field     ;
+                SourceExpr=PurchaseLine."Description 2";
+                CaptionClass=PurchaseLine.FIELDCAPTION("Description 2") }
+
+    { 50007;2  ;Field     ;
+                SourceExpr=PurchaseLine.Quantity;
+                CaptionClass=PurchaseLine.FIELDCAPTION(Quantity) }
+
+    { 50014;2  ;Field     ;
+                SourceExpr=PurchaseLine."Unit of Measure Code";
+                CaptionClass=PurchaseLine.FIELDCAPTION("Unit of Measure Code") }
+
+    { 50012;2  ;Field     ;
+                SourceExpr=PurchaseLine."Unit Price (LCY)";
+                CaptionClass=PurchaseLine.FIELDCAPTION("Unit Price (LCY)") }
+
+    { 50011;2  ;Field     ;
+                SourceExpr=PurchaseLine."Line Amount";
+                CaptionClass=PurchaseLine.FIELDCAPTION("Line Amount") }
+
+    { 50002;1  ;Part      ;
+                Name=DocLines;
+                CaptionML=[DEU=Zeilen;
+                           ENU=Lines];
+                PagePartID=Page6085727;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      SelectLineLbl@50000 : TextConst 'DEU=W„hlen Sie die Belegzeile der Auftragsbest„tigung aus, zu der die zugeordnete Bestellzeile geh”rt.;ENU=Select the Document Line of the Order Confirmation to which the order line relates.';
+      PurchaseLine@50001 : Record 39;
+      Document@50002 : Record 6085590;
+
+    PROCEDURE SetVariables@50001(NewPurchaseLine@50001 : Record 39;NewDocument@50000 : Record 6085590);
+    BEGIN
+      PurchaseLine := NewPurchaseLine;
+      Document := NewDocument;
+
+      CurrPage.DocLines.PAGE.SetDocument(Document);
+    END;
+
+    PROCEDURE GetSelectedLineNo@50002() : Integer;
+    VAR
+      TempDocumentLineLoc@50000 : TEMPORARY Record 6085596;
+    BEGIN
+      CurrPage.DocLines.PAGE.GETRECORD(TempDocumentLineLoc);
+      EXIT(TempDocumentLineLoc."Line No.");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

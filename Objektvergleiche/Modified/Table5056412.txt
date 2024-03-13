@@ -1,0 +1,75 @@
+OBJECT Table 5056412 Access Group Line/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.05.20;
+    Time=18:53:02;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnRename=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Zutrittsgruppe Zeile;
+               ENU=Access Group Line];
+    Description=GrAccessGroupLine;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Access Group No.    ;Code10        ;TableRelation="Access Group/T".No.;
+                                                   CaptionML=[DEU=Zutrittsgruppennr.;
+                                                              ENU=Access Group No.];
+                                                   NotBlank=Yes }
+    { 10  ;   ;Terminal No.        ;Code10        ;TableRelation=Terminal/T.No.;
+                                                   CaptionML=[DEU=Terminalnr.;
+                                                              ENU=Terminal No.] }
+    { 11  ;   ;Terminal Description;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Terminal/T.Description WHERE (No.=FIELD(Terminal No.)));
+                                                   CaptionML=[DEU=Terminalbeschr.;
+                                                              ENU=Terminal Description];
+                                                   Editable=No }
+    { 20  ;   ;Time Profile No.    ;Text2         ;CaptionML=[DEU=Zeitprofilnr.;
+                                                              ENU=Time Profile No.] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte Žnderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte Žnderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte Žnderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Access Group No.,Terminal No.           ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

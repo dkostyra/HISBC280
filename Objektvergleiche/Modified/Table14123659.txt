@@ -1,0 +1,128 @@
+OBJECT Table 14123659 ES Trace Client
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.05.15;
+    Time=12:00:00;
+    Version List=ES1.41.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Trace Client;
+               ENU=Trace Client];
+    LookupPageID=Page14123664;
+    DrillDownPageID=Page14123664;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Recording Code      ;Code30        ;TableRelation="ES Recording";
+                                                   CaptionML=[DEU=Aufzeichnungscode;
+                                                              ENU=Recording Code] }
+    { 2   ;   ;SPID                ;Integer       ;CaptionML=[DEU=SPID;
+                                                              ENU=SPID] }
+    { 3   ;   ;Company Name        ;Text30        ;CaptionML=[DEU=Mandantenenname;
+                                                              ENU=Company Name] }
+    { 11  ;   ;LoginName           ;Text100       ;CaptionML=[DEU=Anmeldungsname;
+                                                              ENU=LoginName] }
+    { 12  ;   ;ApplicationName     ;Text100       ;CaptionML=[DEU=Applikationsname;
+                                                              ENU=ApplicationName] }
+    { 13  ;   ;ClientProcessID     ;Integer       ;CaptionML=[DEU=Client-Prozess-ID;
+                                                              ENU=ClientProcessID] }
+    { 14  ;   ;Include in Rec. Permissions;Boolean;CaptionML=[DEU=In Aufzeichnungszugriffsrechten inkludieren;
+                                                              ENU=Include in Rec. Permissions] }
+    { 15  ;   ;Trace Events        ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("ES Trace Event" WHERE (Recording Code=FIELD(Recording Code),
+                                                                                             SPID=FIELD(SPID),
+                                                                                             Company Name=FIELD(Company Name),
+                                                                                             Object Type=FIELD(Object Type Filter)));
+                                                   CaptionML=[DEU=Trace Events;
+                                                              ENU=Trace Events];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 16  ;   ;HostName            ;Text100       ;CaptionML=[DEU=Hostname;
+                                                              ENU=HostName] }
+    { 17  ;   ;DatabaseName        ;Text100       ;CaptionML=[DEU=Datenbankname;
+                                                              ENU=DatabaseName] }
+    { 18  ;   ;Object Trace Events ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("ES Trace Event" WHERE (Recording Code=FIELD(Recording Code),
+                                                                                             SPID=FIELD(SPID),
+                                                                                             Company Name=FIELD(Company Name),
+                                                                                             Object ID=FILTER(<>0),
+                                                                                             Object Type=FILTER(<>TableData)));
+                                                   CaptionML=[DEU=Objekt Trace Events;
+                                                              ENU=Object Trace Events];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 19  ;   ;TableData Trace Events;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count("ES Trace Event" WHERE (Recording Code=FIELD(Recording Code),
+                                                                                             SPID=FIELD(SPID),
+                                                                                             Company Name=FIELD(Company Name),
+                                                                                             Object ID=FILTER(<>0),
+                                                                                             Object Type=FILTER(TableData)));
+                                                   CaptionML=[DEU=Tabellendaten Trace Events;
+                                                              ENU=TableData Trace Events];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 20  ;   ;Reads               ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("ES Trace Event".Reads WHERE (Recording Code=FIELD(Recording Code),
+                                                                                                 SPID=FIELD(SPID),
+                                                                                                 Company Name=FIELD(Company Name)));
+                                                   CaptionML=[DEU=Liest;
+                                                              ENU=Reads];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 21  ;   ;Writes              ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("ES Trace Event".Writes WHERE (Recording Code=FIELD(Recording Code),
+                                                                                                  SPID=FIELD(SPID),
+                                                                                                  Company Name=FIELD(Company Name)));
+                                                   CaptionML=[DEU=Schreibt;
+                                                              ENU=Writes];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 22  ;   ;Duration            ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("ES Trace Event".Duration WHERE (Recording Code=FIELD(Recording Code),
+                                                                                                    SPID=FIELD(SPID),
+                                                                                                    Company Name=FIELD(Company Name)));
+                                                   CaptionML=[DEU=Dauer;
+                                                              ENU=Duration];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 23  ;   ;RowCounts           ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("ES Trace Event".RowCounts WHERE (Recording Code=FIELD(Recording Code),
+                                                                                                     SPID=FIELD(SPID),
+                                                                                                     Company Name=FIELD(Company Name)));
+                                                   CaptionML=[DEU=RowCounts;
+                                                              ENU=RowCounts];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 24  ;   ;Object Type Filter  ;Option        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Objekttypen Filter;
+                                                              ENU=Object Type Filter];
+                                                   OptionCaptionML=[DEU=Tabellendaten,Tabelle,Formular,Report,Dataport,Codeunit,XMLport,MenuSuite,Seite,Query,System;
+                                                                    ENU=TableData,Table,Form,Report,Dataport,Codeunit,XMLport,MenuSuite,Page,Query,System];
+                                                   OptionString=TableData,Table,Form,Report,Dataport,Codeunit,XMLport,MenuSuite,Page,Query,System }
+  }
+  KEYS
+  {
+    {    ;Recording Code,SPID,Company Name        ;Clustered=Yes }
+    {    ;Recording Code,DatabaseName,SPID         }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE ClientInformationText@1240520001() : Text[250];
+    VAR
+      ESTraceEvent@1240520001 : Record 14123657;
+    BEGIN
+      EXIT(ESTraceEvent.ClientInformationText2(ApplicationName,"Company Name",LoginName,DatabaseName));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

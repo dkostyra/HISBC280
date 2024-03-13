@@ -1,0 +1,58 @@
+OBJECT Page 5056823 Remark/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.09.15;
+    Time=13:16:57;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kommentar;
+               ENU=Remark];
+    PageType=Card;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 3   ;2   ;Field     ;
+                Name=GIDTEXT;
+                CaptionML=[DEU=Kommentar;
+                           ENU=Remark];
+                SourceExpr=GtText;
+                OnValidate=BEGIN
+                             RemarkBack;
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      GtText@1113500000 : Text[80];
+      GtTextBack@1113500001 : Text[80];
+
+    PROCEDURE RemarkDef@1000000000(PtRemark@1000000000 : Text[80]);
+    BEGIN
+      GtText := PtRemark;
+    END;
+
+    PROCEDURE RemarkBack@1() RtTextBack : Text[80];
+    BEGIN
+      IF GtText <> '' THEN BEGIN
+        RtTextBack := GtText;
+        EXIT(RtTextBack);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

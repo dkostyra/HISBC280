@@ -1,0 +1,1366 @@
+OBJECT Codeunit 5025948 General Functions PSA
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA14.00.30,KVS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 169=rm,
+                TableData 5025853=rimd,
+                TableData 5025854=rm,
+                TableData 5025923=rimd,
+                TableData 5025924=rimd,
+                TableData 5026197=rimd,
+                TableData 5026230=rimd,
+                TableData 5026234=rimd,
+                TableData 5026264=rm;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TextConsLngLib@5025850 : Report 5048761;
+      C_PSA001@5025851 : TextConst 'DEU="PSP-Zeilenwerte weichen von der Feinplanung (=Budgetzeilen) ab.\Wollen Sie die PSP-Zeilen aktualisieren?";ENU="PSP-Line Amounts are different to the detailed planning (=budget lines).\Do you want to update the PSP-Lines? "';
+      C_PSA002@5025852 : TextConst 'DEU=Das Projekt %1 ist gesperrt.;ENU=The Job %1 is blocked.';
+      C_PSA_NoPermissionErr@5025853 : TextConst 'DEU=Sie besitzen keine Berechtigungen fÅr diese Aktion.;ENU=You do not have permissions for this action.';
+
+    [External]
+    PROCEDURE EvaluatePSPLine@5025865(VAR PSPHeaderPar@5025856 : Record 5026266;PosNumberingPar@5025861 : Boolean);
+    VAR
+      jobLoc@5025868 : Record 167;
+      PSPLineLoc@5025869 : Record 5026264;
+      PSPLineHeaderLoc@5025862 : Record 5026264;
+      beginTotalTextArrayLoc@5025859 : ARRAY [99] OF Text[250];
+      beginTotalTextArrayLoc2@5025867 : ARRAY [99] OF Text[250];
+      positionStructureLoc@5025852 : Code[20];
+      lineNoArrayLoc@5025858 : ARRAY [99] OF Integer;
+      titelArrayLoc@5025857 : ARRAY [99] OF Integer;
+      positionIntegerLoc@5025854 : Integer;
+      positionStepLoc@5025853 : Integer;
+      counterLoc@5025851 : Integer;
+      i@5025850 : Integer;
+      C_PSA001Loc@5025865 : TextConst 'DEU=Zeilen werden eingerÅckt   #1##########.;ENU=Indenting Lines   #1##########.';
+      C_PSA002Loc@5025864 : TextConst 'DEU=Bis-Summe hat keine zugehîrige Von-Summe;ENU=End-Total has no Begin-Total';
+      C_PSA003Loc@5025863 : TextConst 'DEU="Summe ";ENU="Sum "';
+      SumLineNo@5025866 : Integer;
+      windowLoc@5025860 : Dialog;
+      numberingTypeLoc@5025855 : 'None,Numbering,Structure';
+    BEGIN
+      // start psa26.mr + psa27.mr + psa28.mr
+      numberingTypeLoc := numberingTypeLoc::None;
+
+      positionIntegerLoc := 0;
+      positionStepLoc := 10;
+
+      CLEAR(beginTotalTextArrayLoc);
+      CLEAR(lineNoArrayLoc);
+      CLEAR(titelArrayLoc);
+      titelArrayLoc[1] := 1;
+
+      IF PosNumberingPar THEN BEGIN
+        numberingTypeLoc := numberingTypeLoc::Structure;
+      END;
+
+      CheckTotalStructure(PSPHeaderPar,
+        FALSE);              // FALSE: dont check field Totaling because it will be new calculated below
+
+      IF GUIALLOWED THEN
+        windowLoc.OPEN(C_PSA001Loc);
+
+      i := 1;
+      IF jobLoc.GET(PSPHeaderPar."Job No.") THEN;
+
+      PSPLineHeaderLoc.RESET;
+      PSPLineHeaderLoc.SETRANGE("Job No.",PSPHeaderPar."Job No.");
+      PSPLineHeaderLoc.SETRANGE("Job Budget Name",PSPHeaderPar."Job Budget Name");
+      PSPLineHeaderLoc.SETRANGE("Version No.",PSPHeaderPar."Version No.");
+
+      PSPLineLoc.RESET;
+      PSPLineLoc.SETRANGE("Job No.",PSPHeaderPar."Job No.");
+      PSPLineLoc.SETRANGE("Job Budget Name",PSPHeaderPar."Job Budget Name");
+      PSPLineLoc.SETRANGE("Version No.",PSPHeaderPar."Version No.");
+      IF PSPLineLoc.FINDSET THEN
+        REPEAT
+          IF GUIALLOWED THEN
+            windowLoc.UPDATE(1,PSPLineLoc."No.");
+
+          IF PSPLineLoc.Type = PSPLineLoc.Type::"End-Total" THEN BEGIN
+            IF i <= 1 THEN
+              ERROR(C_PSA002Loc);
+            SumLineNo := PSPLineLoc."Line No." - 1;
+          //PSPLineLoc.Totaling := FORMAT(lineNoArrayLoc[i]) + '..' + FORMAT(PSPLineLoc."Line No.");
+            PSPLineLoc.Totaling := FORMAT(lineNoArrayLoc[i]) + '..' + FORMAT(SumLineNo);
+            PSPLineLoc.Description := COPYSTR(C_PSA003Loc + beginTotalTextArrayLoc[i],1,MAXSTRLEN(PSPLineLoc.Description));
+            PSPLineLoc."Differing Sales Description" :=
+              COPYSTR(
+                TextConsLngLib.GetTextConstant(jobLoc."Language Code",1) + // 1: Text constant = 'Sum'
+                beginTotalTextArrayLoc2[i],1,MAXSTRLEN(PSPLineLoc.Description));
+
+            i := i - 1;
+          END;
+
+          IF PSPLineLoc.Type = PSPLineLoc.Type::"Heading-Sum" THEN BEGIN
+            PSPLineHeaderLoc.SETRANGE("Line No.",PSPLineLoc."Line No.");
+            IF PSPLineHeaderLoc.FINDFIRST THEN;
+            PSPLineHeaderLoc.SETRANGE("Line No.");
+            REPEAT
+              IF PSPLineHeaderLoc.Type = PSPLineHeaderLoc.Type::Heading THEN BEGIN
+                PSPLineLoc.Totaling := FORMAT(PSPLineHeaderLoc."Line No.") + '..' + FORMAT(PSPLineLoc."Line No." - 1);
+                PSPLineLoc.Description := COPYSTR(C_PSA003Loc + PSPLineHeaderLoc.Description,1,MAXSTRLEN(PSPLineLoc.Description));
+              END;
+            UNTIL (PSPLineHeaderLoc.Type = PSPLineHeaderLoc.Type::Heading) OR (PSPLineHeaderLoc.NEXT(-1) = 0);
+
+          END;
+
+          CASE numberingTypeLoc OF
+            numberingTypeLoc::Numbering:
+              BEGIN
+                {**
+                IF TypeAndNoAreStatedTab37(salesLineLoc) THEN BEGIN
+                  positionIntegerLoc := positionIntegerLoc + positionStepLoc;
+                  salesLineLoc.VALIDATE("Positionsno.",FORMAT(positionIntegerLoc));
+                END ELSE BEGIN
+                  salesLineLoc.VALIDATE("Positionsno.",'');
+                END;
+                * * };
+              END;
+            numberingTypeLoc::Structure:
+              BEGIN
+                IF (PSPLineLoc.Type IN [
+                   PSPLineLoc.Type::"Work Package",
+                  //PSPLineLoc.Type::"Begin-Total", PSPLineLoc.Type::"Heading-Sum"]) THEN BEGIN
+                    PSPLineLoc.Type::"Begin-Total"])
+                THEN BEGIN
+                  positionStructureLoc := '';
+                  FOR counterLoc := 1 TO i DO
+                    positionStructureLoc := positionStructureLoc + STRSUBSTNO('%1.',titelArrayLoc[counterLoc]);
+                  positionStructureLoc := DELCHR(positionStructureLoc,'>','.');
+                  PSPLineLoc.VALIDATE("Position No.",positionStructureLoc);
+                END ELSE BEGIN
+                  PSPLineLoc.VALIDATE("Position No.",'');
+                END;
+                IF (PSPLineLoc.Type = PSPLineLoc.Type::"End-Total") OR
+                   (PSPLineLoc.Type = PSPLineLoc.Type::"Work Package")
+                THEN BEGIN
+                  titelArrayLoc[i] := titelArrayLoc[i] + 1;
+                END;
+              END;
+          END;
+
+          PSPLineLoc.Indentation := i;
+          PSPLineLoc."Level No." := i;
+          PSPLineLoc.MODIFY;
+
+        //IF (PSPLineLoc.Type IN [PSPLineLoc.Type::"Begin-Total", PSPLineLoc.Type::Heading]) THEN BEGIN
+          IF PSPLineLoc.Type IN [PSPLineLoc.Type::"Begin-Total"] THEN BEGIN
+            i := i + 1;
+            lineNoArrayLoc[i] := PSPLineLoc."Line No.";
+            beginTotalTextArrayLoc[i] := PSPLineLoc.Description;
+            beginTotalTextArrayLoc2[i] := PSPLineLoc."Differing Sales Description";
+            titelArrayLoc[i] := 1;
+          END;
+        UNTIL PSPLineLoc.NEXT = 0;
+
+      IF GUIALLOWED THEN
+        windowLoc.CLOSE;
+
+      // stop psa26.mr + psa27.mr + psa28.mr
+    END;
+
+    PROCEDURE TestBlocked@5025867(TestJobNo@5025850 : Code[20];TestJobBudgetName@5025851 : Code[10];TestVersion@5025852 : Code[20];TestLineNo@5025856 : Integer);
+    VAR
+      Job@5025855 : Record 167;
+      PSPHeader@5025853 : Record 5026266;
+      PSPLine@5025857 : Record 5026264;
+      PSPBudget@5025854 : Record 5026265;
+    BEGIN
+      IF Job.GET(TestJobNo) THEN
+        //start psa040.mr
+        //IF (Job.Blocked > 1) AND (Job.Blocked <> Job.Blocked::Times) THEN
+        // START KVS001.stw
+        // IF (Job."Blocked (User)" >1) AND (Job."Blocked (User)" <> Job."Blocked (User)"::Times) THEN
+        IF (Job."Blocked (User)" = Job."Blocked (User)"::All) OR  // Problem: auch gesperrt, wenn mit PflichtfeldprÅfung gearbeitet wird.
+           ((Job.Blocked = Job.Blocked::All) AND
+            (Job."Blocked By" <> Job."Blocked By"::"Checking Mandatory Fields"))
+        THEN
+        // STOP KVS001.stw
+        //stop psa040.mr
+          ERROR(C_PSA002,Job."No.");
+
+      IF PSPBudget.GET(TestJobBudgetName) THEN
+        PSPBudget.TESTFIELD(Blocked,FALSE);
+
+      IF TestVersion <> '' THEN BEGIN
+        IF PSPHeader.GET(TestJobNo,TestJobBudgetName,TestVersion) THEN
+          PSPHeader.TESTFIELD(Blocked,FALSE);
+
+        IF TestLineNo <> 0 THEN BEGIN
+          IF PSPLine.GET(TestJobNo,TestJobBudgetName,TestVersion,TestLineNo) THEN
+            PSPLine.TESTFIELD(Blocked,FALSE);
+        END;
+
+      END;
+    END;
+
+    PROCEDURE UpdateSumLines@5025853(VAR PSPHeaderVar@5025851 : Record 5026266);
+    VAR
+      PSPLineLoc@5025850 : Record 5026264;
+    BEGIN
+      // START PSA030.stw
+      WITH PSPLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Job No.",PSPHeaderVar."Job No.");
+        SETRANGE("Job Budget Name",PSPHeaderVar."Job Budget Name");
+        SETRANGE("Version No.",PSPHeaderVar."Version No.");
+        SETFILTER("Date Filter",PSPHeaderVar.GETFILTER("Date Filter"));
+        IF NOT FINDSET(TRUE,FALSE) THEN BEGIN
+          EXIT;
+        END;
+
+        REPEAT
+          IF Type = Type::"Work Package" THEN BEGIN
+            CalcOutStandingPrice2(PSPLineLoc);
+            // start psa31.mr
+            CalcToDoProgress;
+            // stop psa31.mr
+            // start psa035.tst
+            CalcToDoProgressPSP;
+            // stop psa035.tst
+          END ELSE BEGIN
+            IF (Type = Type::"End-Total") OR
+               (Type = Type::"Heading-Sum")
+            THEN BEGIN
+              CalcBudgetFieldSubtotal2(PSPLineLoc);
+              CalcUsageFieldSubtotal2(PSPLineLoc);
+            END;
+          END;
+          //start psa036.mr
+          MODIFY;
+          //stop psa036.mr
+        UNTIL NEXT = 0;
+      END;
+      // STOP PSA029.stw
+    END;
+
+    PROCEDURE CalcOutStandingPrice2@5025870(VAR PSPLine@5025850 : Record 5026264);
+    BEGIN
+      WITH PSPLine DO BEGIN
+        IF "Line No." <> 0 THEN BEGIN
+
+      // start psa21.mr
+      //CALCFIELDS("Usage Total Price (LCY)","Sale - Total Price (LCY)");
+          CALCFIELDS("Usage Total Price","Sale - Total Price");
+          CASE "Invoicing Type" OF
+            "Invoicing Type"::"without Calc.":
+              "Outstanding Sales Total Price" := 0;
+            "Invoicing Type"::"Fixed Price":
+              "Outstanding Sales Total Price" := "Total Price (ICY)" + "Sale - Total Price";
+            "Invoicing Type"::"on Cost":
+              BEGIN
+                IF "Calc. Outst. Sales Price Type" = "Calc. Outst. Sales Price Type"::"Used-Invoice" THEN
+                  "Outstanding Sales Total Price" := "Usage Total Price" + "Sale - Total Price"
+                ELSE BEGIN
+                  // START PSA034.stw
+                  "Outstanding Sales Total Price" := GetTotalPriceByJLE(PSPLine);
+                  // STOP PSA034.stw
+                END;
+              END;
+            "Invoicing Type"::Milestone:
+              BEGIN
+                // START PSA034.stw
+                "Outstanding Sales Total Price" := GetTotalPriceByJobPlan(PSPLine);
+                // STOP PSA034.stw
+              END;
+            "Invoicing Type"::POC:
+              BEGIN
+                "Outstanding Sales Total Price" := ("Total Price (ICY)" * "Job Progress %" / 100) + "Sale - Total Price";
+              END;
+            // START PSA034.stw
+            "Invoicing Type"::"TC Fixed Rate","Invoicing Type"::"Package Invoice":
+              BEGIN
+                "Outstanding Sales Total Price" := GetTotalPriceByJLE(PSPLine);
+              END;
+            // STOP PSA034.stw
+          // stop psa21.mr
+            ELSE
+              "Outstanding Sales Total Price" := 0;
+          END;
+          MODIFY;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetTotalPriceByJLE@5025862(PSPLinePar@5025850 : Record 5026264) : Decimal;
+    VAR
+      JobLedgerEntryLoc@5025851 : Record 169;
+    BEGIN
+      // START PSA034.stw
+      WITH JobLedgerEntryLoc DO BEGIN
+        SETCURRENTKEY("Job No.","Entry Type","Work Package Code","Phase Code","Task Code","Step Code",Type,"No.");
+        SETRANGE("Job No.",PSPLinePar."Job No.");
+        SETRANGE("Entry Type","Entry Type"::Usage);
+        SETRANGE("Work Package Code",PSPLinePar."No.");
+        SETRANGE("Phase Code",PSPLinePar."Phase Code");
+        SETRANGE("Task Code",PSPLinePar."Task Code");
+        SETRANGE("Step Code",PSPLinePar."Step Code");
+        SETRANGE("Posted Invoice Ledger Entry",0);
+        CALCSUMS("Total Price");
+        EXIT("Total Price");
+      END;
+      // STOP PSA034.stw
+    END;
+
+    LOCAL PROCEDURE GetTotalPriceByJobPlan@5025866(PSPLinePar@5025851 : Record 5026264) : Decimal;
+    VAR
+      jobPaymentPlanLoc@5025850 : Record 5025881;
+    BEGIN
+      // START PSA034.stw
+      WITH jobPaymentPlanLoc DO BEGIN
+        SETCURRENTKEY("Job No.","Work Package Code","Phase Code","Task Code","Step Code","Planning Type","Transfer in Invoice Suggestion","Invoice Date (Planned)");
+        SETRANGE("Job No.",PSPLinePar."Job No.");
+        SETRANGE("Work Package Code",PSPLinePar."No.");
+        SETRANGE("Phase Code",PSPLinePar."Phase Code");
+        SETRANGE("Task Code",PSPLinePar."Task Code");
+        SETRANGE("Step Code",PSPLinePar."Step Code");
+        SETRANGE("Planning Type","Planning Type"::Invoice);
+        SETRANGE("Milestone Passed",TRUE);
+        SETRANGE("Invoice No.",''); //noch nicht gebucht
+        CALCSUMS("Net Amount");
+        EXIT("Net Amount");
+      END;
+      // STOP PSA034.stw
+    END;
+
+    LOCAL PROCEDURE CalcBudgetFieldSubtotal2@5025864(VAR PSPLineVar@5025851 : Record 5026264);
+    VAR
+      PSPBudgetFieldsTotalsLoc@5025850 : Query 5025850;
+      FilterTextLoc@5025852 : Text[100];
+    BEGIN
+      WITH PSPLineVar DO BEGIN
+        IF NOT (Type IN [Type::"End-Total",Type::"Heading-Sum"]) THEN
+          EXIT;
+        //Init "Normal" Fields in SumLines because if there is a value this causes problems by
+        //Block-in-Block-summs in Calcfiels for SumLineAmounts
+        // START PSA034.stw
+        InitBudgetFields(PSPLineVar);
+        // STOP PSA034.stw
+        IF ((Type = Type::"End-Total") OR (Type = Type::"Heading-Sum")) AND (Totaling <> '') THEN BEGIN
+          CALCFIELDS("Subtotal Total Cost","Subtotal Total Price (LCY)");
+          Profit := "Subtotal Total Price (LCY)" - "Subtotal Total Cost";
+          IF "Subtotal Total Price (LCY)" <> 0 THEN
+            "Profit %" := Profit * 100 / "Subtotal Total Price (LCY)";
+          // START PSA034.stw
+          // Replace by Query
+          CLEAR(PSPBudgetFieldsTotalsLoc);
+          PSPBudgetFieldsTotalsLoc.SETFILTER(Job_No,"Job No.");
+          PSPBudgetFieldsTotalsLoc.SETFILTER(Job_Budget_Name,"Job Budget Name");
+          PSPBudgetFieldsTotalsLoc.SETFILTER(Version_No,"Version No.");
+          PSPBudgetFieldsTotalsLoc.SETFILTER(Line_No,Totaling);
+          FilterTextLoc := GETFILTER("Date Filter");
+          IF FilterTextLoc <> '' THEN BEGIN
+            PSPBudgetFieldsTotalsLoc.SETFILTER(Date_Filter,FilterTextLoc);
+          END;
+          PSPBudgetFieldsTotalsLoc.OPEN;
+          PSPBudgetFieldsTotalsLoc.READ;
+          "Subtotal Total Cost (Budget)" := PSPBudgetFieldsTotalsLoc.Sum_Total_Cost_Budget_LCY;
+          "Subtotal Total Price (Budget)" := PSPBudgetFieldsTotalsLoc.Sum_Total_Price_Budget_LCY;
+          "Subtotal Qty. (Budget)" := PSPBudgetFieldsTotalsLoc.Sum_Qty_Job_Budget;
+          "Subtotal Sales Adv.Paym. (LCY)" := PSPBudgetFieldsTotalsLoc.Sum_Sales_Advance_Pay_LCY;
+          "Subtotal S. Adv. Pay. (LCY) RP" := PSPBudgetFieldsTotalsLoc.Sum_Sales_Advance_Pay_LCY_RP;
+          "Subtotal S. Adv. Pay. (LCY) CL" := PSPBudgetFieldsTotalsLoc.Sum_Sales_Advance_Pay_LCY_CL;
+          "Subtotal Purc. Adv. Pay. (LCY)" := PSPBudgetFieldsTotalsLoc.Sum_Purchase_Advance_Pay_LCY;
+          "Subtotal P. Adv. Pay. (LCY) RP" := PSPBudgetFieldsTotalsLoc.Sum_Purchase_Advance_Pay_LCY_R;
+          "Subtotal P. Adv. Pay. (LCY) CL" := PSPBudgetFieldsTotalsLoc.Sum_Purchase_Advance_Pay_LCY_C;
+          // START KVS001.stw
+          "Subt.PSP Total Cost w.Oh.(LCY)" := PSPBudgetFieldsTotalsLoc.KVS_Sum_PSP_Total_Cost_wOh_LCY;
+          "SubtBudg. TotalCost w.Oh.(LCY)" := PSPBudgetFieldsTotalsLoc.KVS_Sum_Budg_Total_Cost_wO_LCY;
+          "Subt.Usg.Total Cost w.Oh.(LCY)" :=PSPBudgetFieldsTotalsLoc.KVS_Sum_Usg_Total_Cost_wOh_LCY;
+          "Subt.FC Total Cost w.Oh.(LCY)" := PSPBudgetFieldsTotalsLoc.KVS_Sum_FC_Total_Cost_wOh_LCY;
+          "Subtotal Quantity FC" := PSPBudgetFieldsTotalsLoc.KVS_Sum_Quantity_FC;
+          "Subtotal Total Cost (LCY) FC" := PSPBudgetFieldsTotalsLoc.KVS_Sum_Total_Cost_LCY_FC;
+          // STOP KVS001.stw
+          PSPBudgetFieldsTotalsLoc.CLOSE;
+      //    PSAJobPSPLine.SETRANGE("Job No.","Job No.");
+      //    PSAJobPSPLine.SETRANGE("Job Budget Name","Job Budget Name");
+      //    PSAJobPSPLine.SETRANGE("Version No.","Version No.");
+      //    PSAJobPSPLine.SETFILTER("Line No.",Totaling);
+      //
+      //    FilterText := GETFILTER("Date Filter");
+      //    IF FilterText <> '' THEN
+      //      PSAJobPSPLine.SETFILTER("Date Filter",FilterText);
+      //
+      //    IF PSAJobPSPLine.FIND('-') THEN BEGIN
+      //      REPEAT
+      //
+      //        PSAJobPSPLine.CALCFIELDS("Total Cost (Budget LCY)","Total Price (Budget LCY)","Qty. (Job Budget)");
+      //        "Subtotal Total Cost (Budget)" := "Subtotal Total Cost (Budget)" + PSAJobPSPLine."Total Cost (Budget LCY)";
+      //        "Subtotal Total Price (Budget)" := "Subtotal Total Price (Budget)" + PSAJobPSPLine."Total Price (Budget LCY)";
+      //        "Subtotal Qty. (Budget)" := "Subtotal Qty. (Budget)" + PSAJobPSPLine."Qty. (Job Budget)";
+      //
+      //        // Start psa14.rb + PSA029.stw
+      //        // PSAJobPSPLine.CALCFIELDS("To-do Budget Quantity");
+      //        // "Subtotal To-do Budget Qty" := "Subtotal To-do Budget Qty" + PSAJobPSPLine."To-do Budget Quantity";
+      //        // STOP PSA029.stw
+      //        PSAJobPSPLine.CALCFIELDS("Sales Advance Pay. (LCY)");
+      //        "Subtotal Sales Adv.Paym. (LCY)"
+      //        := "Subtotal Sales Adv.Paym. (LCY)" + PSAJobPSPLine."Sales Advance Pay. (LCY)";
+      //        // Stop psa14.rb
+      //        // start psa19.dwa
+      //        PSAJobPSPLine.CALCFIELDS("Purchase Advance Pay. (LCY)","Sales Advance Pay. (LCY) RP",
+      //          "Purchase Advance Pay. (LCY) RP","Sales Advance Pay. (LCY) CL",
+      //          "Purchase Advance Pay. (LCY) CL");
+      //
+      //        "Subtotal Purc. Adv. Pay. (LCY)" += PSAJobPSPLine."Purchase Advance Pay. (LCY)";
+      //        "Subtotal S. Adv. Pay. (LCY) RP" += PSAJobPSPLine."Sales Advance Pay. (LCY) RP";
+      //        "Subtotal P. Adv. Pay. (LCY) RP" += PSAJobPSPLine."Purchase Advance Pay. (LCY) RP";
+      //        "Subtotal S. Adv. Pay. (LCY) CL" += PSAJobPSPLine."Sales Advance Pay. (LCY) CL";
+      //        "Subotal P. Adv. Pay. (LCY) CL" += PSAJobPSPLine."Purchase Advance Pay. (LCY) CL";
+      //        // stop psa19.dwa
+      //      UNTIL PSAJobPSPLine.NEXT = 0;
+      //    END;
+      // STOP PSA034.stw
+        END;
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE InitBudgetFields@5025872(VAR PSPLineVar@5025850 : Record 5026264);
+    BEGIN
+      // START PSA034.stw
+      WITH PSPLineVar DO BEGIN
+        Quantity := 0;
+        "Direct Unit Cost (LCY)" := 0;
+        "Unit Cost (LCY)" := 0;
+        "Total Cost (LCY)" := 0;
+        "Invoicing Quantity" := 0;
+        "Unit Price (LCY)" := 0;
+        "Total Price (LCY)" := 0;
+        "Unit Price (ICY)" := 0;
+        "Total Price (ICY)" := 0;
+        "Line Discount Amount (LCY)" := 0;
+        "Line Discount Amount (ICY)" := 0;
+
+        "Subtotal Total Cost (Budget)" := 0;
+        "Subtotal Total Price (Budget)" := 0;
+        "Subtotal Qty. (Budget)" := 0;
+
+        "Subtotal Sales Adv.Paym. (LCY)" := 0;
+        "Subtotal S. Adv. Pay. (LCY) RP" := 0;
+        "Subtotal S. Adv. Pay. (LCY) CL" := 0;
+
+        "Subtotal Purc. Adv. Pay. (LCY)" := 0;
+        "Subtotal P. Adv. Pay. (LCY) RP" := 0;
+        "Subtotal P. Adv. Pay. (LCY) CL" := 0;
+      END;
+      // STOP PSA034.stw
+    END;
+
+    PROCEDURE CalcUsageFieldSubtotal2@5025871(VAR PSPLineVar@5025854 : Record 5026264);
+    VAR
+      PSPLineLoc@5025853 : Record 5026264;
+      PSPUsageFieldsTotalsLoc@5025852 : Query 5025851;
+      FilterTextLoc@5025855 : Text[100];
+      TotalBudgLoc@5025850 : Decimal;
+      TotalRealLoc@5025851 : Decimal;
+    BEGIN
+      WITH PSPLineVar DO BEGIN
+        // START PSA034.stw
+        InitUsageFields(PSPLineVar);
+        // STOP PSA034.stw
+        TotalBudgLoc := 0;
+        TotalRealLoc := 0;
+
+        // START PSA034.stw
+        IF NOT (Type IN [Type::"End-Total",Type::"Heading-Sum"]) OR
+           (Totaling = '')
+        THEN BEGIN
+          EXIT;
+        END;
+
+        // First Loop necessary ;(
+        PSPLineLoc.RESET;
+        PSPLineLoc.SETRANGE("Job No.","Job No.");
+        PSPLineLoc.SETRANGE("Job Budget Name","Job Budget Name");
+        PSPLineLoc.SETRANGE("Version No.","Version No.");
+        PSPLineLoc.SETRANGE(Type,PSPLineLoc.Type::"Work Package");
+        PSPLineLoc.SETFILTER("Line No.",Totaling);
+
+        FilterTextLoc := GETFILTER("Date Filter");
+        IF FilterTextLoc <> '' THEN BEGIN
+          PSPLineLoc.SETFILTER("Date Filter",FilterTextLoc);
+        END;
+
+        // START KVS001.stw
+        // PSPLineLoc.SETAUTOCALCFIELDS("Usage Quantity (Base)","Time Commitment","Usage Total Cost (LCY)","Commitment (LCY)","Time Cost Commitment (LCY)");
+        PSPLineLoc.SETAUTOCALCFIELDS("Usage Quantity (Base)","Time Commitment","Usage Total Cost (LCY)","Commitment (LCY)","Time Cost Commitment (LCY)","Commitment w. OH Lvl 1 (LCY)","Commitment w. OH Lvl 2 (LCY)");
+        // STOP KVS001.stw
+        IF PSPLineLoc.FINDSET THEN BEGIN
+          REPEAT
+            CalcOutStandingPrice2(PSPLineLoc);
+            PSPLineLoc.CalcStockLiability;
+            PSPLineLoc."Variance Qty" := PSPLineLoc.Quantity - PSPLineLoc."Usage Quantity (Base)" - PSPLineLoc."Time Commitment";
+            PSPLineLoc."Variance Total Cost" :=
+              PSPLineLoc."Total Cost (LCY)" -
+              // START KVS001.stw
+              // PSPLineLoc."Usage Total Cost (LCY)" - PSPLineLoc."Commitment (LCY)" -
+              PSPLineLoc."Usage Total Cost (LCY)" - PSPLineLoc."Commitment w. OH Lvl 1 (LCY)" -
+              // STOP KVS001.stw
+              PSPLineLoc."Time Cost Commitment (LCY)" - PSPLineLoc."Stock Liability";
+
+            IF PSPLineLoc."Total Cost (LCY)" <> 0 THEN BEGIN
+              PSPLineLoc."Posting Progress %" :=
+                ROUND(PSPLineLoc."Usage Total Cost (LCY)" * 100 / PSPLineLoc."Total Cost (LCY)",0.01);
+              PSPLineLoc."Posting Progress incl. Commit." :=
+                ROUND((PSPLineLoc."Usage Total Cost (LCY)" +
+                  // START KVS001.stw
+                  // PSPLineLoc."Commitment (LCY)" + PSPLineLoc."Time Cost Commitment (LCY)" +
+                  PSPLineLoc."Commitment w. OH Lvl 1 (LCY)" + PSPLineLoc."Time Cost Commitment (LCY)" +
+                  // STOP KVS001.stw
+                  PSPLineLoc."Stock Liability") * 100 /
+                  PSPLineLoc."Total Cost (LCY)",0.01);
+            END ELSE BEGIN
+              PSPLineLoc."Posting Progress %" := 0;
+              PSPLineLoc."Posting Progress incl. Commit." := 0;
+            END;
+            PSPLineLoc.MODIFY(FALSE);
+            TotalRealLoc := TotalRealLoc + (PSPLineLoc."Total Cost (LCY)" * PSPLineLoc."Job Progress %" / 100);
+          UNTIL PSPLineLoc.NEXT = 0;
+        END;
+
+        CLEAR(PSPUsageFieldsTotalsLoc);
+        PSPUsageFieldsTotalsLoc.SETFILTER(Job_No,"Job No.");
+        PSPUsageFieldsTotalsLoc.SETFILTER(Job_Budget_Name,"Job Budget Name");
+        PSPUsageFieldsTotalsLoc.SETFILTER(Version_No,"Version No.");
+        PSPUsageFieldsTotalsLoc.SETFILTER(Line_No,Totaling);
+        IF FilterTextLoc <> '' THEN BEGIN
+          PSPUsageFieldsTotalsLoc.SETFILTER(Date_Filter,FilterTextLoc);
+        END;
+        PSPUsageFieldsTotalsLoc.OPEN;
+        PSPUsageFieldsTotalsLoc.READ;
+        "Subtotal Qty. (Usage)" := PSPUsageFieldsTotalsLoc.Sum_Usage_Quantity_Base;
+        "Subtotal Total Cost (Usage)" := PSPUsageFieldsTotalsLoc.Sum_Usage_Total_Cost_LCY;
+        "Subtotal Total Price (Usage)" := PSPUsageFieldsTotalsLoc.Sum_Usage_Total_Price_LCY;
+        "Sale Subtotal Qty. (LCY)" := PSPUsageFieldsTotalsLoc.Sum_Sale_Quantity_Base;
+        "Sale Subtotal Total Cost (LCY)" := PSPUsageFieldsTotalsLoc.Sum_Sale_Total_Cost_LCY;
+        "SaleSubtotal Total Price (LCY)" := PSPUsageFieldsTotalsLoc.Sum_Sale_Total_Price_LCY;
+
+        "Subtotal Usage Invoicing Qty." := PSPUsageFieldsTotalsLoc.Sum_Usage_Invoicing_Qty;
+
+        "Subtotal Time Commitment" := PSPUsageFieldsTotalsLoc.Sum_Time_Commitment;
+        "Subtotal Time Cost Com. (LCY)" := PSPUsageFieldsTotalsLoc.Sum_Time_Cost_Commitment_LCY;
+        "Subtotal Commitment (LCY)" := PSPUsageFieldsTotalsLoc.Sum_Commitment_LCY;
+        // START KVS001.stw
+        "Subtotal Commit w. OH L1 (LCY)" := PSPUsageFieldsTotalsLoc.Sum_Commitment_w_OH_Lvl_1_LCY;
+        "Subtotal Commit w. OH L2 (LCY)" := PSPUsageFieldsTotalsLoc.Sum_Commitment_w_OH_Lvl_2_LCY;
+        // STOP KVS001.stw
+
+        "Subtotal SalesQuoteAmt" := PSPUsageFieldsTotalsLoc.Sum_Sales_Quote_Amount;
+        "Subtotal SalesOrderAmt" := PSPUsageFieldsTotalsLoc.Sum_Sales_Order_Amount;
+        "Subtotal SalesInvoiceAmt" := PSPUsageFieldsTotalsLoc.Sum_Sales_Invoice_Amount;
+        "Variance Qty" := PSPUsageFieldsTotalsLoc.Sum_Variance_Qty;
+        "Variance Total Cost" := PSPUsageFieldsTotalsLoc.Sum_Variance_Total_Cost;
+
+        IF PSPUsageFieldsTotalsLoc.Sum_Subtotal_Total_Cost <> 0 THEN BEGIN
+          "Subtotal Posting Progress" := ROUND("Subtotal Total Cost (Usage)" * 100 / PSPUsageFieldsTotalsLoc.Sum_Subtotal_Total_Cost,0.01);
+        END;
+        "Subtotal Outstand. Sale Price" := PSPUsageFieldsTotalsLoc.Sum_Outstanding_Sales_Total_Pr;
+        "Stock Liability" := PSPUsageFieldsTotalsLoc.Sum_Stock_Liability;
+
+        // START KVS001.stw
+        // IF PSPUsageFieldsTotalsLoc.Sum_Total_Cost_LCY > 0 THEN
+        //  "Job Progress %" := ROUND(TotalRealLoc * 100 / PSPUsageFieldsTotalsLoc.Sum_Total_Cost_LCY,1);
+        IF "Subtotal Total Cost (LCY) FC" <> 0 THEN BEGIN
+          "Job Progress %" := ROUND("Subtotal Total Cost (Usage)" / "Subtotal Total Cost (LCY) FC" * 100,0.01);
+        END;
+        // STOP KVS001.stw
+
+        PSPUsageFieldsTotalsLoc.CLOSE;
+
+        CalcEarnedValue;
+        MODIFY;
+      END;
+      // Query replaces Old Code
+      //  PSAJobPSPLine.SETCURRENTKEY("Job No.","Job Budget Name","Version No.",Type);
+      //  IF ((Type = Type::"End-Total") OR (Type = Type::"Heading-Sum")) AND (Totaling <> '') THEN BEGIN
+      //    PSAJobPSPLine.SETRANGE("Job No.","Job No.");
+      //    PSAJobPSPLine.SETRANGE("Job Budget Name","Job Budget Name");
+      //    PSAJobPSPLine.SETRANGE("Version No.","Version No.");
+      //    PSAJobPSPLine.SETRANGE(Type,PSAJobPSPLine.Type::"Work Package");
+      //    PSAJobPSPLine.SETFILTER("Line No.",Totaling);
+      //
+      //    FilterText := GETFILTER("Date Filter");
+      //    IF FilterText <> '' THEN
+      //      PSAJobPSPLine.SETFILTER("Date Filter",FilterText);
+      //
+      //    IF PSAJobPSPLine.FIND('-') THEN BEGIN
+      //      REPEAT
+      //        PSAJobPSPLine.CALCFIELDS("Usage Total Cost (LCY)","Usage Total Price (LCY)","Usage Quantity (Base)",
+      //          "Sale Quantity (Base)","Sale - Total Cost (LCY)","Sale - Total Price (LCY)","Commitment (LCY)",
+      //          "Usage Invoicing Qty.","Time Commitment","Time Cost Commitment (LCY)",
+      //          // start psa24.mr  missing:
+      //          "Subtotal Total Cost");
+      //          // stop psa24.mr
+      //        PSAJobPSPLine.CalcOutstandingPrice;
+      //        // start psa23.mr
+      //        "Subtotal Time Commitment" := "Subtotal Time Commitment" + PSAJobPSPLine."Time Commitment";
+      //        "Subtotal Time Cost Com. (LCY)" := "Subtotal Time Cost Com. (LCY)" + PSAJobPSPLine."Time Cost Commitment (LCY)";
+      //        // stop psa23.mr
+      //        "Subtotal Total Cost (Usage)" := "Subtotal Total Cost (Usage)" + PSAJobPSPLine."Usage Total Cost (LCY)";
+      //        "Subtotal Total Price (Usage)" := "Subtotal Total Price (Usage)" + PSAJobPSPLine."Usage Total Price (LCY)";
+      //        "Subtotal Qty. (Usage)" := "Subtotal Qty. (Usage)" + PSAJobPSPLine."Usage Quantity (Base)";
+      //        "Subtotal Usage Invoicing Qty." := "Subtotal Usage Invoicing Qty." + PSAJobPSPLine."Usage Invoicing Qty.";
+      //        "Sale Subtotal Total Cost (LCY)" := "Sale Subtotal Total Cost (LCY)" + PSAJobPSPLine."Sale - Total Cost (LCY)";
+      //        "SaleSubtotal Total Price (LCY)" := "SaleSubtotal Total Price (LCY)" + PSAJobPSPLine."Sale - Total Price (LCY)";
+      //        "Sale Subtotal Qty. (LCY)" := "Sale Subtotal Qty. (LCY)" + PSAJobPSPLine."Sale Quantity (Base)";
+      //        "Subtotal Outstand. Sale Price" := "Subtotal Outstand. Sale Price" + PSAJobPSPLine."Outstanding Sales Total Price";
+      //        "Subtotal Commitment (LCY)" := "Subtotal Commitment (LCY)" + PSAJobPSPLine."Commitment (LCY)";
+      //        IF "Subtotal Total Cost" <> 0 THEN
+      //          "Subtotal Posting Progress" := ROUND("Subtotal Total Cost (Usage)" * 100 / "Subtotal Total Cost", 0.01);
+      //
+      //        // Start psa14.rb
+      //        PSAJobPSPLine.CALCFIELDS("Sales Quote Amount","Sales Order Amount","Sales Invoice Amount");
+      //        "Subtotal SalesQuoteAmt" := "Subtotal SalesQuoteAmt" + PSAJobPSPLine."Sales Quote Amount";
+      //        "Subtotal SalesOrderAmt" := "Subtotal SalesOrderAmt" + PSAJobPSPLine."Sales Order Amount";
+      //        "Subtotal SalesInvoiceAmt" := "Subtotal SalesInvoiceAmt" + PSAJobPSPLine."Sales Invoice Amount";
+      //        // Stop psa14.rb
+      //
+      //        // start psa18.mr
+      //        TotalBudgLoc := TotalBudgLoc + PSAJobPSPLine."Total Cost (LCY)";
+      //        TotalRealLoc := TotalRealLoc + (PSAJobPSPLine."Total Cost (LCY)" * PSAJobPSPLine."Job Progress %" / 100);
+      //        // stop psa18.mr
+      //
+      //        // start psa23.mr
+      //        PSAJobPSPLine.CalcStockLiability;
+      //        "Stock Liability" := "Stock Liability" + PSAJobPSPLine."Stock Liability";
+      //        PSAJobPSPLine."Variance Qty" := PSAJobPSPLine.Quantity -
+      //          PSAJobPSPLine."Usage Quantity (Base)" - PSAJobPSPLine."Time Commitment";
+      //        PSAJobPSPLine."Variance Total Cost" := PSAJobPSPLine."Total Cost (LCY)" -
+      //          PSAJobPSPLine."Usage Total Cost (LCY)" - PSAJobPSPLine."Commitment (LCY)" -
+      //          PSAJobPSPLine."Time Cost Commitment (LCY)" - PSAJobPSPLine."Stock Liability";
+      //
+      //        IF PSAJobPSPLine."Total Cost (LCY)" <> 0 THEN BEGIN
+      //          PSAJobPSPLine."Posting Progress %" :=
+      //            ROUND(PSAJobPSPLine."Usage Total Cost (LCY)" * 100 / PSAJobPSPLine."Total Cost (LCY)", 0.01);
+      //          PSAJobPSPLine."Posting Progress incl. Commit." :=
+      //            ROUND((PSAJobPSPLine."Usage Total Cost (LCY)" +
+      //              PSAJobPSPLine."Commitment (LCY)" + PSAJobPSPLine."Time Cost Commitment (LCY)" +
+      //              PSAJobPSPLine."Stock Liability") * 100 /
+      //              PSAJobPSPLine."Total Cost (LCY)", 0.01);
+      //        END ELSE BEGIN
+      //          PSAJobPSPLine."Posting Progress %" := 0;
+      //          PSAJobPSPLine."Posting Progress incl. Commit." := 0;
+      //        END;
+      //
+      //        CalcEarnedValue;
+      //        PSAJobPSPLine.MODIFY;
+      //
+      //        "Variance Qty" := "Variance Qty" + PSAJobPSPLine."Variance Qty";
+      //        "Variance Total Cost" := "Variance Total Cost" + PSAJobPSPLine."Variance Total Cost";
+      //        // stop psa23.mr
+      //
+      //      UNTIL PSAJobPSPLine.NEXT = 0;
+            // start psa18.mr
+      //      IF TotalBudgLoc > 0 THEN
+      //        "Job Progress %" := ROUND(TotalRealLoc * 100 / TotalBudgLoc,1);
+      //      // stop psa18.mr
+      //
+      //      MODIFY;
+      //    END;
+        // END;
+      //END;
+      // STOP PSA034.stw
+    END;
+
+    LOCAL PROCEDURE InitUsageFields@5025880(VAR PSPLineVar@5025850 : Record 5026264);
+    BEGIN
+      // START PSA034.stw
+      WITH PSPLineVar DO BEGIN
+        "Subtotal Total Cost (Usage)" := 0;
+        "Subtotal Total Price (Usage)" := 0;
+        "Subtotal Qty. (Usage)" := 0;
+        "Sale Subtotal Total Cost (LCY)" := 0;
+        "SaleSubtotal Total Price (LCY)" := 0;
+        "Sale Subtotal Qty. (LCY)" := 0;
+        "Subtotal Outstand. Sale Price" := 0;
+        "Subtotal Commitment (LCY)" := 0;
+        "Subtotal Usage Invoicing Qty." := 0;
+
+        "Subtotal SalesQuoteAmt" := 0;
+        "Subtotal SalesOrderAmt" := 0;
+        "Subtotal SalesInvoiceAmt" := 0;
+
+        "Subtotal Time Commitment" := 0;
+        "Subtotal Time Cost Com. (LCY)" := 0;
+        "Variance Qty" := 0;
+        "Variance Total Cost" := 0;
+        "Stock Liability" := 0;
+
+        // START KVS001.stw
+        "Subtotal Commit w. OH L1 (LCY)" := 0;
+        "Subtotal Commit w. OH L2 (LCY)" := 0;
+        // STOP KVS001.stw
+      END;
+      // STOP PSA034.stw
+    END;
+
+    PROCEDURE CheckClosingInvoice@5025868(JobNoPar@5025985 : Code[20]);
+    VAR
+      JobLoc@5025850 : Record 167;
+    BEGIN
+      // START PSA11.stw
+      IF JobNoPar = '' THEN
+        EXIT;
+      JobLoc.GET(JobNoPar);
+      JobLoc.TESTFIELD("Closing Invoice created",FALSE);
+      // STOP PSA11.stw
+    END;
+
+    PROCEDURE EvaluateJobDocumentLine@5025850(VAR JobDocumentHeaderPar@5025862 : Record 5025920;PosNumberingPar@5025867 : Boolean);
+    VAR
+      JobDocumentLineLoc@5025868 : Record 5025921;
+      SalesSetupLoc@5025863 : Record 311;
+      TextConsLngLib@5025866 : Report 5048761;
+      windowLoc@5025860 : Dialog;
+      beginTotalTextArrayLoc@5025859 : ARRAY [99] OF Text[250];
+      lineNoArrayLoc@5025858 : ARRAY [99] OF Integer;
+      titelArrayLoc@5025857 : ARRAY [99] OF Integer;
+      okLoc@5025856 : Boolean;
+      numberingTypeLoc@5025855 : 'None,Numbering,Structure';
+      positionIntegerLoc@5025854 : Integer;
+      positionStepLoc@5025853 : Integer;
+      positionStructureLoc@5025852 : Code[20];
+      counterLoc@5025851 : Integer;
+      i@5025850 : Integer;
+      C_PSA001Loc@5025865 : TextConst 'DEU=Zeilen werden eingerÅckt   #1##########.;ENU=Indenting Lines   #1##########.';
+      C_PSA002Loc@5025864 : TextConst 'DEU=Bis-Summe hat keine zugehîrige Von-Summe;ENU=End-Total has no Begin-Total';
+    BEGIN
+      numberingTypeLoc := numberingTypeLoc::None;
+
+      positionIntegerLoc := 0;
+      positionStepLoc := 10;
+
+      CLEAR(beginTotalTextArrayLoc);
+      CLEAR(lineNoArrayLoc);
+      CLEAR(titelArrayLoc);
+      titelArrayLoc[1] := 1;
+
+      IF PosNumberingPar THEN BEGIN
+      //start psa039.mr
+        SalesSetupLoc.GET;
+        CASE SalesSetupLoc."Autom. Pos. Numbering Type" OF
+          SalesSetupLoc."Autom. Pos. Numbering Type"::Numbering:
+            BEGIN
+              numberingTypeLoc := numberingTypeLoc::Numbering;
+              positionStepLoc := SalesSetupLoc."Autom. Pos. Numbering By Step";
+              okLoc := TRUE;
+            END;
+          SalesSetupLoc."Autom. Pos. Numbering Type"::Structure:
+            BEGIN
+              numberingTypeLoc := numberingTypeLoc::Structure;
+              positionStepLoc := 0;
+              okLoc := TRUE;
+            END;
+          ELSE BEGIN
+            SalesSetupLoc.FIELDERROR("Autom. Pos. Numbering Type");
+          END;
+        END;
+
+      //  IF NOT okLoc THEN BEGIN
+      //
+      //    // Choose the type of numbering in a form:
+      //    CLEAR(pagePositionsNumberingLoc);
+      //    pagePositionsNumberingLoc.Set(numberingTypeLoc,positionStepLoc);
+      //    IF pagePositionsNumberingLoc.RUNMODAL = ACTION::OK THEN BEGIN
+      //      pagePositionsNumberingLoc.Get(numberingTypeLoc,positionStepLoc,okLoc);
+      //      okLoc := TRUE;
+      //    END;
+      //  END;
+
+      //  IF NOT okLoc THEN
+      //    EXIT;
+      //stop psa039.mr
+      END;
+
+      CheckTotalStructureInJobDoLine(
+        JobDocumentHeaderPar,
+        FALSE);              // FALSE: dont check field Totaling because it will be new calculated below
+
+      IF GUIALLOWED THEN
+        windowLoc.OPEN(C_PSA001Loc);
+
+      i := 1;
+
+      JobDocumentLineLoc.RESET;
+      JobDocumentLineLoc.SETRANGE("Document Type",JobDocumentHeaderPar."Document Type");
+      JobDocumentLineLoc.SETRANGE("Document No.",JobDocumentHeaderPar."No.");
+      IF JobDocumentLineLoc.FINDSET THEN
+        REPEAT
+          IF GUIALLOWED THEN
+            windowLoc.UPDATE(1,JobDocumentLineLoc."No.");
+
+          IF JobDocumentLineLoc.Type = JobDocumentLineLoc.Type::"End-Total" THEN BEGIN
+            IF i <= 1 THEN
+              ERROR(C_PSA002Loc);
+            JobDocumentLineLoc.Totaling := FORMAT(lineNoArrayLoc[i]) + '..' + FORMAT(JobDocumentLineLoc."Line No.");
+            JobDocumentLineLoc.Description :=
+              COPYSTR(
+                TextConsLngLib.GetTextConstant(JobDocumentHeaderPar."Language Code",1) + // 1: Text constant = 'Sum'
+                  beginTotalTextArrayLoc[i],
+                1,MAXSTRLEN(JobDocumentLineLoc.Description));
+            i := i - 1;
+          END;
+
+          CASE numberingTypeLoc OF
+            numberingTypeLoc::Numbering:
+              BEGIN
+                IF TypeAndNoAreStatedTab5025921(JobDocumentLineLoc) THEN BEGIN
+                  positionIntegerLoc := positionIntegerLoc + positionStepLoc;
+                  JobDocumentLineLoc.VALIDATE("Position No.",FORMAT(positionIntegerLoc));
+                END ELSE BEGIN
+                  JobDocumentLineLoc.VALIDATE("Position No.",'');
+                END;
+              END;
+            numberingTypeLoc::Structure:
+              BEGIN
+                IF TypeAndNoAreStatedTab5025921(JobDocumentLineLoc) OR
+                   (JobDocumentLineLoc.Type IN [JobDocumentLineLoc.Type::Heading,JobDocumentLineLoc.Type::"Begin-Total"])
+                THEN BEGIN
+                  positionStructureLoc := '';
+                  FOR counterLoc := 1 TO i DO
+                    positionStructureLoc := positionStructureLoc + STRSUBSTNO('%1.',titelArrayLoc[counterLoc]);
+                  positionStructureLoc := DELCHR(positionStructureLoc,'>','.');
+                  JobDocumentLineLoc.VALIDATE("Position No.",positionStructureLoc);
+                END ELSE BEGIN
+                  JobDocumentLineLoc.VALIDATE("Position No.",'');
+                END;
+                IF TypeAndNoAreStatedTab5025921(JobDocumentLineLoc) OR
+                   (JobDocumentLineLoc.Type = JobDocumentLineLoc.Type::"End-Total")
+                THEN BEGIN
+                  titelArrayLoc[i] := titelArrayLoc[i] + 1;
+                END;
+              END;
+          END;
+
+          JobDocumentLineLoc.Indention := i;
+          JobDocumentLineLoc.MODIFY;
+
+          IF JobDocumentLineLoc.Type IN [JobDocumentLineLoc.Type::Heading,JobDocumentLineLoc.Type::"Begin-Total"] THEN BEGIN
+            i := i + 1;
+            lineNoArrayLoc[i] := JobDocumentLineLoc."Line No.";
+            beginTotalTextArrayLoc[i] := JobDocumentLineLoc.Description;
+            titelArrayLoc[i] := 1;
+          END;
+        UNTIL JobDocumentLineLoc.NEXT = 0;
+
+      IF GUIALLOWED THEN
+        windowLoc.CLOSE;
+    END;
+
+    PROCEDURE CheckTotalStructure@5025855(jobPSPPar@5025857 : Record 5026266;checkTotalingPar@5025851 : Boolean);
+    VAR
+      jobPSPLineLoc@5025850 : Record 5026264;
+      bundleStartedLoc@5025858 : Boolean;
+      C_PSA002Loc@5025855 : TextConst 'DEU=Die Bis-Summe hat keine zugehîrige Von-Summe in %1 Zeilennr %2.;ENU=End-Total has no a Subotal in %1 Line No. %2.';
+      C_PSA004Loc@5025856 : TextConst 'DEU=Die Anzahl der Bis-Summen ist ungleich der Zahl der Von-Summen in %1.;ENU=The number of End-Totals is not equal with the number of  Begin-Totals in %1.';
+      numberOpenSubtotalsLoc@5025854 : Integer;
+      lineNoArrayLoc@5025853 : ARRAY [99] OF Integer;
+      i@5025852 : Integer;
+    BEGIN
+      // start psa26.mr
+      bundleStartedLoc := FALSE;
+      numberOpenSubtotalsLoc := 0;
+
+      IF checkTotalingPar THEN BEGIN
+        CLEAR(lineNoArrayLoc);
+        i := 1;
+      END;
+
+      jobPSPLineLoc.RESET;
+      jobPSPLineLoc.SETRANGE("Job No.",jobPSPPar."Job No.");
+      jobPSPLineLoc.SETRANGE("Job Budget Name",jobPSPPar."Job Budget Name");
+      jobPSPLineLoc.SETRANGE("Version No.",jobPSPPar."Version No.");
+      IF jobPSPLineLoc.FINDSET THEN
+        REPEAT
+          IF jobPSPLineLoc.Type = jobPSPLineLoc.Type::"Begin-Total" THEN BEGIN
+            numberOpenSubtotalsLoc := numberOpenSubtotalsLoc + 1;
+
+            IF checkTotalingPar THEN BEGIN
+              i := i + 1;
+              lineNoArrayLoc[i] := jobPSPLineLoc."Line No.";
+            END;
+          END;
+
+          IF jobPSPLineLoc.Type = jobPSPLineLoc.Type::"End-Total" THEN BEGIN
+            IF numberOpenSubtotalsLoc = 0 THEN
+              ERROR(
+                C_PSA002Loc,
+                jobPSPPar."Job No.",
+                jobPSPLineLoc."Line No.");
+            numberOpenSubtotalsLoc := numberOpenSubtotalsLoc - 1;
+
+            {**
+            IF checkTotalingPar THEN BEGIN
+              IF salesLineLoc.Totaling <> FORMAT(lineNoArrayLoc[i]) + '..' + FORMAT(salesLineLoc."Line No.") THEN
+                ERROR(
+                  C_PSA010Loc,
+                  FORMAT(salesHeaderPar."Document Type"),salesHeaderPar."No.",
+                  salesLineLoc."Line No.",salesLineLoc.FIELDCAPTION(Totaling));
+              i := i - 1;
+            END;
+            * * };
+          END;
+        UNTIL jobPSPLineLoc.NEXT = 0;
+
+      IF numberOpenSubtotalsLoc > 0 THEN BEGIN
+        ERROR(
+          C_PSA004Loc,
+          jobPSPPar."Job No.");
+      END;
+      // stop psa26.mr
+    END;
+
+    LOCAL PROCEDURE TypeAndNoAreStatedTab5025921@5025869(JobDocumentLinePar@5025850 : Record 5025921) : Boolean;
+    BEGIN
+      // this function returns TRUE, if the LinePar is a Line with a Type and a No.
+      // if one of both is missing the function returns FALSE
+      WITH JobDocumentLinePar DO BEGIN
+        IF (Type IN [Type::Resource..Type::"Account (G/L)"]) AND
+           ("No." <> '')
+        THEN
+          EXIT(TRUE);
+
+        EXIT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckTotalStructureInJobDoLine@5025851(JobDocumentHeaderPar@5025858 : Record 5025920;checkTotalingPar@5025851 : Boolean);
+    VAR
+      JobDocumentLineLoc@5025857 : Record 5025921;
+      bundleStartedLoc@5025859 : Boolean;
+      C_PSA002Loc@5025855 : TextConst 'DEU=Die Bis-Summe hat keine zugehîrige Von-Summe oder Bundle in %1 %2 Zeilennr %3.;ENU=End-Total has no a Subotal or a Bundle in %1 %2 Line No. %3.';
+      C_PSA004Loc@5025856 : TextConst 'DEU=Die Anzahl der Bis-Summen ist ungleich der Zahl der Von-Summen zuzÅglich Bundles in %1 %2.;ENU=The number of End-Totals is not equal with the number of  Begin-Totals plus Bundles in %1 %2.';
+      numberOpenSubtotalsLoc@5025854 : Integer;
+      lineNoArrayLoc@5025853 : ARRAY [99] OF Integer;
+      i@5025852 : Integer;
+      C_PSA010Loc@5025850 : TextConst 'DEU=Sie mÅssen in %1 %2  die Funktion zur Berechnung der Zwischensummen erneut durchfÅhren, weil in Zeilennr. %3 der Wert des Feldes %4 fehlerhaft ist gegenÅber der aktuelle Summenstruktur der Zeilen.;ENU=You must call the function of Calculation Subtotals again in %1 %2, because in Line No. %3 the value of field %4 is wrong relating to the current total-structure of the lines.';
+    BEGIN
+      // this function will be called in function EvaluateSalesLine, in CU 80 and before printing the reports
+      // it will be check the structure of the lines in field Type: "Bundle", "Subtotal" and "End-Subtotal/Bundle"
+      //
+
+      bundleStartedLoc := FALSE;
+      numberOpenSubtotalsLoc := 0;
+
+      IF checkTotalingPar THEN BEGIN
+        CLEAR(lineNoArrayLoc);
+        i := 1;
+      END;
+
+      JobDocumentLineLoc.RESET;
+      JobDocumentLineLoc.SETRANGE("Document Type",JobDocumentHeaderPar."Document Type");
+      JobDocumentLineLoc.SETRANGE("Document No.",JobDocumentHeaderPar."No.");
+      IF JobDocumentLineLoc.FINDSET THEN
+        REPEAT
+          {**
+          IF JobDocumentLineLoc.Type = JobDocumentLineLoc.Type::Bundle THEN BEGIN
+            IF bundleStartedLoc THEN
+              ERROR(
+                C_PSA005Loc,
+                FORMAT(salesHeaderPar."Document Type"),salesHeaderPar."No.",
+                JobDocumentLineLoc."Line No.");
+            bundleStartedLoc := TRUE;
+
+            IF checkTotalingPar THEN BEGIN
+              i := i + 1;
+              lineNoArrayLoc[i] := JobDocumentLineLoc."Line No.";
+            END;
+
+          END;
+          * * }
+          IF JobDocumentLineLoc.Type = JobDocumentLineLoc.Type::"Begin-Total" THEN BEGIN
+          //IF bundleStartedLoc THEN
+          //  ERROR(
+          //    C_PSA006Loc,
+          //    FORMAT(salesHeaderPar."Document Type"), salesHeaderPar."No.",
+          //    JobDocumentLineLoc."Line No.");
+            numberOpenSubtotalsLoc := numberOpenSubtotalsLoc + 1;
+
+            IF checkTotalingPar THEN BEGIN
+              i := i + 1;
+              lineNoArrayLoc[i] := JobDocumentLineLoc."Line No.";
+            END;
+
+          END;
+
+          IF JobDocumentLineLoc.Type = JobDocumentLineLoc.Type::"End-Total" THEN BEGIN
+          //IF NOT bundleStartedLoc AND (numberOpenSubtotalsLoc = 0) THEN
+            IF numberOpenSubtotalsLoc = 0 THEN
+              ERROR(
+                C_PSA002Loc,
+                FORMAT(JobDocumentHeaderPar."Document Type"),JobDocumentHeaderPar."No.",
+                JobDocumentLineLoc."Line No.");
+          //IF bundleStartedLoc THEN BEGIN
+          //  bundleStartedLoc := FALSE;
+          //END ELSE BEGIN
+            numberOpenSubtotalsLoc := numberOpenSubtotalsLoc - 1;
+          //END;
+
+            IF checkTotalingPar THEN BEGIN
+              IF JobDocumentLineLoc.Totaling <> FORMAT(lineNoArrayLoc[i]) + '..' + FORMAT(JobDocumentLineLoc."Line No.") THEN
+                ERROR(
+                  C_PSA010Loc,
+                  FORMAT(JobDocumentHeaderPar."Document Type"),JobDocumentHeaderPar."No.",
+                  JobDocumentLineLoc."Line No.",JobDocumentLineLoc.FIELDCAPTION(Totaling));
+              i := i - 1;
+            END;
+
+          END;
+        UNTIL JobDocumentLineLoc.NEXT = 0;
+
+      //IF bundleStartedLoc OR (numberOpenSubtotalsLoc > 0) THEN BEGIN
+      IF numberOpenSubtotalsLoc > 0 THEN BEGIN
+        ERROR(
+          C_PSA004Loc,
+          FORMAT(JobDocumentHeaderPar."Document Type"),JobDocumentHeaderPar."No.");
+      END;
+    END;
+
+    PROCEDURE UpdateBudgetFromPSPLines@5025854(JobNoPar@5025864 : Code[20];BudgetNamePar@5025865 : Code[10];VersionNoPar@5025866 : Code[20]);
+    VAR
+      JobSetupLoc@5025852 : Record 315;
+      pspLineLoc@5025851 : Record 5026264;
+      ChangePSPLineLoc@5025861 : Record 5026264;
+      TempChangePSPLineLoc@5025850 : TEMPORARY Record 5026264;
+      OldValueArrayLoc@5025862 : ARRAY [5] OF Decimal;
+      ValueArrayLoc@5025863 : ARRAY [5] OF Decimal;
+    BEGIN
+      // START PSA082.stw
+      // Array: 1 = Cost, 2 = Price, 3 = Discount, 4 = Price Job Currency, 5 Discount Job Currency
+      pspLineLoc.SETRANGE("Job No.",JobNoPar);
+      pspLineLoc.SETRANGE("Job Budget Name",BudgetNamePar);
+      pspLineLoc.SETRANGE("Version No.",VersionNoPar);
+      pspLineLoc.SETRANGE(Type,pspLineLoc.Type::"Work Package");
+      IF pspLineLoc.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          IF pspLineLoc."Budget calculation" THEN BEGIN
+
+            OldValueArrayLoc[1] := pspLineLoc."Total Cost (LCY)";
+            OldValueArrayLoc[2] := pspLineLoc."Total Price (LCY)";
+            OldValueArrayLoc[3] := pspLineLoc."Line Discount Amount (LCY)";
+            OldValueArrayLoc[4] := pspLineLoc."Total Price (ICY)";
+            OldValueArrayLoc[5] := pspLineLoc."Line Discount Amount (ICY)";
+
+            CalcNewSumValues(pspLineLoc,ValueArrayLoc);
+
+            IF (OldValueArrayLoc[1] <> ValueArrayLoc[1]) OR
+               (OldValueArrayLoc[2] <> ValueArrayLoc[2]) OR
+               (OldValueArrayLoc[3] <> ValueArrayLoc[3])
+            THEN BEGIN
+              TempChangePSPLineLoc.INIT;
+              TempChangePSPLineLoc := pspLineLoc;
+              TempChangePSPLineLoc."Total Cost (LCY)" := ValueArrayLoc[1];
+              TempChangePSPLineLoc."Total Price (LCY)" := ValueArrayLoc[2];
+              TempChangePSPLineLoc."Line Discount Amount (LCY)" := ValueArrayLoc[3];
+              TempChangePSPLineLoc."Total Price (ICY)" := ValueArrayLoc[4];
+              TempChangePSPLineLoc."Line Discount Amount (ICY)" := ValueArrayLoc[5];
+
+              IF NOT TempChangePSPLineLoc.INSERT THEN
+                TempChangePSPLineLoc.MODIFY;
+            END;
+          END;
+        UNTIL pspLineLoc.NEXT = 0;
+
+      JobSetupLoc.GET;
+
+      IF TempChangePSPLineLoc.FINDSET THEN BEGIN
+        IF JobSetupLoc."Confirm PSP Update from Budget" THEN
+          IF NOT CONFIRM(C_PSA001) THEN
+            EXIT;
+        REPEAT
+          ChangePSPLineLoc.GET(TempChangePSPLineLoc."Job No.",TempChangePSPLineLoc."Job Budget Name",
+            TempChangePSPLineLoc."Version No.",TempChangePSPLineLoc."Line No.");
+          ChangePSPLineLoc.BudgetIntoPSPLine(TempChangePSPLineLoc."Total Cost (LCY)",TempChangePSPLineLoc."Total Price (LCY)",
+            TempChangePSPLineLoc."Line Discount Amount (LCY)",
+            TempChangePSPLineLoc."Total Price (ICY)",TempChangePSPLineLoc."Line Discount Amount (ICY)");
+          ChangePSPLineLoc.MODIFY;
+        UNTIL TempChangePSPLineLoc.NEXT = 0;
+      END;
+      // STOP PSA082.stw
+    END;
+
+    LOCAL PROCEDURE CalcNewSumValues@5025852(pspLinePar@5025850 : Record 5026264;VAR NewValueVar@5025855 : ARRAY [5] OF Decimal);
+    VAR
+      BudgetLineFieldsSumsLoc@5025851 : Query 5025852;
+    BEGIN
+      // START PSA070.stw
+      // Calculation Reduced to Sums used later
+      // Array: 1 = Cost, 2 = Price, 3 = Discount, 4 = Price Job Currency, 5 Discount Job Currency
+      CLEAR(NewValueVar);
+
+      // START PSA034.stw
+      BudgetLineFieldsSumsLoc.SETRANGE(Job_No,pspLinePar."Job No.");
+      BudgetLineFieldsSumsLoc.SETRANGE(Job_Budget_Name,pspLinePar."Job Budget Name");
+      BudgetLineFieldsSumsLoc.SETRANGE(Version_No,pspLinePar."Version No.");
+      BudgetLineFieldsSumsLoc.SETRANGE(PSP_Line_No,pspLinePar."Line No.");
+      BudgetLineFieldsSumsLoc.OPEN;
+      IF BudgetLineFieldsSumsLoc.READ THEN BEGIN
+        NewValueVar[1] := BudgetLineFieldsSumsLoc.Sum_Total_Cost_LCY;
+        NewValueVar[2] := BudgetLineFieldsSumsLoc.Sum_Total_Price_LCY;
+        NewValueVar[3] := BudgetLineFieldsSumsLoc.Sum_Line_Discount_Amount_LCY;
+        NewValueVar[4] := BudgetLineFieldsSumsLoc.Sum_Total_Price_ICY;
+        NewValueVar[5] := BudgetLineFieldsSumsLoc.Sum_Line_Discount_Amount_ICY;
+      END;
+      BudgetLineFieldsSumsLoc.CLOSE;
+      // STOP PSA034.stw
+    END;
+
+    PROCEDURE TransferPurchInvLedgerFrom38To38@5025860(sourceLinePar@5025850 : Record 39;targetLinePar@5025851 : Record 39);
+    VAR
+      SourcePurchInvLedgerEntryLoc@5025852 : Record 5026296;
+      TargetPurchInvLedgerEntryLoc@5025853 : Record 5026296;
+    BEGIN
+      SourcePurchInvLedgerEntryLoc.SETCURRENTKEY("Purch. Doc. Type","Purch. Doc. No.","Purch. Doc. Line No.");
+      SourcePurchInvLedgerEntryLoc.SETRANGE("Purch. Doc. Type",sourceLinePar."Document Type");
+      SourcePurchInvLedgerEntryLoc.SETRANGE("Purch. Doc. No.",sourceLinePar."Document No.");
+      SourcePurchInvLedgerEntryLoc.SETRANGE("Purch. Doc. Line No.",sourceLinePar."Line No.");
+      IF SourcePurchInvLedgerEntryLoc.FINDSET(TRUE,TRUE) THEN
+        REPEAT
+          TargetPurchInvLedgerEntryLoc.GET(SourcePurchInvLedgerEntryLoc."Entry No.");
+          TargetPurchInvLedgerEntryLoc."Purch. Doc. Type" := targetLinePar."Document Type";
+          TargetPurchInvLedgerEntryLoc."Purch. Doc. No." := targetLinePar."Document No.";
+          TargetPurchInvLedgerEntryLoc."Purch. Doc. Line No." := targetLinePar."Line No.";
+          TargetPurchInvLedgerEntryLoc.MODIFY;
+        UNTIL SourcePurchInvLedgerEntryLoc.NEXT = 0;
+    END;
+
+    PROCEDURE AdvIsLicensed@5025857() : Boolean;
+    VAR
+      _PSALoc_@5025850 : Boolean;
+      LicensePermissionLoc@5025851 : Record 2000000043;
+    BEGIN
+      // START PSA042.stw
+      LicensePermissionLoc.GET(LicensePermissionLoc."Object Type"::Codeunit,CODEUNIT::"Management Advance");
+      EXIT(LicensePermissionLoc."Execute Permission" = LicensePermissionLoc."Execute Permission"::Yes);
+      // STOP PSA042.stw
+    END;
+
+    PROCEDURE AgilesWorkflowIsLicensed@5025856() : Boolean;
+    VAR
+      LicPermissionLoc@1118100000 : Record 2000000043;
+    BEGIN
+      // start psa043.tm
+      WITH LicPermissionLoc DO BEGIN
+        SETRANGE("Object Type","Object Type"::Codeunit);
+        SETRANGE("Object Number",5128000);
+        SETFILTER("Execute Permission",'<>%1',"Execute Permission"::" ");
+        EXIT(NOT ISEMPTY);
+      END;
+      // stop psa043.tm
+    END;
+
+    PROCEDURE DeleteInvoiceLedgerEntryAfterPost@5025858(VAR SalesHeaderVar@5025850 : Record 36);
+    VAR
+      InvoiceLedgerEntryLoc@5025851 : Record 5026281;
+    BEGIN
+      // START PSA044.stw
+      WITH InvoiceLedgerEntryLoc DO BEGIN
+        RESET;
+        SETRANGE("Sales Document Type",SalesHeaderVar."Document Type");
+        SETRANGE("Sales Document No.",SalesHeaderVar."No.");
+        IF NOT ISEMPTY THEN BEGIN
+          DELETEALL(FALSE);
+        END;
+      END;
+      // STOP PSA044.stw
+    END;
+
+    PROCEDURE TransferInteractionLogEntry@5025859(SalesHeaderPar@5025850 : Record 36);
+    VAR
+      InteractionLogEntryLoc@5025851 : Record 5065;
+      NewInteractionLogEntryLoc@5025852 : Record 5065;
+      NextEntryNoLoc@5025853 : Integer;
+    BEGIN
+      // start psa044.cs
+      InteractionLogEntryLoc.RESET;
+      IF InteractionLogEntryLoc.FIND('+') THEN
+        NextEntryNoLoc := InteractionLogEntryLoc."Entry No." + 1
+      ELSE
+        NextEntryNoLoc := 1;
+      InteractionLogEntryLoc.SETCURRENTKEY("Document Type","Document No.",Date,"Doc. No. Occurrence","Version No.");
+      InteractionLogEntryLoc.SETRANGE("Document No.",SalesHeaderPar."No.");
+      InteractionLogEntryLoc.SETRANGE("Document Type",InteractionLogEntryLoc."Document Type"::"Sales Qte.");
+      InteractionLogEntryLoc.SETRANGE("Doc. No. Occurrence",SalesHeaderPar."Doc. No. Occurrence");
+      InteractionLogEntryLoc.SETRANGE("Version No.",0);
+      IF InteractionLogEntryLoc.FIND('-') THEN BEGIN
+        REPEAT
+          NewInteractionLogEntryLoc.INIT;
+          NewInteractionLogEntryLoc.TRANSFERFIELDS(InteractionLogEntryLoc);
+          NewInteractionLogEntryLoc."Entry No." := NextEntryNoLoc;
+          NewInteractionLogEntryLoc."Document Type" := NewInteractionLogEntryLoc."Document Type"::"Sales Ord. Cnfrmn.";
+          NewInteractionLogEntryLoc."Document No." := SalesHeaderPar."No.";
+          NewInteractionLogEntryLoc.INSERT;
+          NextEntryNoLoc := NextEntryNoLoc + 1;
+        UNTIL InteractionLogEntryLoc.NEXT = 0;
+      END;
+      // stop psa044.cs
+    END;
+
+    [EventSubscriber(Codeunit,418,OnBeforeRenameUser)]
+    LOCAL PROCEDURE RenameUserInPSATables@5025861(OldUserName@5025850 : Code[50];NewUserName@5025851 : Code[50]);
+    VAR
+      User@5025860 : Record 2000000120;
+      Field@5025859 : Record 2000000041;
+      TableInformation@5025858 : Record 2000000028;
+      Company@5025857 : Record 2000000006;
+      RecRef@5025856 : RecordRef;
+      FieldRef@5025855 : FieldRef;
+      FieldRef2@5025854 : FieldRef;
+      NumberOfPrimaryKeyFields@5025853 : Integer;
+      IsHandled@5025852 : Boolean;
+      UserManagement@5025861 : Codeunit 418;
+    BEGIN
+      // START PSA045.stw
+      Field.SETFILTER(ObsoleteState,'<>%1',Field.ObsoleteState::Removed);
+      Field.SETRANGE(RelationTableNo,DATABASE::User);
+      Field.SETRANGE(RelationFieldNo,User.FIELDNO("User Name"));
+      Field.SETFILTER(Type,'%1|%2',Field.Type::Code,Field.Type::Text);
+      Field.SETRANGE(TableNo,5025850,5026348); // Additional Filter
+      IF Field.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          Company.FINDSET(FALSE,FALSE);
+          REPEAT
+            IsHandled := FALSE;
+            UserManagement.OnRenameUserOnBeforeProcessField(Field.TableNo,Field."No.",OldUserName,NewUserName,IsHandled);
+            IF NOT IsHandled THEN BEGIN
+              RecRef.OPEN(Field.TableNo,FALSE,Company.Name);
+              IF RecRef.READPERMISSION THEN BEGIN
+                FieldRef := RecRef.FIELD(Field."No.");
+                FieldRef.SETRANGE(COPYSTR(OldUserName,1,Field.Len));
+                IF RecRef.FINDSET(TRUE,FALSE) THEN BEGIN
+                  REPEAT
+                    IF UserManagement.IsPrimaryKeyField(Field.TableNo,Field."No.",NumberOfPrimaryKeyFields) THEN
+                      UserManagement.RenameRecord(RecRef,Field.TableNo,NumberOfPrimaryKeyFields,NewUserName,Company.Name)
+                    ELSE BEGIN
+                      FieldRef2 := RecRef.FIELD(Field."No.");
+                      FieldRef2.VALUE := COPYSTR(NewUserName,1,Field.Len);
+                      RecRef.MODIFY;
+                    END;
+                  UNTIL RecRef.NEXT = 0;
+                END;
+              END ELSE BEGIN
+                TableInformation.SETFILTER("Company Name",'%1|%2','',Company.Name);
+                TableInformation.SETRANGE("Table No.",Field.TableNo);
+                IF TableInformation.FINDFIRST THEN BEGIN
+                  IF TableInformation."No. of Records" > 0 THEN BEGIN
+                    ERROR(C_PSA_NoPermissionErr);
+                  END;
+                END;
+              END;
+              RecRef.CLOSE;
+            END;
+          UNTIL Company.NEXT = 0;
+        UNTIL Field.NEXT = 0;
+      END;
+      // STOP PSA045.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      kpk
+      mr   Michael Romano
+      ok
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2002-06-03  OK                Created
+      01  2005-05-02  mr                new Function "CalcOutStandingPrice"
+      02  2005-06-03  mr                new Functions CalcBudgetFieldSubtotal, CalcUsageFieldSubtotal
+      03  2005-08-23  mr   ST7-0047     Datefilter
+      04  2005-09-30  mr   ST7-0098     Field "not use for usagetotal calc." deleted
+      05  2006-05-16  mr   1010         MultiLanguage
+      06  2006-10-17  mr   1089         ErrorMessages in Function EvaluatePSPLine
+      07  2007-05-02  mr                Update to 5.0
+      08  2007-05-30  mr   3008         New Option in PSP-Line
+      09  2007-11-06  kpk  3073         In "PSPLine" Heading/Heading-Sum "Indentation" = 1
+      10  2007-12-06  mr                New fields for PostedInvQty
+      11  2008-27-25  mr                Form Positionnumbering redesigned
+      11  2008-07-25  stw  3128         New Function CheckClosingInvoice
+      12  2008-10-13  rd   3144         removed unused variables.
+      13  2009-05-12  mr                Profit in SumLine
+      14  2009-09-17  rb   3236         Calc. of SumFields
+      15  2009-10-06  rd                new function "EvaluateJobDocumentLine"
+      15  2010-04-01  mr   3273         New function ChangeDeductionInLedgerEntries
+      16  2010-10-29  mr   47-00        Framework
+      17  2011-04-06  mr                BugFix in Totaling for RTC
+      18  2011-05-03  mr   3352         New field in PSPLine: BelongstoLine
+                                        JobProgress in SumLines
+      19  2011-06-26  dwa  3354         Integrated Subtotal Fields for prepayment posting
+      20  2011-07-04  dos               New function 'GetTableNo'
+      21  2011-09-08  mr                New Invoicing Types in function calcoutstandingPrice
+      22  2011-11-08  mr                No more selection of PositionNumberingType default = Structure
+      23  2011-12-12  mr                Update functions to calculate sumLines
+      24  2011-12-20  mr                Missing Calc of Calcields "Subtotal Total Cost"
+      25  2012-03-14  dde  28           changes in function "TestBlocked"
+      26  2012-03-19  mr                EvaluatePSPTempLine: Redesign by KFW Code
+                                        New function CheckTotalStructure
+      27  2012-07-24  mr                BugFix: Missing Totaling in SumLine
+      28  2012-08-20  mr                BugFix: Missing Numbering in WP
+                                         Wrong numbering in JobDocuments
+                                          new functions:
+                                          TypeAndNoAreStatedTab5025921
+                                          CheckTotalStructureInJobDoLine
+      29  2014-02-26  stw  397          Delete unused Functions, Localize Global unused functions
+      30  2014-07-23  stw  520          Standardization of PSP PAges
+      31  2014-12-15  mr                Call CalcToDoProgress
+      32  2015-05-06  cbl  678          new functions: LockPsp,UnLockPsp,ChechPspLocked,IsPspLocked
+      033 2015-11-02  mr   916          new function TransferPurchInvLedgerFrom38To38
+      034 2016-08-24  stw  1291         Performance (Queries, Calcsums...)
+      035 2017-04-10  tst  1392         EVA Module
+      036 2017-04-11  mr   1525         BugFix: UpdateSumLines OnOpenPage
+      037 2017-07-19  stw  1579         Deleted (Unused or Replaced) Functions; IDs corrected
+                                        - LockPsp
+                                        - UnLockPsp
+                                        - ForceUnLockPsp
+                                        - CheckPspLocked
+                                        - CheckPspUnLocked
+                                        - IsPspLocked
+                                        - CreateInvPlanForMS (Moved to New Milestone Mgt.-CU)
+                                        - CalcMileStoneAmount (Moved to New Milestone Mgt.-CU)
+      038 2017-09-11  dm   1694         OMA Tool suggestions applied
+      039 2018-03-12  mr                Updte to KFW2018: No more Structure Selection
+      040 2018-04-17  mr   1943         TestBlocked on "Blocked by User"
+      041 2018-12-21  TORA 1574         Set FunctionVisibility in EvaluatePSPLine to External for GAEB Interface
+      042 2016-04-18  stw  QA           new Function AdvIsLicensed
+      043 2017-03-09  tm   1556         New function "AgilesWorkflowIsLicensed"
+      044 2019-03-26  dm   2203         Functions moved from standard codeunits
+                                        - DeleteInvoiceLedgerEntryAfterPost, set to Global
+                                        - TransferInteractionLogEntry, set to Global
+      045 2020-08-06  stw  2785         RenameUserinPSATables-Subscriber
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-10  stw     54           Handle new Commitment with Overhead- Field
+                              76,96        New Subtotals for OverHead/Forecast fields
+                              77           job Progress Calculation based on Forecast Values
+                                           Fix for Blocking / Mandatoryfields-module integration
+    }
+    END.
+  }
+}
+

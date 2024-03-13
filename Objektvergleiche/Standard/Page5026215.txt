@@ -1,0 +1,127 @@
+OBJECT Page 5026215 Time Statistics
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.09.19;
+    Time=12:00:00;
+    Version List=PSA14.00.10;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeitstatistik;
+               ENU=Time Statistics];
+    SourceTable=Table2000000007;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 //start psa001.mr
+                 TVVisible := TVSetup.GET('1');
+                 //stop psa001.mr
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       DayBalance := PSATVTimeCalculations.GetDayBalance(ResNo,"Period Start");
+                       FlexiTimeBalance := PSATVTimeCalculations.GetFlexiTimeBalance(ResNo,"Period Start");
+                       PostedDay := PSATVTimeCalculations.GetPostedDayQty(ResNo,"Period Start");
+                       // START PSA002.stw
+                       PostedWeek := PSATVTimeCalculations.GetPostedWeekQty(ResNo,"Period Start");
+                       // STOP PSA002.stw
+                       PostedMonth := PSATVTimeCalculations.GetPostedMonthQty(ResNo,"Period Start");
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5025855; ;Container ;
+                CaptionML=[DEU=Salden;
+                           ENU=Balances];
+                ContainerType=ContentArea }
+
+    { 5025850;1;Field     ;
+                CaptionML=[DEU=Tag;
+                           ENU=Day];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Period Start";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025854;1;Field     ;
+                CaptionML=[DEU=SaldoTag;
+                           ENU=Day Balance];
+                ApplicationArea=#KVSPSABasic;
+                DecimalPlaces=2:2;
+                SourceExpr=DayBalance;
+                ImplicitType=Decimal }
+
+    { 5025853;1;Field     ;
+                CaptionML=[DEU=Gleitzeitsaldo;
+                           ENU=FlexiTime Balance];
+                ApplicationArea=#KVSPSABasic;
+                DecimalPlaces=2:2;
+                SourceExpr=FlexiTimeBalance;
+                Visible=TVVisible;
+                ImplicitType=Decimal }
+
+    { 5025852;1;Field     ;
+                CaptionML=[DEU=Gebucht Tag;
+                           ENU=Posted Day];
+                ApplicationArea=#KVSPSABasic;
+                DecimalPlaces=2:2;
+                SourceExpr=PostedDay;
+                ImplicitType=Decimal }
+
+    { 5025856;1;Field     ;
+                CaptionML=[DEU=Gebucht Woche;
+                           ENU=Posted Week];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=PostedWeek;
+                ImplicitType=Decimal }
+
+    { 5025851;1;Field     ;
+                CaptionML=[DEU=Gebucht Monat;
+                           ENU=Posted Month];
+                ApplicationArea=#KVSPSABasic;
+                DecimalPlaces=2:2;
+                SourceExpr=PostedMonth;
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      TVSetup@5025857 : Record 5056250;
+      PSATVTimeCalculations@5025850 : Codeunit 5025957;
+      ResNo@5025851 : Code[20];
+      DayBalance@5025855 : Decimal;
+      FlexiTimeBalance@5025854 : Decimal;
+      PostedDay@5025853 : Decimal;
+      PostedWeek@5025858 : Decimal;
+      PostedMonth@5025852 : Decimal;
+      TVVisible@5025856 : Boolean INDATASET;
+
+    PROCEDURE SetResNo@5025850(ResNoPar@5025850 : Code[20]);
+    BEGIN
+      ResNo := ResNoPar;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Combined ZDE-Card
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2015-11-13  stw  879          created
+      001 2019-05-09  mr                FlexiTimeBalance visible only if TV is setup
+      002 2019-07-10  stw  UX           Add Postd Week Info
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,159 @@
+OBJECT Codeunit 50800 Outline Agreement Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_KVS_NoChangeWithPostedEntriesJob@50000 : TextConst 'DEU=FÅr %1 %2 gibt es fÅr rahmenvertragsrelevante PSPZeilen bereits gebuchte Projekt- oder Zeitposten. %3 darf nicht mehr geÑndert werden.;ENU=For %1 %2 already exist job or job-time ledger entries for outline agreement relevant PSP-Lines. %3 must not be changed.';
+      C_KVS_NoChangeWithPostedEntriesPSP@50001 : TextConst 'DEU=FÅr %1 %2 gibt es fÅr rahmenvertragsrelevante PSPZeilen bereits gebuchte Projekt- oder Zeitposten. %3 darf nicht mehr geÑndert werden.;ENU=For %1 %2 already exist job or job-time ledger entries for outline agreement relevant PSP-Lines. %3 must not be changed.';
+
+    [EventSubscriber(Codeunit,2,OnCompanyInitialize)]
+    LOCAL PROCEDURE InitOutlineAgreementOnCompanyInitialize@50004();
+    BEGIN
+      InitSetupTable;
+    END;
+
+    LOCAL PROCEDURE InitSetupTable@50000();
+    VAR
+      OutlineAgreementSetupLoc@50000 : Record 50800;
+    BEGIN
+      WITH OutlineAgreementSetupLoc DO BEGIN
+        IF NOT FINDFIRST THEN BEGIN
+          INIT;
+          INSERT(TRUE);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnBeforeValidateEvent,"Outline Agreement No.")]
+    LOCAL PROCEDURE CheckPostingsOnBeforeValidateOutlineAgreementNoInJob@50001(VAR Rec@50000 : Record 167;VAR xRec@50001 : Record 167;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Outline Agreement No." = xRec."Outline Agreement No." THEN BEGIN
+        EXIT;
+      END;
+
+      IF JobHasPostedEntries(Rec) THEN BEGIN
+        ERROR(C_KVS_NoChangeWithPostedEntriesJob,Rec.TABLECAPTION,Rec."No.",Rec.FIELDCAPTION("Outline Agreement No."));
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,"Outline Agreement No.")]
+    LOCAL PROCEDURE UpdatePSPLinesOnAfterValidateOutlineAgreementNoInJob@50003(VAR Rec@50000 : Record 167;VAR xRec@50001 : Record 167;CurrFieldNo@50002 : Integer);
+    VAR
+      PSAJobPSPLineLoc@50003 : Record 5026264;
+    BEGIN
+      IF Rec."Outline Agreement No." = xRec."Outline Agreement No." THEN BEGIN
+        EXIT;
+      END;
+
+      // Update PSP Lines (Even not active one)
+      PSAJobPSPLineLoc.RESET;
+      PSAJobPSPLineLoc.SETRANGE("Job No.",Rec."No.");
+      PSAJobPSPLineLoc.SETRANGE("Outline Agreement Performance",TRUE);
+      IF PSAJobPSPLineLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          PSAJobPSPLineLoc.VALIDATE("Outline Agreement No.",Rec."Outline Agreement No.");
+          PSAJobPSPLineLoc.MODIFY(FALSE);
+        UNTIL PSAJobPSPLineLoc.NEXT = 0;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnAfterValidateEvent,"Outline Agreement Performance")]
+    LOCAL PROCEDURE FillOutlineAgreementNoAfterValidateOutlineAgreementPerformanceInPSAJobPSPLine@50010(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    VAR
+      JobLoc@50004 : Record 167;
+    BEGIN
+      IF Rec."Outline Agreement Performance" = xRec."Outline Agreement Performance" THEN BEGIN
+        EXIT;
+      END;
+      Rec.TESTFIELD("Job No.");
+      IF Rec."Outline Agreement Performance" THEN BEGIN
+        JobLoc.GET(Rec."Job No.");
+        Rec.VALIDATE("Outline Agreement No.",JobLoc."Outline Agreement No.");
+      END ELSE BEGIN
+        Rec.VALIDATE("Outline Agreement No.",'');
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Outline Agreement No.")]
+    LOCAL PROCEDURE CheckPostingsOnBeforeValidateOutlineAgreementNoInPSAJobPSPLine@50007(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Outline Agreement No." = xRec."Outline Agreement No." THEN BEGIN
+        EXIT;
+      END;
+
+      IF PSPLineHasPostedEntries(Rec) THEN BEGIN
+        ERROR(C_KVS_NoChangeWithPostedEntriesPSP,Rec.TABLECAPTION,Rec.GetLineNoAndUniquePos,Rec.FIELDCAPTION("Outline Agreement No."));
+      END;
+    END;
+
+    LOCAL PROCEDURE JobHasPostedEntries@50002(VAR JobVar@50000 : Record 167) HasEntriesRetValue : Boolean;
+    VAR
+      PSPLinespostedJLELoc@50001 : Query 50800;
+      PSPLinespostedJTLELoc@50002 : Query 50801;
+    BEGIN
+      PSPLinespostedJLELoc.SETRANGE(JobNoFilter,JobVar."No.");
+      PSPLinespostedJLELoc.SETRANGE(OutlineAgreementPerfFilter,TRUE);
+      PSPLinespostedJLELoc.OPEN;
+      HasEntriesRetValue := PSPLinespostedJLELoc.READ;
+      PSPLinespostedJLELoc.CLOSE;
+      IF HasEntriesRetValue THEN BEGIN
+        EXIT;
+      END;
+
+      PSPLinespostedJTLELoc.SETRANGE(JobNoFilter,JobVar."No.");
+      PSPLinespostedJTLELoc.SETRANGE(OutlineAgreementPerfFilter,TRUE);
+      PSPLinespostedJTLELoc.OPEN;
+      HasEntriesRetValue := PSPLinespostedJTLELoc.READ;
+      PSPLinespostedJTLELoc.CLOSE;
+    END;
+
+    LOCAL PROCEDURE PSPLineHasPostedEntries@50011(VAR PSAJobPSPLineVar@50000 : Record 5026264) HasEntriesRetValue : Boolean;
+    VAR
+      PSPLinespostedJLELoc@50001 : Query 50800;
+      PSPLinespostedJTLELoc@50002 : Query 50801;
+    BEGIN
+      PSPLinespostedJLELoc.SETRANGE(JobNoFilter,PSAJobPSPLineVar."Job No.");
+      PSPLinespostedJLELoc.SETRANGE(JobBudgetNameFilter,PSAJobPSPLineVar."Job Budget Name");
+      PSPLinespostedJLELoc.SETRANGE(VersionNoFilter,PSAJobPSPLineVar."Version No.");
+      PSPLinespostedJLELoc.SETRANGE(LineNoFilter,PSAJobPSPLineVar."Line No.");
+      PSPLinespostedJLELoc.OPEN;
+      HasEntriesRetValue := PSPLinespostedJLELoc.READ;
+      PSPLinespostedJLELoc.CLOSE;
+      IF HasEntriesRetValue THEN BEGIN
+        EXIT;
+      END;
+
+      PSPLinespostedJTLELoc.SETRANGE(JobNoFilter,PSAJobPSPLineVar."Job No.");
+      PSPLinespostedJTLELoc.SETRANGE(JobBudgetNameFilter,PSAJobPSPLineVar."Job Budget Name");
+      PSPLinespostedJTLELoc.SETRANGE(VersionNoFilter,PSAJobPSPLineVar."Version No.");
+      PSPLinespostedJTLELoc.SETRANGE(LineNoFilter,PSAJobPSPLineVar."Line No.");
+      PSPLinespostedJTLELoc.OPEN;
+      HasEntriesRetValue := PSPLinespostedJTLELoc.READ;
+      PSPLinespostedJTLELoc.CLOSE;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     39           created
+    }
+    END.
+  }
+}
+

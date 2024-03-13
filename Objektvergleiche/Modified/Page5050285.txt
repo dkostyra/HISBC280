@@ -1,0 +1,112 @@
+OBJECT Page 5050285 CRK Permission Groups
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.08.22;
+    Time=12:00:00;
+    Version List=CRK13.13.04.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=RK-Genehmigungsgruppen;
+               ENU=TE-Permission Groups];
+    ApplicationArea=#All;
+    SourceTable=Table5050267;
+    PageType=List;
+    UsageCategory=Administration;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 4       ;1   ;Action    ;
+                      CaptionML=[DEU=&Gruppenzuordnung Mitarbeiter;
+                                 ENU=&Group Classification Employee];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=TransferToLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Gruppenzuordnung.GenehmigungsgruppeAbrechnung(Code);
+                                 Gruppenzuordnung.RUNMODAL;
+                                 SETRANGE(Code);
+                                 CLEAR(Gruppenzuordnung);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr=Code;
+                ImplicitType=Code20 }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Group Description";
+                ImplicitType=Text30 }
+
+    { 1113400002;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Permissions;
+                ImplicitType=Option }
+
+    { 1113400004;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Authorization;
+                ImplicitType=Option }
+
+    { 1113400006;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Viewing Right";
+                Visible=false;
+                ImplicitType=Boolean }
+
+    { 5   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Distance Without Permission";
+                Visible=false;
+                ImplicitType=Decimal }
+
+    { 14  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Costs Without Permission";
+                Visible=false;
+                ImplicitType=Decimal }
+
+    { 1113400008;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Maximum Permission";
+                Visible=false;
+                ImplicitType=Decimal }
+
+    { 9   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Days Without Permission";
+                Visible=false;
+                ImplicitType=Integer }
+
+    { 1113400000;2;Field  ;
+                ToolTipML=[DEU=Genehmigungsanfragen werden bei gefÅllter E-Mail Adresse nur an diese E-Mail und nicht an die E-Mail aus der Mitarbeiterkarte des Genehmigers gesendet.;
+                           ENU=If the e-mail address is filled, approval requests are only sent to this e-mail and not to the e-mail from the approver's employee card.];
+                ApplicationArea=#ALL;
+                SourceExpr="E-Mail";
+                ImplicitType=Text80 }
+
+  }
+  CODE
+  {
+    VAR
+      Gruppenzuordnung@1113400001 : Page 5050299;
+
+    BEGIN
+    END.
+  }
+}
+

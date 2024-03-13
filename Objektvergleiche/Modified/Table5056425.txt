@@ -1,0 +1,112 @@
+OBJECT Table 5056425 PropertyGroup/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.05.19;
+    Time=13:10:53;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnDelete=BEGIN
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.WorkingProgPropGroupNo,Rec.PropertyGroupNo);
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+
+               GrJobPropGroup.RESET;
+               GrJobPropGroup.SETRANGE(GrJobPropGroup.PropertyGroupNo,Rec.PropertyGroupNo);
+               IF GrJobPropGroup.FIND('-') THEN
+                 ERROR(TgError002,GrJobPropGroup.TABLECAPTION,GrJobPropGroup.JobDescriptionNo,GrJobPropGroup.JobDescriptionLineNo);
+
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.PropertyGroupNo,Rec.PropertyGroupNo);
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+
+               GrEmplControlAdditive.RESET;
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.WorkingProgPropGroupNo,Rec.PropertyGroupNo);
+               IF GrEmplControlAdditive.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControlAdditive.TABLECAPTION,GrEmplControlAdditive."Employee No.",GrEmplControlAdditive."Line No.");
+
+               GrEmplPropGroup.RESET;
+               GrEmplPropGroup.SETRANGE(GrEmplPropGroup.PropertyGroupNo,Rec.PropertyGroupNo);
+               IF GrEmplPropGroup.FIND('-') THEN
+                 ERROR(TgError001,GrEmplPropGroup.TABLECAPTION,GrEmplPropGroup."Employee No.");
+
+               GrPropGroupLine.RESET;
+               GrPropGroupLine.SETRANGE(GrPropGroupLine.PropertyGroupNo,Rec.PropertyGroupNo);
+               IF GrPropGroupLine.FIND('-') THEN BEGIN
+                 GrPropGroupLine.DELETEALL;
+               END;
+             END;
+
+    OnRename=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Eigenschaft Gruppe;
+               ENU=Property Group];
+    Description=GrPropGroup;
+  }
+  FIELDS
+  {
+    { 1   ;   ;PropertyGroupNo     ;Code20        ;CaptionML=[DEU=Eigenschaft Gruppennr.;
+                                                              ENU=PropertyGroupNo];
+                                                   NotBlank=Yes }
+    { 5000;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5010;   ;Description2        ;Text30        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description2] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte 始derung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte 始derung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte 始derung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;PropertyGroupNo                         ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrSetupTM@1113500007 : Record 5056275;
+      GrUserLineTM@1000000002 : Record 5056261;
+      GrPropGroupLine@1113500010 : Record 5056426;
+      GrProperty@1113500005 : Record 5056400;
+      GrJobPropGroup@1000000004 : Record 5056427;
+      GrEmplControl@1113500004 : Record 5056317;
+      GrEmplControlAdditive@1113500003 : Record 5056276;
+      TgError001@1000000001 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit dem Zugriffsschl《sel %2 zugeordnet und daher nicht l敗chbar ";ENU=This record is still allocated to table %1 with key %2 and thus cannot be deleted.';
+      TgError002@1113500008 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit den Zugriffsschl《seln %2 und %3 zugeordnet und daher nicht l敗chbar ";ENU=This record is still allocated to table %1 with the keys %2 and %3 and thus cannot be deleted.';
+      GrEmplPropGroup@1000000000 : Record 5056433;
+
+    BEGIN
+    END.
+  }
+}
+
