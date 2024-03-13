@@ -6,7 +6,6 @@ tableextension 59950 "HISaWF - Decision Option Value" extends "aWF - Decision Op
         {
             Caption = 'Mandatory Comment';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
         }
     }
 }

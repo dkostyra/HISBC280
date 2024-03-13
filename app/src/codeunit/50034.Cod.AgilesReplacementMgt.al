@@ -4,7 +4,7 @@ codeunit 50034 HISAgilesReplacementMgt
     local procedure SetManuallyChangedOnTimeOfAbsence(var Rec: Record "aWF - Time of Absence"; var xRec: Record "aWF - Time of Absence"; CurrFieldNo: Integer)
     begin
         if (Rec."HISReplacement by" <> xRec."HISReplacement by") and
-           (CurrFieldNo = FieldNo("HISReplacement by"))
+           (CurrFieldNo = Rec.FieldNo("HISReplacement by"))
         then
             Rec."HISManually Changed" := true;
     end;
