@@ -1,4 +1,6 @@
+#pragma warning disable AL0432 // TODO: - Delete after Migration
 tableextension 50120 "HISPhys.Inventory Order Header" extends "Phys. Inventory Order Header"
+#pragma warning restore AL0432 // TODO: - Delete after Migration
 {
     fields
     {
@@ -7,6 +9,9 @@ tableextension 50120 "HISPhys.Inventory Order Header" extends "Phys. Inventory O
             Caption = 'Responsible Resource No.';
             DataClassification = CustomerContent;
             TableRelation = Resource;
+            ObsoleteReason = 'HIS PhysInvtDocumentsInW1';
+            ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
 
             trigger OnValidate()
             begin
@@ -19,6 +24,9 @@ tableextension 50120 "HISPhys.Inventory Order Header" extends "Phys. Inventory O
             Caption = 'Responsible Name';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteReason = 'HIS PhysInvtDocumentsInW1';
+            ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
         }
     }
 }

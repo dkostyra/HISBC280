@@ -1,4 +1,6 @@
+#pragma warning disable AL0432 // TODO: - Delete after Migration
 tableextension 50122 "HISPost.Phys.Invt.Order Header" extends "Post. Phys. Invt. Order Header"
+#pragma warning restore AL0432 // TODO: - Delete after Migration
 {
     fields
     {
@@ -8,6 +10,9 @@ tableextension 50122 "HISPost.Phys.Invt.Order Header" extends "Post. Phys. Invt.
             Caption = 'Responsible Resource No.';
             DataClassification = CustomerContent;
             TableRelation = Resource."No.";
+            ObsoleteReason = 'HIS PhysInvtDocumentsInW1';
+            ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
         }
         field(50003; "HISResponsible Resource Name"; Text[100])
         {
@@ -15,6 +20,9 @@ tableextension 50122 "HISPost.Phys.Invt.Order Header" extends "Post. Phys. Invt.
             Caption = 'Responsible Name';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteReason = 'HIS PhysInvtDocumentsInW1';
+            ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
         }
     }
 }

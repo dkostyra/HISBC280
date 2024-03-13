@@ -6,7 +6,6 @@ tableextension 50099 "HISPhys.Invt.Order Header" extends "Phys. Invt. Order Head
         {
             Caption = 'Responsible Resource No.';
             DataClassification = CustomerContent;
-            Description = 'HIS';
             TableRelation = Resource;
 
             trigger OnValidate()
@@ -18,7 +17,6 @@ tableextension 50099 "HISPhys.Invt.Order Header" extends "Phys. Invt. Order Head
         {
             CalcFormula = lookup(Resource.Name where("No." = field("HISResponsible Resource No.")));
             Caption = 'Responsible Name';
-            Description = 'HIS';
             Editable = false;
             FieldClass = FlowField;
         }

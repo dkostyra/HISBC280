@@ -1,11 +1,5 @@
 tableextension 50102 "HISPstd.Phys.Invt.Record Hdr" extends "Pstd. Phys. Invt. Record Hdr"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS098  2020-08-19  DAKO    100056876    New Fields "Responsible Resource No.", "Responsible Resource Name", Recording Resource No.", "Recorded Resource Name"
     fields
     {
         field(50002; "HISResponsible Resource No."; Code[20])
