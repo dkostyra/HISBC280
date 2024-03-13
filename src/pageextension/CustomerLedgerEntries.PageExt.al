@@ -2,45 +2,36 @@ pageextension 50010 "HISCustomer Ledger Entries" extends "Customer Ledger Entrie
 {
     layout
     {
-        modify("Pmt. Discount Date")
-        {
-            //Unsupported feature: Property Modification (Name) on ""Pmt. Discount Date"(Control 18)".
-
-            //Unsupported feature: Property Modification (SourceExpr) on ""Pmt. Discount Date"(Control 18)".
-
-            Visible = false;
-        }
         addafter("On Hold")
         {
             field("HISLast Issued Reminder Level"; Rec."Last Issued Reminder Level")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+                Editable = false;
             }
         }
-        addafter("OPP Installment Entry")
+        modify("Customer Posting Group")
         {
-            field("HISDocument Date"; Rec."Document Date")
+            Visible = true;
+        }
+        addafter("Pmt. Discount Date")
+        {
+            field("HISDue Date adjusted"; Rec."HISDue Date adjusted")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
-            }
-            field("HISCustomer Posting Group"; Rec."Customer Posting Group")
-            {
-                ApplicationArea = All;
-                Description = 'HIS New';
+                Editable = true;
+                Visible = false;
             }
         }
     }
     actions
     {
-        addafter(ShowDocumentAttachment)
+        addlast("F&unctions")
         {
-            action("HISExport KWP")
+            action(HISExportKWP)
             {
                 ApplicationArea = All;
                 Caption = 'Export KWP';
-                Description = 'HIS New';
                 Image = Export;
                 RunObject = report "HISCreate KWP Export";
             }

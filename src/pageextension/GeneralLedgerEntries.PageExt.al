@@ -1,58 +1,40 @@
 pageextension 50007 "HISGeneral Ledger Entries" extends "General Ledger Entries"
 {
-    // #1..9
-    //
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-08  stw     101          Fields added:
-    //                                       - Document Date
-    //                                       - Source Type
-    //                                       - Source No
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS125  2020-09-15  DAKO    KT1330       New Fields "VAT Bus. Posting Group", "VAT Prod. Posting Group"
     layout
     {
-        addafter("Gen. Prod. Posting Group")
+        modify("VAT Bus. Posting Group")
         {
-            field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
-            {
-                ApplicationArea = All;
-                Description = 'HIS New';
-            }
-            field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
-            {
-                ApplicationArea = All;
-                Description = 'HIS New';
-            }
+            Visible = true;
         }
-        addafter("Gen. Prod. Posting Group")
+        modify("VAT Prod. Posting Group")
+        {
+            Visible = true;
+        }
+        modify("Source Type")
+        {
+            Visible = true;
+        }
+        modify("Source No.")
+        {
+            Visible = true;
+        }
+        addafter("Posting Date")
         {
             field("HISDocument Date"; Rec."Document Date")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
                 Editable = false;
             }
-            field("HISSource Type"; Rec."Source Type")
+        }
+        addfirst(Control1)
+        {
+            field(HISMark1; Rec.HISMark1)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
-                Editable = false;
             }
-            field("HISSource No."; Rec."Source No.")
+            field(HISMark2; Rec.HISMark2)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
-                Editable = false;
             }
         }
     }
