@@ -1,4 +1,4 @@
-report 50099 HISApplyDeleteRessourceName
+report 50000 HISApplyDeleteRessourceName
 {
     ApplicationArea = All;
     Caption = 'ApplyDeleteRessourceName';
